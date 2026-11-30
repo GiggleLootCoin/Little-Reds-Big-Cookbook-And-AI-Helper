@@ -705,6 +705,7 @@ function App() {
   async function ask(text = input) {
     if (!text.trim() || busy) return;
     if (webSearch) { window.open('https://www.google.com/search?q=' + encodeURIComponent(text.trim()), '_blank', 'noopener,noreferrer'); }
+    if (webSearch) window.open('https://www.google.com/search?q=' + encodeURIComponent(text.trim()), '_blank', 'noopener,noreferrer');
     const msgs = [...chat, { role: 'user', content: text }];
     setChat(msgs);
     setInput('');
@@ -991,7 +992,7 @@ function App() {
                 <i>favourite dish.</i>
               </h1>
               <p>
-                A world of recipes, clever ingredient ideas and a practical offline kitchen helper
+                A world of recipes, clever ingredient ideas and your AI kitchen companion
                 kitchen companion.
               </p>
               <button className="redbtn" onClick={() => setPage('discover')}>
