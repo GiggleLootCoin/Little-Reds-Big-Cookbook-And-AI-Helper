@@ -534,7 +534,8 @@ const kitchenHacks = [
 const nav = [
   ['home', 'Home'],
   ['discover', 'Discover'],
-  ['ingredients', 'Ingredients'],\n  ['hacks', 'Kitchen Hacks'],
+  ['ingredients', 'Ingredients'],
+  ['hacks', 'Kitchen Hacks'],
   ['assistant', 'AI Companion'],
   ['gallery', 'Gallery'],
   ['saved', 'Saved'],
