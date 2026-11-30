@@ -1,0 +1,10 @@
+{
+  "name": "Little Red’s Big Cookbook",
+  "short_name": "Red’s Cookbook",
+  "description": "Recipes, ingredient ideas and an AI kitchen companion by LittleRedBigSmile.",
+  "start_url": "/Little-Reds-Big-Cookbook-And-AI-Helper/",
+  "scope": "/Little-Reds-Big-Cookbook-And-AI-Helper/",
+  "display": "standalone",
+  "background_color": "#110b0e",
+  "theme_color": "#170b0f"
+}
