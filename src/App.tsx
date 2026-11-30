@@ -646,7 +646,7 @@ function App() {
     try { localStorage.setItem('red-cookbook-chat', JSON.stringify(compact)); } catch {}
   }, [chat]);
   useEffect(() => {
-    const captureInstall = (event: Event) => { event.preventDefault(); setInstallPrompt(event); };
+    const captureInstall = (event: any) => { event.preventDefault(); setInstallPrompt(event); };
     const markInstalled = () => { setInstalled(true); setInstallPrompt(null); };
     window.addEventListener('beforeinstallprompt', captureInstall);
     window.addEventListener('appinstalled', markInstalled);
@@ -850,8 +850,20 @@ function App() {
     }
     const rec = new SR();
     rec.lang = es ? 'es-ES' : 'en-GB'; rec.continuous = false; rec.interimResults = false;
-    rec.onresult = (e: any) => { const transcript = e.results[0][0].transcript; setInput(transcript); };
-    rec.start();
+    rec.onresult = (e: any) => { const transcript = e.results[0][0].transcript; if (transcript) setInput(transcript); };
+    rec.onerror = () => alert('The microphone could not hear you. Check microphone permission and try again.');
+    try { rec.start(); } catch { alert('The microphone could not start. Check browser microphone permission and try again.'); }
+  }
+  async function installApp() {
+    if (!installPrompt) { alert('To install, open your browser menu and choose Install app or Add to Home screen.'); return; }
+    try {
+      await installPrompt.prompt();
+      await installPrompt.userChoice;
+      setInstallPrompt(null);
+    } catch {
+      setInstallPrompt(null);
+      alert('Your browser could not start installation. Use its menu and choose Add to Home screen.');
+    }
   }
   function card(r: any) {
     return (
