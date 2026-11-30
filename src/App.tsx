@@ -503,11 +503,40 @@ const data = [
     tags: ['chickpeas', 'carrot', 'courgette', 'tomato'],
   },
 ];
+const kitchenHacks = [
+  ['Keep herbs fresh', 'Trim the stems, stand soft herbs in a glass with a little water, cover loosely and refrigerate. Change the water regularly.'],
+  ['Rescue stale bread', 'Sprinkle lightly with water and warm in a 180°C oven for 5–8 minutes. Best eaten straight away.'],
+  ['Stop pasta sticking', 'Use plenty of boiling water, stir during the first minute and cook until just tender. A little oil is not a substitute for stirring.'],
+  ['Make onions easier to slice', 'Chill them for 10–15 minutes first and use a sharp knife. A fan or good ventilation can help with fumes.'],
+  ['Get more lemon juice', 'Roll a room-temperature lemon firmly under your palm before cutting and squeezing.'],
+  ['Keep avocado from browning', 'Press food-safe wrap directly against the cut surface or store in an airtight container in the fridge. Use promptly.'],
+  ['Crisp roast potatoes', 'Parboil, drain, let steam escape, rough up the edges, then roast in preheated hot fat with space around each piece.'],
+  ['Thicken a sauce', 'Mix a little cornflour with cold water to make a smooth slurry, then whisk gradually into a simmering sauce.'],
+  ['Fix an oversalted soup', 'Dilute with unsalted stock or water, then add more vegetables, beans or grains. A potato does not magically absorb salt.'],
+  ['Keep salad leaves crisp', 'Wash, dry thoroughly and store in a container with a clean dry towel to absorb excess moisture.'],
+  ['Freeze leftover tomato paste', 'Spoon tablespoon portions onto a lined tray, freeze, then transfer to a labelled freezer container.'],
+  ['Use up ripe bananas', 'Peel and freeze in portions for smoothies, baking or porridge.'],
+  ['Stop cheese drying out', 'Wrap it well, keep it refrigerated and store away from strong-smelling foods. Follow the pack guidance.'],
+  ['Make rice fluffy', 'Rinse if the variety benefits from it, measure liquid carefully, keep the lid on while cooking and rest before fluffing.'],
+  ['Peel garlic quickly', 'Separate the cloves and press each gently with the flat side of a knife before removing the skin.'],
+  ['Avoid watery mushrooms', 'Cook in a hot pan in batches so moisture can evaporate instead of steaming them.'],
+  ['Save pasta water', 'Before draining, reserve a mug of starchy cooking water to loosen and help bind a pasta sauce.'],
+  ['Keep brown sugar soft', 'Store airtight. If it hardens, place a small piece of fresh bread in the sealed container briefly, then remove it.'],
+  ['Make buttermilk in a pinch', 'For many baking recipes, add 1 tablespoon lemon juice or vinegar to 240 ml milk and leave for 5–10 minutes. Results vary by recipe.'],
+  ['Cool food safely', 'Divide large batches into shallow containers and refrigerate promptly; do not leave cooked food sitting out for hours.'],
+  ['Reheat leftovers safely', 'Reheat until steaming hot throughout, stirring where needed. Only reheat once and follow local food-safety guidance.'],
+  ['Stop herbs burning in a pan', 'Add delicate fresh herbs near the end; add woody herbs earlier so they have time to release flavour.'],
+  ['Balance a sharp tomato sauce', 'Simmer longer to mellow it, or add a small amount of sweetness or fat gradually and taste as you go.'],
+  ['Make better scrambled eggs', 'Use gentle heat, stir slowly and remove the pan while the eggs are still slightly glossy; residual heat finishes them.'],
+  ['Measure sticky ingredients', 'Lightly oil the measuring spoon for syrup or honey so it slides out more easily.'],
+];
+
 const nav = [
   ['home', 'Home'],
   ['discover', 'Discover'],
   ['ingredients', 'Ingredients'],
-  ['assistant', 'AI Companion'],
+  ['hacks', 'Kitchen Hacks'],
+  ['assistant', 'Kitchen Companion'],
   ['gallery', 'Gallery'],
   ['saved', 'Saved'],
 ];
@@ -675,6 +704,8 @@ function App() {
   }, [ingredients]);
   async function ask(text = input) {
     if (!text.trim() || busy) return;
+    if (webSearch) { window.open('https://www.google.com/search?q=' + encodeURIComponent(text.trim()), '_blank', 'noopener,noreferrer'); }
+    if (webSearch) window.open('https://www.google.com/search?q=' + encodeURIComponent(text.trim()), '_blank', 'noopener,noreferrer');
     const msgs = [...chat, { role: 'user', content: text }];
     setChat(msgs);
     setInput('');
@@ -687,9 +718,8 @@ function App() {
       if (wantsImage) {
         setImageBusy(true);
         const imageResult = await api.post('/api/generate-image', { prompt: text.trim() });
-        const imageData = imageResult.data?.image;
-        if (!imageData) throw new Error(imageResult.data?.error || 'The image service returned no image.');
-        const imageUrl = 'data:' + (imageResult.data?.mimeType || 'image/png') + ';base64,' + imageData;
+        const imageUrl = imageResult.data?.imageUrl;
+        if (!imageUrl) throw new Error(imageResult.data?.error || 'The image service returned no image.');
         setGeneratedImage(imageUrl);
         try {
           const savedImage: GalleryImage = { id: String(Date.now()) + '-' + Math.random().toString(36).slice(2,8), dataUrl: imageUrl, prompt: text.trim(), createdAt: Date.now() };
@@ -705,7 +735,7 @@ function App() {
       }
       const languageInstruction = language === 'auto' ? 'Detecta el idioma del mensaje más reciente del usuario y responde en ese mismo idioma, de forma natural y clara. No limites la conversación al inglés o al español: admite cualquier idioma que puedas comprender. Si el usuario cambia de idioma, síguelo automáticamente. Si no puedes identificar el idioma con confianza, pregunta brevemente cuál prefiere.' : es ? 'Responde siempre en español claro y natural. Mantén nombres propios y unidades correctamente. Si el usuario pide otro idioma, cambia a ese idioma.' : 'Reply in clear, natural English. If the user asks for another language, switch to that language.';
       const bilingualMessages = [{ role: 'system', content: languageInstruction }, ...msgs.slice(-12)];
-      const r = await api.post('/api/ask', { messages: bilingualMessages, webSearch, language });
+      const r = await api.post('/api/ask', { messages: bilingualMessages, webSearch: false, language });
       const answer =
         r.data?.answer ||
         'I could not get a response just now. Please try again.';
@@ -717,7 +747,7 @@ function App() {
         {
           role: 'assistant',
           content:
-            e?.response?.data?.error || e?.message || 'The AI service could not be reached. Check your connection and try again.',
+            e?.response?.data?.error || e?.message || 'The companion could not complete that response.',
         },
       ]);
     } finally {
@@ -760,7 +790,7 @@ function App() {
     downloadTextFile(safeFileName(active.name) + '.txt', content);
   }
   function downloadConversation() {
-    downloadTextFile('red-kitchen-ai-conversation.txt', chat.map(m => (m.role === 'user' ? 'YOU' : 'RED’S KITCHEN AI') + '\n' + m.content).join('\n\n'));
+    downloadTextFile('red-kitchen-companion-conversation.txt', chat.map(m => (m.role === 'user' ? 'YOU' : 'RED’S KITCHEN AI') + '\n' + m.content).join('\n\n'));
   }
   async function makeImage() {
     if (!imagePrompt.trim() || imageBusy) return;
@@ -768,10 +798,8 @@ function App() {
     setImageError('');
     try {
       const r = await api.post('/api/generate-image', { prompt: imagePrompt.trim() });
-      const data = r.data?.image;
-      const mime = r.data?.mimeType || 'image/png';
-      if (!data) throw new Error(r.data?.error || 'No image was returned.');
-      const dataUrl = 'data:' + mime + ';base64,' + data;
+      const dataUrl = r.data?.imageUrl;
+      if (!dataUrl) throw new Error(r.data?.error || 'No image was returned.');
       setGeneratedImage(dataUrl);
       try {
         const savedImage: GalleryImage = { id: String(Date.now()) + '-' + Math.random().toString(36).slice(2,8), dataUrl, prompt: imagePrompt.trim(), createdAt: Date.now() };
@@ -857,7 +885,7 @@ function App() {
                 setActive(null);
               }}
             >
-              {language === 'es' ? ({ home: 'Inicio', discover: 'Descubrir', ingredients: 'Ingredientes', assistant: 'Asistente IA', gallery: 'Galería', saved: 'Guardadas' } as any)[n[0]] : n[1]}
+              {language === 'es' ? ({ home: 'Inicio', discover: 'Descubrir', ingredients: 'Ingredientes', assistant: 'Asistente IA', gallery: 'Galería', saved: 'Guardadas', hacks: 'Trucos de cocina' } as any)[n[0]] : n[1]}
             </button>
           ))}
         </nav>
@@ -921,7 +949,7 @@ function App() {
                 ))}
               </ul>
               <p className="muted">
-                Need exact scaled quantities? Ask the AI companion to scale this
+                Need exact scaled quantities? Change the servings above to scale every ingredient
                 recipe from {active.servings} to {servings} servings.
               </p>
               <button
@@ -939,7 +967,7 @@ function App() {
                   );
                 }}
               >
-                <Sparkles size={16} /> Calculate with AI
+                <Sparkles size={16} /> Scale ingredients
               </button>
             </section>
             <section>
@@ -964,7 +992,7 @@ function App() {
                 <i>favourite dish.</i>
               </h1>
               <p>
-                A world of recipes, clever ingredient ideas and a real AI
+                A world of recipes, clever ingredient ideas and your AI kitchen companion
                 kitchen companion.
               </p>
               <button className="redbtn" onClick={() => setPage('discover')}>
@@ -995,7 +1023,7 @@ function App() {
             </div>
             <div>
               <Sparkles />
-              <b>AI cooking help</b>
+              <b>Kitchen help</b>
               <span>Ask, calculate and learn</span>
             </div>
             <div>
@@ -1027,7 +1055,7 @@ function App() {
               </p>
             </div>
             <button className="redbtn" onClick={() => setPage('assistant')}>
-              TALK TO THE AI →
+              OPEN AI COMPANION →
             </button>
           </section>
         </main>
@@ -1066,6 +1094,21 @@ function App() {
             </select>
           </div>
           <div className="grid">{filtered.map(card)}</div>
+        </main>
+      ) : page === 'hacks' ? (
+        <main className="content">
+          <small>RED'S LITTLE KITCHEN SHORTCUTS</small>
+          <h1>25 kitchen hacks.</h1>
+          <p>Simple, useful tricks for less waste, easier prep and better results. Food safety always comes first.</p>
+          <div className="grid">
+            {kitchenHacks.map(([title, detail], index) => (
+              <article className="card" key={title} style={{ padding: 20 }}>
+                <small>HACK {String(index + 1).padStart(2, '0')}</small>
+                <h3>{title}</h3>
+                <p>{detail}</p>
+              </article>
+            ))}
+          </div>
         </main>
       ) : page === 'ingredients' ? (
         <main className="content">
@@ -1122,7 +1165,7 @@ function App() {
             <div className="gallery-grid">
               {gallery.map(item => (
                 <article className="gallery-card" key={item.id}>
-                  <img src={item.dataUrl} alt={item.prompt || 'AI-generated image'}/>
+                  <img src={item.dataUrl} alt={item.prompt || 'Saved image'}/>
                   <div className="gallery-card-info"><p>{item.prompt}</p><small>{new Date(item.createdAt).toLocaleDateString()}</small>
                     <div className="gallery-actions"><a href={item.dataUrl} download={'little-red-image-' + item.id + '.png'}><Download size={15}/> DOWNLOAD</a>
                       <button onClick={() => removeGalleryImage(item.id)} aria-label="Delete saved image"><Trash2 size={15}/> DELETE</button></div>
@@ -1130,67 +1173,52 @@ function App() {
                 </article>
               ))}
             </div>
-          ) : <div className="gallery-empty"><Images size={48}/><h2>Your gallery is ready.</h2><p>Generate an image in AI Companion and it will appear here automatically.</p><button className="redbtn" onClick={() => setPage('assistant')}><WandSparkles size={16}/> CREATE YOUR FIRST IMAGE</button></div>}
+          ) : <div className="gallery-empty"><Images size={48}/><h2>Your gallery is ready.</h2><p>This gallery is stored on your device. Images created by the companion appear here.</p><button className="redbtn" onClick={() => setPage('assistant')}><WandSparkles size={16}/> OPEN KITCHEN HELPER</button></div>}
         </main>
       ) : (
         <main className="content chatpage">
           <small>YOUR COOKING SIDEKICK</small>
-          <h1>{tr('Ask Red’s Kitchen AI.', 'Pregúntale a la IA de cocina de Red.')}</h1>
+          <h1>{tr('Ask Red’s Kitchen Companion.', 'Pregúntale a la IA de cocina de Red.')}</h1>
           <p>
-            Cooking help, calculations, clever substitutions and everyday
-            questions.
+            General AI chat, cooking calculations, ingredient ideas, photo understanding and image creation.
           </p>
           <section className="image-studio">
             <div className="image-studio-heading">
               <div>
-                <small>AI IMAGE GENERATOR · GEMINI</small>
-                <h2>Create an original image.</h2>
-                <p>Describe what you want and generate a brand-new image. Food, artwork, scenes, designs or anything else.</p>
+                <small>IMAGE CREATION</small>
+                <h2>Create an image from your words.</h2>
+                <p>Requests are sent to volunteer-powered AI workers. Free anonymous requests can queue or be temporarily unavailable.</p>
               </div>
               <ImagePlus size={30} />
             </div>
-            <form className="image-prompt" onSubmit={e => { e.preventDefault(); makeImage(); }}>
-              <input
-                value={imagePrompt}
-                onChange={e => setImagePrompt(e.target.value)}
-                placeholder="A beautiful Sunday roast on a rustic table…"
-                aria-label="Describe the image to generate"
-              />
-              <button className="redbtn" disabled={imageBusy || !imagePrompt.trim()}>
-                <WandSparkles size={17} /> {imageBusy ? 'CREATING…' : 'GENERATE IMAGE'}
-              </button>
-            </form>
-            {imageBusy && <p className="muted">Creating your image. This can take a little moment…</p>}
+            <div className="image-prompt-row"><input value={imagePrompt} onChange={e => setImagePrompt(e.target.value)} placeholder="Describe the image you want to create…"/><button className="redbtn" type="button" disabled={!imagePrompt.trim() || imageBusy} onClick={makeImage}>{imageBusy ? 'CREATING…' : 'CREATE IMAGE'}</button></div>
             {imageError && <p className="image-error" role="alert">{imageError}</p>}
             {generatedImage && (
               <div className="generated-image-wrap">
                 <img src={generatedImage} alt="AI-generated image" />
                 <div className="image-action-row"><a className="image-download" href={generatedImage} download="little-red-ai-image.png"><Download size={16}/> DOWNLOAD IMAGE</a><button className="image-download-button" onClick={() => setPage('gallery')}><Images size={16}/> OPEN MY GALLERY</button></div>
-                <p className="gallery-saved-note">✓ Automatically saved to My Gallery on this device</p>
+                <p className="gallery-saved-note">✓ Saved to My Gallery on this device</p>
               </div>
             )}
           </section>
           <section className="camera-studio">
             <div className="camera-studio-heading">
-              <div><small>SHOW THE AI WHAT YOU'VE GOT</small><h2>Ask about something you can see.</h2>
-                <p>Take a photo of your ingredients, fridge, cupboard, food label or a cooking problem. The AI will inspect the picture and give practical guidance.</p></div>
+              <div><small>PHOTO UNDERSTANDING</small><h2>Ask about a photo.</h2>
+                <p>Choose a picture and ask the companion to describe it or help you understand what is shown. Photo interpretation depends on an available vision worker. Never rely on an AI image check for food safety or allergens.</p></div>
               <Camera size={30}/>
             </div>
-            <label className="camera-pick"><Camera size={18}/> TAKE A PHOTO OR CHOOSE FROM GALLERY
-              <input type="file" accept="image/*" capture="environment" onChange={chooseCameraPhoto}/>
-            </label>
-            {cameraPreview && <div className="camera-preview"><img src={cameraPreview} alt="Photo ready for AI analysis"/>
-              <button type="button" className="camera-remove" onClick={clearCameraPhoto} aria-label="Remove photo"><X size={18}/></button></div>}
-            <textarea className="camera-question" value={cameraQuestion} onChange={e=>setCameraQuestion(e.target.value)} placeholder="What would you like the AI to check?"/>
-            <button className="redbtn" type="button" disabled={!cameraFile || cameraBusy} onClick={analyseCameraPhoto}><Eye size={17}/> {cameraBusy?'ANALYSING PHOTO…':'SHOW THIS TO THE AI'}</button>
-            <p className="camera-note">Photos are sent to the AI service for analysis. Check food freshness, allergens and safety yourself where uncertain. This uses individual photos, not continuous live video.</p>
+            <label className="camera-pick"><Camera size={18}/> TAKE A PHOTO OR CHOOSE FROM GALLERY<input type="file" accept="image/*" capture="environment" onChange={chooseCameraPhoto}/></label>
+            {cameraPreview && <div className="camera-preview"><img src={cameraPreview} alt="Selected photo"/><button type="button" className="camera-remove" onClick={clearCameraPhoto} aria-label="Remove photo"><X size={18}/></button></div>}
+            <textarea className="camera-question" value={cameraQuestion} onChange={e=>setCameraQuestion(e.target.value)} placeholder="What would you like to know about this photo?"/>
+            <button className="redbtn" type="button" disabled={!cameraFile || cameraBusy} onClick={analyseCameraPhoto}><Eye size={17}/>{cameraBusy ? 'ANALYSING…' : 'ANALYSE PHOTO'}</button>
+            <p className="camera-note">Your selected photo is sent to the community AI service for analysis. Do not upload private or sensitive images. AI can misidentify objects and ingredients.</p>
           </section>
           <div className="web-search-control">
             <label>
               <input type="checkbox" checked={webSearch} onChange={e => setWebSearch(e.target.checked)} />
-              <Globe2 size={17} /> Search the live web for this question
+              <Globe2 size={17} /> Open a web search for this question
             </label>
-            <span>Current questions can also trigger a search automatically.</span>
+            <span>When you send your question, a separate browser search opens. Results are not imported into this chat; paste anything useful back here.</span>
           </div>
           <div className="chatlayout">
             <aside>
@@ -1198,7 +1226,7 @@ function App() {
                 <Sparkles />
               </div>
               <h3>Red’s Kitchen Companion</h3>
-              <p>Integrated AI assistant · metric-first</p>
+              <p>Community-powered AI · free anonymous access</p>
               <h4>Things I can help with</h4>
               {[
                 'Find dishes from your ingredients',
@@ -1206,7 +1234,7 @@ function App() {
                 'Convert weights, volumes and temperatures',
                 'Suggest swaps and budget alternatives',
                 'Explain techniques step by step',
-                'Answer general questions too',
+                'Give practical cooking guidance with clear limitations',
               ].map(x => (
                 <p className="cap">✓　{x}</p>
               ))}
@@ -1266,7 +1294,7 @@ function App() {
                 </button>
               </form>
               <small className="disclaimer">
-                AI can make mistakes. Check critical allergy and food-safety
+                This AI companion is not a substitute for checking critical allergy and food-safety
                 advice against trusted guidance.
               </small>
             </section>
@@ -1274,7 +1302,7 @@ function App() {
         </main>
       )}
       <footer>
-        <b>LITTLE RED’S BIG COOKBOOK WITH BUILT IN AI HELPER</b>
+        <b>LITTLE RED’S BIG COOKBOOK · AI COMPANION</b>
         <span>By LittleRedBigSmile</span>
         <span>{tr('Good food. Big flavours. Your kitchen, your way.', 'Buena comida. Grandes sabores. Tu cocina, a tu manera.')}</span>
       </footer>
