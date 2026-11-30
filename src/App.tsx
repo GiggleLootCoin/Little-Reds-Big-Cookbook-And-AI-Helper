@@ -704,6 +704,7 @@ function App() {
   }, [ingredients]);
   async function ask(text = input) {
     if (!text.trim() || busy) return;
+    if (webSearch) { window.open('https://www.google.com/search?q=' + encodeURIComponent(text.trim()), '_blank', 'noopener,noreferrer'); }
     const msgs = [...chat, { role: 'user', content: text }];
     setChat(msgs);
     setInput('');
@@ -734,7 +735,7 @@ function App() {
       }
       const languageInstruction = language === 'auto' ? 'Detecta el idioma del mensaje más reciente del usuario y responde en ese mismo idioma, de forma natural y clara. No limites la conversación al inglés o al español: admite cualquier idioma que puedas comprender. Si el usuario cambia de idioma, síguelo automáticamente. Si no puedes identificar el idioma con confianza, pregunta brevemente cuál prefiere.' : es ? 'Responde siempre en español claro y natural. Mantén nombres propios y unidades correctamente. Si el usuario pide otro idioma, cambia a ese idioma.' : 'Reply in clear, natural English. If the user asks for another language, switch to that language.';
       const bilingualMessages = [{ role: 'system', content: languageInstruction }, ...msgs.slice(-12)];
-      const r = await api.post('/api/ask', { messages: bilingualMessages, webSearch, language });
+      const r = await api.post('/api/ask', { messages: bilingualMessages, webSearch: false, language });
       const answer =
         r.data?.answer ||
         'I could not get a response just now. Please try again.';
@@ -1187,9 +1188,9 @@ function App() {
           <section className="image-studio">
             <div className="image-studio-heading">
               <div>
-                <small>IMAGE CREATION · FREE HOSTING</small>
-                <h2>Image generation is not connected yet.</h2>
-                <p>This version keeps photo analysis available, but does not pretend to generate images. A genuinely free image-generation service must be connected before this feature can be enabled.</p>
+                <small>IMAGE CREATION</small>
+                <h2>Not available in this offline edition.</h2>
+                <p>Image generation needs a dedicated image model or remote compute. Neither is included, so this cookbook will not pretend to create an image or send your prompt elsewhere.</p>
               </div>
               <ImagePlus size={30} />
             </div>
@@ -1204,25 +1205,17 @@ function App() {
           </section>
           <section className="camera-studio">
             <div className="camera-studio-heading">
-              <div><small>SHOW THE AI WHAT YOU'VE GOT</small><h2>Ask about something you can see.</h2>
-                <p>Take a photo of your ingredients, fridge, cupboard, food label or a cooking problem. Photo understanding requires a vision model, which is not included in this no-API edition. Your photo stays on this device.</p></div>
+              <div><small>PHOTO UNDERSTANDING</small><h2>Photo analysis is not enabled.</h2>
+                <p>This edition has no vision model. I will not claim to identify ingredients, labels or food from a photo. You can type the details into the companion instead. Never rely on an AI image check for food safety or allergens.</p></div>
               <Camera size={30}/>
             </div>
-            <label className="camera-pick"><Camera size={18}/> TAKE A PHOTO OR CHOOSE FROM GALLERY
-              <input type="file" accept="image/*" capture="environment" onChange={chooseCameraPhoto}/>
-            </label>
-            {cameraPreview && <div className="camera-preview"><img src={cameraPreview} alt="Photo selected on this device"/>
-              <button type="button" className="camera-remove" onClick={clearCameraPhoto} aria-label="Remove photo"><X size={18}/></button></div>}
-            <textarea className="camera-question" value={cameraQuestion} onChange={e=>setCameraQuestion(e.target.value)} placeholder="What would you like to remember about this photo?"/>
-            <button className="redbtn" type="button" disabled={!cameraFile || cameraBusy} onClick={analyseCameraPhoto}><Eye size={17}/> {cameraBusy?'ANALYSING PHOTO…':'PHOTO ANALYSIS NEEDS A MODEL'}</button>
-            <p className="camera-note">Your selected photo stays on this device. Photo understanding requires a vision model, which is not included in this no-API edition. Never rely on an image check for food safety or allergens.</p>
           </section>
           <div className="web-search-control">
             <label>
               <input type="checkbox" checked={webSearch} onChange={e => setWebSearch(e.target.checked)} />
               <Globe2 size={17} /> Open a web search for this question
             </label>
-            <span>Live results are not fetched inside the app. Use your browser to verify current information.</span>
+            <span>When you send your question, a separate browser search opens. Results are not imported into this chat; paste anything useful back here.</span>
           </div>
           <div className="chatlayout">
             <aside>
@@ -1238,7 +1231,7 @@ function App() {
                 'Convert weights, volumes and temperatures',
                 'Suggest swaps and budget alternatives',
                 'Explain techniques step by step',
-                'Answer general questions too',
+                'Give practical cooking guidance with clear limitations',
               ].map(x => (
                 <p className="cap">✓　{x}</p>
               ))}
