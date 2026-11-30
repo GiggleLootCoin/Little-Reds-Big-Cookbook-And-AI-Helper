@@ -26,3 +26,23 @@ test('suggests ingredient-led dishes from supplied ingredients', () => {
 test('does not pretend to search the web', () => {
   assert.match(answerOffline([{role:'user',content:'What is the latest news?'}], true), /Live web searching is therefore unavailable/);
 });
+
+import { scaledIngredient } from '../src/recipe-utils.js';
+
+test('scales whole-number recipe quantities', () => {
+  assert.equal(scaledIngredient('200 g flour', 4, 2), '100 g flour');
+});
+
+test('scales mixed-number and simple fractional quantities', () => {
+  assert.equal(scaledIngredient('1 1/2 cups milk', 4, 2), '0.75 cups milk');
+  assert.equal(scaledIngredient('1/2 tsp salt', 4, 8), '1 tsp salt');
+});
+
+test('scales Unicode fraction quantities', () => {
+  assert.equal(scaledIngredient('½ tsp turmeric', 4, 8), '1 tsp turmeric');
+});
+
+test('leaves unquantified ingredients and invalid serving counts unchanged', () => {
+  assert.equal(scaledIngredient('Salt to taste', 4, 8), 'Salt to taste');
+  assert.equal(scaledIngredient('200 g flour', 0, 8), '200 g flour');
+});
