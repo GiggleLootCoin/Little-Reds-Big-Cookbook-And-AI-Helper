@@ -11,7 +11,7 @@ async function requestJson(url: string, options: RequestInit = {}) {
   const response = await fetch(url, { ...options, headers: {
     'Content-Type': 'application/json',
     'Client-Agent': AGENT,
-    ...(options.headers || {}),
+    ...((options.headers || {}) as Record<string, string>),
   }});
   const body = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(body?.message || body?.error?.message || `AI service returned HTTP ${response.status}.`);
