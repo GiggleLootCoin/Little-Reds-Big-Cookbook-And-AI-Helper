@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { api, image as imageTools } from './platform';
 import {
   ChefHat,
@@ -598,7 +598,7 @@ function safeFileName(value: string) {
 }
 function loadLocal(key: string, fallback: any) { try { const value = JSON.parse(localStorage.getItem(key) || 'null'); return value ?? fallback; } catch { return fallback; } }
 function App() {
-  const [language, setLanguage] = useState(() => localStorage.getItem('red-cookbook-language') || 'auto'),
+  const [language, setLanguage] = useState(() => { try { return localStorage.getItem('red-cookbook-language') || 'auto'; } catch { return 'auto'; } }),
     [page, setPage] = useState('home'),
     [gallery, setGallery] = useState<GalleryImage[]>([]),
     [galleryReady, setGalleryReady] = useState(false),
@@ -611,7 +611,7 @@ function App() {
     [input, setInput] = useState(''),
     [busy, setBusy] = useState(false),
     [voice, setVoice] = useState(true),
-    [voiceChoice, setVoiceChoice] = useState(() => localStorage.getItem('red-cookbook-voice') || ''),
+    [voiceChoice, setVoiceChoice] = useState(() => { try { return localStorage.getItem('red-cookbook-voice') || ''; } catch { return ''; } }),
     [availableVoices, setAvailableVoices] = useState<SpeechSynthesisVoice[]>([]),
     [handsFree, setHandsFree] = useState(false),
     [listening, setListening] = useState(false),
