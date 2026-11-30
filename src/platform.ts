@@ -1,39 +1,19 @@
 type ApiResult = { data: any };
 
-const endpoint = (import.meta as any).env.VITE_APPWRITE_ENDPOINT?.replace(/\/$/, '');
-const projectId = (import.meta as any).env.VITE_APPWRITE_PROJECT_ID;
-const functionId = (import.meta as any).env.VITE_APPWRITE_FUNCTION_ID || 'cookbook-ai';
+const functionUrl = (import.meta as any).env.VITE_APPWRITE_FUNCTION_URL?.replace(/\/$/, '');
 
 async function postJson(path: string, payload: any): Promise<ApiResult> {
-  if (!endpoint || !projectId) {
+  if (!functionUrl) {
     throw new Error('The cookbook AI connection is not configured yet. The site owner must finish the Appwrite setup.');
   }
-  const response = await fetch(`${endpoint}/functions/${functionId}/executions`, {
+  const response = await fetch(functionUrl, {
     method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'X-Appwrite-Project': projectId,
-      'X-Appwrite-Response-Format': '1.0.0',
-    },
-    body: JSON.stringify({
-      body: JSON.stringify({ route: path, payload }),
-      async: false,
-      method: 'POST',
-      path: '/',
-      headers: { 'Content-Type': 'application/json' },
-    }),
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ route: path, payload }),
   });
-  const execution = await response.json().catch(() => ({}));
-  if (!response.ok) {
-    throw new Error(execution?.message || 'The AI service could not be reached. Please try again.');
-  }
-  let result: any = {};
-  try { result = JSON.parse(execution.responseBody || '{}'); }
-  catch { throw new Error('The AI service returned an unreadable response.'); }
-  if ((execution.responseStatusCode || 200) >= 400) {
-    throw new Error(result?.error || 'The AI service could not complete that request.');
-  }
-  return { data: result };
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data?.error || 'The AI service could not complete that request. Please try again.');
+  return { data };
 }
 
 export const api = {
