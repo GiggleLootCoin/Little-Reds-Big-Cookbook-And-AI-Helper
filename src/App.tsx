@@ -704,7 +704,6 @@ function App() {
   }, [ingredients]);
   async function ask(text = input) {
     if (!text.trim() || busy) return;
-    if (webSearch) { window.open('https://www.google.com/search?q=' + encodeURIComponent(text.trim()), '_blank', 'noopener,noreferrer'); }
     if (webSearch) window.open('https://www.google.com/search?q=' + encodeURIComponent(text.trim()), '_blank', 'noopener,noreferrer');
     const msgs = [...chat, { role: 'user', content: text }];
     setChat(msgs);
