@@ -1,5 +1,20 @@
 import { answerOffline } from './offline-assistant';
 
+async function loadImageElement(file: File): Promise<HTMLImageElement> {
+  const url = URL.createObjectURL(file);
+  try {
+    return await new Promise((resolve, reject) => {
+      const image = new Image();
+      image.onload = () => resolve(image);
+      image.onerror = () => reject(new Error('This browser could not open the selected photo.'));
+      image.src = url;
+    });
+  } finally {
+    // Keep the URL alive until the image has loaded; the caller draws it immediately.
+    window.setTimeout(() => URL.revokeObjectURL(url), 0);
+  }
+}
+
 const HORDE_CHAT = 'https://oai.aihorde.net/v1';
 const HORDE_API = 'https://aihorde.net/api';
 const ANON_KEY = '0000000000';
@@ -123,15 +138,36 @@ export const image = {
     const max = options.maxDimension || 1280;
     const maxPixels = options.maxPixels || 2000000;
     const quality = options.quality || 0.8;
-    const bitmap = await createImageBitmap(file);
-    const scale = Math.min(1, max / Math.max(bitmap.width, bitmap.height), Math.sqrt(maxPixels / (bitmap.width * bitmap.height)));
+    let source: CanvasImageSource;
+    let sourceWidth = 0;
+    let sourceHeight = 0;
+    let releaseSource = () => {};
+    if (typeof createImageBitmap === 'function') {
+      try {
+        const bitmap = await createImageBitmap(file);
+        source = bitmap;
+        sourceWidth = bitmap.width;
+        sourceHeight = bitmap.height;
+        releaseSource = () => bitmap.close();
+      } catch {
+        source = await loadImageElement(file);
+        sourceWidth = (source as HTMLImageElement).naturalWidth;
+        sourceHeight = (source as HTMLImageElement).naturalHeight;
+      }
+    } else {
+      source = await loadImageElement(file);
+      sourceWidth = (source as HTMLImageElement).naturalWidth;
+      sourceHeight = (source as HTMLImageElement).naturalHeight;
+    }
+    if (!sourceWidth || !sourceHeight) { releaseSource(); throw new Error('The selected photo could not be decoded.'); }
+    const scale = Math.min(1, max / Math.max(sourceWidth, sourceHeight), Math.sqrt(maxPixels / (sourceWidth * sourceHeight)));
     const canvas = document.createElement('canvas');
-    canvas.width = Math.round(bitmap.width * scale);
-    canvas.height = Math.round(bitmap.height * scale);
+    canvas.width = Math.max(1, Math.round(sourceWidth * scale));
+    canvas.height = Math.max(1, Math.round(sourceHeight * scale));
     const ctx = canvas.getContext('2d');
-    if (!ctx) throw new Error('This browser cannot prepare the photo.');
-    ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-    bitmap.close();
+    if (!ctx) { releaseSource(); throw new Error('This browser cannot prepare the photo.'); }
+    ctx.drawImage(source, 0, 0, canvas.width, canvas.height);
+    releaseSource();
     const blob: Blob = await new Promise((resolve, reject) =>
       canvas.toBlob(result => result ? resolve(result) : reject(new Error('Could not resize photo.')), 'image/jpeg', quality)
     );
