@@ -747,7 +747,7 @@ function App() {
         {
           role: 'assistant',
           content:
-            e?.response?.data?.error || e?.message || 'The offline helper could not complete that response.',
+            e?.response?.data?.error || e?.message || 'The companion could not complete that response.',
         },
       ]);
     } finally {
@@ -1055,7 +1055,7 @@ function App() {
               </p>
             </div>
             <button className="redbtn" onClick={() => setPage('assistant')}>
-              OPEN KITCHEN HELPER →
+              OPEN AI COMPANION →
             </button>
           </section>
         </main>
@@ -1173,7 +1173,7 @@ function App() {
                 </article>
               ))}
             </div>
-          ) : <div className="gallery-empty"><Images size={48}/><h2>Your gallery is ready.</h2><p>This gallery is stored on your device. Image generation is not included in this no-API edition.</p><button className="redbtn" onClick={() => setPage('assistant')}><WandSparkles size={16}/> OPEN KITCHEN HELPER</button></div>}
+          ) : <div className="gallery-empty"><Images size={48}/><h2>Your gallery is ready.</h2><p>This gallery is stored on your device. Images created by the companion appear here.</p><button className="redbtn" onClick={() => setPage('assistant')}><WandSparkles size={16}/> OPEN KITCHEN HELPER</button></div>}
         </main>
       ) : (
         <main className="content chatpage">
