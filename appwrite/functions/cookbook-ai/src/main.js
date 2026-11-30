@@ -59,17 +59,32 @@ async function callGemini(payload) {
   return data;
 }
 
+function responseJson(data, status, origin) {
+  const allowed = process.env.ALLOWED_ORIGIN || '';
+  const headers = { 'Content-Type': 'application/json; charset=utf-8', 'Vary': 'Origin' };
+  if (origin && allowed && origin === allowed) headers['Access-Control-Allow-Origin'] = allowed;
+  headers['Access-Control-Allow-Methods'] = 'POST, OPTIONS';
+  headers['Access-Control-Allow-Headers'] = 'Content-Type';
+  headers['Access-Control-Max-Age'] = '86400';
+  return new Response(JSON.stringify(data), { status, headers });
+}
+
 export default async ({ req, res, log, error: logError }) => {
+  const origin = req.headers?.origin || req.headers?.Origin || '';
+  if (req.method === 'OPTIONS') return responseJson({}, 204, origin);
+  if (process.env.ALLOWED_ORIGIN && origin !== process.env.ALLOWED_ORIGIN) {
+    return responseJson({ error: 'Origin not allowed.' }, 403, origin);
+  }
   try {
     const input = req.bodyJson || (typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {}));
     const route = input.route;
     const payload = input.payload || {};
     if (route === '/api/health') {
-      return res.json({ ok: true, service: "Little Red's Big Cookbook", aiConfigured: Boolean(process.env.GEMINI_API_KEY) });
+      return responseJson({ ok: true, service: "Little Red's Big Cookbook", aiConfigured: Boolean(process.env.GEMINI_API_KEY) }, 200, origin);
     }
     if (route === '/api/ask') {
       const geminiPayload = buildPayload(payload.messages, Boolean(payload.webSearch), payload.language || 'auto');
-      return res.json({ answer: extractAnswer(await callGemini(geminiPayload)) });
+      return responseJson({ answer: extractAnswer(await callGemini(geminiPayload)) }, 200, origin);
     }
     if (route === '/api/ask-image') {
       const { image, mimeType } = validateImage(payload.image, payload.mimeType || 'image/jpeg');
@@ -79,12 +94,12 @@ export default async ({ req, res, log, error: logError }) => {
       return res.json({ answer: extractAnswer(await callGemini(geminiPayload)) });
     }
     if (route === '/api/generate-image') {
-      return res.json({ error: 'Image generation is not enabled on this free AI connection. Photo analysis and the AI companion are available separately.' }, 501);
+      return responseJson({ error: 'Image generation is not enabled on this free AI connection. Photo analysis and the AI companion are available separately.' }, 501, origin);
     }
-    return res.json({ error: 'Unknown cookbook AI request.' }, 404);
+    return responseJson({ error: 'Unknown cookbook AI request.' }, 404, origin);
   } catch (e) {
     if (logError) logError(e?.message || String(e));
     const status = e?.status || 400;
-    return res.json({ error: e?.message || 'The AI could not complete that request.' }, status);
+    return responseJson({ error: e?.message || 'The AI could not complete that request.' }, status, origin);
   }
 };
