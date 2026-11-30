@@ -1,0 +1,18 @@
+name: Build and test cookbook
+on:
+  push:
+    branches: [appwrite-migration]
+  pull_request:
+    branches: [appwrite-migration]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm install
+      - run: npm run build
+      - run: npm test
