@@ -590,9 +590,21 @@ function downloadTextFile(filename: string, text: string) {
 function safeFileName(value: string) {
   return value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0,60) || 'cookbook-download';
 }
-function loadLocal(key: string, fallback: any) { try { const value = JSON.parse(localStorage.getItem(key) || 'null'); return value ?? fallback; } catch { return fallback; } }
+function loadLocal(key: string, fallback: any) {
+  try {
+    const value = JSON.parse(localStorage.getItem(key) || 'null');
+    if (Array.isArray(fallback)) {
+      if (!Array.isArray(value)) return fallback;
+      if (key === 'red-cookbook-saved') return value.filter(item => typeof item === 'string').slice(0, 500);
+      if (key === 'red-cookbook-chat') return value.filter(item => item && (item.role === 'user' || item.role === 'assistant') && typeof item.content === 'string').slice(-60);
+    }
+    return value ?? fallback;
+  } catch { return fallback; }
+}
 function App() {
-  const [language, setLanguage] = useState(() => { try { return localStorage.getItem('red-cookbook-language') || 'auto'; } catch { return 'auto'; } }),
+  const [installPrompt, setInstallPrompt] = useState<any>(null),
+    [installed, setInstalled] = useState(false),
+    [language, setLanguage] = useState(() => { try { return localStorage.getItem('red-cookbook-language') || 'auto'; } catch { return 'auto'; } }),
     [page, setPage] = useState('home'),
     [gallery, setGallery] = useState<GalleryImage[]>([]),
     [galleryReady, setGalleryReady] = useState(false),
@@ -626,7 +638,25 @@ function App() {
       },
     ]));
   useEffect(() => { try { localStorage.setItem('red-cookbook-saved', JSON.stringify(saved)); } catch {} }, [saved]);
-  useEffect(() => { try { localStorage.setItem('red-cookbook-chat', JSON.stringify(chat.slice(-60))); } catch {} }, [chat]);
+  useEffect(() => {
+    const compact = chat.slice(-60).map(({ image, ...message }) => ({
+      ...message,
+      ...(typeof image === 'string' && !image.startsWith('data:') ? { image } : {}),
+    }));
+    try { localStorage.setItem('red-cookbook-chat', JSON.stringify(compact)); } catch {}
+  }, [chat]);
+  useEffect(() => {
+    const captureInstall = (event: Event) => { event.preventDefault(); setInstallPrompt(event); };
+    const markInstalled = () => { setInstalled(true); setInstallPrompt(null); };
+    window.addEventListener('beforeinstallprompt', captureInstall);
+    window.addEventListener('appinstalled', markInstalled);
+    return () => {
+      window.removeEventListener('beforeinstallprompt', captureInstall);
+      window.removeEventListener('appinstalled', markInstalled);
+    };
+  }, []);
+  const messagesRef = useRef<HTMLDivElement>(null);
+  useEffect(() => { if (messagesRef.current) messagesRef.current.scrollTop = messagesRef.current.scrollHeight; }, [chat, busy]);
   useEffect(() => {
     readGalleryImages().then(setGallery).catch(() => setGallery([])).finally(() => setGalleryReady(true));
     const loadVoices = () => setAvailableVoices('speechSynthesis' in window ? speechSynthesis.getVoices() : []);
@@ -637,6 +667,9 @@ function App() {
   useEffect(() => { try { localStorage.setItem('red-cookbook-voice', voiceChoice); } catch {} }, [voiceChoice]);
   useEffect(() => { try { localStorage.setItem('red-cookbook-language', language); } catch {} }, [language]);
   const recognitionRef = useRef<any>(null);
+  const handsFreeRef = useRef(false);
+  useEffect(() => { handsFreeRef.current = handsFree; }, [handsFree]);
+  useEffect(() => { if (cameraPreview) return () => URL.revokeObjectURL(cameraPreview); }, [cameraPreview]);
   useEffect(() => () => { try { recognitionRef.current?.stop(); } catch {} if ('speechSynthesis' in window) speechSynthesis.cancel(); }, []);
   function startHandsFreeListening(force = false) {
     if (!handsFree && !force) return;
@@ -646,9 +679,9 @@ function App() {
     const rec = new SR(); recognitionRef.current = rec; rec.lang = speechLocale; rec.continuous = false; rec.interimResults = false;
     rec.onstart = () => setListening(true);
     rec.onresult = (event: any) => { const transcript = Array.from(event.results as any).filter((result: any) => result.isFinal).map((result: any) => result[0]?.transcript || '').join(' ').trim(); if (transcript) { setListening(false); try { rec.stop(); } catch {} ask(transcript); } };
-    rec.onerror = () => { setListening(false); if (recognitionRef.current === rec) recognitionRef.current = null; };
+    rec.onerror = () => { setListening(false); setHandsFree(false); if (recognitionRef.current === rec) recognitionRef.current = null; };
     rec.onend = () => { setListening(false); if (recognitionRef.current === rec) recognitionRef.current = null; };
-    try { rec.start(); } catch { setListening(false); }
+    try { rec.start(); } catch { setListening(false); setHandsFree(false); }
   }
   function stopHandsFree() { setHandsFree(false); setListening(false); try { recognitionRef.current?.stop(); } catch {} recognitionRef.current = null; if ('speechSynthesis' in window) speechSynthesis.cancel(); }
   const es = language === 'es' || (language === 'auto' && (navigator.language || '').toLowerCase().startsWith('es'));
@@ -665,8 +698,8 @@ function App() {
     utterance.lang = speechLocale;
     utterance.voice = selected || preferred || preferredLanguageVoice || availableVoices[0] || null;
     utterance.lang = utterance.voice?.lang || (es ? 'es-ES' : 'en-GB');
-    utterance.onend = () => { if (handsFree) window.setTimeout(() => startHandsFreeListening(), 450); };
-    utterance.onerror = () => { if (handsFree) window.setTimeout(() => startHandsFreeListening(), 700); };
+    utterance.onend = () => { if (handsFreeRef.current) window.setTimeout(() => startHandsFreeListening(), 450); };
+    utterance.onerror = () => { if (handsFreeRef.current) window.setTimeout(() => startHandsFreeListening(), 700); };
     speechSynthesis.speak(utterance);
   }
   const filtered = useMemo(
@@ -746,7 +779,7 @@ function App() {
     } finally {
       setBusy(false);
       setImageBusy(false);
-      if (handsFree && !voice) window.setTimeout(() => startHandsFreeListening(), 650);
+      if (handsFreeRef.current && (!voice || !('speechSynthesis' in window))) window.setTimeout(() => startHandsFreeListening(), 650);
     }
   }
   function chooseCameraPhoto(event: React.ChangeEvent<HTMLInputElement>) {
@@ -882,15 +915,8 @@ function App() {
             </button>
           ))}
         </nav>
-        <button
-          className="install"
-          onClick={() =>
-            alert(
-              'Open your browser menu and choose Install app or Add to Home screen.'
-            )
-          }
-        >
-          <Download size={15} /> INSTALL
+        <button className="install" onClick={installApp} disabled={installed}>
+          <Download size={15} /> {installed ? 'INSTALLED' : 'INSTALL'}
         </button>
       </header>
       {active ? (
@@ -1253,7 +1279,7 @@ function App() {
                 <div><b>● Kitchen Companion</b><span>Ask in your own words</span></div>
                 <button className="chat-download" onClick={downloadConversation}><FileDown size={15}/> DOWNLOAD CHAT</button>
               </div>
-              <div className="messages">
+              <div className="messages" ref={messagesRef} aria-live="polite">
                 {chat.map((m, index) => (
                   <div className={'msg ' + m.role} key={index}>{m.content}{m.image && <div className="chat-generated-image"><img src={m.image} alt="Image generated by Red’s Kitchen Companion" style={{display:'block',width:'100%',maxWidth:520,height:'auto',borderRadius:14,marginTop:12}}/><a className="image-download" href={m.image} download="little-red-generated-image.png"><Download size={15}/> DOWNLOAD IMAGE</a></div>}{m.role === 'assistant' && <button className="answer-download" onClick={() => downloadTextFile('red-kitchen-answer.txt', m.content)}><Download size={13}/> DOWNLOAD ANSWER</button>}</div>
                 ))}
