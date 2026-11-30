@@ -702,7 +702,7 @@ function App() {
       }
       const languageInstruction = es ? 'Responde siempre en español claro y natural. Mantén nombres propios y unidades correctamente. Si el usuario pide otro idioma, cambia a ese idioma.' : 'Reply in clear, natural English. If the user asks for another language, switch to that language.';
       const bilingualMessages = [{ role: 'system', content: languageInstruction }, ...msgs.slice(-12)];
-      const r = await api.post('/api/ask', { messages: bilingualMessages, webSearch });
+      const r = await api.post('/api/ask', { messages: bilingualMessages, webSearch, language });
       const answer =
         r.data?.answer ||
         'I could not get a response just now. Please try again.';
@@ -739,7 +739,7 @@ function App() {
     setCameraBusy(true);
     try {
       const prepared = await imageTools.resizeIfNeeded(cameraFile, { maxDimension:1600, maxPixels:2000000, quality:0.82, mimeType:'image/jpeg' });
-      const r = await api.post('/api/ask-image', { image:prepared.data, mimeType:prepared.mimeType, question:cameraQuestion.trim() || 'Identify what is visible and suggest practical next steps.' });
+      const r = await api.post('/api/ask-image', { image:prepared.data, mimeType:prepared.mimeType, question:cameraQuestion.trim() || 'Identify what is visible and suggest practical next steps.', language });
       const answer = r.data?.answer || r.data?.error || 'I could not analyse that photo.';
       setChat(m => [...m, {role:'user',content:'📷 Photo shared: '+cameraQuestion},{role:'assistant',content:answer}]);
       setPage('assistant'); clearCameraPhoto();
