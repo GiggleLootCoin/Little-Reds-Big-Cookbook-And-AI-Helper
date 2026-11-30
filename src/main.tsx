@@ -1,12 +1,44 @@
-import {StrictMode} from 'react';
-import {createRoot} from 'react-dom/client';
+import { Component, StrictMode } from 'react';
+import type { ErrorInfo, ReactNode } from 'react';
+import { createRoot } from 'react-dom/client';
 import App from './App';
 import './index.css';
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode><App/></StrictMode>
-);
+class StartupErrorBoundary extends Component<{ children: ReactNode }, { error: Error | null }> {
+  state = { error: null as Error | null };
 
+  static getDerivedStateFromError(error: Error) {
+    return { error };
+  }
+
+  componentDidCatch(error: Error, info: ErrorInfo) {
+    console.error('Cookbook startup/render error:', error, info.componentStack);
+  }
+
+  render() {
+    if (this.state.error) {
+      return (
+        <main style={{ minHeight: '100vh', padding: '32px 22px', background: '#110b0e', color: '#f8eee8', fontFamily: 'Arial, sans-serif' }}>
+          <div style={{ maxWidth: 620, margin: '8vh auto', padding: 24, border: '1px solid #8b3b4d', borderRadius: 16, background: '#1b1216' }}>
+            <p style={{ color: '#f19ba1', letterSpacing: 2, fontSize: 12 }}>LITTLE RED’S BIG COOKBOOK</p>
+            <h1 style={{ fontSize: 27 }}>The app hit a startup error</h1>
+            <p style={{ lineHeight: 1.6 }}>The page has caught the problem instead of showing a blank screen. Please send this error message so it can be fixed:</p>
+            <pre style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', padding: 14, borderRadius: 8, background: '#100b0e', color: '#ffd0d3', fontSize: 12 }}>{this.state.error.message}</pre>
+            <button onClick={() => window.location.reload()} style={{ border: 0, borderRadius: 8, padding: '12px 18px', background: '#b43149', color: '#fff', fontWeight: 700 }}>Reload app</button>
+          </div>
+        </main>
+      );
+    }
+    return this.props.children;
+  }
+}
+
+const root = document.getElementById('root');
+if (root) {
+  createRoot(root).render(
+    <StrictMode><StartupErrorBoundary><App /></StartupErrorBoundary></StrictMode>
+  );
+}
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./service-worker.js').catch(() => {
