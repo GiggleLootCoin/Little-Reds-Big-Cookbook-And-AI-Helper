@@ -503,10 +503,38 @@ const data = [
     tags: ['chickpeas', 'carrot', 'courgette', 'tomato'],
   },
 ];
+const kitchenHacks = [
+  ['Keep herbs fresh', 'Trim the stems, stand soft herbs in a glass with a little water, cover loosely and refrigerate. Change the water regularly.'],
+  ['Rescue stale bread', 'Sprinkle lightly with water and warm in a 180°C oven for 5–8 minutes. Best eaten straight away.'],
+  ['Stop pasta sticking', 'Use plenty of boiling water, stir during the first minute and cook until just tender. A little oil is not a substitute for stirring.'],
+  ['Make onions easier to slice', 'Chill them for 10–15 minutes first and use a sharp knife. A fan or good ventilation can help with fumes.'],
+  ['Get more lemon juice', 'Roll a room-temperature lemon firmly under your palm before cutting and squeezing.'],
+  ['Keep avocado from browning', 'Press food-safe wrap directly against the cut surface or store in an airtight container in the fridge. Use promptly.'],
+  ['Crisp roast potatoes', 'Parboil, drain, let steam escape, rough up the edges, then roast in preheated hot fat with space around each piece.'],
+  ['Thicken a sauce', 'Mix a little cornflour with cold water to make a smooth slurry, then whisk gradually into a simmering sauce.'],
+  ['Fix an oversalted soup', 'Dilute with unsalted stock or water, then add more vegetables, beans or grains. A potato does not magically absorb salt.'],
+  ['Keep salad leaves crisp', 'Wash, dry thoroughly and store in a container with a clean dry towel to absorb excess moisture.'],
+  ['Freeze leftover tomato paste', 'Spoon tablespoon portions onto a lined tray, freeze, then transfer to a labelled freezer container.'],
+  ['Use up ripe bananas', 'Peel and freeze in portions for smoothies, baking or porridge.'],
+  ['Stop cheese drying out', 'Wrap it well, keep it refrigerated and store away from strong-smelling foods. Follow the pack guidance.'],
+  ['Make rice fluffy', 'Rinse if the variety benefits from it, measure liquid carefully, keep the lid on while cooking and rest before fluffing.'],
+  ['Peel garlic quickly', 'Separate the cloves and press each gently with the flat side of a knife before removing the skin.'],
+  ['Avoid watery mushrooms', 'Cook in a hot pan in batches so moisture can evaporate instead of steaming them.'],
+  ['Save pasta water', 'Before draining, reserve a mug of starchy cooking water to loosen and help bind a pasta sauce.'],
+  ['Keep brown sugar soft', 'Store airtight. If it hardens, place a small piece of fresh bread in the sealed container briefly, then remove it.'],
+  ['Make buttermilk in a pinch', 'For many baking recipes, add 1 tablespoon lemon juice or vinegar to 240 ml milk and leave for 5–10 minutes. Results vary by recipe.'],
+  ['Cool food safely', 'Divide large batches into shallow containers and refrigerate promptly; do not leave cooked food sitting out for hours.'],
+  ['Reheat leftovers safely', 'Reheat until steaming hot throughout, stirring where needed. Only reheat once and follow local food-safety guidance.'],
+  ['Stop herbs burning in a pan', 'Add delicate fresh herbs near the end; add woody herbs earlier so they have time to release flavour.'],
+  ['Balance a sharp tomato sauce', 'Simmer longer to mellow it, or add a small amount of sweetness or fat gradually and taste as you go.'],
+  ['Make better scrambled eggs', 'Use gentle heat, stir slowly and remove the pan while the eggs are still slightly glossy; residual heat finishes them.'],
+  ['Measure sticky ingredients', 'Lightly oil the measuring spoon for syrup or honey so it slides out more easily.'],
+];
+
 const nav = [
   ['home', 'Home'],
   ['discover', 'Discover'],
-  ['ingredients', 'Ingredients'],
+  ['ingredients', 'Ingredients'],\n  ['hacks', 'Kitchen Hacks'],
   ['assistant', 'AI Companion'],
   ['gallery', 'Gallery'],
   ['saved', 'Saved'],
@@ -857,7 +885,7 @@ function App() {
                 setActive(null);
               }}
             >
-              {language === 'es' ? ({ home: 'Inicio', discover: 'Descubrir', ingredients: 'Ingredientes', assistant: 'Asistente IA', gallery: 'Galería', saved: 'Guardadas' } as any)[n[0]] : n[1]}
+              {language === 'es' ? ({ home: 'Inicio', discover: 'Descubrir', ingredients: 'Ingredientes', assistant: 'Asistente IA', gallery: 'Galería', saved: 'Guardadas', hacks: 'Trucos de cocina' } as any)[n[0]] : n[1]}
             </button>
           ))}
         </nav>
@@ -1066,6 +1094,21 @@ function App() {
             </select>
           </div>
           <div className="grid">{filtered.map(card)}</div>
+        </main>
+      ) : page === 'hacks' ? (
+        <main className="content">
+          <small>RED'S LITTLE KITCHEN SHORTCUTS</small>
+          <h1>25 kitchen hacks.</h1>
+          <p>Simple, useful tricks for less waste, easier prep and better results. Food safety always comes first.</p>
+          <div className="grid">
+            {kitchenHacks.map(([title, detail], index) => (
+              <article className="card" key={title} style={{ padding: 20 }}>
+                <small>HACK {String(index + 1).padStart(2, '0')}</small>
+                <h3>{title}</h3>
+                <p>{detail}</p>
+              </article>
+            ))}
+          </div>
         </main>
       ) : page === 'ingredients' ? (
         <main className="content">
