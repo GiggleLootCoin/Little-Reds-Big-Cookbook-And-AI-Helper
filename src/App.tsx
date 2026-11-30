@@ -569,7 +569,8 @@ function safeFileName(value: string) {
 }
 function loadLocal(key: string, fallback: any) { try { const value = JSON.parse(localStorage.getItem(key) || 'null'); return value ?? fallback; } catch { return fallback; } }
 function App() {
-  const [page, setPage] = useState('home'),
+  const [language, setLanguage] = useState(() => localStorage.getItem('red-cookbook-language') || 'en'),
+    [page, setPage] = useState('home'),
     [gallery, setGallery] = useState<GalleryImage[]>([]),
     [galleryReady, setGalleryReady] = useState(false),
     [query, setQuery] = useState(''),
@@ -609,6 +610,9 @@ function App() {
     return () => { if ('speechSynthesis' in window) speechSynthesis.removeEventListener('voiceschanged', loadVoices); };
   }, []);
   useEffect(() => { try { localStorage.setItem('red-cookbook-voice', voiceChoice); } catch {} }, [voiceChoice]);
+  useEffect(() => { try { localStorage.setItem('red-cookbook-language', language); } catch {} }, [language]);
+  const es = language === 'es';
+  const tr = (en: string, spanish: string) => es ? spanish : en;
   function speakReply(text: string) {
     if (!voice || !('speechSynthesis' in window)) return;
     speechSynthesis.cancel();
@@ -616,7 +620,9 @@ function App() {
     const selected = availableVoices.find(v => v.name === voiceChoice);
     const preferred = availableVoices.find(v => /en[-_]GB/i.test(v.lang) && /female|woman|susan|serena|hazel|sonia|libby|kate/i.test(v.name));
     utterance.voice = selected || preferred || availableVoices.find(v => /en[-_]GB/i.test(v.lang)) || null;
-    utterance.lang = utterance.voice?.lang || 'en-GB';
+    const preferredLanguageVoice = availableVoices.find(v => es ? /^es[-_]/i.test(v.lang) : /en[-_]GB/i.test(v.lang));
+    utterance.voice = selected || preferred || preferredLanguageVoice || availableVoices[0] || null;
+    utterance.lang = utterance.voice?.lang || (es ? 'es-ES' : 'en-GB');
     speechSynthesis.speak(utterance);
   }
   const filtered = useMemo(
@@ -676,7 +682,9 @@ function App() {
         speakReply(imageReply);
         return;
       }
-      const r = await api.post('/api/ask', { messages: msgs.slice(-12), webSearch });
+      const languageInstruction = es ? 'Responde siempre en español claro y natural. Mantén nombres propios y unidades correctamente. Si el usuario pide otro idioma, cambia a ese idioma.' : 'Reply in clear, natural English. If the user asks for another language, switch to that language.';
+      const bilingualMessages = [{ role: 'system', content: languageInstruction }, ...msgs.slice(-12)];
+      const r = await api.post('/api/ask', { messages: bilingualMessages, webSearch });
       const answer =
         r.data?.answer ||
         'I could not get a response just now. Please try again.';
@@ -817,6 +825,7 @@ function App() {
           <b>LITTLE RED’S</b>
           <span>BIG COOKBOOK</span>
         </div>
+        <label className="language-switch" aria-label="Language / Idioma"><span>LANG / IDIOMA</span><select value={language} onChange={e => setLanguage(e.target.value)}><option value="en">English</option><option value="es">Español</option></select></label>
         <nav>
           {nav.map(n => (
             <button
@@ -826,7 +835,7 @@ function App() {
                 setActive(null);
               }}
             >
-              {n[1]}
+              {language === 'es' ? ({ home: 'Inicio', discover: 'Descubrir', ingredients: 'Ingredientes', assistant: 'Asistente IA', gallery: 'Galería', saved: 'Guardadas' } as any)[n[0]] : n[1]}
             </button>
           ))}
         </nav>
@@ -1003,8 +1012,8 @@ function App() {
       ) : page === 'discover' ? (
         <main className="content">
           <small>THE RECIPE COLLECTION</small>
-          <h1>Explore the cookbook.</h1>
-          <p>Browse dishes by country, craving or ingredient.</p>
+          <h1>{tr('Explore the cookbook.', 'Explora el recetario.')}</h1>
+          <p>{tr('Browse dishes by country, craving or ingredient.', 'Explora platos por país, antojo o ingrediente.')}</p>
           <div className="filters">
             <div>
               <Search />
@@ -1039,7 +1048,7 @@ function App() {
       ) : page === 'ingredients' ? (
         <main className="content">
           <small>THE CUPBOARD RESCUE</small>
-          <h1>What have you got?</h1>
+          <h1>{tr('What have you got?', '¿Qué ingredientes tienes?')}</h1>
           <p>
             Enter ingredients separated by commas. Find dishes that use them.
           </p>
@@ -1070,7 +1079,7 @@ function App() {
       ) : page === 'saved' ? (
         <main className="content">
           <small>YOUR PERSONAL COLLECTION</small>
-          <h1>Saved recipes.</h1>
+          <h1>{tr('Saved recipes.', 'Recetas guardadas.')}</h1>
           <div className="grid">
             {data.filter(r => saved.includes(r.id)).map(card)}
           </div>
@@ -1104,7 +1113,7 @@ function App() {
       ) : (
         <main className="content chatpage">
           <small>YOUR COOKING SIDEKICK</small>
-          <h1>Ask Red’s Kitchen AI.</h1>
+          <h1>{tr('Ask Red’s Kitchen AI.', 'Pregúntale a la IA de cocina de Red.')}</h1>
           <p>
             Cooking help, calculations, clever substitutions and everyday
             questions.
@@ -1187,7 +1196,7 @@ function App() {
                 />{' '}
                 Read replies aloud
               </label>
-              <label className="voice-choice-label">Choose a voice
+              <label className="voice-choice-label">{tr('Choose a voice', 'Elige una voz')}
                 <select value={voiceChoice} onChange={e => setVoiceChoice(e.target.value)} disabled={!availableVoices.length}>
                   <option value="">Automatic English voice</option>
                   {availableVoices.map(v => <option key={v.name + v.lang} value={v.name}>{v.name} · {v.lang}</option>)}
@@ -1227,7 +1236,7 @@ function App() {
                 <input
                   value={input}
                   onChange={e => setInput(e.target.value)}
-                  placeholder="Ask anything…"
+                  placeholder={tr('Ask anything…', 'Pregunta lo que quieras…')}
                 />
                 <button className="send" disabled={busy || !input.trim()}>
                   <Send size={18} />
@@ -1244,7 +1253,7 @@ function App() {
       <footer>
         <b>LITTLE RED’S BIG COOKBOOK WITH BUILT IN AI HELPER</b>
         <span>By LittleRedBigSmile</span>
-        <span>Good food. Big flavours. Your kitchen, your way.</span>
+        <span>{tr('Good food. Big flavours. Your kitchen, your way.', 'Buena comida. Grandes sabores. Tu cocina, a tu manera.')}</span>
       </footer>
     </div>
   );
