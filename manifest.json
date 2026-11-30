@@ -1,0 +1,11 @@
+{
+  "name": "Little Red’s Big Cookbook",
+  "short_name": "Red’s Cookbook",
+  "description": "An offline-first cookbook and practical kitchen helper by LittleRedBigSmile.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#10080b",
+  "theme_color": "#170b0f",
+  "orientation": "any"
+}
