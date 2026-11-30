@@ -1214,15 +1214,15 @@ function App() {
             {cameraPreview && <div className="camera-preview"><img src={cameraPreview} alt="Photo ready for AI analysis"/>
               <button type="button" className="camera-remove" onClick={clearCameraPhoto} aria-label="Remove photo"><X size={18}/></button></div>}
             <textarea className="camera-question" value={cameraQuestion} onChange={e=>setCameraQuestion(e.target.value)} placeholder="What would you like the AI to check?"/>
-            <button className="redbtn" type="button" disabled={!cameraFile || cameraBusy} onClick={analyseCameraPhoto}><Eye size={17}/> {cameraBusy?'ANALYSING PHOTO…':'SHOW THIS TO THE AI'}</button>
-            <p className="camera-note">Photos are sent to the AI service for analysis. Check food freshness, allergens and safety yourself where uncertain. This uses individual photos, not continuous live video.</p>
+            <button className="redbtn" type="button" disabled={!cameraFile || cameraBusy} onClick={analyseCameraPhoto}><Eye size={17}/> {cameraBusy?'ANALYSING PHOTO…':'PHOTO ANALYSIS NEEDS A MODEL'}</button>
+            <p className="camera-note">Your selected photo stays on this device. Photo understanding requires a vision model, which is not included in this no-API edition. Never rely on an image check for food safety or allergens.</p>
           </section>
           <div className="web-search-control">
             <label>
               <input type="checkbox" checked={webSearch} onChange={e => setWebSearch(e.target.checked)} />
-              <Globe2 size={17} /> Search the live web for this question
+              <Globe2 size={17} /> Open a web search for this question
             </label>
-            <span>Current questions can also trigger a search automatically.</span>
+            <span>Live results are not fetched inside the app. Use your browser to verify current information.</span>
           </div>
           <div className="chatlayout">
             <aside>
@@ -1230,7 +1230,7 @@ function App() {
                 <Sparkles />
               </div>
               <h3>Red’s Kitchen Companion</h3>
-              <p>Integrated AI assistant · metric-first</p>
+              <p>Offline kitchen helper · no API keys or cloud AI</p>
               <h4>Things I can help with</h4>
               {[
                 'Find dishes from your ingredients',
