@@ -32,7 +32,7 @@ export function answerOffline(messages, webSearch = false) {
     return 'For accurate scaling, open a recipe in the cookbook and change its servings control; the ingredient amounts update together. For a recipe from elsewhere, give me the original quantities and the number of servings you need, and I can calculate the multiplier.';
   }
   if (/what can i make|what should i cook|ingredients|in my fridge|using up/.test(q)) {
-    const groups: [RegExp,string][] = [
+    const groups = [
       [/egg|eggs/, 'eggs: omelette, shakshuka, fried rice or savoury pancakes'],
       [/potato|potatoes/, 'potatoes: wedges, mash, soup, hash or cottage pie'],
       [/tomato|tomatoes/, 'tomatoes: shakshuka, tomato pasta, curry base or soup'],
