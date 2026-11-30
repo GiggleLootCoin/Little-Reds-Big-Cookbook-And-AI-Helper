@@ -581,6 +581,8 @@ function App() {
     [input, setInput] = useState(''),
     [busy, setBusy] = useState(false),
     [voice, setVoice] = useState(true),
+    [voiceChoice, setVoiceChoice] = useState(() => localStorage.getItem('red-cookbook-voice') || ''),
+    [availableVoices, setAvailableVoices] = useState<SpeechSynthesisVoice[]>([]),
     [webSearch, setWebSearch] = useState(false),
     [imagePrompt, setImagePrompt] = useState(''),
     [generatedImage, setGeneratedImage] = useState(''),
@@ -601,7 +603,22 @@ function App() {
   useEffect(() => { try { localStorage.setItem('red-cookbook-chat', JSON.stringify(chat.slice(-60))); } catch {} }, [chat]);
   useEffect(() => {
     readGalleryImages().then(setGallery).catch(() => setGallery([])).finally(() => setGalleryReady(true));
+    const loadVoices = () => setAvailableVoices('speechSynthesis' in window ? speechSynthesis.getVoices() : []);
+    loadVoices();
+    if ('speechSynthesis' in window) speechSynthesis.addEventListener('voiceschanged', loadVoices);
+    return () => { if ('speechSynthesis' in window) speechSynthesis.removeEventListener('voiceschanged', loadVoices); };
   }, []);
+  useEffect(() => { try { localStorage.setItem('red-cookbook-voice', voiceChoice); } catch {} }, [voiceChoice]);
+  function speakReply(text: string) {
+    if (!voice || !('speechSynthesis' in window)) return;
+    speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    const selected = availableVoices.find(v => v.name === voiceChoice);
+    const preferred = availableVoices.find(v => /en[-_]GB/i.test(v.lang) && /female|woman|susan|serena|hazel|sonia|libby|kate/i.test(v.name));
+    utterance.voice = selected || preferred || availableVoices.find(v => /en[-_]GB/i.test(v.lang)) || null;
+    utterance.lang = utterance.voice?.lang || 'en-GB';
+    speechSynthesis.speak(utterance);
+  }
   const filtered = useMemo(
     () =>
       data.filter(
@@ -656,7 +673,7 @@ function App() {
         } catch (galleryError) { console.warn('Image generated but could not be saved to the local gallery.', galleryError); }
         const imageReply = 'Your image has been created. You can view it here, download it, or find it in My Gallery.';
         setChat(m => [...m, { role: 'assistant', content: imageReply, image: imageUrl }]);
-        if (voice && 'speechSynthesis' in window) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(imageReply); u.lang = 'en-GB'; speechSynthesis.speak(u); }
+        speakReply(imageReply);
         return;
       }
       const r = await api.post('/api/ask', { messages: msgs.slice(-12), webSearch });
@@ -664,12 +681,7 @@ function App() {
         r.data?.answer ||
         'I could not get a response just now. Please try again.';
       setChat(m => [...m, { role: 'assistant', content: answer }]);
-      if (voice && 'speechSynthesis' in window) {
-        speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(answer);
-        u.lang = 'en-GB';
-        speechSynthesis.speak(u);
-      }
+      speakReply(answer);
     } catch (e) {
       setChat(m => [
         ...m,
@@ -704,7 +716,7 @@ function App() {
       const answer = r.data?.answer || r.data?.error || 'I could not analyse that photo.';
       setChat(m => [...m, {role:'user',content:'📷 Photo shared: '+cameraQuestion},{role:'assistant',content:answer}]);
       setPage('assistant'); clearCameraPhoto();
-      if (voice && 'speechSynthesis' in window) { speechSynthesis.cancel(); const utterance=new SpeechSynthesisUtterance(answer); utterance.lang='en-GB'; speechSynthesis.speak(utterance); }
+      speakReply(answer);
     } catch(e) { alert(e?.response?.data?.error || e?.message || 'The photo could not be analysed. Please try again.'); }
     finally { setCameraBusy(false); }
   }
@@ -1175,6 +1187,13 @@ function App() {
                 />{' '}
                 Read replies aloud
               </label>
+              <label className="voice-choice-label">Choose a voice
+                <select value={voiceChoice} onChange={e => setVoiceChoice(e.target.value)} disabled={!availableVoices.length}>
+                  <option value="">Automatic English voice</option>
+                  {availableVoices.map(v => <option key={v.name + v.lang} value={v.name}>{v.name} · {v.lang}</option>)}
+                </select>
+              </label>
+              <p className="muted">Voice choices are supplied by your Android device or browser. Add more voices in Android text-to-speech settings.</p>
             </aside>
             <section className="chat">
               <div className="chathead">
