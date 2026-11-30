@@ -714,7 +714,7 @@ function App() {
         r =>
           (region === 'All' ||
             r.region.toLowerCase().includes(region.toLowerCase())) &&
-          (r.name + ' ' + r.region + ' ' + r.tags.join(' '))
+          (r.name + ' ' + r.region + ' ' + r.intro + ' ' + r.tags.join(' ') + ' ' + r.ingredients.join(' '))
             .toLowerCase()
             .includes(query.toLowerCase())
       ),
@@ -726,12 +726,13 @@ function App() {
       .split(/[, ]+/)
       .filter(x => x.length > 2);
     return data
-      .map(r => ({
-        ...r,
-        matched: r.tags.filter(t =>
-          words.some(w => t.includes(w) || w.includes(t))
-        ),
-      }))
+      .map(r => {
+        const searchable = [...r.tags, ...r.ingredients].join(' ').toLowerCase();
+        return {
+          ...r,
+          matched: words.filter(w => searchable.includes(w) || (w.endsWith('s') && searchable.includes(w.slice(0, -1)))),
+        };
+      })
       .filter(r => r.matched.length)
       .sort((a, b) => b.matched.length - a.matched.length);
   }, [ingredients]);
