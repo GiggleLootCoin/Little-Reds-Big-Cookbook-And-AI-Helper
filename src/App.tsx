@@ -567,6 +567,7 @@ function downloadTextFile(filename: string, text: string) {
 function safeFileName(value: string) {
   return value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0,60) || 'cookbook-download';
 }
+function loadLocal(key: string, fallback: any) { try { const value = JSON.parse(localStorage.getItem(key) || 'null'); return value ?? fallback; } catch { return fallback; } }
 function App() {
   const [page, setPage] = useState('home'),
     [gallery, setGallery] = useState<GalleryImage[]>([]),
@@ -576,7 +577,7 @@ function App() {
     [ingredients, setIngredients] = useState(''),
     [active, setActive] = useState<any>(null),
     [servings, setServings] = useState(4),
-    [saved, setSaved] = useState<string[]>([]),
+    [saved, setSaved] = useState<string[]>(loadLocal('red-cookbook-saved', [])),
     [input, setInput] = useState(''),
     [busy, setBusy] = useState(false),
     [voice, setVoice] = useState(true),
@@ -589,13 +590,13 @@ function App() {
     [cameraPreview, setCameraPreview] = useState(''),
     [cameraBusy, setCameraBusy] = useState(false),
     [cameraQuestion, setCameraQuestion] = useState('What ingredients and items can you identify? What can I make with them?'),
-    [chat, setChat] = useState<any[]>([
+    [chat, setChat] = useState<any[]>(loadLocal('red-cookbook-chat', [
       {
         role: 'assistant',
         content:
           'Hello! I’m Red’s Kitchen Companion. Tell me what ingredients you have, what you fancy, or ask me anything about cooking. I can calculate quantities, scale servings and explain techniques.',
       },
-    ]; });
+    ]));
   useEffect(() => { try { localStorage.setItem('red-cookbook-saved', JSON.stringify(saved)); } catch {} }, [saved]);
   useEffect(() => { try { localStorage.setItem('red-cookbook-chat', JSON.stringify(chat.slice(-60))); } catch {} }, [chat]);
   useEffect(() => {
