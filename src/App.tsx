@@ -1143,30 +1143,18 @@ function App() {
           <section className="image-studio">
             <div className="image-studio-heading">
               <div>
-                <small>AI IMAGE GENERATOR · GEMINI</small>
-                <h2>Create an original image.</h2>
-                <p>Describe what you want and generate a brand-new image. Food, artwork, scenes, designs or anything else.</p>
+                <small>IMAGE CREATION · FREE HOSTING</small>
+                <h2>Image generation is not connected yet.</h2>
+                <p>This version keeps photo analysis available, but does not pretend to generate images. A genuinely free image-generation service must be connected before this feature can be enabled.</p>
               </div>
               <ImagePlus size={30} />
             </div>
-            <form className="image-prompt" onSubmit={e => { e.preventDefault(); makeImage(); }}>
-              <input
-                value={imagePrompt}
-                onChange={e => setImagePrompt(e.target.value)}
-                placeholder="A beautiful Sunday roast on a rustic table…"
-                aria-label="Describe the image to generate"
-              />
-              <button className="redbtn" disabled={imageBusy || !imagePrompt.trim()}>
-                <WandSparkles size={17} /> {imageBusy ? 'CREATING…' : 'GENERATE IMAGE'}
-              </button>
-            </form>
-            {imageBusy && <p className="muted">Creating your image. This can take a little moment…</p>}
             {imageError && <p className="image-error" role="alert">{imageError}</p>}
             {generatedImage && (
               <div className="generated-image-wrap">
                 <img src={generatedImage} alt="AI-generated image" />
                 <div className="image-action-row"><a className="image-download" href={generatedImage} download="little-red-ai-image.png"><Download size={16}/> DOWNLOAD IMAGE</a><button className="image-download-button" onClick={() => setPage('gallery')}><Images size={16}/> OPEN MY GALLERY</button></div>
-                <p className="gallery-saved-note">✓ Automatically saved to My Gallery on this device</p>
+                <p className="gallery-saved-note">✓ Saved to My Gallery on this device</p>
               </div>
             )}
           </section>
