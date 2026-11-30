@@ -876,3 +876,5 @@ footer b {
 @media(max-width:650px){.gallery-title-row h1{font-size:43px}.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gallery-card-info{padding:9px}.gallery-actions{gap:6px}.gallery-actions a,.gallery-actions button{font-size:9px;padding:8px 7px}.detail-download-row{margin:14px 0 0}.chathead{align-items:flex-start}.chat-download{font-size:9px;padding:8px}.gallery-toolbar{font-size:11px}}
 @media(max-width:390px){.gallery-grid{grid-template-columns:1fr}.gallery-card>img{aspect-ratio:16/10}}
 
+
+.language-switch{display:flex;align-items:center;gap:7px;margin:0 12px;color:#d8bfc0;font-size:10px;font-weight:700;letter-spacing:.08em}.language-switch select{background:#21151a;color:#fff;border:1px solid #8b3b4d;border-radius:8px;padding:8px 10px;max-width:120px}.language-switch option{background:#21151a;color:#fff}@media(max-width:650px){.language-switch{margin:8px 0}.language-switch span{display:none}}
