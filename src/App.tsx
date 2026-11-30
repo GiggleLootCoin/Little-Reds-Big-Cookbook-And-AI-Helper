@@ -558,9 +558,13 @@ function openGalleryDb(): Promise<IDBDatabase> {
 async function readGalleryImages(): Promise<GalleryImage[]> {
   const db = await openGalleryDb();
   return new Promise((resolve, reject) => {
-    const request = db.transaction('images', 'readonly').objectStore('images').getAll();
+    const tx = db.transaction('images', 'readonly');
+    const request = tx.objectStore('images').getAll();
     request.onsuccess = () => resolve((request.result as GalleryImage[]).sort((a,b) => b.createdAt-a.createdAt));
-    request.onerror = () => reject(request.error);
+    request.onerror = () => reject(request.error || new Error('Could not read your image gallery.'));
+    tx.oncomplete = () => db.close();
+    tx.onerror = () => { db.close(); reject(tx.error || new Error('Could not read your image gallery.')); };
+    tx.onabort = () => { db.close(); reject(tx.error || new Error('The gallery read was interrupted.')); };
   });
 }
 async function writeGalleryImage(item: GalleryImage): Promise<void> {
@@ -568,8 +572,9 @@ async function writeGalleryImage(item: GalleryImage): Promise<void> {
   return new Promise((resolve, reject) => {
     const tx = db.transaction('images', 'readwrite');
     tx.objectStore('images').put(item);
-    tx.oncomplete = () => resolve();
-    tx.onerror = () => reject(tx.error || new Error('Could not save this image.'));
+    tx.oncomplete = () => { db.close(); resolve(); };
+    tx.onerror = () => { db.close(); reject(tx.error || new Error('Could not save this image.')); };
+    tx.onabort = () => { db.close(); reject(tx.error || new Error('The image save was interrupted.')); };
   });
 }
 async function eraseGalleryImage(id: string): Promise<void> {
@@ -577,8 +582,9 @@ async function eraseGalleryImage(id: string): Promise<void> {
   return new Promise((resolve, reject) => {
     const tx = db.transaction('images', 'readwrite');
     tx.objectStore('images').delete(id);
-    tx.oncomplete = () => resolve();
-    tx.onerror = () => reject(tx.error);
+    tx.oncomplete = () => { db.close(); resolve(); };
+    tx.onerror = () => { db.close(); reject(tx.error || new Error('Could not remove this image.')); };
+    tx.onabort = () => { db.close(); reject(tx.error || new Error('The image removal was interrupted.')); };
   });
 }
 function downloadTextFile(filename: string, text: string) {
