@@ -1,7 +1,7 @@
 name: Build and test cookbook
 on:
   push:
-    branches: [appwrite-migration]
+    branches: [supabase-github-pages]
   pull_request:
     branches: [appwrite-migration]
 jobs:
