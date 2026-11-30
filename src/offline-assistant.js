@@ -1,4 +1,4 @@
-export function answerOffline(messages: Message[], webSearch = false): string {
+export function answerOffline(messages, webSearch = false) {
   const question = String([...messages].reverse().find(m => m.role === 'user')?.content || '').trim();
   const q = question.toLowerCase();
   if (!question) return 'Tell me what you need help with.';
