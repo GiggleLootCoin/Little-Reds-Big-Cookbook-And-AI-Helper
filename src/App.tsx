@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { api, image as imageTools } from './platform';
+import { scaledIngredient } from './recipe-utils';
 import {
   ChefHat,
   Search,
@@ -540,14 +541,7 @@ const nav = [
   ['gallery', 'Gallery'],
   ['saved', 'Saved'],
 ];
-function scaledIngredient(line: string, baseServings: number, targetServings: number) {
-  const match = line.match(/^(\d+(?:\.\d+)?|\d+\/\d+)(\s+.*)$/);
-  if (!match || baseServings <= 0) return line;
-  const raw = match[1];
-  const amount = raw.includes('/') ? Number(raw.split('/')[0]) / Number(raw.split('/')[1]) : Number(raw);
-  const scaled = Math.round(amount * targetServings / baseServings * 100) / 100;
-  return String(scaled) + match[2];
-}
+
 type GalleryImage = { id: string; dataUrl: string; prompt: string; createdAt: number };
 const GALLERY_DB = 'little-red-big-cookbook-gallery';
 function openGalleryDb(): Promise<IDBDatabase> {
@@ -1196,7 +1190,7 @@ function App() {
               <div className="generated-image-wrap">
                 <img src={generatedImage} alt="AI-generated image" />
                 <div className="image-action-row"><a className="image-download" href={generatedImage} download="little-red-ai-image.png"><Download size={16}/> DOWNLOAD IMAGE</a><button className="image-download-button" onClick={() => setPage('gallery')}><Images size={16}/> OPEN MY GALLERY</button></div>
-                <p className="gallery-saved-note">✓ Saved to My Gallery on this device</p>
+                <p className="gallery-saved-note">Image ready · saving to your device gallery is best-effort</p>
               </div>
             )}
           </section>
