@@ -7,20 +7,31 @@ const AGENT = 'LittleRedsBigCookbook:1.0:LittleRedBigSmile';
 let modelCache: any[] | null = null;
 let modelCacheAt = 0;
 
-async function requestJson(url: string, options: RequestInit = {}) {
-  const response = await fetch(url, { ...options, headers: {
-    'Content-Type': 'application/json',
-    'Client-Agent': AGENT,
-    ...((options.headers || {}) as Record<string, string>),
-  }});
-  const body = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(body?.message || body?.error?.message || `AI service returned HTTP ${response.status}.`);
-  return body;
+async function requestJson(url: string, options: RequestInit & { timeoutMs?: number } = {}) {
+  const { timeoutMs = 45000, ...fetchOptions } = options;
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const response = await fetch(url, { ...fetchOptions, signal: fetchOptions.signal || controller.signal, headers: {
+      'Content-Type': 'application/json',
+      'Client-Agent': AGENT,
+      ...((fetchOptions.headers || {}) as Record<string, string>),
+    }});
+    const body = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(body?.message || body?.error?.message || body?.error || `AI service returned HTTP ${response.status}.`);
+    return body;
+  } catch (error: any) {
+    if (error?.name === 'AbortError') throw new Error('The community AI service took too long to respond. Please try again later.');
+    if (error instanceof TypeError) throw new Error('Could not connect to the community AI service. Check your internet connection and try again.');
+    throw error;
+  } finally {
+    window.clearTimeout(timer);
+  }
 }
 
 async function getModels() {
   if (modelCache && Date.now() - modelCacheAt < 60000) return modelCache;
-  const data = await requestJson(HORDE_CHAT + '/models', { headers: { Authorization: 'Bearer ' + ANON_KEY, 'X-Title': 'Little Red’s Big Cookbook' } });
+  const data = await requestJson(HORDE_CHAT + '/models', { timeoutMs: 20000, headers: { Authorization: 'Bearer ' + ANON_KEY, 'X-Title': 'Little Red’s Big Cookbook' } });
   modelCache = Array.isArray(data.data) ? data.data : [];
   modelCacheAt = Date.now();
   return modelCache;
@@ -30,15 +41,17 @@ function pickModel(models: any[], vision = false) {
   const eligible = models.filter(m => Number(m?.x_horde?.workers || 0) > 0 &&
     (!vision || (m?.architecture?.input_modalities || []).includes('image')));
   eligible.sort((a,b) => Number(b?.x_horde?.workers || 0) - Number(a?.x_horde?.workers || 0));
-  return eligible[0]?.id;
+  return eligible[0] || null;
 }
 
 async function chat(messages: any[], imageData?: string) {
   const models = await getModels();
-  const model = pickModel(models, Boolean(imageData));
-  if (!model) throw new Error(imageData
+  const modelCard = pickModel(models, Boolean(imageData));
+  if (!modelCard) throw new Error(imageData
     ? 'No online AI Horde model currently accepts photo inputs. Try again later.'
     : 'No text model is online on the community AI service right now. Try again shortly.');
+  const model = modelCard.id;
+  const supported = Array.isArray(modelCard.supported_parameters) ? modelCard.supported_parameters : [];
   const cleanMessages = messages.slice(-12).map((m: any) => ({
     role: ['system','user','assistant'].includes(m.role) ? m.role : 'user',
     content: m.role === 'user' && imageData && m === messages[messages.length - 1]
@@ -49,7 +62,13 @@ async function chat(messages: any[], imageData?: string) {
   const data = await requestJson(HORDE_CHAT + '/chat/completions', {
     method: 'POST',
     headers: { Authorization: 'Bearer ' + ANON_KEY, 'X-Title': 'Little Red’s Big Cookbook' },
-    body: JSON.stringify({ model, messages: cleanMessages, max_tokens: 600, temperature: 0.7, horde: { availability_mode: 'wait', context_fit: 'truncate_oldest' } }),
+    body: JSON.stringify({
+      model,
+      messages: cleanMessages,
+      ...(supported.includes('max_tokens') ? { max_tokens: Math.min(600, Math.max(16, Number(modelCard?.top_provider?.max_completion_tokens) || 600)) } : {}),
+      ...(supported.includes('temperature') ? { temperature: 0.7 } : {}),
+      horde: { availability_mode: 'wait', context_fit: 'truncate_oldest', include_reasoning: false },
+    }),
   });
   const content = data?.choices?.[0]?.message?.content;
   if (typeof content === 'string' && content.trim()) return content.trim();
@@ -60,7 +79,7 @@ async function chat(messages: any[], imageData?: string) {
 const wait = (ms: number) => new Promise(resolve => window.setTimeout(resolve, ms));
 
 async function generateImage(prompt: string) {
-  const submitted = await requestJson(HORDE_API + '/v2/generate/async', {
+  const submitted = await requestJson(HORDE_API + '/v2/generate/async', { timeoutMs: 30000,
     method: 'POST',
     headers: { apikey: ANON_KEY },
     body: JSON.stringify({ prompt, params: { width: 640, height: 640, steps: 20, n: 1 } }),
@@ -69,7 +88,7 @@ async function generateImage(prompt: string) {
   const deadline = Date.now() + 240000;
   while (Date.now() < deadline) {
     await wait(2500);
-    const status = await requestJson(HORDE_API + '/v2/generate/status/' + encodeURIComponent(submitted.id), { headers: { 'Content-Type': 'application/json' } });
+    const status = await requestJson(HORDE_API + '/v2/generate/status/' + encodeURIComponent(submitted.id), { timeoutMs: 15000, headers: { 'Content-Type': 'application/json' } });
     if (status.faulted) throw new Error(status.message || 'The image worker could not complete the request.');
     if (status.done) {
       const imageUrl = status.generations?.find((g: any) => g.img)?.img;
