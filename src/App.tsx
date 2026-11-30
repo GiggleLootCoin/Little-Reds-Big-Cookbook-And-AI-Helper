@@ -569,7 +569,7 @@ function safeFileName(value: string) {
 }
 function loadLocal(key: string, fallback: any) { try { const value = JSON.parse(localStorage.getItem(key) || 'null'); return value ?? fallback; } catch { return fallback; } }
 function App() {
-  const [language, setLanguage] = useState(() => localStorage.getItem('red-cookbook-language') || 'en'),
+  const [language, setLanguage] = useState(() => localStorage.getItem('red-cookbook-language') || 'auto'),
     [page, setPage] = useState('home'),
     [gallery, setGallery] = useState<GalleryImage[]>([]),
     [galleryReady, setGalleryReady] = useState(false),
@@ -620,7 +620,7 @@ function App() {
     const SR = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
     if (!SR) { setHandsFree(false); setListening(false); alert(tr('Hands-free speech recognition is not available here. Try Chrome on Android.', 'El reconocimiento de voz manos libres no está disponible aquí. Prueba Chrome en Android.')); return; }
     try { recognitionRef.current?.stop(); } catch {}
-    const rec = new SR(); recognitionRef.current = rec; rec.lang = es ? 'es-ES' : 'en-GB'; rec.continuous = false; rec.interimResults = false;
+    const rec = new SR(); recognitionRef.current = rec; rec.lang = speechLocale; rec.continuous = false; rec.interimResults = false;
     rec.onstart = () => setListening(true);
     rec.onresult = (event: any) => { const transcript = Array.from(event.results as any).filter((result: any) => result.isFinal).map((result: any) => result[0]?.transcript || '').join(' ').trim(); if (transcript) { setListening(false); try { rec.stop(); } catch {} ask(transcript); } };
     rec.onerror = () => { setListening(false); if (recognitionRef.current === rec) recognitionRef.current = null; };
@@ -628,15 +628,18 @@ function App() {
     try { rec.start(); } catch { setListening(false); }
   }
   function stopHandsFree() { setHandsFree(false); setListening(false); try { recognitionRef.current?.stop(); } catch {} recognitionRef.current = null; if ('speechSynthesis' in window) speechSynthesis.cancel(); }
-  const es = language === 'es';
+  const es = language === 'es' || (language === 'auto' && (navigator.language || '').toLowerCase().startsWith('es'));
+  const speechLocale = language === 'es' ? 'es-ES' : language === 'en' ? 'en-GB' : (navigator.language || 'en-GB');
   const tr = (en: string, spanish: string) => es ? spanish : en;
   function speakReply(text: string) {
     if (!voice || !('speechSynthesis' in window)) return;
     speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
     const selected = availableVoices.find(v => v.name === voiceChoice);
-    const preferred = availableVoices.find(v => (es ? /^es[-_]/i.test(v.lang) : /en[-_]GB/i.test(v.lang)) && /female|woman|susan|serena|hazel|sonia|libby|kate/i.test(v.name));
-    const preferredLanguageVoice = availableVoices.find(v => es ? /^es[-_]/i.test(v.lang) : /en[-_]GB/i.test(v.lang));
+    const voicePrefix = speechLocale.split('-')[0];
+    const preferred = availableVoices.find(v => v.lang.toLowerCase().startsWith(voicePrefix) && /female|woman|susan|serena|hazel|sonia|libby|kate/i.test(v.name));
+    const preferredLanguageVoice = availableVoices.find(v => v.lang.toLowerCase().startsWith(voicePrefix));
+    utterance.lang = speechLocale;
     utterance.voice = selected || preferred || preferredLanguageVoice || availableVoices[0] || null;
     utterance.lang = utterance.voice?.lang || (es ? 'es-ES' : 'en-GB');
     utterance.onend = () => { if (handsFree) window.setTimeout(() => startHandsFreeListening(), 450); };
@@ -700,7 +703,7 @@ function App() {
         speakReply(imageReply);
         return;
       }
-      const languageInstruction = es ? 'Responde siempre en español claro y natural. Mantén nombres propios y unidades correctamente. Si el usuario pide otro idioma, cambia a ese idioma.' : 'Reply in clear, natural English. If the user asks for another language, switch to that language.';
+      const languageInstruction = language === 'auto' ? 'Detecta el idioma del mensaje más reciente del usuario y responde en ese mismo idioma, de forma natural y clara. No limites la conversación al inglés o al español: admite cualquier idioma que puedas comprender. Si el usuario cambia de idioma, síguelo automáticamente. Si no puedes identificar el idioma con confianza, pregunta brevemente cuál prefiere.' : es ? 'Responde siempre en español claro y natural. Mantén nombres propios y unidades correctamente. Si el usuario pide otro idioma, cambia a ese idioma.' : 'Reply in clear, natural English. If the user asks for another language, switch to that language.';
       const bilingualMessages = [{ role: 'system', content: languageInstruction }, ...msgs.slice(-12)];
       const r = await api.post('/api/ask', { messages: bilingualMessages, webSearch, language });
       const answer =
@@ -844,7 +847,7 @@ function App() {
           <b>LITTLE RED’S</b>
           <span>BIG COOKBOOK</span>
         </div>
-        <label className="language-switch" aria-label="Language / Idioma"><span>LANG / IDIOMA</span><select value={language} onChange={e => setLanguage(e.target.value)}><option value="en">English</option><option value="es">Español</option></select></label>
+        <label className="language-switch" aria-label="Language / Idioma"><span>LANG / IDIOMA</span><select value={language} onChange={e => setLanguage(e.target.value)}><option value="auto">Auto-detect / Detectar idioma</option><option value="en">English</option><option value="es">Español</option></select></label>
         <nav>
           {nav.map(n => (
             <button
