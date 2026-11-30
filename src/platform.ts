@@ -3,7 +3,7 @@ import { answerOffline } from './offline-assistant';
 type Message = { role?: string; content?: string };
 
 export const api = {
-  async post(path: string, payload: any) {
+  async post(path: string, payload: any): Promise<{ data: any }> {
     if (path === '/api/ask') return { data: { answer: answerOffline(payload?.messages || [], Boolean(payload?.webSearch)) } };
     if (path === '/api/ask-image') throw new Error('Photo analysis needs a vision model. This no-API build does not upload your photo or pretend to understand it. You can still view the selected photo on your device.');
     if (path === '/api/generate-image') throw new Error('Image generation needs a generative image model. This no-API build does not send your prompt to an external service or fake a generated result.');
