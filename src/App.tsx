@@ -717,9 +717,8 @@ function App() {
       if (wantsImage) {
         setImageBusy(true);
         const imageResult = await api.post('/api/generate-image', { prompt: text.trim() });
-        const imageData = imageResult.data?.image;
-        if (!imageData) throw new Error(imageResult.data?.error || 'The image service returned no image.');
-        const imageUrl = 'data:' + (imageResult.data?.mimeType || 'image/png') + ';base64,' + imageData;
+        const imageUrl = imageResult.data?.imageUrl;
+        if (!imageUrl) throw new Error(imageResult.data?.error || 'The image service returned no image.');
         setGeneratedImage(imageUrl);
         try {
           const savedImage: GalleryImage = { id: String(Date.now()) + '-' + Math.random().toString(36).slice(2,8), dataUrl: imageUrl, prompt: text.trim(), createdAt: Date.now() };
@@ -798,10 +797,8 @@ function App() {
     setImageError('');
     try {
       const r = await api.post('/api/generate-image', { prompt: imagePrompt.trim() });
-      const data = r.data?.image;
-      const mime = r.data?.mimeType || 'image/png';
-      if (!data) throw new Error(r.data?.error || 'No image was returned.');
-      const dataUrl = 'data:' + mime + ';base64,' + data;
+      const dataUrl = r.data?.imageUrl;
+      if (!dataUrl) throw new Error(r.data?.error || 'No image was returned.');
       setGeneratedImage(dataUrl);
       try {
         const savedImage: GalleryImage = { id: String(Date.now()) + '-' + Math.random().toString(36).slice(2,8), dataUrl, prompt: imagePrompt.trim(), createdAt: Date.now() };
@@ -1182,18 +1179,18 @@ function App() {
           <small>YOUR COOKING SIDEKICK</small>
           <h1>{tr('Ask Red’s Kitchen Companion.', 'Pregúntale a la IA de cocina de Red.')}</h1>
           <p>
-            Cooking help, calculations, clever substitutions and everyday
-            questions.
+            General AI chat, cooking calculations, ingredient ideas, photo understanding and image creation.
           </p>
           <section className="image-studio">
             <div className="image-studio-heading">
               <div>
                 <small>IMAGE CREATION</small>
-                <h2>Not available in this offline edition.</h2>
-                <p>Image generation needs a dedicated image model or remote compute. Neither is included, so this cookbook will not pretend to create an image or send your prompt elsewhere.</p>
+                <h2>Create an image from your words.</h2>
+                <p>Requests are sent to volunteer-powered AI workers. Free anonymous requests can queue or be temporarily unavailable.</p>
               </div>
               <ImagePlus size={30} />
             </div>
+            <div className="image-prompt-row"><input value={imagePrompt} onChange={e => setImagePrompt(e.target.value)} placeholder="Describe the image you want to create…"/><button className="redbtn" type="button" disabled={!imagePrompt.trim() || imageBusy} onClick={makeImage}>{imageBusy ? 'CREATING…' : 'CREATE IMAGE'}</button></div>
             {imageError && <p className="image-error" role="alert">{imageError}</p>}
             {generatedImage && (
               <div className="generated-image-wrap">
@@ -1205,10 +1202,15 @@ function App() {
           </section>
           <section className="camera-studio">
             <div className="camera-studio-heading">
-              <div><small>PHOTO UNDERSTANDING</small><h2>Photo analysis is not enabled.</h2>
-                <p>This edition has no vision model. I will not claim to identify ingredients, labels or food from a photo. You can type the details into the companion instead. Never rely on an AI image check for food safety or allergens.</p></div>
+              <div><small>PHOTO UNDERSTANDING</small><h2>Ask about a photo.</h2>
+                <p>Choose a picture and ask the companion to describe it or help you understand what is shown. Photo interpretation depends on an available vision worker. Never rely on an AI image check for food safety or allergens.</p></div>
               <Camera size={30}/>
             </div>
+            <label className="camera-pick"><Camera size={18}/> TAKE A PHOTO OR CHOOSE FROM GALLERY<input type="file" accept="image/*" capture="environment" onChange={chooseCameraPhoto}/></label>
+            {cameraPreview && <div className="camera-preview"><img src={cameraPreview} alt="Selected photo"/><button type="button" className="camera-remove" onClick={clearCameraPhoto} aria-label="Remove photo"><X size={18}/></button></div>}
+            <textarea className="camera-question" value={cameraQuestion} onChange={e=>setCameraQuestion(e.target.value)} placeholder="What would you like to know about this photo?"/>
+            <button className="redbtn" type="button" disabled={!cameraFile || cameraBusy} onClick={analyseCameraPhoto}><Eye size={17}/>{cameraBusy ? 'ANALYSING…' : 'ANALYSE PHOTO'}</button>
+            <p className="camera-note">Your selected photo is sent to the community AI service for analysis. Do not upload private or sensitive images. AI can misidentify objects and ingredients.</p>
           </section>
           <div className="web-search-control">
             <label>
@@ -1223,7 +1225,7 @@ function App() {
                 <Sparkles />
               </div>
               <h3>Red’s Kitchen Companion</h3>
-              <p>Offline kitchen helper · no API keys or cloud AI</p>
+              <p>Community-powered AI · free anonymous access</p>
               <h4>Things I can help with</h4>
               {[
                 'Find dishes from your ingredients',
@@ -1291,7 +1293,7 @@ function App() {
                 </button>
               </form>
               <small className="disclaimer">
-                This offline helper is not a substitute for checking critical allergy and food-safety
+                This AI companion is not a substitute for checking critical allergy and food-safety
                 advice against trusted guidance.
               </small>
             </section>
@@ -1299,7 +1301,7 @@ function App() {
         </main>
       )}
       <footer>
-        <b>LITTLE RED’S BIG COOKBOOK · OFFLINE KITCHEN HELPER</b>
+        <b>LITTLE RED’S BIG COOKBOOK · AI COMPANION</b>
         <span>By LittleRedBigSmile</span>
         <span>{tr('Good food. Big flavours. Your kitchen, your way.', 'Buena comida. Grandes sabores. Tu cocina, a tu manera.')}</span>
       </footer>
