@@ -618,8 +618,7 @@ function App() {
     speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
     const selected = availableVoices.find(v => v.name === voiceChoice);
-    const preferred = availableVoices.find(v => /en[-_]GB/i.test(v.lang) && /female|woman|susan|serena|hazel|sonia|libby|kate/i.test(v.name));
-    utterance.voice = selected || preferred || availableVoices.find(v => /en[-_]GB/i.test(v.lang)) || null;
+    const preferred = availableVoices.find(v => (es ? /^es[-_]/i.test(v.lang) : /en[-_]GB/i.test(v.lang)) && /female|woman|susan|serena|hazel|sonia|libby|kate/i.test(v.name));
     const preferredLanguageVoice = availableVoices.find(v => es ? /^es[-_]/i.test(v.lang) : /en[-_]GB/i.test(v.lang));
     utterance.voice = selected || preferred || preferredLanguageVoice || availableVoices[0] || null;
     utterance.lang = utterance.voice?.lang || (es ? 'es-ES' : 'en-GB');
