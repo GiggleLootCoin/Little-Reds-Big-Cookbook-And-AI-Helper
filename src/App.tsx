@@ -1,0 +1,1232 @@
+import { useEffect, useMemo, useState } from 'react';
+import { api, image as imageTools } from './platform';
+import {
+  ChefHat,
+  Search,
+  Sparkles,
+  Bookmark,
+  Send,
+  Plus,
+  Minus,
+  ArrowLeft,
+  Clock,
+  Users,
+  Mic,
+  Download,
+  ImagePlus,
+  Globe2,
+  WandSparkles,
+  Camera,
+  X,
+  Eye,
+  Images,
+  Trash2,
+  FileDown,
+} from 'lucide-react';
+
+const data = [
+  {
+    id: 'pie',
+    name: 'Proper Cottage Pie',
+    region: 'British',
+    time: 60,
+    servings: 4,
+    image:
+      'https://images.unsplash.com/photo-1547592180-85f173990554?w=1000&q=85',
+    intro: 'Rich beef and vegetable filling under buttery golden mash.',
+    ingredients: [
+      '500 g beef mince',
+      '1 onion',
+      '1 carrot',
+      '2 tbsp tomato purée',
+      '1 tbsp flour',
+      '300 ml beef stock',
+      '700 g potatoes',
+      '40 g butter',
+      '60 ml milk',
+    ],
+    steps: [
+      'Boil potatoes until tender.',
+      'Brown mince, then add onion and carrot.',
+      'Stir in tomato purée and flour; add stock and simmer until thick.',
+      'Mash potatoes with butter and milk.',
+      'Top the mince with mash and bake at 200°C conventional / 180°C fan for 20–25 minutes.',
+    ],
+    tags: ['beef', 'potato', 'onion', 'carrot'],
+  },
+  {
+    id: 'fish',
+    name: 'Fish and Chips',
+    region: 'British',
+    time: 45,
+    servings: 4,
+    image:
+      'https://images.unsplash.com/photo-1579208030886-b937da0925dc?w=1000&q=85',
+    intro: 'Crisp battered white fish with chunky chips and lemon.',
+    ingredients: [
+      '4 white fish fillets',
+      '150 g flour',
+      '1 tsp baking powder',
+      '200 ml sparkling water',
+      '1 kg potatoes',
+      'Oil',
+      'Lemon',
+    ],
+    steps: [
+      'Cut potatoes into chunky chips, rinse and dry.',
+      'Parboil 5 minutes, drain and steam-dry.',
+      'Cook chips until crisp.',
+      'Whisk flour, baking powder and sparkling water into batter.',
+      'Coat dry fish and fry until golden and cooked through.',
+    ],
+    tags: ['fish', 'potato', 'flour', 'lemon'],
+  },
+  {
+    id: 'bangers',
+    name: 'Bangers and Mash',
+    region: 'British',
+    time: 35,
+    servings: 4,
+    image:
+      'https://images.unsplash.com/photo-1547592180-85f173990554?w=1000&q=85',
+    intro: 'Sausages, buttery mash and rich onion gravy.',
+    ingredients: [
+      '8 sausages',
+      '800 g potatoes',
+      '40 g butter',
+      '100 ml milk',
+      '2 onions',
+      '1 tbsp flour',
+      '450 ml stock',
+    ],
+    steps: [
+      'Cook sausages thoroughly.',
+      'Boil potatoes and mash with butter and milk.',
+      'Fry onions until golden.',
+      'Stir in flour, gradually add stock and simmer until thick.',
+      'Serve gravy over sausages and mash.',
+    ],
+    tags: ['sausage', 'potato', 'onion', 'milk'],
+  },
+  {
+    id: 'carbonara',
+    name: 'Spaghetti Carbonara',
+    region: 'Italy',
+    time: 25,
+    servings: 4,
+    image:
+      'https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=1000&q=85',
+    intro: 'Silky pasta with egg, cheese, pepper and crisp pancetta.',
+    ingredients: [
+      '400 g spaghetti',
+      '150 g pancetta',
+      '3 eggs',
+      '75 g Parmesan',
+      'Black pepper',
+    ],
+    steps: [
+      'Cook spaghetti until al dente.',
+      'Fry pancetta until crisp.',
+      'Beat eggs with cheese and pepper.',
+      'Reserve pasta water, drain pasta and toss with pancetta off the heat.',
+      'Add egg mixture, tossing quickly; loosen with pasta water.',
+    ],
+    tags: ['pasta', 'egg', 'cheese', 'bacon'],
+  },
+  {
+    id: 'dal',
+    name: 'Indian Red Lentil Dal',
+    region: 'India',
+    time: 35,
+    servings: 4,
+    image:
+      'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=1000&q=85',
+    intro: 'Comforting red lentils simmered with warming spices.',
+    ingredients: [
+      '250 g red lentils',
+      '1 onion',
+      '2 garlic cloves',
+      '1 tbsp ginger',
+      '1 tsp turmeric',
+      '1 tsp cumin',
+      '750 ml stock',
+      '200 g chopped tomatoes',
+    ],
+    steps: [
+      'Rinse lentils. Fry onion until soft.',
+      'Add garlic, ginger and spices.',
+      'Add tomatoes, lentils and stock.',
+      'Simmer 20–25 minutes until soft.',
+      'Season and finish with lemon or coriander.',
+    ],
+    tags: ['lentils', 'onion', 'tomato', 'garlic', 'ginger'],
+  },
+  {
+    id: 'chickpea',
+    name: 'Chickpea Coconut Curry',
+    region: 'India',
+    time: 30,
+    servings: 4,
+    image:
+      'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=1000&q=85',
+    intro: 'Chickpeas in a gently spiced coconut tomato sauce.',
+    ingredients: [
+      '2 tins chickpeas',
+      '1 onion',
+      '2 garlic cloves',
+      '1 tbsp curry paste',
+      '400 ml coconut milk',
+      '200 g chopped tomatoes',
+    ],
+    steps: [
+      'Fry onion and garlic.',
+      'Add curry paste and cook briefly.',
+      'Add tomatoes and coconut milk.',
+      'Stir in chickpeas and simmer 15–20 minutes.',
+      'Finish with coriander and serve with rice.',
+    ],
+    tags: ['chickpeas', 'coconut', 'tomato', 'onion'],
+  },
+  {
+    id: 'friedrice',
+    name: 'Egg Fried Rice',
+    region: 'China',
+    time: 15,
+    servings: 2,
+    image:
+      'https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=1000&q=85',
+    intro: 'A quick wok meal with chilled rice, egg and vegetables.',
+    ingredients: [
+      '400 g cooked chilled rice',
+      '2 eggs',
+      '100 g peas',
+      '2 spring onions',
+      '1 tbsp soy sauce',
+      'Sesame oil',
+    ],
+    steps: [
+      'Scramble eggs in a hot wok and set aside.',
+      'Fry peas and spring onions.',
+      'Add chilled rice and break up clumps.',
+      'Add soy sauce and sesame oil.',
+      'Return eggs and toss until steaming hot throughout.',
+    ],
+    tags: ['rice', 'egg', 'peas', 'spring onion'],
+  },
+  {
+    id: 'jollof',
+    name: 'West African-Inspired Jollof Rice',
+    region: 'West Africa',
+    time: 45,
+    servings: 4,
+    image:
+      'https://images.unsplash.com/photo-1512058564366-18510be2db19?w=1000&q=85',
+    intro: 'Rice cooked in a rich tomato and pepper base.',
+    ingredients: [
+      '300 g long-grain rice',
+      '400 g tomatoes',
+      '1 red pepper',
+      '1 onion',
+      '2 garlic cloves',
+      '1 tsp thyme',
+      '500 ml stock',
+      'Tomato purée',
+    ],
+    steps: [
+      'Blend tomatoes and pepper. Fry onion and garlic.',
+      'Add tomato purée and blended mixture; cook down until thick.',
+      'Add thyme, rice and stock.',
+      'Cover and cook gently until rice is tender, checking liquid.',
+      'Rest before serving.',
+    ],
+    tags: ['rice', 'tomato', 'pepper', 'onion'],
+  },
+  {
+    id: 'ricepeas',
+    name: 'Caribbean Coconut Rice and Peas',
+    region: 'Jamaica',
+    time: 35,
+    servings: 4,
+    image:
+      'https://images.unsplash.com/photo-1512058564366-18510be2db19?w=1000&q=85',
+    intro: 'Rice and kidney beans simmered with coconut and thyme.',
+    ingredients: [
+      '300 g rice',
+      '1 tin kidney beans',
+      '200 ml coconut milk',
+      '250 ml water',
+      '2 spring onions',
+      '2 garlic cloves',
+      'Thyme',
+    ],
+    steps: [
+      'Rinse rice. Add rice, beans, coconut milk, water and seasoning to a pan.',
+      'Add spring onions, garlic and thyme.',
+      'Cover and simmer gently until rice is tender.',
+      'Fluff and serve.',
+    ],
+    tags: ['rice', 'beans', 'coconut', 'garlic'],
+  },
+  {
+    id: 'shakshuka',
+    name: 'Shakshuka',
+    region: 'North Africa',
+    time: 25,
+    servings: 2,
+    image:
+      'https://images.unsplash.com/photo-1590412200988-a436970781fa?w=1000&q=85',
+    intro: 'Eggs gently cooked in spiced tomato and pepper sauce.',
+    ingredients: [
+      '4 eggs',
+      '1 onion',
+      '1 red pepper',
+      '400 g chopped tomatoes',
+      '1 tsp cumin',
+      '1 tsp paprika',
+      '2 garlic cloves',
+    ],
+    steps: [
+      'Fry onion, pepper and garlic.',
+      'Add spices and tomatoes; simmer until thick.',
+      'Make wells and crack in eggs.',
+      'Cover and cook until whites are set.',
+    ],
+    tags: ['egg', 'tomato', 'pepper', 'onion'],
+  },
+  {
+    id: 'shawarma',
+    name: 'Chicken Shawarma-Style Wraps',
+    region: 'Levant',
+    time: 35,
+    servings: 4,
+    image:
+      'https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=1000&q=85',
+    intro: 'Spiced yoghurt-marinated chicken in warm flatbreads.',
+    ingredients: [
+      '500 g chicken thighs',
+      '150 g yoghurt',
+      '1 tsp cumin',
+      '1 tsp paprika',
+      '½ tsp turmeric',
+      '2 garlic cloves',
+      'Lemon',
+      'Flatbreads',
+    ],
+    steps: [
+      'Mix yoghurt, spices, garlic and lemon. Coat chicken and marinate in the fridge.',
+      'Roast or grill until thoroughly cooked.',
+      'Rest, slice and serve in flatbreads with salad.',
+    ],
+    tags: ['chicken', 'yoghurt', 'garlic', 'lemon'],
+  },
+  {
+    id: 'apple',
+    name: 'Classic Apple Crumble',
+    region: 'British',
+    time: 50,
+    servings: 6,
+    image:
+      'https://images.unsplash.com/photo-1501446529957-6226bd447c46?w=1000&q=85',
+    intro: 'Tender cinnamon apples beneath a buttery golden crumble.',
+    ingredients: [
+      '5 apples',
+      '2 tbsp sugar',
+      '1 tsp cinnamon',
+      '150 g flour',
+      '100 g butter',
+      '80 g sugar',
+    ],
+    steps: [
+      'Heat oven to 190°C conventional / 170°C fan.',
+      'Slice apples and toss with sugar and cinnamon.',
+      'Rub butter into flour until crumbly, then stir in sugar.',
+      'Cover apples with crumble.',
+      'Bake 30–40 minutes until golden.',
+    ],
+    tags: ['apple', 'flour', 'butter', 'sugar'],
+  },
+  {
+    id: 'mac',
+    name: 'Creamy Macaroni Cheese',
+    region: 'United States',
+    time: 30,
+    servings: 4,
+    image:
+      'https://images.unsplash.com/photo-1543339494-b4cd4f7ba686?w=1000&q=85',
+    intro: 'Cheddar sauce wrapped around tender macaroni.',
+    ingredients: [
+      '300 g macaroni',
+      '40 g butter',
+      '40 g flour',
+      '500 ml milk',
+      '200 g cheddar',
+      '1 tsp mustard',
+    ],
+    steps: [
+      'Cook macaroni.',
+      'Melt butter, stir in flour and cook one minute.',
+      'Whisk in milk gradually and simmer until thick.',
+      'Stir in cheese and mustard.',
+      'Combine with pasta and serve or bake until golden.',
+    ],
+    tags: ['pasta', 'cheese', 'milk', 'butter'],
+  },
+  {
+    id: 'falafel',
+    name: 'Chickpea Falafel',
+    region: 'Middle East',
+    time: 35,
+    servings: 4,
+    image:
+      'https://images.unsplash.com/photo-1593001874117-c99c800e3eb8?w=1000&q=85',
+    intro: 'Herby chickpea patties for wraps and salads.',
+    ingredients: [
+      '2 tins chickpeas, well drained',
+      '1 onion',
+      '2 garlic cloves',
+      '1 tsp cumin',
+      'Parsley',
+      '2 tbsp flour',
+    ],
+    steps: [
+      'Pulse chickpeas, onion, garlic, cumin and parsley until coarse.',
+      'Mix in flour and chill for 20 minutes.',
+      'Shape into patties.',
+      'Shallow-fry or bake until browned and hot throughout.',
+    ],
+    tags: ['chickpeas', 'onion', 'garlic', 'parsley'],
+  },
+  {
+    id: 'ratatouille',
+    name: 'French Ratatouille',
+    region: 'France',
+    time: 50,
+    servings: 4,
+    image:
+      'https://images.unsplash.com/photo-1476124369491-e7addf5db371?w=1000&q=85',
+    intro: 'Rustic vegetable stew with tomato, aubergine and courgette.',
+    ingredients: [
+      '1 aubergine',
+      '2 courgettes',
+      '1 red pepper',
+      '1 onion',
+      '400 g tomatoes',
+      '2 garlic cloves',
+      'Thyme',
+    ],
+    steps: [
+      'Chop vegetables evenly.',
+      'Brown aubergine and courgette in batches.',
+      'Soften onion and pepper; add garlic and thyme.',
+      'Add tomatoes and vegetables.',
+      'Cover and simmer until tender.',
+    ],
+    tags: ['aubergine', 'courgette', 'pepper', 'tomato'],
+  },
+  {
+    id: 'pancakes',
+    name: 'Fluffy American Pancakes',
+    region: 'United States',
+    time: 20,
+    servings: 4,
+    image:
+      'https://images.unsplash.com/photo-1528207776546-365bb710ee93?w=1000&q=85',
+    intro: 'Soft pancakes for fruit, syrup or savoury toppings.',
+    ingredients: [
+      '200 g flour',
+      '2 tsp baking powder',
+      '1 egg',
+      '250 ml milk',
+      '2 tbsp sugar',
+      '30 g melted butter',
+    ],
+    steps: [
+      'Mix dry ingredients.',
+      'Whisk egg, milk and butter separately.',
+      'Combine gently without overmixing.',
+      'Cook small pancakes in a lightly greased pan; flip when bubbles form.',
+    ],
+    tags: ['flour', 'egg', 'milk', 'butter'],
+  },
+  {
+    id: 'greekpotatoes',
+    name: 'Greek Lemon Potatoes',
+    region: 'Greece',
+    time: 60,
+    servings: 4,
+    image:
+      'https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=1000&q=85',
+    intro: 'Golden wedges roasted with lemon, garlic and oregano.',
+    ingredients: [
+      '1 kg potatoes',
+      '100 ml stock',
+      '1 lemon',
+      '3 tbsp olive oil',
+      '2 garlic cloves',
+      'Oregano',
+    ],
+    steps: [
+      'Heat oven to 200°C conventional / 180°C fan.',
+      'Cut potatoes into wedges.',
+      'Toss with stock, lemon, oil, garlic and oregano.',
+      'Roast 45–60 minutes, turning occasionally.',
+    ],
+    tags: ['potato', 'lemon', 'garlic'],
+  },
+  {
+    id: 'tagine',
+    name: 'Moroccan Chickpea Tagine',
+    region: 'Morocco',
+    time: 40,
+    servings: 4,
+    image:
+      'https://images.unsplash.com/photo-1547592180-85f173990554?w=1000&q=85',
+    intro: 'A gently spiced chickpea and vegetable stew with apricots.',
+    ingredients: [
+      '2 tins chickpeas',
+      '1 onion',
+      '2 carrots',
+      '1 courgette',
+      '400 g tomatoes',
+      '300 ml stock',
+      'Cumin',
+      'Cinnamon',
+      'Dried apricots',
+    ],
+    steps: [
+      'Fry onion with cumin and cinnamon.',
+      'Add carrots and courgette.',
+      'Stir in tomatoes, stock and chickpeas.',
+      'Add chopped apricots and simmer 25 minutes.',
+      'Serve with couscous.',
+    ],
+    tags: ['chickpeas', 'carrot', 'courgette', 'tomato'],
+  },
+];
+const nav = [
+  ['home', 'Home'],
+  ['discover', 'Discover'],
+  ['ingredients', 'Ingredients'],
+  ['assistant', 'AI Companion'],
+  ['gallery', 'Gallery'],
+  ['saved', 'Saved'],
+];
+function scaledIngredient(line: string, baseServings: number, targetServings: number) {
+  const match = line.match(/^(\d+(?:\.\d+)?|\d+\/\d+)(\s+.*)$/);
+  if (!match || baseServings <= 0) return line;
+  const raw = match[1];
+  const amount = raw.includes('/') ? Number(raw.split('/')[0]) / Number(raw.split('/')[1]) : Number(raw);
+  const scaled = Math.round(amount * targetServings / baseServings * 100) / 100;
+  return String(scaled) + match[2];
+}
+type GalleryImage = { id: string; dataUrl: string; prompt: string; createdAt: number };
+const GALLERY_DB = 'little-red-big-cookbook-gallery';
+function openGalleryDb(): Promise<IDBDatabase> {
+  return new Promise((resolve, reject) => {
+    if (!('indexedDB' in window)) { reject(new Error('This browser does not support a saved gallery.')); return; }
+    const request = indexedDB.open(GALLERY_DB, 1);
+    request.onupgradeneeded = () => {
+      if (!request.result.objectStoreNames.contains('images')) request.result.createObjectStore('images', { keyPath: 'id' });
+    };
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error || new Error('Could not open your image gallery.'));
+  });
+}
+async function readGalleryImages(): Promise<GalleryImage[]> {
+  const db = await openGalleryDb();
+  return new Promise((resolve, reject) => {
+    const request = db.transaction('images', 'readonly').objectStore('images').getAll();
+    request.onsuccess = () => resolve((request.result as GalleryImage[]).sort((a,b) => b.createdAt-a.createdAt));
+    request.onerror = () => reject(request.error);
+  });
+}
+async function writeGalleryImage(item: GalleryImage): Promise<void> {
+  const db = await openGalleryDb();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction('images', 'readwrite');
+    tx.objectStore('images').put(item);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error || new Error('Could not save this image.'));
+  });
+}
+async function eraseGalleryImage(id: string): Promise<void> {
+  const db = await openGalleryDb();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction('images', 'readwrite');
+    tx.objectStore('images').delete(id);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+function downloadTextFile(filename: string, text: string) {
+  const url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
+  const link = document.createElement('a');
+  link.href = url; link.download = filename; document.body.appendChild(link); link.click(); link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+function safeFileName(value: string) {
+  return value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0,60) || 'cookbook-download';
+}
+function App() {
+  const [page, setPage] = useState('home'),
+    [gallery, setGallery] = useState<GalleryImage[]>([]),
+    [galleryReady, setGalleryReady] = useState(false),
+    [query, setQuery] = useState(''),
+    [region, setRegion] = useState('All'),
+    [ingredients, setIngredients] = useState(''),
+    [active, setActive] = useState<any>(null),
+    [servings, setServings] = useState(4),
+    [saved, setSaved] = useState<string[]>([]),
+    [input, setInput] = useState(''),
+    [busy, setBusy] = useState(false),
+    [voice, setVoice] = useState(true),
+    [webSearch, setWebSearch] = useState(false),
+    [imagePrompt, setImagePrompt] = useState(''),
+    [generatedImage, setGeneratedImage] = useState(''),
+    [imageBusy, setImageBusy] = useState(false),
+    [imageError, setImageError] = useState(''),
+    [cameraFile, setCameraFile] = useState<File | null>(null),
+    [cameraPreview, setCameraPreview] = useState(''),
+    [cameraBusy, setCameraBusy] = useState(false),
+    [cameraQuestion, setCameraQuestion] = useState('What ingredients and items can you identify? What can I make with them?'),
+    [chat, setChat] = useState<any[]>([
+      {
+        role: 'assistant',
+        content:
+          'Hello! I’m Red’s Kitchen Companion. Tell me what ingredients you have, what you fancy, or ask me anything about cooking. I can calculate quantities, scale servings and explain techniques.',
+      },
+    ]; });
+  useEffect(() => { try { localStorage.setItem('red-cookbook-saved', JSON.stringify(saved)); } catch {} }, [saved]);
+  useEffect(() => { try { localStorage.setItem('red-cookbook-chat', JSON.stringify(chat.slice(-60))); } catch {} }, [chat]);
+  useEffect(() => {
+    readGalleryImages().then(setGallery).catch(() => setGallery([])).finally(() => setGalleryReady(true));
+  }, []);
+  const filtered = useMemo(
+    () =>
+      data.filter(
+        r =>
+          (region === 'All' ||
+            r.region.toLowerCase().includes(region.toLowerCase())) &&
+          (r.name + ' ' + r.region + ' ' + r.tags.join(' '))
+            .toLowerCase()
+            .includes(query.toLowerCase())
+      ),
+    [region, query]
+  );
+  const matches = useMemo(() => {
+    const words = ingredients
+      .toLowerCase()
+      .split(/[, ]+/)
+      .filter(x => x.length > 2);
+    return data
+      .map(r => ({
+        ...r,
+        matched: r.tags.filter(t =>
+          words.some(w => t.includes(w) || w.includes(t))
+        ),
+      }))
+      .filter(r => r.matched.length)
+      .sort((a, b) => b.matched.length - a.matched.length);
+  }, [ingredients]);
+  async function ask(text = input) {
+    if (!text.trim() || busy) return;
+    const msgs = [...chat, { role: 'user', content: text }];
+    setChat(msgs);
+    setInput('');
+    setBusy(true);
+    try {
+      const imageAction = /\b(generate|create|draw|make|render|design|produce|paint|illustrate)\b/i.test(text);
+      const imageSubject = /\b(images?|pictures?|photos?|illustrations?|artworks?|portraits?|wallpapers?|graphics?|visuals?|art)\b/i.test(text);
+      const directImageRequest = /\b(show|give|make|create|generate|draw|render|produce|paint)\s+(me\s+)?(an?\s+)?(image|picture|photo|illustration|artwork|portrait|wallpaper|graphic|visual)\b/i.test(text);
+      const wantsImage = (imageAction && imageSubject) || directImageRequest || /\b(can|could|would)\s+you\s+(generate|create|draw|make|render)\s+(images?|pictures?|photos?|artwork|visuals?)\b/i.test(text);
+      if (wantsImage) {
+        setImageBusy(true);
+        const imageResult = await api.post('/api/generate-image', { prompt: text.trim() });
+        const imageData = imageResult.data?.image;
+        if (!imageData) throw new Error(imageResult.data?.error || 'The image service returned no image.');
+        const imageUrl = 'data:' + (imageResult.data?.mimeType || 'image/png') + ';base64,' + imageData;
+        setGeneratedImage(imageUrl);
+        try {
+          const savedImage: GalleryImage = { id: String(Date.now()) + '-' + Math.random().toString(36).slice(2,8), dataUrl: imageUrl, prompt: text.trim(), createdAt: Date.now() };
+          await writeGalleryImage(savedImage);
+          const allImages = await readGalleryImages();
+          if (allImages.length > 30) for (const oldImage of allImages.slice(30)) await eraseGalleryImage(oldImage.id);
+          setGallery(allImages.slice(0,30));
+        } catch (galleryError) { console.warn('Image generated but could not be saved to the local gallery.', galleryError); }
+        const imageReply = 'Your image has been created. You can view it here, download it, or find it in My Gallery.';
+        setChat(m => [...m, { role: 'assistant', content: imageReply, image: imageUrl }]);
+        if (voice && 'speechSynthesis' in window) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(imageReply); u.lang = 'en-GB'; speechSynthesis.speak(u); }
+        return;
+      }
+      const r = await api.post('/api/ask', { messages: msgs.slice(-12), webSearch });
+      const answer =
+        r.data?.answer ||
+        'I could not get a response just now. Please try again.';
+      setChat(m => [...m, { role: 'assistant', content: answer }]);
+      if (voice && 'speechSynthesis' in window) {
+        speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(answer);
+        u.lang = 'en-GB';
+        speechSynthesis.speak(u);
+      }
+    } catch (e) {
+      setChat(m => [
+        ...m,
+        {
+          role: 'assistant',
+          content:
+            e?.response?.data?.error || e?.message || 'The AI service could not be reached. Check your connection and try again.',
+        },
+      ]);
+    } finally {
+      setBusy(false);
+      setImageBusy(false);
+    }
+  }
+  function chooseCameraPhoto(event: React.ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith('image/')) { alert('Please choose an image from your camera or gallery.'); return; }
+    if (cameraPreview) URL.revokeObjectURL(cameraPreview);
+    setCameraFile(file); setCameraPreview(URL.createObjectURL(file));
+  }
+  function clearCameraPhoto() {
+    if (cameraPreview) URL.revokeObjectURL(cameraPreview);
+    setCameraFile(null); setCameraPreview('');
+  }
+  async function analyseCameraPhoto() {
+    if (!cameraFile || cameraBusy) return;
+    setCameraBusy(true);
+    try {
+      const prepared = await imageTools.resizeIfNeeded(cameraFile, { maxDimension:1600, maxPixels:2000000, quality:0.82, mimeType:'image/jpeg' });
+      const r = await api.post('/api/ask-image', { image:prepared.data, mimeType:prepared.mimeType, question:cameraQuestion.trim() || 'Identify what is visible and suggest practical next steps.' });
+      const answer = r.data?.answer || r.data?.error || 'I could not analyse that photo.';
+      setChat(m => [...m, {role:'user',content:'📷 Photo shared: '+cameraQuestion},{role:'assistant',content:answer}]);
+      setPage('assistant'); clearCameraPhoto();
+      if (voice && 'speechSynthesis' in window) { speechSynthesis.cancel(); const utterance=new SpeechSynthesisUtterance(answer); utterance.lang='en-GB'; speechSynthesis.speak(utterance); }
+    } catch(e) { alert(e?.response?.data?.error || e?.message || 'The photo could not be analysed. Please try again.'); }
+    finally { setCameraBusy(false); }
+  }
+  async function removeGalleryImage(id: string) {
+    try { await eraseGalleryImage(id); setGallery(await readGalleryImages()); }
+    catch { alert('That image could not be removed. Please try again.'); }
+  }
+  function downloadRecipeFile() {
+    if (!active) return;
+    const content = [active.name, active.region + ' · ' + active.time + ' minutes', active.intro, '', 'INGREDIENTS · ' + servings + ' SERVINGS', ...active.ingredients.map((x: string) => '• ' + scaledIngredient(x, active.servings, servings)), '', 'METHOD', ...active.steps.map((x: string, i: number) => (i+1) + '. ' + x)].join('\n');
+    downloadTextFile(safeFileName(active.name) + '.txt', content);
+  }
+  function downloadConversation() {
+    downloadTextFile('red-kitchen-ai-conversation.txt', chat.map(m => (m.role === 'user' ? 'YOU' : 'RED’S KITCHEN AI') + '\n' + m.content).join('\n\n'));
+  }
+  async function makeImage() {
+    if (!imagePrompt.trim() || imageBusy) return;
+    setImageBusy(true);
+    setImageError('');
+    try {
+      const r = await api.post('/api/generate-image', { prompt: imagePrompt.trim() });
+      const data = r.data?.image;
+      const mime = r.data?.mimeType || 'image/png';
+      if (!data) throw new Error(r.data?.error || 'No image was returned.');
+      const dataUrl = 'data:' + mime + ';base64,' + data;
+      setGeneratedImage(dataUrl);
+      try {
+        const savedImage: GalleryImage = { id: String(Date.now()) + '-' + Math.random().toString(36).slice(2,8), dataUrl, prompt: imagePrompt.trim(), createdAt: Date.now() };
+        await writeGalleryImage(savedImage);
+        const allImages = await readGalleryImages();
+        if (allImages.length > 30) for (const oldImage of allImages.slice(30)) await eraseGalleryImage(oldImage.id);
+        setGallery(allImages.slice(0,30));
+      } catch (galleryError) { console.warn('Image generated but could not be saved to the local gallery.', galleryError); }
+    } catch (e) {
+      setImageError(e?.response?.data?.error || e?.message || 'Image generation could not complete. Please try again.');
+    } finally {
+      setImageBusy(false);
+    }
+  }
+  function mic() {
+    const SR =
+      (window as any).SpeechRecognition ||
+      (window as any).webkitSpeechRecognition;
+    if (!SR) {
+      alert('Voice input is not supported in this browser. Try Chrome.');
+      return;
+    }
+    const rec = new SR();
+    rec.lang = 'en-GB';
+    rec.onresult = (e: any) => { const transcript = e.results[0][0].transcript; setInput(transcript); ask(transcript); };
+    rec.start();
+  }
+  function card(r: any) {
+    return (
+      <article className="card" key={r.id}>
+        <div
+          className="photo"
+          onClick={() => {
+            setActive(r);
+            setServings(r.servings);
+          }}
+        >
+          <img src={r.image} alt={r.name} />
+          <span>{r.region}</span>
+        </div>
+        <button
+          className="bookmark"
+          onClick={() =>
+            setSaved(s =>
+              s.includes(r.id) ? s.filter(x => x !== r.id) : [...s, r.id]
+            )
+          }
+        >
+          {saved.includes(r.id) ? '♥' : '♡'}
+        </button>
+        <div
+          className="cardbody"
+          onClick={() => {
+            setActive(r);
+            setServings(r.servings);
+          }}
+        >
+          <small>
+            {r.time} MIN · {r.region.toUpperCase()}
+          </small>
+          <h3>{r.name}</h3>
+          <p>{r.intro}</p>
+          <b>VIEW RECIPE →</b>
+        </div>
+      </article>
+    );
+  }
+  return (
+    <div className="app">
+      <header>
+        <div className="logo">LR</div>
+        <div className="brand">
+          <b>LITTLE RED’S</b>
+          <span>BIG COOKBOOK</span>
+        </div>
+        <nav>
+          {nav.map(n => (
+            <button
+              className={page === n[0] ? 'on' : ''}
+              onClick={() => {
+                setPage(n[0]);
+                setActive(null);
+              }}
+            >
+              {n[1]}
+            </button>
+          ))}
+        </nav>
+        <button
+          className="install"
+          onClick={() =>
+            alert(
+              'Open your browser menu and choose Install app or Add to Home screen.'
+            )
+          }
+        >
+          <Download size={15} /> INSTALL
+        </button>
+      </header>
+      {active ? (
+        <main className="detail">
+          <button className="back" onClick={() => setActive(null)}>
+            <ArrowLeft size={16} /> Back to recipes
+          </button>
+          <div
+            className="detailhero"
+            style={{
+              backgroundImage:
+                'linear-gradient(90deg,#150b0df0,transparent),url(' +
+                active.image +
+                ')',
+            }}
+          >
+            <span>{active.region}</span>
+            <h1>{active.name}</h1>
+            <p>{active.intro}</p>
+            <small>
+              <Clock size={15} /> {active.time} minutes　 <Users size={15} />{' '}
+              {active.servings} servings
+            </small>
+          </div>
+          <div className="detail-download-row">
+            <button className="redbtn" onClick={downloadRecipeFile}><FileDown size={17}/> DOWNLOAD THIS RECIPE</button>
+          </div>
+          <div className="columns">
+            <section>
+              <div className="row">
+                <h2>Ingredients</h2>
+                <div className="serves">
+                  <button
+                    onClick={() => setServings(Math.max(1, servings - 1))}
+                  >
+                    <Minus size={14} />
+                  </button>
+                  {servings} servings
+                  <button
+                    onClick={() => setServings(Math.min(20, servings + 1))}
+                  >
+                    <Plus size={14} />
+                  </button>
+                </div>
+              </div>
+              <ul>
+                {active.ingredients.map((x: string) => (
+                  <li>{scaledIngredient(x, active.servings, servings)}</li>
+                ))}
+              </ul>
+              <p className="muted">
+                Need exact scaled quantities? Ask the AI companion to scale this
+                recipe from {active.servings} to {servings} servings.
+              </p>
+              <button
+                className="redbtn"
+                onClick={() => {
+                  setPage('assistant');
+                  setInput(
+                    'Scale ' +
+                      active.name +
+                      ' from ' +
+                      active.servings +
+                      ' to ' +
+                      servings +
+                      ' servings and give me every adjusted metric quantity.'
+                  );
+                }}
+              >
+                <Sparkles size={16} /> Calculate with AI
+              </button>
+            </section>
+            <section>
+              <h2>Method</h2>
+              <ol>
+                {active.steps.map((x: string) => (
+                  <li>{x}</li>
+                ))}
+              </ol>
+            </section>
+          </div>
+        </main>
+      ) : page === 'home' ? (
+        <main>
+          <section className="hero">
+            <div className="heroimage" />
+            <div className="herotext">
+              <span>GOOD FOOD. BIG FLAVOURS.</span>
+              <h1>
+                Find your next
+                <br />
+                <i>favourite dish.</i>
+              </h1>
+              <p>
+                A world of recipes, clever ingredient ideas and a real AI
+                kitchen companion.
+              </p>
+              <button className="redbtn" onClick={() => setPage('discover')}>
+                EXPLORE THE COOKBOOK →
+              </button>
+              <button
+                className="outline"
+                onClick={() => setPage('ingredients')}
+              >
+                COOK WITH WHAT YOU HAVE
+              </button>
+            </div>
+            <div className="signature">BY LittleRedBigSmile</div>
+          </section>
+          <section className="intro">
+            <div>
+              <small>MORE THAN A RECIPE BOOK</small>
+              <h2>Your kitchen, your way.</h2>
+              <p>
+                No rigid meal plans. Find dishes that fit the ingredients, time
+                and appetite you have today.
+              </p>
+            </div>
+            <div>
+              <ChefHat />
+              <b>World recipes</b>
+              <span>Flavours from many kitchens</span>
+            </div>
+            <div>
+              <Sparkles />
+              <b>AI cooking help</b>
+              <span>Ask, calculate and learn</span>
+            </div>
+            <div>
+              <Search />
+              <b>Ingredient finder</b>
+              <span>Make the most of your cupboard</span>
+            </div>
+          </section>
+          <section className="section">
+            <div className="row">
+              <div>
+                <small>START SOMEWHERE DELICIOUS</small>
+                <h2>Popular from the collection</h2>
+              </div>
+              <button className="link" onClick={() => setPage('discover')}>
+                VIEW ALL →
+              </button>
+            </div>
+            <div className="grid">{data.slice(0, 4).map(card)}</div>
+          </section>
+          <section className="banner">
+            <Sparkles />
+            <div>
+              <small>MEET YOUR KITCHEN COMPANION</small>
+              <h2>“What can I make with what I’ve got?”</h2>
+              <p>
+                Ask about ingredients, measurements, substitutions or anything
+                else.
+              </p>
+            </div>
+            <button className="redbtn" onClick={() => setPage('assistant')}>
+              TALK TO THE AI →
+            </button>
+          </section>
+        </main>
+      ) : page === 'discover' ? (
+        <main className="content">
+          <small>THE RECIPE COLLECTION</small>
+          <h1>Explore the cookbook.</h1>
+          <p>Browse dishes by country, craving or ingredient.</p>
+          <div className="filters">
+            <div>
+              <Search />
+              <input
+                placeholder="Search dishes or ingredients…"
+                value={query}
+                onChange={e => setQuery(e.target.value)}
+              />
+            </div>
+            <select value={region} onChange={e => setRegion(e.target.value)}>
+              {[
+                'All',
+                'British',
+                'Italy',
+                'India',
+                'China',
+                'West Africa',
+                'Jamaica',
+                'Mexico',
+                'United States',
+                'Middle East',
+                'France',
+                'Greece',
+                'Morocco',
+              ].map(x => (
+                <option>{x}</option>
+              ))}
+            </select>
+          </div>
+          <div className="grid">{filtered.map(card)}</div>
+        </main>
+      ) : page === 'ingredients' ? (
+        <main className="content">
+          <small>THE CUPBOARD RESCUE</small>
+          <h1>What have you got?</h1>
+          <p>
+            Enter ingredients separated by commas. Find dishes that use them.
+          </p>
+          <div className="finder">
+            <textarea
+              value={ingredients}
+              onChange={e => setIngredients(e.target.value)}
+              placeholder="For example: potatoes, eggs, spinach, chickpeas, tomatoes…"
+            />
+            <div className="chips">
+              {[
+                'potato, onion, egg',
+                'chickpeas, tomato, coconut milk',
+                'chicken, rice, peppers',
+                'pasta, garlic, spinach',
+              ].map(x => (
+                <button onClick={() => setIngredients(x)}>{x}</button>
+              ))}
+            </div>
+          </div>
+          {ingredients && (
+            <>
+              <h2>{matches.length} recipe ideas</h2>
+              <div className="grid">{matches.map(card)}</div>
+            </>
+          )}
+        </main>
+      ) : page === 'saved' ? (
+        <main className="content">
+          <small>YOUR PERSONAL COLLECTION</small>
+          <h1>Saved recipes.</h1>
+          <div className="grid">
+            {data.filter(r => saved.includes(r.id)).map(card)}
+          </div>
+          {!saved.length && (
+            <p className="muted">
+              Tap the heart on any recipe to save it here on this device.
+            </p>
+          )}
+        </main>
+      ) : page === 'gallery' ? (
+        <main className="content gallery-page">
+          <div className="gallery-title-row">
+            <div><small>YOUR PRIVATE IMAGE COLLECTION</small><h1>My Gallery.</h1><p>Every image you generate is saved here automatically on this device.</p></div>
+            <Images size={42}/>
+          </div>
+          <div className="gallery-toolbar"><span>{gallery.length} saved {gallery.length === 1 ? 'image' : 'images'}</span><span>Stored in this browser · not uploaded to a public gallery</span></div>
+          {!galleryReady ? <p className="muted">Opening your gallery…</p> : gallery.length ? (
+            <div className="gallery-grid">
+              {gallery.map(item => (
+                <article className="gallery-card" key={item.id}>
+                  <img src={item.dataUrl} alt={item.prompt || 'AI-generated image'}/>
+                  <div className="gallery-card-info"><p>{item.prompt}</p><small>{new Date(item.createdAt).toLocaleDateString()}</small>
+                    <div className="gallery-actions"><a href={item.dataUrl} download={'little-red-image-' + item.id + '.png'}><Download size={15}/> DOWNLOAD</a>
+                      <button onClick={() => removeGalleryImage(item.id)} aria-label="Delete saved image"><Trash2 size={15}/> DELETE</button></div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          ) : <div className="gallery-empty"><Images size={48}/><h2>Your gallery is ready.</h2><p>Generate an image in AI Companion and it will appear here automatically.</p><button className="redbtn" onClick={() => setPage('assistant')}><WandSparkles size={16}/> CREATE YOUR FIRST IMAGE</button></div>}
+        </main>
+      ) : (
+        <main className="content chatpage">
+          <small>YOUR COOKING SIDEKICK</small>
+          <h1>Ask Red’s Kitchen AI.</h1>
+          <p>
+            Cooking help, calculations, clever substitutions and everyday
+            questions.
+          </p>
+          <section className="image-studio">
+            <div className="image-studio-heading">
+              <div>
+                <small>AI IMAGE GENERATOR · GEMINI</small>
+                <h2>Create an original image.</h2>
+                <p>Describe what you want and generate a brand-new image. Food, artwork, scenes, designs or anything else.</p>
+              </div>
+              <ImagePlus size={30} />
+            </div>
+            <form className="image-prompt" onSubmit={e => { e.preventDefault(); makeImage(); }}>
+              <input
+                value={imagePrompt}
+                onChange={e => setImagePrompt(e.target.value)}
+                placeholder="A beautiful Sunday roast on a rustic table…"
+                aria-label="Describe the image to generate"
+              />
+              <button className="redbtn" disabled={imageBusy || !imagePrompt.trim()}>
+                <WandSparkles size={17} /> {imageBusy ? 'CREATING…' : 'GENERATE IMAGE'}
+              </button>
+            </form>
+            {imageBusy && <p className="muted">Creating your image. This can take a little moment…</p>}
+            {imageError && <p className="image-error" role="alert">{imageError}</p>}
+            {generatedImage && (
+              <div className="generated-image-wrap">
+                <img src={generatedImage} alt="AI-generated image" />
+                <div className="image-action-row"><a className="image-download" href={generatedImage} download="little-red-ai-image.png"><Download size={16}/> DOWNLOAD IMAGE</a><button className="image-download-button" onClick={() => setPage('gallery')}><Images size={16}/> OPEN MY GALLERY</button></div>
+                <p className="gallery-saved-note">✓ Automatically saved to My Gallery on this device</p>
+              </div>
+            )}
+          </section>
+          <section className="camera-studio">
+            <div className="camera-studio-heading">
+              <div><small>SHOW THE AI WHAT YOU'VE GOT</small><h2>Ask about something you can see.</h2>
+                <p>Take a photo of your ingredients, fridge, cupboard, food label or a cooking problem. The AI will inspect the picture and give practical guidance.</p></div>
+              <Camera size={30}/>
+            </div>
+            <label className="camera-pick"><Camera size={18}/> TAKE A PHOTO OR CHOOSE FROM GALLERY
+              <input type="file" accept="image/*" capture="environment" onChange={chooseCameraPhoto}/>
+            </label>
+            {cameraPreview && <div className="camera-preview"><img src={cameraPreview} alt="Photo ready for AI analysis"/>
+              <button type="button" className="camera-remove" onClick={clearCameraPhoto} aria-label="Remove photo"><X size={18}/></button></div>}
+            <textarea className="camera-question" value={cameraQuestion} onChange={e=>setCameraQuestion(e.target.value)} placeholder="What would you like the AI to check?"/>
+            <button className="redbtn" type="button" disabled={!cameraFile || cameraBusy} onClick={analyseCameraPhoto}><Eye size={17}/> {cameraBusy?'ANALYSING PHOTO…':'SHOW THIS TO THE AI'}</button>
+            <p className="camera-note">Photos are sent to the AI service for analysis. Check food freshness, allergens and safety yourself where uncertain. This uses individual photos, not continuous live video.</p>
+          </section>
+          <div className="web-search-control">
+            <label>
+              <input type="checkbox" checked={webSearch} onChange={e => setWebSearch(e.target.checked)} />
+              <Globe2 size={17} /> Search the live web for this question
+            </label>
+            <span>Current questions can also trigger a search automatically.</span>
+          </div>
+          <div className="chatlayout">
+            <aside>
+              <div className="aiicon">
+                <Sparkles />
+              </div>
+              <h3>Red’s Kitchen Companion</h3>
+              <p>Integrated AI assistant · metric-first</p>
+              <h4>Things I can help with</h4>
+              {[
+                'Find dishes from your ingredients',
+                'Scale recipes and calculate quantities',
+                'Convert weights, volumes and temperatures',
+                'Suggest swaps and budget alternatives',
+                'Explain techniques step by step',
+                'Answer general questions too',
+              ].map(x => (
+                <p className="cap">✓　{x}</p>
+              ))}
+              <label>
+                <input
+                  type="checkbox"
+                  checked={voice}
+                  onChange={e => setVoice(e.target.checked)}
+                />{' '}
+                Read replies aloud
+              </label>
+            </aside>
+            <section className="chat">
+              <div className="chathead">
+                <div><b>● Kitchen Companion</b><span>Ask in your own words</span></div>
+                <button className="chat-download" onClick={downloadConversation}><FileDown size={15}/> DOWNLOAD CHAT</button>
+              </div>
+              <div className="messages">
+                {chat.map((m, index) => (
+                  <div className={'msg ' + m.role} key={index}>{m.content}{m.image && <div className="chat-generated-image"><img src={m.image} alt="Image generated by Red’s Kitchen Companion" style={{display:'block',width:'100%',maxWidth:520,height:'auto',borderRadius:14,marginTop:12}}/><a className="image-download" href={m.image} download="little-red-generated-image.png"><Download size={15}/> DOWNLOAD IMAGE</a></div>}{m.role === 'assistant' && <button className="answer-download" onClick={() => downloadTextFile('red-kitchen-answer.txt', m.content)}><Download size={13}/> DOWNLOAD ANSWER</button>}</div>
+                ))}
+                {busy && <div className="msg assistant">Thinking…</div>}
+              </div>
+              <div className="quick">
+                {[
+                  'What can I make with eggs and potatoes?',
+                  'Scale a recipe to 6 people',
+                  'How many grams are in 2 cups of flour?',
+                ].map(x => (
+                  <button onClick={() => ask(x)}>{x}</button>
+                ))}
+              </div>
+              <form
+                onSubmit={e => {
+                  e.preventDefault();
+                  ask();
+                }}
+              >
+                <button type="button" onClick={mic}>
+                  <Mic size={18} />
+                </button>
+                <input
+                  value={input}
+                  onChange={e => setInput(e.target.value)}
+                  placeholder="Ask anything…"
+                />
+                <button className="send" disabled={busy || !input.trim()}>
+                  <Send size={18} />
+                </button>
+              </form>
+              <small className="disclaimer">
+                AI can make mistakes. Check critical allergy and food-safety
+                advice against trusted guidance.
+              </small>
+            </section>
+          </div>
+        </main>
+      )}
+      <footer>
+        <b>LITTLE RED’S BIG COOKBOOK WITH BUILT IN AI HELPER</b>
+        <span>By LittleRedBigSmile</span>
+        <span>Good food. Big flavours. Your kitchen, your way.</span>
+      </footer>
+    </div>
+  );
+}
+export default App;
