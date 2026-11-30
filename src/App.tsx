@@ -536,7 +536,7 @@ const nav = [
   ['discover', 'Discover'],
   ['ingredients', 'Ingredients'],
   ['hacks', 'Kitchen Hacks'],
-  ['assistant', 'AI Companion'],
+  ['assistant', 'Kitchen Companion'],
   ['gallery', 'Gallery'],
   ['saved', 'Saved'],
 ];
@@ -746,7 +746,7 @@ function App() {
         {
           role: 'assistant',
           content:
-            e?.response?.data?.error || e?.message || 'The AI service could not be reached. Check your connection and try again.',
+            e?.response?.data?.error || e?.message || 'The offline helper could not complete that response.',
         },
       ]);
     } finally {
@@ -789,7 +789,7 @@ function App() {
     downloadTextFile(safeFileName(active.name) + '.txt', content);
   }
   function downloadConversation() {
-    downloadTextFile('red-kitchen-ai-conversation.txt', chat.map(m => (m.role === 'user' ? 'YOU' : 'RED’S KITCHEN AI') + '\n' + m.content).join('\n\n'));
+    downloadTextFile('red-kitchen-companion-conversation.txt', chat.map(m => (m.role === 'user' ? 'YOU' : 'RED’S KITCHEN AI') + '\n' + m.content).join('\n\n'));
   }
   async function makeImage() {
     if (!imagePrompt.trim() || imageBusy) return;
@@ -950,7 +950,7 @@ function App() {
                 ))}
               </ul>
               <p className="muted">
-                Need exact scaled quantities? Ask the AI companion to scale this
+                Need exact scaled quantities? Change the servings above to scale every ingredient
                 recipe from {active.servings} to {servings} servings.
               </p>
               <button
@@ -968,7 +968,7 @@ function App() {
                   );
                 }}
               >
-                <Sparkles size={16} /> Calculate with AI
+                <Sparkles size={16} /> Scale ingredients
               </button>
             </section>
             <section>
@@ -993,7 +993,7 @@ function App() {
                 <i>favourite dish.</i>
               </h1>
               <p>
-                A world of recipes, clever ingredient ideas and a real AI
+                A world of recipes, clever ingredient ideas and a practical offline kitchen helper
                 kitchen companion.
               </p>
               <button className="redbtn" onClick={() => setPage('discover')}>
@@ -1024,7 +1024,7 @@ function App() {
             </div>
             <div>
               <Sparkles />
-              <b>AI cooking help</b>
+              <b>Kitchen help</b>
               <span>Ask, calculate and learn</span>
             </div>
             <div>
@@ -1056,7 +1056,7 @@ function App() {
               </p>
             </div>
             <button className="redbtn" onClick={() => setPage('assistant')}>
-              TALK TO THE AI →
+              OPEN KITCHEN HELPER →
             </button>
           </section>
         </main>
@@ -1166,7 +1166,7 @@ function App() {
             <div className="gallery-grid">
               {gallery.map(item => (
                 <article className="gallery-card" key={item.id}>
-                  <img src={item.dataUrl} alt={item.prompt || 'AI-generated image'}/>
+                  <img src={item.dataUrl} alt={item.prompt || 'Saved image'}/>
                   <div className="gallery-card-info"><p>{item.prompt}</p><small>{new Date(item.createdAt).toLocaleDateString()}</small>
                     <div className="gallery-actions"><a href={item.dataUrl} download={'little-red-image-' + item.id + '.png'}><Download size={15}/> DOWNLOAD</a>
                       <button onClick={() => removeGalleryImage(item.id)} aria-label="Delete saved image"><Trash2 size={15}/> DELETE</button></div>
@@ -1174,12 +1174,12 @@ function App() {
                 </article>
               ))}
             </div>
-          ) : <div className="gallery-empty"><Images size={48}/><h2>Your gallery is ready.</h2><p>Generate an image in AI Companion and it will appear here automatically.</p><button className="redbtn" onClick={() => setPage('assistant')}><WandSparkles size={16}/> CREATE YOUR FIRST IMAGE</button></div>}
+          ) : <div className="gallery-empty"><Images size={48}/><h2>Your gallery is ready.</h2><p>This gallery is stored on your device. Image generation is not included in this no-API edition.</p><button className="redbtn" onClick={() => setPage('assistant')}><WandSparkles size={16}/> OPEN KITCHEN HELPER</button></div>}
         </main>
       ) : (
         <main className="content chatpage">
           <small>YOUR COOKING SIDEKICK</small>
-          <h1>{tr('Ask Red’s Kitchen AI.', 'Pregúntale a la IA de cocina de Red.')}</h1>
+          <h1>{tr('Ask Red’s Kitchen Companion.', 'Pregúntale a la IA de cocina de Red.')}</h1>
           <p>
             Cooking help, calculations, clever substitutions and everyday
             questions.
@@ -1205,15 +1205,15 @@ function App() {
           <section className="camera-studio">
             <div className="camera-studio-heading">
               <div><small>SHOW THE AI WHAT YOU'VE GOT</small><h2>Ask about something you can see.</h2>
-                <p>Take a photo of your ingredients, fridge, cupboard, food label or a cooking problem. The AI will inspect the picture and give practical guidance.</p></div>
+                <p>Take a photo of your ingredients, fridge, cupboard, food label or a cooking problem. Photo understanding requires a vision model, which is not included in this no-API edition. Your photo stays on this device.</p></div>
               <Camera size={30}/>
             </div>
             <label className="camera-pick"><Camera size={18}/> TAKE A PHOTO OR CHOOSE FROM GALLERY
               <input type="file" accept="image/*" capture="environment" onChange={chooseCameraPhoto}/>
             </label>
-            {cameraPreview && <div className="camera-preview"><img src={cameraPreview} alt="Photo ready for AI analysis"/>
+            {cameraPreview && <div className="camera-preview"><img src={cameraPreview} alt="Photo selected on this device"/>
               <button type="button" className="camera-remove" onClick={clearCameraPhoto} aria-label="Remove photo"><X size={18}/></button></div>}
-            <textarea className="camera-question" value={cameraQuestion} onChange={e=>setCameraQuestion(e.target.value)} placeholder="What would you like the AI to check?"/>
+            <textarea className="camera-question" value={cameraQuestion} onChange={e=>setCameraQuestion(e.target.value)} placeholder="What would you like to remember about this photo?"/>
             <button className="redbtn" type="button" disabled={!cameraFile || cameraBusy} onClick={analyseCameraPhoto}><Eye size={17}/> {cameraBusy?'ANALYSING PHOTO…':'PHOTO ANALYSIS NEEDS A MODEL'}</button>
             <p className="camera-note">Your selected photo stays on this device. Photo understanding requires a vision model, which is not included in this no-API edition. Never rely on an image check for food safety or allergens.</p>
           </section>
@@ -1298,7 +1298,7 @@ function App() {
                 </button>
               </form>
               <small className="disclaimer">
-                AI can make mistakes. Check critical allergy and food-safety
+                This offline helper is not a substitute for checking critical allergy and food-safety
                 advice against trusted guidance.
               </small>
             </section>
@@ -1306,7 +1306,7 @@ function App() {
         </main>
       )}
       <footer>
-        <b>LITTLE RED’S BIG COOKBOOK WITH BUILT IN AI HELPER</b>
+        <b>LITTLE RED’S BIG COOKBOOK · OFFLINE KITCHEN HELPER</b>
         <span>By LittleRedBigSmile</span>
         <span>{tr('Good food. Big flavours. Your kitchen, your way.', 'Buena comida. Grandes sabores. Tu cocina, a tu manera.')}</span>
       </footer>
