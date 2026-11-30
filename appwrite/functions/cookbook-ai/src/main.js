@@ -71,7 +71,7 @@ function responseJson(data, status, origin) {
 
 export default async ({ req, res, log, error: logError }) => {
   const origin = req.headers?.origin || req.headers?.Origin || '';
-  if (req.method === 'OPTIONS') return responseJson({}, 204, origin);
+  if (req.method === 'OPTIONS') return responseJson({}, 200, origin);
   if (process.env.ALLOWED_ORIGIN && origin !== process.env.ALLOWED_ORIGIN) {
     return responseJson({ error: 'Origin not allowed.' }, 403, origin);
   }
@@ -91,7 +91,7 @@ export default async ({ req, res, log, error: logError }) => {
       const question = String(payload.question || 'Describe what is visible and identify any ingredients or objects.').slice(0, 2000);
       const geminiPayload = buildPayload([{ role: 'user', content: question }], false, payload.language || 'auto');
       geminiPayload.contents[0].parts.push({ inline_data: { mime_type: mimeType, data: image } });
-      return res.json({ answer: extractAnswer(await callGemini(geminiPayload)) });
+      return responseJson({ answer: extractAnswer(await callGemini(geminiPayload)) }, 200, origin);
     }
     if (route === '/api/generate-image') {
       return responseJson({ error: 'Image generation is not enabled on this free AI connection. Photo analysis and the AI companion are available separately.' }, 501, origin);
