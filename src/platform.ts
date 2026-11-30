@@ -1,14 +1,15 @@
+const functionUrl = 'https://pikjqncyiunmheyfgmll.supabase.co/functions/v1/cookbook-ai';
+const publishableKey = 'sb_publishable_f-dgKx9zNF-GRg1kTsnnnA_34W8_4G5';
+
 type ApiResult = { data: any };
 
-const functionUrl = (import.meta as any).env.VITE_APPWRITE_FUNCTION_URL?.replace(/\/$/, '');
-
 async function postJson(path: string, payload: any): Promise<ApiResult> {
-  if (!functionUrl) {
-    throw new Error('The cookbook AI connection is not configured yet. The site owner must finish the Appwrite setup.');
-  }
   const response = await fetch(functionUrl, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: {
+      'Content-Type': 'application/json',
+      'apikey': publishableKey,
+    },
     body: JSON.stringify({ route: path, payload }),
   });
   const data = await response.json().catch(() => ({}));
