@@ -3,7 +3,7 @@ on:
   push:
     branches: [supabase-github-pages]
   pull_request:
-    branches: [appwrite-migration]
+    branches: [main]
 jobs:
   build:
     runs-on: ubuntu-latest
