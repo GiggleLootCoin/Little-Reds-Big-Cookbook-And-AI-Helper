@@ -18,11 +18,11 @@ export function buildGeminiPayload(messages, webSearch = false, language = 'auto
 }
 
 export function extractAnswer(data) {
-  const answer = (data?.candidates?.[0]?.content?.parts || []).map(part => part.text || '').join('\\n').trim();
+  const answer = (data?.candidates?.[0]?.content?.parts || []).map(part => part.text || '').join('\n').trim();
   if (!answer) throw new Error('The AI returned an empty answer. Please try again.');
   const sources = (data?.candidates?.[0]?.groundingMetadata?.groundingChunks || [])
     .map(chunk => chunk.web).filter(web => web?.uri);
-  return answer + (sources.length ? '\\n\\nSources:\\n' + sources.map(source => `• ${source.title || source.uri} — ${source.uri}`).join('\\n') : '');
+  return answer + (sources.length ? '\n\nSources:\n' + sources.map(source => `• ${source.title || source.uri} — ${source.uri}`).join('\n') : '');
 }
 
 export function validateImageInput(image, mimeType) {
