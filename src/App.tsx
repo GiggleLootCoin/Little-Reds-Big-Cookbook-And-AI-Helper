@@ -584,6 +584,8 @@ function App() {
     [voice, setVoice] = useState(true),
     [voiceChoice, setVoiceChoice] = useState(() => localStorage.getItem('red-cookbook-voice') || ''),
     [availableVoices, setAvailableVoices] = useState<SpeechSynthesisVoice[]>([]),
+    [handsFree, setHandsFree] = useState(false),
+    [listening, setListening] = useState(false),
     [webSearch, setWebSearch] = useState(false),
     [imagePrompt, setImagePrompt] = useState(''),
     [generatedImage, setGeneratedImage] = useState(''),
@@ -611,6 +613,21 @@ function App() {
   }, []);
   useEffect(() => { try { localStorage.setItem('red-cookbook-voice', voiceChoice); } catch {} }, [voiceChoice]);
   useEffect(() => { try { localStorage.setItem('red-cookbook-language', language); } catch {} }, [language]);
+  const recognitionRef = useRef<any>(null);
+  useEffect(() => () => { try { recognitionRef.current?.stop(); } catch {} if ('speechSynthesis' in window) speechSynthesis.cancel(); }, []);
+  function startHandsFreeListening(force = false) {
+    if (!handsFree && !force) return;
+    const SR = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    if (!SR) { setHandsFree(false); setListening(false); alert(tr('Hands-free speech recognition is not available here. Try Chrome on Android.', 'El reconocimiento de voz manos libres no está disponible aquí. Prueba Chrome en Android.')); return; }
+    try { recognitionRef.current?.stop(); } catch {}
+    const rec = new SR(); recognitionRef.current = rec; rec.lang = es ? 'es-ES' : 'en-GB'; rec.continuous = false; rec.interimResults = false;
+    rec.onstart = () => setListening(true);
+    rec.onresult = (event: any) => { const transcript = Array.from(event.results as any).filter((result: any) => result.isFinal).map((result: any) => result[0]?.transcript || '').join(' ').trim(); if (transcript) { setListening(false); try { rec.stop(); } catch {} ask(transcript); } };
+    rec.onerror = () => { setListening(false); if (recognitionRef.current === rec) recognitionRef.current = null; };
+    rec.onend = () => { setListening(false); if (recognitionRef.current === rec) recognitionRef.current = null; };
+    try { rec.start(); } catch { setListening(false); }
+  }
+  function stopHandsFree() { setHandsFree(false); setListening(false); try { recognitionRef.current?.stop(); } catch {} recognitionRef.current = null; if ('speechSynthesis' in window) speechSynthesis.cancel(); }
   const es = language === 'es';
   const tr = (en: string, spanish: string) => es ? spanish : en;
   function speakReply(text: string) {
@@ -622,6 +639,8 @@ function App() {
     const preferredLanguageVoice = availableVoices.find(v => es ? /^es[-_]/i.test(v.lang) : /en[-_]GB/i.test(v.lang));
     utterance.voice = selected || preferred || preferredLanguageVoice || availableVoices[0] || null;
     utterance.lang = utterance.voice?.lang || (es ? 'es-ES' : 'en-GB');
+    utterance.onend = () => { if (handsFree) window.setTimeout(() => startHandsFreeListening(), 450); };
+    utterance.onerror = () => { if (handsFree) window.setTimeout(() => startHandsFreeListening(), 700); };
     speechSynthesis.speak(utterance);
   }
   const filtered = useMemo(
@@ -701,6 +720,7 @@ function App() {
     } finally {
       setBusy(false);
       setImageBusy(false);
+      if (handsFree && !voice) window.setTimeout(() => startHandsFreeListening(), 650);
     }
   }
   function chooseCameraPhoto(event: React.ChangeEvent<HTMLInputElement>) {
@@ -772,8 +792,8 @@ function App() {
       return;
     }
     const rec = new SR();
-    rec.lang = 'en-GB';
-    rec.onresult = (e: any) => { const transcript = e.results[0][0].transcript; setInput(transcript); ask(transcript); };
+    rec.lang = es ? 'es-ES' : 'en-GB'; rec.continuous = false; rec.interimResults = false;
+    rec.onresult = (e: any) => { const transcript = e.results[0][0].transcript; setInput(transcript); };
     rec.start();
   }
   function card(r: any) {
@@ -1202,6 +1222,7 @@ function App() {
                 </select>
               </label>
               <p className="muted">Voice choices are supplied by your Android device or browser. Add more voices in Android text-to-speech settings.</p>
+              <div className="handsfree-control"><button type="button" className="redbtn" onClick={() => { if (handsFree) stopHandsFree(); else { setHandsFree(true); startHandsFreeListening(true); } }}><Mic size={16}/>{handsFree ? tr('STOP HANDS-FREE', 'DETENER MANOS LIBRES') : tr('START HANDS-FREE', 'INICIAR MANOS LIBRES')}</button><small aria-live="polite">{handsFree ? (listening ? tr('Listening… speak naturally.', 'Escuchando… habla con naturalidad.') : tr('Hands-free on · waiting for reply.', 'Manos libres activado · esperando respuesta.')) : tr('Off · microphone only activates when you choose.', 'Desactivado · el micrófono solo se activa cuando tú lo eliges.')}</small></div>
             </aside>
             <section className="chat">
               <div className="chathead">
