@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { api, image as imageTools } from './platform';
+import { scaledIngredient } from './recipe-utils.js';
 import {
   ChefHat,
   Search,
@@ -566,32 +567,6 @@ const nav = [
   ['gallery', 'Gallery'],
   ['saved', 'Saved'],
 ];
-function scaledIngredient(line: string, baseServings: number, targetServings: number) {
-  if (!Number.isFinite(baseServings) || baseServings <= 0 || !Number.isFinite(targetServings) || targetServings <= 0) return line;
-  const fractions: Record<string, number> = { '½': 0.5, '⅓': 1/3, '⅔': 2/3, '¼': 0.25, '¾': 0.75, '⅛': 0.125, '⅜': 0.375, '⅝': 0.625, '⅞': 0.875 };
-  const match = line.match(/^(\d+\s+\d+\/\d+|\d+\s*[½⅓⅔¼¾⅛⅜⅝⅞]|\d+\/\d+|\d+(?:\.\d+)?|[½⅓⅔¼¾⅛⅜⅝⅞])(\s+.*)$/);
-  if (!match) return line;
-  const raw = match[1].trim();
-  let amount = Number(raw);
-  if (fractions[raw] !== undefined) amount = fractions[raw];
-  else if (/^\d+\s+\d+\/\d+$/.test(raw)) {
-    const [whole, fraction] = raw.split(/\s+/);
-    const [numerator, denominator] = fraction.split('/').map(Number);
-    amount = Number(whole) + (denominator ? numerator / denominator : 0);
-  } else if (/^\d+\s*[½⅓⅔¼¾⅛⅜⅝⅞]$/.test(raw)) {
-    const fraction = raw.slice(-1);
-    amount = Number(raw.slice(0, -1).trim()) + fractions[fraction];
-  } else if (/^\d+\/\d+$/.test(raw)) {
-    const [numerator, denominator] = raw.split('/').map(Number);
-    amount = denominator ? numerator / denominator : NaN;
-  }
-  if (!Number.isFinite(amount)) return line;
-  const scaled = Math.round(amount * targetServings / baseServings * 100) / 100;
-  const display = Number.isInteger(scaled) ? String(scaled) : String(scaled).replace(/0+$/, '').replace(/\.$/, '');
-  return display + match[2];
-}
-type GalleryImage = { id: string; dataUrl: string; prompt: string; createdAt: number };
-const GALLERY_DB = 'little-red-big-cookbook-gallery';
 function openGalleryDb(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
     if (!('indexedDB' in window)) { reject(new Error('This browser does not support a saved gallery.')); return; }
