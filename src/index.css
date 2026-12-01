@@ -679,3 +679,97 @@ img{display:block;max-width:100%;background:#e8dfd2;color:transparent}
 @media print{
   .logo,.signature-edition-mark{display:none!important}
 }
+
+
+/* Signature atmosphere: rich burgundy, ink, warm ivory and restrained gold */
+:root{
+  --paper:#f5efe5;
+  --card:#fffaf2;
+  --ink:#211817;
+  --dark:#171012;
+  --tomato:#8f2636;
+  --tomato-dark:#651b2a;
+  --line:#d8c7b5;
+  --gold:#c6a36a;
+  --shadow:0 22px 60px rgba(40,20,20,.14);
+}
+html,body{background:#f5efe5}
+body{
+  background:
+    radial-gradient(ellipse at 12% 4%,rgba(173,128,92,.13),transparent 34rem),
+    radial-gradient(ellipse at 92% 26%,rgba(116,38,49,.075),transparent 38rem),
+    linear-gradient(135deg,#f8f2e9 0%,#eee4d6 48%,#f8f1e7 100%);
+  background-attachment:fixed;
+}
+.app,.editorial-home,.content,.detail,.places-page{
+  background-color:transparent;
+}
+.editorial-home{
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.7),transparent 44rem),
+    linear-gradient(180deg,#f5eee4 0%,#f1e7da 100%);
+}
+.signature-cover{
+  background:
+    radial-gradient(ellipse at 12% 88%,rgba(126,39,56,.44),transparent 46%),
+    radial-gradient(ellipse at 80% 8%,rgba(198,163,106,.13),transparent 34%),
+    linear-gradient(125deg,#120d10 0%,#24151a 48%,#130f11 100%);
+}
+.signature-cover:before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.2;
+  background-image:repeating-linear-gradient(115deg,transparent 0 5px,rgba(255,255,255,.025) 6px,transparent 7px 13px);
+  mask-image:linear-gradient(90deg,#000,transparent 85%);
+}
+.signature-copy{background:transparent}
+.signature-overline{border-bottom-color:rgba(198,163,106,.45)}
+.signature-overline b,.signature-kicker,.signature-byline span{color:#d0b17b}
+.signature-copy h1 em{color:#d9b77b}
+.signature-primary{background:linear-gradient(135deg,#9b3443,#6e1e30);border-color:#c6a36a}
+.signature-primary:hover{background:linear-gradient(135deg,#b64b58,#7f263a)}
+.signature-image{background:#1d1415}
+.signature-image>img{animation:heroCinematicIn 1.05s cubic-bezier(.2,.7,.2,1) both}
+.signature-image-shade{background:linear-gradient(0deg,rgba(14,8,10,.88),transparent 58%),linear-gradient(90deg,rgba(26,12,16,.16),transparent 48%)}
+.signature-image-caption small{color:#e0c18b;letter-spacing:.22em}
+.signature-bottomline{color:#d4b98e}
+.editorial-ribbon{background:linear-gradient(90deg,#6d1e30,#8d293d 48%,#6d1e30);color:#f7ead7;border-block:1px solid rgba(198,163,106,.5)}
+.editorial-ribbon i{color:#d9b77b}
+.editorial-feature,.collection-preview,.ingredient-callout{
+  background:transparent;
+}
+.ingredient-callout{
+  background:linear-gradient(115deg,rgba(111,35,49,.08),rgba(198,163,106,.12));
+  border-block:1px solid rgba(146,103,73,.18);
+}
+.collection-card,.content .grid .card,.content .grid>button,.columns>section{
+  background:rgba(255,250,242,.93);
+  border-color:rgba(139,105,78,.25);
+  box-shadow:0 14px 34px rgba(45,26,23,.075);
+}
+.feature-main,.place-card{box-shadow:0 18px 45px rgba(37,18,20,.18)}
+.card,.collection-card,.feature-main,.place-card,.photo,.ingredient-art{
+  transition:transform .38s cubic-bezier(.2,.7,.2,1),box-shadow .38s,border-color .38s;
+}
+.card:hover,.collection-card:hover{transform:translateY(-5px);box-shadow:0 22px 44px rgba(45,26,23,.13)}
+.feature-main:hover,.place-card:hover{transform:translateY(-4px);box-shadow:0 25px 55px rgba(37,18,20,.25)}
+.signature-copy>*{animation:editorialRise .75s both}
+.signature-copy>.signature-overline{animation-delay:.06s}
+.signature-copy>.signature-kicker{animation-delay:.14s}
+.signature-copy>h1{animation-delay:.22s}
+.signature-copy>.signature-description{animation-delay:.3s}
+.signature-copy>.signature-actions{animation-delay:.38s}
+.signature-copy>.signature-byline{animation-delay:.46s}
+.signature-image-caption{animation:captionRise .8s .35s both}
+.editorial-feature,.collection-preview,.ingredient-callout,.companion-strip{
+  animation:sectionArrive .8s ease both;
+}
+@keyframes editorialRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes captionRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes sectionArrive{from{opacity:.65;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes heroCinematicIn{from{opacity:.55;transform:scale(1.075)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
+@media(max-width:650px){
+  body{background-attachment:scroll}
+  .signature-cover{background:radial-gradient(ellipse at 50% 0%,rgba(126,39,56,.38),transparent 70%),linear-gradient(145deg,#120d10,#24151a 55%,#130f11)}
+}
