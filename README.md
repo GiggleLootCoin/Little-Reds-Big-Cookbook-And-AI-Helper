@@ -14,7 +14,8 @@ A responsive, installable ingredient-led cookbook with Red’s AI companion.
 - Ask questions about photos from the phone camera or gallery, including ingredient identification and label reading.
 - Save recipes and keep chat history locally in the browser.
 - Read replies aloud, use browser speech input and select supported device voices.
-- Install as a Progressive Web App on supported Android browsers.
+- Install as a Progressive Web App on supported Android browsers; the cookbook shell and previously loaded assets are cached for offline access.
+- Keep recipes, saved items and chat history in the browser on that device; they do not automatically sync between devices.
 
 ## AI, web search and image generation
 The companion first tries Kilo's anonymous free-model router, then Vexa AI's multi-provider chat endpoint, then Pollinations. Kilo documents anonymous access to free models with an IP-based limit of 200 requests per hour; its selected model pool can change, and some upstream providers may log prompts or use them to improve services. Do not submit confidential information. If the optional local model fails while generating a reply, the app attempts hosted AI instead. Live web searches use Tavily's keyless search access and pass the retrieved summaries to the AI for a sourced answer. Image creation first uses Vexa AI's image endpoint and retrieves the generated image through its image proxy; Pollinations is the fallback. These are third-party free services, not infrastructure owned by LittleRedBigSmile: availability, provider routing, response speed, safety filters and per-IP rate limits can change. This provider rotation improves resilience but does not make cloud inference unlimited or guaranteed. No anonymous service can promise unlimited or uninterrupted use. The app reports provider failures instead of pretending a request succeeded.
