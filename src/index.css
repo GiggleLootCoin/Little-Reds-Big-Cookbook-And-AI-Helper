@@ -1145,3 +1145,46 @@ button:disabled{opacity:.55}
 @media(prefers-color-scheme:light){html,body,#root,.app,main{background-color:#07080a!important;color:#f5f0e9!important}}
 
 .local-ai-panel{display:grid;gap:10px;margin:16px 0;padding:16px;border:1px solid #71313b;border-radius:12px;background:linear-gradient(145deg,#211216,#100d10)}.local-ai-panel>b{font-size:11px;letter-spacing:1.5px;color:#ff9b88}.local-ai-panel>span,.local-ai-panel small{font-size:12px;line-height:1.5;color:#d5c4c0}.local-ai-panel .redbtn{width:100%;white-space:normal}.local-ai-progress{height:7px;overflow:hidden;border-radius:9px;background:#39252b}.local-ai-progress i{display:block;height:100%;background:#e94c55;transition:width .2s}
+
+
+/* COMPLETE THE NIGHT EDITION: consistent dark surfaces and accessible controls */
+:root{
+  color-scheme:dark!important;
+  --paper:#090a0c;--paper-deep:#111215;--card:#151619;--ink:#f5f0e9;--ink-soft:#d8cbc0;
+  --muted:#aa9d92;--line:#393331;--tomato:#f05a40;--tomato-dark:#bd3038;--tomato-light:#ff9878;
+  --olive:#b6a078;--olive-pale:#28231f;--gold:#d5ad74;--dark:#101114;
+}
+html,body,#root,.app{background:#08090b!important;color:#f5f0e9!important}
+.finder,.filters{background:linear-gradient(145deg,#151619,#101114)!important;border:1px solid #393331!important;box-shadow:0 14px 38px #0008!important}
+.finder textarea,.image-prompt input,.image-prompt-row input,.camera-question{
+  background:#0b0c0e!important;color:#fff4e9!important;border:1px solid #51413b!important;
+}
+.chips button,.quick button{
+  background:linear-gradient(145deg,#21191b,#151316)!important;color:#f5e9df!important;
+  border:1px solid #594147!important;border-radius:5px!important;
+}
+.chips button:hover,.quick button:hover{background:#8f252e!important;border-color:#f0785c!important;color:#fff!important}
+.bookmark{background:#171416ed!important;color:#ff9878!important;border:1px solid #855247!important}
+.chathead{background:#171416!important;border-color:#393331!important}
+.messages{background:#0b0c0e!important}
+.msg{background:#1b1b1f!important;color:#f5eee7!important;border-color:#403638!important}
+.msg.assistant{background:#1a1719!important;color:#f5eee7!important;border-color:#49373a!important}
+.chat form{background:#0d0e10!important;border-color:#51413b!important}
+.chat form input{background:transparent!important;color:#fff!important}
+.gallery-empty{background:#151619!important;color:#f5eee7!important;border-color:#705047!important}
+.gallery-empty p,.gallery-title-row p,.gallery-toolbar{color:#b9ada2!important}
+.filters input{background:transparent!important;color:#fff!important}
+.filters select,.assistant-preferences select,.language-switch select{
+  background:#111215!important;color:#f5eee7!important;border-color:#51413b!important;
+}
+.install:focus-visible,.redbtn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
+  outline:3px solid #ff9a7b!important;outline-offset:3px!important;
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+@media print{
+  :root{color-scheme:light!important}
+  html,body,#root,.app{background:#fff!important;color:#181818!important}
+  .print-book,.book-cover,.book-introduction,.book-contents,.book-recipe,.book-ending{background:#fff!important;color:#181818!important}
+}
