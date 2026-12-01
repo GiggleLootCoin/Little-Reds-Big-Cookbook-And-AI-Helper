@@ -9,36 +9,66 @@ function isWebSearchRequest(messages: any[]) {
   const directCommand = /\b(search the web|search online|look (it|this|that|them) up|look up|google|check online|check the web|research online|fact.?check)\b/i.test(latest);
   const explicitLookup = directCommand || /\b(search|look up|google|research|check|verify|fact.?check|investigate)\b.{0,110}\b(web|online|internet|current|latest|today|recent|news|sources?|prices?|availability|opening hours|reviews?)\b|\b(on the web|online|on the internet)\b|\b(find me|find out|look into)\b.{0,90}\b(online|website|source|price|cost|review|news|current|latest)\b/i.test(latest);
   const timeSensitive = /\b(latest|current|right now|today|tonight|this week|this month|recent|breaking|news|weather|prices?|costs?|exchange rate|opening hours|available now|availability|new release|updated|reviews?|202[6-9])\b/i.test(latest);
-  const discoveryRequest = /\b(where can i (buy|get|find|watch|listen)|who (currently|now) (is|are)|what are the (latest|current)|find (a|an|the|me) (website|shop|service|product|tool|source|review)|compare .{2,} (prices?|products?|services?))\b/i.test(latest);
+  const discoveryRequest = /\b(where can i (buy|get|find|watch|listen)|who (currently|now) (is|are)|what are the (latest|current)|find (a|an|the|me) (website|shop|service|product|tool|source|review)|compare .{2,} (prices?|products?|services?)|can you (search|find|look up)|please (search|find|look up)|find out (about|whether|if)|what does the internet say|look online for)\b/i.test(latest);
   return explicitLookup || timeSensitive || discoveryRequest;
 }
 
 async function searchWeb(query: string) {
-  const controller = new AbortController();
-  const timer = window.setTimeout(() => controller.abort(), 18000);
-  try {
-    const response = await fetch('https://api.tavily.com/search', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'X-Tavily-Access-Mode': 'keyless' },
-      body: JSON.stringify({ query, search_depth: 'basic', max_results: 5, include_answer: false }),
-      signal: controller.signal,
-    });
-    const body = await response.json().catch(() => ({}));
-    if (!response.ok) {
-      const detail = body?.detail?.error || body?.error || body?.message;
-      throw new Error(detail || ('Web search returned HTTP ' + response.status + '.'));
-    }
-    const results = Array.isArray(body?.results) ? body.results.slice(0, 5) : [];
-    if (!results.length) throw new Error('The web search did not return any results for that query.');
-    return results.map((item: any, index: number) => ({
-      title: String(item.title || 'Web result'),
-      url: String(item.url || ''),
-      content: String(item.content || '').slice(0, 1200),
-      index: index + 1,
-    })).filter((item: any) => /^https?:\/\//i.test(item.url));
-  } finally {
-    window.clearTimeout(timer);
+  const failures: string[] = [];
+  const providers = [
+    async () => {
+      const controller = new AbortController();
+      const timer = window.setTimeout(() => controller.abort(), 16000);
+      try {
+        const response = await fetch('https://s.jina.ai/' + encodeURIComponent(query), {
+          method: 'GET', headers: { Accept: 'application/json' }, signal: controller.signal, cache: 'no-store',
+        });
+        const raw = await response.text();
+        if (!response.ok) throw new Error('Jina Search returned HTTP ' + response.status + ': ' + raw.slice(0, 180));
+        let body: any;
+        try { body = JSON.parse(raw); } catch { body = { content: raw }; }
+        const data = Array.isArray(body?.data) ? body.data : Array.isArray(body?.results) ? body.results : [];
+        let results = data.map((item: any, index: number) => ({
+          title: String(item.title || item.name || 'Web result'), url: String(item.url || item.link || ''),
+          content: String(item.content || item.description || item.snippet || '').slice(0, 1400), index: index + 1,
+        })).filter((item: any) => /^https?:\/\//i.test(item.url));
+        if (!results.length) {
+          const content = String(body?.content || raw);
+          const blocks = content.split(/(?=Title:|^##? )/m).filter((part: string) => /https?:\/\//i.test(part));
+          results = blocks.slice(0, 5).map((part: string, index: number) => {
+            const title = part.match(/(?:Title:|^#{1,3} )\s*(.+)/m)?.[1]?.trim() || 'Web result';
+            const url = part.match(/(?:URL Source:|URL:|Source:)\s*(https?:\/\/[^\s]+)/i)?.[1] || part.match(/https?:\/\/[^\s)]+/)?.[0] || '';
+            return { title, url: url.replace(/[),.]+$/, ''), content: part.replace(/\s+/g, ' ').slice(0, 1400), index: index + 1 };
+          }).filter((item: any) => /^https?:\/\//i.test(item.url));
+        }
+        if (!results.length) throw new Error('Search returned no readable result links.');
+        return results.slice(0, 5);
+      } finally { window.clearTimeout(timer); }
+    },
+    async () => {
+      const controller = new AbortController();
+      const timer = window.setTimeout(() => controller.abort(), 16000);
+      try {
+        const response = await fetch('https://api.tavily.com/search', {
+          method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Tavily-Access-Mode': 'keyless' },
+          body: JSON.stringify({ query, search_depth: 'basic', max_results: 5, include_answer: false }), signal: controller.signal,
+        });
+        const body = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(body?.detail?.error || body?.error || body?.message || ('Tavily returned HTTP ' + response.status));
+        const results = (Array.isArray(body?.results) ? body.results : []).slice(0, 5).map((item: any, index: number) => ({
+          title: String(item.title || 'Web result'), url: String(item.url || ''),
+          content: String(item.content || '').slice(0, 1200), index: index + 1,
+        })).filter((item: any) => /^https?:\/\//i.test(item.url));
+        if (!results.length) throw new Error('Tavily returned no result links.');
+        return results;
+      } finally { window.clearTimeout(timer); }
+    },
+  ];
+  for (const provider of providers) {
+    try { return await provider(); }
+    catch (error: any) { failures.push(error?.message || 'Search provider unavailable'); }
   }
+  throw new Error('All free web-search routes failed. ' + failures.join(' | '));
 }
 
 async function askVexaAI(messages: Array<{ role: string; content: string }>, signal: AbortSignal) {
