@@ -1110,7 +1110,7 @@ function App() {
           </section>
           <section className="companion-strip"><div className="companion-mark">✳</div><div><small>04 / A SECOND PAIR OF HANDS</small><h2>Kitchen companion. Life companion.</h2><p>Get help with recipe steps, quantities, conversions and substitutions — or ask about anything beyond the kitchen.</p></div><button onClick={() => setPage('assistant')}>MEET YOUR AI COMPANION <span>↗</span></button></section>
           <p className="creator-signoff">MADE FOR CURIOUS COOKS · <b>LittleRedBigSmile</b> <span>♥</span></p>
-        </main> </main>
+        </main>
  ) : page === 'places' ? (
         <main className="places-page">
           <section className="places-hero"><span className="places-kicker">A PASSPORT FOR YOUR PALATE</span><h1>One world.<br/><em>So many tables.</em></h1><p>Explore the flavours, traditions and comfort dishes of different places. Choose a region to discover recipes inspired by its food culture.</p><img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=1800&q=92&fit=crop&auto=format" alt="A colourful table of food" onError={showFoodFallback} referrerPolicy="no-referrer"/></section>
