@@ -1369,3 +1369,16 @@ main,section,article,aside,nav,header,footer{
     display:none!important;width:0!important;height:0!important;
   }
 }
+
+
+/* External neural voice engine installer link */
+@media screen {
+  .voice-engine-link {
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    width:100%;min-height:44px;margin:12px 0;padding:11px 14px;
+    border:1px solid #a94c3d;border-radius:8px;
+    background:#241416;color:#ffe9df!important;
+    font-size:10px;font-weight:900;letter-spacing:.08em;text-decoration:none;
+  }
+  .voice-engine-link:active {background:#3a1b1b}
+}
