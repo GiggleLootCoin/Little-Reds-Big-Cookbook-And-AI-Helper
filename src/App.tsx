@@ -1067,50 +1067,50 @@ function App() {
         </main>
       ) : page === 'home' ? (
         <main className="editorial-home">
-          <section className="cover-story" style={{ backgroundImage: `linear-gradient(90deg,rgba(20,8,13,.88) 0%,rgba(25,9,15,.67) 48%,rgba(25,9,15,.16) 100%),url("${heroSlides[heroIndex].image}")` }}>
-            <div className="cover-copy">
-              <div className="eyebrow"><span/> LITTLE RED’S BIG COOKBOOK <span/></div>
-              <p className="cover-kicker">Good food. Real kitchens. Endless possibilities.</p>
-              <h1>Make something<br/><em>beautifully delicious.</em></h1>
-              <p className="cover-description">A generous collection of recipes, ingredient ideas and clever kitchen know-how. Start with what you have, then make it your own.</p>
-              <div className="cover-actions">
-                <button className="cover-primary" onClick={() => setPage('discover')}>EXPLORE THE COOKBOOK <span>↗</span></button>
-                <button className="cover-secondary" onClick={() => setPage('ingredients')}>FIND WHAT TO MAKE</button>
+          <section className="signature-cover">
+            <div className="signature-copy">
+              <div className="signature-overline"><span>THE LITTLE RED EDITION</span><b>NO. 01</b></div>
+              <p className="signature-kicker">A COOKBOOK FOR THE WAY WE REALLY EAT</p>
+              <h1>Good food.<br/><em>Big-hearted</em><br/>cooking.</h1>
+              <p className="signature-description">A generous collection of proper recipes, clever ingredient ideas and kitchen know-how. No rigid meal plans. Just brilliant things to make with what you have.</p>
+              <div className="signature-actions">
+                <button className="signature-primary" onClick={() => setPage('discover')}>OPEN THE COOKBOOK <span>↗</span></button>
+                <button className="signature-link" onClick={() => setPage('ingredients')}>I’VE GOT INGREDIENTS <span>→</span></button>
               </div>
-              <div className="hero-dish-label"><span>ON THE MENU</span><b>{heroSlides[heroIndex].name}</b><small>{heroSlides[heroIndex].note}</small></div>
-              <div className="cover-note">Created by LittleRedBigSmile · Made for real kitchens</div>
+              <div className="signature-byline"><span>CURATED WITH CARE</span><b>LittleRedBigSmile</b></div>
             </div>
+            <div className="signature-image">
+              <img src={heroSlides[heroIndex].image} alt={heroSlides[heroIndex].name} onError={showFoodFallback} referrerPolicy="no-referrer"/>
+              <div className="signature-image-shade"/>
+              <div className="signature-image-caption"><small>ON THE TABLE</small><b>{heroSlides[heroIndex].name}</b><span>{heroSlides[heroIndex].note}</span></div>
+              <div className="signature-edition-mark">LR<span>’S</span></div>
+            </div>
+            <div className="signature-bottomline"><span>REAL FOOD · REAL KITCHENS · ENDLESS POSSIBILITIES</span><span>SCROLL TO EXPLORE ↓</span></div>
           </section>
-          <section className="editorial-ribbon">
-            <span>FIND YOUR NEXT FAVOURITE</span><i>✳</i><span>COOK WITH WHAT YOU HAVE</span><i>✳</i><span>FOLLOW YOUR APPETITE</span><i>✳</i><span>MAKE IT YOURS</span>
-          </section>
+          <section className="editorial-ribbon"><span>COOK WITH WHAT YOU HAVE</span><i>✳</i><span>FOLLOW YOUR APPETITE</span><i>✳</i><span>MAKE IT YOURS</span></section>
           <section className="editorial-feature">
-            <div className="feature-heading"><div><small>FROM THE RECIPE SHELF</small><h2>A little inspiration<br/><em>for the table.</em></h2></div><button onClick={() => setPage('discover')}>THE WHOLE COLLECTION <span>↗</span></button></div>
+            <div className="feature-heading"><div><small>01 / THE RECIPE SHELF</small><h2>Something good<br/><em>is always cooking.</em></h2></div><button onClick={() => setPage('discover')}>BROWSE EVERY RECIPE <span>↗</span></button></div>
             <div className="feature-layout">
               <button className="feature-main" onClick={() => {setActive(data[5]);setServings(data[5].servings);}}>
                 <img src={data[5].image} alt={data[5].name} onError={showFoodFallback} referrerPolicy="no-referrer"/>
-                <span className="feature-label">READER FAVOURITE · {data[5].region.toUpperCase()}</span>
+                <span className="feature-label">A LITTLE RED FAVOURITE · {data[5].region.toUpperCase()}</span>
                 <span className="feature-title">{data[5].name}</span>
-                <span className="feature-meta">{data[5].time} MINUTES <i>·</i> {data[5].servings} SERVINGS <b>OPEN RECIPE ↗</b></span>
+                <span className="feature-meta">{data[5].time} MINUTES <i>·</i> {data[5].servings} SERVINGS <b>READ THE RECIPE ↗</b></span>
               </button>
-              <div className="feature-side">
-                {data.slice(0,4).map((r,index) => <button className="side-recipe" key={r.id} onClick={() => {setActive(r);setServings(r.servings);}}>
-                  <span className="side-number">0{index+1}</span><img src={r.image} alt="" onError={showFoodFallback} referrerPolicy="no-referrer"/><span className="side-info"><small>{r.region.toUpperCase()} · {r.time} MIN</small><b>{r.name}</b><i>VIEW RECIPE ↗</i></span>
-                </button>)}
-              </div>
+              <div className="feature-side">{data.slice(0,4).map((r,index) => <button className="side-recipe" key={r.id} onClick={() => {setActive(r);setServings(r.servings);}}><span className="side-number">0{index+1}</span><img src={r.image} alt="" onError={showFoodFallback} referrerPolicy="no-referrer"/><span className="side-info"><small>{r.region.toUpperCase()} · {r.time} MIN</small><b>{r.name}</b><i>VIEW RECIPE ↗</i></span></button>)}</div>
             </div>
           </section>
           <section className="ingredient-callout">
-            <div className="ingredient-art"><img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=1200&q=90&fit=crop&auto=format" alt="Fresh seasonal ingredients" onError={showFoodFallback} referrerPolicy="no-referrer"/></div>
-            <div className="ingredient-copy"><small>THE CLEVER BIT</small><h2>Start with what<br/><em>you’ve already got.</em></h2><p>A few things in the fridge. A half-full cupboard. A hungry household. Tell us what’s there and discover dishes you can actually make.</p><button onClick={() => setPage('ingredients')}>OPEN THE INGREDIENT FINDER <span>↗</span></button></div>
+            <div className="ingredient-art"><img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=1200&q=90&fit=crop&auto=format" alt="Fresh seasonal ingredients" onError={showFoodFallback} referrerPolicy="no-referrer"/><span className="ingredient-stamp">USE WHAT<br/>YOU’VE GOT</span></div>
+            <div className="ingredient-copy"><small>02 / THE CLEVER BIT</small><h2>Your fridge.<br/><em>Your rules.</em></h2><p>Half a bag of potatoes? A tin of chickpeas? A few odds and ends that need using? Start with the ingredients and find dishes that make sense. No day-by-day meal plans. No food waste lecture.</p><button onClick={() => setPage('ingredients')}>FIND SOMETHING TO MAKE <span>↗</span></button></div>
           </section>
           <section className="collection-preview">
-            <div className="feature-heading"><div><small>GOOD FOOD, NO FUSS</small><h2>Pick a mood.<br/><em>Find a dish.</em></h2></div><p>From comfort-food classics to bright, bold flavours from around the world. Follow your appetite, not a schedule.</p></div>
+            <div className="feature-heading"><div><small>03 / FOLLOW YOUR APPETITE</small><h2>Choose a craving.<br/><em>Meet your next favourite.</em></h2></div><p>Comforting classics, bright flavours and dishes from kitchens around the world. Pick what sounds good today.</p></div>
             <div className="collection-grid">{data.slice(6,12).map((r,index) => <button className="collection-card" key={r.id} onClick={() => {setActive(r);setServings(r.servings);}}><div className="collection-image"><img src={r.image} alt={r.name} onError={showFoodFallback} referrerPolicy="no-referrer"/><span>0{index+1}</span></div><small>{r.region.toUpperCase()} · {r.time} MIN</small><b>{r.name}</b><i>DISCOVER RECIPE ↗</i></button>)}</div>
           </section>
-          <section className="companion-strip"><div className="companion-mark">✳</div><div><small>A SECOND PAIR OF HANDS IN THE KITCHEN</small><h2>Meet your kitchen companion.</h2><p>Ask for conversions, portion maths, substitutions, step-by-step help or anything else on your mind.</p></div><button onClick={() => setPage('assistant')}>ASK RED’S AI <span>↗</span></button></section>
-          <p className="creator-signoff">A LITTLE SOMETHING FROM <b>LittleRedBigSmile</b> <span>♥</span></p>
-        </main>
+          <section className="companion-strip"><div className="companion-mark">✳</div><div><small>04 / A SECOND PAIR OF HANDS</small><h2>Kitchen companion. Life companion.</h2><p>Get help with recipe steps, quantities, conversions and substitutions — or ask about anything beyond the kitchen.</p></div><button onClick={() => setPage('assistant')}>MEET YOUR AI COMPANION <span>↗</span></button></section>
+          <p className="creator-signoff">MADE FOR CURIOUS COOKS · <b>LittleRedBigSmile</b> <span>♥</span></p>
+        </main> </main>
  ) : page === 'places' ? (
         <main className="places-page">
           <section className="places-hero"><span className="places-kicker">A PASSPORT FOR YOUR PALATE</span><h1>One world.<br/><em>So many tables.</em></h1><p>Explore the flavours, traditions and comfort dishes of different places. Choose a region to discover recipes inspired by its food culture.</p><img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=1800&q=92&fit=crop&auto=format" alt="A colourful table of food" onError={showFoodFallback} referrerPolicy="no-referrer"/></section>
