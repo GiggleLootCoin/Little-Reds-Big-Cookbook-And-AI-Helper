@@ -1,4 +1,5 @@
 name: Build and publish permanent cookbook site
+# Publishes the verified production build to the stable GitHub Pages address.
 on:
   push:
     branches: [main]
