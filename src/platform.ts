@@ -300,7 +300,7 @@ export const api = {
       } catch (primaryError: any) {
         try {
           const answer = await nativeChat(messages);
-          return { data: { answer: answer + (searchFailure ? '\n\nLive web search could not complete: ' + searchFailure : '') } };
+          return { data: { answer: answer + sourceFooter + (searchFailure ? '\n\nLive web search could not complete: ' + searchFailure : '') } };
         } catch (backupError: any) {
           const local = answerOffline(messages, false);
           const reason = backupError?.message || primaryError?.message || 'connection problem';
