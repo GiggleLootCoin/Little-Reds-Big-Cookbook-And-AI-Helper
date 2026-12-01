@@ -126,9 +126,9 @@ const recipeData = [
     ],
     steps: [
       'Cook the sausages in a frying pan over medium heat, turning regularly, for about 12–15 minutes or until browned and cooked through (75°C in the centre).',
-      'Peel and cut the potatoes into even chunks. Boil in salted water for 15–20 minutes until tender, then drain and mash with the butter and warm milk. Season to taste.'
-      'In a separate pan, fry the sliced onions over medium-low heat for 10–12 minutes until soft and golden.'
-      'Stir the flour into the onions and cook for 1 minute. Gradually whisk in the stock, bring to a simmer and cook for 5–8 minutes until smooth and thickened. Season to taste.'
+      'Peel and cut the potatoes into even chunks. Boil in salted water for 15–20 minutes until tender, then drain and mash with the butter and warm milk. Season to taste.',
+      'In a separate pan, fry the sliced onions over medium-low heat for 10–12 minutes until soft and golden.',
+      'Stir the flour into the onions and cook for 1 minute. Gradually whisk in the stock, bring to a simmer and cook for 5–8 minutes until smooth and thickened. Season to taste.',
       'Serve the sausages over the mash and spoon the onion gravy over the top.'
     ],
     tags: ['sausage', 'potato', 'onion', 'milk'],
@@ -180,9 +180,9 @@ const recipeData = [
       'Salt and black pepper, to taste',
     ],
     steps: [
-      'Rinse the lentils in a sieve until the water runs mostly clear. Finely chop the onion and cook in 1 tbsp oil over medium heat for 5–7 minutes until soft.'
-      'Add the garlic, ginger, turmeric and cumin. Stir for 30 seconds until fragrant.'
-      'Add the chopped tomatoes, rinsed lentils and stock. Stir well and bring to a gentle boil.'
+      'Rinse the lentils in a sieve until the water runs mostly clear. Finely chop the onion and cook in 1 tbsp oil over medium heat for 5–7 minutes until soft.',
+      'Add the garlic, ginger, turmeric and cumin. Stir for 30 seconds until fragrant.',
+      'Add the chopped tomatoes, rinsed lentils and stock. Stir well and bring to a gentle boil.',
       'Simmer gently for 18–22 minutes, stirring regularly, until the lentils have broken down and are soft. Add a little hot water if it becomes thicker than you like.',
       'Season with salt and black pepper. Finish with lemon juice and chopped coriander, if available.'
     ],
@@ -205,15 +205,14 @@ const recipeData = [
       '1 tbsp neutral oil',
       '400 ml coconut milk',
       '200 g chopped tomatoes',
-      '1 tbsp neutral oil',
       'Salt and black pepper, to taste',
       'Fresh coriander and lemon juice, optional to finish',
     ],
     steps: [
-      'Heat 1 tbsp oil in a saucepan. Finely chop the onion and cook for 5–6 minutes until soft. Add the garlic and cook for 30 seconds.'
-      'Stir in the curry paste and cook for 1 minute, adding a splash of water if it begins to stick.'
-      'Add the chopped tomatoes and coconut milk. Stir and bring to a gentle simmer.'
-      'Drain and rinse the chickpeas, then stir them into the sauce. Simmer gently for 15–20 minutes until thickened.'
+      'Heat 1 tbsp oil in a saucepan. Finely chop the onion and cook for 5–6 minutes until soft. Add the garlic and cook for 30 seconds.',
+      'Stir in the curry paste and cook for 1 minute, adding a splash of water if it begins to stick.',
+      'Add the chopped tomatoes and coconut milk. Stir and bring to a gentle simmer.',
+      'Drain and rinse the chickpeas, then stir them into the sauce. Simmer gently for 15–20 minutes until thickened.',
       'Taste and adjust salt, pepper and lemon juice. Finish with chopped coriander if available. Serve with cooked rice or flatbread (not included in the ingredient list).',
     ],
     tags: ['chickpeas', 'coconut', 'tomato', 'onion'],
@@ -236,10 +235,10 @@ const recipeData = [
       '1 tsp sesame oil',
     ],
     steps: [
-      'Heat 1 tsp neutral oil in a wok over medium-high heat. Beat the eggs, pour them in and scramble until just set. Transfer to a plate.'
-      'Add another teaspoon of oil if needed. Stir-fry the peas and sliced spring onions for 2–3 minutes.'
-      'Add the cold, cooked rice and break up any clumps. Toss for 3–4 minutes until piping hot throughout.'
-      'Add the soy sauce and 1 tsp sesame oil; toss to coat. Taste before adding any extra salt.'
+      'Heat 1 tsp neutral oil in a wok over medium-high heat. Beat the eggs, pour them in and scramble until just set. Transfer to a plate.',
+      'Add another teaspoon of oil if needed. Stir-fry the peas and sliced spring onions for 2–3 minutes.',
+      'Add the cold, cooked rice and break up any clumps. Toss for 3–4 minutes until piping hot throughout.',
+      'Add the soy sauce and 1 tsp sesame oil; toss to coat. Taste before adding any extra salt.',
       'Return the scrambled eggs and toss until everything is steaming hot. Serve immediately. Use rice that was cooled promptly and kept refrigerated; do not leave cooked rice at room temperature.'
     ],
     tags: ['rice', 'egg', 'peas', 'spring onion'],
@@ -266,10 +265,10 @@ const recipeData = [
       'Salt and black pepper, to taste',
     ],
     steps: [
-      'Blend the tomatoes and red pepper until smooth. Heat 1 tbsp oil in a wide, heavy-based pan and cook the chopped onion for 5 minutes. Add the garlic and cook for 30 seconds.'
-      'Stir in 2 tbsp tomato purée and cook for 1 minute. Add the blended tomato and pepper mixture and simmer uncovered for 10–15 minutes, stirring, until reduced and rich.'
-      'Stir in the thyme, rinsed rice and hot stock. Season lightly, remembering the stock may already contain salt.'
-      'Cover tightly and cook over the lowest heat for 20–25 minutes, until the rice is tender. Check once or twice; if the pan is dry before the rice is cooked, add a small splash of hot water. Avoid stirring repeatedly.'
+      'Blend the tomatoes and red pepper until smooth. Heat 1 tbsp oil in a wide, heavy-based pan and cook the chopped onion for 5 minutes. Add the garlic and cook for 30 seconds.',
+      'Stir in 2 tbsp tomato purée and cook for 1 minute. Add the blended tomato and pepper mixture and simmer uncovered for 10–15 minutes, stirring, until reduced and rich.',
+      'Stir in the thyme, rinsed rice and hot stock. Season lightly, remembering the stock may already contain salt.',
+      'Cover tightly and cook over the lowest heat for 20–25 minutes, until the rice is tender. Check once or twice; if the pan is dry before the rice is cooked, add a small splash of hot water. Avoid stirring repeatedly.',
       'Turn off the heat and leave covered for 5–10 minutes. Fluff gently with a fork and serve.'
     ],
     tags: ['rice', 'tomato', 'pepper', 'onion'],
@@ -371,10 +370,10 @@ const recipeData = [
       '80 g sugar',
     ],
     steps: [
-      'Heat the oven to 190°C conventional / 170°C fan. Lightly butter a medium baking dish.'
-      'Peel, core and slice the apples. Toss with 2 tbsp sugar and the cinnamon, then spread in the baking dish.'
-      'Cut the cold butter into cubes. Rub it into the flour with your fingertips until the mixture resembles coarse breadcrumbs, then stir in the remaining 80 g sugar.'
-      'Scatter the crumble evenly over the apples without pressing it down.'
+      'Heat the oven to 190°C conventional / 170°C fan. Lightly butter a medium baking dish.',
+      'Peel, core and slice the apples. Toss with 2 tbsp sugar and the cinnamon, then spread in the baking dish.',
+      'Cut the cold butter into cubes. Rub it into the flour with your fingertips until the mixture resembles coarse breadcrumbs, then stir in the remaining 80 g sugar.',
+      'Scatter the crumble evenly over the apples without pressing it down.',
       'Bake for 30–40 minutes until the topping is golden and the apples are bubbling at the edges. Rest for 10 minutes before serving.'
     ],
     tags: ['apple', 'flour', 'butter', 'sugar'],
