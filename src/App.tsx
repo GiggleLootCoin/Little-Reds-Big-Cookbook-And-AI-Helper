@@ -718,7 +718,7 @@ function App() {
       {
         role: 'assistant',
         content:
-          'Hello! I’m Red’s Kitchen Companion. Tell me what ingredients you have, what you fancy, or ask me anything about cooking. I can calculate quantities, scale servings and explain techniques.',
+          'Hello! I’m your AI companion inside Little Red’s Big Cookbook. We can talk about anything — everyday life, ideas, questions, research, creativity, or cooking. I can help you work things out, explore possibilities and calculate recipes when you need me.',
       },
     ]; });
   const handsFreeRef = useRef(false);
@@ -811,7 +811,7 @@ function App() {
         speakReply(imageReply);
         return;
       }
-      const r = await api.post('/api/ask', { messages: msgs.slice(-12), language: ({ 'en-GB': 'English (UK)', 'en-US': 'English (US)', es: 'Spanish', fr: 'French', de: 'German', it: 'Italian', pt: 'Portuguese', nl: 'Dutch', pl: 'Polish', ar: 'Arabic', hi: 'Hindi', zh: 'Chinese (Mandarin)', ja: 'Japanese' } as Record<string, string>)[language] || 'English (UK)' });
+      const r = await api.post('/api/ask', { messages: msgs.slice(-24), language: ({ 'en-GB': 'English (UK)', 'en-US': 'English (US)', es: 'Spanish', fr: 'French', de: 'German', it: 'Italian', pt: 'Portuguese', nl: 'Dutch', pl: 'Polish', ar: 'Arabic', hi: 'Hindi', zh: 'Chinese (Mandarin)', ja: 'Japanese' } as Record<string, string>)[language] || 'English (UK)' });
       const answer =
         r.data?.answer ||
         'I could not get a response just now. Please try again.';
