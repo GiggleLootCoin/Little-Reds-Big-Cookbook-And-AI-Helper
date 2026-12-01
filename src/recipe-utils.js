@@ -91,3 +91,30 @@ export function findIngredientMatches(recipes, ingredientInput) {
   }).filter(recipe => recipe.matchCount > 0)
     .sort((a, b) => b.matchCount - a.matchCount || a.time - b.time);
 }
+
+/**
+ * Screening aid for the 14 UK-regulated allergen groups. This checks named
+ * ingredients only; compound products and cross-contact still need label checks.
+ */
+export function getRecipeAllergens(recipe) {
+  const ingredients = (Array.isArray(recipe?.ingredients) ? recipe.ingredients : []).join(' ').toLowerCase();
+  const checks = [
+    ['Cereals containing gluten (wheat)', /\b(wheat|flour|bread|pasta|lasagne|couscous|flatbreads?|macaroni|spaghetti|barley|rye|oats?)\b/],
+    ['Crustaceans', /\b(prawns?|shrimp|crab|lobster|crayfish)\b/],
+    ['Eggs', /\beggs?\b/],
+    ['Fish', /\b(fish|cod|haddock|salmon|tuna|anchov(?:y|ies)|sardines?)\b/],
+    ['Peanuts', /\b(peanuts?|groundnuts?)\b/],
+    ['Soybeans', /\b(soy|soya|soybeans?|soy sauce)\b/],
+    ['Milk', /\b(milk|butter|cheese|cheddar|parmesan|yoghurt|yogurt|cream)\b/],
+    ['Tree nuts', /\b(almonds?|hazelnuts?|walnuts?|cashews?|pecans?|pistachios?|brazil nuts?|macadamias?)\b/],
+    ['Celery', /\bcelery\b/],
+    ['Mustard', /\bmustard\b/],
+    ['Sesame', /\bsesame\b/],
+    ['Sulphites', /\b(sulphur dioxide|sulfur dioxide|sulphites?|sulfites?|e220|e221|e222|e223|e224|e226|e227|e228)\b/],
+    ['Lupin', /\blupin\b/],
+    ['Molluscs', /\b(mussels?|oysters?|squid|octopus|clams?|cockles?|scallops?)\b/],
+  ];
+  const found = checks.filter(([, pattern]) => pattern.test(ingredients)).map(([name]) => name);
+  if (/\bdried apricots?\b/.test(ingredients) && !found.includes('Sulphites')) found.push('Possible sulphites — check dried-fruit label');
+  return found;
+}
