@@ -1,6 +1,8 @@
 name: Build and deploy cookbook
 # GitHub Pages is the permanent public host. This workflow is manual validation only.
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
