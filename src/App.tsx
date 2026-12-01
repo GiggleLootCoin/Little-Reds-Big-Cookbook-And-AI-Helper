@@ -678,11 +678,13 @@ async function printCookbook() {
 }
 
 function App() {
+  // The rotating cover uses the bundled 2560px / quality-95 photographs,
+  // not the smaller legacy WebP thumbnails used by the earlier hero carousel.
   const heroSlides = [
-    { name: 'Sunday Roast Chicken', image: appImage('images/roast-chicken.webp'), note: 'Golden roast chicken with crisp-edged vegetables' },
-    { name: 'Tomato Soup and Grilled Cheese', image: appImage('images/tomato-soup.webp'), note: 'Velvety tomato soup and a golden cheddar toastie' },
-    { name: 'Homestyle Beef Lasagne', image: appImage('images/lasagne.webp'), note: 'Rich beef ragù, creamy sauce and bubbling cheese' },
-    { name: 'Garlic Prawn Pasta', image: appImage('images/prawn-pasta.webp'), note: 'Garlic prawns, pasta, lemon and parsley' },
+    { name: 'Sunday Roast Chicken', image: appImage('images/food/photo-1544025162-d76694265947.jpg'), note: 'A generous Sunday table, golden and full of flavour' },
+    { name: 'A Table Full of Good Things', image: appImage('images/food/photo-1547592180-85f173990554.jpg'), note: 'Fresh colour, beautiful ingredients and proper food' },
+    { name: 'Pasta Night', image: appImage('images/food/photo-1551183053-bf91a1d81141.jpg'), note: 'Comforting pasta, rich sauce and a little indulgence' },
+    { name: 'Something Delicious', image: appImage('images/food/photo-1603894584373-5ac82b2ae398.jpg'), note: 'Big flavours and inspiration from kitchens around the world' },
   ];
   const [heroIndex, setHeroIndex] = useState(0);
 
@@ -1324,12 +1326,16 @@ function App() {
               <p>Integrated AI assistant · metric-first</p>
               <h4>Things I can help with</h4>
               {[
-                'Find dishes from your ingredients',
-                'Scale recipes and calculate quantities',
-                'Convert weights, volumes and temperatures',
-                'Suggest swaps and budget alternatives',
-                'Explain techniques step by step',
-                'Answer general questions too',
+                'Find dishes from the ingredients you already have',
+                'Scale recipes, calculate quantities and convert measurements',
+                'Search the live web and share the source links',
+                'Understand photos of ingredients, food, labels and kitchen problems',
+                'Generate original images and keep them in your private gallery',
+                'Speak hands-free and read answers aloud',
+                'Choose from the voices available on your device',
+                'Chat in English and a growing range of other languages',
+                'Help with everyday questions, directions and practical tasks',
+                'Keep saved recipes and chat history on this device',
               ].map(x => (
                 <p className="cap">✓　{x}</p>
               ))}
