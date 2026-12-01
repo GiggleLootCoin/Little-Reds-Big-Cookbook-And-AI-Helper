@@ -54,7 +54,7 @@ async function askVexaAI(messages: Array<{ role: string; content: string }>, sig
   while (true) {
     const { done, value } = await reader.read();
     buffer += decoder.decode(value || new Uint8Array(), { stream: !done });
-    const lines = buffer.split(/\\r?\\n/);
+    const lines = buffer.split(/\r?\n/);
     buffer = lines.pop() || '';
     for (const line of lines) {
       if (!line.startsWith('data:') || line.includes('[DONE]')) continue;
@@ -144,7 +144,34 @@ export const api = {
       return { data: { answer: answerWithSources, mode: sources.length ? 'web-assisted-ai' : 'hosted-ai', sources } };
     }
     if (path === '/api/ask-image') {
-      throw new Error('Photo understanding is not available yet. Your photo has not been uploaded.');
+      const imageBase64 = String(payload?.image || '').trim();
+      const mimeType = String(payload?.mimeType || 'image/jpeg');
+      const question = String(payload?.question || 'Describe this image and identify its main details.').trim();
+      if (!imageBase64) throw new Error('Choose a photo before asking me to analyse it.');
+      if (!/^image\/(jpeg|png|webp|gif)$/i.test(mimeType)) throw new Error('Please choose a JPEG, PNG, WebP or GIF image.');
+      if (imageBase64.length > 12_000_000) throw new Error('This photo is too large to analyse. Please choose a smaller image.');
+      const controller = new AbortController();
+      const timer = window.setTimeout(() => controller.abort(), 90000);
+      try {
+        const response = await fetch('https://vexa-ai.pages.dev/visual', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            prompt: question.slice(0, 2000),
+            image_base64: imageBase64,
+            mime_type: mimeType,
+            template: 'summary',
+          }),
+          signal: controller.signal,
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || result?.success !== true || typeof result?.response !== 'string') {
+          throw new Error(result?.error || result?.detail || 'Photo analysis returned HTTP ' + response.status + '.');
+        }
+        return { data: { answer: result.response, mode: 'image-analysis', model: result.model || 'vision' } };
+      } finally {
+        window.clearTimeout(timer);
+      }
     }
     if (path === '/api/generate-image') {
       const prompt = String(payload?.prompt || '').trim();
