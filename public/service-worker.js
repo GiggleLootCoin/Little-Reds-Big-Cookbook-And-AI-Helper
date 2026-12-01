@@ -1,4 +1,4 @@
-const CACHE = 'little-red-cookbook-v2';
+const CACHE = 'little-red-cookbook-v3';
 const BASE = new URL('./', self.location.href);
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.add(BASE.href)).then(() => self.skipWaiting()));
