@@ -887,7 +887,7 @@ function App() {
     return () => window.speechSynthesis.removeEventListener?.('voiceschanged', loadVoices);
   }, []);
   function speakReply(text: string, locale = language) {
-    if (!voice || !('speechSynthesis' in window)) return;
+    if (!voice || !('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') return;
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = locale;
@@ -953,19 +953,14 @@ function App() {
       setChat(m => [...m, { role: 'assistant', content: answer }]);
       speakReply(answer, responseLanguage);
     } catch (e) {
-      setChat(m => [
-        ...m,
-        {
-          role: 'assistant',
-          content:
-            e?.response?.data?.error || e?.message || 'The AI service could not be reached. Check your connection and try again.',
-        },
-      ]);
+      const errorMessage = e?.response?.data?.error || e?.message || 'The AI service could not be reached. Check your connection and try again.';
+      setChat(m => [...m, { role: 'assistant', content: errorMessage }]);
+      speakReply(errorMessage);
     } finally {
       askLockRef.current = false;
       setBusy(false);
       setImageBusy(false);
-      if (handsFreeRef.current && !voice) window.setTimeout(() => mic(), 600);
+      if (handsFreeRef.current && (!voice || !('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined')) window.setTimeout(() => mic(), 600);
     }
   }
   function chooseCameraPhoto(event: React.ChangeEvent<HTMLInputElement>) {
