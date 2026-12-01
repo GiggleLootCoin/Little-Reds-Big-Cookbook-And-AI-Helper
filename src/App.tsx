@@ -1046,7 +1046,7 @@ function App() {
         </main>
  ) : page === 'places' ? (
         <main className="places-page">
-          <section className="places-hero"><span className="places-kicker">A PASSPORT FOR YOUR PALATE</span><h1>One world.<br/><em>So many tables.</em></h1><p>Explore the flavours, traditions and comfort dishes of different places. Choose a region to discover recipes inspired by its food culture.</p><img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=1800&q=92&fit=crop&auto=format" alt="A colourful table of food"/></section>
+          <section className="places-hero"><span className="places-kicker">A PASSPORT FOR YOUR PALATE</span><h1>One world.<br/><em>So many tables.</em></h1><p>Explore the flavours, traditions and comfort dishes of different places. Choose a region to discover recipes inspired by its food culture.</p><img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=1800&q=92&fit=crop&auto=format" alt="A colourful table of food" onError={showFoodFallback} referrerPolicy="no-referrer"/></section>
           <section className="places-grid">{[
             {name:'Britain & Ireland',region:'British',note:'Comfort food and beloved classics',img:'photo-1544025162-d76694265947'},
             {name:'Italy',region:'Italy',note:'Pasta, sauces and simple pleasures',img:'photo-1551183053-bf91a1d81141'},
