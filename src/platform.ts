@@ -54,6 +54,7 @@ async function askVexaAI(messages: Array<{ role: string; content: string }>, sig
   while (true) {
     const { done, value } = await reader.read();
     buffer += decoder.decode(value || new Uint8Array(), { stream: !done });
+    if (done) buffer += '\n';
     const lines = buffer.split(/\r?\n/);
     buffer = lines.pop() || '';
     for (const line of lines) {
