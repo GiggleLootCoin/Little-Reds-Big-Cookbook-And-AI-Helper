@@ -46,3 +46,8 @@ test('leaves unquantified ingredients and invalid serving counts unchanged', () 
   assert.equal(scaledIngredient('Salt to taste', 4, 8), 'Salt to taste');
   assert.equal(scaledIngredient('200 g flour', 0, 8), '200 g flour');
 });
+
+
+test('does not pretend to generate images without an image model', () => {
+  assert.match(ask('Create an image of a red velvet cake'), /cannot create images/i);
+});
