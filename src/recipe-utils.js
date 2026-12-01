@@ -3,7 +3,7 @@ const FRACTIONS = { '½': 0.5, '⅓': 1/3, '⅔': 2/3, '¼': 0.25, '¾': 0.75, '
 function parseAmount(value) {
   const text = value.trim();
   if (FRACTIONS[text] !== undefined) return FRACTIONS[text];
-  const compactMixed = text.match(/^(\d+)([½⅓⅔¼¾⅛⅜⅝⅞])$/);
+  const spacedMixed = text.match(/^(\d+)\s+([½⅓⅔¼¾⅛⅜⅝⅞])$/);\n  if (spacedMixed) return Number(spacedMixed[1]) + FRACTIONS[spacedMixed[2]];\n  const compactMixed = text.match(/^(\d+)([½⅓⅔¼¾⅛⅜⅝⅞])$/);
   if (compactMixed) return Number(compactMixed[1]) + FRACTIONS[compactMixed[2]];
   if (/^\d+\s+\d+\/\d+$/.test(text)) {
     const [whole, fraction] = text.split(/\s+/);
@@ -37,7 +37,7 @@ const INGREDIENT_ALIASES = {
   scallion: ['spring onion'], 'spring onion': ['scallion'],
   capsicum: ['bell pepper', 'sweet pepper', 'pepper'],
   'bell pepper': ['capsicum', 'sweet pepper', 'pepper'],
-  mince: ['minced beef', 'ground beef'], 'ground beef': ['mince', 'minced beef'],
+  mince: ['minced beef', 'ground beef', 'beef mince'], 'minced beef': ['mince', 'ground beef', 'beef mince'],\n  'ground beef': ['mince', 'minced beef', 'beef mince'], 'beef mince': ['mince', 'minced beef', 'ground beef'],
   chilli: ['chili'], chili: ['chilli'],
 };
 
@@ -45,7 +45,7 @@ function normaliseIngredient(value) {
   return String(value).toLowerCase()
     .replace(/^\s*\d+(?:\.\d+|\/\d+)?\s*(?:g|kg|ml|l|tbsp|tsp|cups?|oz|lb)?\s*/i, ' ')
     .replace(/[½⅓⅔¼¾⅛⅜⅝⅞]/g, ' ')
-    .replace(/\b(tins?|cans?|fresh|frozen|chopped|dried|large|small|medium|boneless|skinless|peeled|grated|crushed|finely|roughly|sliced|diced|toasted|cooked|raw|ground|plain|unsalted|optional)\b/g, ' ')
+    .replace(/\b(tins?|cans?|fresh|frozen|chopped|dried|large|small|medium|boneless|skinless|peeled|grated|crushed|finely|roughly|sliced|diced|toasted|cooked|raw|plain|unsalted|optional)\b/g, ' ')
     .replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
