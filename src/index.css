@@ -1001,3 +1001,28 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 @keyframes recipe-photo-arrive{from{opacity:.35;transform:scale(1.035)}to{opacity:1;transform:scale(1)}}
 @media(max-width:650px){.cover-story{min-height:unset;background-position:center!important}.cover-photo{min-height:300px}}
 @media(prefers-reduced-motion:reduce){.cover-photo img{animation:none}}
+
+
+/* PREMIUM COOKBOOK ART DIRECTION — FULL BLEED EDITORIAL COVER */
+.editorial-home{width:100%;overflow:hidden;background:#f7f2e9;color:#271c1b}
+.cover-story{display:flex!important;align-items:center!important;justify-content:flex-start!important;min-height: min(780px, calc(100svh - 150px))!important;padding:clamp(42px,8vw,112px) clamp(24px,9vw,140px)!important;background-size:cover!important;background-position:center 52%!important;background-repeat:no-repeat!important;position:relative;isolation:isolate}
+.cover-story:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(17,7,11,.43),transparent 42%);pointer-events:none}
+.cover-copy{width:min(680px,100%)!important;max-width:680px!important;padding:0!important;color:#fff!important}
+.cover-copy .eyebrow{color:#f4c7b9!important;font-size:10px!important;letter-spacing:3px!important}
+.cover-copy .eyebrow span{background:#e9a18c!important}
+.cover-kicker{margin:36px 0 18px!important;color:#f5d4c9!important;font-size:clamp(17px,2vw,22px)!important}
+.cover-copy h1{color:#fff!important;font-size:clamp(48px,7.2vw,92px)!important;line-height:.99!important;letter-spacing:-2px!important;text-wrap:balance}
+.cover-copy h1 em{color:#f0b39f!important}
+.cover-description{max-width:510px!important;margin:24px 0 30px!important;color:rgba(255,255,255,.88)!important;font-size:clamp(14px,1.3vw,17px)!important;line-height:1.8!important}
+.cover-actions{gap:14px!important}
+.cover-primary{padding:17px 22px!important;border-radius:3px!important;background:#a93248!important;color:#fff!important;font-size:10px!important;letter-spacing:1.2px!important;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.cover-primary:hover{background:#c1465d!important;transform:translateY(-2px)}
+.cover-secondary{padding:15px 4px!important;border-bottom-color:rgba(255,255,255,.55)!important;color:#fff!important;font-size:10px!important}
+.cover-note{margin-top:28px!important;color:rgba(255,255,255,.76)!important;font-size:11px!important;letter-spacing:.3px!important}
+.hero-dish-label{display:flex;flex-direction:column;gap:5px;margin-top:36px;padding-left:15px;border-left:2px solid #e6a28f;max-width:390px;color:#fff}
+.hero-dish-label span{font-size:9px;font-weight:800;letter-spacing:2px;color:#f3bba9}
+.hero-dish-label b{font:400 25px/1.15 'DM Serif Display',Georgia,serif}
+.hero-dish-label small{font-size:12px;line-height:1.5;color:rgba(255,255,255,.8)}
+.editorial-ribbon{padding:17px 24px!important;background:#2d2020!important;color:#f8eee6!important}
+@media(max-width:700px){.cover-story{min-height:680px!important;min-height:calc(100svh - 170px)!important;padding:56px 24px 48px!important;background-position:58% center!important}.cover-copy{max-width:560px!important}.cover-kicker{margin-top:24px!important}.cover-copy h1{font-size:clamp(44px,12vw,68px)!important;letter-spacing:-1.4px!important}.cover-description{font-size:14px!important;line-height:1.7!important}.cover-actions{align-items:stretch!important;flex-direction:column!important;max-width:330px}.cover-primary,.cover-secondary{justify-content:center!important;text-align:center}.hero-dish-label{margin-top:28px!important}}
+@media(prefers-reduced-motion:reduce){.cover-primary{transition:none!important}}
