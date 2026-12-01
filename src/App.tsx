@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { api, image as imageTools } from './platform';
+import { loadRedAIBrain, isRedAIBrainReady } from './redai-brain';
 import { scaledIngredient } from './recipe-utils.js';
 import {
   ChefHat,
@@ -701,6 +702,9 @@ function App() {
     [input, setInput] = useState(''),
     [dockInput, setDockInput] = useState(''),
     [busy, setBusy] = useState(false),
+    [brainProgress, setBrainProgress] = useState(0),
+    [brainBusy, setBrainBusy] = useState(false),
+    [brainStatus, setBrainStatus] = useState(() => isRedAIBrainReady() ? 'Ready on this device' : 'Not downloaded yet'),
     [voice, setVoice] = useState(true),
     [listening, setListening] = useState(false),
     [handsFree, setHandsFree] = useState(false),
@@ -800,6 +804,16 @@ function App() {
       .filter(r => r.matched.length)
       .sort((a, b) => b.matched.length - a.matched.length);
   }, [ingredients]);
+  async function loadBrain() {
+    if (brainBusy || isRedAIBrainReady()) return;
+    setBrainBusy(true); setBrainProgress(0); setBrainStatus('Preparing local AI…');
+    try {
+      await loadRedAIBrain(setBrainProgress);
+      setBrainStatus('Ready on this device');
+    } catch (error: any) {
+      setBrainStatus(error?.message || 'The local AI could not load on this device.');
+    } finally { setBrainBusy(false); }
+  }
   async function ask(text = input) {
     if (!text.trim() || busy) return;
     const msgs = [...chat, { role: 'user', content: text }];
@@ -1307,7 +1321,7 @@ function App() {
                 </article>
               ))}
             </div>
-          ) : <div className="gallery-empty"><Images size={48}/><h2>Your gallery is ready.</h2><p>Generate an image in AI Companion and it will appear here automatically.</p><button className="redbtn" onClick={() => setPage('assistant')}><WandSparkles size={16}/> CREATE YOUR FIRST IMAGE</button></div>}
+          ) : <div className="gallery-empty"><Images size={48}/><h2>Your gallery is ready.</h2><p>Your previously saved images remain stored here on this device. New image generation is not enabled in this no-API version.</p><button className="redbtn" onClick={() => setPage('assistant')}><WandSparkles size={16}/> BACK TO COMPANION</button></div>}
         </main>
       ) : (
         <main className="content chatpage">
@@ -1323,18 +1337,19 @@ function App() {
                 <Sparkles />
               </div>
               <h3>Red’s Kitchen Companion</h3>
-              <p>Integrated AI assistant · metric-first</p>
+              <p>Private on-device AI · metric-first</p>
+              <div className="local-ai-panel"><b>RED’S LOCAL AI BRAIN</b><span>{brainStatus}</span>{brainBusy && <div className="local-ai-progress"><i style={{width: brainProgress + '%'}}/></div>}<button className="redbtn" type="button" onClick={loadBrain} disabled={brainBusy || isRedAIBrainReady()}>{brainBusy ? 'DOWNLOADING ' + brainProgress + '%' : isRedAIBrainReady() ? 'LOCAL AI READY' : 'DOWNLOAD LOCAL AI BRAIN · ~429 MB'}</button><small>Downloads once on Wi-Fi and runs on this device. Speed depends on your phone. Keep at least 600 MB free.</small></div>
               <h4>Things I can help with</h4>
               {[
                 'Find dishes from the ingredients you already have',
                 'Scale recipes, calculate quantities and convert measurements',
-                'Search the live web and share the source links',
-                'Understand photos of ingredients, food, labels and kitchen problems',
-                'Generate original images and keep them in your private gallery',
+                'Use the built-in ingredient finder and practical offline kitchen tools',
+                'Keep saved recipes and chat history privately on this device',
+                'Use the local AI brain without sending prompts to a hosted AI service',
                 'Speak hands-free and read answers aloud',
                 'Choose from the voices available on your device',
                 'Chat in English and a growing range of other languages',
-                'Help with everyday questions, directions and practical tasks',
+                'Use browser speech input and spoken replies where your phone supports them',
                 'Keep saved recipes and chat history on this device',
               ].map(x => (
                 <p className="cap">✓　{x}</p>
@@ -1417,53 +1432,16 @@ function App() {
           </div>
           <section className="image-studio">
             <div className="image-studio-heading">
-              <div>
-                <small>AI IMAGE GENERATOR · COMMUNITY MODELS</small>
-                <h2>Create an original image.</h2>
-                <p>Describe what you want and generate a brand-new image. Food, artwork, scenes, designs or anything else.</p>
+              <div><small>PRIVATE ON-DEVICE MODE</small><h2>Your privacy comes first.</h2>
+                <p>Chat prompts stay on this phone. The optional RedAI brain runs locally after its first download. This no-API edition does not offer live web search, photo understanding or new image generation; previously saved gallery images remain available.</p>
               </div>
-              <ImagePlus size={30} />
+              <Sparkles size={30}/>
             </div>
-            <form className="image-prompt" onSubmit={e => { e.preventDefault(); makeImage(); }}>
-              <input
-                value={imagePrompt}
-                onChange={e => setImagePrompt(e.target.value)}
-                placeholder="A beautiful Sunday roast on a rustic table…"
-                aria-label="Describe the image to generate"
-              />
-              <button className="redbtn" disabled={imageBusy || !imagePrompt.trim()}>
-                <WandSparkles size={17} /> {imageBusy ? 'CREATING…' : 'GENERATE IMAGE'}
-              </button>
-            </form>
-            {imageBusy && <p className="muted">Creating your image. This can take a little moment…</p>}
-            {imageError && <p className="image-error" role="alert">{imageError}</p>}
-            {generatedImage && (
-              <div className="generated-image-wrap">
-                <img src={generatedImage} alt="AI-generated image" />
-                <div className="image-action-row"><a className="image-download" href={generatedImage} download="little-red-ai-image.png"><Download size={16}/> DOWNLOAD IMAGE</a><button className="image-download-button" onClick={() => setPage('gallery')}><Images size={16}/> OPEN MY GALLERY</button></div>
-                <p className="gallery-saved-note">✓ Automatically saved to My Gallery on this device</p>
-              </div>
-            )}
-          </section>
-          <section className="camera-studio">
-            <div className="camera-studio-heading">
-              <div><small>SHOW THE AI WHAT YOU'VE GOT</small><h2>Ask about something you can see.</h2>
-                <p>Take a photo of your ingredients, fridge, cupboard, food label or a cooking problem. The AI will inspect the picture and give practical guidance.</p></div>
-              <Camera size={30}/>
-            </div>
-            <label className="camera-pick"><Camera size={18}/> TAKE A PHOTO OR CHOOSE FROM GALLERY
-              <input type="file" accept="image/*" capture="environment" onChange={chooseCameraPhoto}/>
-            </label>
-            {cameraPreview && <div className="camera-preview"><img src={cameraPreview} alt="Photo ready for AI analysis"/>
-              <button type="button" className="camera-remove" onClick={clearCameraPhoto} aria-label="Remove photo"><X size={18}/></button></div>}
-            <textarea className="camera-question" value={cameraQuestion} onChange={e=>setCameraQuestion(e.target.value)} placeholder="What would you like the AI to check?"/>
-            <button className="redbtn" type="button" disabled={!cameraFile || cameraBusy} onClick={analyseCameraPhoto}><Eye size={17}/> {cameraBusy?'ANALYSING PHOTO…':'SHOW THIS TO THE AI'}</button>
-            <p className="camera-note">Photos are sent to the AI service for analysis. Check food freshness, allergens and safety yourself where uncertain. This uses individual photos, not continuous live video.</p>
           </section>
           <div className="web-search-control automatic-research">
             <span className="research-pulse" aria-hidden="true"></span>
-            <strong>LIVE RESEARCH · AUTOMATIC</strong>
-            <span>Red checks relevant web sources when you ask a question. No switch or extra step needed.</span>
+            <strong>PRIVATE OFFLINE MODE</strong>
+            <span>No external AI, image or search services are contacted. Paste information you want help understanding into the companion.</span>
           </div>
 
         </main>
