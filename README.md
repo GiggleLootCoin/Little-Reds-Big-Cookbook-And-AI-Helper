@@ -11,12 +11,13 @@ A responsive, installable ingredient-led cookbook with Red’s AI companion.
 - Chat with a hosted AI companion, with an optional local RedAI model when downloaded.
 - Search the live web for current questions and show source links with researched answers.
 - Generate original images from text prompts and save creations to the device gallery.
+- Ask questions about photos from the phone camera or gallery, including ingredient identification and label reading.
 - Save recipes and keep chat history locally in the browser.
 - Read replies aloud, use browser speech input and select supported device voices.
 - Install as a Progressive Web App on supported Android browsers.
 
 ## AI, web search and image generation
-The companion first uses Vexa AI's documented multi-provider chat endpoint, then falls back to Pollinations if that service is unavailable. Live web searches use Tavily's keyless search access and pass the retrieved summaries to the AI for a sourced answer. Image creation first uses Vexa AI's image endpoint and retrieves the generated image through its image proxy; Pollinations is the fallback. These are community/free services, not guaranteed infrastructure: availability, provider routing, response speed, safety filters and per-IP rate limits can change. No anonymous service can promise unlimited or uninterrupted use. The app reports provider failures instead of pretending a request succeeded.
+The companion first uses Vexa AI's documented multi-provider chat endpoint, then falls back to Pollinations if that service is unavailable. If the optional local model fails while generating a reply, the app attempts hosted AI instead. Live web searches use Tavily's keyless search access and pass the retrieved summaries to the AI for a sourced answer. Image creation first uses Vexa AI's image endpoint and retrieves the generated image through its image proxy; Pollinations is the fallback. These are community/free services, not guaranteed infrastructure: availability, provider routing, response speed, safety filters and per-IP rate limits can change. No anonymous service can promise unlimited or uninterrupted use. The app reports provider failures instead of pretending a request succeeded.
 
 When the optional RedAI model is loaded, ordinary non-search chat can run locally on the device. Web-search requests use hosted AI so the retrieved sources can be summarised and cited. Web search and image generation need an internet connection.
 
