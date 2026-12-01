@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { api, image as imageTools, isRedAIBrainReady, loadRedAIBrain, askRedAIBrain } from './platform';
+import { api, image as imageTools, isRedAIBrainReady, loadRedAIBrain } from './platform';
 import { scaledIngredient } from './recipe-utils';
 import {
   ChefHat,
@@ -758,10 +758,12 @@ function App() {
     setInput('');
     setBusy(true);
     try {
-      const imageAction = /\b(generate|create|draw|make|render|design|produce|paint|illustrate)\b/i.test(text);
-      const imageSubject = /\b(images?|pictures?|photos?|illustrations?|artworks?|portraits?|wallpapers?|graphics?|visuals?|art)\b/i.test(text);
-      const directImageRequest = /\b(show|give|make|create|generate|draw|render|produce|paint)\s+(me\s+)?(an?\s+)?(image|picture|photo|illustration|artwork|portrait|wallpaper|graphic|visual)\b/i.test(text);
-      const wantsImage = (imageAction && imageSubject) || directImageRequest || /\b(can|could|would)\s+you\s+(generate|create|draw|make|render)\s+(images?|pictures?|photos?|artwork|visuals?)\b/i.test(text);
+      // A question about whether the assistant CAN create images is not an image-generation command.
+      // Only generate when the user actually asks for a picture, preferably with a subject.
+      const directImageRequest = /\b(show|give|make|create|generate|draw|render|produce|paint|illustrate)\s+(me\s+)?(an?\s+)?(image|picture|photo|illustration|artwork|portrait|wallpaper|graphic|visual)\b/i.test(text);
+      const describedImageRequest = /\b(generate|create|draw|make|render|paint|illustrate)\s+(me\s+)?(an?\s+)?(image|picture|photo|illustration|artwork|portrait|wallpaper|graphic|visual)\s+(of|showing|with|for)\s+\S+/i.test(text);
+      const capabilityOnlyQuestion = /\b(can|could|would|do)\s+you\s+(also\s+)?(generate|create|draw|make|render|paint|illustrate)\s+(an?\s+)?(images?|pictures?|photos?|illustrations?|artworks?|portraits?|wallpapers?|graphics?|visuals?)\s*[?!.]*$/i.test(text.trim());
+      const wantsImage = !capabilityOnlyQuestion && (directImageRequest || describedImageRequest);
       if (wantsImage) {
         setImageBusy(true);
         const imageResult = await api.post('/api/generate-image', { prompt: text.trim() });
@@ -780,11 +782,11 @@ function App() {
         speakReply(imageReply);
         return;
       }
-      const languageInstruction = language === 'auto' ? 'Detecta el idioma del mensaje más reciente del usuario y responde en ese mismo idioma, de forma natural y clara. No limites la conversación al inglés o al español: admite cualquier idioma que puedas comprender. Si el usuario cambia de idioma, síguelo automáticamente. Si no puedes identificar el idioma con confianza, pregunta brevemente cuál prefiere.' : es ? 'Responde siempre en español claro y natural. Mantén nombres propios y unidades correctamente. Si el usuario pide otro idioma, cambia a ese idioma.' : 'Reply in clear, natural English. If the user asks for another language, switch to that language.';
-      const bilingualMessages = [{ role: 'system', content: languageInstruction }, ...msgs.slice(-12)];
-      const r = redAiReady
-        ? { data: { answer: await askRedAIBrain([{ role: 'system', content: 'You are Red’s Kitchen Companion, a thoughtful, caring, practical general-purpose assistant created for LittleRedBigSmile. Help with cooking, ingredients, measurements, conversions, recipe scaling, directions and everyday questions. Show calculations clearly, use metric units by default, ask when important details are missing, distinguish verified facts from uncertainty, and never invent web searches or claim live information. For food safety and allergies, be cautious and recommend authoritative checks.' }, ...bilingualMessages] as any) } }
-        : await api.post('/api/ask', { messages: bilingualMessages, webSearch: false, language });
+      const languageInstruction = language === 'auto' ? 'Detect the language of the latest user message and reply naturally in that same language. Follow language changes.' : es ? 'Responde siempre en español claro y natural, salvo que el usuario pida otro idioma.' : 'Reply in clear, natural English unless the user asks for another language.';
+      const companionRules = 'You are Red’s Kitchen Companion, a capable, thoughtful general-purpose assistant created for LittleRedBigSmile. Answer the exact question first, clearly and naturally. Help with cooking, ingredient ideas, quantities, unit conversions, recipe scaling, practical instructions, directions and everyday questions. Show calculations step by step when useful; use metric units by default and state assumptions. If asked whether you are working, say you are available and answer the specific capabilities accurately. Image creation is available through the Create Image feature; do not start image generation just because the user asks whether you can generate images. Web search currently opens Google results in a separate browser tab; do not pretend you have read those results or cite pages you have not seen. Never output interface labels, download instructions, random numbers, rate limits or irrelevant fragments as an answer. Never claim a search, image or action succeeded unless it actually did. Be honest about limitations and ask one concise question only when needed. For food safety and allergies, be cautious and recommend authoritative checks.';
+      const bilingualMessages = [{ role: 'system', content: languageInstruction + ' ' + companionRules }, ...msgs.slice(-12)];
+      // Prefer the stronger online assistant for normal conversation. The local GGUF is retained as a fallback.
+      const r = await api.post('/api/ask', { messages: bilingualMessages, webSearch, language });
       const answer =
         r.data?.answer ||
         'I could not get a response just now. Please try again.';
@@ -1272,9 +1274,9 @@ function App() {
           <div className="web-search-control">
             <label>
               <input type="checkbox" checked={webSearch} onChange={e => setWebSearch(e.target.checked)} />
-              <Globe2 size={17} /> Open a web search for this question
+              <Globe2 size={17} /> Open Google web results in another tab
             </label>
-            <span>When you send your question, a separate browser search opens. Results are not imported into this chat; paste anything useful back here.</span>
+            <span>Google opens a separate tab. The assistant does not automatically read those search results yet.</span>
           </div>
           <div className="chatlayout">
             <aside>
@@ -1282,10 +1284,10 @@ function App() {
                 <Sparkles />
               </div>
               <h3>Red’s Kitchen Companion</h3>
-              <p>{redAiReady ? 'RedAI local brain · running on this device' : 'Community-powered AI · free anonymous access'}</p>
+              <p>{redAiReady ? 'RedAI local brain · running on this device' : 'Online AI first · local fallback when loaded'}</p>
               <div className="handsfree-control">
                 <button type="button" className="redbtn" onClick={activateRedAIBrain} disabled={redAiReady || redAiLoading}>{redAiReady ? 'REDAI BRAIN READY' : redAiLoading ? `LOADING REDAI ${redAiProgress}%` : 'LOAD REDAI BRAIN'}</button>
-                <small>{redAiReady ? 'Your existing RedAI GGUF is connected. Chat now runs locally on this device.' : redAiLoading ? 'Downloading and preparing the 429 MB model. Keep this page open and use Wi-Fi.' : 'Optional one-time download: about 429 MB. The model is loaded only when you tap this button.'}</small>
+                <small>{redAiReady ? 'Your existing RedAI GGUF is connected. The local model is available as a fallback when online AI is unavailable.' : redAiLoading ? 'Downloading and preparing the 429 MB model. Keep this page open and use Wi-Fi.' : 'Optional one-time download: about 429 MB. The model is loaded only when you tap this button.'}</small>
                 {redAiError && <small role="alert">{redAiError}</small>}
               </div>
               <h4>Things I can help with</h4>
