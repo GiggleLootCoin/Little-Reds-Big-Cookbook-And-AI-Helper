@@ -702,7 +702,6 @@ function App() {
     [input, setInput] = useState(''),
     [dockInput, setDockInput] = useState(''),
     [busy, setBusy] = useState(false),
-    [webSearchMode, setWebSearchMode] = useState(false),
     [brainProgress, setBrainProgress] = useState(0),
     [brainBusy, setBrainBusy] = useState(false),
     [brainStatus, setBrainStatus] = useState(() => isRedAIBrainReady() ? 'Ready on this device' : 'Not downloaded yet'),
@@ -819,17 +818,15 @@ function App() {
   async function ask(text = input) {
     if (!text.trim() || askLockRef.current) return;
     askLockRef.current = true;
-    const finalText = webSearchMode ? 'Search the web for: ' + text.trim() : text.trim();
-    const msgs = [...chat, { role: 'user', content: finalText }];
+    const msgs = [...chat, { role: 'user', content: text.trim() }];
     setChat(msgs);
     setInput('');
-    setWebSearchMode(false);
     setBusy(true);
     try {
-      const imageAction = !webSearchMode && /\b(generate|create|draw|make|render|design|produce|paint|illustrate)\b/i.test(text);
-      const imageSubject = !webSearchMode && /\b(images?|pictures?|photos?|illustrations?|artworks?|portraits?|wallpapers?|graphics?|visuals?|art)\b/i.test(text);
-      const directImageRequest = !webSearchMode && /\b(show|give|make|create|generate|draw|render|produce|paint)\s+(me\s+)?(an?\s+)?(image|picture|photo|illustration|artwork|portrait|wallpaper|graphic|visual)\b/i.test(text);
-      const wantsImage = !webSearchMode && ((imageAction && imageSubject) || directImageRequest || /\b(can|could|would)\s+you\s+(generate|create|draw|make|render)\s+(images?|pictures?|photos?|artwork|visuals?)\b/i.test(text));
+      const imageAction = /\b(generate|create|draw|make|render|design|produce|paint|illustrate)\b/i.test(text);
+      const imageSubject = /\b(images?|pictures?|photos?|illustrations?|artworks?|portraits?|wallpapers?|graphics?|visuals?|art)\b/i.test(text);
+      const directImageRequest = /\b(show|give|make|create|generate|draw|render|produce|paint)\s+(me\s+)?(an?\s+)?(image|picture|photo|illustration|artwork|portrait|wallpaper|graphic|visual)\b/i.test(text);
+      const wantsImage = ((imageAction && imageSubject) || directImageRequest || /\b(can|could|would)\s+you\s+(generate|create|draw|make|render)\s+(images?|pictures?|photos?|artwork|visuals?)\b/i.test(text));
       if (wantsImage) {
         setImageBusy(true);
         const imageResult = await api.post('/api/generate-image', { prompt: text.trim() });
@@ -1411,10 +1408,9 @@ function App() {
                   <button onClick={() => ask(x)}>{x}</button>
                 ))}
               </div>
-              <label className="web-search-toggle" style={{display:'flex',alignItems:'center',gap:9,margin:'14px 0',padding:'11px 13px',border:'1px solid #59313b',borderRadius:9,background:'#171315',fontSize:13}}>
-                <input type="checkbox" checked={webSearchMode} onChange={e=>setWebSearchMode(e.target.checked)} style={{accentColor:'#e34c43',width:18,height:18}}/>
-                <span><b>SEARCH THE WEB</b><small style={{display:'block',opacity:.75,marginTop:3}}>Use live online sources for this question.</small></span>
-              </label>
+              <div className="automatic-search-note" role="note" style={{display:'flex',alignItems:'center',gap:9,margin:'14px 0',padding:'11px 13px',border:'1px solid #59313b',borderRadius:9,background:'#171315',fontSize:13}}>
+                <Search size={17} style={{color:'#e34c43',flexShrink:0}}/><span><b>AUTOMATIC WEB RESEARCH</b><small style={{display:'block',opacity:.75,marginTop:3}}>Ask naturally. I’ll search online whenever your question needs current information or you ask me to look something up.</small></span>
+              </div>
               <section className="photo-question" aria-label="Ask about a photo" style={{margin:'16px 0',padding:16,border:'1px solid #59313b',borderRadius:14,background:'#171315',display:'grid',gap:12}}>
                 <div style={{display:'flex',alignItems:'center',gap:9,fontWeight:800}}><Camera size={18}/> ASK ABOUT A PHOTO</div>
                 <p style={{margin:0,fontSize:13,opacity:.8}}>Choose a photo from your phone or take a new one. Ask me to identify ingredients, read a label, or explain what is shown.</p>
@@ -1477,8 +1473,8 @@ function App() {
           </section>
           <div className="web-search-control automatic-research">
             <span className="research-pulse" aria-hidden="true"></span>
-            <strong>LIVE WEB RESEARCH</strong>
-            <span>Ask Red to look things up online. Answers using web results should include source links; check important information against original sources.</span>
+            <strong>AUTOMATIC WEB RESEARCH</strong>
+            <span>Red decides when a question needs fresh online information, searches automatically and includes source links when available.</span>
           </div>
 
         </main>
