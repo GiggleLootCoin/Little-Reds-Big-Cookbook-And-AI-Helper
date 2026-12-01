@@ -1,4 +1,4 @@
-const CACHE = 'little-red-cookbook-v13';
+const CACHE = 'little-red-cookbook-v14';
 const BASE = new URL('./', self.location.href);
 
 self.addEventListener('install', event => {
