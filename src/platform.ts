@@ -21,7 +21,7 @@ async function searchWeb(query: string) {
       const controller = new AbortController();
       const timer = window.setTimeout(() => controller.abort(), 16000);
       try {
-        const response = await fetch('https://s.jina.ai/?q=' + encodeURIComponent(query), {
+        const response = await fetch('https://s.jina.ai/' + encodeURIComponent(query), {
           method: 'GET', headers: { Accept: 'application/json' }, signal: controller.signal, cache: 'no-store',
         });
         const raw = await response.text();
