@@ -2,7 +2,7 @@
 
 By **LittleRedBigSmile**.
 
-A responsive, installable cookbook and practical AI kitchen companion. This repository is the source of truth; the app is built and hosted as a static site with **GitHub Pages**. It does not require AppDeploy, a paid hosting subscription, or a hosted backend.
+A responsive, installable cookbook and practical AI kitchen companion. This repository is the source of truth. GitHub Actions builds the app and publishes the finished static site to independent hosting; visitors do not need GitHub. It does not require AppDeploy, a paid hosting subscription, or a private backend.
 
 ## What works in the browser
 
@@ -25,7 +25,7 @@ Photos and prompts sent to community AI services leave the device and may be pro
 
 ## Hosting
 
-GitHub Pages serves the static site. GitHub Actions runs tests, TypeScript checks and the production build before publishing. GitHub Pages hosting does not provide a private server-side AI runtime. The current free/community AI approach is therefore browser-to-provider; no secret API keys are embedded in the repository.
+GitHub is used for source control and the automatic build only. The `Build and publish cookbook off GitHub` workflow uploads the production site to independent static hosting at Ship.page, so the public cookbook is not a GitHub Pages site. Anonymous Ship.page deployments are temporary unless claimed; the current free claim terms shown at deployment limit the initial claimed period, so long-term free hosting is not guaranteed. The AI runs browser-to-provider; no private server-side AI runtime or secret API keys are embedded in the repository.
 
 ## Run locally
 
