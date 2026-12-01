@@ -104,86 +104,49 @@ async function nativeChat(messages: any[]) {
 const webSearchCache = new Map<string, { at: number; text: string }>();
 
 async function searchWeb(query: string) {
-  const normalized = query.trim().replace(/\s+/g, ' ');
+  const normalized = query.trim().replace(/\\s+/g, ' ').slice(0, 500);
+  if (!normalized) throw new Error('Enter a question to search.');
   const cacheKey = normalized.toLowerCase();
   const cached = webSearchCache.get(cacheKey);
   if (cached && Date.now() - cached.at < 5 * 60 * 1000) return cached.text;
 
   const errors: string[] = [];
-  // Tavily's keyless search is designed for browser use and requires no account or key.
-  try {
+  const encoded = encodeURIComponent(normalized);
+  // Keyless browser-friendly search routes. Each is isolated so one blocked
+  // provider does not prevent the next provider from being tried.
+  const routes = [
+    { name: 'Jina Search', url: 'https://s.jina.ai/' + encoded },
+    { name: 'Google reader', url: 'https://r.jina.ai/http://www.google.com/search?q=' + encoded },
+    { name: 'Bing reader', url: 'https://r.jina.ai/http://www.bing.com/search?q=' + encoded },
+    { name: 'DuckDuckGo reader', url: 'https://r.jina.ai/http://html.duckduckgo.com/html/?q=' + encoded },
+  ];
+
+  for (const route of routes) {
     const controller = new AbortController();
     const timer = window.setTimeout(() => controller.abort(), 18000);
-    let response: Response;
     try {
-      // Do not use requestJson here: its extra Client-Agent header causes a
-      // browser CORS preflight rejection on Tavily's otherwise CORS-enabled API.
-      response = await fetch('https://api.tavily.com/search', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'X-Tavily-Access-Mode': 'keyless',
-        },
-        body: JSON.stringify({
-          query: normalized,
-          topic: 'general',
-          search_depth: 'basic',
-          max_results: 6,
-          include_answer: false,
-          include_raw_content: false,
-        }),
+      const response = await fetch(route.url, {
+        method: 'GET',
+        headers: { Accept: 'text/plain, text/markdown;q=0.9, */*;q=0.5' },
         signal: controller.signal,
+        cache: 'no-store',
       });
-    } finally {
-      window.clearTimeout(timer);
-    }
-    const responseBody = await response.json().catch(() => ({} as any));
-    if (!response.ok) {
-      const detail = responseBody?.detail?.error || responseBody?.message || responseBody?.error || ('HTTP ' + response.status);
-      throw new Error(String(detail));
-    }
-    const responseData = responseBody;
-    const results = Array.isArray(responseData.results) ? responseData.results : [];
-    if (results.length) {
-      const text = results.map((item: any, index: number) =>
-        '[' + (index + 1) + '] ' + String(item.title || 'Web result') +
-        '\nURL: ' + String(item.url || '') +
-        '\n' + String(item.content || '').slice(0, 1600)
-      ).join('\n\n');
-      webSearchCache.set(cacheKey, { at: Date.now(), text });
-      return text;
-    }
-    errors.push('Tavily returned no results');
-  } catch (error: any) {
-    errors.push('Tavily: ' + (error?.message || 'unavailable'));
-  }
-
-  // Jina Search is a free, keyless search endpoint. The CORS relay is used only
-  // for this GET fallback because the search provider does not expose browser CORS.
-  const jinaUrl = 'https://s.jina.ai/' + encodeURIComponent(normalized);
-  for (const url of [
-    'https://proxy.cors.dev/' + jinaUrl,
-    'https://r.jina.ai/http://html.duckduckgo.com/html/?q=' + encodeURIComponent(normalized),
-  ]) {
-    try {
-      const response = await fetch(url, {
-        headers: { Accept: 'text/plain' },
-        signal: AbortSignal.timeout(22000),
-      });
-      const proxyError = response.headers.get('X-Cors-Error');
-      if (proxyError) throw new Error(proxyError);
       if (!response.ok) throw new Error('HTTP ' + response.status);
-      const text = (await response.text()).trim();
-      if (text.length < 160) throw new Error('The search provider returned no usable results');
-      const cleaned = text.slice(0, 12000);
+      const body = (await response.text()).trim();
+      if (body.length < 180 || /captcha|unusual traffic|access denied/i.test(body.slice(0, 1200))) {
+        throw new Error('No usable search results returned');
+      }
+      const cleaned = body.slice(0, 14000);
       webSearchCache.set(cacheKey, { at: Date.now(), text: cleaned });
       return cleaned;
     } catch (error: any) {
-      errors.push((url.includes('proxy.cors.dev') ? 'Jina Search: ' : 'DuckDuckGo reader: ') + (error?.message || 'unavailable'));
+      errors.push(route.name + ': ' + (error?.name === 'AbortError' ? 'timed out' : error?.message || 'unavailable'));
+    } finally {
+      window.clearTimeout(timer);
     }
   }
 
-  throw new Error('Live web search could not retrieve results. ' + errors.join(' · '));
+  throw new Error('Live web search could not retrieve results from any free search route. ' + errors.join(' · '));
 }
 
 async function chat(messages: any[], imageData?: string) {
