@@ -167,6 +167,16 @@ export const api = {
       catch (primaryError: any) {
         try { return { data: { answer: await nativeChat(payload?.messages || []) } }; }
         catch (backupError: any) {
+          if (isRedAIBrainReady()) {
+            try {
+              const localAnswer = await askRedAIBrain(payload?.messages || []);
+              return { data: { answer: localAnswer + '\\n\\n(Answered by your local RedAI model because online AI was unavailable.)' } };
+            } catch (localError: any) {
+              const local = answerOffline(payload?.messages || [], false);
+              const reason = localError?.message || backupError?.message || primaryError?.message || 'connection problem';
+              return { data: { answer: local + '\\n\\nOnline AI and the local model could not complete the reply: ' + reason } };
+            }
+          }
           const local = answerOffline(payload?.messages || [], false);
           const reason = backupError?.message || primaryError?.message || 'connection problem';
           return { data: { answer: local + '\\n\\nOnline AI could not connect: ' + reason + '\\nYour saved recipes and offline cooking tools are still available.' } };
