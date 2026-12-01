@@ -1334,7 +1334,7 @@ function App() {
           <small>YOUR COOKING SIDEKICK</small>
           <h1>Ask Red’s Kitchen AI.</h1>
           <p>
-            Cooking help, recipe scaling, measurement conversions and practical everyday questions. Download the optional local AI brain for broader generative chat; without it, the companion uses a limited offline helper.
+            Cooking help, recipe scaling, measurement conversions and practical everyday questions. Use the hosted AI companion straight away, or download the optional local AI brain for on-device ordinary chat. Live web research, image creation and photo analysis still need online services.
           </p>
           <div className="chatlayout">
             <aside>
@@ -1342,7 +1342,7 @@ function App() {
                 <Sparkles />
               </div>
               <h3>Red’s Kitchen Companion</h3>
-              <p>Private on-device AI · metric-first</p>
+              <p>{isRedAIBrainReady() ? 'On-device AI · metric-first' : 'Hosted AI · metric-first'}</p>
               <div className="local-ai-panel"><b>RED’S LOCAL AI BRAIN</b><span>{brainStatus}</span>{brainBusy && <div className="local-ai-progress"><i style={{width: brainProgress + '%'}}/></div>}<button className="redbtn" type="button" onClick={loadBrain} disabled={brainBusy || isRedAIBrainReady()}>{brainBusy ? 'DOWNLOADING ' + brainProgress + '%' : isRedAIBrainReady() ? 'LOCAL AI READY' : 'DOWNLOAD LOCAL AI BRAIN · ~429 MB'}</button><small>Downloads once on Wi-Fi and runs on this device. Speed depends on your phone. Keep at least 600 MB free.</small></div>
               <h4>Things I can help with</h4>
               {[
@@ -1350,7 +1350,7 @@ function App() {
                 'Scale recipes, calculate quantities and convert measurements',
                 'Use the built-in ingredient finder and practical offline kitchen tools',
                 'Keep saved recipes and chat history privately on this device',
-                'Use the local AI brain without sending prompts to a hosted AI service',
+                'When the local AI brain is loaded, ordinary chat can run on-device; web search, image creation and photo analysis remain online',
                 'Speak hands-free and read answers aloud',
                 'Choose from the voices available on your device',
                 'Chat in English and a growing range of other languages',
