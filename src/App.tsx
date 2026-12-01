@@ -37,10 +37,10 @@ function showFoodFallback(event: React.SyntheticEvent<HTMLImageElement>) {
     image.dataset.fallbackStage = '1';
     const label = `${image.alt || ''} ${image.getAttribute('data-food-kind') || ''}`.toLowerCase();
     const localImage =
-      /prawn|fish|seafood|shrimp/.test(label) ? 'images/prawn-pasta.webp' :
-      /pasta|lasagne|macaroni|spaghetti|noodle|cheese/.test(label) ? 'images/lasagne.webp' :
-      /soup|dal|curry|lentil|chickpea|rice|shakshuka|tagine|ratatouille|vegetable|ingredient|tomato/.test(label) ? 'images/tomato-soup.webp' :
-      'images/roast-chicken.webp';
+      /prawn|fish|seafood|shrimp/.test(label) ? 'images/food/photo-1579208030886-b937da0925dc.jpg' :
+      /pasta|lasagne|macaroni|spaghetti|noodle|cheese/.test(label) ? 'images/food/photo-1551183053-bf91a1d81141.jpg' :
+      /soup|dal|curry|lentil|chickpea|rice|shakshuka|tagine|ratatouille|vegetable|ingredient|tomato/.test(label) ? 'images/food/photo-1590412200988-a436970781fa.jpg' :
+      'images/food/photo-1544025162-d76694265947.jpg';
     image.src = appImage(localImage);
     return;
   }
@@ -545,7 +545,7 @@ const data = [
     region: 'Comfort Food',
     time: 30,
     servings: 4,
-    image: appImage('images/tomato-soup.webp'),
+    image: appImage('images/food/photo-1590412200988-a436970781fa.jpg'),
     intro: 'A velvety tomato soup with a crisp, cheesy toasted sandwich.',
     ingredients: ['1 onion', '2 garlic cloves', '2 tbsp olive oil', '2 x 400 g tins chopped tomatoes', '500 ml vegetable stock', '1 tsp sugar (optional)', '4 slices bread', '100 g cheddar', 'Butter'],
     steps: ['Soften chopped onion in oil for 6–8 minutes. Add garlic and cook for 30 seconds.', 'Add tomatoes and stock. Simmer for 15 minutes, then blend until smooth.', 'Taste and season; add a little sugar if the tomatoes are sharp.', 'Butter the bread and fill with grated cheddar. Toast in a pan on both sides until golden and melted.', 'Serve the hot soup with the grilled cheese sandwich.'],
@@ -557,7 +557,7 @@ const data = [
     region: 'Italy',
     time: 85,
     servings: 6,
-    image: appImage('images/lasagne.webp'),
+    image: appImage('images/food/photo-1551183053-bf91a1d81141.jpg'),
     intro: 'Layers of slow-simmered beef ragù, creamy white sauce and pasta.',
     ingredients: ['500 g beef mince', '1 onion', '1 carrot', '2 garlic cloves', '700 g passata', '2 tbsp tomato purée', '9–12 lasagne sheets', '50 g butter', '50 g flour', '600 ml milk', '100 g grated cheese'],
     steps: ['Fry onion and carrot until softened. Add beef and brown thoroughly.', 'Stir in garlic, tomato purée and passata. Simmer for 25–30 minutes until rich and thick.', 'For the white sauce, melt butter, stir in flour and cook for one minute. Gradually whisk in milk until smooth and thickened.', 'Layer ragù, pasta sheets and white sauce in a baking dish. Finish with white sauce and grated cheese.', 'Bake at 190°C conventional / 170°C fan for 35–40 minutes until bubbling and golden. Rest for 10 minutes before slicing.'],
@@ -569,7 +569,7 @@ const data = [
     region: 'Italy',
     time: 25,
     servings: 4,
-    image: appImage('images/prawn-pasta.webp'),
+    image: appImage('images/food/photo-1579208030886-b937da0925dc.jpg'),
     intro: 'Juicy prawns tossed with spaghetti, garlic, lemon and parsley.',
     ingredients: ['400 g spaghetti', '400 g raw peeled prawns', '3 garlic cloves', '2 tbsp olive oil', '1 lemon', '½ tsp chilli flakes (optional)', 'A handful of parsley', 'Salt and black pepper'],
     steps: ['Cook spaghetti in salted boiling water until al dente. Reserve a mug of pasta water.', 'Warm oil in a large pan. Add sliced garlic and optional chilli; cook gently for 30 seconds without browning.', 'Add prawns and cook until pink, opaque and piping hot throughout.', 'Add lemon zest and juice, parsley and the drained pasta. Toss with a splash of pasta water until glossy.', 'Season and serve immediately.'],
