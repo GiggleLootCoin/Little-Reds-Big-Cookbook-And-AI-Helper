@@ -50,7 +50,7 @@ export async function askRedAIBrain(messages: Array<{ role: string; content: str
       role: (['system', 'user', 'assistant'].includes(m.role) ? m.role : 'user') as 'system' | 'user' | 'assistant',
       content: String(m.content || ''),
     })),
-    n_predict: 256,
+    max_tokens: 256,
     temperature: 0.65,
     top_p: 0.9,
     top_k: 40,
