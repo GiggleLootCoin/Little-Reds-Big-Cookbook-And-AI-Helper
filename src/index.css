@@ -608,3 +608,74 @@ img{display:block;max-width:100%;background:#e8dfd2;color:transparent}
   .collection-image{height:112px}
   .collection-card>b{font-size:15px}
 }
+
+
+/* Premium editorial refinement — remove monogram circles and strengthen hierarchy */
+@media screen{
+  header{gap:clamp(14px,2.2vw,30px);padding-inline:clamp(18px,5vw,76px);background:rgba(250,247,240,.97);border-bottom:1px solid #d8c8b7;box-shadow:0 5px 24px rgba(39,27,19,.045)}
+  .logo,.signature-edition-mark{display:none!important}
+  .brand{gap:3px;min-width:max-content;line-height:1.05}
+  .brand>b{font-size:13px;letter-spacing:.19em}
+  .brand>span{font-size:11px;letter-spacing:.28em}
+  .brand>small{font-size:8px;letter-spacing:.14em}
+  nav{gap:5px}
+  nav button{padding:12px 12px;border-radius:2px;letter-spacing:.09em}
+  nav button.on{background:#29211d;box-shadow:inset 0 -2px #d65b40}
+  .install,.redbtn,.signature-primary{border-radius:2px;box-shadow:0 8px 22px rgba(126,40,31,.16)}
+  .signature-cover{background:#171411;min-height:clamp(590px,70vw,790px)}
+  .signature-copy{background:radial-gradient(ellipse at 0 100%,rgba(119,43,31,.48),transparent 54%),linear-gradient(145deg,#211b18,#14110f 72%)}
+  .signature-overline{padding-bottom:18px;border-color:rgba(255,255,255,.22)}
+  .signature-kicker{letter-spacing:.23em}
+  .signature-copy h1{letter-spacing:-.055em}
+  .signature-description{max-width:430px;color:#e0d5c9}
+  .signature-image{min-height:590px;background:#30251d}
+  .signature-image>img{filter:saturate(1.04) contrast(1.035);transform:scale(1.005)}
+  .signature-image-shade{background:linear-gradient(0deg,rgba(13,10,8,.88),transparent 55%),linear-gradient(90deg,rgba(20,15,12,.12),transparent 48%)}
+  .signature-image-caption{max-width:680px}
+  .editorial-ribbon{border-block:1px solid #ded3c5;background:#f0e8dc;color:#5c4537}
+  .editorial-feature,.collection-preview{max-width:1440px;margin-inline:auto}
+  .feature-heading h2,.ingredient-copy h2,.content h1,.gallery-title-row h1{letter-spacing:-.045em}
+  .feature-main,.collection-card,.place-card,.photo{border-radius:2px}
+  .feature-main,.collection-image,.photo,.place-card,.places-hero,.book-cover-image{overflow:hidden}
+  .feature-main img,.collection-image img,.photo img,.place-card img,.places-hero img{transition:transform .65s cubic-bezier(.2,.7,.2,1),filter .4s}
+  .feature-main:hover img,.collection-card:hover .collection-image img,.place-card:hover img{transform:scale(1.035);filter:saturate(1.08)}
+  .collection-card{background:#fffdf9;border:1px solid #e2d7ca;box-shadow:0 8px 26px rgba(45,32,20,.055)}
+  .collection-card>b{letter-spacing:-.025em}
+  .content{max-width:1500px;margin-inline:auto}
+  .content .grid{gap:20px}
+  .content .grid .card,.content .grid>button{border:1px solid #e4d9cc;box-shadow:0 8px 26px rgba(45,32,20,.055)}
+  .photo img{filter:saturate(1.04) contrast(1.025)}
+  .detailhero{border:1px solid rgba(255,255,255,.1)}
+  .columns>section{border:1px solid #e4d9cc;box-shadow:0 8px 24px rgba(45,32,20,.04)}
+  footer{border-top:1px solid #d8c8b7}
+}
+@media screen and (max-width:800px){
+  header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}
+  .brand{grid-column:1;grid-row:1}
+  .install{grid-column:2;grid-row:1;margin-left:0}
+  header nav{grid-column:1/-1;grid-row:2}
+  .signature-cover{grid-template-columns:1fr}
+  .signature-copy{padding:34px clamp(20px,6vw,44px) 38px}
+  .signature-image{height:clamp(300px,68vw,470px);min-height:0}
+}
+@media screen and (max-width:650px){
+  header{padding:12px 15px}
+  .brand>b{font-size:12px}
+  .brand>span{font-size:10px;letter-spacing:.24em}
+  .brand>small{font-size:7px}
+  .signature-copy{padding:30px 20px 32px}
+  .signature-overline{font-size:7px;letter-spacing:.15em}
+  .signature-kicker{margin:25px 0 14px;font-size:7px}
+  .signature-copy h1{font-size:clamp(49px,12.2vw,68px);line-height:.94}
+  .signature-description{font-size:12px;line-height:1.75}
+  .signature-image{height:300px}
+  .signature-image-caption{left:18px;bottom:20px}
+  .signature-image-caption b{font-size:29px}
+  .editorial-ribbon{font-size:7px;letter-spacing:.1em}
+  .editorial-feature,.collection-preview{padding:36px 15px}
+  .content .grid{gap:12px}
+  .collection-card{box-shadow:0 5px 18px rgba(45,32,20,.05)}
+}
+@media print{
+  .logo,.signature-edition-mark{display:none!important}
+}
