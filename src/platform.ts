@@ -101,7 +101,10 @@ export const api = {
         return { data: { answer, mode: 'local-ai', sources } };
       }
       const answer = await askHostedAI([{ role: 'system', content: system }, ...workingMessages]);
-      return { data: { answer, mode: sources.length ? 'web-assisted-ai' : 'hosted-ai', sources } };
+      const answerWithSources = sources.length
+        ? answer + '\n\nSources checked:\n' + sources.map(s => '- [' + s.title + '](' + s.url + ')').join('\n')
+        : answer;
+      return { data: { answer: answerWithSources, mode: sources.length ? 'web-assisted-ai' : 'hosted-ai', sources } };
     }
     if (path === '/api/ask-image') {
       throw new Error('Photo understanding is not available yet. Your photo has not been uploaded.');
