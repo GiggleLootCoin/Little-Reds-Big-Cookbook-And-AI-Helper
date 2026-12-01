@@ -880,3 +880,46 @@ footer b {
 .language-switch{display:flex;align-items:center;gap:7px;margin:0 12px;color:#d8bfc0;font-size:10px;font-weight:700;letter-spacing:.08em}.language-switch select{background:#21151a;color:#fff;border:1px solid #8b3b4d;border-radius:8px;padding:8px 10px;max-width:120px}.language-switch option{background:#21151a;color:#fff}@media(max-width:650px){.language-switch{margin:8px 0}.language-switch span{display:none}}
 
 .image-prompt-row{display:flex;gap:10px;align-items:stretch;margin:16px 0;max-width:760px}.image-prompt-row input{flex:1;min-width:0;background:#100b0e;color:#fff;border:1px solid #ffffff35;border-radius:10px;padding:13px}.image-prompt-row .redbtn{white-space:nowrap}@media(max-width:560px){.image-prompt-row{flex-direction:column}.image-prompt-row .redbtn{width:100%}}
+
+
+/* Final polish: premium dark surfaces, accessible controls and the local companion panel. */
+:root{color-scheme:dark;--red:#c83d55;--red-bright:#ef8993;--ink:#10090d;--panel:#1a1015;--line:#ffffff20}
+html{scroll-behavior:smooth;background:var(--ink)}
+body{background:var(--ink);overscroll-behavior-y:contain}
+button,a,input,textarea,select{-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--red-bright);outline-offset:3px}
+button:disabled{cursor:not-allowed;opacity:.55}
+.local-capabilities{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:26px 0 20px;padding:24px 26px;border:1px solid #9a4354;background:radial-gradient(ellipse at 90% 0%,#55202d88,transparent 48%),linear-gradient(135deg,#25131b,#140d11);border-radius:18px;box-shadow:0 18px 42px #0005}
+.local-capabilities>div{max-width:760px}
+.local-capabilities>div>small{color:#f09aa2;letter-spacing:2.5px;font-size:10px;font-weight:800}
+.local-capabilities h2{font:600 clamp(24px,3vw,34px) 'Playfair Display';margin:9px 0 10px;color:#fff}
+.local-capabilities p{color:#d6c2bf;font-size:13px;line-height:1.7;margin:7px 0}
+.local-capabilities>svg{width:42px;height:42px;flex:0 0 auto;color:#f09aa2}
+.chatpage>p{max-width:760px;color:#cbb9b5;line-height:1.7}
+.chatlayout aside{background:linear-gradient(160deg,#24131b,#160e12);border-color:#8c3b4b66}
+.chatlayout aside .redbtn{width:100%;justify-content:center;min-height:46px}
+.handsfree-control small{display:block;line-height:1.55;margin-top:9px;overflow-wrap:anywhere}
+.chat{box-shadow:0 18px 44px #0004}
+.chathead{background:#21131a}
+.messages{scrollbar-color:#75404c #170e12;scrollbar-width:thin}
+.msg{overflow-wrap:anywhere}
+.chat form{min-height:54px}
+.chat form input{min-width:0;font-size:16px}
+.chat form button{min-width:40px;min-height:40px}
+.disclaimer{line-height:1.55}
+.card{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.card:active{transform:scale(.99)}
+.card:hover{border-color:#a64a5c88;box-shadow:0 16px 35px #0004}
+.photo img{transition:transform .45s ease}
+.card:hover .photo img{transform:scale(1.035)}
+@media(max-width:650px){
+ .local-capabilities{padding:18px;margin:18px 0;gap:12px}
+ .local-capabilities>svg{width:30px;height:30px}
+ .chatlayout{grid-template-columns:minmax(0,1fr)}
+ .chatlayout aside{order:0}
+ .chat{order:1}
+ .messages{height:min(52svh,480px);min-height:230px}
+ .chat form{margin-bottom:12px;padding:5px}
+ .chat form input{padding:10px 7px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
