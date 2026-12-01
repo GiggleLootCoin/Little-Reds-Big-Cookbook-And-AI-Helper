@@ -23,7 +23,7 @@ test('suggests ingredient-led dishes from supplied ingredients', () => {
 });
 
 test('does not pretend to search the web', () => {
-  assert.match(answerOffline([{role:'user',content:'What is the latest news?'}], true), /Live web searching is therefore unavailable/);
+  assert.match(answerOffline([{role:'user',content:'What is the latest news?'}], true), /cannot fetch or import live search results/);
 });
 
 import { scaledIngredient } from '../src/recipe-utils.js';
