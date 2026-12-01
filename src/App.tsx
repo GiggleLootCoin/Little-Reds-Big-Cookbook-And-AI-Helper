@@ -1317,12 +1317,12 @@ function App() {
               ].map(x => (
                 <p className="cap">✓　{x}</p>
               ))}
-              <label className="voice-toggle">
-                <input type="checkbox" checked={voice} onChange={e => setVoice(e.target.checked)} /> Read replies aloud
-              </label>
-              <label className="voice-toggle handsfree-toggle">
-                <input type="checkbox" checked={handsFree} onChange={e => toggleHandsFree(e.target.checked)} /> Hands-free conversation
-              </label>
+              <button type="button" className="voice-toggle-action" aria-pressed={voice} onClick={() => setVoice(current => !current)}>
+                {voice ? 'SPOKEN REPLIES ON' : 'SPOKEN REPLIES OFF'}
+              </button>
+              <button type="button" className="voice-toggle-action handsfree-toggle" aria-pressed={handsFree} onClick={() => toggleHandsFree(!handsFree)}>
+                {handsFree ? 'STOP HANDS-FREE CONVERSATION' : 'START HANDS-FREE CONVERSATION'}
+              </button>
               <small className="handsfree-note">When enabled, the microphone listens, reads the reply aloud, then listens again. Tap this off to stop. Keep this page open; your browser may require microphone permission.</small>
               <div className="assistant-preferences">
                 <label htmlFor="assistant-language">AI reply and spoken language</label>
