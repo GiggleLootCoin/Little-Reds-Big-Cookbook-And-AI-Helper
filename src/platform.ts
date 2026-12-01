@@ -23,6 +23,22 @@ export const api = {
   },
 };
 
+async function loadImageElement(file: File): Promise<HTMLImageElement> {
+  const url = URL.createObjectURL(file);
+  try {
+    return await new Promise((resolve, reject) => {
+      const image = new Image();
+      image.onload = () => resolve(image);
+      image.onerror = () => reject(new Error('This browser could not open the selected photo.'));
+      image.src = url;
+    });
+  } finally {
+    // Keep the URL alive until the image has loaded; the caller draws it immediately.
+    window.setTimeout(() => URL.revokeObjectURL(url), 0);
+  }
+}
+
+
 export const image = {
   async resizeIfNeeded(file: File, options: any = {}) {
     const max = options.maxDimension || 1280;
