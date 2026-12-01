@@ -1097,7 +1097,7 @@ function App() {
               <div className="signature-byline"><span>CURATED WITH CARE</span><b>LittleRedBigSmile</b></div>
             </div>
             <div className="signature-image">
-              <img src={heroSlides[heroIndex].image} alt={heroSlides[heroIndex].name} fetchPriority="high" decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/>
+              <img key={heroIndex} src={heroSlides[heroIndex].image} alt={heroSlides[heroIndex].name} fetchPriority="high" decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/>
               <div className="signature-image-shade"/>
               <div className="signature-image-caption"><small>ON THE TABLE</small><b>{heroSlides[heroIndex].name}</b><span>{heroSlides[heroIndex].note}</span></div>
             </div>
