@@ -971,7 +971,6 @@ function App() {
   return (
     <div className="app">
       <header>
-        <div className="logo">LR</div>
         <div className="brand">
           <b>LITTLE RED’S</b>
           <span>BIG COOKBOOK</span>
@@ -1101,7 +1100,6 @@ function App() {
               <img src={heroSlides[heroIndex].image} alt={heroSlides[heroIndex].name} fetchPriority="high" decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/>
               <div className="signature-image-shade"/>
               <div className="signature-image-caption"><small>ON THE TABLE</small><b>{heroSlides[heroIndex].name}</b><span>{heroSlides[heroIndex].note}</span></div>
-              <div className="signature-edition-mark">LR<span>’S</span></div>
             </div>
             <div className="signature-bottomline"><span>REAL FOOD · REAL KITCHENS · ENDLESS POSSIBILITIES</span><span>SCROLL TO EXPLORE ↓</span></div>
           </section>
