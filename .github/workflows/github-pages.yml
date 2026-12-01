@@ -1,5 +1,5 @@
 name: Build and publish permanent cookbook site
-# Publishes the verified production build to the stable GitHub Pages address.
+# Publishes the verified production build to the stable GitHub Pages address. Each push creates a fresh Pages artifact; do not retry a completed run because Pages artifacts are unique per run.
 on:
   push:
     branches: [main]
