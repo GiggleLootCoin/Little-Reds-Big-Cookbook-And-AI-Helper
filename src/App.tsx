@@ -703,7 +703,7 @@ function App() {
         speakReply(imageReply);
         return;
       }
-      const r = await api.post('/api/ask', { messages: msgs.slice(-12), webSearch, language: ({ 'en-GB': 'English (UK)', 'en-US': 'English (US)', es: 'Spanish', fr: 'French', de: 'German', it: 'Italian', pt: 'Portuguese', nl: 'Dutch', pl: 'Polish', ar: 'Arabic', hi: 'Hindi', zh: 'Chinese (Mandarin)', ja: 'Japanese' } as Record<string, string>)[language] || 'English (UK)' });
+      const r = await api.post('/api/ask', { messages: msgs.slice(-12), language: ({ 'en-GB': 'English (UK)', 'en-US': 'English (US)', es: 'Spanish', fr: 'French', de: 'German', it: 'Italian', pt: 'Portuguese', nl: 'Dutch', pl: 'Polish', ar: 'Arabic', hi: 'Hindi', zh: 'Chinese (Mandarin)', ja: 'Japanese' } as Record<string, string>)[language] || 'English (UK)' });
       const answer =
         r.data?.answer ||
         'I could not get a response just now. Please try again.';
@@ -1124,7 +1124,7 @@ function App() {
           <section className="image-studio">
             <div className="image-studio-heading">
               <div>
-                <small>AI IMAGE GENERATOR · GEMINI</small>
+                <small>AI IMAGE GENERATOR · COMMUNITY MODELS</small>
                 <h2>Create an original image.</h2>
                 <p>Describe what you want and generate a brand-new image. Food, artwork, scenes, designs or anything else.</p>
               </div>
@@ -1166,12 +1166,10 @@ function App() {
             <button className="redbtn" type="button" disabled={!cameraFile || cameraBusy} onClick={analyseCameraPhoto}><Eye size={17}/> {cameraBusy?'ANALYSING PHOTO…':'SHOW THIS TO THE AI'}</button>
             <p className="camera-note">Photos are sent to the AI service for analysis. Check food freshness, allergens and safety yourself where uncertain. This uses individual photos, not continuous live video.</p>
           </section>
-          <div className="web-search-control">
-            <label>
-              <input type="checkbox" checked={webSearch} onChange={e => setWebSearch(e.target.checked)} />
-              <Globe2 size={17} /> {webSearch ? 'Live web search is on' : 'Live web search is off'}
-            </label>
-            <span>Red checks live sources for your questions. Switch this off to save search requests.</span>
+          <div className="web-search-control automatic-research">
+            <span className="research-pulse" aria-hidden="true"></span>
+            <strong>LIVE RESEARCH · AUTOMATIC</strong>
+            <span>Red checks relevant web sources when you ask a question. No switch or extra step needed.</span>
           </div>
           <div className="chatlayout">
             <aside>
