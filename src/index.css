@@ -280,3 +280,130 @@ footer span{line-height:1.5}
  header nav button{font-size:8px}
  .gallery-actions a,.gallery-actions button{font-size:8px;padding:7px 6px}
 }
+
+
+
+/* LITTLE RED'S BIG COOKBOOK — editorial redesign */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap');
+:root{
+  color-scheme:dark;
+  --bg:#100d0b;--surface:#191411;--surface-2:#241a15;--surface-3:#30221b;
+  --wine:#8d1e2d;--red:#d83d3d;--rose:#f3b7a6;--cream:#f7eee2;
+  --muted:#c2b2a3;--line:rgba(247,238,226,.15);--shadow:0 28px 80px rgba(0,0,0,.42);
+}
+body{background:#100d0b;color:#f7eee2}
+.app{background:radial-gradient(ellipse at 80% 0%,rgba(145,45,30,.18),transparent 36%),#100d0b}
+header{height:88px;padding-inline:clamp(18px,6vw,112px);background:rgba(13,11,9,.96);border-bottom:1px solid rgba(243,183,166,.25)}
+.logo{width:52px;height:52px;flex-basis:52px;border-radius:50%;background:#d43d36;border:2px solid #f5c8b1;box-shadow:0 0 0 5px rgba(212,61,54,.12);font:700 22px 'Cormorant Garamond',serif}
+.brand{font-size:13px;letter-spacing:3px}
+.brand span{font-size:10px;letter-spacing:5px;color:#e9a18d}
+nav button{font-size:11px;letter-spacing:.08em;color:#d1c2b5}
+nav button:hover,nav button.on{background:#d43d36;border-color:#d43d36;color:#fff}
+.install,.redbtn{border-radius:5px;background:#d43d36;border:1px solid #f07869;box-shadow:0 10px 26px rgba(183,42,34,.22);letter-spacing:.11em}
+.install:hover,.redbtn:hover{background:#ef5146;box-shadow:0 16px 36px rgba(183,42,34,.32)}
+.hero{height:min(790px,82vw);min-height:590px;background:#100d0b}
+.heroimage{background:linear-gradient(90deg,#100d0b 0%,rgba(16,13,11,.97) 18%,rgba(16,13,11,.76) 43%,rgba(16,13,11,.05) 100%),linear-gradient(0deg,#100d0b 0%,transparent 22%),url('https://images.unsplash.com/photo-1547592180-85f173990554?w=2400&q=95&fit=crop&auto=format') center/cover}
+.herotext{left:clamp(25px,10vw,160px);max-width:650px}
+.herotext>span,.content>small,.section>small,.intro small,.banner small,.gallery-title-row small{color:#f0a28c;letter-spacing:4px;font-size:10px}
+.herotext h1{font:600 clamp(58px,8.2vw,112px)/.91 'Cormorant Garamond',Georgia,serif;letter-spacing:-.025em;margin:24px 0;color:#fff4e8}
+.herotext h1 i{color:#f07869;font-style:italic}
+.herotext p{max-width:420px;font-size:16px;line-height:1.9;color:#e4d3c2}
+.herotext .redbtn{margin-top:25px;padding:16px 23px}
+.outline{border-radius:5px;border-color:rgba(255,230,210,.4);background:rgba(12,10,9,.45);letter-spacing:.08em}
+.signature{right:6%;bottom:30px;color:#f6c9b1;letter-spacing:4px;text-transform:uppercase}
+.intro{padding:54px clamp(20px,8vw,130px);background:#eee3d5;color:#201713;border-block:0}
+.intro h2,.section h2,.banner h2{font:600 38px 'Cormorant Garamond',Georgia,serif;color:#211713}
+.intro p,.banner p{color:#655348;font-size:13px}
+.intro small{color:#a92f2d}
+.intro>div:not(:first-child){border-left:1px solid rgba(54,31,22,.2)}
+.intro svg{color:#b12e2e}
+.intro b{color:#2a1b16}
+.intro span{color:#735f52}
+.section,.content{padding:clamp(48px,6vw,92px) clamp(18px,8vw,130px)}
+.section{background:#100d0b}
+.row h2{font:600 42px 'Cormorant Garamond',Georgia,serif}
+.grid{gap:24px;margin-top:32px}
+.card{border:1px solid rgba(242,211,190,.17);border-radius:5px;background:#f0e5d8;color:#241914;box-shadow:0 15px 35px rgba(0,0,0,.28)}
+.card:hover{transform:translateY(-7px);border-color:#d43d36;box-shadow:0 25px 55px rgba(0,0,0,.4)}
+.photo{height:260px;background:#33231b}
+.photo:after{background:linear-gradient(0deg,rgba(15,10,8,.36),transparent 65%)}
+.photo span{border-radius:3px;background:#211612;color:#fff;border:0;text-transform:uppercase;letter-spacing:1.5px}
+.bookmark{border-radius:4px;background:#201511;border:1px solid rgba(255,255,255,.3);color:#ffb4a5}
+.cardbody{padding:20px 20px 22px}
+.cardbody small{color:#a82e2d;letter-spacing:1.8px}
+.cardbody h3{font:700 26px/1.05 'Cormorant Garamond',Georgia,serif;color:#261914;margin:12px 0 9px}
+.cardbody p{min-height:55px;color:#6c594d;font-size:12px;line-height:1.65}
+.cardbody b{color:#b12f2d;letter-spacing:.12em}
+.banner{margin:10px clamp(16px,8vw,130px) 78px;padding:40px;border-radius:5px;border:1px solid #8e3028;background:linear-gradient(110deg,#7d241f,#291713 75%);box-shadow:var(--shadow)}
+.banner h2{font-size:36px;color:#fff0e2}
+.banner p{color:#f0cbb8}
+.banner>svg{color:#f4a48f}
+.content h1,.gallery-title-row h1{font:600 clamp(48px,7vw,82px)/.95 'Cormorant Garamond',Georgia,serif;letter-spacing:-.02em;color:#fff0e2}
+.content>p{color:#d4c1b1}
+.filters>div,.filters select,.finder,.chatlayout aside,.chat,.image-studio,.camera-studio,.gallery-card{border-radius:5px}
+.filters>div,.filters select{background:#211812;border-color:rgba(245,199,174,.27)}
+.filters>div{color:#ee9b83}
+.filters select,.assistant-preferences select{background:#211812;color:#fff0e2}
+.finder{background:#211812;border-color:rgba(245,199,174,.23)}
+.finder textarea,.camera-question,.image-prompt input,.image-prompt-row input{background:#100d0b;border-radius:4px;border-color:rgba(245,199,174,.28)}
+.chips button,.quick button{border-radius:4px;background:#302019;border-color:rgba(245,199,174,.2)}
+.chips button:hover,.quick button:hover{background:#8f2b26;border-color:#e35c4d}
+.detailhero{border-radius:5px;border-color:rgba(245,199,174,.22)}
+.detailhero h1,.columns h2{font-family:'Cormorant Garamond',Georgia,serif}
+.detail-download-row .redbtn{border-radius:4px}
+.columns{color:#f7eee2}
+.columns ul,.columns ol{color:#e0d0c1}
+.serves button{border-radius:4px;background:#302019}
+.chatlayout aside,.chat{background:#1b1511;border-color:rgba(245,199,174,.18)}
+.aiicon{border-radius:5px;background:#d43d36}
+.chatlayout h3{font:700 27px 'Cormorant Garamond',Georgia,serif}
+.chathead{background:#251a14}
+.messages{background:#120e0b}
+.msg{border-radius:5px;background:#2a1e17;color:#f5e8dc}
+.msg.user{border-radius:5px;background:#8d2c27}
+.chat form{border-radius:5px;background:#100d0b}
+.chat form button{border-radius:4px;background:#33231b}
+.chat form .send{background:#d43d36}
+.web-search-control{border-radius:5px;background:#251913;border-color:rgba(245,199,174,.2)}
+.image-studio,.camera-studio{background:#201711;border-color:rgba(245,199,174,.24)}
+.image-studio-heading h2,.camera-studio-heading h2,.gallery-empty h2{font:600 34px 'Cormorant Garamond',Georgia,serif}
+.camera-pick{border-radius:4px;background:#70241f;border-color:#d95749}
+.chat-download,.answer-download,.gallery-actions a,.gallery-actions button,.image-download-button{border-radius:4px;background:#302019}
+.gallery-card{background:#211812;border-color:rgba(245,199,174,.2)}
+.gallery-card-info p{color:#f0e2d4}
+.gallery-title-row>svg{color:#ed9c83}
+footer{background:#090807;border-top:1px solid rgba(243,183,166,.2);color:#bca99a}
+footer b{color:#f0c3ad}
+@media(max-width:780px){
+ header{height:70px}
+ .intro{background:#eee3d5}
+ .photo{height:190px}
+ .herotext h1{font-size:clamp(53px,13vw,74px)}
+ .intro h2,.section h2,.banner h2{font-size:30px}
+}
+@media(max-width:650px){
+ header{height:64px;background:rgba(13,11,9,.98)}
+ .logo{width:39px;height:39px;flex-basis:39px}
+ header nav{background:rgba(13,11,9,.98);border-top:1px solid rgba(243,183,166,.2)}
+ header nav button.on{background:#d43d36}
+ .hero{min-height:570px}
+ .heroimage{background:linear-gradient(90deg,rgba(16,13,11,.9),rgba(16,13,11,.52)),linear-gradient(0deg,#100d0b,transparent 48%),url('https://images.unsplash.com/photo-1547592180-85f173990554?w=1800&q=92&fit=crop&auto=format') 58% center/cover}
+ .herotext{left:22px;right:20px}
+ .herotext h1{font-size:clamp(56px,14vw,76px)}
+ .herotext p{font-size:14px}
+ .intro{padding:30px 18px;background:#eee3d5}
+ .intro h2,.section h2,.banner h2{font-size:28px}
+ .intro>div:not(:first-child){padding-left:12px}
+ .section,.content{padding:38px 15px}
+ .content h1,.gallery-title-row h1{font-size:clamp(46px,12vw,62px)}
+ .grid{gap:12px}
+ .photo{height:clamp(145px,43vw,190px)}
+ .cardbody{padding:12px}
+ .cardbody h3{font-size:21px}
+ .cardbody p{font-size:11px}
+ .banner{margin:0 14px 42px;padding:20px;background:linear-gradient(110deg,#7d241f,#291713)}
+ .banner h2{font-size:25px}
+ .image-studio,.camera-studio{padding:15px}
+ footer{background:#090807}
+}
+@media(max-width:390px){.photo{height:132px}.cardbody h3{font-size:19px}}
