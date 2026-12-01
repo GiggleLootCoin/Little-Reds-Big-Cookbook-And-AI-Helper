@@ -1,7 +1,6 @@
 name: Deploy cookbook to Firebase Hosting
 on:
-  push:
-    branches: [main]
+  # Firebase is an optional manual destination; GitHub Pages is the permanent free host.
   workflow_dispatch:
 permissions:
   contents: read
