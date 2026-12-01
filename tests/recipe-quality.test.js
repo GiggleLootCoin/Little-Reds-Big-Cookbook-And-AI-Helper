@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { scaledIngredient, findIngredientMatches, getRecipeAllergens } from '../src/recipe-utils.js';
+import { scaledIngredient, findIngredientMatches, getRecipeAllergens, getRecipeSwaps } from '../src/recipe-utils.js';
 
 test('scales whole-number ingredient quantities', () => {
   assert.equal(scaledIngredient('200 g flour', 4, 2), '100 g flour');
@@ -120,4 +120,19 @@ test('screens all fourteen UK allergen groups from named ingredients', () => {
 
 test('flags dried apricots for a sulphite label check without claiming certainty', () => {
   assert.deepEqual(getRecipeAllergens({ ingredients: ['80 g dried apricots'] }), ['Possible sulphites — check dried-fruit label']);
+});
+
+test('every cookbook recipe has practical budget and ingredient swap guidance', () => {
+  const source = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  const start = source.indexOf('const recipeData = [');
+  const end = source.indexOf('\n];', start);
+  const data = source.slice(start, end);
+  const ids = [...data.matchAll(/\{\s*id:\s*'([^']+)'/g)].map(match => match[1]);
+  assert.ok(ids.length >= 20);
+  for (const id of ids) {
+    const swapsForRecipe = getRecipeSwaps(id);
+    assert.equal(swapsForRecipe.length, 2, id + ' must have two practical swaps');
+    assert.match(swapsForRecipe[0], /^BUDGET:/);
+    assert.match(swapsForRecipe[1], /^SWAP:/);
+  }
 });
