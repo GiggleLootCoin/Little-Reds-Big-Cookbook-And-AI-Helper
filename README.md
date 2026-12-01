@@ -21,7 +21,7 @@ The companion first uses Vexa AI's documented multi-provider chat endpoint, then
 When the optional RedAI model is loaded, ordinary non-search chat can run locally on the device. Web-search requests use hosted AI so the retrieved sources can be summarised and cited. Web search and image generation need an internet connection.
 
 ## Privacy
-Recipe saves, chat history and generated gallery copies are stored locally in the user's browser. When hosted AI, live web search or image generation is used, the relevant prompt or search query is sent to that external service to perform the request. Do not enter passwords, payment details or other sensitive information. Uploaded photos are not sent by the current photo-analysis feature; photo understanding is not currently available.
+Recipe saves, chat history and generated gallery copies are stored locally in the user's browser. When hosted AI, live web search or image generation is used, the relevant prompt or search query is sent to that external service to perform the request. Do not enter passwords, payment details or other sensitive information. When you choose photo analysis, the resized photo and your question are sent to the external Vexa AI visual-analysis service. Do not upload private, sensitive or identifying images.
 
 ## Device notes
 The optional local RedAI text model is downloaded from the project's pinned release (about 429 MB) after the user chooses to load it. The first download requires Wi-Fi and sufficient free storage. Response speed and reliability depend on the phone; older or low-memory devices may struggle. Browser speech input and voices vary by Android browser and device.
