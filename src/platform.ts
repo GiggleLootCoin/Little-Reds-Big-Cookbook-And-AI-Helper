@@ -135,8 +135,12 @@ export const api = {
         }
       }
       if (isRedAIBrainReady() && !sources.length) {
-        const answer = await askRedAIBrain([{ role: 'system', content: system }, ...workingMessages]);
-        return { data: { answer, mode: 'local-ai', sources } };
+        try {
+          const answer = await askRedAIBrain([{ role: 'system', content: system }, ...workingMessages]);
+          return { data: { answer, mode: 'local-ai', sources } };
+        } catch (error: any) {
+          console.warn('The optional on-device model failed; trying hosted AI instead.', error);
+        }
       }
       const answer = await askHostedAI([{ role: 'system', content: system }, ...workingMessages]);
       const answerWithSources = sources.length
