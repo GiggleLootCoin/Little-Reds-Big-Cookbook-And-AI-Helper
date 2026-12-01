@@ -726,7 +726,7 @@ function App() {
           'Hello! I’m Red’s Kitchen Companion. Tell me what ingredients you have, what you fancy, or ask me anything about cooking. I can calculate quantities, scale servings and explain techniques.',
       },
     ]; });
-  const handsFreeRef = useRef(false);
+  const handsFreeRef = useRef(false);\n  const askLockRef = useRef(false);
   useEffect(() => {
     const heroRotationTimer = window.setInterval(() => setHeroIndex((current) => (current + 1) % heroSlides.length), 6500);
     return () => window.clearInterval(heroRotationTimer);
@@ -1028,7 +1028,7 @@ function App() {
         </button>
       </header>
       <div className="always-ai" role="region" aria-label="Quick access to Red’s AI Companion">
-        <div className="always-ai-label"><Sparkles size={17}/><span><b>RED’S AI COMPANION</b><small>Cooking, calculations and practical everyday help</small></span></div>
+        <div className="always-ai-label"><Sparkles size={17}/><span><b>RED’S AI COMPANION</b><small>Recipes · live web research · AI image creation · everyday help</small></span></div>
         <form className="always-ai-form" onSubmit={e => { e.preventDefault(); const question = dockInput.trim(); if (!question || busy) return; setDockInput(''); setActive(null); setPage('assistant'); ask(question); }}>
           <input aria-label="Ask Red’s AI Companion" value={dockInput} onChange={e => setDockInput(e.target.value)} placeholder="Ask Red’s AI anything…" />
           <button type="button" className="always-ai-mic" onClick={() => { setActive(null); setPage('assistant'); mic(); }} disabled={busy || listening} aria-label="Speak to Red’s AI"><Mic size={19}/></button>
@@ -1448,7 +1448,7 @@ function App() {
       <footer>
         <b>LITTLE RED’S BIG COOKBOOK WITH BUILT IN AI HELPER</b>
         <span>By LittleRedBigSmile</span>
-        <span>Good food. Big flavours. Your kitchen, your way.</span>
+        <span>Good food. Big flavours. Creative ideas. Your kitchen, your way.</span>
       </footer>
     </div>
   );
