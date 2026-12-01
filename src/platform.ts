@@ -6,11 +6,11 @@ const KITCHEN_SYSTEM = 'You are Red’s Kitchen Companion inside Little Red’s 
 function isWebSearchRequest(messages: any[]) {
   const latest = String([...messages].reverse().find((m: any) => m && m.role === 'user')?.content || '').trim();
   if (!latest) return false;
-  const directCommand = /\\b(search the web|search online|look (it|this|that|them) up|look up|google|check online|check the web|research online|fact.?check|browse the web)\\b/i.test(latest);
-  const directPage = /\\b(?:open|read|browse|visit|summari[sz]e)\\b.{0,55}\\b(?:this|the)?\\s*(?:web)?(?:page|site|website|url|link)\\b|https?:\\/\\//i.test(latest);
-  const explicitLookup = directCommand || /\\b(search|look up|google|research|check|verify|fact.?check|investigate)\\b.{0,110}\\b(web|online|internet|current|latest|today|recent|news|sources?|prices?|availability|opening hours|reviews?)\\b|\\b(on the web|online|on the internet)\\b|\\b(find me|find out|look into)\\b.{0,90}\\b(online|website|source|price|cost|review|news|current|latest)\\b/i.test(latest);
-  const timeSensitive = /\\b(latest|current|right now|today|tonight|this week|this month|recent|breaking|news|weather|prices?|costs?|exchange rate|opening hours|available now|availability|new release|updated|reviews?|202[6-9])\\b/i.test(latest);
-  const discoveryRequest = /\\b(where can i (buy|get|find|watch|listen)|who (currently|now) (is|are)|what are the (latest|current)|find (a|an|the|me) (website|shop|service|product|tool|source|review)|compare .{2,} (prices?|products?|services?)|can you (search|find|look up)|please (search|find|look up)|find out (about|whether|if)|what does the internet say|look online for)\\b/i.test(latest);
+  const directCommand = /\b(search the web|search online|look (it|this|that|them) up|look up|google|check online|check the web|research online|fact.?check|browse the web)\b/i.test(latest);
+  const directPage = /\b(?:open|read|browse|visit|summari[sz]e)\b.{0,55}\b(?:this|the)?\s*(?:web)?(?:page|site|website|url|link)\b|https?:\/\//i.test(latest);
+  const explicitLookup = directCommand || /\b(search|look up|google|research|check|verify|fact.?check|investigate)\b.{0,110}\b(web|online|internet|current|latest|today|recent|news|sources?|prices?|availability|opening hours|reviews?)\b|\b(on the web|online|on the internet)\b|\b(find me|find out|look into)\b.{0,90}\b(online|website|source|price|cost|review|news|current|latest)\b/i.test(latest);
+  const timeSensitive = /\b(latest|current|right now|today|tonight|this week|this month|recent|breaking|news|weather|prices?|costs?|exchange rate|opening hours|available now|availability|new release|updated|reviews?|202[6-9])\b/i.test(latest);
+  const discoveryRequest = /\b(where can i (buy|get|find|watch|listen)|who (currently|now) (is|are)|what are the (latest|current)|find (a|an|the|me) (website|shop|service|product|tool|source|review)|compare .{2,} (prices?|products?|services?)|can you (search|find|look up)|please (search|find|look up)|find out (about|whether|if)|what does the internet say|look online for)\b/i.test(latest);
   return directPage || explicitLookup || timeSensitive || discoveryRequest;
 }
 
@@ -74,7 +74,7 @@ async function searchWeb(query: string) {
 
 
 async function browseLiveWeb(query: string) {
-  const directUrl = query.match(/https?:\\/\\/[^\\s)]+/i)?.[0]?.replace(/[.,!?]+$/, '');\n  const found = directUrl ? [{ title: directUrl, url: directUrl, content: '', index: 1 }] : await searchWeb(query);
+  const directUrl = query.match(/https?:\/\/[^\s)]+/i)?.[0]?.replace(/[.,!?]+$/, '');
   const pages: Array<{ title: string; url: string; content: string; index: number; read: boolean }> = [];
   for (const item of found.slice(0, 3)) {
     const controller = new AbortController();
