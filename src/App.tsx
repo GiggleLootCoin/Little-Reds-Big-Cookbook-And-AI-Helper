@@ -25,7 +25,7 @@ import {
 } from 'lucide-react';
 
 const FOOD_FALLBACK = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><defs><linearGradient id="b" x2="1" y2="1"><stop stop-color="#342027"/><stop offset="1" stop-color="#120d10"/></linearGradient><radialGradient id="p"><stop stop-color="#fff3d9"/><stop offset=".78" stop-color="#e8d5b8"/><stop offset="1" stop-color="#a77b5a"/></radialGradient><linearGradient id="s" x2="0" y2="1"><stop stop-color="#e7a34f"/><stop offset="1" stop-color="#a94327"/></linearGradient></defs><rect width="1200" height="800" fill="url(#b)"/><circle cx="600" cy="410" r="310" fill="#24171a" stroke="#73534a" stroke-width="18"/><circle cx="600" cy="395" r="270" fill="url(#p)"/><ellipse cx="600" cy="390" rx="220" ry="190" fill="url(#s)"/><path d="M440 390q80-150 170-30t150 5q-25 145-155 160T440 390" fill="#e8b45f"/><g fill="#5e793f"><ellipse cx="530" cy="310" rx="28" ry="13" transform="rotate(-35 530 310)"/><ellipse cx="690" cy="455" rx="34" ry="14" transform="rotate(28 690 455)"/><ellipse cx="600" cy="500" rx="27" ry="12" transform="rotate(-15 600 500)"/></g><g fill="#f3d7a3"><circle cx="480" cy="410" r="12"/><circle cx="720" cy="350" r="11"/><circle cx="620" cy="290" r="10"/></g><text x="600" y="735" fill="#f5e8d6" font-family="Georgia,serif" font-size="30" text-anchor="middle" letter-spacing="8">LITTLE RED’S KITCHEN</text></svg>');
-function showFoodFallback(event: React.SyntheticEvent<HTMLImageElement>) {
+const appImage = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\\/+/, '')}`;\n\nfunction showFoodFallback(event: React.SyntheticEvent<HTMLImageElement>) {
   const image = event.currentTarget;
   if (image.dataset.fallbackApplied) return;
   image.dataset.fallbackApplied = 'true';
@@ -39,7 +39,7 @@ const data = [
     time: 60,
     servings: 4,
     image:
-      'https://images.unsplash.com/photo-1547592180-85f173990554?w=1800&q=92&fit=crop&auto=format',
+      'https://images.unsplash.com/photo-1547592180-85f173990554?w=1200&q=82&fit=crop&auto=format',
     intro: 'Rich beef and vegetable filling under buttery golden mash.',
     ingredients: [
       '500 g beef mince',
@@ -68,7 +68,7 @@ const data = [
     time: 45,
     servings: 4,
     image:
-      'https://images.unsplash.com/photo-1579208030886-b937da0925dc?w=1800&q=92&fit=crop&auto=format',
+      'https://images.unsplash.com/photo-1579208030886-b937da0925dc?w=1200&q=82&fit=crop&auto=format',
     intro: 'Crisp battered white fish with chunky chips and lemon.',
     ingredients: [
       '4 white fish fillets',
@@ -95,7 +95,7 @@ const data = [
     time: 35,
     servings: 4,
     image:
-      'https://images.unsplash.com/photo-1544025162-d76694265947?w=1800&q=92&fit=crop&auto=format',
+      'https://images.unsplash.com/photo-1544025162-d76694265947?w=1200&q=82&fit=crop&auto=format',
     intro: 'Sausages, buttery mash and rich onion gravy.',
     ingredients: [
       '8 sausages',
@@ -122,7 +122,7 @@ const data = [
     time: 25,
     servings: 4,
     image:
-      'https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=1800&q=92&fit=crop&auto=format',
+      'https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=1200&q=82&fit=crop&auto=format',
     intro: 'Silky pasta with egg, cheese, pepper and crisp pancetta.',
     ingredients: [
       '400 g spaghetti',
@@ -147,7 +147,7 @@ const data = [
     time: 35,
     servings: 4,
     image:
-      'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=1800&q=92&fit=crop&auto=format',
+      'https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=1200&q=82&fit=crop&auto=format',
     intro: 'Comforting red lentils simmered with warming spices.',
     ingredients: [
       '250 g red lentils',
@@ -175,7 +175,7 @@ const data = [
     time: 30,
     servings: 4,
     image:
-      'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=1800&q=92&fit=crop&auto=format',
+      'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=1200&q=82&fit=crop&auto=format',
     intro: 'Chickpeas in a gently spiced coconut tomato sauce.',
     ingredients: [
       '2 tins chickpeas',
@@ -201,7 +201,7 @@ const data = [
     time: 15,
     servings: 2,
     image:
-      'https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=1800&q=92&fit=crop&auto=format',
+      'https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=1200&q=82&fit=crop&auto=format',
     intro: 'A quick wok meal with chilled rice, egg and vegetables.',
     ingredients: [
       '400 g cooked chilled rice',
@@ -227,7 +227,7 @@ const data = [
     time: 45,
     servings: 4,
     image:
-      'https://images.unsplash.com/photo-1512058564366-18510be2db19?w=1800&q=92&fit=crop&auto=format',
+      'https://images.unsplash.com/photo-1512058564366-18510be2db19?w=1200&q=82&fit=crop&auto=format',
     intro: 'Rice cooked in a rich tomato and pepper base.',
     ingredients: [
       '300 g long-grain rice',
@@ -255,7 +255,7 @@ const data = [
     time: 35,
     servings: 4,
     image:
-      'https://images.unsplash.com/photo-1516684732162-798a0062be99?w=1800&q=92&fit=crop&auto=format',
+      'https://images.unsplash.com/photo-1516684732162-798a0062be99?w=1200&q=82&fit=crop&auto=format',
     intro: 'Rice and kidney beans simmered with coconut and thyme.',
     ingredients: [
       '300 g rice',
@@ -281,7 +281,7 @@ const data = [
     time: 25,
     servings: 2,
     image:
-      'https://images.unsplash.com/photo-1590412200988-a436970781fa?w=1800&q=92&fit=crop&auto=format',
+      'https://images.unsplash.com/photo-1590412200988-a436970781fa?w=1200&q=82&fit=crop&auto=format',
     intro: 'Eggs gently cooked in spiced tomato and pepper sauce.',
     ingredients: [
       '4 eggs',
@@ -307,7 +307,7 @@ const data = [
     time: 35,
     servings: 4,
     image:
-      'https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=1800&q=92&fit=crop&auto=format',
+      'https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=1200&q=82&fit=crop&auto=format',
     intro: 'Spiced yoghurt-marinated chicken in warm flatbreads.',
     ingredients: [
       '500 g chicken thighs',
@@ -333,7 +333,7 @@ const data = [
     time: 50,
     servings: 6,
     image:
-      'https://images.unsplash.com/photo-1501446529957-6226bd447c46?w=1800&q=92&fit=crop&auto=format',
+      'https://images.unsplash.com/photo-1501446529957-6226bd447c46?w=1200&q=82&fit=crop&auto=format',
     intro: 'Tender cinnamon apples beneath a buttery golden crumble.',
     ingredients: [
       '5 apples',
@@ -359,7 +359,7 @@ const data = [
     time: 30,
     servings: 4,
     image:
-      'https://images.unsplash.com/photo-1543339494-b4cd4f7ba686?w=1800&q=92&fit=crop&auto=format',
+      'https://images.unsplash.com/photo-1543339494-b4cd4f7ba686?w=1200&q=82&fit=crop&auto=format',
     intro: 'Cheddar sauce wrapped around tender macaroni.',
     ingredients: [
       '300 g macaroni',
@@ -385,7 +385,7 @@ const data = [
     time: 35,
     servings: 4,
     image:
-      'https://images.unsplash.com/photo-1593001874117-c99c800e3eb8?w=1800&q=92&fit=crop&auto=format',
+      'https://images.unsplash.com/photo-1593001874117-c99c800e3eb8?w=1200&q=82&fit=crop&auto=format',
     intro: 'Herby chickpea patties for wraps and salads.',
     ingredients: [
       '2 tins chickpeas, well drained',
@@ -410,7 +410,7 @@ const data = [
     time: 50,
     servings: 4,
     image:
-      'https://images.unsplash.com/photo-1476124369491-e7addf5db371?w=1800&q=92&fit=crop&auto=format',
+      'https://images.unsplash.com/photo-1476124369491-e7addf5db371?w=1200&q=82&fit=crop&auto=format',
     intro: 'Rustic vegetable stew with tomato, aubergine and courgette.',
     ingredients: [
       '1 aubergine',
@@ -437,7 +437,7 @@ const data = [
     time: 20,
     servings: 4,
     image:
-      'https://images.unsplash.com/photo-1528207776546-365bb710ee93?w=1800&q=92&fit=crop&auto=format',
+      'https://images.unsplash.com/photo-1528207776546-365bb710ee93?w=1200&q=82&fit=crop&auto=format',
     intro: 'Soft pancakes for fruit, syrup or savoury toppings.',
     ingredients: [
       '200 g flour',
@@ -462,7 +462,7 @@ const data = [
     time: 60,
     servings: 4,
     image:
-      'https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=1800&q=92&fit=crop&auto=format',
+      'https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=1200&q=82&fit=crop&auto=format',
     intro: 'Golden wedges roasted with lemon, garlic and oregano.',
     ingredients: [
       '1 kg potatoes',
@@ -486,7 +486,7 @@ const data = [
     region: 'Morocco',
     time: 40,
     servings: 4,
-    image: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=1800&q=92&fit=crop&auto=format',
+    image: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=1200&q=82&fit=crop&auto=format',
     intro: 'A gently spiced chickpea and vegetable stew with apricots.',
     ingredients: [
       '2 tins chickpeas',
@@ -515,7 +515,7 @@ const data = [
     region: 'British',
     time: 90,
     servings: 4,
-    image: '/images/roast-chicken.webp',
+    image: appImage('images/roast-chicken.webp'),
     intro: 'Golden roast chicken with crisp-edged seasonal vegetables.',
     ingredients: ['1 whole chicken (about 1.5 kg)', '700 g potatoes', '3 carrots', '2 onions', '2 tbsp oil', '1 lemon', 'Rosemary or thyme', 'Salt and black pepper'],
     steps: ['Heat oven to 200°C conventional / 180°C fan. Pat the chicken dry and season inside and out.', 'Rub with oil, lemon and herbs. Place in a roasting tin with the chopped vegetables around it.', 'Roast until the thickest part of the thigh reaches 75°C and the juices run clear; allow roughly 20 minutes per 500 g plus 20 minutes.', 'Turn the vegetables once or twice and add a splash of water if the tin becomes dry.', 'Rest the chicken for 15 minutes before carving. Check it is fully cooked before serving.'],
@@ -527,7 +527,7 @@ const data = [
     region: 'Comfort Food',
     time: 30,
     servings: 4,
-    image: '/images/tomato-soup.webp',
+    image: appImage('images/tomato-soup.webp'),
     intro: 'A velvety tomato soup with a crisp, cheesy toasted sandwich.',
     ingredients: ['1 onion', '2 garlic cloves', '2 tbsp olive oil', '2 x 400 g tins chopped tomatoes', '500 ml vegetable stock', '1 tsp sugar (optional)', '4 slices bread', '100 g cheddar', 'Butter'],
     steps: ['Soften chopped onion in oil for 6–8 minutes. Add garlic and cook for 30 seconds.', 'Add tomatoes and stock. Simmer for 15 minutes, then blend until smooth.', 'Taste and season; add a little sugar if the tomatoes are sharp.', 'Butter the bread and fill with grated cheddar. Toast in a pan on both sides until golden and melted.', 'Serve the hot soup with the grilled cheese sandwich.'],
@@ -539,7 +539,7 @@ const data = [
     region: 'Italy',
     time: 85,
     servings: 6,
-    image: '/images/lasagne.webp',
+    image: appImage('images/lasagne.webp'),
     intro: 'Layers of slow-simmered beef ragù, creamy white sauce and pasta.',
     ingredients: ['500 g beef mince', '1 onion', '1 carrot', '2 garlic cloves', '700 g passata', '2 tbsp tomato purée', '9–12 lasagne sheets', '50 g butter', '50 g flour', '600 ml milk', '100 g grated cheese'],
     steps: ['Fry onion and carrot until softened. Add beef and brown thoroughly.', 'Stir in garlic, tomato purée and passata. Simmer for 25–30 minutes until rich and thick.', 'For the white sauce, melt butter, stir in flour and cook for one minute. Gradually whisk in milk until smooth and thickened.', 'Layer ragù, pasta sheets and white sauce in a baking dish. Finish with white sauce and grated cheese.', 'Bake at 190°C conventional / 170°C fan for 35–40 minutes until bubbling and golden. Rest for 10 minutes before slicing.'],
@@ -551,7 +551,7 @@ const data = [
     region: 'Italy',
     time: 25,
     servings: 4,
-    image: '/images/prawn-pasta.webp',
+    image: appImage('images/prawn-pasta.webp'),
     intro: 'Juicy prawns tossed with spaghetti, garlic, lemon and parsley.',
     ingredients: ['400 g spaghetti', '400 g raw peeled prawns', '3 garlic cloves', '2 tbsp olive oil', '1 lemon', '½ tsp chilli flakes (optional)', 'A handful of parsley', 'Salt and black pepper'],
     steps: ['Cook spaghetti in salted boiling water until al dente. Reserve a mug of pasta water.', 'Warm oil in a large pan. Add sliced garlic and optional chilli; cook gently for 30 seconds without browning.', 'Add prawns and cook until pink, opaque and piping hot throughout.', 'Add lemon zest and juice, parsley and the drained pasta. Toss with a splash of pasta water until glossy.', 'Season and serve immediately.'],
@@ -644,10 +644,10 @@ function linkedMessage(text: string) {
 
 function App() {
   const heroSlides = [
-    { name: 'Sunday Roast Chicken', image: '/images/roast-chicken.webp', note: 'Golden roast chicken with crisp-edged vegetables' },
-    { name: 'Tomato Soup and Grilled Cheese', image: '/images/tomato-soup.webp', note: 'Velvety tomato soup and a golden cheddar toastie' },
-    { name: 'Homestyle Beef Lasagne', image: '/images/lasagne.webp', note: 'Rich beef ragù, creamy sauce and bubbling cheese' },
-    { name: 'Garlic Prawn Pasta', image: '/images/prawn-pasta.webp', note: 'Garlic prawns, pasta, lemon and parsley' },
+    { name: 'Sunday Roast Chicken', image: appImage('images/roast-chicken.webp'), note: 'Golden roast chicken with crisp-edged vegetables' },
+    { name: 'Tomato Soup and Grilled Cheese', image: appImage('images/tomato-soup.webp'), note: 'Velvety tomato soup and a golden cheddar toastie' },
+    { name: 'Homestyle Beef Lasagne', image: appImage('images/lasagne.webp'), note: 'Rich beef ragù, creamy sauce and bubbling cheese' },
+    { name: 'Garlic Prawn Pasta', image: appImage('images/prawn-pasta.webp'), note: 'Garlic prawns, pasta, lemon and parsley' },
   ];
   const [heroIndex, setHeroIndex] = useState(0);
 
@@ -1102,7 +1102,7 @@ function App() {
             </div>
           </section>
           <section className="ingredient-callout">
-            <div className="ingredient-art"><img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=1200&q=90&fit=crop&auto=format" alt="Fresh seasonal ingredients" onError={showFoodFallback} referrerPolicy="no-referrer"/><span className="ingredient-stamp">USE WHAT<br/>YOU’VE GOT</span></div>
+            <div className="ingredient-art"><img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=1000&q=82&fit=crop&auto=format" alt="Fresh seasonal ingredients" onError={showFoodFallback} referrerPolicy="no-referrer"/><span className="ingredient-stamp">USE WHAT<br/>YOU’VE GOT</span></div>
             <div className="ingredient-copy"><small>02 / THE CLEVER BIT</small><h2>Your fridge.<br/><em>Your rules.</em></h2><p>Half a bag of potatoes? A tin of chickpeas? A few odds and ends that need using? Start with the ingredients and find dishes that make sense. No day-by-day meal plans. No food waste lecture.</p><button onClick={() => setPage('ingredients')}>FIND SOMETHING TO MAKE <span>↗</span></button></div>
           </section>
           <section className="collection-preview">
@@ -1160,7 +1160,7 @@ function App() {
         </main>
  ) : page === 'places' ? (
         <main className="places-page">
-          <section className="places-hero"><span className="places-kicker">A PASSPORT FOR YOUR PALATE</span><h1>One world.<br/><em>So many tables.</em></h1><p>Explore the flavours, traditions and comfort dishes of different places. Choose a region to discover recipes inspired by its food culture.</p><img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=1800&q=92&fit=crop&auto=format" alt="A colourful table of food" onError={showFoodFallback} referrerPolicy="no-referrer"/></section>
+          <section className="places-hero"><span className="places-kicker">A PASSPORT FOR YOUR PALATE</span><h1>One world.<br/><em>So many tables.</em></h1><p>Explore the flavours, traditions and comfort dishes of different places. Choose a region to discover recipes inspired by its food culture.</p><img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=1200&q=82&fit=crop&auto=format" alt="A colourful table of food" onError={showFoodFallback} referrerPolicy="no-referrer"/></section>
           <section className="places-grid">{[
             {name:'Britain & Ireland',region:'British',note:'Comfort food and beloved classics',img:'photo-1544025162-d76694265947'},
             {name:'Italy',region:'Italy',note:'Pasta, sauces and simple pleasures',img:'photo-1551183053-bf91a1d81141'},
@@ -1170,7 +1170,7 @@ function App() {
             {name:'The Caribbean',region:'Jamaica',note:'Island-inspired coconut and rice',img:'photo-1516684732162-798a0062be99'},
             {name:'North Africa',region:'North Africa',note:'Warm spices and shared plates',img:'photo-1590412200988-a436970781fa'},
             {name:'Mexico',region:'Mexico',note:'Fresh, lively and colourful food',img:'photo-1551505819-3b7f4a5b6f1a'}
-          ].map(place=><button className="place-card" key={place.region} onClick={()=>{setRegion(place.region);setPage('discover')}}><img src={'https://images.unsplash.com/'+place.img+'?w=1000&q=88&fit=crop&auto=format'} alt={place.name} onError={showFoodFallback} referrerPolicy="no-referrer"/><span className="place-shade"/><span className="place-copy"><small>EXPLORE THE FLAVOURS</small><b>{place.name}</b><i>{place.note}</i><strong>VIEW RECIPES ↗</strong></span></button>)}</section>
+          ].map(place=><button className="place-card" key={place.region} onClick={()=>{setRegion(place.region);setPage('discover')}}><img src={'https://images.unsplash.com/'+place.img+'?w=900&q=80&fit=crop&auto=format'} alt={place.name} onError={showFoodFallback} referrerPolicy="no-referrer"/><span className="place-shade"/><span className="place-copy"><small>EXPLORE THE FLAVOURS</small><b>{place.name}</b><i>{place.note}</i><strong>VIEW RECIPES ↗</strong></span></button>)}</section>
           <p className="places-note">Regional inspiration for curious home cooks. Recipes may be adapted for everyday kitchens.</p>
         </main>
       ) : page === 'discover' ? (
