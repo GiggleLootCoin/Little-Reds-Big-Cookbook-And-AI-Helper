@@ -1,4 +1,3 @@
-import { isRedAIBrainReady, askRedAIBrain, loadRedAIBrain } from './redai-brain';
 import { answerOffline } from './offline-assistant';
 
 async function loadImageElement(file: File): Promise<HTMLImageElement> {
@@ -216,8 +215,6 @@ async function generateImage(prompt: string) {
   }
 }
 
-export { isRedAIBrainReady, loadRedAIBrain, askRedAIBrain };
-
 export const api = {
   async post(path: string, payload: any): Promise<{ data: any }> {
     if (path === '/api/ask') {
@@ -244,19 +241,9 @@ export const api = {
           const answer = await nativeChat(messages);
           return { data: { answer: answer + (searchFailure ? '\n\nLive web search could not complete: ' + searchFailure : '') } };
         } catch (backupError: any) {
-          if (isRedAIBrainReady()) {
-            try {
-              const localAnswer = await askRedAIBrain(messages);
-              return { data: { answer: localAnswer + (webContext ? '\n\nSources:\n' + webContext : '') + (searchFailure ? '\n\nLive web search could not complete: ' + searchFailure : '') + '\n\n(Answered by your local RedAI model because online AI was unavailable.)' } };
-            } catch (localError: any) {
-              const local = answerOffline(messages, false);
-              const reason = localError?.message || backupError?.message || primaryError?.message || 'connection problem';
-              return { data: { answer: local + '\n\nOnline AI and the local model could not complete the reply: ' + reason } };
-            }
-          }
           const local = answerOffline(messages, false);
           const reason = backupError?.message || primaryError?.message || 'connection problem';
-          return { data: { answer: local + '\n\nOnline AI could not connect: ' + reason + '\nYour saved recipes and offline cooking tools are still available.' } };
+          return { data: { answer: local + '\n\nOnline community AI could not connect: ' + reason + '\nYour saved recipes and offline cooking tools are still available.' } };
         }
       }
     }
