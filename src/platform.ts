@@ -103,16 +103,39 @@ async function nativeChat(messages: any[]) {
 }
 
 async function searchWeb(query: string) {
-  const response = await requestJson('https://api.tavily.com/search', {
-    method: 'POST', timeoutMs: 25000,
-    headers: { 'X-Tavily-Access-Mode': 'keyless' },
-    body: JSON.stringify({ query, topic: 'general', search_depth: 'basic', max_results: 5, include_raw_content: true }),
-  });
-  const results = Array.isArray(response.results) ? response.results : [];
-  if (!results.length) throw new Error('The web search service returned no results for this question.');
+  try {
+    const response = await requestJson('https://api.tavily.com/search', {
+      method: 'POST', timeoutMs: 25000,
+      headers: { 'X-Tavily-Access-Mode': 'keyless' },
+      body: JSON.stringify({ query, topic: 'general', search_depth: 'basic', max_results: 5, include_raw_content: true }),
+    });
+    const results = Array.isArray(response.results) ? response.results : [];
+    if (results.length) return results.map((item: any, index: number) => '[' + (index + 1) + '] ' +
+      String(item.title || 'Web result') + '\nURL: ' + String(item.url || '') + '\n' +
+      String(item.raw_content || item.content || '').slice(0, 4200)).join('\n\n');
+  } catch (error) {
+    // Try the keyless search fallback below when Tavily is rate-limited or unavailable.
+  }
+
+  const target = 'https://html.duckduckgo.com/html/?q=' + encodeURIComponent(query);
+  const response = await fetch('https://proxy.cors.dev/' + target);
+  if (!response.ok) throw new Error('Both live web search services are unavailable (HTTP ' + response.status + ').');
+  const html = await response.text();
+  const documentPage = new DOMParser().parseFromString(html, 'text/html');
+  const results = Array.from(documentPage.querySelectorAll('.result')).slice(0, 5).map((node: any) => {
+    const anchor = node.querySelector('.result__a');
+    const snippet = node.querySelector('.result__snippet');
+    if (!anchor) return null;
+    let url = anchor.href;
+    try {
+      const parsed = new URL(url, 'https://duckduckgo.com');
+      url = parsed.searchParams.get('uddg') ? decodeURIComponent(parsed.searchParams.get('uddg') as string) : parsed.href;
+    } catch {}
+    return { title: String(anchor.textContent || '').trim(), url, content: String(snippet?.textContent || '').trim() };
+  }).filter(Boolean);
+  if (!results.length) throw new Error('The live web search returned no readable results.');
   return results.map((item: any, index: number) => '[' + (index + 1) + '] ' +
-    String(item.title || 'Web result') + '\nURL: ' + String(item.url || '') + '\n' +
-    String(item.raw_content || item.content || '').slice(0, 4200)).join('\n\n');
+    item.title + '\nURL: ' + item.url + '\n' + item.content).join('\n\n');
 }
 
 async function chat(messages: any[], imageData?: string) {
