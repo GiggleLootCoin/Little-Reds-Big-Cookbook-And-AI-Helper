@@ -792,7 +792,9 @@ function App() {
   function chooseCameraPhoto(event: React.ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
     if (!file) return;
-    if (!file.type.startsWith('image/')) { alert('Please choose an image from your camera or gallery.'); return; }
+    event.target.value = '';
+    const looksLikeImage = file.type.startsWith('image/') || /\.(jpe?g|png|webp|gif|heic|heif|avif)$/i.test(file.name);
+    if (!looksLikeImage) { alert('Please choose an image from your camera or gallery.'); return; }
     if (cameraPreview) URL.revokeObjectURL(cameraPreview);
     setCameraFile(file); setCameraPreview(URL.createObjectURL(file));
   }
