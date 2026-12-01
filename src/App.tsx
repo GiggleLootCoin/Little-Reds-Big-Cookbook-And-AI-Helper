@@ -608,7 +608,7 @@ function App() {
     [ingredients, setIngredients] = useState(''),
     [active, setActive] = useState<any>(null),
     [servings, setServings] = useState(4),
-    [saved, setSaved] = useState<string[]>([]),
+    [saved, setSaved] = useState<string[]>(() => { try { const value = JSON.parse(localStorage.getItem('little-red-cookbook-saved-v1') || '[]'); return Array.isArray(value) ? value.filter((item: any) => typeof item === 'string') : []; } catch { return []; } }),
     [input, setInput] = useState(''),
     [dockInput, setDockInput] = useState(''),
     [busy, setBusy] = useState(false),
@@ -626,18 +626,20 @@ function App() {
     [cameraPreview, setCameraPreview] = useState(''),
     [cameraBusy, setCameraBusy] = useState(false),
     [cameraQuestion, setCameraQuestion] = useState('What ingredients and items can you identify? What can I make with them?'),
-    [chat, setChat] = useState<any[]>([
+    [chat, setChat] = useState<any[]>(() => { try { const value = JSON.parse(localStorage.getItem('little-red-cookbook-chat-v1') || 'null'); if (Array.isArray(value) && value.length) return value.slice(-100); } catch {} return [
       {
         role: 'assistant',
         content:
           'Hello! I’m Red’s Kitchen Companion. Tell me what ingredients you have, what you fancy, or ask me anything about cooking. I can calculate quantities, scale servings and explain techniques.',
       },
-    ]);
+    ]; });
   const handsFreeRef = useRef(false);
   const recognitionRef = useRef<any>(null);
   useEffect(() => {
     readGalleryImages().then(setGallery).catch(() => setGallery([])).finally(() => setGalleryReady(true));
   }, []);
+  useEffect(() => { try { localStorage.setItem('little-red-cookbook-saved-v1', JSON.stringify(saved)); } catch {} }, [saved]);
+  useEffect(() => { try { localStorage.setItem('little-red-cookbook-chat-v1', JSON.stringify(chat.slice(-100))); } catch {} }, [chat]);
   useEffect(() => {
     if (!('speechSynthesis' in window)) return;
     const loadVoices = () => setAvailableVoices(window.speechSynthesis.getVoices());
@@ -880,6 +882,7 @@ function App() {
         <div className="brand">
           <b>LITTLE RED’S</b>
           <span>BIG COOKBOOK</span>
+          <small>WITH BUILT IN AI HELPER</small>
         </div>
         <nav>
           {nav.map(n => (
