@@ -826,10 +826,10 @@ function App() {
     setWebSearchMode(false);
     setBusy(true);
     try {
-      const imageAction = /\b(generate|create|draw|make|render|design|produce|paint|illustrate)\b/i.test(text);
-      const imageSubject = /\b(images?|pictures?|photos?|illustrations?|artworks?|portraits?|wallpapers?|graphics?|visuals?|art)\b/i.test(text);
-      const directImageRequest = /\b(show|give|make|create|generate|draw|render|produce|paint)\s+(me\s+)?(an?\s+)?(image|picture|photo|illustration|artwork|portrait|wallpaper|graphic|visual)\b/i.test(text);
-      const wantsImage = (imageAction && imageSubject) || directImageRequest || /\b(can|could|would)\s+you\s+(generate|create|draw|make|render)\s+(images?|pictures?|photos?|artwork|visuals?)\b/i.test(text);
+      const imageAction = !webSearchMode && /\b(generate|create|draw|make|render|design|produce|paint|illustrate)\b/i.test(text);
+      const imageSubject = !webSearchMode && /\b(images?|pictures?|photos?|illustrations?|artworks?|portraits?|wallpapers?|graphics?|visuals?|art)\b/i.test(text);
+      const directImageRequest = !webSearchMode && /\b(show|give|make|create|generate|draw|render|produce|paint)\s+(me\s+)?(an?\s+)?(image|picture|photo|illustration|artwork|portrait|wallpaper|graphic|visual)\b/i.test(text);
+      const wantsImage = !webSearchMode && ((imageAction && imageSubject) || directImageRequest || /\b(can|could|would)\s+you\s+(generate|create|draw|make|render)\s+(images?|pictures?|photos?|artwork|visuals?)\b/i.test(text));
       if (wantsImage) {
         setImageBusy(true);
         const imageResult = await api.post('/api/generate-image', { prompt: text.trim() });
