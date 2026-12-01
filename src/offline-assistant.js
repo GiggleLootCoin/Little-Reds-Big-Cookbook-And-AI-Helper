@@ -2,7 +2,8 @@ export function answerOffline(messages, webSearch = false) {
   const question = String([...messages].reverse().find(m => m.role === 'user')?.content || '').trim();
   const q = question.toLowerCase();
   if (!question) return 'Tell me what you need help with.';
-  if (webSearch) return 'This version works without APIs or internet-based AI. Live web searching is therefore unavailable here. Open your browser separately for current information, then paste the details here and I can help you work through them.';
+  if (/\b(generate|create|draw|make|render)\b/i.test(q) && /\b(image|picture|photo|artwork|illustration|graphic)\b/i.test(q)) return 'I cannot create images in this no-API edition. The installed local model is text-only, and I will not pretend an image has been generated.';
+  if (webSearch) return 'I cannot fetch or import live search results into this offline assistant. A separate browser search has been opened; paste any useful findings here and I can help you assess them.';
   const temp = question.match(/(-?\d+(?:\.\d+)?)\s*°?\s*([cf])\b/i);
   if (temp && /convert|temperature|celsius|fahrenheit|oven/i.test(q)) {
     const n = Number(temp[1]);
