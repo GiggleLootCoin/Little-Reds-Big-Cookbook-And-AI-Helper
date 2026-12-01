@@ -766,19 +766,36 @@ function App() {
     [region, query]
   );
   const matches = useMemo(() => {
-    const words = ingredients
-      .toLowerCase()
-      .split(/[, ]+/)
-      .filter(x => x.length > 2);
-    return data
-      .map(r => ({
-        ...r,
-        matched: r.tags.filter(t =>
-          words.some(w => t.includes(w) || w.includes(t))
-        ),
-      }))
-      .filter(r => r.matched.length)
-      .sort((a, b) => b.matched.length - a.matched.length);
+    const aliases: Record<string, string[]> = {
+      aubergine: ['eggplant'], eggplant: ['aubergine'],
+      courgette: ['zucchini'], zucchini: ['courgette'],
+      coriander: ['cilantro'], cilantro: ['coriander'],
+      chickpeas: ['chickpea', 'garbanzo', 'garbanzo beans'],
+      garbanzo: ['chickpea', 'chickpeas'],
+      prawns: ['prawn', 'shrimp'], shrimp: ['prawn', 'prawns'],
+      scallion: ['spring onion'], 'spring onion': ['scallion'],
+      capsicum: ['pepper', 'bell pepper'], 'bell pepper': ['pepper', 'capsicum'],
+      mince: ['minced beef', 'ground beef'], 'ground beef': ['mince', 'beef'],
+    };
+    const normalise = (value: string) => value.toLowerCase()
+      .replace(/\b(tins?|cans?|fresh|frozen|chopped|dried|large|small|medium)\b/g, ' ')
+      .replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim()
+      .replace(/ies$/, 'y').replace(/s$/, '');
+    const requested = ingredients.split(/[,;\n]+/)
+      .map(x => x.trim()).filter(x => x.length > 1);
+    if (!requested.length) return [];
+    return data.map(recipe => {
+      const searchable = [...recipe.tags, ...recipe.ingredients]
+        .map((item: string) => normalise(item)).join(' | ');
+      const matched = requested.filter(item => {
+        const term = normalise(item);
+        const variants = [term, ...(aliases[term] || []).map(normalise)];
+        if (term.endsWith('s')) variants.push(term.slice(0, -1));
+        return variants.some(variant => variant.length > 1 && searchable.includes(variant));
+      });
+      return { ...recipe, matched, matchCount: matched.length, requestedCount: requested.length };
+    }).filter(recipe => recipe.matchCount > 0)
+      .sort((a, b) => b.matchCount - a.matchCount || a.time - b.time);
   }, [ingredients]);
   async function ask(text = input) {
     if (!text.trim() || askLockRef.current) return;
@@ -962,6 +979,7 @@ function App() {
         >
           <small>
             {r.time} MIN · {r.region.toUpperCase()}
+            {Array.isArray(r.matched) && r.matched.length > 0 ? ` · ${r.matched.length} INGREDIENT MATCH${r.matched.length === 1 ? '' : 'ES'}` : ''}
           </small>
           <h3>{r.name}</h3>
           <p>{r.intro}</p>
@@ -1247,11 +1265,15 @@ function App() {
               ))}
             </div>
           </div>
-          {ingredients && (
-            <>
-              <h2>{matches.length} recipe ideas</h2>
-              <div className="grid">{matches.map(card)}</div>
-            </>
+          {ingredients.trim() && (
+            <section className="ingredient-results" aria-live="polite">
+              <div className="ingredient-results-heading">
+                <div><small>YOUR INGREDIENT MATCHES</small><h2>{matches.length ? `${matches.length} ideas to get you started` : 'Nothing close in the current collection yet'}</h2></div>
+                <span>{matches.length ? 'BEST MATCHES FIRST' : 'TRY ANOTHER COMBINATION'}</span>
+              </div>
+              {matches.length ? <div className="grid">{matches.map(card)}</div> : <p className="ingredient-no-match">Try a broader ingredient name, or ask Red’s AI Companion for ideas beyond the cookbook collection.</p>}
+              <button className="ingredient-ai-link" type="button" onClick={() => { setInput('Give me several practical dish ideas using these ingredients: ' + ingredients + '. Tell me which extra basics I might need, and give clear quantities and steps for the best options.'); setPage('assistant'); }}>ASK RED’S AI FOR MORE IDEAS <span>↗</span></button>
+            </section>
           )}
         </main>
       ) : page === 'saved' ? (
