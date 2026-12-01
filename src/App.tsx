@@ -858,7 +858,7 @@ function App() {
         r =>
           (region === 'All' ||
             r.region.toLowerCase().includes(region.toLowerCase())) &&
-          (r.name + ' ' + r.region + ' ' + r.tags.join(' '))
+          (r.name + ' ' + r.region + ' ' + r.tags.join(' ') + ' ' + r.ingredients.join(' '))
             .toLowerCase()
             .includes(query.toLowerCase())
       ),
@@ -869,28 +869,36 @@ function App() {
       aubergine: ['eggplant'], eggplant: ['aubergine'],
       courgette: ['zucchini'], zucchini: ['courgette'],
       coriander: ['cilantro'], cilantro: ['coriander'],
-      chickpeas: ['chickpea', 'garbanzo', 'garbanzo beans'],
+      chickpea: ['garbanzo bean'], chickpeas: ['garbanzo', 'garbanzo beans'],
       garbanzo: ['chickpea', 'chickpeas'],
-      prawns: ['prawn', 'shrimp'], shrimp: ['prawn', 'prawns'],
+      prawn: ['shrimp'], prawns: ['shrimp'], shrimp: ['prawn', 'prawns'],
       scallion: ['spring onion'], 'spring onion': ['scallion'],
-      capsicum: ['pepper', 'bell pepper'], 'bell pepper': ['pepper', 'capsicum'],
-      mince: ['minced beef', 'ground beef'], 'ground beef': ['mince', 'beef'],
+      capsicum: ['bell pepper', 'sweet pepper'], 'bell pepper': ['capsicum', 'sweet pepper'],
+      mince: ['minced beef', 'ground beef'], 'ground beef': ['mince', 'minced beef'],
+      cilantro: ['coriander'], courgettes: ['zucchini'], potatoes: ['potato'],
+      tomatoes: ['tomato'], onions: ['onion'], carrots: ['carrot'],
+      prawns: ['shrimp'], aubergines: ['eggplant'], chillies: ['chilli', 'chili']
     };
     const normalise = (value: string) => value.toLowerCase()
-      .replace(/\b(tins?|cans?|fresh|frozen|chopped|dried|large|small|medium)\b/g, ' ')
-      .replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim()
-      .replace(/oes$/, 'o').replace(/ies$/, 'y').replace(/s$/, '');
+      .replace(/^\s*\d+(?:\.\d+|\/\d+)?\s*(?:g|kg|ml|l|tbsp|tsp|cups?|oz|lb)?\s*/i, ' ')
+      .replace(/[½⅓⅔¼¾⅛⅜⅝⅞]/g, ' ')
+      .replace(/\b(tins?|cans?|fresh|frozen|chopped|dried|large|small|medium|boneless|skinless|peeled|grated|crushed|finely|roughly|sliced|diced|toasted|cooked|raw|ground|plain|unsalted|optional)\b/g, ' ')
+      .replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+    const singular = (value: string) => value
+      .split(' ').map(word => word.length > 4 && word.endsWith('ies') ? word.slice(0, -3) + 'y' : word.length > 3 && word.endsWith('s') ? word.slice(0, -1) : word).join(' ');
     const requested = ingredients.split(/[,;\n]+/)
-      .map(x => x.trim()).filter(x => x.length > 1);
+      .map(x => singular(normalise(x))).filter(x => x.length > 1);
     if (!requested.length) return [];
     return data.map(recipe => {
-      const searchable = [...recipe.tags, ...recipe.ingredients]
-        .map((item: string) => normalise(item)).join(' | ');
+      const searchable = singular(normalise([...recipe.tags, ...recipe.ingredients].join(' ')));
+      const words = new Set(searchable.split(' '));
+      const padded = ' ' + searchable + ' ';
       const matched = requested.filter(item => {
-        const term = normalise(item);
-        const variants = [term, ...(aliases[term] || []).map(normalise)];
-        if (term.endsWith('s')) variants.push(term.slice(0, -1));
-        return variants.some(variant => variant.length > 1 && searchable.includes(variant));
+        const variants = [item, ...(aliases[item] || []).map(alias => singular(normalise(alias)))];
+        return variants.some(variant => {
+          if (!variant || variant.length < 2) return false;
+          return variant.includes(' ') ? padded.includes(' ' + variant + ' ') : words.has(variant);
+        });
       });
       return { ...recipe, matched, matchCount: matched.length, requestedCount: requested.length };
     }).filter(recipe => recipe.matchCount > 0)
