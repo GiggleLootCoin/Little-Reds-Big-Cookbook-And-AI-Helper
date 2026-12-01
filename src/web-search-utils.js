@@ -78,3 +78,45 @@ export function extractReaderSearchResults(markdown, limit = 5) {
   }
   return results;
 }
+
+
+function decodeHtmlText(value) {
+  return String(value || '')
+    .replace(/&amp;/gi, '&')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/&#x([0-9a-f]+);/gi, (_, code) => String.fromCodePoint(parseInt(code, 16)))
+    .replace(/&#([0-9]+);/g, (_, code) => String.fromCodePoint(parseInt(code, 10)));
+}
+
+function stripHtml(value) {
+  return decodeHtmlText(String(value || '').replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ').replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' '))
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+export function extractDuckDuckGoHtmlResults(html, limit = 5) {
+  const raw = String(html || '');
+  const results = [];
+  const seen = new Set();
+  const anchors = /<a\b([^>]*\bclass\s*=\s*["'][^"']*\bresult__a\b[^"']*["'][^>]*)>([\s\S]*?)<\/a>/gi;
+  let match;
+  while ((match = anchors.exec(raw)) && results.length < limit) {
+    const href = match[1].match(/\bhref\s*=\s*["']([^"']+)["']/i)?.[1] || '';
+    const url = unwrapSearchResultUrl(decodeHtmlText(href).startsWith('//') ? 'https:' + decodeHtmlText(href) : decodeHtmlText(href));
+    if (!url || seen.has(url)) continue;
+    let parsed;
+    try { parsed = new URL(url); } catch { continue; }
+    if (!/^https?:$/.test(parsed.protocol)) continue;
+    const title = stripHtml(match[2]);
+    if (!title) continue;
+    const after = raw.slice(match.index + match[0].length, match.index + match[0].length + 1800);
+    const snippetMatch = after.match(/class\s*=\s*["'][^"']*\bresult__snippet\b[^"']*["'][^>]*>([\s\S]*?)<\/(?:a|div|td|span)>/i);
+    const content = stripHtml(snippetMatch?.[1] || after.slice(0, 700));
+    seen.add(url);
+    results.push({ title, url, content: content || title, index: results.length + 1 });
+  }
+  return results;
+}
