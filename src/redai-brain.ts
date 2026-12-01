@@ -1,10 +1,10 @@
 import { Wllama } from '@wllama/wllama';
-import WasmFromCDN from '@wllama/wllama/esm/wasm-from-cdn.js';
+import wasmUrl from '@wllama/wllama/esm/wasm/wllama.wasm?url';
 
 // This is the exact fixed GGUF asset published by the RedAI project.
 // It is fetched only after the user chooses "Load RedAI brain".
 export const REDAI_MODEL_URL = 'https://github.com/GiggleLootCoin/RedAI_ByLittleRedBigSmile/releases/download/redai-brain-v1/redai.gguf';
-const PATH_CONFIG = WasmFromCDN;
+const PATH_CONFIG = { default: wasmUrl };
 let engine: Wllama | null = null;
 let loading: Promise<void> | null = null;
 
@@ -18,6 +18,16 @@ export async function loadRedAIBrain(onProgress?: (percent: number) => void) {
   loading = (async () => {
     if (!('WebAssembly' in window) || !('Worker' in window)) {
       throw new Error('This browser does not support the local AI runtime. Open the cookbook in an up-to-date Chrome browser.');
+    }
+    try {
+      const estimate = await navigator.storage?.estimate?.();
+      const free = estimate?.quota && estimate?.usage !== undefined ? estimate.quota - estimate.usage : undefined;
+      if (free !== undefined && free < 600 * 1024 * 1024) {
+        throw new Error('Your browser reports less than 600 MB of free storage. Please clear some space before downloading the local AI model.');
+      }
+      await navigator.storage?.persist?.();
+    } catch (error) {
+      if (error instanceof Error && error.message.includes('less than 600 MB')) throw error;
     }
     const candidate = new Wllama(PATH_CONFIG);
     try {
