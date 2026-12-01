@@ -731,3 +731,10 @@ a,button{ -webkit-tap-highlight-color:transparent}
  .editorial-home,.places-page,.content,.detail,.chatlayout aside,.chat,.msg,.generated-image-wrap img{animation:none!important}
  .research-pulse{animation:none!important}
 }
+
+
+/* Hands-free companion controls */
+.handsfree-toggle{margin-top:8px!important;padding:10px 12px;border:1px solid rgba(240,120,105,.38);border-radius:8px;background:rgba(141,30,45,.16)}
+.handsfree-toggle input{accent-color:#e34b4b;width:17px;height:17px}
+.handsfree-note{display:block;color:#c2b2a3;font-size:10px;line-height:1.6;margin:0 0 12px;padding:0 3px}
+.voice-toggle input{accent-color:#e34b4b}
