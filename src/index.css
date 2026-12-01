@@ -660,3 +660,42 @@ header{background:rgba(5,5,5,.97)!important;border-bottom:1px solid #39212a!impo
 .web-search-control label{color:#fff!important}.web-search-control span,.image-studio-heading p,.camera-studio-heading p,.camera-note{color:#c3b8b5!important}
 .gallery-card-info p{color:#f0e5e3!important}footer{background:#050505!important;color:#bba9a7!important;border-top:1px solid #302126!important}footer b{color:#fff!important}a{color:#ff8997!important}
 @media(max-width:650px){header nav{background:#080808!important;border-top:1px solid #38232a!important}header nav button{color:#ddd!important}header nav button.on,header nav button:hover{color:#fff!important;background:#30141c!important}.places-hero{background:#111!important}}
+
+
+/* CINEMATIC MOTION — restrained, smooth and accessible */
+@keyframes lrFadeUp{from{opacity:0;transform:translate3d(0,22px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes lrFadeIn{from{opacity:0}to{opacity:1}}
+@keyframes lrSoftFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes lrGlowPulse{0%,100%{box-shadow:0 0 0 rgba(213,45,67,0)}50%{box-shadow:0 0 28px rgba(213,45,67,.22)}}
+@keyframes lrShine{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.cover-copy{animation:lrFadeUp .85s cubic-bezier(.2,.7,.2,1) both}
+.cover-photo{animation:lrFadeIn 1.1s ease-out both}
+.cover-photo img,.heroimage{animation:lrFadeIn 1.2s ease-out both}
+.cover-kicker{animation:lrFadeUp .65s .08s both}
+.cover-description{animation:lrFadeUp .75s .18s both}
+.cover-actions,.cover-copy .cover-primary,.cover-copy .cover-secondary{animation:lrFadeUp .75s .28s both}
+.editorial-ribbon{animation:lrFadeIn .9s .15s both}
+.feature-heading,.places-hero>*:not(img),.ingredient-copy,.companion-strip{animation:lrFadeUp .7s both}
+.card,.collection-card,.place-card,.side-recipe{animation:lrFadeUp .65s both}
+.grid .card:nth-child(4n+1),.places-grid .place-card:nth-child(4n+1),.collection-grid .collection-card:nth-child(3n+1){animation-delay:.05s}
+.grid .card:nth-child(4n+2),.places-grid .place-card:nth-child(4n+2),.collection-grid .collection-card:nth-child(3n+2){animation-delay:.12s}
+.grid .card:nth-child(4n+3),.places-grid .place-card:nth-child(4n+3),.collection-grid .collection-card:nth-child(3n){animation-delay:.19s}
+.card,.place-card,.collection-card,.feature-main,.side-recipe,.redbtn,.install,.cover-primary,.cover-secondary,.bookmark,.chips button,.quick button{transition:transform .32s cubic-bezier(.2,.7,.2,1),box-shadow .32s ease,border-color .32s ease,background-color .32s ease}
+.card:hover,.place-card:hover,.collection-card:hover{transform:translateY(-6px);box-shadow:0 20px 48px rgba(0,0,0,.42)}
+.card .photo img,.place-card>img,.collection-image img,.feature-main img{transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .5s ease}
+.card:hover .photo img,.place-card:hover>img,.collection-card:hover .collection-image img,.feature-main:hover img{transform:scale(1.055);filter:saturate(1.08)}
+.redbtn:hover,.install:hover,.cover-primary:hover{transform:translateY(-3px) scale(1.015);box-shadow:0 14px 34px rgba(213,45,67,.3)}
+.cover-photo img{will-change:transform}
+.cover-photo:hover img{transform:scale(1.035);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.logo{animation:lrSoftFloat 5s ease-in-out infinite}
+.companion-strip{animation:lrGlowPulse 5s ease-in-out infinite}
+button:active,.redbtn:active,.install:active{transform:scale(.975)}
+a,button{ -webkit-tap-highlight-color:transparent}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
+@media(max-width:650px){
+ .cover-copy{animation-duration:.55s}
+ .grid .card,.places-grid .place-card,.collection-grid .collection-card{animation-delay:0s}
+ .logo{animation:none}
+}
