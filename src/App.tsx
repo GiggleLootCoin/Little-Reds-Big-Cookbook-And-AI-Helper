@@ -502,11 +502,11 @@ const data = [
   },
 ];
 const nav = [
+  ['assistant', 'AI Companion'],
   ['home', 'Home'],
   ['discover', 'Recipes'],
   ['places', 'Food Around the World'],
   ['ingredients', 'Ingredients'],
-  ['assistant', 'AI Companion'],
   ['gallery', 'Gallery'],
   ['saved', 'Saved'],
 ];
@@ -593,7 +593,7 @@ function linkedMessage(text: string) {
 }
 
 function App() {
-  const [page, setPage] = useState('home'),
+  const [page, setPage] = useState('assistant'),
     [gallery, setGallery] = useState<GalleryImage[]>([]),
     [galleryReady, setGalleryReady] = useState(false),
     [query, setQuery] = useState(''),
@@ -1151,56 +1151,6 @@ function App() {
             Cooking help, calculations, clever substitutions and everyday
             questions.
           </p>
-          <section className="image-studio">
-            <div className="image-studio-heading">
-              <div>
-                <small>AI IMAGE GENERATOR · COMMUNITY MODELS</small>
-                <h2>Create an original image.</h2>
-                <p>Describe what you want and generate a brand-new image. Food, artwork, scenes, designs or anything else.</p>
-              </div>
-              <ImagePlus size={30} />
-            </div>
-            <form className="image-prompt" onSubmit={e => { e.preventDefault(); makeImage(); }}>
-              <input
-                value={imagePrompt}
-                onChange={e => setImagePrompt(e.target.value)}
-                placeholder="A beautiful Sunday roast on a rustic table…"
-                aria-label="Describe the image to generate"
-              />
-              <button className="redbtn" disabled={imageBusy || !imagePrompt.trim()}>
-                <WandSparkles size={17} /> {imageBusy ? 'CREATING…' : 'GENERATE IMAGE'}
-              </button>
-            </form>
-            {imageBusy && <p className="muted">Creating your image. This can take a little moment…</p>}
-            {imageError && <p className="image-error" role="alert">{imageError}</p>}
-            {generatedImage && (
-              <div className="generated-image-wrap">
-                <img src={generatedImage} alt="AI-generated image" />
-                <div className="image-action-row"><a className="image-download" href={generatedImage} download="little-red-ai-image.png"><Download size={16}/> DOWNLOAD IMAGE</a><button className="image-download-button" onClick={() => setPage('gallery')}><Images size={16}/> OPEN MY GALLERY</button></div>
-                <p className="gallery-saved-note">✓ Automatically saved to My Gallery on this device</p>
-              </div>
-            )}
-          </section>
-          <section className="camera-studio">
-            <div className="camera-studio-heading">
-              <div><small>SHOW THE AI WHAT YOU'VE GOT</small><h2>Ask about something you can see.</h2>
-                <p>Take a photo of your ingredients, fridge, cupboard, food label or a cooking problem. The AI will inspect the picture and give practical guidance.</p></div>
-              <Camera size={30}/>
-            </div>
-            <label className="camera-pick"><Camera size={18}/> TAKE A PHOTO OR CHOOSE FROM GALLERY
-              <input type="file" accept="image/*" capture="environment" onChange={chooseCameraPhoto}/>
-            </label>
-            {cameraPreview && <div className="camera-preview"><img src={cameraPreview} alt="Photo ready for AI analysis"/>
-              <button type="button" className="camera-remove" onClick={clearCameraPhoto} aria-label="Remove photo"><X size={18}/></button></div>}
-            <textarea className="camera-question" value={cameraQuestion} onChange={e=>setCameraQuestion(e.target.value)} placeholder="What would you like the AI to check?"/>
-            <button className="redbtn" type="button" disabled={!cameraFile || cameraBusy} onClick={analyseCameraPhoto}><Eye size={17}/> {cameraBusy?'ANALYSING PHOTO…':'SHOW THIS TO THE AI'}</button>
-            <p className="camera-note">Photos are sent to the AI service for analysis. Check food freshness, allergens and safety yourself where uncertain. This uses individual photos, not continuous live video.</p>
-          </section>
-          <div className="web-search-control automatic-research">
-            <span className="research-pulse" aria-hidden="true"></span>
-            <strong>LIVE RESEARCH · AUTOMATIC</strong>
-            <span>Red checks relevant web sources when you ask a question. No switch or extra step needed.</span>
-          </div>
           <div className="chatlayout">
             <aside>
               <div className="aiicon">
@@ -1295,6 +1245,57 @@ function App() {
               </small>
             </section>
           </div>
+          <section className="image-studio">
+            <div className="image-studio-heading">
+              <div>
+                <small>AI IMAGE GENERATOR · COMMUNITY MODELS</small>
+                <h2>Create an original image.</h2>
+                <p>Describe what you want and generate a brand-new image. Food, artwork, scenes, designs or anything else.</p>
+              </div>
+              <ImagePlus size={30} />
+            </div>
+            <form className="image-prompt" onSubmit={e => { e.preventDefault(); makeImage(); }}>
+              <input
+                value={imagePrompt}
+                onChange={e => setImagePrompt(e.target.value)}
+                placeholder="A beautiful Sunday roast on a rustic table…"
+                aria-label="Describe the image to generate"
+              />
+              <button className="redbtn" disabled={imageBusy || !imagePrompt.trim()}>
+                <WandSparkles size={17} /> {imageBusy ? 'CREATING…' : 'GENERATE IMAGE'}
+              </button>
+            </form>
+            {imageBusy && <p className="muted">Creating your image. This can take a little moment…</p>}
+            {imageError && <p className="image-error" role="alert">{imageError}</p>}
+            {generatedImage && (
+              <div className="generated-image-wrap">
+                <img src={generatedImage} alt="AI-generated image" />
+                <div className="image-action-row"><a className="image-download" href={generatedImage} download="little-red-ai-image.png"><Download size={16}/> DOWNLOAD IMAGE</a><button className="image-download-button" onClick={() => setPage('gallery')}><Images size={16}/> OPEN MY GALLERY</button></div>
+                <p className="gallery-saved-note">✓ Automatically saved to My Gallery on this device</p>
+              </div>
+            )}
+          </section>
+          <section className="camera-studio">
+            <div className="camera-studio-heading">
+              <div><small>SHOW THE AI WHAT YOU'VE GOT</small><h2>Ask about something you can see.</h2>
+                <p>Take a photo of your ingredients, fridge, cupboard, food label or a cooking problem. The AI will inspect the picture and give practical guidance.</p></div>
+              <Camera size={30}/>
+            </div>
+            <label className="camera-pick"><Camera size={18}/> TAKE A PHOTO OR CHOOSE FROM GALLERY
+              <input type="file" accept="image/*" capture="environment" onChange={chooseCameraPhoto}/>
+            </label>
+            {cameraPreview && <div className="camera-preview"><img src={cameraPreview} alt="Photo ready for AI analysis"/>
+              <button type="button" className="camera-remove" onClick={clearCameraPhoto} aria-label="Remove photo"><X size={18}/></button></div>}
+            <textarea className="camera-question" value={cameraQuestion} onChange={e=>setCameraQuestion(e.target.value)} placeholder="What would you like the AI to check?"/>
+            <button className="redbtn" type="button" disabled={!cameraFile || cameraBusy} onClick={analyseCameraPhoto}><Eye size={17}/> {cameraBusy?'ANALYSING PHOTO…':'SHOW THIS TO THE AI'}</button>
+            <p className="camera-note">Photos are sent to the AI service for analysis. Check food freshness, allergens and safety yourself where uncertain. This uses individual photos, not continuous live video.</p>
+          </section>
+          <div className="web-search-control automatic-research">
+            <span className="research-pulse" aria-hidden="true"></span>
+            <strong>LIVE RESEARCH · AUTOMATIC</strong>
+            <span>Red checks relevant web sources when you ask a question. No switch or extra step needed.</span>
+          </div>
+
         </main>
       )}
       <footer>
