@@ -1,3 +1,4 @@
+import { isRedAIBrainReady, askRedAIBrain, loadRedAIBrain } from './redai-brain';
 import { answerOffline } from './offline-assistant';
 
 async function loadImageElement(file: File): Promise<HTMLImageElement> {
@@ -156,6 +157,8 @@ async function generateImage(prompt: string) {
   }
   throw new Error('The community image queue is taking too long. Your request may still be processing; please try again later.');
 }
+
+export { isRedAIBrainReady, loadRedAIBrain, askRedAIBrain };
 
 export const api = {
   async post(path: string, payload: any): Promise<{ data: any }> {
