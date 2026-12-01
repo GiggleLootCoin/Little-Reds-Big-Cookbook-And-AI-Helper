@@ -1,7 +1,7 @@
 name: Validate cookbook
 on:
   push:
-    branches: [supabase-github-pages]
+    branches: [supabase-github-pages, red-cookbook-local-ai-repair]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -17,4 +17,5 @@ jobs:
           node-version: 22
       - run: npm install
       - run: npm test
+      - run: npx tsc --noEmit
       - run: npm run build
