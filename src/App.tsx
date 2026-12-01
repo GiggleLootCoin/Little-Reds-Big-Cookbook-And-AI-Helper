@@ -567,6 +567,8 @@ const nav = [
   ['gallery', 'Gallery'],
   ['saved', 'Saved'],
 ];
+type GalleryImage = { id: string; dataUrl: string; prompt: string; createdAt: number };
+const GALLERY_DB = 'little-red-big-cookbook-gallery';
 function openGalleryDb(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
     if (!('indexedDB' in window)) { reject(new Error('This browser does not support a saved gallery.')); return; }
