@@ -614,8 +614,10 @@ function App() {
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = language;
-    const chosen = availableVoices.find(item => item.name === selectedVoice);
-    if (chosen) utterance.voice = chosen;
+    const languagePrefix = language.toLowerCase().split('-')[0];
+    const chosen = availableVoices.find(item => item.name === selectedVoice && item.lang.toLowerCase().startsWith(languagePrefix));
+    const matchingVoice = chosen || availableVoices.find(item => item.lang.toLowerCase().startsWith(languagePrefix));
+    if (matchingVoice) utterance.voice = matchingVoice;
     window.speechSynthesis.speak(utterance);
   }
   const filtered = useMemo(
