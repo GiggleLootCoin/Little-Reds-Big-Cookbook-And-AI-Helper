@@ -659,6 +659,24 @@ function linkedMessage(text: string) {
   return nodes;
 }
 
+async function printCookbook() {
+  const images = Array.from(document.querySelectorAll<HTMLImageElement>('.print-book img'));
+  // Force every cookbook photograph to load before Android's print renderer snapshots the pages.
+  await Promise.all(images.map(async (image) => {
+    image.loading = 'eager';
+    if (!image.complete) {
+      await new Promise<void>((resolve) => {
+        image.addEventListener('load', () => resolve(), { once: true });
+        image.addEventListener('error', () => resolve(), { once: true });
+      });
+    }
+    if (image.complete && image.naturalWidth > 0 && typeof image.decode === 'function') {
+      await image.decode().catch(() => undefined);
+    }
+  }));
+  window.print();
+}
+
 function App() {
   const heroSlides = [
     { name: 'Sunday Roast Chicken', image: appImage('images/roast-chicken.webp'), note: 'Golden roast chicken with crisp-edged vegetables' },
@@ -1108,7 +1126,7 @@ function App() {
             <div className="feature-heading"><div><small>01 / THE RECIPE SHELF</small><h2>Something good<br/><em>is always cooking.</em></h2></div><button onClick={() => setPage('discover')}>BROWSE EVERY RECIPE <span>↗</span></button></div>
             <div className="feature-layout">
               <button className="feature-main" onClick={() => {setActive(data[5]);setServings(data[5].servings);}}>
-                <img src={data[5].image} alt={data[5].name} loading="lazy" decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/>
+                <img src={data[5].image} alt={data[5].name} decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/>
                 <span className="feature-label">A LITTLE RED FAVOURITE · {data[5].region.toUpperCase()}</span>
                 <span className="feature-title">{data[5].name}</span>
                 <span className="feature-meta">{data[5].time} MINUTES <i>·</i> {data[5].servings} SERVINGS <b>READ THE RECIPE ↗</b></span>
@@ -1153,7 +1171,7 @@ function App() {
           </section>
           <div className="book-toolbar no-print">
             <div><b>Your cookbook, ready to keep.</b><span>Use your Android browser’s print menu, then choose “Save as PDF”.</span></div>
-            <button className="redbtn" onClick={()=>window.print()}><FileDown size={17}/> SAVE COOKBOOK AS PDF</button>
+            <button className="redbtn" onClick={printCookbook}><FileDown size={17}/> SAVE COOKBOOK AS PDF</button>
           </div>
           {data.map((recipe,index)=>(
             <article className="book-recipe" key={recipe.id}>
