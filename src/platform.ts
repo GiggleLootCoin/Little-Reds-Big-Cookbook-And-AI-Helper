@@ -296,11 +296,11 @@ export const api = {
         : '';
       try {
         const answer = await chat(messages);
-        return { data: { answer: answer + sourceFooter + (searchFailure ? '\n\nLive web search could not complete: ' + searchFailure : '') } };
+        return { data: { answer: answer + sourceFooter + (searchFailure ? '\n\nLive web search could not retrieve results: ' + searchFailure + '\nOpen live search results instead: https://html.duckduckgo.com/html/?q=' + encodeURIComponent(String(latestUserText || '')) : '') } };
       } catch (primaryError: any) {
         try {
           const answer = await nativeChat(messages);
-          return { data: { answer: answer + sourceFooter + (searchFailure ? '\n\nLive web search could not complete: ' + searchFailure : '') } };
+          return { data: { answer: answer + sourceFooter + (searchFailure ? '\n\nLive web search could not retrieve results: ' + searchFailure + '\nOpen live search results instead: https://html.duckduckgo.com/html/?q=' + encodeURIComponent(String(latestUserText || '')) : '') } };
         } catch (backupError: any) {
           const local = answerOffline(messages, false);
           const reason = backupError?.message || primaryError?.message || 'connection problem';
