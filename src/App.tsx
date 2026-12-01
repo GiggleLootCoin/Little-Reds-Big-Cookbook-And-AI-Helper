@@ -691,7 +691,8 @@ function App() {
   }
   function stopHandsFree() { setHandsFree(false); setListening(false); try { recognitionRef.current?.stop(); } catch {} recognitionRef.current = null; if ('speechSynthesis' in window) speechSynthesis.cancel(); }
   const es = language === 'es' || (language === 'auto' && (navigator.language || '').toLowerCase().startsWith('es'));
-  const speechLocale = language === 'es' ? 'es-ES' : language === 'en' ? 'en-GB' : (navigator.language || 'en-GB');
+  const localeByLanguage: Record<string, string> = { en: 'en-GB', es: 'es-ES', fr: 'fr-FR', de: 'de-DE', it: 'it-IT', pt: 'pt-BR', nl: 'nl-NL', pl: 'pl-PL', ar: 'ar-SA', hi: 'hi-IN', zh: 'zh-CN', ja: 'ja-JP' };
+  const speechLocale = language === 'auto' ? (navigator.language || 'en-GB') : (localeByLanguage[language] || 'en-GB');
   const tr = (en: string, spanish: string) => es ? spanish : en;
   function speakReply(text: string) {
     if (!voice || !('speechSynthesis' in window)) return;
@@ -767,7 +768,8 @@ function App() {
         speakReply(imageReply);
         return;
       }
-      const languageInstruction = language === 'auto' ? 'Detect the language of the latest user message and reply naturally in that same language. Follow language changes.' : es ? 'Responde siempre en español claro y natural, salvo que el usuario pida otro idioma.' : 'Reply in clear, natural English unless the user asks for another language.';
+      const languageNames: Record<string, string> = { en: 'English', es: 'Spanish', fr: 'French', de: 'German', it: 'Italian', pt: 'Portuguese', nl: 'Dutch', pl: 'Polish', ar: 'Arabic', hi: 'Hindi', zh: 'Mandarin Chinese', ja: 'Japanese' };
+      const languageInstruction = language === 'auto' ? 'Detect the language of the latest user message and reply naturally in that same language. Follow language changes.' : 'Reply in ' + (languageNames[language] || 'the language used by the user') + ', unless the user requests another language.';
       const companionRules = 'You are Red’s Kitchen Companion, a capable, thoughtful general-purpose assistant created for LittleRedBigSmile. Answer the exact question first, clearly and naturally. Help with cooking, ingredient ideas, quantities, unit conversions, recipe scaling, practical instructions, directions and everyday questions. Show calculations step by step when useful; use metric units by default and state assumptions. If asked whether you are working, say you are available and answer the specific capabilities accurately. Image creation is available through the Create Image feature; do not start image generation just because the user asks whether you can generate images. When live web search is enabled, real search results and available page text are retrieved and supplied to you; cite only the supplied source URLs. If search fails, say so clearly. Never output interface labels, download instructions, random numbers, rate limits or irrelevant fragments as an answer. Never claim a search, image or action succeeded unless it actually did. Be honest about limitations and ask one concise question only when needed. For food safety and allergies, be cautious and recommend authoritative checks.';
       const bilingualMessages = [{ role: 'system', content: languageInstruction + ' ' + companionRules }, ...msgs.slice(-12)];
       const r = await api.post('/api/ask', { messages: bilingualMessages, webSearch, language });
@@ -923,7 +925,7 @@ function App() {
           <b>LITTLE RED’S</b>
           <span>BIG COOKBOOK</span>
         </div>
-        <label className="language-switch" aria-label="Language / Idioma"><span>LANG / IDIOMA</span><select value={language} onChange={e => setLanguage(e.target.value)}><option value="auto">Auto-detect / Detectar idioma</option><option value="en">English</option><option value="es">Español</option></select></label>
+        <label className="language-switch" aria-label="Language"><span>LANGUAGE</span><select value={language} onChange={e => setLanguage(e.target.value)}><option value="auto">Auto-detect</option><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="it">Italiano</option><option value="pt">Português</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="ar">العربية</option><option value="hi">हिन्दी</option><option value="zh">中文</option><option value="ja">日本語</option></select></label>
         <nav>
           {nav.map(n => (
             <button
@@ -1290,7 +1292,7 @@ function App() {
               </label>
               <label className="voice-choice-label">{tr('Choose a voice', 'Elige una voz')}
                 <select value={voiceChoice} onChange={e => setVoiceChoice(e.target.value)} disabled={!availableVoices.length}>
-                  <option value="">Automatic English voice</option>
+                  <option value="">Automatic voice for selected language</option>
                   {availableVoices.map(v => <option key={v.name + v.lang} value={v.name}>{v.name} · {v.lang}</option>)}
                 </select>
               </label>
