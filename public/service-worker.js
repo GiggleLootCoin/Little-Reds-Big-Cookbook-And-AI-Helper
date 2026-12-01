@@ -1,4 +1,4 @@
-const CACHE = 'little-red-cookbook-v9';
+const CACHE = 'little-red-cookbook-v10';
 const CACHE_PREFIX = 'little-red-cookbook-';
 const BASE = new URL('./', self.location.href);
 
@@ -36,7 +36,7 @@ self.addEventListener('fetch', event => {
       try {
         const fresh = await fetch(request, { cache: 'no-cache' });
         if (fresh.ok) {
-          event.waitUntil(cache.put(isNavigation ? BASE.href : request, fresh.clone()));
+          cache.put(isNavigation ? BASE.href : request, fresh.clone()).catch(() => {});
         }
         return fresh;
       } catch {
@@ -51,7 +51,7 @@ self.addEventListener('fetch', event => {
     if (cached) return cached;
     try {
       const fresh = await fetch(request);
-      if (fresh.ok) event.waitUntil(cache.put(request, fresh.clone()));
+      if (fresh.ok) cache.put(request, fresh.clone()).catch(() => {});
       return fresh;
     } catch {
       return new Response('', { status: 503, statusText: 'Offline and not cached' });
