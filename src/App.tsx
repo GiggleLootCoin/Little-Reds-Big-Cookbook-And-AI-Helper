@@ -1334,7 +1334,7 @@ function App() {
           <small>YOUR COOKING SIDEKICK</small>
           <h1>Ask Red’s Kitchen AI.</h1>
           <p>
-            Cooking help, recipe scaling, measurement conversions and practical everyday questions. Use the hosted AI companion straight away, or download the optional local AI brain for on-device ordinary chat. Live web research, image creation and photo analysis still need online services.
+            Cooking help, recipe scaling, measurement conversions and practical everyday questions. Online chat automatically tries free AI providers; availability and limits can change, and some providers may log prompts. Avoid sharing private or sensitive information. Download the optional local AI brain for ordinary offline chat. Live web research, image creation and photo analysis use separate online services.
           </p>
           <div className="chatlayout">
             <aside>
