@@ -99,7 +99,7 @@ export function findIngredientMatches(recipes, ingredientInput) {
 export function getRecipeAllergens(recipe) {
   const ingredients = (Array.isArray(recipe?.ingredients) ? recipe.ingredients : []).join(' ').toLowerCase();
   const checks = [
-    ['Cereals containing gluten (wheat)', /\b(wheat|flour|bread|pasta|lasagne|couscous|flatbreads?|macaroni|spaghetti|barley|rye|oats?)\b/],
+    ['Cereals containing gluten (wheat)', /\b(wheat|plain flour|self[- ]raising flour|bread|pasta|lasagne|couscous|flatbreads?|macaroni|spaghetti|barley|rye|oats?)\b/],
     ['Crustaceans', /\b(prawns?|shrimp|crab|lobster|crayfish)\b/],
     ['Eggs', /\beggs?\b/],
     ['Fish', /\b(fish|cod|haddock|salmon|tuna|anchov(?:y|ies)|sardines?)\b/],
