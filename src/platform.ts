@@ -1,6 +1,6 @@
 import { askRedAIBrain, isRedAIBrainReady } from './redai-brain';
 import { answerOffline } from './offline-assistant.js';
-import { extractReaderSearchResults, extractDuckDuckGoHtmlResults } from './web-search-utils.js';
+import { extractReaderSearchResults, extractDuckDuckGoHtmlResults, extractSearchFeedResults } from './web-search-utils.js';
 
 const KITCHEN_SYSTEM = 'You are Red’s Kitchen Companion inside Little Red’s Big Cookbook by LittleRedBigSmile. Be a genuinely helpful, warm, thoughtful female companion: capable, curious, practical and honest. Help with cooking and general everyday questions. Suggest several dishes from ingredients rather than day-by-day meal plans. Use metric quantities by default; calculate carefully and show assumptions. Never invent live facts, web searches, sources, images or actions. When web research is supplied, base current claims on those results and cite them as Markdown links. Clearly say when evidence is incomplete. For food safety, advise checking current official guidance. Reply in the requested language.';
 
@@ -99,6 +99,25 @@ async function searchWeb(query: string) {
     }
   } catch (error: any) {
     failures.push('DuckDuckGo HTML search: ' + (error?.message || 'unavailable'));
+  }
+
+  // RSS search fallback. Bing exposes a public RSS result feed; fetching it
+  // through the GET-only CORS proxy avoids browser CORS and does not need a key.
+  try {
+    const feedUrl = 'https://www.bing.com/search?format=rss&q=' + encodeURIComponent(query);
+    const response = await fetch('https://proxy.cors.dev/' + feedUrl, {
+      method: 'GET',
+      headers: { Accept: 'application/rss+xml, application/xml, text/xml' },
+      cache: 'no-store',
+    });
+    const xml = await response.text();
+    const proxyError = response.headers.get('X-Cors-Error');
+    if (!response.ok || proxyError) throw new Error(proxyError || 'Bing RSS returned HTTP ' + response.status);
+    const results = extractSearchFeedResults(xml, 5);
+    if (!results.length) throw new Error('Bing RSS returned no usable external results.');
+    return results;
+  } catch (error: any) {
+    failures.push('Bing RSS search: ' + (error?.message || 'unavailable'));
   }
 
   // Independent fallbacks: Jina Reader fetches public search-engine result pages
