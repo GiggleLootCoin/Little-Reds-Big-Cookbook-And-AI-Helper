@@ -31,6 +31,7 @@ const appImage = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^
 function showFoodFallback(event: React.SyntheticEvent<HTMLImageElement>) {
   const image = event.currentTarget;
   const stage = Number(image.dataset.fallbackStage || '0');
+  image.addEventListener('load', () => { delete image.dataset.fallbackStage; }, { once: true });
   if (stage === 0) {
     image.dataset.fallbackStage = '1';
     const label = `${image.alt || ''} ${image.getAttribute('data-food-kind') || ''}`.toLowerCase();
@@ -1097,7 +1098,7 @@ function App() {
               <div className="signature-byline"><span>CURATED WITH CARE</span><b>LittleRedBigSmile</b></div>
             </div>
             <div className="signature-image">
-              <img src={heroSlides[heroIndex].image} alt={heroSlides[heroIndex].name} onError={showFoodFallback} referrerPolicy="no-referrer"/>
+              <img src={heroSlides[heroIndex].image} alt={heroSlides[heroIndex].name} fetchPriority="high" decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/>
               <div className="signature-image-shade"/>
               <div className="signature-image-caption"><small>ON THE TABLE</small><b>{heroSlides[heroIndex].name}</b><span>{heroSlides[heroIndex].note}</span></div>
               <div className="signature-edition-mark">LR<span>’S</span></div>
@@ -1137,7 +1138,7 @@ function App() {
             <h1>Little Red’s<br/><em>Big Cookbook</em></h1>
             <p className="book-subtitle">With Built In AI Helper</p>
             <p className="book-promise">Good food. Big flavours. Your kitchen, your way.</p>
-            <div className="book-cover-image"><img src={heroSlides[0].image} alt="A dish from the cookbook" onError={showFoodFallback}/></div>
+            <div className="book-cover-image"><img src={heroSlides[0].image} alt="A dish from the cookbook" decoding="async" onError={showFoodFallback}/></div>
             <p className="book-credit">CREATED BY <b>LittleRedBigSmile</b></p>
           </section>
           <section className="book-introduction">
@@ -1176,7 +1177,7 @@ function App() {
         </main>
  ) : page === 'places' ? (
         <main className="places-page">
-          <section className="places-hero"><span className="places-kicker">A PASSPORT FOR YOUR PALATE</span><h1>One world.<br/><em>So many tables.</em></h1><p>Explore the flavours, traditions and comfort dishes of different places. Choose a region to discover recipes inspired by its food culture.</p><img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=1200&q=82&fit=crop&auto=format" alt="A colourful table of food" onError={showFoodFallback} referrerPolicy="no-referrer"/></section>
+          <section className="places-hero"><span className="places-kicker">A PASSPORT FOR YOUR PALATE</span><h1>One world.<br/><em>So many tables.</em></h1><p>Explore the flavours, traditions and comfort dishes of different places. Choose a region to discover recipes inspired by its food culture.</p><img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=1200&q=82&fit=crop&auto=format" alt="A colourful table of food" loading="lazy" decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/></section>
           <section className="places-grid">{[
             {name:'Britain & Ireland',region:'British',note:'Comfort food and beloved classics',img:'photo-1544025162-d76694265947'},
             {name:'Italy',region:'Italy',note:'Pasta, sauces and simple pleasures',img:'photo-1551183053-bf91a1d81141'},
