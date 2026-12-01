@@ -73,33 +73,56 @@ async function askVexaAI(messages: Array<{ role: string; content: string }>, sig
   return answer.trim();
 }
 
+async function askKiloAI(messages: Array<{ role: string; content: string }>, signal: AbortSignal) {
+  const response = await fetch('https://ai-gateway.kilo.ai/api/v1/chat/completions', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({ model: 'kilo-auto/free', messages, temperature: 0.65, max_tokens: 1000, stream: false }),
+    signal,
+  });
+  const raw = await response.text();
+  if (!response.ok) throw new Error('Kilo free AI returned HTTP ' + response.status + ': ' + raw.slice(0, 180));
+  let result: any;
+  try { result = JSON.parse(raw); } catch { throw new Error('Kilo returned an unreadable response.'); }
+  const answer = result?.choices?.[0]?.message?.content;
+  if (typeof answer !== 'string' || !answer.trim()) throw new Error('Kilo returned an empty reply.');
+  return answer.trim();
+}
+
 async function askHostedAI(messages: Array<{ role: string; content: string }>) {
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), 65000);
   const failures: string[] = [];
+  const providers = [
+    ['Kilo free model router', () => askKiloAI(messages, controller.signal)],
+    ['Vexa AI', () => askVexaAI(messages, controller.signal)],
+  ] as Array<[string, () => Promise<string>]>;
   try {
-    try {
-      return await askVexaAI(messages, controller.signal);
-    } catch (error: any) {
-      failures.push(error?.message || 'Vexa AI was unavailable.');
-      if (controller.signal.aborted) throw error;
+    for (const [name, run] of providers) {
+      try { return await run(); }
+      catch (error: any) {
+        failures.push(name + ': ' + (error?.message || 'unavailable'));
+        if (controller.signal.aborted) throw error;
+      }
     }
-    const response = await fetch('https://text.pollinations.ai/openai', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/plain' },
-      body: JSON.stringify({ model: 'openai-fast', messages, temperature: 0.65, max_tokens: 900, private: true }),
-      signal: controller.signal,
-    });
-    const raw = await response.text();
-    if (!response.ok) throw new Error('Pollinations returned HTTP ' + response.status + ': ' + raw.slice(0, 180));
-    let result: any;
-    try { result = JSON.parse(raw); } catch { result = { text: raw }; }
-    const answer = result?.choices?.[0]?.message?.content || result?.choices?.[0]?.text || result?.answer || result?.text || (typeof result === 'string' ? result : '');
-    if (typeof answer === 'string' && answer.trim()) return answer.trim();
-    throw new Error('Pollinations returned an empty or unrecognised reply.');
-  } catch (error: any) {
-    failures.push(error?.message || 'The hosted AI providers could not be reached.');
-    throw new Error('The AI services are temporarily unavailable. ' + failures.join(' | '));
+    try {
+      const response = await fetch('https://text.pollinations.ai/openai', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/plain' },
+        body: JSON.stringify({ model: 'openai-fast', messages, temperature: 0.65, max_tokens: 900, private: true }),
+        signal: controller.signal,
+      });
+      const raw = await response.text();
+      if (!response.ok) throw new Error('Pollinations returned HTTP ' + response.status + ': ' + raw.slice(0, 180));
+      let result: any;
+      try { result = JSON.parse(raw); } catch { result = { text: raw }; }
+      const answer = result?.choices?.[0]?.message?.content || result?.choices?.[0]?.text || result?.answer || result?.text || (typeof result === 'string' ? result : '');
+      if (typeof answer === 'string' && answer.trim()) return answer.trim();
+      throw new Error('Pollinations returned an empty or unrecognised reply.');
+    } catch (error: any) {
+      failures.push('Pollinations: ' + (error?.message || 'unavailable'));
+      throw new Error('All online AI routes are temporarily unavailable. ' + failures.join(' | '));
+    }
   } finally {
     window.clearTimeout(timer);
   }
