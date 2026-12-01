@@ -226,7 +226,9 @@ export const api = {
       messages = [{ role: 'system', content: companionSystem }, ...messages.filter((message: any) => message?.role !== 'system')];
       let webContext = '';
       let searchFailure = '';
-      if (payload?.webSearch) {
+      const latestUserText = [...messages].reverse().find((message: any) => message?.role === 'user')?.content;
+      const shouldSearchWeb = Boolean(payload?.webSearch) || (typeof latestUserText === 'string' && /\b(latest|current|today|tonight|this week|this month|2026|news|price|prices|weather|opening hours|open now|available now|recent|newest|update|updates|release|released|where can i buy|compare products|search the web|look online|find online|look up online|internet)\b/i.test(latestUserText));
+      if (shouldSearchWeb) {
         const latestQuestion = [...messages].reverse().find((message: any) => message?.role === 'user')?.content;
         if (typeof latestQuestion === 'string' && latestQuestion.trim()) {
           try {
