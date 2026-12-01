@@ -559,6 +559,7 @@ const data = [
   },
 ];
 const nav = [
+  ['book', 'The Book'],
   ['assistant', 'AI Companion'],
   ['home', 'Home'],
   ['discover', 'Recipes'],
@@ -1110,6 +1111,52 @@ function App() {
           </section>
           <section className="companion-strip"><div className="companion-mark">✳</div><div><small>04 / A SECOND PAIR OF HANDS</small><h2>Kitchen companion. Life companion.</h2><p>Get help with recipe steps, quantities, conversions and substitutions — or ask about anything beyond the kitchen.</p></div><button onClick={() => setPage('assistant')}>MEET YOUR AI COMPANION <span>↗</span></button></section>
           <p className="creator-signoff">MADE FOR CURIOUS COOKS · <b>LittleRedBigSmile</b> <span>♥</span></p>
+        </main>
+ ) : page === 'book' ? (
+        <main className="print-book">
+          <section className="book-cover">
+            <p className="book-overline">THE LITTLE RED EDITION · NO. 01</p>
+            <div className="book-cover-rule"/>
+            <p className="book-kicker">A COOKBOOK FOR THE WAY WE REALLY EAT</p>
+            <h1>Little Red’s<br/><em>Big Cookbook</em></h1>
+            <p className="book-subtitle">With Built In AI Helper</p>
+            <p className="book-promise">Good food. Big flavours. Your kitchen, your way.</p>
+            <div className="book-cover-image"><img src={heroSlides[0].image} alt="A dish from the cookbook" onError={showFoodFallback}/></div>
+            <p className="book-credit">CREATED BY <b>LittleRedBigSmile</b></p>
+          </section>
+          <section className="book-introduction">
+            <p className="book-kicker">A NOTE FROM THE KITCHEN</p>
+            <h2>Cook with what you have.<br/><em>Make it your own.</em></h2>
+            <p>This book is about useful, generous cooking: familiar favourites, flavours from around the world, and clever ways to turn the ingredients already in your kitchen into something worth sitting down for.</p>
+            <p>There are no rigid day-by-day meal plans here. Browse by appetite, explore the ingredient list, adjust the servings, and make each dish work for your table.</p>
+            <p className="book-credit">LittleRedBigSmile</p>
+          </section>
+          <section className="book-contents">
+            <p className="book-kicker">INSIDE THIS EDITION</p>
+            <h2>The recipe collection</h2>
+            <ol>{data.map((recipe,index)=><li key={recipe.id}><span>{String(index+1).padStart(2,'0')}</span>{recipe.name}<i>{recipe.region}</i></li>)}</ol>
+          </section>
+          <div className="book-toolbar no-print">
+            <div><b>Your cookbook, ready to keep.</b><span>Use your Android browser’s print menu, then choose “Save as PDF”.</span></div>
+            <button className="redbtn" onClick={()=>window.print()}><FileDown size={17}/> SAVE COOKBOOK AS PDF</button>
+          </div>
+          {data.map((recipe,index)=>(
+            <article className="book-recipe" key={recipe.id}>
+              <div className="book-recipe-heading">
+                <p className="book-kicker">RECIPE {String(index+1).padStart(2,'0')} · {recipe.region.toUpperCase()}</p>
+                <h2>{recipe.name}</h2>
+                <p>{recipe.intro}</p>
+                <div className="book-recipe-meta">{recipe.time} MINUTES <span>·</span> {recipe.servings} SERVINGS</div>
+              </div>
+              <img className="book-recipe-image" src={recipe.image} alt={recipe.name} loading="lazy" onError={showFoodFallback} referrerPolicy="no-referrer"/>
+              <div className="book-recipe-columns">
+                <section><h3>Ingredients</h3><ul>{recipe.ingredients.map((item:string,i:number)=><li key={i}>{item}</li>)}</ul></section>
+                <section><h3>Method</h3><ol>{recipe.steps.map((step:string,i:number)=><li key={i}>{step}</li>)}</ol></section>
+              </div>
+              <p className="book-recipe-foot">LITTLE RED’S BIG COOKBOOK · LittleRedBigSmile</p>
+            </article>
+          ))}
+          <section className="book-ending"><p className="book-kicker">FROM MY KITCHEN TO YOURS</p><h2>Make something<br/><em>lovely.</em></h2><p>Thank you for bringing this book into your kitchen.</p><b>LittleRedBigSmile</b></section>
         </main>
  ) : page === 'places' ? (
         <main className="places-page">
