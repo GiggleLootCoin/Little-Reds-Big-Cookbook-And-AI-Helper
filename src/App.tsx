@@ -1183,9 +1183,9 @@ function App() {
           <div className="web-search-control">
             <label>
               <input type="checkbox" checked={webSearch} onChange={e => setWebSearch(e.target.checked)} />
-              <Globe2 size={17} /> Live web search is on
+              <Globe2 size={17} /> {webSearch ? 'Live web search is on' : 'Live web search is off'}
             </label>
-            <span>Red checks live sources for your questions. Switch this off whenever you want an offline-style reply.</span>
+            <span>Red checks live sources for your questions. Switch this off to save search requests.</span>
           </div>
           <div className="chatlayout">
             <aside>
