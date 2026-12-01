@@ -593,7 +593,7 @@ function linkedMessage(text: string) {
 }
 
 function App() {
-  const [page, setPage] = useState('assistant'),
+  const [page, setPage] = useState('home'),
     [gallery, setGallery] = useState<GalleryImage[]>([]),
     [galleryReady, setGalleryReady] = useState(false),
     [query, setQuery] = useState(''),
