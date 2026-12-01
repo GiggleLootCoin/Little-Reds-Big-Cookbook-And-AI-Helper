@@ -1,6 +1,5 @@
 name: Build and deploy cookbook
-# GitHub remains the source repository only. Public publishing is handled by
-# publish-ship-page.yml; do not automatically publish the visitor site to GitHub Pages.
+# GitHub Pages is the permanent public host. This workflow is manual validation only.
 on:
   workflow_dispatch:
 permissions:
