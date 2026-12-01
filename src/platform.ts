@@ -112,20 +112,38 @@ async function searchWeb(query: string) {
   const errors: string[] = [];
   // Tavily's keyless search is designed for browser use and requires no account or key.
   try {
-    const response = await requestJson('https://api.tavily.com/search', {
-      method: 'POST',
-      timeoutMs: 18000,
-      headers: { 'X-Tavily-Access-Mode': 'keyless' },
-      body: JSON.stringify({
-        query: normalized,
-        topic: 'general',
-        search_depth: 'basic',
-        max_results: 6,
-        include_answer: false,
-        include_raw_content: false,
-      }),
-    });
-    const results = Array.isArray(response.results) ? response.results : [];
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 18000);
+    let response: Response;
+    try {
+      // Do not use requestJson here: its extra Client-Agent header causes a
+      // browser CORS preflight rejection on Tavily's otherwise CORS-enabled API.
+      response = await fetch('https://api.tavily.com/search', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Tavily-Access-Mode': 'keyless',
+        },
+        body: JSON.stringify({
+          query: normalized,
+          topic: 'general',
+          search_depth: 'basic',
+          max_results: 6,
+          include_answer: false,
+          include_raw_content: false,
+        }),
+        signal: controller.signal,
+      });
+    } finally {
+      window.clearTimeout(timer);
+    }
+    const responseBody = await response.json().catch(() => ({} as any));
+    if (!response.ok) {
+      const detail = responseBody?.detail?.error || responseBody?.message || responseBody?.error || ('HTTP ' + response.status);
+      throw new Error(String(detail));
+    }
+    const responseData = responseBody;
+    const results = Array.isArray(responseData.results) ? responseData.results : [];
     if (results.length) {
       const text = results.map((item: any, index: number) =>
         '[' + (index + 1) + '] ' + String(item.title || 'Web result') +
