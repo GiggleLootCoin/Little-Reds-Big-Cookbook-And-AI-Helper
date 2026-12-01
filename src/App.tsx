@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { api, image as imageTools } from './platform';
 import { scaledIngredient, findIngredientMatches } from './recipe-utils.js';
+import { SUPPORTED_LANGUAGES, getInitialLanguage, getLanguageName, detectLanguageFromText } from './language-utils.js';
 import {
   ChefHat,
   Search,
@@ -848,7 +849,7 @@ function App() {
     [voice, setVoice] = useState(true),
     [listening, setListening] = useState(false),
     [handsFree, setHandsFree] = useState(false),
-    [language, setLanguage] = useState('en-GB'),
+    [language, setLanguage] = useState(() => { try { return getInitialLanguage(localStorage.getItem('little-red-cookbook-language-v1'), navigator.languages?.length ? navigator.languages : [navigator.language]); } catch { return getInitialLanguage('', []); } }),
     [availableVoices, setAvailableVoices] = useState<SpeechSynthesisVoice[]>([]),
     [selectedVoice, setSelectedVoice] = useState(''),
     [imagePrompt, setImagePrompt] = useState(''),
@@ -885,12 +886,12 @@ function App() {
     window.speechSynthesis.addEventListener?.('voiceschanged', loadVoices);
     return () => window.speechSynthesis.removeEventListener?.('voiceschanged', loadVoices);
   }, []);
-  function speakReply(text: string) {
+  function speakReply(text: string, locale = language) {
     if (!voice || !('speechSynthesis' in window)) return;
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = language;
-    const languagePrefix = language.toLowerCase().split('-')[0];
+    utterance.lang = locale;
+    const languagePrefix = locale.toLowerCase().split('-')[0];
     const chosen = availableVoices.find(item => item.name === selectedVoice && item.lang.toLowerCase().startsWith(languagePrefix));
     const matchingVoice = chosen || availableVoices.find(item => item.lang.toLowerCase().startsWith(languagePrefix));
     if (matchingVoice) utterance.voice = matchingVoice;
@@ -942,12 +943,15 @@ function App() {
         speakReply(imageReply);
         return;
       }
-      const r = await api.post('/api/ask', { messages: msgs.slice(-24), language: ({ 'en-GB': 'English (UK)', 'en-US': 'English (US)', es: 'Spanish', fr: 'French', de: 'German', it: 'Italian', pt: 'Portuguese', nl: 'Dutch', pl: 'Polish', ar: 'Arabic', hi: 'Hindi', zh: 'Chinese (Mandarin)', ja: 'Japanese' } as Record<string, string>)[language] || 'English (UK)' });
+      const responseLanguage = detectLanguageFromText(text, language);
+      if (responseLanguage !== language) setLanguage(responseLanguage);
+      try { localStorage.setItem('little-red-cookbook-language-v1', responseLanguage); } catch {}
+      const r = await api.post('/api/ask', { messages: msgs.slice(-24), language: getLanguageName(responseLanguage) });
       const answer =
         r.data?.answer ||
         'I could not get a response just now. Please try again.';
       setChat(m => [...m, { role: 'assistant', content: answer }]);
-      speakReply(answer);
+      speakReply(answer, responseLanguage);
     } catch (e) {
       setChat(m => [
         ...m,
@@ -1476,21 +1480,10 @@ function App() {
               <small className="handsfree-note">When enabled, the microphone listens, reads the reply aloud, then listens again. Tap this off to stop. Keep this page open; your browser may require microphone permission.</small>
               <div className="assistant-preferences">
                 <label htmlFor="assistant-language">AI reply and spoken language</label>
-                <select id="assistant-language" value={language} onChange={e => setLanguage(e.target.value)}>
-                  <option value="en-GB">English (UK)</option>
-                  <option value="en-US">English (US)</option>
-                  <option value="es">Español</option>
-                  <option value="fr">Français</option>
-                  <option value="de">Deutsch</option>
-                  <option value="it">Italiano</option>
-                  <option value="pt">Português</option>
-                  <option value="nl">Nederlands</option>
-                  <option value="pl">Polski</option>
-                  <option value="ar">العربية</option>
-                  <option value="hi">हिन्दी</option>
-                  <option value="zh">中文（普通话）</option>
-                  <option value="ja">日本語</option>
+                <select id="assistant-language" value={language} onChange={e => { setLanguage(e.target.value); try { localStorage.setItem('little-red-cookbook-language-v1', e.target.value); } catch {} }}>
+                  {SUPPORTED_LANGUAGES.map(item => <option key={item.code} value={item.code}>{item.label}</option>)}
                 </select>
+                <small>Language is suggested from your device settings and can switch when your message clearly uses another supported language. You can always choose it yourself.</small>
                 <label htmlFor="assistant-voice">Spoken voice</label>
                 <select id="assistant-voice" value={selectedVoice} onChange={e => setSelectedVoice(e.target.value)}>
                   <option value="">Device default voice</option>
