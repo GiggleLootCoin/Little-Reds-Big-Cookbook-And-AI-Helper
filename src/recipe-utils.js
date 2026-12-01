@@ -3,7 +3,9 @@ const FRACTIONS = { '½': 0.5, '⅓': 1/3, '⅔': 2/3, '¼': 0.25, '¾': 0.75, '
 function parseAmount(value) {
   const text = value.trim();
   if (FRACTIONS[text] !== undefined) return FRACTIONS[text];
-  const spacedMixed = text.match(/^(\d+)\s+([½⅓⅔¼¾⅛⅜⅝⅞])$/);\n  if (spacedMixed) return Number(spacedMixed[1]) + FRACTIONS[spacedMixed[2]];\n  const compactMixed = text.match(/^(\d+)([½⅓⅔¼¾⅛⅜⅝⅞])$/);
+  const spacedMixed = text.match(/^(\d+)\s+([½⅓⅔¼¾⅛⅜⅝⅞])$/);
+  if (spacedMixed) return Number(spacedMixed[1]) + FRACTIONS[spacedMixed[2]];
+  const compactMixed = text.match(/^(\d+)([½⅓⅔¼¾⅛⅜⅝⅞])$/);
   if (compactMixed) return Number(compactMixed[1]) + FRACTIONS[compactMixed[2]];
   if (/^\d+\s+\d+\/\d+$/.test(text)) {
     const [whole, fraction] = text.split(/\s+/);
@@ -32,12 +34,17 @@ const INGREDIENT_ALIASES = {
   aubergine: ['eggplant'], eggplant: ['aubergine'],
   courgette: ['zucchini'], zucchini: ['courgette'],
   coriander: ['cilantro'], cilantro: ['coriander'],
-  chickpea: ['garbanzo bean'], garbanzo: ['chickpea', 'chickpeas'],
+  chickpea: ['garbanzo bean'], 'garbanzo bean': ['chickpea'], garbanzo: ['chickpea'],
   prawn: ['shrimp'], shrimp: ['prawn', 'prawns'],
-  scallion: ['spring onion'], 'spring onion': ['scallion'],
+  scallion: ['spring onion', 'green onion'],
+  'spring onion': ['scallion', 'green onion'],
+  'green onion': ['scallion', 'spring onion'],
   capsicum: ['bell pepper', 'sweet pepper', 'pepper'],
   'bell pepper': ['capsicum', 'sweet pepper', 'pepper'],
-  mince: ['minced beef', 'ground beef', 'beef mince'], 'minced beef': ['mince', 'ground beef', 'beef mince'],\n  'ground beef': ['mince', 'minced beef', 'beef mince'], 'beef mince': ['mince', 'minced beef', 'ground beef'],
+  mince: ['minced beef', 'ground beef', 'beef mince'],
+  'minced beef': ['mince', 'ground beef', 'beef mince'],
+  'ground beef': ['mince', 'minced beef', 'beef mince'],
+  'beef mince': ['mince', 'minced beef', 'ground beef'],
   chilli: ['chili'], chili: ['chilli'],
 };
 
