@@ -947,85 +947,56 @@ function App() {
           </div>
         </main>
       ) : page === 'home' ? (
-        <main>
-          <section className="hero">
-            <div className="heroimage" />
-            <div className="herotext">
-              <span>GOOD FOOD. BIG FLAVOURS.</span>
-              <h1>
-                Find your next
-                <br />
-                <i>favourite dish.</i>
-              </h1>
-              <p>
-                A world of recipes, clever ingredient ideas and a real AI
-                kitchen companion.
-              </p>
-              <button className="redbtn" onClick={() => setPage('discover')}>
-                EXPLORE THE COOKBOOK →
-              </button>
-              <button
-                className="outline"
-                onClick={() => setPage('ingredients')}
-              >
-                COOK WITH WHAT YOU HAVE
-              </button>
-            </div>
-            <div className="signature">BY LittleRedBigSmile</div>
-          </section>
-          <section className="intro">
-            <div>
-              <small>MORE THAN A RECIPE BOOK</small>
-              <h2>Your kitchen, your way.</h2>
-              <p>
-                No rigid meal plans. Find dishes that fit the ingredients, time
-                and appetite you have today.
-              </p>
-            </div>
-            <div>
-              <ChefHat />
-              <b>World recipes</b>
-              <span>Flavours from many kitchens</span>
-            </div>
-            <div>
-              <Sparkles />
-              <b>AI cooking help</b>
-              <span>Ask, calculate and learn</span>
-            </div>
-            <div>
-              <Search />
-              <b>Ingredient finder</b>
-              <span>Make the most of your cupboard</span>
-            </div>
-          </section>
-          <section className="section">
-            <div className="row">
-              <div>
-                <small>START SOMEWHERE DELICIOUS</small>
-                <h2>Popular from the collection</h2>
+        <main className="editorial-home">
+          <section className="cover-story">
+            <div className="cover-copy">
+              <div className="eyebrow"><span/> THE GOOD FOOD EDITION <span/></div>
+              <p className="cover-kicker">A cookbook for curious cooks</p>
+              <h1>Cook something<br/><em>worth gathering for.</em></h1>
+              <p className="cover-description">Big-hearted recipes, beautiful flavours and clever ways to turn the ingredients you already have into something brilliant.</p>
+              <div className="cover-actions">
+                <button className="cover-primary" onClick={() => setPage('discover')}>BROWSE THE RECIPES <span>↗</span></button>
+                <button className="cover-secondary" onClick={() => setPage('ingredients')}>WHAT’S IN YOUR CUPBOARD?</button>
               </div>
-              <button className="link" onClick={() => setPage('discover')}>
-                VIEW ALL →
+              <div className="cover-note"><span>✳</span> Made for real kitchens. No rigid meal plans.</div>
+            </div>
+            <div className="cover-photo">
+              <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=2000&q=92&fit=crop&auto=format" alt="A colourful table of freshly prepared food"/>
+              <div className="photo-caption"><span>THE TABLE IS SET</span><b>Good things<br/>start here.</b></div>
+              <div className="cover-index">ISSUE Nº 01 <i>·</i> THE EVERYDAY EDIT</div>
+            </div>
+          </section>
+          <section className="editorial-ribbon">
+            <span>FIND YOUR NEXT FAVOURITE</span><i>✳</i><span>COOK WITH WHAT YOU HAVE</span><i>✳</i><span>FOLLOW YOUR APPETITE</span><i>✳</i><span>MAKE IT YOURS</span>
+          </section>
+          <section className="editorial-feature">
+            <div className="feature-heading"><div><small>FROM THE RECIPE SHELF</small><h2>A little inspiration<br/><em>for the table.</em></h2></div><button onClick={() => setPage('discover')}>THE WHOLE COLLECTION <span>↗</span></button></div>
+            <div className="feature-layout">
+              <button className="feature-main" onClick={() => {setActive(data[5]);setServings(data[5].servings);}}>
+                <img src={data[5].image} alt={data[5].name}/>
+                <span className="feature-label">READER FAVOURITE · {data[5].region.toUpperCase()}</span>
+                <span className="feature-title">{data[5].name}</span>
+                <span className="feature-meta">{data[5].time} MINUTES <i>·</i> {data[5].servings} SERVINGS <b>OPEN RECIPE ↗</b></span>
               </button>
+              <div className="feature-side">
+                {data.slice(0,4).map((r,index) => <button className="side-recipe" key={r.id} onClick={() => {setActive(r);setServings(r.servings);}}>
+                  <span className="side-number">0{index+1}</span><img src={r.image} alt=""/><span className="side-info"><small>{r.region.toUpperCase()} · {r.time} MIN</small><b>{r.name}</b><i>VIEW RECIPE ↗</i></span>
+                </button>)}
+              </div>
             </div>
-            <div className="grid">{data.slice(0, 4).map(card)}</div>
           </section>
-          <section className="banner">
-            <Sparkles />
-            <div>
-              <small>MEET YOUR KITCHEN COMPANION</small>
-              <h2>“What can I make with what I’ve got?”</h2>
-              <p>
-                Ask about ingredients, measurements, substitutions or anything
-                else.
-              </p>
-            </div>
-            <button className="redbtn" onClick={() => setPage('assistant')}>
-              TALK TO THE AI →
-            </button>
+          <section className="ingredient-callout">
+            <div className="ingredient-art"><img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=1200&q=90&fit=crop&auto=format" alt="Fresh seasonal ingredients"/></div>
+            <div className="ingredient-copy"><small>THE CLEVER BIT</small><h2>Start with what<br/><em>you’ve already got.</em></h2><p>A few things in the fridge. A half-full cupboard. A hungry household. Tell us what’s there and discover dishes you can actually make.</p><button onClick={() => setPage('ingredients')}>OPEN THE INGREDIENT FINDER <span>↗</span></button></div>
           </section>
+          <section className="collection-preview">
+            <div className="feature-heading"><div><small>GOOD FOOD, NO FUSS</small><h2>Pick a mood.<br/><em>Find a dish.</em></h2></div><p>From comfort-food classics to bright, bold flavours from around the world. Follow your appetite, not a schedule.</p></div>
+            <div className="collection-grid">{data.slice(6,12).map((r,index) => <button className="collection-card" key={r.id} onClick={() => {setActive(r);setServings(r.servings);}}><div className="collection-image"><img src={r.image} alt={r.name}/><span>0{index+1}</span></div><small>{r.region.toUpperCase()} · {r.time} MIN</small><b>{r.name}</b><i>DISCOVER RECIPE ↗</i></button>)}</div>
+          </section>
+          <section className="companion-strip"><div className="companion-mark">✳</div><div><small>A SECOND PAIR OF HANDS IN THE KITCHEN</small><h2>Meet your kitchen companion.</h2><p>Ask for conversions, portion maths, substitutions, step-by-step help or anything else on your mind.</p></div><button onClick={() => setPage('assistant')}>ASK RED’S AI <span>↗</span></button></section>
+          <p className="creator-signoff">A LITTLE SOMETHING FROM <b>LittleRedBigSmile</b> <span>♥</span></p>
         </main>
-      ) : page === 'discover' ? (
+) : page === 'discover' ? (
         <main className="content">
           <small>THE RECIPE COLLECTION</small>
           <h1>Explore the cookbook.</h1>
