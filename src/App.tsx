@@ -815,7 +815,8 @@ function App() {
     } finally { setBrainBusy(false); }
   }
   async function ask(text = input) {
-    if (!text.trim() || busy) return;
+    if (!text.trim() || askLockRef.current) return;
+    askLockRef.current = true;
     const msgs = [...chat, { role: 'user', content: text }];
     setChat(msgs);
     setInput('');
@@ -860,6 +861,7 @@ function App() {
         },
       ]);
     } finally {
+      askLockRef.current = false;
       setBusy(false);
       setImageBusy(false);
       if (handsFreeRef.current && !voice) window.setTimeout(() => mic(), 600);
@@ -1431,16 +1433,16 @@ function App() {
           </div>
           <section className="image-studio">
             <div className="image-studio-heading">
-              <div><small>PRIVATE ON-DEVICE MODE</small><h2>Your privacy comes first.</h2>
-                <p>Chat prompts stay on this phone. The optional RedAI brain runs locally after its first download. This no-API edition does not offer live web search, photo understanding or new image generation; previously saved gallery images remain available.</p>
+              <div><small>AI CREATIVE STUDIO</small><h2>Bring your ideas to life.</h2>
+                <p>Generate original images from your descriptions, save creations to your on-device gallery, and ask the companion to research current information online. Online AI and search services process relevant prompts when those features are used.</p>
               </div>
               <Sparkles size={30}/>
             </div>
           </section>
           <div className="web-search-control automatic-research">
             <span className="research-pulse" aria-hidden="true"></span>
-            <strong>PRIVATE OFFLINE MODE</strong>
-            <span>No external AI, image or search services are contacted. Paste information you want help understanding into the companion.</span>
+            <strong>LIVE WEB RESEARCH</strong>
+            <span>Ask Red to look things up online. Answers using web results should include source links; check important information against original sources.</span>
           </div>
 
         </main>
