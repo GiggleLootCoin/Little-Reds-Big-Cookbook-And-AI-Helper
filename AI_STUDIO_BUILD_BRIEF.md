@@ -1,7 +1,7 @@
-# Little Red’s Big Cookbook — GitHub Finish Brief
+# Little Red’s Big Cookbook With Built In AI Helper — GitHub Finish Brief
 
 Project owner and creator: **LittleRedBigSmile**  
-Product title: **Little Red’s Big Cookbook**
+Product title: **Little Red’s Big Cookbook With Built In AI Helper**
 
 ## Source and hosting
 - This GitHub repository is the sole source of truth.
