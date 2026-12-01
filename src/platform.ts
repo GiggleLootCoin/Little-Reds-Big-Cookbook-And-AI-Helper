@@ -53,7 +53,7 @@ async function getModels() {
 }
 
 function pickModel(models: any[], vision = false) {
-  const eligible = models.filter(m => Number(m?.x_horde?.workers || 0) > 0 &&
+  const eligible = models.filter(m => typeof m?.id === 'string' && !m.id.includes(':') && Number(m?.x_horde?.workers || 0) > 0 &&
     (!vision || (m?.architecture?.input_modalities || []).includes('image')));
   eligible.sort((a,b) => Number(b?.x_horde?.workers || 0) - Number(a?.x_horde?.workers || 0));
   return eligible[0] || null;
