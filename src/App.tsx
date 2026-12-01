@@ -897,6 +897,15 @@ function App() {
           <Download size={15} /> INSTALL
         </button>
       </header>
+      <div className="always-ai" role="region" aria-label="Quick access to Red’s AI Companion">
+        <div className="always-ai-label"><Sparkles size={17}/><span><b>RED’S AI COMPANION</b><small>Ask anything · cooking, calculations and beyond</small></span></div>
+        <form className="always-ai-form" onSubmit={e => { e.preventDefault(); const question = dockInput.trim(); if (!question || busy) return; setDockInput(''); setActive(null); setPage('assistant'); ask(question); }}>
+          <input aria-label="Ask Red’s AI Companion" value={dockInput} onChange={e => setDockInput(e.target.value)} placeholder="Ask Red’s AI anything…" />
+          <button type="button" className="always-ai-mic" onClick={() => { setActive(null); setPage('assistant'); mic(); }} disabled={busy || listening} aria-label="Speak to Red’s AI"><Mic size={19}/></button>
+          <button type="submit" className="always-ai-send" disabled={busy || !dockInput.trim()} aria-label="Send question to Red’s AI"><Send size={18}/><span>ASK</span></button>
+        </form>
+        <button className="always-ai-open" onClick={() => { setActive(null); setPage('assistant'); }}>OPEN CHAT</button>
+      </div>
       {active ? (
         <main className="detail">
           <button className="back" onClick={() => setActive(null)}>
