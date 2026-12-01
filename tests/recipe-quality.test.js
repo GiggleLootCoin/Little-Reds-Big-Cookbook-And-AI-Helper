@@ -34,6 +34,8 @@ test('every cookbook recipe has a unique id and name plus ingredients and method
   const names = recipes.map(match => match[2]);
   assert.equal(new Set(ids).size, ids.length, 'recipe ids must be unique');
   assert.equal(new Set(names).size, names.length, 'recipe names must be unique');
+  const imageNames = [];
+  const imageManifest = readFileSync(new URL('../scripts/fetch-food-images.mjs', import.meta.url), 'utf8');
   for (const recipe of recipes) {
     const body = recipe[3];
     assert.match(body, /ingredients:\s*\[/, recipe[2] + ' must have ingredients');
@@ -42,5 +44,10 @@ test('every cookbook recipe has a unique id and name plus ingredients and method
     const steps = body.match(/steps:\s*\[([\s\S]*?)\]\s*,?\s*tags:/);
     assert.ok(ingredients && ingredients[1].trim().length > 2, recipe[2] + ' ingredients must not be empty');
     assert.ok(steps && steps[1].trim().length > 2, recipe[2] + ' method must not be empty');
+    const image = body.match(/image:\\s*appImage\\('images\\/food\\/([^']+)'\\)/);
+    assert.ok(image, recipe[2] + ' must have a local food photograph');
+    imageNames.push(image[1]);
+    assert.ok(imageManifest.includes(image[1].replace(/\\.jpg$/, '')), recipe[2] + ' image must be bundled by the asset script');
   }
+  assert.equal(new Set(imageNames).size, imageNames.length, 'every recipe must have its own photograph');
 });
