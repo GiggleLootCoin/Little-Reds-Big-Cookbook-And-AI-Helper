@@ -23,7 +23,7 @@ let modelCache: any[] | null = null;
 let modelCacheAt = 0;
 
 async function requestJson(url: string, options: RequestInit & { timeoutMs?: number } = {}) {
-  const { timeoutMs = 45000, ...fetchOptions } = options;
+  const { timeoutMs = 25000, ...fetchOptions } = options;
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), timeoutMs);
   try {
@@ -83,11 +83,11 @@ async function nativeChat(messages: any[]) {
     }),
   });
   if (!queued?.id) throw new Error(queued?.message || 'The backup AI route did not accept the request.');
-  const deadline = Date.now() + 180000;
+  const deadline = Date.now() + 45000;
   while (Date.now() < deadline) {
-    await wait(2000);
+    await wait(3000);
     const status = await requestJson(HORDE_API + '/v2/generate/chat/status/' + encodeURIComponent(queued.id), {
-      timeoutMs: 20000, headers: { apikey: ANON_KEY },
+      timeoutMs: 10000, headers: { apikey: ANON_KEY },
     });
     if (status.faulted) throw new Error(status.fault_reason || status.message || 'The AI worker could not complete the reply.');
     if (status.done) {
@@ -98,7 +98,7 @@ async function nativeChat(messages: any[]) {
     }
     if (status.is_possible === false) throw new Error('No available AI worker can serve this request right now.');
   }
-  throw new Error('The backup AI request is still queued. Please try again shortly.');
+  throw new Error('No volunteer AI worker returned a reply within 45 seconds. The free AI queue is busy; please try again shortly.');
 }
 
 async function chat(messages: any[], imageData?: string) {
@@ -117,6 +117,7 @@ async function chat(messages: any[], imageData?: string) {
       : String(m.content || ''),
   }));
   const data = await requestJson(HORDE_CHAT + '/chat/completions', {
+    timeoutMs: 25000,
     method: 'POST',
     headers: { Authorization: 'Bearer ' + ANON_KEY, 'X-Title': 'Little Red’s Big Cookbook' },
     body: JSON.stringify({
@@ -124,7 +125,7 @@ async function chat(messages: any[], imageData?: string) {
       messages: cleanMessages,
       ...(supported.includes('max_tokens') ? { max_tokens: Math.min(600, Math.max(16, Number(modelCard?.top_provider?.max_completion_tokens) || 600)) } : {}),
       ...(supported.includes('temperature') ? { temperature: 0.7 } : {}),
-      horde: { availability_mode: 'wait', context_fit: 'truncate_oldest', include_reasoning: false },
+      horde: { availability_mode: 'now', context_fit: 'truncate_oldest', include_reasoning: false },
     }),
   });
   const content = data?.choices?.[0]?.message?.content;
