@@ -726,7 +726,8 @@ function App() {
           'Hello! I’m Red’s Kitchen Companion. Tell me what ingredients you have, what you fancy, or ask me anything about cooking. I can calculate quantities, scale servings and explain techniques.',
       },
     ]; });
-  const handsFreeRef = useRef(false);\n  const askLockRef = useRef(false);
+  const handsFreeRef = useRef(false);
+  const askLockRef = useRef(false);
   useEffect(() => {
     const heroRotationTimer = window.setInterval(() => setHeroIndex((current) => (current + 1) % heroSlides.length), 6500);
     return () => window.clearInterval(heroRotationTimer);
