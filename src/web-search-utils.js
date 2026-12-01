@@ -34,6 +34,18 @@ export function unwrapSearchResultUrl(rawUrl) {
         }
       }
     }
+    if (host.endsWith('bing.com') && parsed.pathname.toLowerCase().includes('apiclick')) {
+      const target = parsed.searchParams.get('url') || parsed.searchParams.get('u');
+      if (target) {
+        try {
+          const decoded = decodeURIComponent(target);
+          if (decoded.startsWith('http://') || decoded.startsWith('https://')) {
+            candidate = decoded;
+            continue;
+          }
+        } catch {}
+      }
+    }
     return /^https?:$/.test(parsed.protocol) ? parsed.href : '';
   }
   try {
