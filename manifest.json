@@ -1,7 +1,7 @@
 {
   "name": "Little Red’s Big Cookbook With Built In AI Helper",
   "short_name": "Red’s Cookbook",
-  "description": "An ingredient-led cookbook with a practical AI companion by LittleRedBigSmile.",
+  "description": "Ingredient-led recipes with an optional AI companion by LittleRedBigSmile.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
