@@ -1,4 +1,5 @@
 import { askRedAIBrain, isRedAIBrainReady } from './redai-brain';
+import { answerOffline } from './offline-assistant.js';
 
 const KITCHEN_SYSTEM = 'You are Red’s Kitchen Companion inside Little Red’s Big Cookbook by LittleRedBigSmile. Be a genuinely helpful, warm, thoughtful female companion: capable, curious, practical and honest. Help with cooking and general everyday questions. Suggest several dishes from ingredients rather than day-by-day meal plans. Use metric quantities by default; calculate carefully and show assumptions. Never invent live facts, web searches, sources, images or actions. When web research is supplied, base current claims on those results and cite them as Markdown links. Clearly say when evidence is incomplete. For food safety, advise checking current official guidance. Reply in the requested language.';
 
@@ -165,11 +166,23 @@ export const api = {
           console.warn('The optional on-device model failed; trying hosted AI instead.', error);
         }
       }
-      const answer = await askHostedAI([{ role: 'system', content: system }, ...workingMessages]);
-      const answerWithSources = sources.length
-        ? answer + '\n\nSources checked:\n' + sources.map(s => '- [' + s.title + '](' + s.url + ')').join('\n')
-        : answer;
-      return { data: { answer: answerWithSources, mode: sources.length ? 'web-assisted-ai' : 'hosted-ai', sources } };
+      try {
+        const answer = await askHostedAI([{ role: 'system', content: system }, ...workingMessages]);
+        const answerWithSources = sources.length
+          ? answer + '\n\nSources checked:\n' + sources.map(s => '- [' + s.title + '](' + s.url + ')').join('\n')
+          : answer;
+        return { data: { answer: answerWithSources, mode: sources.length ? 'web-assisted-ai' : 'hosted-ai', sources } };
+      } catch (error: any) {
+        if (sources.length) throw error;
+        const offlineAnswer = answerOffline([{ role: 'user', content: String(latestUser) }]);
+        return {
+          data: {
+            answer: offlineAnswer + '\n\n(Online AI is unavailable right now, so this is the limited offline helper.)',
+            mode: 'offline-helper',
+            sources: [],
+          },
+        };
+      }
     }
     if (path === '/api/ask-image') {
       const imageBase64 = String(payload?.image || '').trim();
