@@ -1213,3 +1213,46 @@ main,section,article,aside,nav,header,footer{
     color:#f5f0e9!important;
   }
 }
+
+
+/* NIGHT EDITION — final screen-only override for every legacy light card */
+@media screen {
+  html,body,#root,.app,main,.editorial-home,.content,.detail,.places-page,.print-book {
+    background:#08090b!important;
+    color:#f5f0e9!important;
+    color-scheme:dark!important;
+  }
+  .content h1,.gallery-title-row h1,.content h2,.content h3,
+  .cardbody h3,.collection-card>b,.columns h2,.columns h3,
+  .chatpage h1,.image-studio h2,.camera-studio h2 {
+    color:#fff0e5!important;
+  }
+  .content>p,.cardbody p,.cardbody>small,.collection-card>small,
+  .columns ul,.columns ol,.serves,.muted {
+    color:#d0c3b8!important;
+  }
+  .content .grid .card,.content .grid>button,.collection-card,
+  .columns>section,.filters,.finder,.chat,.chatlayout>aside,
+  .image-studio,.camera-studio,.chatlayout aside,.place-card,
+  .gallery-card,.gallery-empty,.gallery-toolbar,.photo-question,
+  .always-ai-form,.book-cover,.book-introduction,.book-contents,
+  .book-recipe,.book-ending {
+    background:#151619!important;
+    color:#f5f0e9!important;
+    border-color:#493b38!important;
+  }
+  .finder textarea,.filters input,.filters select,.assistant-preferences select,
+  .always-ai-form input,.chat form,.chat form input,
+  .image-prompt input,.image-prompt-row input,.camera-question,
+  .msg,.msg.assistant,.quick button,.chips button,.bookmark {
+    background:#101114!important;
+    color:#f5f0e9!important;
+    border-color:#51413b!important;
+  }
+  .msg.user,.chat form .send,.always-ai-send,.redbtn,.install {
+    color:#fff!important;
+  }
+  .msg a,.back,.gallery-title-row>svg {color:#ff9878!important}
+  .collection-card:hover,.content .grid .card:hover,
+  .content .grid>button:hover {background:#1c1719!important}
+}
