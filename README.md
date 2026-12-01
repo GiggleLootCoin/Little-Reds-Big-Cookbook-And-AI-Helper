@@ -2,30 +2,31 @@
 
 By **LittleRedBigSmile**.
 
-A responsive, installable ingredient-led cookbook with a private, optional on-device AI companion.
+A responsive, installable ingredient-led cookbook with Red’s AI companion.
 
 ## Included
 - Browse recipes by dish, region and ingredient.
 - Find dishes using ingredients already available; no day-by-day meal plan.
 - Scale ingredient quantities, convert kitchen measurements and follow practical instructions.
+- Chat with a hosted AI companion, with an optional local RedAI model when downloaded.
+- Search the live web for current questions and show source links with researched answers.
+- Generate original images from text prompts and save creations to the device gallery.
 - Save recipes and keep chat history locally in the browser.
 - Read replies aloud, use browser speech input and select supported device voices.
-- Keep previously saved gallery images on the device.
 - Install as a Progressive Web App on supported Android browsers.
 
-## Private local AI
-The optional RedAI text model runs on the device through the bundled Wllama WebAssembly runtime. It is downloaded once from the project's pinned RedAI release (about 429 MB) after the user chooses to load it. The first download requires Wi-Fi and sufficient free storage. Chat prompts are not sent to a hosted AI service.
+## AI, web search and image generation
+The companion uses a free, anonymous hosted text-generation endpoint when the optional local model is not loaded. Live web searches use Tavily's keyless search access. Image creation uses the legacy no-key Pollinations image endpoint. These are community/free services, not guaranteed infrastructure: availability, response speed, safety filters and rate limits can change. Image generation may need a waiting period between requests, and web search can be temporarily throttled. The app should show a clear error rather than claim a failed request succeeded.
 
-Until the model is loaded, the cookbook provides a smaller deterministic offline kitchen helper for ingredient ideas, conversions, recipe scaling and cooking guidance. That helper is not generative AI.
+When the optional RedAI model is loaded, ordinary chat can run locally on the device. Web search still needs an internet connection and hosted search service. Image generation also needs an internet connection.
 
-This is a compact local model, not a cloud-scale assistant. Response speed and reliability depend on the phone. The model may be slow or fail to load on devices with limited memory. Do not rely on AI for allergy, medical, legal or critical food-safety decisions.
+## Privacy
+Recipe saves, chat history and generated gallery copies are stored locally in the user's browser. When hosted AI, live web search or image generation is used, the relevant prompt or search query is sent to that external service to perform the request. Do not enter passwords, payment details or other sensitive information. Uploaded photos are not sent by the current photo-analysis feature; photo understanding is not currently available.
 
-## Not included in this no-API edition
-- Live web search or automatic web research.
-- Photo understanding.
-- New AI image generation.
+## Device notes
+The optional local RedAI text model is downloaded from the project's pinned release (about 429 MB) after the user chooses to load it. The first download requires Wi-Fi and sufficient free storage. Response speed and reliability depend on the phone; older or low-memory devices may struggle. Browser speech input and voices vary by Android browser and device.
 
-These capabilities would require external services or a separate on-device vision/image model. The app does not pretend they work, and it does not send photos or prompts to community AI workers.
+Do not rely on AI for allergy, medical, legal or critical food-safety decisions. Check important information against authoritative sources.
 
 ## Build validation
 - Node.js 20 or newer
