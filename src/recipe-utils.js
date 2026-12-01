@@ -59,7 +59,7 @@ function singulariseIngredient(value) {
 }
 
 export function findIngredientMatches(recipes, ingredientInput) {
-  const requested = String(ingredientInput || '').split(/[,;\\n]+/)
+  const requested = String(ingredientInput || '').split(/[,;\n]+/)
     .map(item => singulariseIngredient(normaliseIngredient(item)))
     .filter(item => item.length > 1);
   if (!requested.length) return [];
