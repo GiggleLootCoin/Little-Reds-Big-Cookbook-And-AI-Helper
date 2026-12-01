@@ -650,6 +650,7 @@ function linkedMessage(text: string) {
 
 function App() {
   const [page, setPage] = useState('home'),
+    [installPrompt, setInstallPrompt] = useState<any>(null),
     [gallery, setGallery] = useState<GalleryImage[]>([]),
     [galleryReady, setGalleryReady] = useState(false),
     [query, setQuery] = useState(''),
@@ -687,6 +688,26 @@ function App() {
   useEffect(() => {
     readGalleryImages().then(setGallery).catch(() => setGallery([])).finally(() => setGalleryReady(true));
   }, []);
+  useEffect(() => {
+    const capture = (event: Event) => { event.preventDefault(); setInstallPrompt(event); };
+    const installed = () => setInstallPrompt(null);
+    window.addEventListener('beforeinstallprompt', capture);
+    window.addEventListener('appinstalled', installed);
+    return () => { window.removeEventListener('beforeinstallprompt', capture); window.removeEventListener('appinstalled', installed); };
+  }, []);
+  async function installApp() {
+    if (!installPrompt) {
+      alert('To add the cookbook to your home screen, open your browser menu and choose “Install app” or “Add to Home screen”.');
+      return;
+    }
+    try {
+      await installPrompt.prompt();
+      const choice = await installPrompt.userChoice;
+      if (choice?.outcome === 'accepted') setInstallPrompt(null);
+    } catch {
+      alert('Your browser did not open the install prompt. Use its menu and choose “Install app” or “Add to Home screen”.');
+    }
+  }
   useEffect(() => { try { localStorage.setItem('little-red-cookbook-saved-v1', JSON.stringify(saved)); } catch {} }, [saved]);
   useEffect(() => { try { localStorage.setItem('little-red-cookbook-chat-v1', JSON.stringify(chat.slice(-100))); } catch {} }, [chat]);
   useEffect(() => {
@@ -946,15 +967,8 @@ function App() {
             </button>
           ))}
         </nav>
-        <button
-          className="install"
-          onClick={() =>
-            alert(
-              'Open your browser menu and choose Install app or Add to Home screen.'
-            )
-          }
-        >
-          <Download size={15} /> INSTALL
+        <button className="install" onClick={installApp}>
+          <Download size={15} /> {installPrompt ? 'INSTALL APP' : 'ADD TO HOME'}
         </button>
       </header>
       <div className="always-ai" role="region" aria-label="Quick access to Red’s AI Companion">
