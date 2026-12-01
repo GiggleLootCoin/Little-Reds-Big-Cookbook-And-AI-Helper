@@ -1,185 +1,26 @@
 import { isRedAIBrainReady, askRedAIBrain, loadRedAIBrain } from './redai-brain';
-import { answerOffline } from './offline-assistant';
-
-async function loadImageElement(file: File): Promise<HTMLImageElement> {
-  const url = URL.createObjectURL(file);
-  try {
-    return await new Promise((resolve, reject) => {
-      const image = new Image();
-      image.onload = () => resolve(image);
-      image.onerror = () => reject(new Error('This browser could not open the selected photo.'));
-      image.src = url;
-    });
-  } finally {
-    // Keep the URL alive until the image has loaded; the caller draws it immediately.
-    window.setTimeout(() => URL.revokeObjectURL(url), 0);
-  }
-}
-
-const HORDE_CHAT = 'https://oai.aihorde.net/v1';
-const HORDE_API = 'https://aihorde.net/api';
-const ANON_KEY = '0000000000';
-const AGENT = 'LittleRedsBigCookbook:1.0:LittleRedBigSmile';
-let modelCache: any[] | null = null;
-let modelCacheAt = 0;
-
-async function requestJson(url: string, options: RequestInit & { timeoutMs?: number } = {}) {
-  const { timeoutMs = 25000, ...fetchOptions } = options;
-  const controller = new AbortController();
-  const timer = window.setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    const response = await fetch(url, { ...fetchOptions, signal: fetchOptions.signal || controller.signal, headers: {
-      'Content-Type': 'application/json',
-      'Client-Agent': AGENT,
-      ...((fetchOptions.headers || {}) as Record<string, string>),
-    }});
-    const body = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error(body?.message || body?.error?.message || body?.error || `AI service returned HTTP ${response.status}.`);
-    return body;
-  } catch (error: any) {
-    if (error?.name === 'AbortError') throw new Error('The community AI service took too long to respond. Please try again later.');
-    if (error instanceof TypeError) throw new Error('Could not connect to the community AI service. Check your internet connection and try again.');
-    throw error;
-  } finally {
-    window.clearTimeout(timer);
-  }
-}
-
-async function getModels() {
-  if (modelCache && Date.now() - modelCacheAt < 60000) return modelCache;
-  const data = await requestJson(HORDE_CHAT + '/models', { timeoutMs: 20000, headers: { Authorization: 'Bearer ' + ANON_KEY, 'X-Title': 'Little Red’s Big Cookbook' } });
-  modelCache = Array.isArray(data.data) ? data.data : [];
-  modelCacheAt = Date.now();
-  return modelCache;
-}
-
-function pickModel(models: any[], vision = false) {
-  const eligible = models.filter(m => typeof m?.id === 'string' && !m.id.includes(':') && Number(m?.x_horde?.workers || 0) > 0 &&
-    (!vision || (m?.architecture?.input_modalities || []).includes('image')));
-  eligible.sort((a,b) => Number(b?.x_horde?.workers || 0) - Number(a?.x_horde?.workers || 0));
-  return eligible[0] || null;
-}
-
-async function nativeChat(messages: any[]) {
-  // Native API backup for mobile browsers that cannot reach the OpenAI-compatible front.
-  const models = await requestJson(HORDE_API + '/v2/status/models?type=text&chat=true', {
-    timeoutMs: 25000, headers: { apikey: ANON_KEY },
-  });
-  const cards = Array.isArray(models) ? models : [];
-  const selected = cards
-    .filter((m: any) => typeof m?.name === 'string' && Number(m?.chat?.workers || 0) > 0)
-    .sort((a: any, b: any) => Number(b.chat.workers) - Number(a.chat.workers))[0];
-  if (!selected) throw new Error('No online text model is available on the backup AI route.');
-  const queued = await requestJson(HORDE_API + '/v2/generate/chat/async', {
-    method: 'POST', timeoutMs: 30000, headers: { apikey: ANON_KEY },
-    body: JSON.stringify({
-      model: selected.name,
-      messages: messages.slice(-10).map((m: any) => ({
-        role: ['system', 'user', 'assistant'].includes(m.role) ? m.role : 'user',
-        content: String(m.content || ''),
-      })),
-      max_tokens: Math.min(384, Math.max(64, Number(selected.chat.max_length) || 384)),
-      temperature: 0.7,
-      horde: { context_fit: 'truncate_oldest', max_context_length: Number(selected.chat.max_context_length) || 4096 },
-    }),
-  });
-  if (!queued?.id) throw new Error(queued?.message || 'The backup AI route did not accept the request.');
-  const deadline = Date.now() + 45000;
-  while (Date.now() < deadline) {
-    await wait(3000);
-    const status = await requestJson(HORDE_API + '/v2/generate/chat/status/' + encodeURIComponent(queued.id), {
-      timeoutMs: 10000, headers: { apikey: ANON_KEY },
-    });
-    if (status.faulted) throw new Error(status.fault_reason || status.message || 'The AI worker could not complete the reply.');
-    if (status.done) {
-      const generation = status.generations?.find((g: any) => g?.message?.content || g?.text);
-      const answer = generation?.message?.content || generation?.text;
-      if (typeof answer === 'string' && answer.trim()) return answer.trim();
-      throw new Error('The AI worker returned an empty reply.');
-    }
-    if (status.is_possible === false) throw new Error('No available AI worker can serve this request right now.');
-  }
-  throw new Error('No volunteer AI worker returned a reply within 45 seconds. The free AI queue is busy; please try again shortly.');
-}
-
-async function chat(messages: any[], imageData?: string) {
-  const models = await getModels();
-  const modelCard = pickModel(models, Boolean(imageData));
-  if (!modelCard) throw new Error(imageData
-    ? 'No online AI Horde model currently accepts photo inputs. Try again later.'
-    : 'No text model is online on the community AI service right now. Try again shortly.');
-  const model = modelCard.id;
-  const supported = Array.isArray(modelCard.supported_parameters) ? modelCard.supported_parameters : [];
-  const cleanMessages = messages.slice(-12).map((m: any) => ({
-    role: ['system','user','assistant'].includes(m.role) ? m.role : 'user',
-    content: m.role === 'user' && imageData && m === messages[messages.length - 1]
-      ? [{ type: 'text', text: String(m.content || 'Please describe this photo and answer my question.') },
-         { type: 'image_url', image_url: { url: imageData.startsWith('data:') ? imageData : 'data:image/jpeg;base64,' + imageData } }]
-      : String(m.content || ''),
-  }));
-  const data = await requestJson(HORDE_CHAT + '/chat/completions', {
-    timeoutMs: 25000,
-    method: 'POST',
-    headers: { Authorization: 'Bearer ' + ANON_KEY, 'X-Title': 'Little Red’s Big Cookbook' },
-    body: JSON.stringify({
-      model,
-      messages: cleanMessages,
-      ...(supported.includes('max_tokens') ? { max_tokens: Math.min(600, Math.max(16, Number(modelCard?.top_provider?.max_completion_tokens) || 600)) } : {}),
-      ...(supported.includes('temperature') ? { temperature: 0.7 } : {}),
-      horde: { availability_mode: 'now', context_fit: 'truncate_oldest', include_reasoning: false },
-    }),
-  });
-  const content = data?.choices?.[0]?.message?.content;
-  if (typeof content === 'string' && content.trim()) return content.trim();
-  if (Array.isArray(content)) return content.map((p: any) => p.text || '').join('\n').trim();
-  throw new Error('The AI worker returned an empty answer.');
-}
-
-const wait = (ms: number) => new Promise(resolve => window.setTimeout(resolve, ms));
-
-async function generateImage(prompt: string) {
-  const submitted = await requestJson(HORDE_API + '/v2/generate/async', { timeoutMs: 30000,
-    method: 'POST',
-    headers: { apikey: ANON_KEY },
-    body: JSON.stringify({ prompt, params: { width: 640, height: 640, steps: 20, n: 1 } }),
-  });
-  if (!submitted.id) throw new Error(submitted.message || 'The image request was not accepted.');
-  const deadline = Date.now() + 240000;
-  while (Date.now() < deadline) {
-    await wait(2500);
-    const status = await requestJson(HORDE_API + '/v2/generate/status/' + encodeURIComponent(submitted.id), { timeoutMs: 15000, headers: { 'Content-Type': 'application/json' } });
-    if (status.faulted) throw new Error(status.message || 'The image worker could not complete the request.');
-    if (status.done) {
-      const imageUrl = status.generations?.find((g: any) => g.img)?.img;
-      if (imageUrl) return imageUrl;
-      throw new Error('The image request finished without returning an image.');
-    }
-  }
-  throw new Error('The community image queue is taking too long. Your request may still be processing; please try again later.');
-}
 
 export { isRedAIBrainReady, loadRedAIBrain, askRedAIBrain };
 
+// All assistant text inference is performed by the downloaded local GGUF model.
+// There is deliberately no remote AI provider, API key, community worker or
+// silent fallback to a hosted model.
 export const api = {
   async post(path: string, payload: any): Promise<{ data: any }> {
     if (path === '/api/ask') {
-      try { return { data: { answer: await chat(payload?.messages || []) } }; }
-      catch (primaryError: any) {
-        try { return { data: { answer: await nativeChat(payload?.messages || []) } }; }
-        catch (backupError: any) {
-          const local = answerOffline(payload?.messages || [], false);
-          const reason = backupError?.message || primaryError?.message || 'connection problem';
-          return { data: { answer: local + '\\n\\nOnline AI could not connect: ' + reason + '\\nYour saved recipes and offline cooking tools are still available.' } };
-        }
+      if (!isRedAIBrainReady()) {
+        throw new Error('RedAI is not loaded yet. Tap LOAD REDAI BRAIN first. The local model must finish downloading before AI chat is available.');
       }
+      const messages = Array.isArray(payload?.messages) ? payload.messages : [];
+      return { data: { answer: await askRedAIBrain(messages) } };
     }
     if (path === '/api/ask-image') {
-      const question = payload?.question || 'Describe what is visible in this photo and help me understand it.';
-      const answer = await chat([{ role: 'system', content: 'You are a careful, helpful general-purpose assistant. Examine the supplied photo and answer the user. Be honest about uncertainty. Never claim food is safe or allergen-free from an image.' }, { role: 'user', content: question }], 'data:image/jpeg;base64,' + payload.image);
-      return { data: { answer } };
+      throw new Error('Photo understanding is not available in this text-only local model. No photo has been uploaded or sent anywhere.');
     }
-    if (path === '/api/generate-image') return { data: { imageUrl: await generateImage(String(payload?.prompt || '')) } };
-    throw new Error('That feature is not available in the companion.');
+    if (path === '/api/generate-image') {
+      throw new Error('Image generation is not available in this local text model. No external image service is used.');
+    }
+    throw new Error('That feature is not available in the local companion.');
   },
 };
 
