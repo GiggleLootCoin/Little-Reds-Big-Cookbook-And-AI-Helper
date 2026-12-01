@@ -877,7 +877,7 @@ function App() {
       mince: ['minced beef', 'ground beef'], 'ground beef': ['mince', 'minced beef'],
       cilantro: ['coriander'], courgettes: ['zucchini'], potatoes: ['potato'],
       tomatoes: ['tomato'], onions: ['onion'], carrots: ['carrot'],
-      prawns: ['shrimp'], aubergines: ['eggplant'], chillies: ['chilli', 'chili']
+      aubergines: ['eggplant'], chillies: ['chilli', 'chili']
     };
     const normalise = (value: string) => value.toLowerCase()
       .replace(/^\s*\d+(?:\.\d+|\/\d+)?\s*(?:g|kg|ml|l|tbsp|tsp|cups?|oz|lb)?\s*/i, ' ')
