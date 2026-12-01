@@ -671,14 +671,14 @@ const seenRecipeNames = new Set<string>();
 function getRecipeAllergens(recipe: any): string[] {
   const ingredients = recipe.ingredients.join(' ').toLowerCase();
   const checks: Array<[string, RegExp]> = [
-    ['Wheat / gluten', /\\b(wheat|flour|bread|pasta|lasagne|couscous|flatbreads?|macaroni|spaghetti)\\b/],
-    ['Milk', /\\b(milk|butter|cheese|cheddar|parmesan|yoghurt|yogurt)\\b/],
-    ['Eggs', /\\beggs?\\b/],
-    ['Fish', /\\b(fish|cod|haddock|salmon)\\b/],
-    ['Crustaceans', /\\b(prawns?|shrimp)\\b/],
-    ['Soy', /\\b(soy|soya|soy sauce)\\b/],
-    ['Sesame', /\\bsesame\\b/],
-    ['Mustard', /\\bmustard\\b/],
+    ['Wheat / gluten', /\b(wheat|flour|bread|pasta|lasagne|couscous|flatbreads?|macaroni|spaghetti)\b/],
+    ['Milk', /\b(milk|butter|cheese|cheddar|parmesan|yoghurt|yogurt)\b/],
+    ['Eggs', /\beggs?\b/],
+    ['Fish', /\b(fish|cod|haddock|salmon)\b/],
+    ['Crustaceans', /\b(prawns?|shrimp)\b/],
+    ['Soy', /\b(soy|soya|soy sauce)\b/],
+    ['Sesame', /\bsesame\b/],
+    ['Mustard', /\bmustard\b/],
   ];
   return checks.filter(([, pattern]) => pattern.test(ingredients)).map(([name]) => name);
 }
