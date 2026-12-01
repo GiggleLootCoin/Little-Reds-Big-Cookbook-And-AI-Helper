@@ -6,7 +6,7 @@ A responsive, installable ingredient-led cookbook with Red’s AI companion.
 
 ## Included
 - Browse recipes by dish, region and ingredient.
-- Find dishes using the full ingredient lists, with whole-word matching and common regional ingredient names; no day-by-day meal plan.
+- Find dishes using the full ingredient lists, with whole-word matching, regional synonyms and common alternatives such as aubergine/eggplant, courgette/zucchini, coriander/cilantro, spring/green onions, chickpeas/garbanzo beans and mince/ground beef; no day-by-day meal plan.
 - Each recipe includes a practical chef’s note and a cautious allergen check based on its listed ingredients. Always verify product labels and cross-contamination warnings.
 - Scale ingredient quantities, convert kitchen measurements and follow practical instructions.
 - Chat with a hosted AI companion, with an optional local RedAI model when downloaded.
