@@ -9,11 +9,11 @@ test('PWA cache updates do not clear caches belonging to other apps on the same 
   assert.doesNotMatch(worker, /filter\(key => key !== CACHE\)/);
 });
 
-test('installable manifest describes the optional AI honestly and uses a relative scope', async () => {
+test('installable manifest describes the built-in AI honestly and uses a relative scope', async () => {
   const manifest = JSON.parse(await readFile(new URL('../public/manifest.json', import.meta.url), 'utf8'));
   assert.equal(manifest.start_url, './');
   assert.equal(manifest.scope, './');
   assert.equal(manifest.display, 'standalone');
-  assert.match(manifest.description, /optional AI companion/i);
+  assert.match(manifest.description, /built-in AI companion/i);
   assert.ok(manifest.icons.some(icon => icon.src === './icon.svg'));
 });
