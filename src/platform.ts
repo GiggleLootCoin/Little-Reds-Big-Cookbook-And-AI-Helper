@@ -8,19 +8,19 @@ function isWebSearchRequest(messages: any[]) {
   if (!latest) return false;
 
   // Explicit browsing always wins, including requests to open a supplied URL.
-  const directCommand = /\\b(search the web|search online|look (it|this|that|them) up|look up|google|check online|check the web|research online|fact.?check|browse the web|find sources|find references)\\b/i.test(latest);
-  const directPage = /\\b(?:open|read|browse|visit|summari[sz]e)\\b.{0,70}\\b(?:this|the)?\\s*(?:web)?(?:page|site|website|url|link|article)\\b|https?:\\/\\//i.test(latest);
-  const explicitLookup = directCommand || /\\b(search|look up|google|research|check|verify|fact.?check|investigate)\\b.{0,110}\\b(web|online|internet|current|latest|today|recent|news|sources?|prices?|availability|opening hours|reviews?)\\b|\\b(on the web|online|on the internet)\\b|\\b(find me|find out|look into)\\b.{0,90}\\b(online|website|source|price|cost|review|news|current|latest)\\b/i.test(latest);
-  const timeSensitive = /\\b(latest|current|right now|today|tonight|this week|this month|recent|breaking|news|weather|prices?|costs?|exchange rate|opening hours|available now|availability|new release|updated|reviews?|202[6-9])\\b/i.test(latest);
-  const discoveryRequest = /\\b(where can i (buy|get|find|watch|listen)|who (currently|now) (is|are)|what are the (latest|current)|find (a|an|the|me) (website|shop|service|product|tool|source|review)|compare .{2,} (prices?|products?|services?)|can you (search|find|look up)|please (search|find|look up)|find out (about|whether|if)|what does the internet say|look online for)\\b/i.test(latest);
+  const directCommand = /\b(search the web|search online|look (it|this|that|them) up|look up|google|check online|check the web|research online|fact.?check|browse the web|find sources|find references)\b/i.test(latest);
+  const directPage = /\b(?:open|read|browse|visit|summari[sz]e)\b.{0,70}\b(?:this|the)?\s*(?:web)?(?:page|site|website|url|link|article)\b|https?:\/\//i.test(latest);
+  const explicitLookup = directCommand || /\b(search|look up|google|research|check|verify|fact.?check|investigate)\b.{0,110}\b(web|online|internet|current|latest|today|recent|news|sources?|prices?|availability|opening hours|reviews?)\b|\b(on the web|online|on the internet)\b|\b(find me|find out|look into)\b.{0,90}\b(online|website|source|price|cost|review|news|current|latest)\b/i.test(latest);
+  const timeSensitive = /\b(latest|current|right now|today|tonight|this week|this month|recent|breaking|news|weather|prices?|costs?|exchange rate|opening hours|available now|availability|new release|updated|reviews?|202[6-9])\b/i.test(latest);
+  const discoveryRequest = /\b(where can i (buy|get|find|watch|listen)|who (currently|now) (is|are)|what are the (latest|current)|find (a|an|the|me) (website|shop|service|product|tool|source|review)|compare .{2,} (prices?|products?|services?)|can you (search|find|look up)|please (search|find|look up)|find out (about|whether|if)|what does the internet say|look online for)\b/i.test(latest);
 
   // Routine kitchen calculations and ingredient-led meal ideas do not need a web lookup.
-  const kitchenOnly = /\\b(what can i make|what could i make|dishes? (can|could) i make|ideas? (for|with) (dinner|lunch|breakfast)|use (up )?(these |my )?ingredients|with (the )?ingredients|scale (this |the )?recipe|double (this |the )?recipe|halve (this |the )?recipe|convert (this |the )?(measurement|recipe)|how many (grams|millilitres|milliliters|ounces|teaspoons|tablespoons|cups)\\b|grams? to (cups|ounces)|cups? to grams?)\\b/i.test(latest);
+  const kitchenOnly = /\b(what can i make|what could i make|dishes? (can|could) i make|ideas? (for|with) (dinner|lunch|breakfast)|use (up )?(these |my )?ingredients|with (the )?ingredients|scale (this |the )?recipe|double (this |the )?recipe|halve (this |the )?recipe|convert (this |the )?(measurement|recipe)|how many (grams|millilitres|milliliters|ounces|teaspoons|tablespoons|cups)\b|grams? to (cups|ounces)|cups? to grams?)\b/i.test(latest);
   if (kitchenOnly && !explicitLookup && !directPage && !timeSensitive) return false;
 
   // Natural factual questions should browse even when the user never says "search".
-  const naturalFactQuestion = /^(?:who|what|where|when|why|which|whose|is|are|was|were|does|do|did|has|have|can|could|would|should)\\b.{3,}|^(?:tell me about|explain|find out about|give me information about|what happened to|what's the story behind)\\b.{3,}/i.test(latest);
-  const asksForEvidence = /\\b(source|evidence|studies|research paper|statistics|fact|true or false|is it true|real or fake|legit|scam|review|comparison|versus|vs\\.)\\b/i.test(latest);
+  const naturalFactQuestion = /^(?:who|what|where|when|why|which|whose|is|are|was|were|does|do|did|has|have|can|could|would|should)\b.{3,}|^(?:tell me about|explain|find out about|give me information about|what happened to|what's the story behind)\b.{3,}/i.test(latest);
+  const asksForEvidence = /\b(source|evidence|studies|research paper|statistics|fact|true or false|is it true|real or fake|legit|scam|review|comparison|versus|vs\.)\b/i.test(latest);
   return directPage || explicitLookup || timeSensitive || discoveryRequest || naturalFactQuestion || asksForEvidence;
 }
 
@@ -53,15 +53,15 @@ async function searchWeb(query: string) {
             url: String(item.url || item.link || ''),
             content: String(item.content || item.description || item.snippet || '').slice(0, 1400),
             index: index + 1,
-          })).filter((item: any) => /^https?:\\/\\//i.test(item.url));
+          })).filter((item: any) => /^https?:\/\//i.test(item.url));
           if (!results.length) {
             const textContent = String(body?.content || raw);
-            const blocks = textContent.split(/(?=Title:|^##? )/m).filter((part: string) => /https?:\\/\\//i.test(part));
+            const blocks = textContent.split(/(?=Title:|^##? )/m).filter((part: string) => /https?:\/\//i.test(part));
             results = blocks.slice(0, 5).map((part: string, index: number) => {
-              const title = part.match(/(?:Title:|^#{1,3} )\\s*(.+)/m)?.[1]?.trim() || 'Web result';
-              const url = part.match(/(?:URL Source:|URL:|Source:)\\s*(https?:\\/\\/[^\\s]+)/i)?.[1] || part.match(/https?:\\/\\/[^\\s)]+/)?.[0] || '';
-              return { title, url: url.replace(/[),.]+$/, ''), content: part.replace(/\\s+/g, ' ').slice(0, 1400), index: index + 1 };
-            }).filter((item: any) => /^https?:\\/\\//i.test(item.url));
+              const title = part.match(/(?:Title:|^#{1,3} )\s*(.+)/m)?.[1]?.trim() || 'Web result';
+              const url = part.match(/(?:URL Source:|URL:|Source:)\s*(https?:\/\/[^\s]+)/i)?.[1] || part.match(/https?:\/\/[^\s)]+/)?.[0] || '';
+              return { title, url: url.replace(/[),.]+$/, ''), content: part.replace(/\s+/g, ' ').slice(0, 1400), index: index + 1 };
+            }).filter((item: any) => /^https?:\/\//i.test(item.url));
           }
           if (!results.length) throw new Error('Search returned no readable result links.');
           return results.slice(0, 5);
@@ -88,14 +88,14 @@ async function searchWeb(query: string) {
         const raw = await response.text();
         if (!response.ok) throw new Error('Bing search reader returned HTTP ' + response.status + ': ' + raw.slice(0, 160));
         const results: Array<{title:string;url:string;content:string;index:number}> = [];
-        const pattern = /\\[([^\\]]{3,180})\\]\\((https?:\\/\\/[^)\\s]+)\\)/g;
+        const pattern = /\[([^\]]{3,180})\]\((https?:\/\/[^)\s]+)\)/g;
         let match: RegExpExecArray | null;
         while ((match = pattern.exec(raw)) && results.length < 5) {
-          const title = match[1].replace(/\\s+/g, ' ').trim();
+          const title = match[1].replace(/\s+/g, ' ').trim();
           const resultUrl = match[2].replace(/&amp;/g, '&');
-          if (/bing\\.com|microsoft\\.com|r\\.jina\\.ai|s\\.jina\\.ai/i.test(resultUrl)) continue;
+          if (/bing\.com|microsoft\.com|r\.jina\.ai|s\.jina\.ai/i.test(resultUrl)) continue;
           if (results.some(item => item.url === resultUrl)) continue;
-          const context = raw.slice(Math.max(0, match.index - 220), Math.min(raw.length, match.index + 900)).replace(/\\s+/g, ' ').slice(0, 1100);
+          const context = raw.slice(Math.max(0, match.index - 220), Math.min(raw.length, match.index + 900)).replace(/\s+/g, ' ').slice(0, 1100);
           results.push({ title, url: resultUrl, content: context, index: results.length + 1 });
         }
         if (!results.length) throw new Error('Search reader returned no usable external result links.');
@@ -117,7 +117,7 @@ async function searchWeb(query: string) {
         const results = (Array.isArray(body?.results) ? body.results : []).slice(0, 5).map((item: any, index: number) => ({
           title: String(item.title || 'Web result'), url: String(item.url || ''),
           content: String(item.content || '').slice(0, 1200), index: index + 1,
-        })).filter((item: any) => /^https?:\\/\\//i.test(item.url));
+        })).filter((item: any) => /^https?:\/\//i.test(item.url));
         if (!results.length) throw new Error('Tavily returned no result links.');
         return results;
       } finally { window.clearTimeout(timer); }
