@@ -147,7 +147,7 @@ export function extractSearchFeedResults(xml, limit = 5) {
       const pattern = new RegExp('<' + name + '\\b[^>]*>([\\s\\S]*?)<\\/' + name + '>', 'i');
       const match = item.match(pattern);
       if (match) return decodeHtmlText(match[1].replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/<[^>]+>/g, ' ').trim());
-      const attr = item.match(new RegExp('<' + name + '\\b[^>]*\\bhref=["\\']([^"\\']+)', 'i'));
+const attr = item.match(new RegExp(`<${name}\\b[^>]*\\bhref=[\"']([^\"']+)`, 'i'));
       return attr ? decodeHtmlText(attr[1]) : '';
     };
     const title = readTag('title');
