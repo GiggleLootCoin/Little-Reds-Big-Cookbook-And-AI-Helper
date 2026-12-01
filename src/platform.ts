@@ -1,4 +1,3 @@
-import { askRedAIBrain, isRedAIBrainReady } from './redai-brain';
 import { answerOffline } from './offline-assistant.js';
 import { extractReaderSearchResults, extractDuckDuckGoHtmlResults, extractSearchFeedResults } from './web-search-utils.js';
 
@@ -348,14 +347,6 @@ export const api = {
           workingMessages = [{ role: 'system', content: system + '\n\n' + research }, ...workingMessages];
         } catch (error: any) {
           throw new Error('I could not complete a live web search just now. ' + (error?.message || 'Please try again shortly.'));
-        }
-      }
-      if (isRedAIBrainReady() && !sources.length) {
-        try {
-          const answer = await askRedAIBrain([{ role: 'system', content: system }, ...workingMessages]);
-          return { data: { answer, mode: 'local-ai', sources } };
-        } catch (error: any) {
-          console.warn('The optional on-device model failed; trying hosted AI instead.', error);
         }
       }
       try {
