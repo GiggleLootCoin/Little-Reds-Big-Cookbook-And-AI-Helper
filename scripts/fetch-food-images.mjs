@@ -29,7 +29,7 @@ await mkdir(outputDirectory, { recursive: true });
 const failures = [];
 let completed = 0;
 async function downloadPhoto(id) {
-  const url = `https://images.unsplash.com/${id}?fit=crop&w=1200&q=82&fm=jpg`;
+  const url = `https://images.unsplash.com/${id}?fit=crop&w=2000&q=92&fm=jpg`;
   let lastError;
   for (let attempt = 1; attempt <= 3; attempt += 1) {
     try {
