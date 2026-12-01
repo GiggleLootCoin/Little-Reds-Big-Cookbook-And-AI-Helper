@@ -1,44 +1,5 @@
 import { answerOffline } from './offline-assistant';
 
-type RedAINativeBridge = { ask: (messagesJson: string, callbackId: string) => void };
-declare global {
-  interface Window {
-    RedAI?: RedAINativeBridge;
-    __redAiResolve?: (callbackId: string, answer: string, error: string | null) => void;
-    __redAiPending?: Record<string, { resolve: (answer: string) => void; reject: (error: Error) => void; timer: number }>;
-  }
-}
-
-let redAiRequestNumber = 0;
-function askNativeRedAI(messages: any[]): Promise<string> | null {
-  if (!window.RedAI?.ask) return null;
-  window.__redAiPending ||= {};
-  window.__redAiResolve ||= (callbackId, answer, error) => {
-    const pending = window.__redAiPending?.[callbackId];
-    if (!pending) return;
-    window.clearTimeout(pending.timer);
-    delete window.__redAiPending?.[callbackId];
-    if (error) pending.reject(new Error(error));
-    else pending.resolve(answer);
-  };
-  const callbackId = "redai_" + Date.now() + "_" + (++redAiRequestNumber);
-  return new Promise((resolve, reject) => {
-    const timer = window.setTimeout(() => {
-      delete window.__redAiPending?.[callbackId];
-      reject(new Error("The on-device assistant took too long to respond. Please try again."));
-    }, 120000);
-    window.__redAiPending![callbackId] = { resolve, reject, timer };
-    try {
-      window.RedAI!.ask(JSON.stringify(messages.slice(-12)), callbackId);
-    } catch (error: any) {
-      window.clearTimeout(timer);
-      delete window.__redAiPending?.[callbackId];
-      reject(new Error(error?.message || "Could not reach the on-device assistant."));
-    }
-  });
-}
-
-
 async function loadImageElement(file: File): Promise<HTMLImageElement> {
   const url = URL.createObjectURL(file);
   try {
@@ -199,8 +160,6 @@ async function generateImage(prompt: string) {
 export const api = {
   async post(path: string, payload: any): Promise<{ data: any }> {
     if (path === '/api/ask') {
-      const nativeReply = askNativeRedAI(payload?.messages || []);
-      if (nativeReply) return { data: { answer: await nativeReply } };
       try { return { data: { answer: await chat(payload?.messages || []) } }; }
       catch (primaryError: any) {
         try { return { data: { answer: await nativeChat(payload?.messages || []) } }; }
