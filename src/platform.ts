@@ -46,7 +46,7 @@ async function askHostedAI(messages: Array<{ role: string; content: string }>) {
         const response = await fetch(endpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/plain' },
-          body: JSON.stringify({ model: 'openai', messages, temperature: 0.65, max_tokens: 900, private: true }),
+          body: JSON.stringify({ model: 'openai-fast', messages, temperature: 0.65, max_tokens: 900, private: true }),
           signal: controller.signal,
         });
         const raw = await response.text();
