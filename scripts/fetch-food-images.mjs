@@ -29,7 +29,7 @@ await mkdir(outputDirectory, { recursive: true });
 const failures = [];
 let completed = 0;
 async function downloadPhoto(id) {
-  const url = `https://images.unsplash.com/${id}?fit=crop&w=2000&q=92&fm=jpg`;
+  const url = `https://images.unsplash.com/${id}?fit=crop&w=2560&q=95&fm=jpg`;
   let lastError;
   for (let attempt = 1; attempt <= 3; attempt += 1) {
     try {
@@ -39,10 +39,10 @@ async function downloadPhoto(id) {
         throw new Error(`HTTP ${response.status}; content-type ${contentType || 'missing'}`);
       }
       const bytes = Buffer.from(await response.arrayBuffer());
-      if (bytes.length < 3000) throw new Error(`Image response too small (${bytes.length} bytes)`);
+      if (bytes.length < 20000) throw new Error(`Image response too small to be a full-quality food photograph (${bytes.length} bytes)`);
       await writeFile(join(outputDirectory, `${id}.jpg`), bytes);
       completed += 1;
-      console.log(`Downloaded ${id} (${bytes.length} bytes)`);
+      console.log(`Downloaded ${id} at 2560px / quality 95 (${(bytes.length / 1024).toFixed(0)} KB)`);
       return;
     } catch (error) {
       lastError = error;
