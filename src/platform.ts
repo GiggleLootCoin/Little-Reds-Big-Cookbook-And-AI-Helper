@@ -278,7 +278,7 @@ export const api = {
       const latestUserText = [...messages].reverse().find((message: any) => message?.role === 'user')?.content;
       // Search automatically for real questions; no web-search switch is needed.
       // Skip greetings and brief acknowledgements where live sources add no value.
-      const isSmallTalk = typeof latestUserText === 'string' && /^(hi|hello|hey|good morning|good afternoon|good evening|thanks|thank you|cheers|bye|goodbye|ok|okay|got it)[!.\\s]*$/i.test(latestUserText.trim());
+      const isSmallTalk = typeof latestUserText === 'string' && /^(hi|hello|hey|good morning|good afternoon|good evening|thanks|thank you|cheers|bye|goodbye|ok|okay|got it)[!. ]*$/i.test(latestUserText.trim());
       const shouldSearchWeb = typeof latestUserText === 'string' && latestUserText.trim().length > 3 && !isSmallTalk;
       if (shouldSearchWeb) {
         const latestQuestion = [...messages].reverse().find((message: any) => message?.role === 'user')?.content;
