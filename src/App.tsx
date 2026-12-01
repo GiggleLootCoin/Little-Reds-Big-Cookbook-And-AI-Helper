@@ -925,6 +925,7 @@ function App() {
         <nav>
           {nav.map(n => (
             <button
+              key={n[0]}
               className={page === n[0] ? 'on' : ''}
               onClick={() => {
                 setPage(n[0]);
@@ -984,7 +985,7 @@ function App() {
               </div>
               <ul>
                 {active.ingredients.map((x: string) => (
-                  <li>{scaledIngredient(x, active.servings, servings)}</li>
+                  <li key={x}>{scaledIngredient(x, active.servings, servings)}</li>
                 ))}
               </ul>
               <p className="muted">
@@ -1012,8 +1013,8 @@ function App() {
             <section>
               <h2>Method</h2>
               <ol>
-                {active.steps.map((x: string) => (
-                  <li>{x}</li>
+                {active.steps.map((x: string, index: number) => (
+                  <li key={index}>{x}</li>
                 ))}
               </ol>
             </section>
@@ -1128,7 +1129,7 @@ function App() {
                 'Greece',
                 'Morocco',
               ].map(x => (
-                <option>{x}</option>
+                <option key={x} value={x}>{x}</option>
               ))}
             </select>
           </div>
@@ -1169,7 +1170,7 @@ function App() {
                 'chicken, rice, peppers',
                 'pasta, garlic, spinach',
               ].map(x => (
-                <button onClick={() => setIngredients(x)}>{x}</button>
+                <button key={x} onClick={() => setIngredients(x)}>{x}</button>
               ))}
             </div>
           </div>
@@ -1275,7 +1276,7 @@ function App() {
                 'Explain techniques step by step',
                 'Give practical cooking guidance with clear limitations',
               ].map(x => (
-                <p className="cap">✓　{x}</p>
+                <p key={x} className="cap">✓　{x}</p>
               ))}
               <label>
                 <input
@@ -1311,7 +1312,7 @@ function App() {
                   'Scale a recipe to 6 people',
                   'How many grams are in 2 cups of flour?',
                 ].map(x => (
-                  <button onClick={() => ask(x)}>{x}</button>
+                  <button key={x} onClick={() => ask(x)}>{x}</button>
                 ))}
               </div>
               <form
