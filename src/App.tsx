@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { api, image as imageTools } from './platform';
-import { scaledIngredient, findIngredientMatches, getRecipeAllergens } from './recipe-utils.js';
+import { scaledIngredient, findIngredientMatches, getRecipeAllergens, getRecipeSwaps } from './recipe-utils.js';
 import { SUPPORTED_LANGUAGES, getInitialLanguage, getLanguageName, detectLanguageFromText } from './language-utils.js';
 import {
   ChefHat,
@@ -982,7 +982,7 @@ function App() {
     const allergenNote = allergens.length
       ? 'Listed ingredients indicate: ' + allergens.join(', ') + '.'
       : 'No common allergens identified in the listed ingredients.';
-    const content = [active.name, active.region + ' · ' + active.time + ' minutes', active.intro, '', 'CHEF’S NOTE', active.chefTip || '', '', 'ALLERGEN CHECK', allergenNote, 'Always check product labels and cross-contamination warnings; prepared ingredients may contain additional allergens.', '', 'INGREDIENTS · ' + servings + ' SERVINGS', ...active.ingredients.map((x: string) => '• ' + scaledIngredient(x, active.servings, servings)), '', 'METHOD', ...active.steps.map((x: string, i: number) => (i+1) + '. ' + x)].join('\n');
+    const content = [active.name, active.region + ' · ' + active.time + ' minutes', active.intro, '', 'CHEF’S NOTE', active.chefTip || '', '', 'ALLERGEN CHECK', allergenNote, 'Always check product labels and cross-contamination warnings; prepared ingredients may contain additional allergens.', '', 'SMART SWAPS', ...getRecipeSwaps(active.id), '', 'INGREDIENTS · ' + servings + ' SERVINGS', ...active.ingredients.map((x: string) => '• ' + scaledIngredient(x, active.servings, servings)), '', 'METHOD', ...active.steps.map((x: string, i: number) => (i+1) + '. ' + x)].join('\n');
     downloadTextFile(safeFileName(active.name) + '.txt', content);
   }
   function downloadConversation() {
@@ -1155,6 +1155,7 @@ function App() {
             <span>{getRecipeAllergens(active).length ? 'Listed ingredients indicate: ' + getRecipeAllergens(active).join(', ') + '.' : 'No common allergens identified in the listed ingredients.'} Always check product labels and cross-contamination warnings. Stocks, sauces and prepared ingredients may contain additional allergens.</span>
           </aside>
           {active.chefTip && <aside className="chef-note"><b>CHEF’S NOTE</b><span>{active.chefTip}</span></aside>}
+          {getRecipeSwaps(active.id).length > 0 && <aside className="chef-note"><b>SMART SWAPS</b><span>{getRecipeSwaps(active.id).join(' · ')}</span></aside>}
           <div className="columns">
             <section>
               <div className="row">
@@ -1294,6 +1295,7 @@ function App() {
               <img className="book-recipe-image" src={recipe.image} alt={recipe.name} decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/>
               <p className="book-recipe-allergens"><b>ALLERGEN CHECK</b> {getRecipeAllergens(recipe).length ? 'Listed ingredients indicate: ' + getRecipeAllergens(recipe).join(', ') + '.' : 'No common allergens identified in the listed ingredients.'} Always check product labels and cross-contamination warnings.</p>
               {recipe.chefTip && <p className="book-recipe-chef-tip"><b>CHEF’S NOTE</b> {recipe.chefTip}</p>}
+              {getRecipeSwaps(recipe.id).length > 0 && <p className="book-recipe-chef-tip"><b>SMART SWAPS</b> {getRecipeSwaps(recipe.id).join(' · ')}</p>}
               <div className="book-recipe-columns">
                 <section><h3>Ingredients</h3><ul>{recipe.ingredients.map((item:string,i:number)=><li key={i}>{item}</li>)}</ul></section>
                 <section><h3>Method</h3><ol>{recipe.steps.map((step:string,i:number)=><li key={i}>{step}</li>)}</ol></section>
