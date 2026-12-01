@@ -35,7 +35,7 @@ test('ignores malformed links and duplicate results', () => {
 
 test('unwraps Bing tracking redirect URLs', () => {
   const target = 'https://example.org/article';
-  const encoded = 'a1' + btoa(target).replace(/\\+/g, '-').replace(/\\//g, '_').replace(/=+$/g, '');
+  const encoded = 'a1' + btoa(target).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
   const redirect = 'https://www.bing.com/ck/a?u=' + encoded;
   assert.equal(unwrapSearchResultUrl(redirect), target);
 });
