@@ -1236,14 +1236,14 @@ function App() {
           <small>YOUR COOKING SIDEKICK</small>
           <h1>{tr('Ask Red’s Kitchen Companion.', 'Pregúntale a la IA de cocina de Red.')}</h1>
           <p>
-            General AI chat, cooking calculations, ingredient ideas, photo understanding and image creation.
+            Local AI chat, cooking calculations, ingredient ideas and practical kitchen guidance. No external AI service.
           </p>
           <section className="image-studio">
             <div className="image-studio-heading">
               <div>
                 <small>IMAGE CREATION</small>
                 <h2>Create an image from your words.</h2>
-                <p>Requests are sent to volunteer-powered AI workers. Free anonymous requests can queue or be temporarily unavailable.</p>
+                <p>This local text model does not generate images. Image creation is unavailable without an image-generation service.</p>
               </div>
               <ImagePlus size={30} />
             </div>
@@ -1260,14 +1260,14 @@ function App() {
           <section className="camera-studio">
             <div className="camera-studio-heading">
               <div><small>PHOTO UNDERSTANDING</small><h2>Ask about a photo.</h2>
-                <p>Choose a picture and ask the companion to describe it or help you understand what is shown. Photo interpretation depends on an available vision worker. Never rely on an AI image check for food safety or allergens.</p></div>
+                <p>Choose a picture and ask the companion to describe it or help you understand what is shown. The installed local model is text-only and cannot interpret photographs.</p></div>
               <Camera size={30}/>
             </div>
             <label className="camera-pick"><Camera size={18}/> TAKE A PHOTO OR CHOOSE FROM GALLERY<input type="file" accept="image/*" capture="environment" onChange={chooseCameraPhoto}/></label>
             {cameraPreview && <div className="camera-preview"><img src={cameraPreview} alt="Selected photo"/><button type="button" className="camera-remove" onClick={clearCameraPhoto} aria-label="Remove photo"><X size={18}/></button></div>}
             <textarea className="camera-question" value={cameraQuestion} onChange={e=>setCameraQuestion(e.target.value)} placeholder="What would you like to know about this photo?"/>
             <button className="redbtn" type="button" disabled={!cameraFile || cameraBusy} onClick={analyseCameraPhoto}><Eye size={17}/>{cameraBusy ? 'ANALYSING…' : 'ANALYSE PHOTO'}</button>
-            <p className="camera-note">Your selected photo is sent to the community AI service for analysis. Do not upload private or sensitive images. AI can misidentify objects and ingredients.</p>
+            <p className="camera-note">Photo analysis is disabled because this local model has no vision capability. Your selected photo stays on this device.</p>
           </section>
           <div className="web-search-control">
             <label>
@@ -1282,10 +1282,10 @@ function App() {
                 <Sparkles />
               </div>
               <h3>Red’s Kitchen Companion</h3>
-              <p>{redAiReady ? 'RedAI local brain · running on this device' : 'Community-powered AI · free anonymous access'}</p>
+              <p>{redAiReady ? 'RedAI local brain · running on this device' : 'Local AI · no API or community service'}</p>
               <div className="handsfree-control">
                 <button type="button" className="redbtn" onClick={activateRedAIBrain} disabled={redAiReady || redAiLoading}>{redAiReady ? 'REDAI BRAIN READY' : redAiLoading ? `LOADING REDAI ${redAiProgress}%` : 'LOAD REDAI BRAIN'}</button>
-                <small>{redAiReady ? 'Your existing RedAI GGUF is connected. Chat now runs locally on this device.' : redAiLoading ? 'Downloading and preparing the 429 MB model. Keep this page open and use Wi-Fi.' : 'Optional one-time download: about 429 MB. The model is loaded only when you tap this button.'}</small>
+                <small>{redAiReady ? 'Your existing RedAI GGUF is connected. Chat now runs locally on this device.' : redAiLoading ? 'Downloading and preparing the 429 MB model. Keep this page open and use Wi-Fi.' : 'One-time download: about 429 MB. After loading, chat runs locally and works offline.'}</small>
                 {redAiError && <small role="alert">{redAiError}</small>}
               </div>
               <h4>Things I can help with</h4>
