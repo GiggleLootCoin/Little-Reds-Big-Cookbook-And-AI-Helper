@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { api, image as imageTools } from './platform';
+import { api, image as imageTools, isRedAIBrainReady, loadRedAIBrain, askRedAIBrain } from './platform';
 import { scaledIngredient } from './recipe-utils';
 import {
   ChefHat,
@@ -628,6 +628,10 @@ function App() {
     [handsFree, setHandsFree] = useState(false),
     [listening, setListening] = useState(false),
     [webSearch, setWebSearch] = useState(false),
+    [redAiReady, setRedAiReady] = useState(() => isRedAIBrainReady()),
+    [redAiLoading, setRedAiLoading] = useState(false),
+    [redAiProgress, setRedAiProgress] = useState(0),
+    [redAiError, setRedAiError] = useState(''),
     [imagePrompt, setImagePrompt] = useState(''),
     [generatedImage, setGeneratedImage] = useState(''),
     [imageBusy, setImageBusy] = useState(false),
@@ -736,6 +740,16 @@ function App() {
       .filter(r => r.matched.length)
       .sort((a, b) => b.matched.length - a.matched.length);
   }, [ingredients]);
+  async function activateRedAIBrain() {
+    if (redAiLoading || redAiReady) return;
+    setRedAiLoading(true); setRedAiError(''); setRedAiProgress(0);
+    try {
+      await loadRedAIBrain(percent => setRedAiProgress(percent));
+      setRedAiReady(true);
+    } catch (error: any) {
+      setRedAiError(error?.message || 'Could not load the RedAI brain.');
+    } finally { setRedAiLoading(false); }
+  }
   async function ask(text = input) {
     if (!text.trim() || busy) return;
     if (webSearch) window.open('https://www.google.com/search?q=' + encodeURIComponent(text.trim()), '_blank', 'noopener,noreferrer');
@@ -768,7 +782,9 @@ function App() {
       }
       const languageInstruction = language === 'auto' ? 'Detecta el idioma del mensaje más reciente del usuario y responde en ese mismo idioma, de forma natural y clara. No limites la conversación al inglés o al español: admite cualquier idioma que puedas comprender. Si el usuario cambia de idioma, síguelo automáticamente. Si no puedes identificar el idioma con confianza, pregunta brevemente cuál prefiere.' : es ? 'Responde siempre en español claro y natural. Mantén nombres propios y unidades correctamente. Si el usuario pide otro idioma, cambia a ese idioma.' : 'Reply in clear, natural English. If the user asks for another language, switch to that language.';
       const bilingualMessages = [{ role: 'system', content: languageInstruction }, ...msgs.slice(-12)];
-      const r = await api.post('/api/ask', { messages: bilingualMessages, webSearch: false, language });
+      const r = redAiReady
+        ? { data: { answer: await askRedAIBrain([{ role: 'system', content: 'You are Red’s Kitchen Companion, a thoughtful, caring, practical general-purpose assistant created for LittleRedBigSmile. Help with cooking, ingredients, measurements, conversions, recipe scaling, directions and everyday questions. Show calculations clearly, use metric units by default, ask when important details are missing, distinguish verified facts from uncertainty, and never invent web searches or claim live information. For food safety and allergies, be cautious and recommend authoritative checks.' }, ...bilingualMessages] as any) } }
+        : await api.post('/api/ask', { messages: bilingualMessages, webSearch: false, language });
       const answer =
         r.data?.answer ||
         'I could not get a response just now. Please try again.';
@@ -1266,7 +1282,12 @@ function App() {
                 <Sparkles />
               </div>
               <h3>Red’s Kitchen Companion</h3>
-              <p>Community-powered AI · free anonymous access</p>
+              <p>{redAiReady ? 'RedAI local brain · running on this device' : 'Community-powered AI · free anonymous access'}</p>
+              <div className="handsfree-control">
+                <button type="button" className="redbtn" onClick={activateRedAIBrain} disabled={redAiReady || redAiLoading}>{redAiReady ? 'REDAI BRAIN READY' : redAiLoading ? `LOADING REDAI ${redAiProgress}%` : 'LOAD REDAI BRAIN'}</button>
+                <small>{redAiReady ? 'Your existing RedAI GGUF is connected. Chat now runs locally on this device.' : redAiLoading ? 'Downloading and preparing the 429 MB model. Keep this page open and use Wi-Fi.' : 'Optional one-time download: about 429 MB. The model is loaded only when you tap this button.'}</small>
+                {redAiError && <small role="alert">{redAiError}</small>}
+              </div>
               <h4>Things I can help with</h4>
               {[
                 'Find dishes from your ingredients',
