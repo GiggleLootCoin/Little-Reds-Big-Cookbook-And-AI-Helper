@@ -577,7 +577,7 @@ const recipeData = [
     region: 'Italy',
     time: 85,
     servings: 6,
-    image: appImage('images/food/photo-1551183053-bf91a1d81141.jpg'),
+    image: appImage('images/food/photo-1760390952710-b0e010ec4e50.jpg'),
     intro: 'Layers of slow-simmered beef ragù, creamy white sauce and pasta.',
     ingredients: ['500 g beef mince', '1 onion', '1 carrot', '2 garlic cloves', '700 g passata', '2 tbsp tomato purée', '9–12 lasagne sheets', '50 g butter', '50 g flour', '600 ml milk', '100 g grated cheese'],
     steps: ['Fry onion and carrot until softened. Add beef and brown thoroughly.', 'Stir in garlic, tomato purée and passata. Simmer for 25–30 minutes until rich and thick.', 'For the white sauce, melt butter, stir in flour and cook for one minute. Gradually whisk in milk until smooth and thickened.', 'Layer ragù, pasta sheets and white sauce in a baking dish. Finish with white sauce and grated cheese.', 'Bake at 190°C conventional / 170°C fan for 35–40 minutes until bubbling and golden. Rest for 10 minutes before slicing.'],
