@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { extractReaderSearchResults, unwrapSearchResultUrl } from '../src/web-search-utils.js';
+import { extractReaderSearchResults, extractDuckDuckGoHtmlResults, unwrapSearchResultUrl } from '../src/web-search-utils.js';
 
 test('extracts real external result links from Reader markdown', () => {
   const results = extractReaderSearchResults(
@@ -38,4 +38,19 @@ test('unwraps Bing tracking redirect URLs', () => {
   const encoded = 'a1' + btoa(target).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
   const redirect = 'https://www.bing.com/ck/a?u=' + encoded;
   assert.equal(unwrapSearchResultUrl(redirect), target);
+});
+
+
+test('extracts real DuckDuckGo HTML search cards and snippets', () => {
+  const html = '<div class="result results_links"><h2><a class="result__a" rel="nofollow" href="https://duckduckgo.com/l/?uddg=https%3A%2F%2Fexample.org%2Fstory">Example headline</a></h2><a class="result__snippet">A useful live search excerpt.</a></div>';
+  const results = extractDuckDuckGoHtmlResults(html, 5);
+  assert.equal(results.length, 1);
+  assert.equal(results[0].title, 'Example headline');
+  assert.equal(results[0].url, 'https://example.org/story');
+  assert.match(results[0].content, /useful live search excerpt/);
+});
+
+test('ignores DuckDuckGo internal and malformed HTML result links', () => {
+  const html = '<a class="result__a" href="https://duckduckgo.com/about">About DuckDuckGo</a><a class="result__a" href="javascript:alert(1)">Bad result</a>';
+  assert.equal(extractDuckDuckGoHtmlResults(html).length, 0);
 });
