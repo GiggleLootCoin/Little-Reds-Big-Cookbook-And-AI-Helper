@@ -93,8 +93,9 @@ const recipeData = [
       '1 tsp baking powder',
       '200 ml sparkling water',
       '1 kg potatoes',
-      'Oil',
-      'Lemon',
+      '2 tbsp neutral oil for the chips',
+      'Neutral oil for deep-frying (enough to safely fill the fryer or pan to the manufacturer’s limit)',
+      '1 lemon, cut into wedges',
     ],
     steps: [
       'Cut potatoes into chunky chips, rinse and dry.',
@@ -146,10 +147,11 @@ const recipeData = [
       '150 g pancetta',
       '3 eggs',
       '75 g Parmesan',
-      'Black pepper',
+      'Black pepper, to taste',
+      'Salt, for the pasta water',
     ],
     steps: [
-      'Cook spaghetti until al dente.',
+      'Bring a large pan of salted water to the boil. Cook the spaghetti until just al dente, following the packet timing.',
       'Fry the pancetta over medium heat for 5–7 minutes until golden and crisp. Remove the pan from the heat.',
       'Whisk the eggs with finely grated Parmesan and plenty of black pepper until combined.',
       'Reserve at least 150 ml pasta water. Drain the spaghetti and add it to the pancetta pan off the heat. Toss, then add the egg mixture while stirring continuously. Add pasta water a splash at a time until glossy and creamy; do not return to direct heat or the eggs may scramble.',
@@ -172,8 +174,10 @@ const recipeData = [
       '1 tbsp ginger',
       '1 tsp turmeric',
       '1 tsp cumin',
-      '750 ml stock',
+      '750 ml vegetable stock or water',
       '200 g chopped tomatoes',
+      '1 tbsp neutral oil',
+      'Salt and black pepper, to taste',
     ],
     steps: [
       'Rinse the lentils in a sieve until the water runs mostly clear. Finely chop the onion and cook in 1 tbsp oil over medium heat for 5–7 minutes until soft.'
@@ -198,8 +202,12 @@ const recipeData = [
       '1 onion',
       '2 garlic cloves',
       '1 tbsp curry paste',
+      '1 tbsp neutral oil',
       '400 ml coconut milk',
       '200 g chopped tomatoes',
+      '1 tbsp neutral oil',
+      'Salt and black pepper, to taste',
+      'Fresh coriander and lemon juice, optional to finish',
     ],
     steps: [
       'Heat 1 tbsp oil in a saucepan. Finely chop the onion and cook for 5–6 minutes until soft. Add the garlic and cook for 30 seconds.'
@@ -225,7 +233,7 @@ const recipeData = [
       '100 g peas',
       '2 spring onions',
       '1 tbsp soy sauce',
-      'Sesame oil',
+      '1 tsp sesame oil',
     ],
     steps: [
       'Heat 1 tsp neutral oil in a wok over medium-high heat. Beat the eggs, pour them in and scramble until just set. Transfer to a plate.'
@@ -251,9 +259,11 @@ const recipeData = [
       '1 red pepper',
       '1 onion',
       '2 garlic cloves',
-      '1 tsp thyme',
-      '500 ml stock',
-      'Tomato purée',
+      '1 tsp dried thyme',
+      '500 ml chicken or vegetable stock',
+      '2 tbsp tomato purée',
+      '1 tbsp cooking oil',
+      'Salt and black pepper, to taste',
     ],
     steps: [
       'Blend the tomatoes and red pepper until smooth. Heat 1 tbsp oil in a wide, heavy-based pan and cook the chopped onion for 5 minutes. Add the garlic and cook for 30 seconds.'
@@ -280,7 +290,8 @@ const recipeData = [
       '250 ml water',
       '2 spring onions',
       '2 garlic cloves',
-      'Thyme',
+      '1 tsp dried thyme',
+      'Salt and black pepper, to taste',
     ],
     steps: [
       'Rinse rice. Add rice, beans, coconut milk, water and seasoning to a pan.',
@@ -511,9 +522,11 @@ const recipeData = [
       '1 courgette',
       '400 g tomatoes',
       '300 ml stock',
-      'Cumin',
-      'Cinnamon',
-      'Dried apricots',
+      '1 tsp ground cumin',
+      '½ tsp ground cinnamon',
+      '80 g dried apricots',
+      '1 tbsp olive oil',
+      'Salt and black pepper, to taste',
     ],
     steps: [
       'Fry onion with cumin and cinnamon.',
