@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { extractReaderSearchResults, extractDuckDuckGoHtmlResults, unwrapSearchResultUrl } from '../src/web-search-utils.js';
+import { extractReaderSearchResults, extractDuckDuckGoHtmlResults, extractSearchFeedResults, unwrapSearchResultUrl } from '../src/web-search-utils.js';
 
 test('extracts real external result links from Reader markdown', () => {
   const results = extractReaderSearchResults(
@@ -53,4 +53,14 @@ test('extracts real DuckDuckGo HTML search cards and snippets', () => {
 test('ignores DuckDuckGo internal and malformed HTML result links', () => {
   const html = '<a class="result__a" href="https://duckduckgo.com/about">About DuckDuckGo</a><a class="result__a" href="javascript:alert(1)">Bad result</a>';
   assert.equal(extractDuckDuckGoHtmlResults(html).length, 0);
+});
+
+
+test('extracts external results from a Bing RSS feed', () => {
+  const xml = '<?xml version="1.0"?><rss><channel><item><title>Current report</title><link>https://example.org/report</link><description><![CDATA[Fresh search excerpt with details.]]></description></item></channel></rss>';
+  const results = extractSearchFeedResults(xml, 5);
+  assert.equal(results.length, 1);
+  assert.equal(results[0].title, 'Current report');
+  assert.equal(results[0].url, 'https://example.org/report');
+  assert.match(results[0].content, /Fresh search excerpt/);
 });
