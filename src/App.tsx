@@ -479,8 +479,7 @@ const data = [
     region: 'Morocco',
     time: 40,
     servings: 4,
-    image:
-      'https://images.unsplash.com/photo-1547592180-85f173990554?w=1800&q=92&fit=crop&auto=format',
+    image: 'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=1800&q=92&fit=crop&auto=format',
     intro: 'A gently spiced chickpea and vegetable stew with apricots.',
     ingredients: [
       '2 tins chickpeas',
