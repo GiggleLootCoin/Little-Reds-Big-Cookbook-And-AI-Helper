@@ -7,7 +7,7 @@ A responsive, installable ingredient-led cookbook with Red’s AI companion.
 ## Included
 - Browse recipes by dish, region and ingredient.
 - Find dishes using the full ingredient lists, with whole-word matching, regional synonyms and common alternatives such as aubergine/eggplant, courgette/zucchini, coriander/cilantro, spring/green onions, chickpeas/garbanzo beans and mince/ground beef; no day-by-day meal plan.
-- Each recipe includes a practical chef’s note and a cautious allergen check based on its listed ingredients. Always verify product labels and cross-contamination warnings.
+- Every recipe includes a practical chef’s note, two useful budget/substitution suggestions and a cautious screen for all 14 UK-regulated allergen groups when named in the ingredient list. Dried apricots are flagged for a possible sulphite label check. This is not a guarantee: always verify compound-product labels and cross-contamination warnings.
 - Scale ingredient quantities, convert kitchen measurements and follow practical instructions.
 - Chat with the built-in hosted AI companion; no separate model download, API key, Google account or paid subscription is required.
 - Search the live web for current questions, retrieve real search-result excerpts from multiple independent providers, and show clickable source links. A supplied webpage URL can be opened directly.
