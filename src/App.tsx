@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { api, image as imageTools, isRedAIBrainReady, loadRedAIBrain } from './platform';
+import { api, image as imageTools } from './platform';
 import { scaledIngredient } from './recipe-utils';
 import {
   ChefHat,
@@ -628,10 +628,6 @@ function App() {
     [handsFree, setHandsFree] = useState(false),
     [listening, setListening] = useState(false),
     [webSearch, setWebSearch] = useState(false),
-    [redAiReady, setRedAiReady] = useState(() => isRedAIBrainReady()),
-    [redAiLoading, setRedAiLoading] = useState(false),
-    [redAiProgress, setRedAiProgress] = useState(0),
-    [redAiError, setRedAiError] = useState(''),
     [imagePrompt, setImagePrompt] = useState(''),
     [generatedImage, setGeneratedImage] = useState(''),
     [imageBusy, setImageBusy] = useState(false),
@@ -740,16 +736,6 @@ function App() {
       .filter(r => r.matched.length)
       .sort((a, b) => b.matched.length - a.matched.length);
   }, [ingredients]);
-  async function activateRedAIBrain() {
-    if (redAiLoading || redAiReady) return;
-    setRedAiLoading(true); setRedAiError(''); setRedAiProgress(0);
-    try {
-      await loadRedAIBrain(percent => setRedAiProgress(percent));
-      setRedAiReady(true);
-    } catch (error: any) {
-      setRedAiError(error?.message || 'Could not load the RedAI brain.');
-    } finally { setRedAiLoading(false); }
-  }
   async function ask(text = input) {
     if (!text.trim() || busy) return;
     const msgs = [...chat, { role: 'user', content: text }];
@@ -784,7 +770,6 @@ function App() {
       const languageInstruction = language === 'auto' ? 'Detect the language of the latest user message and reply naturally in that same language. Follow language changes.' : es ? 'Responde siempre en español claro y natural, salvo que el usuario pida otro idioma.' : 'Reply in clear, natural English unless the user asks for another language.';
       const companionRules = 'You are Red’s Kitchen Companion, a capable, thoughtful general-purpose assistant created for LittleRedBigSmile. Answer the exact question first, clearly and naturally. Help with cooking, ingredient ideas, quantities, unit conversions, recipe scaling, practical instructions, directions and everyday questions. Show calculations step by step when useful; use metric units by default and state assumptions. If asked whether you are working, say you are available and answer the specific capabilities accurately. Image creation is available through the Create Image feature; do not start image generation just because the user asks whether you can generate images. When live web search is enabled, real search results and available page text are retrieved and supplied to you; cite only the supplied source URLs. If search fails, say so clearly. Never output interface labels, download instructions, random numbers, rate limits or irrelevant fragments as an answer. Never claim a search, image or action succeeded unless it actually did. Be honest about limitations and ask one concise question only when needed. For food safety and allergies, be cautious and recommend authoritative checks.';
       const bilingualMessages = [{ role: 'system', content: languageInstruction + ' ' + companionRules }, ...msgs.slice(-12)];
-      // Prefer the stronger online assistant for normal conversation. The local GGUF is retained as a fallback.
       const r = await api.post('/api/ask', { messages: bilingualMessages, webSearch, language });
       const answer =
         r.data?.answer ||
@@ -1283,12 +1268,7 @@ function App() {
                 <Sparkles />
               </div>
               <h3>Red’s Kitchen Companion</h3>
-              <p>{redAiReady ? 'RedAI local brain · running on this device' : 'Online AI first · local fallback when loaded'}</p>
-              <div className="handsfree-control">
-                <button type="button" className="redbtn" onClick={activateRedAIBrain} disabled={redAiReady || redAiLoading}>{redAiReady ? 'REDAI BRAIN READY' : redAiLoading ? `LOADING REDAI ${redAiProgress}%` : 'LOAD REDAI BRAIN'}</button>
-                <small>{redAiReady ? 'Your existing RedAI GGUF is connected. The local model is available as a fallback when online AI is unavailable.' : redAiLoading ? 'Downloading and preparing the 429 MB model. Keep this page open and use Wi-Fi.' : 'Optional one-time download: about 429 MB. The model is loaded only when you tap this button.'}</small>
-                {redAiError && <small role="alert">{redAiError}</small>}
-              </div>
+              <p>Online community AI with an offline cooking fallback. No model download required.</p>
               <h4>Things I can help with</h4>
               {[
                 'Find dishes from your ingredients',
