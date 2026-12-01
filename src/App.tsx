@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { api, image as imageTools } from './platform';
-import { loadRedAIBrain, isRedAIBrainReady } from './redai-brain';
 import { scaledIngredient } from './recipe-utils.js';
 import {
   ChefHat,
@@ -690,7 +689,6 @@ function App() {
   const [heroIndex, setHeroIndex] = useState(0);
 
   const [page, setPage] = useState('home'),
-    [installPrompt, setInstallPrompt] = useState<any>(null),
     [gallery, setGallery] = useState<GalleryImage[]>([]),
     [galleryReady, setGalleryReady] = useState(false),
     [query, setQuery] = useState(''),
@@ -702,9 +700,6 @@ function App() {
     [input, setInput] = useState(''),
     [dockInput, setDockInput] = useState(''),
     [busy, setBusy] = useState(false),
-    [brainProgress, setBrainProgress] = useState(0),
-    [brainBusy, setBrainBusy] = useState(false),
-    [brainStatus, setBrainStatus] = useState(() => isRedAIBrainReady() ? 'Ready on this device' : 'Not downloaded yet'),
     [voice, setVoice] = useState(true),
     [listening, setListening] = useState(false),
     [handsFree, setHandsFree] = useState(false),
@@ -736,26 +731,6 @@ function App() {
   useEffect(() => {
     readGalleryImages().then(setGallery).catch(() => setGallery([])).finally(() => setGalleryReady(true));
   }, []);
-  useEffect(() => {
-    const capture = (event: Event) => { event.preventDefault(); setInstallPrompt(event); };
-    const installed = () => setInstallPrompt(null);
-    window.addEventListener('beforeinstallprompt', capture);
-    window.addEventListener('appinstalled', installed);
-    return () => { window.removeEventListener('beforeinstallprompt', capture); window.removeEventListener('appinstalled', installed); };
-  }, []);
-  async function installApp() {
-    if (!installPrompt) {
-      alert('To add the cookbook to your home screen, open your browser menu and choose “Install app” or “Add to Home screen”.');
-      return;
-    }
-    try {
-      await installPrompt.prompt();
-      const choice = await installPrompt.userChoice;
-      if (choice?.outcome === 'accepted') setInstallPrompt(null);
-    } catch {
-      alert('Your browser did not open the install prompt. Use its menu and choose “Install app” or “Add to Home screen”.');
-    }
-  }
   useEffect(() => { try { localStorage.setItem('little-red-cookbook-saved-v1', JSON.stringify(saved)); } catch {} }, [saved]);
   useEffect(() => { try { localStorage.setItem('little-red-cookbook-chat-v1', JSON.stringify(chat.slice(-100))); } catch {} }, [chat]);
   useEffect(() => {
@@ -805,16 +780,6 @@ function App() {
       .filter(r => r.matched.length)
       .sort((a, b) => b.matched.length - a.matched.length);
   }, [ingredients]);
-  async function loadBrain() {
-    if (brainBusy || isRedAIBrainReady()) return;
-    setBrainBusy(true); setBrainProgress(0); setBrainStatus('Preparing local AI…');
-    try {
-      await loadRedAIBrain(setBrainProgress);
-      setBrainStatus('Ready on this device');
-    } catch (error: any) {
-      setBrainStatus(error?.message || 'The local AI could not load on this device.');
-    } finally { setBrainBusy(false); }
-  }
   async function ask(text = input) {
     if (!text.trim() || askLockRef.current) return;
     askLockRef.current = true;
@@ -1026,9 +991,6 @@ function App() {
             </button>
           ))}
         </nav>
-        <button className="install" onClick={installApp}>
-          <Download size={15} /> {installPrompt ? 'INSTALL APP' : 'ADD TO HOME'}
-        </button>
       </header>
       <div className="always-ai" role="region" aria-label="Quick access to Red’s AI Companion">
         <div className="always-ai-label"><Sparkles size={17}/><span><b>RED’S AI COMPANION</b><small>Recipes · live web research · AI image creation · everyday help</small></span></div>
@@ -1331,7 +1293,7 @@ function App() {
           <small>YOUR COOKING SIDEKICK</small>
           <h1>Ask Red’s Kitchen AI.</h1>
           <p>
-            Cooking help, recipe scaling, measurement conversions and practical everyday questions. Online chat automatically tries free AI providers; availability and limits can change, and some providers may log prompts. Avoid sharing private or sensitive information. Download the optional local AI brain for ordinary offline chat. Live web research, image creation and photo analysis use separate online services.
+            Your built-in AI companion is ready whenever you open the cookbook. Ask questions naturally—no separate RedAI download, model installation or setup is required. Online AI, web research, image creation and photo analysis depend on the availability and limits of free services. Avoid sharing private or sensitive information.
           </p>
           <div className="chatlayout">
             <aside>
@@ -1339,15 +1301,14 @@ function App() {
                 <Sparkles />
               </div>
               <h3>Red’s Kitchen Companion</h3>
-              <p>{isRedAIBrainReady() ? 'On-device AI · metric-first' : 'Hosted AI · metric-first'}</p>
-              <div className="local-ai-panel"><b>RED’S LOCAL AI BRAIN</b><span>{brainStatus}</span>{brainBusy && <div className="local-ai-progress"><i style={{width: brainProgress + '%'}}/></div>}<button className="redbtn" type="button" onClick={loadBrain} disabled={brainBusy || isRedAIBrainReady()}>{brainBusy ? 'DOWNLOADING ' + brainProgress + '%' : isRedAIBrainReady() ? 'LOCAL AI READY' : 'DOWNLOAD LOCAL AI BRAIN · ~429 MB'}</button><small>Downloads once on Wi-Fi and runs on this device. Speed depends on your phone. Keep at least 600 MB free.</small></div>
+              <p>Built-in AI companion · metric-first</p>
               <h4>Things I can help with</h4>
               {[
                 'Find dishes from the ingredients you already have',
                 'Scale recipes, calculate quantities and convert measurements',
                 'Use the built-in ingredient finder and practical offline kitchen tools',
                 'Keep saved recipes and chat history privately on this device',
-                'When the local AI brain is loaded, ordinary chat can run on-device; web search, image creation and photo analysis remain online',
+                'Ask naturally for web research, recipes, calculations, image ideas and everyday help—no separate AI installation is required',
                 'Speak hands-free and read answers aloud',
                 'Choose from the voices available on your device',
                 'Chat in English and a growing range of other languages',
