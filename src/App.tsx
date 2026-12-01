@@ -702,6 +702,7 @@ function App() {
     [input, setInput] = useState(''),
     [dockInput, setDockInput] = useState(''),
     [busy, setBusy] = useState(false),
+    [webSearchMode, setWebSearchMode] = useState(false),
     [brainProgress, setBrainProgress] = useState(0),
     [brainBusy, setBrainBusy] = useState(false),
     [brainStatus, setBrainStatus] = useState(() => isRedAIBrainReady() ? 'Ready on this device' : 'Not downloaded yet'),
@@ -818,9 +819,11 @@ function App() {
   async function ask(text = input) {
     if (!text.trim() || askLockRef.current) return;
     askLockRef.current = true;
-    const msgs = [...chat, { role: 'user', content: text }];
+    const finalText = webSearchMode ? 'Search the web for: ' + text.trim() : text.trim();
+    const msgs = [...chat, { role: 'user', content: finalText }];
     setChat(msgs);
     setInput('');
+    setWebSearchMode(false);
     setBusy(true);
     try {
       const imageAction = /\b(generate|create|draw|make|render|design|produce|paint|illustrate)\b/i.test(text);
@@ -1408,6 +1411,10 @@ function App() {
                   <button onClick={() => ask(x)}>{x}</button>
                 ))}
               </div>
+              <label className="web-search-toggle" style={{display:'flex',alignItems:'center',gap:9,margin:'14px 0',padding:'11px 13px',border:'1px solid #59313b',borderRadius:9,background:'#171315',fontSize:13}}>
+                <input type="checkbox" checked={webSearchMode} onChange={e=>setWebSearchMode(e.target.checked)} style={{accentColor:'#e34c43',width:18,height:18}}/>
+                <span><b>SEARCH THE WEB</b><small style={{display:'block',opacity:.75,marginTop:3}}>Use live online sources for this question.</small></span>
+              </label>
               <section className="photo-question" aria-label="Ask about a photo" style={{margin:'16px 0',padding:16,border:'1px solid #59313b',borderRadius:14,background:'#171315',display:'grid',gap:12}}>
                 <div style={{display:'flex',alignItems:'center',gap:9,fontWeight:800}}><Camera size={18}/> ASK ABOUT A PHOTO</div>
                 <p style={{margin:0,fontSize:13,opacity:.8}}>Choose a photo from your phone or take a new one. Ask me to identify ingredients, read a label, or explain what is shown.</p>
