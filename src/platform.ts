@@ -320,21 +320,42 @@ export const api = {
           const generated = await fetch('https://vexa-ai.pages.dev/image', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ prompt, model: 'hd', preference: 'quality' }),
+            body: JSON.stringify({ prompt, model: 'flux' }),
             signal: controller.signal,
           });
           const result = await generated.json().catch(() => ({}));
           if (!generated.ok || result?.success !== true || typeof result?.proxy_url !== 'string') {
-            throw new Error(result?.error || 'Vexa image generation returned HTTP ' + generated.status + '.');
+            throw new Error(result?.error || 'Vexa Flux image generation returned HTTP ' + generated.status + '.');
           }
           const imageResponse = await fetch(result.proxy_url, { signal: controller.signal, cache: 'no-store' });
           if (!imageResponse.ok) throw new Error('Vexa image download returned HTTP ' + imageResponse.status + '.');
           const blob = await imageResponse.blob();
           if (!blob.type.startsWith('image/')) throw new Error('Vexa did not return a valid image file.');
-          return { data: { imageUrl: await blobToDataUrl(blob), mimeType: blob.type, mode: 'vexa-image' } };
+          return { data: { imageUrl: await blobToDataUrl(blob), mimeType: blob.type, mode: 'vexa-flux-image' } };
         } catch (error: any) {
           if (controller.signal.aborted) throw error;
           failures.push(error?.message || 'Vexa image generation was unavailable.');
+        }
+
+        try {
+          const generated = await fetch('https://vexa-ai.pages.dev/image', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ prompt, model: 'hd', preference: 'quality' }),
+            signal: controller.signal,
+          });
+          const result = await generated.json().catch(() => ({}));
+          if (!generated.ok || result?.success !== true || typeof result?.proxy_url !== 'string') {
+            throw new Error(result?.error || 'Vexa HD image generation returned HTTP ' + generated.status + '.');
+          }
+          const imageResponse = await fetch(result.proxy_url, { signal: controller.signal, cache: 'no-store' });
+          if (!imageResponse.ok) throw new Error('Vexa HD image download returned HTTP ' + imageResponse.status + '.');
+          const blob = await imageResponse.blob();
+          if (!blob.type.startsWith('image/')) throw new Error('Vexa HD did not return a valid image file.');
+          return { data: { imageUrl: await blobToDataUrl(blob), mimeType: blob.type, mode: 'vexa-hd-image' } };
+        } catch (error: any) {
+          if (controller.signal.aborted) throw error;
+          failures.push(error?.message || 'Vexa HD image generation was unavailable.');
         }
 
         try {
