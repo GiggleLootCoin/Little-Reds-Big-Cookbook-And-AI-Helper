@@ -276,7 +276,10 @@ export const api = {
       let webContext = '';
       let searchFailure = '';
       const latestUserText = [...messages].reverse().find((message: any) => message?.role === 'user')?.content;
-      const shouldSearchWeb = Boolean(payload?.webSearch) || (typeof latestUserText === 'string' && /\b(latest|current|today|tonight|this week|this month|2026|news|price|prices|weather|opening hours|open now|available now|recent|newest|update|updates|release|released|where can i buy|compare products|search the web|search online|search for|look online|look up|find online|find me|on the internet|online recipes|recipes online|latest recipe|recipe ideas|best recipes|reviews|who is|what happened|how much does|where is|when does)\b/i.test(latestUserText));
+      // Search automatically for real questions; no web-search switch is needed.
+      // Skip greetings and brief acknowledgements where live sources add no value.
+      const isSmallTalk = typeof latestUserText === 'string' && /^(hi|hello|hey|good morning|good afternoon|good evening|thanks|thank you|cheers|bye|goodbye|ok|okay|got it)[!.\\s]*$/i.test(latestUserText.trim());
+      const shouldSearchWeb = typeof latestUserText === 'string' && latestUserText.trim().length > 3 && !isSmallTalk;
       if (shouldSearchWeb) {
         const latestQuestion = [...messages].reverse().find((message: any) => message?.role === 'user')?.content;
         if (typeof latestQuestion === 'string' && latestQuestion.trim()) {
