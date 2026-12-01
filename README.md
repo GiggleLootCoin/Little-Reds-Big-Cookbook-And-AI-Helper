@@ -16,9 +16,9 @@ A responsive, installable ingredient-led cookbook with Red’s AI companion.
 - Install as a Progressive Web App on supported Android browsers.
 
 ## AI, web search and image generation
-The companion uses a free, anonymous hosted text-generation endpoint when the optional local model is not loaded. Live web searches use Tavily's keyless search access. Image creation uses the legacy no-key Pollinations image endpoint. These are community/free services, not guaranteed infrastructure: availability, response speed, safety filters and rate limits can change. Image generation may need a waiting period between requests, and web search can be temporarily throttled. The app should show a clear error rather than claim a failed request succeeded.
+The companion first uses Vexa AI's documented multi-provider chat endpoint, then falls back to Pollinations if that service is unavailable. Live web searches use Tavily's keyless search access and pass the retrieved summaries to the AI for a sourced answer. Image creation first uses Vexa AI's image endpoint and retrieves the generated image through its image proxy; Pollinations is the fallback. These are community/free services, not guaranteed infrastructure: availability, provider routing, response speed, safety filters and per-IP rate limits can change. No anonymous service can promise unlimited or uninterrupted use. The app reports provider failures instead of pretending a request succeeded.
 
-When the optional RedAI model is loaded, ordinary chat can run locally on the device. Web search still needs an internet connection and hosted search service. Image generation also needs an internet connection.
+When the optional RedAI model is loaded, ordinary non-search chat can run locally on the device. Web-search requests use hosted AI so the retrieved sources can be summarised and cited. Web search and image generation need an internet connection.
 
 ## Privacy
 Recipe saves, chat history and generated gallery copies are stored locally in the user's browser. When hosted AI, live web search or image generation is used, the relevant prompt or search query is sent to that external service to perform the request. Do not enter passwords, payment details or other sensitive information. Uploaded photos are not sent by the current photo-analysis feature; photo understanding is not currently available.
