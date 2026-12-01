@@ -1,4 +1,4 @@
-const CACHE = 'little-red-cookbook-v15';
+const CACHE = 'little-red-cookbook-v6';
 const BASE = new URL('./', self.location.href);
 
 self.addEventListener('install', event => {
@@ -27,16 +27,13 @@ self.addEventListener('fetch', event => {
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
     const isNavigation = request.mode === 'navigate';
-    const isBuiltAsset = url.pathname.includes('/assets/');
+    const isAppAsset = url.pathname.includes('/assets/') || url.pathname.includes('/images/');
 
-    // Always check the network first for the app shell and built assets.
-    // This prevents an installed Android PWA from pinning an older release.
-    if (isNavigation || isBuiltAsset) {
+    // Refresh the app shell, code and bundled cookbook photos on every online visit.
+    if (isNavigation || isAppAsset) {
       try {
         const fresh = await fetch(request, { cache: 'no-cache' });
-        if (fresh.ok) {
-          cache.put(isNavigation ? BASE.href : request, fresh.clone());
-        }
+        if (fresh.ok) cache.put(isNavigation ? BASE.href : request, fresh.clone());
         return fresh;
       } catch {
         return (await cache.match(request)) || (await cache.match(BASE.href)) ||
