@@ -1125,3 +1125,21 @@ footer{background:#050607;border-color:#332b28;color:#c5b5a7}
  .print-book,.book-cover,.book-introduction,.book-contents,.book-recipe,.book-ending{background:#fff!important;color:#181818!important}
  .book-cover h1,.book-introduction h2,.book-contents h2,.book-recipe-heading h2,.book-ending h2,.book-recipe-columns h3,.book-recipe li{color:#181818!important}
 }
+
+
+/* FINAL DARK-SURFACE NORMALISATION — prevent component defaults leaking white */
+:root{color-scheme:dark!important;background:#07080a!important}
+html,body,#root,.app,main{background-color:#07080a!important;color:#f5f0e9}
+input,textarea,select,option{color-scheme:dark!important;background-color:#111215!important;color:#f5f0e9!important;border-color:#51413b!important}
+input::placeholder,textarea::placeholder{color:#a99b91!important}
+dialog,[role="dialog"],[role="menu"],[role="listbox"],[popover],.modal,.modal-content,.popover,.dropdown-menu,.menu-panel,.panel,.surface,.section,.section-inner,.content-panel,.settings-panel,.recipe-panel,.recipe-content,.recipe-body,.recipe-meta,.recipe-ingredients,.recipe-instructions,.instructions,.ingredients,.nutrition,.search-panel,.search-results,.empty-state,.loading-state,.error-panel,.toast,.tooltip,.select-menu,.mobile-menu,.nav-menu,.drawer,.sheet,.bottom-sheet,.accordion,.accordion-content,.tab-panel,.tab-content,.form-panel,.input-panel,.upload-panel,.preview-panel,.result-panel,.history-panel,.saved-panel,.language-panel,.voice-panel,.camera-panel,.photo-panel,.ai-panel,.assistant-panel,.chat-panel,.message-list,.message,.bubble{
+ background-color:#111215!important;
+ color:#f5f0e9!important;
+ border-color:#393331!important;
+}
+dialog::backdrop{background:#000b!important}
+hr{border-color:#393331!important}
+a{color:#ff9b7c}
+button:not(.photo):not(.image-button){color:inherit}
+button:disabled{opacity:.55}
+@media(prefers-color-scheme:light){html,body,#root,.app,main{background-color:#07080a!important;color:#f5f0e9!important}}
