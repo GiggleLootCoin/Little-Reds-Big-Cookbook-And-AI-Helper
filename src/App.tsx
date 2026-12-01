@@ -633,14 +633,6 @@ function App() {
     [redAiLoading, setRedAiLoading] = useState(false),
     [redAiProgress, setRedAiProgress] = useState(0),
     [redAiError, setRedAiError] = useState(''),
-    [imagePrompt, setImagePrompt] = useState(''),
-    [generatedImage, setGeneratedImage] = useState(''),
-    [imageBusy, setImageBusy] = useState(false),
-    [imageError, setImageError] = useState(''),
-    [cameraFile, setCameraFile] = useState<File | null>(null),
-    [cameraPreview, setCameraPreview] = useState(''),
-    [cameraBusy, setCameraBusy] = useState(false),
-    [cameraQuestion, setCameraQuestion] = useState('What ingredients and items can you identify? What can I make with them?'),
     [chat, setChat] = useState<any[]>(loadLocal('red-cookbook-chat', [
       {
         role: 'assistant',
@@ -680,7 +672,6 @@ function App() {
   const recognitionRef = useRef<any>(null);
   const handsFreeRef = useRef(false);
   useEffect(() => { handsFreeRef.current = handsFree; }, [handsFree]);
-  useEffect(() => { if (cameraPreview) return () => URL.revokeObjectURL(cameraPreview); }, [cameraPreview]);
   useEffect(() => () => { try { recognitionRef.current?.stop(); } catch {} if ('speechSynthesis' in window) speechSynthesis.cancel(); }, []);
   function startHandsFreeListening(force = false) {
     if (!handsFree && !force) return;
@@ -786,35 +777,8 @@ function App() {
       ]);
     } finally {
       setBusy(false);
-      setImageBusy(false);
       if (handsFreeRef.current && (!voice || !('speechSynthesis' in window))) window.setTimeout(() => startHandsFreeListening(), 650);
     }
-  }
-  function chooseCameraPhoto(event: React.ChangeEvent<HTMLInputElement>) {
-    const file = event.target.files?.[0];
-    if (!file) return;
-    event.target.value = '';
-    const looksLikeImage = file.type.startsWith('image/') || /\.(jpe?g|png|webp|gif|heic|heif|avif)$/i.test(file.name);
-    if (!looksLikeImage) { alert('Please choose an image from your camera or gallery.'); return; }
-    if (cameraPreview) URL.revokeObjectURL(cameraPreview);
-    setCameraFile(file); setCameraPreview(URL.createObjectURL(file));
-  }
-  function clearCameraPhoto() {
-    if (cameraPreview) URL.revokeObjectURL(cameraPreview);
-    setCameraFile(null); setCameraPreview('');
-  }
-  async function analyseCameraPhoto() {
-    if (!cameraFile || cameraBusy) return;
-    setCameraBusy(true);
-    try {
-      const prepared = await imageTools.resizeIfNeeded(cameraFile, { maxDimension:1600, maxPixels:2000000, quality:0.82, mimeType:'image/jpeg' });
-      const r = await api.post('/api/ask-image', { image:prepared.data, mimeType:prepared.mimeType, question:cameraQuestion.trim() || 'Identify what is visible and suggest practical next steps.', language });
-      const answer = r.data?.answer || r.data?.error || 'I could not analyse that photo.';
-      setChat(m => [...m, {role:'user',content:'📷 Photo shared: '+cameraQuestion},{role:'assistant',content:answer}]);
-      setPage('assistant'); clearCameraPhoto();
-      speakReply(answer);
-    } catch(e) { alert(e?.response?.data?.error || e?.message || 'The photo could not be analysed. Please try again.'); }
-    finally { setCameraBusy(false); }
   }
   async function removeGalleryImage(id: string) {
     try { await eraseGalleryImage(id); setGallery(await readGalleryImages()); }
@@ -827,28 +791,6 @@ function App() {
   }
   function downloadConversation() {
     downloadTextFile('red-kitchen-companion-conversation.txt', chat.map(m => (m.role === 'user' ? 'YOU' : 'RED’S KITCHEN AI') + '\n' + m.content).join('\n\n'));
-  }
-  async function makeImage() {
-    if (!imagePrompt.trim() || imageBusy) return;
-    setImageBusy(true);
-    setImageError('');
-    try {
-      const r = await api.post('/api/generate-image', { prompt: imagePrompt.trim() });
-      const dataUrl = r.data?.imageUrl;
-      if (!dataUrl) throw new Error(r.data?.error || 'No image was returned.');
-      setGeneratedImage(dataUrl);
-      try {
-        const savedImage: GalleryImage = { id: String(Date.now()) + '-' + Math.random().toString(36).slice(2,8), dataUrl, prompt: imagePrompt.trim(), createdAt: Date.now() };
-        await writeGalleryImage(savedImage);
-        const allImages = await readGalleryImages();
-        if (allImages.length > 30) for (const oldImage of allImages.slice(30)) await eraseGalleryImage(oldImage.id);
-        setGallery(allImages.slice(0,30));
-      } catch (galleryError) { console.warn('Image generated but could not be saved to the local gallery.', galleryError); }
-    } catch (e) {
-      setImageError(e?.response?.data?.error || e?.message || 'Image generation could not complete. Please try again.');
-    } finally {
-      setImageBusy(false);
-    }
   }
   function mic() {
     const SR = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
