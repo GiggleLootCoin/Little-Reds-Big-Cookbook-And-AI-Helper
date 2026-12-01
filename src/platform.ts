@@ -105,17 +105,24 @@ async function searchWeb(query: string) {
   // through the GET-only CORS proxy avoids browser CORS and does not need a key.
   try {
     const feedUrl = 'https://www.bing.com/search?format=rss&q=' + encodeURIComponent(query);
-    const response = await fetch('https://proxy.cors.dev/' + feedUrl, {
-      method: 'GET',
-      headers: { Accept: 'application/rss+xml, application/xml, text/xml' },
-      cache: 'no-store',
-    });
-    const xml = await response.text();
-    const proxyError = response.headers.get('X-Cors-Error');
-    if (!response.ok || proxyError) throw new Error(proxyError || 'Bing RSS returned HTTP ' + response.status);
-    const results = extractSearchFeedResults(xml, 5);
-    if (!results.length) throw new Error('Bing RSS returned no usable external results.');
-    return results;
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 12000);
+    try {
+      const response = await fetch('https://proxy.cors.dev/' + feedUrl, {
+        method: 'GET',
+        headers: { Accept: 'application/rss+xml, application/xml, text/xml' },
+        signal: controller.signal,
+        cache: 'no-store',
+      });
+      const xml = await response.text();
+      const proxyError = response.headers.get('X-Cors-Error');
+      if (!response.ok || proxyError) throw new Error(proxyError || 'Bing RSS returned HTTP ' + response.status);
+      const results = extractSearchFeedResults(xml, 5);
+      if (!results.length) throw new Error('Bing RSS returned no usable external results.');
+      return results;
+    } finally {
+      window.clearTimeout(timer);
+    }
   } catch (error: any) {
     failures.push('Bing RSS search: ' + (error?.message || 'unavailable'));
   }
