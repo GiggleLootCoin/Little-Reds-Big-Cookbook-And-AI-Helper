@@ -51,3 +51,40 @@ test('every cookbook recipe has unique data, a method and its own bundled photog
   }
   assert.equal(new Set(imageNames).size, imageNames.length, 'every recipe must have its own photograph');
 });
+
+import { findIngredientMatches } from '../src/recipe-utils.js';
+
+test('ingredient finder uses whole words rather than accidental partial matches', () => {
+  const recipes = [
+    { id: 'eggplant', name: 'Aubergine Bake', tags: ['aubergine'], ingredients: ['1 aubergine'] },
+    { id: 'eggs', name: 'Eggs on Toast', tags: ['egg'], ingredients: ['2 eggs', '2 slices bread'] },
+  ];
+  const eggMatches = findIngredientMatches(recipes, 'egg');
+  assert.deepEqual(eggMatches.map(recipe => recipe.id), ['eggs']);
+});
+
+test('ingredient finder understands common regional ingredient names', () => {
+  const recipes = [
+    { id: 'aubergine', name: 'Aubergine Dish', tags: [], ingredients: ['1 aubergine'] },
+    { id: 'prawn', name: 'Prawn Pasta', tags: [], ingredients: ['200 g prawns'] },
+    { id: 'courgette', name: 'Courgette Bake', tags: [], ingredients: ['1 courgette'] },
+    { id: 'coriander', name: 'Coriander Dal', tags: [], ingredients: ['fresh coriander'] },
+  ];
+  assert.equal(findIngredientMatches(recipes, 'eggplant')[0].id, 'aubergine');
+  assert.equal(findIngredientMatches(recipes, 'shrimp')[0].id, 'prawn');
+  assert.equal(findIngredientMatches(recipes, 'zucchini')[0].id, 'courgette');
+  assert.equal(findIngredientMatches(recipes, 'cilantro')[0].id, 'coriander');
+});
+
+test('ingredient finder recognises plural ingredient names and reads full ingredient lists', () => {
+  const recipes = [
+    { id: 'tomato', name: 'Tomato Dish', tags: [], ingredients: ['400 g chopped tomatoes'] },
+    { id: 'potato', name: 'Potato Dish', tags: [], ingredients: ['500 g potatoes'] },
+  ];
+  assert.equal(findIngredientMatches(recipes, 'tomatoes')[0].id, 'tomato');
+  assert.equal(findIngredientMatches(recipes, 'potatoes')[0].id, 'potato');
+});
+
+test('ingredient finder returns no results for an empty ingredient list', () => {
+  assert.deepEqual(findIngredientMatches([{ id: 'one', tags: [], ingredients: ['1 onion'] }], '  '), []);
+});
