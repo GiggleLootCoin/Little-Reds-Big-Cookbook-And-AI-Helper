@@ -1143,3 +1143,5 @@ a{color:#ff9b7c}
 button:not(.photo):not(.image-button){color:inherit}
 button:disabled{opacity:.55}
 @media(prefers-color-scheme:light){html,body,#root,.app,main{background-color:#07080a!important;color:#f5f0e9!important}}
+
+.local-ai-panel{display:grid;gap:10px;margin:16px 0;padding:16px;border:1px solid #71313b;border-radius:12px;background:linear-gradient(145deg,#211216,#100d10)}.local-ai-panel>b{font-size:11px;letter-spacing:1.5px;color:#ff9b88}.local-ai-panel>span,.local-ai-panel small{font-size:12px;line-height:1.5;color:#d5c4c0}.local-ai-panel .redbtn{width:100%;white-space:normal}.local-ai-progress{height:7px;overflow:hidden;border-radius:9px;background:#39252b}.local-ai-progress i{display:block;height:100%;background:#e94c55;transition:width .2s}
