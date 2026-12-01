@@ -90,3 +90,18 @@ test('ingredient finder recognises plural ingredient names and reads full ingred
 test('ingredient finder returns no results for an empty ingredient list', () => {
   assert.deepEqual(findIngredientMatches([{ id: 'one', tags: [], ingredients: ['1 onion'] }], '  '), []);
 });
+
+test('scales spaced unicode mixed fractions correctly', () => {
+  assert.equal(scaledIngredient('1 ½ tbsp olive oil', 4, 2), '0.75 tbsp olive oil');
+});
+
+test('ingredient finder recognises minced beef and green onion alternatives', () => {
+  const recipes = [
+    { id: 'mince', name: 'Beef Pie', tags: [], ingredients: ['500 g beef mince'] },
+    { id: 'onion', name: 'Rice Bowl', tags: [], ingredients: ['2 spring onions'] },
+    { id: 'beans', name: 'Chickpea Stew', tags: [], ingredients: ['1 tin chickpeas'] },
+  ];
+  assert.equal(findIngredientMatches(recipes, 'minced beef')[0].id, 'mince');
+  assert.equal(findIngredientMatches(recipes, 'green onions')[0].id, 'onion');
+  assert.equal(findIngredientMatches(recipes, 'garbanzo beans')[0].id, 'beans');
+});
