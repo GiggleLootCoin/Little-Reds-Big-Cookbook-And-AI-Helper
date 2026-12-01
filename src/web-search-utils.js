@@ -110,6 +110,8 @@ export function extractDuckDuckGoHtmlResults(html, limit = 5) {
     let parsed;
     try { parsed = new URL(url); } catch { continue; }
     if (!/^https?:$/.test(parsed.protocol)) continue;
+    const host = parsed.hostname.toLowerCase();
+    if (host === 'duckduckgo.com' || host.endsWith('.duckduckgo.com')) continue;
     const title = stripHtml(match[2]);
     if (!title) continue;
     const after = raw.slice(match.index + match[0].length, match.index + match[0].length + 1800);
