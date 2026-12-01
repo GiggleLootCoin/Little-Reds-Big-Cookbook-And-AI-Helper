@@ -122,3 +122,31 @@ export function extractDuckDuckGoHtmlResults(html, limit = 5) {
   }
   return results;
 }
+
+
+export function extractSearchFeedResults(xml, limit = 5) {
+  const raw = String(xml || '');
+  const results = [];
+  const seen = new Set();
+  const items = raw.match(/<(?:item|entry)\\b[\\s\\S]*?<\\/(?:item|entry)>/gi) || [];
+  for (const item of items) {
+    if (results.length >= limit) break;
+    const readTag = (name) => {
+      const match = item.match(new RegExp('<' + name + '(?:\\\\s+[^>]*)?>([\\\\s\\\\S]*?)<\\\\/' + name + '>', 'i'));
+      if (match) return decodeHtmlText(match[1].replace(/<!\\[CDATA\\[([\\s\\S]*?)\\]\\]>/g, '$1').replace(/<[^>]+>/g, ' ').trim());
+      const attr = item.match(new RegExp('<' + name + '\\\\b[^>]*\\\\bhref=["\\\\']([^"\\\\']+)', 'i'));
+      return attr ? decodeHtmlText(attr[1]) : '';
+    };
+    const title = readTag('title');
+    const link = readTag('link') || item.match(/<link\\b[^>]*\\bhref=["']([^"']+)/i)?.[1] || '';
+    const url = unwrapSearchResultUrl(link);
+    const description = readTag('description') || readTag('summary') || readTag('content');
+    if (!title || !url || seen.has(url) || !/^https?:/i.test(url)) continue;
+    let host = '';
+    try { host = new URL(url).hostname.toLowerCase(); } catch { continue; }
+    if (host.endsWith('bing.com') || host.endsWith('google.com') || host.endsWith('duckduckgo.com')) continue;
+    seen.add(url);
+    results.push({ title: title.slice(0, 240), url, content: (description || title).slice(0, 1600), index: results.length + 1 });
+  }
+  return results;
+}
