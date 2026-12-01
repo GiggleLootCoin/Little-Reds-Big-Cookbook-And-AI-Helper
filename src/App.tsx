@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { api, image as imageTools, isRedAIBrainReady, loadRedAIBrain, askRedAIBrain } from './platform';
+import { api, image as imageTools, isRedAIBrainReady, loadRedAIBrain } from './platform';
 import { scaledIngredient } from './recipe-utils';
 import {
   ChefHat,
@@ -762,7 +762,8 @@ function App() {
       // Only generate when the user actually asks for a picture, preferably with a subject.
       const directImageRequest = /\b(show|give|make|create|generate|draw|render|produce|paint|illustrate)\s+(me\s+)?(an?\s+)?(image|picture|photo|illustration|artwork|portrait|wallpaper|graphic|visual)\b/i.test(text);
       const describedImageRequest = /\b(generate|create|draw|make|render|paint|illustrate)\s+(me\s+)?(an?\s+)?(image|picture|photo|illustration|artwork|portrait|wallpaper|graphic|visual)\s+(of|showing|with|for)\s+\S+/i.test(text);
-      const wantsImage = directImageRequest || describedImageRequest;
+      const capabilityOnlyQuestion = /\b(can|could|would|do)\s+you\s+(also\s+)?(generate|create|draw|make|render|paint|illustrate)\s+(an?\s+)?(images?|pictures?|photos?|illustrations?|artworks?|portraits?|wallpapers?|graphics?|visuals?)\s*[?!.]*$/i.test(text.trim());
+      const wantsImage = !capabilityOnlyQuestion && (directImageRequest || describedImageRequest);
       if (wantsImage) {
         setImageBusy(true);
         const imageResult = await api.post('/api/generate-image', { prompt: text.trim() });
