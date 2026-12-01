@@ -1181,7 +1181,7 @@ function App() {
                 <p>{recipe.intro}</p>
                 <div className="book-recipe-meta">{recipe.time} MINUTES <span>·</span> {recipe.servings} SERVINGS</div>
               </div>
-              <img className="book-recipe-image" src={recipe.image} alt={recipe.name} loading="lazy" decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/>
+              <img className="book-recipe-image" src={recipe.image} alt={recipe.name} decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/>
               <div className="book-recipe-columns">
                 <section><h3>Ingredients</h3><ul>{recipe.ingredients.map((item:string,i:number)=><li key={i}>{item}</li>)}</ul></section>
                 <section><h3>Method</h3><ol>{recipe.steps.map((step:string,i:number)=><li key={i}>{step}</li>)}</ol></section>
