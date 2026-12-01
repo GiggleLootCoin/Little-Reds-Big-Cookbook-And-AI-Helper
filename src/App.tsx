@@ -504,7 +504,8 @@ const data = [
 ];
 const nav = [
   ['home', 'Home'],
-  ['discover', 'Discover'],
+  ['discover', 'Recipes'],
+  ['places', 'Food Around the World'],
   ['ingredients', 'Ingredients'],
   ['assistant', 'AI Companion'],
   ['gallery', 'Gallery'],
@@ -996,7 +997,22 @@ function App() {
           <section className="companion-strip"><div className="companion-mark">✳</div><div><small>A SECOND PAIR OF HANDS IN THE KITCHEN</small><h2>Meet your kitchen companion.</h2><p>Ask for conversions, portion maths, substitutions, step-by-step help or anything else on your mind.</p></div><button onClick={() => setPage('assistant')}>ASK RED’S AI <span>↗</span></button></section>
           <p className="creator-signoff">A LITTLE SOMETHING FROM <b>LittleRedBigSmile</b> <span>♥</span></p>
         </main>
-) : page === 'discover' ? (
+ ) : page === 'places' ? (
+        <main className="places-page">
+          <section className="places-hero"><span className="places-kicker">A PASSPORT FOR YOUR PALATE</span><h1>One world.<br/><em>So many tables.</em></h1><p>Explore the flavours, traditions and comfort dishes of different places. Choose a region to discover recipes inspired by its food culture.</p><img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=1800&q=92&fit=crop&auto=format" alt="A colourful table of food"/></section>
+          <section className="places-grid">{[
+            {name:'Britain & Ireland',region:'British',note:'Comfort food and beloved classics',img:'photo-1544025162-d76694265947'},
+            {name:'Italy',region:'Italy',note:'Pasta, sauces and simple pleasures',img:'photo-1551183053-bf91a1d81141'},
+            {name:'India',region:'India',note:'Fragrant spices and warming curries',img:'photo-1603894584373-5ac82b2ae398'},
+            {name:'East Asia',region:'China',note:'Wok dishes, rice and bright flavours',img:'photo-1603133872878-684f208fb84b'},
+            {name:'West Africa',region:'West Africa',note:'Bold tomato, pepper and rice dishes',img:'photo-1512058564366-18510be2db19'},
+            {name:'The Caribbean',region:'Jamaica',note:'Island-inspired coconut and rice',img:'photo-1516684732162-798a0062be99'},
+            {name:'North Africa',region:'North Africa',note:'Warm spices and shared plates',img:'photo-1590412200988-a436970781fa'},
+            {name:'Mexico',region:'Mexico',note:'Fresh, lively and colourful food',img:'photo-1551505819-3b7f4a5b6f1a'}
+          ].map(place=><button className="place-card" key={place.region} onClick={()=>{setRegion(place.region);setPage('discover')}}><img src={'https://images.unsplash.com/'+place.img+'?w=1000&q=88&fit=crop&auto=format'} alt={place.name}/><span className="place-shade"/><span className="place-copy"><small>EXPLORE THE FLAVOURS</small><b>{place.name}</b><i>{place.note}</i><strong>VIEW RECIPES ↗</strong></span></button>)}</section>
+          <p className="places-note">Regional inspiration for curious home cooks. Recipes may be adapted for everyday kitchens.</p>
+        </main>
+      ) : page === 'discover' ? (
         <main className="content">
           <small>THE RECIPE COLLECTION</small>
           <h1>Explore the cookbook.</h1>
