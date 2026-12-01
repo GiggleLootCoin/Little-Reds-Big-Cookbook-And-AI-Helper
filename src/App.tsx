@@ -837,7 +837,7 @@ function App() {
     [handsFree, setHandsFree] = useState(false),
     [language, setLanguage] = useState(() => { try { return getInitialLanguage(localStorage.getItem('little-red-cookbook-language-v1'), navigator.languages?.length ? navigator.languages : [navigator.language]); } catch { return getInitialLanguage('', []); } }),
     [availableVoices, setAvailableVoices] = useState<SpeechSynthesisVoice[]>([]),
-    [selectedVoice, setSelectedVoice] = useState(''),
+    [selectedVoice, setSelectedVoice] = useState(() => { try { return localStorage.getItem('little-red-cookbook-voice-v1') || ''; } catch { return ''; } }),
     [imagePrompt, setImagePrompt] = useState(''),
     [generatedImage, setGeneratedImage] = useState(''),
     [imageBusy, setImageBusy] = useState(false),
@@ -879,7 +879,10 @@ function App() {
     utterance.lang = locale;
     const languagePrefix = locale.toLowerCase().split('-')[0];
     const chosen = availableVoices.find(item => item.name === selectedVoice && item.lang.toLowerCase().startsWith(languagePrefix));
-    const matchingVoice = chosen || availableVoices.find(item => item.lang.toLowerCase().startsWith(languagePrefix));
+    const femaleVoiceName = /\\b(female|woman|zira|samantha|victoria|karen|moira|tessa|serena|susan|aria|jenny|sara|eva|amy|emma|libby|sonia|hazel)\\b/i;
+    const matchingVoice = chosen
+      || availableVoices.find(item => item.lang.toLowerCase().startsWith(languagePrefix) && femaleVoiceName.test(item.name))
+      || availableVoices.find(item => item.lang.toLowerCase().startsWith(languagePrefix));
     if (matchingVoice) utterance.voice = matchingVoice;
     utterance.onend = () => { if (handsFreeRef.current) window.setTimeout(() => mic(), 500); };
     utterance.onerror = () => { if (handsFreeRef.current) window.setTimeout(() => mic(), 800); };
@@ -1022,6 +1025,7 @@ function App() {
     const rec = new SR();
     recognitionRef.current = rec;
     let heardSpeech = false;
+    let canRetry = true;
     rec.lang = language;
     rec.continuous = false;
     rec.interimResults = false;
@@ -1034,9 +1038,41 @@ function App() {
         ask(transcript);
       }
     };
-    rec.onerror = () => setListening(false);
-    rec.onend = () => { setListening(false); if (recognitionRef.current === rec) recognitionRef.current = null; if (handsFreeRef.current && !heardSpeech && !busy) window.setTimeout(() => mic(), 700); };
-    try { rec.start(); } catch { setListening(false); }
+    rec.onerror = (event: any) => {
+      setListening(false);
+      const error = String(event?.error || '');
+      if (['not-allowed', 'service-not-allowed', 'audio-capture'].includes(error)) {
+        canRetry = false;
+        handsFreeRef.current = false;
+        setHandsFree(false);
+        setChat(current => [...current, {
+          role: 'assistant',
+          content: error === 'audio-capture'
+            ? 'The microphone could not be accessed. Check that your microphone is connected and that this browser has permission to use it.'
+            : 'Microphone permission is blocked. Allow microphone access for this site in your browser settings, then start hands-free conversation again.',
+        }]);
+      } else if (error && error !== 'no-speech') {
+        canRetry = false;
+        if (handsFreeRef.current) setChat(current => [...current, {
+          role: 'assistant',
+          content: 'Speech recognition stopped unexpectedly. You can try the microphone again or continue by typing.',
+        }]);
+      }
+    };
+    rec.onend = () => {
+      setListening(false);
+      if (recognitionRef.current === rec) recognitionRef.current = null;
+      if (handsFreeRef.current && !heardSpeech && !busy && canRetry) window.setTimeout(() => mic(), 700);
+    };
+    try { rec.start(); }
+    catch {
+      canRetry = false;
+      setListening(false);
+      if (handsFreeRef.current) {
+        handsFreeRef.current = false;
+        setHandsFree(false);
+      }
+    }
   }
   function toggleHandsFree(enabled: boolean) {
     handsFreeRef.current = enabled;
@@ -1468,8 +1504,8 @@ function App() {
                 </select>
                 <small>Language is suggested from your device settings and can switch when your message clearly uses another supported language. You can always choose it yourself.</small>
                 <label htmlFor="assistant-voice">Spoken voice</label>
-                <select id="assistant-voice" value={selectedVoice} onChange={e => setSelectedVoice(e.target.value)}>
-                  <option value="">Device default voice</option>
+                <select id="assistant-voice" value={selectedVoice} onChange={e => { setSelectedVoice(e.target.value); try { localStorage.setItem('little-red-cookbook-voice-v1', e.target.value); } catch {} }}>
+                  <option value="">Automatic female voice (when available)</option>
                   {availableVoices.filter(item => item.lang.toLowerCase().startsWith(language.slice(0, 2).toLowerCase())).map(item => <option key={item.voiceURI || item.name} value={item.name}>{item.name} · {item.lang}</option>)}
                 </select>
                 <small>For extra voices, install the free HayaiTTS Android voice engine. It includes hundreds of downloadable neural voices and works offline after download. After installing it, open HayaiTTS, download a voice, then choose HayaiTTS under Android Settings → General management → Text-to-speech output → Preferred engine. Reopen this cookbook to refresh the voice list.</small>
