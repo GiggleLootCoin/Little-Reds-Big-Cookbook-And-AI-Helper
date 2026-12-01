@@ -4,8 +4,12 @@ import { answerOffline } from './offline-assistant.js';
 const KITCHEN_SYSTEM = 'You are Red’s Kitchen Companion inside Little Red’s Big Cookbook by LittleRedBigSmile. Be a genuinely helpful, warm, thoughtful female companion: capable, curious, practical and honest. Help with cooking and general everyday questions. Suggest several dishes from ingredients rather than day-by-day meal plans. Use metric quantities by default; calculate carefully and show assumptions. Never invent live facts, web searches, sources, images or actions. When web research is supplied, base current claims on those results and cite them as Markdown links. Clearly say when evidence is incomplete. For food safety, advise checking current official guidance. Reply in the requested language.';
 
 function isWebSearchRequest(messages: any[]) {
-  const latest = [...messages].reverse().find((m: any) => m && m.role === 'user')?.content || '';
-  return /\b(search (the )?web|look (this|it) up|find (online|on the web)|web search|latest|current|right now|today|this week|recent news|source(s)? for|fact.?check|check online|on the internet)\b/i.test(String(latest));
+  const latest = String([...messages].reverse().find((m: any) => m && m.role === 'user')?.content || '').trim();
+  if (!latest) return false;
+  const explicitLookup = /\b(search|look up|google|research|check|verify|fact.?check|investigate)\b.{0,110}\b(web|online|internet|current|latest|today|recent|news|sources?|prices?|availability|opening hours|reviews?)\b|\b(on the web|online|on the internet)\b|\b(find me|find out|look into)\b.{0,90}\b(online|website|source|price|cost|review|news|current|latest)\b/i.test(latest);
+  const timeSensitive = /\b(latest|current|right now|today|tonight|this week|this month|recent|breaking|news|weather|prices?|costs?|exchange rate|opening hours|available now|availability|new release|updated|reviews?|202[6-9])\b/i.test(latest);
+  const discoveryRequest = /\b(where can i (buy|get|find|watch|listen)|who (currently|now) (is|are)|what are the (latest|current)|find (a|an|the|me) (website|shop|service|product|tool|source|review)|compare .{2,} (prices?|products?|services?))\b/i.test(latest);
+  return explicitLookup || timeSensitive || discoveryRequest;
 }
 
 async function searchWeb(query: string) {
