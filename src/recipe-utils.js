@@ -27,3 +27,60 @@ export function scaledIngredient(line, baseServings, targetServings) {
   const display = Number.isInteger(scaled) ? String(scaled) : String(scaled).replace(/0+$/, '').replace(/\.$/, '');
   return display + match[2];
 }
+
+const INGREDIENT_ALIASES = {
+  aubergine: ['eggplant'], eggplant: ['aubergine'],
+  courgette: ['zucchini'], zucchini: ['courgette'],
+  coriander: ['cilantro'], cilantro: ['coriander'],
+  chickpea: ['garbanzo bean'], garbanzo: ['chickpea', 'chickpeas'],
+  prawn: ['shrimp'], shrimp: ['prawn', 'prawns'],
+  scallion: ['spring onion'], 'spring onion': ['scallion'],
+  capsicum: ['bell pepper', 'sweet pepper', 'pepper'],
+  'bell pepper': ['capsicum', 'sweet pepper', 'pepper'],
+  mince: ['minced beef', 'ground beef'], 'ground beef': ['mince', 'minced beef'],
+  chilli: ['chili'], chili: ['chilli'],
+};
+
+function normaliseIngredient(value) {
+  return String(value).toLowerCase()
+    .replace(/^\s*\d+(?:\.\d+|\/\d+)?\s*(?:g|kg|ml|l|tbsp|tsp|cups?|oz|lb)?\s*/i, ' ')
+    .replace(/[½⅓⅔¼¾⅛⅜⅝⅞]/g, ' ')
+    .replace(/\b(tins?|cans?|fresh|frozen|chopped|dried|large|small|medium|boneless|skinless|peeled|grated|crushed|finely|roughly|sliced|diced|toasted|cooked|raw|ground|plain|unsalted|optional)\b/g, ' ')
+    .replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function singulariseIngredient(value) {
+  return value.split(' ').map(word =>
+    word.length > 4 && word.endsWith('ies') ? word.slice(0, -3) + 'y'
+      : word.length > 4 && word.endsWith('oes') ? word.slice(0, -2)
+      : word.length > 3 && word.endsWith('s') ? word.slice(0, -1)
+      : word
+  ).join(' ');
+}
+
+export function findIngredientMatches(recipes, ingredientInput) {
+  const requested = String(ingredientInput || '').split(/[,;\\n]+/)
+    .map(item => singulariseIngredient(normaliseIngredient(item)))
+    .filter(item => item.length > 1);
+  if (!requested.length) return [];
+  return recipes.map(recipe => {
+    const searchable = singulariseIngredient(normaliseIngredient([
+      ...(recipe.tags || []), ...(recipe.ingredients || [])
+    ].join(' ')));
+    const words = new Set(searchable.split(' '));
+    const padded = ' ' + searchable + ' ';
+    const matched = requested.filter(item => {
+      const variants = [item, ...(INGREDIENT_ALIASES[item] || []).map(alias =>
+        singulariseIngredient(normaliseIngredient(alias))
+      )];
+      return variants.some(variant => {
+        if (!variant || variant.length < 2) return false;
+        return variant.includes(' ')
+          ? padded.includes(' ' + variant + ' ')
+          : words.has(variant);
+      });
+    });
+    return { ...recipe, matched, matchCount: matched.length, requestedCount: requested.length };
+  }).filter(recipe => recipe.matchCount > 0)
+    .sort((a, b) => b.matchCount - a.matchCount || a.time - b.time);
+}
