@@ -879,7 +879,7 @@ function App() {
     utterance.lang = locale;
     const languagePrefix = locale.toLowerCase().split('-')[0];
     const chosen = availableVoices.find(item => item.name === selectedVoice && item.lang.toLowerCase().startsWith(languagePrefix));
-    const femaleVoiceName = /\\b(female|woman|zira|samantha|victoria|karen|moira|tessa|serena|susan|aria|jenny|sara|eva|amy|emma|libby|sonia|hazel)\\b/i;
+    const femaleVoiceName = /\b(female|woman|zira|samantha|victoria|karen|moira|tessa|serena|susan|aria|jenny|sara|eva|amy|emma|libby|sonia|hazel)\b/i;
     const matchingVoice = chosen
       || availableVoices.find(item => item.lang.toLowerCase().startsWith(languagePrefix) && femaleVoiceName.test(item.name))
       || availableVoices.find(item => item.lang.toLowerCase().startsWith(languagePrefix));
