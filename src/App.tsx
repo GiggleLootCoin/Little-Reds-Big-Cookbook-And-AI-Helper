@@ -752,7 +752,6 @@ function App() {
   }
   async function ask(text = input) {
     if (!text.trim() || busy) return;
-    if (webSearch) window.open('https://www.google.com/search?q=' + encodeURIComponent(text.trim()), '_blank', 'noopener,noreferrer');
     const msgs = [...chat, { role: 'user', content: text }];
     setChat(msgs);
     setInput('');
@@ -783,7 +782,7 @@ function App() {
         return;
       }
       const languageInstruction = language === 'auto' ? 'Detect the language of the latest user message and reply naturally in that same language. Follow language changes.' : es ? 'Responde siempre en español claro y natural, salvo que el usuario pida otro idioma.' : 'Reply in clear, natural English unless the user asks for another language.';
-      const companionRules = 'You are Red’s Kitchen Companion, a capable, thoughtful general-purpose assistant created for LittleRedBigSmile. Answer the exact question first, clearly and naturally. Help with cooking, ingredient ideas, quantities, unit conversions, recipe scaling, practical instructions, directions and everyday questions. Show calculations step by step when useful; use metric units by default and state assumptions. If asked whether you are working, say you are available and answer the specific capabilities accurately. Image creation is available through the Create Image feature; do not start image generation just because the user asks whether you can generate images. Web search currently opens Google results in a separate browser tab; do not pretend you have read those results or cite pages you have not seen. Never output interface labels, download instructions, random numbers, rate limits or irrelevant fragments as an answer. Never claim a search, image or action succeeded unless it actually did. Be honest about limitations and ask one concise question only when needed. For food safety and allergies, be cautious and recommend authoritative checks.';
+      const companionRules = 'You are Red’s Kitchen Companion, a capable, thoughtful general-purpose assistant created for LittleRedBigSmile. Answer the exact question first, clearly and naturally. Help with cooking, ingredient ideas, quantities, unit conversions, recipe scaling, practical instructions, directions and everyday questions. Show calculations step by step when useful; use metric units by default and state assumptions. If asked whether you are working, say you are available and answer the specific capabilities accurately. Image creation is available through the Create Image feature; do not start image generation just because the user asks whether you can generate images. When live web search is enabled, real search results and available page text are retrieved and supplied to you; cite only the supplied source URLs. If search fails, say so clearly. Never output interface labels, download instructions, random numbers, rate limits or irrelevant fragments as an answer. Never claim a search, image or action succeeded unless it actually did. Be honest about limitations and ask one concise question only when needed. For food safety and allergies, be cautious and recommend authoritative checks.';
       const bilingualMessages = [{ role: 'system', content: languageInstruction + ' ' + companionRules }, ...msgs.slice(-12)];
       // Prefer the stronger online assistant for normal conversation. The local GGUF is retained as a fallback.
       const r = await api.post('/api/ask', { messages: bilingualMessages, webSearch, language });
@@ -1274,9 +1273,9 @@ function App() {
           <div className="web-search-control">
             <label>
               <input type="checkbox" checked={webSearch} onChange={e => setWebSearch(e.target.checked)} />
-              <Globe2 size={17} /> Open Google web results in another tab
+              <Globe2 size={17} /> Search the live web and use results in answers
             </label>
-            <span>Google opens a separate tab. The assistant does not automatically read those search results yet.</span>
+            <span>The companion retrieves live results and uses their page text in its reply. Free search availability and limits can vary.</span>
           </div>
           <div className="chatlayout">
             <aside>
