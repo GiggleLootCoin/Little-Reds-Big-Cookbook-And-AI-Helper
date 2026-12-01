@@ -75,6 +75,7 @@ async function searchWeb(query: string) {
 
 async function browseLiveWeb(query: string) {
   const directUrl = query.match(/https?:\/\/[^\s)]+/i)?.[0]?.replace(/[.,!?]+$/, '');
+  const found = directUrl ? [{ title: directUrl, url: directUrl, content: '', index: 1 }] : await searchWeb(query);
   const pages: Array<{ title: string; url: string; content: string; index: number; read: boolean }> = [];
   for (const item of found.slice(0, 3)) {
     const controller = new AbortController();
