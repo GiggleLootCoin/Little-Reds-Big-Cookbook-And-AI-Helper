@@ -1252,8 +1252,8 @@ function App() {
                   ask();
                 }}
               >
-                <button type="button" onClick={mic}>
-                  <Mic size={18} />
+                <button type="button" onClick={mic} disabled={busy || listening} aria-label={listening ? "Listening" : "Speak your question"}>
+                  <Mic size={18} /> {listening ? "LISTENING…" : ""}
                 </button>
                 <input
                   value={input}
