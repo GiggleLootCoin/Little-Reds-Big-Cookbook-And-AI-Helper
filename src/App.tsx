@@ -971,7 +971,11 @@ function App() {
   }
   function downloadRecipeFile() {
     if (!active) return;
-    const content = [active.name, active.region + ' · ' + active.time + ' minutes', active.intro, '', 'INGREDIENTS · ' + servings + ' SERVINGS', ...active.ingredients.map((x: string) => '• ' + scaledIngredient(x, active.servings, servings)), '', 'METHOD', ...active.steps.map((x: string, i: number) => (i+1) + '. ' + x)].join('\n');
+    const allergens = getRecipeAllergens(active);
+    const allergenNote = allergens.length
+      ? 'Listed ingredients indicate: ' + allergens.join(', ') + '.'
+      : 'No common allergens identified in the listed ingredients.';
+    const content = [active.name, active.region + ' · ' + active.time + ' minutes', active.intro, '', 'ALLERGEN CHECK', allergenNote, 'Always check product labels and cross-contamination warnings; prepared ingredients may contain additional allergens.', '', 'INGREDIENTS · ' + servings + ' SERVINGS', ...active.ingredients.map((x: string) => '• ' + scaledIngredient(x, active.servings, servings)), '', 'METHOD', ...active.steps.map((x: string, i: number) => (i+1) + '. ' + x)].join('\n');
     downloadTextFile(safeFileName(active.name) + '.txt', content);
   }
   function downloadConversation() {
