@@ -1294,3 +1294,34 @@ main,section,article,aside,nav,header,footer{
   }
   .msg.user,.chat form .send,.always-ai-send,.redbtn,.install {color:#fff!important}
 }
+
+
+/* MOBILE DARK THEME PATCH — cover legacy homepage and utility surfaces */
+@media screen {
+  .collection-preview,.editorial-ribbon,.book-toolbar,
+  .signature-cover,.signature-copy,.signature-image,
+  .filters,.finder,.chathead,.messages,.msg,
+  .chat-download,.answer-download,.gallery-actions a,
+  .gallery-actions button,.image-download-button,
+  .finder textarea,.chips button,.quick button,
+  .image-prompt input,.image-prompt-row input,.camera-question,
+  .gallery-empty,.always-ai,.always-ai-form {
+    background-color:#111215!important;
+    color:#f5f0e9!important;
+    border-color:#493b38!important;
+  }
+  .collection-preview,.editorial-ribbon,.book-toolbar,
+  .signature-cover,.signature-copy,.signature-image {
+    background-image:none!important;
+  }
+  .collection-preview *, .editorial-ribbon *,
+  .book-toolbar *, .signature-cover *, .signature-copy * {
+    color:#f5f0e9!important;
+  }
+  input[type="checkbox"],input[type="radio"] {
+    appearance:none!important;-webkit-appearance:none!important;
+    width:0!important;height:0!important;min-width:0!important;
+    margin:0!important;padding:0!important;border:0!important;
+    opacity:0!important;pointer-events:none!important;
+  }
+}
