@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { scaledIngredient } from '../src/recipe-utils.js';
+import { scaledIngredient, findIngredientMatches } from '../src/recipe-utils.js';
 
 test('scales whole-number ingredient quantities', () => {
   assert.equal(scaledIngredient('200 g flour', 4, 2), '100 g flour');
@@ -55,7 +55,6 @@ test('every cookbook recipe has unique data, a method and its own declared photo
   assert.equal(new Set(imageNames).size, imageNames.length, 'every recipe must have its own photograph');
 });
 
-import { findIngredientMatches } from '../src/recipe-utils.js';
 
 test('ingredient finder uses whole words rather than accidental partial matches', () => {
   const recipes = [
