@@ -1188,3 +1188,5 @@ html,body,#root,.app{background:#08090b!important;color:#f5f0e9!important}
   html,body,#root,.app{background:#fff!important;color:#181818!important}
   .print-book,.book-cover,.book-introduction,.book-contents,.book-recipe,.book-ending{background:#fff!important;color:#181818!important}
 }
+
+/* Final release refresh: keep the published theme stylesheet versioned with this build. */
