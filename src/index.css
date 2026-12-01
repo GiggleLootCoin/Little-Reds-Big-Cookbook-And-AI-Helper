@@ -1190,3 +1190,26 @@ html,body,#root,.app{background:#08090b!important;color:#f5f0e9!important}
 }
 
 /* Final release refresh: keep the published theme stylesheet versioned with this build. */
+
+
+/* HARD FIX: no browser-default white surfaces anywhere in the live app */
+:root,html,body,#root,.app{
+  color-scheme:dark!important;
+  background:#08090b!important;
+  color:#f5f0e9!important;
+}
+main,section,article,aside,nav,header,footer{
+  background-color:#0d0e11;
+  color:#f5f0e9;
+}
+.app,.editorial-home,.content,.detail,.places-page,.print-book{
+  background:#08090b!important;
+  color:#f5f0e9!important;
+}
+@media(prefers-color-scheme:light){
+  :root,html,body,#root,.app,main,section,article,aside{
+    color-scheme:dark!important;
+    background-color:#08090b!important;
+    color:#f5f0e9!important;
+  }
+}
