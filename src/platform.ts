@@ -1,5 +1,19 @@
 import { isRedAIBrainReady, askRedAIBrain, loadRedAIBrain } from './redai-brain';
 
+async function loadImageElement(file: File): Promise<HTMLImageElement> {
+  const url = URL.createObjectURL(file);
+  try {
+    return await new Promise((resolve, reject) => {
+      const image = new Image();
+      image.onload = () => resolve(image);
+      image.onerror = () => reject(new Error('This browser could not open the selected photo.'));
+      image.src = url;
+    });
+  } finally {
+    window.setTimeout(() => URL.revokeObjectURL(url), 0);
+  }
+}
+
 export { isRedAIBrainReady, loadRedAIBrain, askRedAIBrain };
 
 // All assistant text inference is performed by the downloaded local GGUF model.
