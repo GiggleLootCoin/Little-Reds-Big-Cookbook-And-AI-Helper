@@ -48,7 +48,7 @@ function showFoodFallback(event: React.SyntheticEvent<HTMLImageElement>) {
     image.src = FOOD_FALLBACK;
   }
 }
-const data = [
+const recipeData = [
   {
     id: 'pie',
     name: 'Proper Cottage Pie',
@@ -575,15 +575,25 @@ const data = [
     tags: ['prawns', 'pasta', 'garlic', 'lemon', 'parsley']
   },
 ];
+const seenRecipeIds = new Set<string>();
+const seenRecipeNames = new Set<string>();
+const data = recipeData.filter((recipe) => {
+  const id = String(recipe.id || '').trim().toLowerCase();
+  const name = String(recipe.name || '').trim().toLowerCase().replace(/[^a-z0-9]+/g, ' ');
+  if (!id || !name || seenRecipeIds.has(id) || seenRecipeNames.has(name)) return false;
+  seenRecipeIds.add(id);
+  seenRecipeNames.add(name);
+  return true;
+});
 const nav = [
-  ['book', 'The Book'],
-  ['assistant', 'AI Companion'],
   ['home', 'Home'],
   ['discover', 'Recipes'],
-  ['places', 'Food Around the World'],
   ['ingredients', 'Ingredients'],
-  ['gallery', 'Gallery'],
+  ['places', 'Explore'],
+  ['book', 'Cookbook'],
+  ['assistant', 'AI Companion'],
   ['saved', 'Saved'],
+  ['gallery', 'Gallery'],
 ];
 type GalleryImage = { id: string; dataUrl: string; prompt: string; createdAt: number };
 const GALLERY_DB = 'little-red-big-cookbook-gallery';
@@ -999,6 +1009,9 @@ function App() {
         <nav>
           {nav.map(n => (
             <button
+              key={n[0]}
+              type="button"
+              aria-current={page === n[0] ? 'page' : undefined}
               className={page === n[0] ? 'on' : ''}
               onClick={() => {
                 setPage(n[0]);
@@ -1063,8 +1076,8 @@ function App() {
                 </div>
               </div>
               <ul>
-                {active.ingredients.map((x: string) => (
-                  <li>{scaledIngredient(x, active.servings, servings)}</li>
+                {active.ingredients.map((x: string, index: number) => (
+                  <li key={active.id + '-ingredient-' + index}>{scaledIngredient(x, active.servings, servings)}</li>
                 ))}
               </ul>
               <p className="muted">
@@ -1092,8 +1105,8 @@ function App() {
             <section>
               <h2>Method</h2>
               <ol>
-                {active.steps.map((x: string) => (
-                  <li>{x}</li>
+                {active.steps.map((x: string, index: number) => (
+                  <li key={active.id + '-step-' + index}>{x}</li>
                 ))}
               </ol>
             </section>
