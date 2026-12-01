@@ -1346,7 +1346,9 @@ function App() {
                   <option value="">Device default voice</option>
                   {availableVoices.filter(item => item.lang.toLowerCase().startsWith(language.slice(0, 2).toLowerCase())).map(item => <option key={item.voiceURI || item.name} value={item.name}>{item.name} · {item.lang}</option>)}
                 </select>
-                <small>Voice choices depend on the voices installed on your phone or browser. Install additional language voices in your Android text-to-speech settings.</small>
+                <small>For extra voices, install the free HayaiTTS Android voice engine. It includes hundreds of downloadable neural voices and works offline after download. After installing it, open HayaiTTS, download a voice, then choose HayaiTTS under Android Settings → General management → Text-to-speech output → Preferred engine. Reopen this cookbook to refresh the voice list.</small>
+                <a className="voice-engine-link" href="https://github.com/HayaiApp/HayaiTTS/releases/download/v2.5.1/hayaitts-arm64-v8a-v2.5.1.apk" target="_blank" rel="noreferrer">GET FREE AI VOICE ENGINE · ARM64 APK (39 MB)</a>
+                <small>Voice selection here lists the voices exposed by your active Android speech engine. This app cannot install an APK or change Android system settings without your confirmation.</small>
               </div>
             </aside>
             <section className="chat">
