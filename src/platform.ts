@@ -18,33 +18,50 @@ async function searchWeb(query: string) {
   const failures: string[] = [];
   const providers = [
     async () => {
-      const controller = new AbortController();
-      const timer = window.setTimeout(() => controller.abort(), 16000);
-      try {
-        const response = await fetch('https://s.jina.ai/' + encodeURIComponent(query), {
-          method: 'GET', headers: { Accept: 'application/json' }, signal: controller.signal, cache: 'no-store',
-        });
-        const raw = await response.text();
-        if (!response.ok) throw new Error('Jina Search returned HTTP ' + response.status + ': ' + raw.slice(0, 180));
-        let body: any;
-        try { body = JSON.parse(raw); } catch { body = { content: raw }; }
-        const data = Array.isArray(body?.data) ? body.data : Array.isArray(body?.results) ? body.results : [];
-        let results = data.map((item: any, index: number) => ({
-          title: String(item.title || item.name || 'Web result'), url: String(item.url || item.link || ''),
-          content: String(item.content || item.description || item.snippet || '').slice(0, 1400), index: index + 1,
-        })).filter((item: any) => /^https?:\/\//i.test(item.url));
-        if (!results.length) {
-          const content = String(body?.content || raw);
-          const blocks = content.split(/(?=Title:|^##? )/m).filter((part: string) => /https?:\/\//i.test(part));
-          results = blocks.slice(0, 5).map((part: string, index: number) => {
-            const title = part.match(/(?:Title:|^#{1,3} )\s*(.+)/m)?.[1]?.trim() || 'Web result';
-            const url = part.match(/(?:URL Source:|URL:|Source:)\s*(https?:\/\/[^\s]+)/i)?.[1] || part.match(/https?:\/\/[^\s)]+/)?.[0] || '';
-            return { title, url: url.replace(/[),.]+$/, ''), content: part.replace(/\s+/g, ' ').slice(0, 1400), index: index + 1 };
-          }).filter((item: any) => /^https?:\/\//i.test(item.url));
+      const endpoints = [
+        'https://s.jina.ai/?q=' + encodeURIComponent(query),
+        'https://s.jina.ai/' + encodeURIComponent(query),
+      ];
+      const endpointErrors: string[] = [];
+      for (const endpoint of endpoints) {
+        const controller = new AbortController();
+        const timer = window.setTimeout(() => controller.abort(), 16000);
+        try {
+          const response = await fetch(endpoint, {
+            method: 'GET',
+            headers: { Accept: 'application/json' },
+            signal: controller.signal,
+            cache: 'no-store',
+          });
+          const raw = await response.text();
+          if (!response.ok) throw new Error('Jina Search returned HTTP ' + response.status + ': ' + raw.slice(0, 180));
+          let body: any;
+          try { body = JSON.parse(raw); } catch { body = { content: raw }; }
+          const data = Array.isArray(body?.data) ? body.data : Array.isArray(body?.results) ? body.results : [];
+          let results = data.map((item: any, index: number) => ({
+            title: String(item.title || item.name || 'Web result'),
+            url: String(item.url || item.link || ''),
+            content: String(item.content || item.description || item.snippet || '').slice(0, 1400),
+            index: index + 1,
+          })).filter((item: any) => /^https?:\/\//i.test(item.url));
+          if (!results.length) {
+            const content = String(body?.content || raw);
+            const blocks = content.split(/(?=Title:|^##? )/m).filter((part: string) => /https?:\/\//i.test(part));
+            results = blocks.slice(0, 5).map((part: string, index: number) => {
+              const title = part.match(/(?:Title:|^#{1,3} )\s*(.+)/m)?.[1]?.trim() || 'Web result';
+              const url = part.match(/(?:URL Source:|URL:|Source:)\s*(https?:\/\/[^\s]+)/i)?.[1] || part.match(/https?:\/\/[^\s)]+/)?.[0] || '';
+              return { title, url: url.replace(/[),.]+$/, ''), content: part.replace(/\s+/g, ' ').slice(0, 1400), index: index + 1 };
+            }).filter((item: any) => /^https?:\/\//i.test(item.url));
+          }
+          if (!results.length) throw new Error('Search returned no readable result links.');
+          return results.slice(0, 5);
+        } catch (error: any) {
+          endpointErrors.push(error?.message || 'Jina Search endpoint unavailable');
+        } finally {
+          window.clearTimeout(timer);
         }
-        if (!results.length) throw new Error('Search returned no readable result links.');
-        return results.slice(0, 5);
-      } finally { window.clearTimeout(timer); }
+      }
+      throw new Error(endpointErrors.join(' | '));
     },
     async () => {
       const controller = new AbortController();
