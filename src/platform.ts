@@ -177,25 +177,33 @@ export const api = {
     if (path === '/api/generate-image') {
       const prompt = String(payload?.prompt || '').trim();
       if (!prompt) throw new Error('Please describe the image you want to create.');
+      if (prompt.length > 1000) throw new Error('Please keep the image description under 1,000 characters.');
       const controller = new AbortController();
       const timer = window.setTimeout(() => controller.abort(), 120000);
+      const failures: string[] = [];
       try {
-        let proxyUrl = '';
-        let providerError = '';
         try {
           const generated = await fetch('https://vexa-ai.pages.dev/image', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ prompt: prompt.slice(0, 1000), model: 'hd', preference: 'quality' }),
+            body: JSON.stringify({ prompt, model: 'hd', preference: 'quality' }),
             signal: controller.signal,
           });
           const result = await generated.json().catch(() => ({}));
-          if (!generated.ok || result?.success !== true || !result?.proxy_url) throw new Error(result?.error || 'Image provider returned HTTP ' + generated.status);
-          proxyUrl = String(result.proxy_url);
+          if (!generated.ok || result?.success !== true || typeof result?.proxy_url !== 'string') {
+            throw new Error(result?.error || 'Vexa image generation returned HTTP ' + generated.status + '.');
+          }
+          const imageResponse = await fetch(result.proxy_url, { signal: controller.signal, cache: 'no-store' });
+          if (!imageResponse.ok) throw new Error('Vexa image download returned HTTP ' + imageResponse.status + '.');
+          const blob = await imageResponse.blob();
+          if (!blob.type.startsWith('image/')) throw new Error('Vexa did not return a valid image file.');
+          return { data: { imageUrl: await blobToDataUrl(blob), mimeType: blob.type, mode: 'vexa-image' } };
         } catch (error: any) {
-          providerError = error?.message || 'The image provider was unavailable.';
+          if (controller.signal.aborted) throw error;
+          failures.push(error?.message || 'Vexa image generation was unavailable.');
         }
-        if (!proxyUrl) {
+
+        try {
           const url = new URL('https://image.pollinations.ai/prompt/' + encodeURIComponent(prompt));
           url.searchParams.set('width', '768');
           url.searchParams.set('height', '768');
@@ -204,22 +212,18 @@ export const api = {
           url.searchParams.set('private', 'true');
           url.searchParams.set('safe', 'true');
           url.searchParams.set('seed', String(Math.floor(Math.random() * 2147483647)));
-          const fallback = await fetch(url.toString(), { signal: controller.signal, cache: 'no-store' });
-          if (!fallback.ok) {
-            const detail = await fallback.text().catch(() => '');
-            throw new Error('Image generation failed. ' + providerError + ' | Pollinations HTTP ' + fallback.status + ': ' + detail.slice(0, 140));
+          const response = await fetch(url.toString(), { signal: controller.signal, cache: 'no-store' });
+          if (!response.ok) {
+            const detail = await response.text().catch(() => '');
+            throw new Error('Pollinations returned HTTP ' + response.status + ': ' + detail.slice(0, 140));
           }
-          const blob = await fallback.blob();
-          if (!blob.type.startsWith('image/')) throw new Error('The image service did not return an image.');
-          const imageUrl = await blobToDataUrl(blob);
-          return { data: { imageUrl, mimeType: blob.type, mode: 'fallback-image-service' } };
+          const blob = await response.blob();
+          if (!blob.type.startsWith('image/')) throw new Error('Pollinations did not return a valid image file.');
+          return { data: { imageUrl: await blobToDataUrl(blob), mimeType: blob.type, mode: 'pollinations-fallback' } };
+        } catch (error: any) {
+          failures.push(error?.message || 'Pollinations image generation was unavailable.');
+          throw new Error('Image generation is temporarily unavailable. ' + failures.join(' | '));
         }
-        const imageResponse = await fetch(proxyUrl, { signal: controller.signal, cache: 'no-store' });
-        if (!imageResponse.ok) throw new Error('The generated image could not be retrieved (HTTP ' + imageResponse.status + ').');
-        const blob = await imageResponse.blob();
-        if (!blob.type.startsWith('image/')) throw new Error('The image service did not return an image.');
-        const imageUrl = await blobToDataUrl(blob);
-        return { data: { imageUrl, mimeType: blob.type, mode: 'multi-provider-image-service' } };
       } finally {
         window.clearTimeout(timer);
       }
