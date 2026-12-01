@@ -27,6 +27,8 @@ Photos and prompts sent to community AI services leave the device and may be pro
 
 GitHub is used for source control and the automatic build only. The `Build and publish cookbook off GitHub` workflow uploads the production site to independent static hosting at Ship.page, so the public cookbook is not a GitHub Pages site. Anonymous Ship.page deployments are temporary unless claimed; the current free claim terms shown at deployment limit the initial claimed period, so long-term free hosting is not guaranteed. The AI runs browser-to-provider; no private server-side AI runtime or secret API keys are embedded in the repository.
 
+The latest public preview address is recorded in [`DEPLOYMENT.md`](./DEPLOYMENT.md) after each successful publish. The preview is independent of GitHub, while this repository remains its editable source.
+
 ## Run locally
 
 - Node.js 20 or newer
