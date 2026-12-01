@@ -738,3 +738,39 @@ a,button{ -webkit-tap-highlight-color:transparent}
 .handsfree-toggle input{accent-color:#e34b4b;width:17px;height:17px}
 .handsfree-note{display:block;color:#c2b2a3;font-size:10px;line-height:1.6;margin:0 0 12px;padding:0 3px}
 .voice-toggle input{accent-color:#e34b4b}
+
+
+/* AI-FIRST WORKSPACE — the companion opens first and stays above secondary tools */
+.chatpage{max-width:1440px!important;margin:0 auto!important;padding:clamp(20px,4vw,54px) clamp(14px,4vw,58px)!important}
+.chatpage>h1{font-size:clamp(38px,5vw,62px)!important;line-height:1.02!important;margin:10px 0 10px!important}
+.chatpage>p{font-size:14px!important;max-width:660px;margin:0 0 22px!important}
+.chatpage>.chatlayout{display:grid!important;grid-template-columns:minmax(230px,290px) minmax(0,1fr)!important;gap:18px!important;align-items:start!important;margin:0 0 22px!important}
+.chatpage .chatlayout aside{position:relative!important;top:auto!important;padding:22px!important;border-radius:18px!important;background:linear-gradient(155deg,#211116,#100d0f)!important;border:1px solid #653040!important;box-shadow:0 18px 48px #0007!important}
+.chatpage .chatlayout aside .aiicon{width:52px;height:52px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(135deg,#d72d49,#76182b);color:#fff;box-shadow:0 8px 25px #c9233c55}
+.chatpage .chatlayout aside h3{font-size:25px!important;margin:14px 0 4px!important}
+.chatpage .chatlayout aside h4{color:#ff9aa8!important;margin:22px 0 8px!important}
+.chatpage .chatlayout aside .cap{font-size:11px!important;color:#e7dadd!important;line-height:1.45}
+.chatpage .chatlayout aside .assistant-preferences{margin-top:14px}
+.chatpage .chat{min-width:0!important;border-radius:18px!important;border:1px solid #67303d!important;overflow:hidden!important;box-shadow:0 18px 52px #0008!important;background:#100d0f!important}
+.chatpage .chathead{padding:18px 20px!important;background:linear-gradient(100deg,#35121e,#1b1015)!important;border-bottom:1px solid #63303d!important}
+.chatpage .chathead b{font-size:15px!important;color:#fff!important}
+.chatpage .chathead span{color:#d9bfc5!important}
+.chatpage .messages{min-height:310px!important;max-height:54vh!important;padding:20px!important;background:radial-gradient(ellipse at top,#211318,#0d0b0c 72%)!important}
+.chatpage .msg{max-width:min(88%,720px)!important;padding:14px 16px!important;border:1px solid #4a2b34!important;border-radius:14px!important;line-height:1.65!important}
+.chatpage .msg.user{margin-left:auto!important;background:linear-gradient(135deg,#a9233c,#76182c)!important;border-color:#c64a60!important}
+.chatpage .msg.assistant{background:#21171b!important}
+.chatpage .quick{display:flex!important;gap:8px!important;flex-wrap:wrap!important;padding:12px 16px!important;background:#130e10!important}
+.chatpage .quick button{border-radius:999px!important;padding:10px 13px!important;font-size:11px!important;border-color:#67303d!important}
+.chatpage .chat form{display:flex!important;gap:9px!important;align-items:center!important;padding:14px!important;background:#0c090a!important;border-top:1px solid #42232c!important}
+.chatpage .chat form input{min-width:0!important;min-height:50px!important;border:1px solid #61303b!important;border-radius:12px!important;padding:0 15px!important;font-size:15px!important}
+.chatpage .chat form button{min-width:48px!important;min-height:48px!important;border-radius:12px!important;border:1px solid #713344!important}
+.chatpage .chat form button.send{background:linear-gradient(135deg,#e43b56,#8f1b32)!important;color:#fff!important}
+.chatpage .disclaimer{display:block;padding:0 16px 14px!important;background:#0c090a!important;color:#a9959a!important}
+.chatpage .automatic-research{margin:12px 0 18px!important}
+.chatpage .image-studio,.chatpage .camera-studio{margin:18px 0!important;padding:22px!important;border-radius:18px!important;box-shadow:0 14px 36px #0005!important}
+.chatpage .image-studio-heading,.chatpage .camera-studio-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}
+.chatpage .image-prompt{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.chatpage .image-prompt input{flex:1;min-width:180px;min-height:48px;border:1px solid #60303a;border-radius:11px;padding:0 14px}
+.chatpage .redbtn{border-radius:11px!important;min-height:46px;padding:12px 17px!important}
+@media(max-width:850px){.chatpage>.chatlayout{grid-template-columns:1fr!important}.chatpage .chatlayout aside{display:grid;grid-template-columns:1fr 1fr;gap:9px 14px}.chatpage .chatlayout aside .aiicon,.chatpage .chatlayout aside h3,.chatpage .chatlayout aside>p:first-of-type,.chatpage .chatlayout aside h4,.chatpage .assistant-preferences,.chatpage .handsfree-note{grid-column:1/-1}.chatpage .chatlayout aside .cap{margin:2px 0}.chatpage .messages{min-height:260px;max-height:48vh!important}}
+@media(max-width:560px){.chatpage{padding:24px 12px!important}.chatpage .chatlayout aside{padding:15px!important}.chatpage .chathead{gap:8px;padding:13px!important}.chatpage .chat-download{font-size:9px!important}.chatpage .messages{padding:13px!important}.chatpage .msg{max-width:96%!important}.chatpage .quick{padding:10px!important}.chatpage .quick button{font-size:10px!important}.chatpage .chat form{padding:10px!important}.chatpage .chat form input{font-size:14px!important}}
