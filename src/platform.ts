@@ -1,6 +1,6 @@
 import { askRedAIBrain, isRedAIBrainReady } from './redai-brain';
 import { answerOffline } from './offline-assistant.js';
-import { extractReaderSearchResults } from './web-search-utils.js';
+import { extractReaderSearchResults, extractDuckDuckGoHtmlResults } from './web-search-utils.js';
 
 const KITCHEN_SYSTEM = 'You are Red’s Kitchen Companion inside Little Red’s Big Cookbook by LittleRedBigSmile. Be a genuinely helpful, warm, thoughtful female companion: capable, curious, practical and honest. Help with cooking and general everyday questions. Suggest several dishes from ingredients rather than day-by-day meal plans. Use metric quantities by default; calculate carefully and show assumptions. Never invent live facts, web searches, sources, images or actions. When web research is supplied, base current claims on those results and cite them as Markdown links. Clearly say when evidence is incomplete. For food safety, advise checking current official guidance. Reply in the requested language.';
 
@@ -9,7 +9,7 @@ function isWebSearchRequest(messages: any[]) {
   if (!latest) return false;
 
   // Explicit browsing always wins, including requests to open a supplied URL.
-  const directCommand = /\b(search the web|search online|look (it|this|that|them) up|look up|google|check online|check the web|research online|fact.?check|browse the web|find sources|find references)\b/i.test(latest);
+  const directCommand = /\b(search(?:\s+the)?\s+web|web\s+search|search online|search the internet|search internet|look (it|this|that|them) up|look up|google|check online|check the web|research online|fact.?check|browse (?:the )?web|find sources|find references)\b/i.test(latest);
   const directPage = /\b(?:open|read|browse|visit|summari[sz]e)\b.{0,70}\b(?:this|the)?\s*(?:web)?(?:page|site|website|url|link|article)\b|https?:\/\//i.test(latest);
   const explicitLookup = directCommand || /\b(search|look up|google|research|check|verify|fact.?check|investigate)\b.{0,110}\b(web|online|internet|current|latest|today|recent|news|sources?|prices?|availability|opening hours|reviews?)\b|\b(on the web|online|on the internet)\b|\b(find me|find out|look into)\b.{0,90}\b(online|website|source|price|cost|review|news|current|latest)\b/i.test(latest);
   const timeSensitive = /\b(latest|current|right now|today|tonight|this week|this month|recent|breaking|news|weather|prices?|costs?|exchange rate|opening hours|available now|availability|new release|updated|reviews?|202[6-9])\b/i.test(latest);
@@ -75,6 +75,32 @@ async function searchWeb(query: string) {
     failures.push(error?.message || 'Tavily search unavailable');
   }
 
+  // Browser-safe HTML search fallback: a GET request through a CORS proxy.
+  // Parse real search cards instead of assuming Reader always returns Markdown.
+  try {
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 12000);
+    try {
+      const target = 'https://html.duckduckgo.com/html/?q=' + encodeURIComponent(query);
+      const response = await fetch('https://proxy.cors.dev/' + target, {
+        method: 'GET',
+        headers: { Accept: 'text/html,application/xhtml+xml' },
+        signal: controller.signal,
+        cache: 'no-store',
+      });
+      const html = await response.text();
+      const proxyError = response.headers.get('X-Cors-Error');
+      if (!response.ok || proxyError) throw new Error(proxyError || 'DuckDuckGo proxy returned HTTP ' + response.status);
+      const results = extractDuckDuckGoHtmlResults(html, 5);
+      if (!results.length) throw new Error('DuckDuckGo returned no extractable search cards.');
+      return results;
+    } finally {
+      window.clearTimeout(timer);
+    }
+  } catch (error: any) {
+    failures.push('DuckDuckGo HTML search: ' + (error?.message || 'unavailable'));
+  }
+
   // Independent fallbacks: Jina Reader fetches public search-engine result pages
   // server-side, avoiding browser CORS restrictions on the search engines themselves.
   const readerTargets = [
@@ -111,7 +137,36 @@ async function searchWeb(query: string) {
     if (attempt.status === 'rejected') failures.push(attempt.reason?.message || 'Search engine fallback unavailable');
   }
 
-  throw new Error('Live web search is temporarily unavailable. ' + failures.join(' | '));
+  // Last no-key knowledge fallback. This is not a full search-results page,
+  // but can provide sourced abstracts and related pages when SERPs are blocked.
+  try {
+    const url = new URL('https://api.duckduckgo.com/');
+    url.searchParams.set('q', query);
+    url.searchParams.set('format', 'json');
+    url.searchParams.set('no_html', '1');
+    url.searchParams.set('skip_disambig', '1');
+    const response = await fetch(url.toString(), { method: 'GET', headers: { Accept: 'application/json' }, cache: 'no-store' });
+    if (!response.ok) throw new Error('Instant Answer returned HTTP ' + response.status);
+    const body = await response.json();
+    const results: any[] = [];
+    if (body?.AbstractText && body?.AbstractURL) {
+      results.push({ title: body.Heading || 'DuckDuckGo answer', url: body.AbstractURL, content: body.AbstractText, index: 1 });
+    }
+    const addTopics = (items: any[]) => {
+      for (const item of items || []) {
+        if (item?.FirstURL && item?.Text) results.push({ title: String(item.Text).split(' - ')[0], url: item.FirstURL, content: item.Text, index: results.length + 1 });
+        if (Array.isArray(item?.Topics)) addTopics(item.Topics);
+        if (results.length >= 5) break;
+      }
+    };
+    addTopics(body?.RelatedTopics || []);
+    if (results.length) return results.slice(0, 5);
+    throw new Error('No instant-answer sources were returned.');
+  } catch (error: any) {
+    failures.push('DuckDuckGo Instant Answer: ' + (error?.message || 'unavailable'));
+  }
+
+  throw new Error('Live web search failed across all available providers. ' + failures.join(' | '));
 }
 
 async function browseLiveWeb(query: string) {
