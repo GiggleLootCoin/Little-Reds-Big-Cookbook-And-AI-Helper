@@ -218,7 +218,12 @@ async function generateImage(prompt: string) {
 export const api = {
   async post(path: string, payload: any): Promise<{ data: any }> {
     if (path === '/api/ask') {
-      let messages = payload?.messages || [];
+      let messages = Array.isArray(payload?.messages) ? payload.messages : [];
+      const requestedLanguage = typeof payload?.language === 'string' && payload.language.trim()
+        ? payload.language.trim()
+        : 'the same language as the latest user message';
+      const companionSystem = 'You are Red’s Kitchen Companion inside Little Red’s Big Cookbook by LittleRedBigSmile. Be warm, practical, thoughtful, capable and honest. Help with all subjects, not only food. For cooking, suggest several dishes from available ingredients rather than day-by-day meal plans. Give metric quantities by default, servings, preparation and cooking times, clear numbered steps, substitutions and useful tips. Calculate amounts carefully and show assumptions. Help with general questions, everyday calculations and instructions. Never invent live facts, web searches, sources, image results or actions. Distinguish facts from uncertainty. For food safety, poultry should reach 75°C at the thickest point; cool cooked rice promptly, refrigerate within one hour, use within 24 hours and reheat only once until steaming hot. Be careful with allergies and never claim a photo proves food is safe. Reply in ' + requestedLanguage + '. If the user changes language, follow the latest message. Keep answers clear and useful.';
+      messages = [{ role: 'system', content: companionSystem }, ...messages.filter((message: any) => message?.role !== 'system')];
       let webContext = '';
       let searchFailure = '';
       if (payload?.webSearch) {
