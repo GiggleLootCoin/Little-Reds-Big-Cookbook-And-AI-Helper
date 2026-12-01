@@ -1186,7 +1186,7 @@ function App() {
             {name:'West Africa',region:'West Africa',note:'Bold tomato, pepper and rice dishes',img:'photo-1512058564366-18510be2db19'},
             {name:'The Caribbean',region:'Jamaica',note:'Island-inspired coconut and rice',img:'photo-1516684732162-798a0062be99'},
             {name:'North Africa',region:'North Africa',note:'Warm spices and shared plates',img:'photo-1590412200988-a436970781fa'},
-            {name:'Mexico',region:'Mexico',note:'Fresh, lively and colourful food',img:'photo-1551505819-3b7f4a5b6f1a'}
+            {name:'Mexico',region:'Mexico',note:'Fresh, lively and colourful food',img:'photo-1722631864812-36f55a8dfcf2'}
           ].map(place=><button className="place-card" key={place.region} onClick={()=>{setRegion(place.region);setPage('discover')}}><img src={appImage('images/food/'+place.img+'.jpg')} alt={place.name} loading="lazy" decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/><span className="place-shade"/><span className="place-copy"><small>EXPLORE THE FLAVOURS</small><b>{place.name}</b><i>{place.note}</i><strong>VIEW RECIPES ↗</strong></span></button>)}</section>
           <p className="places-note">Regional inspiration for curious home cooks. Recipes may be adapted for everyday kitchens.</p>
         </main>
