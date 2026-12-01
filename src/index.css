@@ -1325,3 +1325,47 @@ main,section,article,aside,nav,header,footer{
     opacity:0!important;pointer-events:none!important;
   }
 }
+
+
+/* RELEASE FIX: remove the remaining light editorial panels on every screen */
+@media screen {
+  .editorial-home,
+  .editorial-feature,
+  .collection-preview,
+  .ingredient-callout,
+  .ingredient-copy,
+  .feature-heading,
+  .feature-layout,
+  .collection-grid {
+    background-color:#08090b!important;
+    color:#f5f0e9!important;
+  }
+  .ingredient-copy p,
+  .feature-heading>p,
+  .feature-heading h2,
+  .ingredient-copy h2,
+  .side-info b,
+  .collection-card,
+  .collection-card>b,
+  .collection-card small {
+    color:#f5f0e9!important;
+  }
+  .ingredient-callout,
+  .editorial-feature,
+  .collection-preview {
+    background-image:none!important;
+  }
+  .ingredient-art,
+  .collection-card,
+  .side-recipe {
+    background-color:#151619!important;
+    border-color:#493b38!important;
+  }
+  .collection-image {background:#151619!important}
+  .ingredient-copy>button,
+  .feature-heading>button {color:#ff9878!important;border-color:#805044!important}
+  input[type="checkbox"],input[type="radio"] {
+    appearance:none!important;-webkit-appearance:none!important;
+    display:none!important;width:0!important;height:0!important;
+  }
+}
