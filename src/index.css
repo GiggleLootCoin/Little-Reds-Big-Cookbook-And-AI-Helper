@@ -1256,3 +1256,41 @@ main,section,article,aside,nav,header,footer{
   .collection-card:hover,.content .grid .card:hover,
   .content .grid>button:hover {background:#1c1719!important}
 }
+
+
+/* FINAL PHONE UI CLEANUP: no pale panels or native checkbox squares */
+@media screen {
+  :root,html,body,#root,.app,main,.content,.editorial-home,.detail,.places-page {
+    background:#08090b!important;color:#f5f0e9!important;color-scheme:dark!important;
+  }
+  .content h1,.content h2,.content h3,.cardbody h3,.collection-card>b,
+  .columns h2,.columns h3,.chatpage h1 {color:#fff0e5!important}
+  .content>p,.cardbody p,.columns ul,.columns ol,.serves,.muted {color:#d0c3b8!important}
+  .content .grid .card,.content .grid>button,.collection-card,.filters,.finder,
+  .detailhero,.columns>section,.chatlayout>aside,.chat,.image-studio,.camera-studio,
+  .assistant-preferences,.voice-toggle,.voice-toggle-action,.web-search-control,
+  .gallery-card,.gallery-empty,.place-card,.photo-question,.automatic-search-note {
+    background:#151619!important;color:#f5f0e9!important;border-color:#493b38!important;
+  }
+  .finder textarea,.filters input,.filters select,.assistant-preferences select,
+  .always-ai-form input,.chat form,.chat form input,.image-prompt input,
+  .image-prompt-row input,.camera-question {
+    background:#101114!important;color:#f5f0e9!important;border-color:#51413b!important;
+  }
+  .voice-toggle-action {
+    display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;
+    padding:11px 14px;margin:10px 0;border:1px solid #805044!important;
+    border-radius:8px!important;color:#ffe9df!important;font:700 11px/1.4 inherit;
+    letter-spacing:.06em;cursor:pointer;
+  }
+  .voice-toggle-action[aria-pressed="true"] {
+    background:linear-gradient(135deg,#8e263b,#551a2b)!important;border-color:#d36b54!important;
+  }
+  .voice-toggle input[type="checkbox"],input[type="checkbox"] {
+    accent-color:#e34c43;
+  }
+  .msg,.msg.assistant,.quick button,.chips button,.bookmark {
+    background:#101114!important;color:#f5f0e9!important;border-color:#51413b!important;
+  }
+  .msg.user,.chat form .send,.always-ai-send,.redbtn,.install {color:#fff!important}
+}
