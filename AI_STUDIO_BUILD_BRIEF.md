@@ -1,45 +1,40 @@
-# Little Red’s Big Cookbook — AI Studio Build Brief
+# Little Red’s Big Cookbook — GitHub Finish Brief
 
-Project owner and creator: **LittleRedBigSmile**
-Product name: **Little Red’s Big Cookbook With Built In AI Helper**
+Project owner and creator: **LittleRedBigSmile**  
+Product title: **Little Red’s Big Cookbook**
 
-## Build objective
-Import and upgrade this existing repository in Google AI Studio Build mode. Preserve the current cookbook, design identity, recipe collection, ingredient-led discovery, saved recipes, gallery, camera/photo analysis, chat history, responsive layout and working features. Do not replace it with a generic chatbot, a meal planner, or a stripped-down demo.
+## Source and hosting
+- This GitHub repository is the sole source of truth.
+- Publish the responsive PWA through GitHub Pages and GitHub Actions.
+- Do not use AppDeploy, paid hosting, usage-credit platforms, Cloudflare, Netlify, Render, Replit, Lovable or Base44.
+- Keep the site static and phone-first. Do not pretend GitHub Pages supplies a private backend.
+- Do not add RedAI GGUF, Buddy, Pocket Companion or other separate projects to this Cookbook.
 
-## Mandatory product behaviour
-1. Ingredient-first cooking: users enter or photograph ingredients and receive several dish ideas they can make. Do not create day-by-day meal plans.
-2. Full recipe help: reliable quantities, metric conversions, serving scaling, substitutions, timings, temperatures, step-by-step directions, and clear assumptions. Use UK metric units by default, with unit conversion when requested.
-3. General companion: answer questions beyond food, help with everyday calculations and instructions, and perform live web research for current information with source links.
-4. Multilingual: automatically detect the language of each new message and respond in that language; support language switching at any point. Localise navigation, controls, errors, recipe text and spoken responses as far as practical. Do not limit support to English and Spanish.
-5. Voice: offer hands-free speech input with explicit microphone permission, safe start/stop controls, spoken replies, and a selector for available female and other voices. Detect browser/device limitations and explain them honestly; never pretend unsupported speech recognition works.
-6. Images: implement genuine server-side image generation using an available supported model and secure server-side credentials. Keep photo upload and image understanding. If image generation is unavailable under the free allowance, show a truthful explanation and do not leave a fake working button.
-7. Responsive web app for Android phones, tablets and desktop browsers. Provide installable PWA behaviour where supported.
-8. Privacy and safety: keep provider secrets server-side, never expose keys in browser code, explain when photos or messages are sent to an AI provider, and do not claim the AI is always correct.
+## Required experience
+1. Ingredient-first discovery: visitors enter ingredients and see practical dishes they can make. Never turn this into a rigid day-by-day meal plan.
+2. Detailed recipes: metric quantities, adjustable servings, prep/cook times, clear numbered methods, substitutions and budget alternatives.
+3. General AI companion: cooking help, calculations, directions, everyday questions and transparent live web research with source URLs.
+4. Multilingual interaction: automatic language detection and a broad language selector. AI replies and speech locale follow the selected/detected language. Continue expanding interface translations beyond English and Spanish.
+5. Voice: speech input, hands-free mode where supported, spoken replies and a selector for voices actually available on the device. Never claim a voice is available if the browser does not expose it.
+6. Photo understanding and image generation: use genuinely available community services; clearly report queue/provider failures instead of showing fake success.
+7. Local persistence: saved recipes, chat history and gallery remain available on the same browser/device; explain that they do not automatically sync.
+8. Accessibility and responsive layout: usable on Android phones, tablets and desktop browsers, including installable PWA behaviour where supported.
 
-## Critical technical requirements
-- Use Google AI Studio Build's server-side Node runtime for Gemini calls.
-- Use the platform's automatically configured server-side GEMINI_API_KEY secret. Do not ask the owner or end users to create, paste, or manage API keys.
-- Remove the existing browser-side localStorage API-key prompt and all client-side direct Gemini API calls.
-- Implement server routes for chat, image analysis, web-grounded answers and image generation. Validate inputs, handle rate limits and provider errors, and return readable errors.
-- Keep the key exclusively on the server. Never place it in Vite client variables, localStorage, source maps, or responses.
-- Do not deploy to a paid Cloud Run service or enable billing without explicit approval. First make a working shareable AI Studio app preview and test it.
-- Do not claim free public standalone hosting unless the actual hosting and ongoing AI inference costs are verified.
-- Preserve existing working functionality and the original brand. Credit only **LittleRedBigSmile** as creator; do not add unrelated model authors as project creators.
+## AI architecture
+- Use free/community inference endpoints directly from the browser only where their public terms and CORS support permit.
+- Never embed private credentials or ask visitors to paste secret keys into public client code.
+- Keep an offline cooking helper as a fallback, but never describe canned offline responses as full general AI.
+- Live web research must retrieve actual results and include exact source URLs. If search or extraction fails, say so and do not invent current facts.
+- Community inference and search services can be rate-limited, queued or unavailable. Explain this honestly; do not promise unlimited availability.
+- Do not add any AppDeploy SDK, server endpoint, model downloader, or local GGUF runtime.
 
-## Acceptance tests before calling it finished
-- A new visitor can use the AI helper without entering an API key.
-- Ingredient input returns multiple practical dish options, not a meal schedule.
-- Recipe scaling recalculates all measurable ingredients correctly.
-- Chat answers general non-food questions.
-- Web-search answers include source links when live search is used.
-- Photo analysis works on a real uploaded phone photo.
-- Image generation either works end-to-end or clearly reports a genuine availability limitation; no dead button.
-- Messages in at least five distinct languages are answered in the same language, including after switching languages mid-chat.
-- Voice controls work where the browser supports them and fail gracefully where it does not.
-- All primary navigation, saved recipes, downloads, camera/photo controls and responsive layouts are tested on a phone-sized viewport.
-- No build errors, browser console errors, missing backend routes, exposed secrets, or false success states.
+## Acceptance checks
+- `npm test`, `npx tsc --noEmit` and `npm run build` pass in GitHub Actions.
+- No references to RedAI/GGUF remain in the Cookbook UI or runtime.
+- Main ingredient discovery, recipe details, serving scaling, saved recipes, downloads, photo upload, gallery, language selection, voice controls and live search are exercised.
+- Chat works without an AppDeploy allowance or AppDeploy account.
+- Live search returns clickable source URLs when it succeeds and an honest failure message when it does not.
+- Verify mobile layout at phone width and avoid claims of device testing that has not been performed.
 
-## Owner's existing repository
-https://github.com/GiggleLootCoin/Little-Reds-Big-Cookbook-And-AI-Helper
-
-Start by importing this repository in Google AI Studio Build mode. Inspect the whole project before editing. Make incremental changes, test them, and keep the original repository connected for two-way GitHub sync.
+## Creator credit
+Use **LittleRedBigSmile** as the sole creator/developer credit.

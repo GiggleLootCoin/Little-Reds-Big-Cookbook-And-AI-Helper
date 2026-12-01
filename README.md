@@ -2,34 +2,38 @@
 
 By **LittleRedBigSmile**.
 
-A responsive, installable cookbook and AI companion. The recipe collection, ingredient matching, serving scaling, saved recipes, downloads and kitchen calculations run in the browser.
+A responsive, installable cookbook and practical AI kitchen companion. This repository is the source of truth; the app is built and hosted as a static site with **GitHub Pages**. It does not require AppDeploy, a paid hosting subscription, or a hosted backend.
 
-## AI features
+## What works in the browser
 
-The companion connects directly from the browser to the community-run AI Horde service:
-- General-purpose text chat using currently online community models.
-- Photo questions using an online vision-capable model when one is available.
-- Image creation through volunteer image-generation workers.
-- No personal API key, paid subscription or account setup is required for anonymous use.
+- Ingredient-led dish discovery: enter ingredients and find matching recipes. No day-by-day meal plan.
+- Recipe instructions, metric quantities, serving scaling, kitchen conversions and practical cooking guidance.
+- Saved recipes, chat history, generated-image gallery and downloads stored locally on the device.
+- Multilingual chat and speech locale selection: automatic language detection plus English, Spanish, French, German, Italian, Portuguese, Dutch, Polish, Arabic, Hindi, Mandarin Chinese and Japanese. The app interface is currently most fully localised in English and Spanish; AI replies follow the selected or detected language.
+- Speech input and spoken replies where the browser/device supports them; available voices are supplied by the device and browser.
+- Optional live web research using public search endpoints. Search services and page extraction can be blocked or rate-limited; the assistant must say when live results were not retrieved.
+- Photo analysis and image generation through community/free services where workers are available.
+- Responsive PWA layout for Android, iOS, tablets and desktop browsers; core cookbook features work offline after the app has been cached.
 
-The anonymous service identifier is built into the client. It is not a private credential. Anonymous requests have the lowest queue priority, share a public concurrency limit and may be restricted during high load. Workers and supported models can come and go, so responses may be slow or unavailable. This is a best-effort free route, not guaranteed dedicated compute.
+## AI service and availability
 
-Photos and prompts submitted to AI features are sent to AI Horde and processed by volunteer workers. Do not submit private, confidential or sensitive images. AI can make mistakes; never rely on it alone for allergy, food-safety, medical, legal or other critical decisions.
+Online text and image generation use the community-run AI Horde service with its public anonymous identifier. This does not consume AppDeploy credits and does not require the owner or visitor to paste an API key. Anonymous requests have the lowest queue priority and depend on volunteer workers. Response times, model availability and image generation are not guaranteed. A local offline cooking helper remains available when online AI is unavailable.
 
-## Other features
+Live web search uses public endpoints from the browser. Those endpoints may change, block requests or impose their own limits. The app must never invent sources or claim that it searched successfully when it did not.
 
-- Ingredient-led recipe discovery, recipe scaling and kitchen conversions.
-- Saved recipes, chat history and image gallery stored locally in the browser.
-- Browser speech input/output where supported by the device.
-- External browser search when the user enables the web-search option. Search results are not automatically imported into the chat.
-- Responsive web app for Android, iOS, tablets and desktop browsers.
+Photos and prompts sent to community AI services leave the device and may be processed by volunteer workers. Do not submit private, confidential or sensitive images. AI can make mistakes; verify food safety, allergies and other important decisions independently.
+
+## Hosting
+
+GitHub Pages serves the static site. GitHub Actions runs tests, TypeScript checks and the production build before publishing. GitHub Pages hosting does not provide a private server-side AI runtime. The current free/community AI approach is therefore browser-to-provider; no secret API keys are embedded in the repository.
 
 ## Run locally
 
-- Install Node.js 20 or newer.
+- Node.js 20 or newer
 - `npm install`
 - `npm test`
+- `npx tsc --noEmit`
 - `npm run build`
 - `npm run dev`
 
-Browser speech availability and voice choices depend on the device and browser. Local saved content does not automatically synchronise between devices.
+Voice choices and speech recognition depend on the installed Android/browser speech services. Saved recipes and history are local to each browser and do not automatically synchronise between devices.

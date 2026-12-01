@@ -1,6 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { api, image as imageTools, isRedAIBrainReady, loadRedAIBrain } from './platform';
-import { scaledIngredient } from './recipe-utils';
+import { useEffect, useMemo, useState } from 'react';
+import { api, image as imageTools } from './platform';
 import {
   ChefHat,
   Search,
@@ -504,44 +503,22 @@ const data = [
     tags: ['chickpeas', 'carrot', 'courgette', 'tomato'],
   },
 ];
-const kitchenHacks = [
-  ['Keep herbs fresh', 'Trim the stems, stand soft herbs in a glass with a little water, cover loosely and refrigerate. Change the water regularly.'],
-  ['Rescue stale bread', 'Sprinkle lightly with water and warm in a 180°C oven for 5–8 minutes. Best eaten straight away.'],
-  ['Stop pasta sticking', 'Use plenty of boiling water, stir during the first minute and cook until just tender. A little oil is not a substitute for stirring.'],
-  ['Make onions easier to slice', 'Chill them for 10–15 minutes first and use a sharp knife. A fan or good ventilation can help with fumes.'],
-  ['Get more lemon juice', 'Roll a room-temperature lemon firmly under your palm before cutting and squeezing.'],
-  ['Keep avocado from browning', 'Press food-safe wrap directly against the cut surface or store in an airtight container in the fridge. Use promptly.'],
-  ['Crisp roast potatoes', 'Parboil, drain, let steam escape, rough up the edges, then roast in preheated hot fat with space around each piece.'],
-  ['Thicken a sauce', 'Mix a little cornflour with cold water to make a smooth slurry, then whisk gradually into a simmering sauce.'],
-  ['Fix an oversalted soup', 'Dilute with unsalted stock or water, then add more vegetables, beans or grains. A potato does not magically absorb salt.'],
-  ['Keep salad leaves crisp', 'Wash, dry thoroughly and store in a container with a clean dry towel to absorb excess moisture.'],
-  ['Freeze leftover tomato paste', 'Spoon tablespoon portions onto a lined tray, freeze, then transfer to a labelled freezer container.'],
-  ['Use up ripe bananas', 'Peel and freeze in portions for smoothies, baking or porridge.'],
-  ['Stop cheese drying out', 'Wrap it well, keep it refrigerated and store away from strong-smelling foods. Follow the pack guidance.'],
-  ['Make rice fluffy', 'Rinse if the variety benefits from it, measure liquid carefully, keep the lid on while cooking and rest before fluffing.'],
-  ['Peel garlic quickly', 'Separate the cloves and press each gently with the flat side of a knife before removing the skin.'],
-  ['Avoid watery mushrooms', 'Cook in a hot pan in batches so moisture can evaporate instead of steaming them.'],
-  ['Save pasta water', 'Before draining, reserve a mug of starchy cooking water to loosen and help bind a pasta sauce.'],
-  ['Keep brown sugar soft', 'Store airtight. If it hardens, place a small piece of fresh bread in the sealed container briefly, then remove it.'],
-  ['Make buttermilk in a pinch', 'For many baking recipes, add 1 tablespoon lemon juice or vinegar to 240 ml milk and leave for 5–10 minutes. Results vary by recipe.'],
-  ['Cool food safely', 'Divide large batches into shallow containers and refrigerate promptly; do not leave cooked food sitting out for hours.'],
-  ['Reheat leftovers safely', 'Reheat until steaming hot throughout, stirring where needed. Only reheat once and follow local food-safety guidance.'],
-  ['Stop herbs burning in a pan', 'Add delicate fresh herbs near the end; add woody herbs earlier so they have time to release flavour.'],
-  ['Balance a sharp tomato sauce', 'Simmer longer to mellow it, or add a small amount of sweetness or fat gradually and taste as you go.'],
-  ['Make better scrambled eggs', 'Use gentle heat, stir slowly and remove the pan while the eggs are still slightly glossy; residual heat finishes them.'],
-  ['Measure sticky ingredients', 'Lightly oil the measuring spoon for syrup or honey so it slides out more easily.'],
-];
-
 const nav = [
   ['home', 'Home'],
   ['discover', 'Discover'],
   ['ingredients', 'Ingredients'],
-  ['hacks', 'Kitchen Hacks'],
-  ['assistant', 'Kitchen Companion'],
+  ['assistant', 'AI Companion'],
   ['gallery', 'Gallery'],
   ['saved', 'Saved'],
 ];
-
+function scaledIngredient(line: string, baseServings: number, targetServings: number) {
+  const match = line.match(/^(\d+(?:\.\d+)?|\d+\/\d+)(\s+.*)$/);
+  if (!match || baseServings <= 0) return line;
+  const raw = match[1];
+  const amount = raw.includes('/') ? Number(raw.split('/')[0]) / Number(raw.split('/')[1]) : Number(raw);
+  const scaled = Math.round(amount * targetServings / baseServings * 100) / 100;
+  return String(scaled) + match[2];
+}
 type GalleryImage = { id: string; dataUrl: string; prompt: string; createdAt: number };
 const GALLERY_DB = 'little-red-big-cookbook-gallery';
 function openGalleryDb(): Promise<IDBDatabase> {
@@ -558,13 +535,9 @@ function openGalleryDb(): Promise<IDBDatabase> {
 async function readGalleryImages(): Promise<GalleryImage[]> {
   const db = await openGalleryDb();
   return new Promise((resolve, reject) => {
-    const tx = db.transaction('images', 'readonly');
-    const request = tx.objectStore('images').getAll();
+    const request = db.transaction('images', 'readonly').objectStore('images').getAll();
     request.onsuccess = () => resolve((request.result as GalleryImage[]).sort((a,b) => b.createdAt-a.createdAt));
-    request.onerror = () => reject(request.error || new Error('Could not read your image gallery.'));
-    tx.oncomplete = () => db.close();
-    tx.onerror = () => { db.close(); reject(tx.error || new Error('Could not read your image gallery.')); };
-    tx.onabort = () => { db.close(); reject(tx.error || new Error('The gallery read was interrupted.')); };
+    request.onerror = () => reject(request.error);
   });
 }
 async function writeGalleryImage(item: GalleryImage): Promise<void> {
@@ -572,9 +545,8 @@ async function writeGalleryImage(item: GalleryImage): Promise<void> {
   return new Promise((resolve, reject) => {
     const tx = db.transaction('images', 'readwrite');
     tx.objectStore('images').put(item);
-    tx.oncomplete = () => { db.close(); resolve(); };
-    tx.onerror = () => { db.close(); reject(tx.error || new Error('Could not save this image.')); };
-    tx.onabort = () => { db.close(); reject(tx.error || new Error('The image save was interrupted.')); };
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error || new Error('Could not save this image.'));
   });
 }
 async function eraseGalleryImage(id: string): Promise<void> {
@@ -582,9 +554,8 @@ async function eraseGalleryImage(id: string): Promise<void> {
   return new Promise((resolve, reject) => {
     const tx = db.transaction('images', 'readwrite');
     tx.objectStore('images').delete(id);
-    tx.oncomplete = () => { db.close(); resolve(); };
-    tx.onerror = () => { db.close(); reject(tx.error || new Error('Could not remove this image.')); };
-    tx.onabort = () => { db.close(); reject(tx.error || new Error('The image removal was interrupted.')); };
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
   });
 }
 function downloadTextFile(filename: string, text: string) {
@@ -596,22 +567,8 @@ function downloadTextFile(filename: string, text: string) {
 function safeFileName(value: string) {
   return value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0,60) || 'cookbook-download';
 }
-function loadLocal(key: string, fallback: any) {
-  try {
-    const value = JSON.parse(localStorage.getItem(key) || 'null');
-    if (Array.isArray(fallback)) {
-      if (!Array.isArray(value)) return fallback;
-      if (key === 'red-cookbook-saved') return value.filter(item => typeof item === 'string').slice(0, 500);
-      if (key === 'red-cookbook-chat') return value.filter(item => item && (item.role === 'user' || item.role === 'assistant') && typeof item.content === 'string').slice(-60);
-    }
-    return value ?? fallback;
-  } catch { return fallback; }
-}
 function App() {
-  const [installPrompt, setInstallPrompt] = useState<any>(null),
-    [installed, setInstalled] = useState(false),
-    [language, setLanguage] = useState(() => { try { return localStorage.getItem('red-cookbook-language') || 'auto'; } catch { return 'auto'; } }),
-    [page, setPage] = useState('home'),
+  const [page, setPage] = useState('home'),
     [gallery, setGallery] = useState<GalleryImage[]>([]),
     [galleryReady, setGalleryReady] = useState(false),
     [query, setQuery] = useState(''),
@@ -619,19 +576,14 @@ function App() {
     [ingredients, setIngredients] = useState(''),
     [active, setActive] = useState<any>(null),
     [servings, setServings] = useState(4),
-    [saved, setSaved] = useState<string[]>(loadLocal('red-cookbook-saved', [])),
+    [saved, setSaved] = useState<string[]>([]),
     [input, setInput] = useState(''),
     [busy, setBusy] = useState(false),
     [voice, setVoice] = useState(true),
-    [voiceChoice, setVoiceChoice] = useState(() => { try { return localStorage.getItem('red-cookbook-voice') || ''; } catch { return ''; } }),
+    [language, setLanguage] = useState('en-GB'),
     [availableVoices, setAvailableVoices] = useState<SpeechSynthesisVoice[]>([]),
-    [handsFree, setHandsFree] = useState(false),
-    [listening, setListening] = useState(false),
+    [selectedVoice, setSelectedVoice] = useState(''),
     [webSearch, setWebSearch] = useState(false),
-    [redAiReady, setRedAiReady] = useState(() => isRedAIBrainReady()),
-    [redAiLoading, setRedAiLoading] = useState(false),
-    [redAiProgress, setRedAiProgress] = useState(0),
-    [redAiError, setRedAiError] = useState(''),
     [imagePrompt, setImagePrompt] = useState(''),
     [generatedImage, setGeneratedImage] = useState(''),
     [imageBusy, setImageBusy] = useState(false),
@@ -640,77 +592,33 @@ function App() {
     [cameraPreview, setCameraPreview] = useState(''),
     [cameraBusy, setCameraBusy] = useState(false),
     [cameraQuestion, setCameraQuestion] = useState('What ingredients and items can you identify? What can I make with them?'),
-    [chat, setChat] = useState<any[]>(loadLocal('red-cookbook-chat', [
+    [chat, setChat] = useState<any[]>([
       {
         role: 'assistant',
         content:
           'Hello! I’m Red’s Kitchen Companion. Tell me what ingredients you have, what you fancy, or ask me anything about cooking. I can calculate quantities, scale servings and explain techniques.',
       },
-    ]));
-  useEffect(() => { try { localStorage.setItem('red-cookbook-saved', JSON.stringify(saved)); } catch {} }, [saved]);
-  useEffect(() => {
-    const compact = chat.slice(-60).map(({ image, ...message }) => ({
-      ...message,
-      ...(typeof image === 'string' && !image.startsWith('data:') ? { image } : {}),
-    }));
-    try { localStorage.setItem('red-cookbook-chat', JSON.stringify(compact)); } catch {}
-  }, [chat]);
-  useEffect(() => {
-    const captureInstall = (event: any) => { event.preventDefault(); setInstallPrompt(event); };
-    const markInstalled = () => { setInstalled(true); setInstallPrompt(null); };
-    window.addEventListener('beforeinstallprompt', captureInstall);
-    window.addEventListener('appinstalled', markInstalled);
-    return () => {
-      window.removeEventListener('beforeinstallprompt', captureInstall);
-      window.removeEventListener('appinstalled', markInstalled);
-    };
-  }, []);
-  const messagesRef = useRef<HTMLDivElement>(null);
-  useEffect(() => { if (messagesRef.current) messagesRef.current.scrollTop = messagesRef.current.scrollHeight; }, [chat, busy]);
+    ]);
   useEffect(() => {
     readGalleryImages().then(setGallery).catch(() => setGallery([])).finally(() => setGalleryReady(true));
-    const loadVoices = () => setAvailableVoices('speechSynthesis' in window ? speechSynthesis.getVoices() : []);
-    loadVoices();
-    if ('speechSynthesis' in window) speechSynthesis.addEventListener('voiceschanged', loadVoices);
-    return () => { if ('speechSynthesis' in window) speechSynthesis.removeEventListener('voiceschanged', loadVoices); };
   }, []);
-  useEffect(() => { try { localStorage.setItem('red-cookbook-voice', voiceChoice); } catch {} }, [voiceChoice]);
-  useEffect(() => { try { localStorage.setItem('red-cookbook-language', language); } catch {} }, [language]);
-  const recognitionRef = useRef<any>(null);
-  const handsFreeRef = useRef(false);
-  useEffect(() => { handsFreeRef.current = handsFree; }, [handsFree]);
-  useEffect(() => { if (cameraPreview) return () => URL.revokeObjectURL(cameraPreview); }, [cameraPreview]);
-  useEffect(() => () => { try { recognitionRef.current?.stop(); } catch {} if ('speechSynthesis' in window) speechSynthesis.cancel(); }, []);
-  function startHandsFreeListening(force = false) {
-    if (!handsFree && !force) return;
-    const SR = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
-    if (!SR) { setHandsFree(false); setListening(false); alert(tr('Hands-free speech recognition is not available here. Try Chrome on Android.', 'El reconocimiento de voz manos libres no está disponible aquí. Prueba Chrome en Android.')); return; }
-    try { recognitionRef.current?.stop(); } catch {}
-    const rec = new SR(); recognitionRef.current = rec; rec.lang = speechLocale; rec.continuous = false; rec.interimResults = false;
-    rec.onstart = () => setListening(true);
-    rec.onresult = (event: any) => { const transcript = Array.from(event.results as any).filter((result: any) => result.isFinal).map((result: any) => result[0]?.transcript || '').join(' ').trim(); if (transcript) { setListening(false); try { rec.stop(); } catch {} ask(transcript); } };
-    rec.onerror = () => { setListening(false); setHandsFree(false); if (recognitionRef.current === rec) recognitionRef.current = null; };
-    rec.onend = () => { setListening(false); if (recognitionRef.current === rec) recognitionRef.current = null; };
-    try { rec.start(); } catch { setListening(false); setHandsFree(false); }
-  }
-  function stopHandsFree() { setHandsFree(false); setListening(false); try { recognitionRef.current?.stop(); } catch {} recognitionRef.current = null; if ('speechSynthesis' in window) speechSynthesis.cancel(); }
-  const es = language === 'es' || (language === 'auto' && (navigator.language || '').toLowerCase().startsWith('es'));
-  const speechLocale = language === 'es' ? 'es-ES' : language === 'en' ? 'en-GB' : (navigator.language || 'en-GB');
-  const tr = (en: string, spanish: string) => es ? spanish : en;
+  useEffect(() => {
+    if (!('speechSynthesis' in window)) return;
+    const loadVoices = () => setAvailableVoices(window.speechSynthesis.getVoices());
+    loadVoices();
+    window.speechSynthesis.addEventListener?.('voiceschanged', loadVoices);
+    return () => window.speechSynthesis.removeEventListener?.('voiceschanged', loadVoices);
+  }, []);
   function speakReply(text: string) {
     if (!voice || !('speechSynthesis' in window)) return;
-    speechSynthesis.cancel();
+    window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
-    const selected = availableVoices.find(v => v.name === voiceChoice);
-    const voicePrefix = speechLocale.split('-')[0];
-    const preferred = availableVoices.find(v => v.lang.toLowerCase().startsWith(voicePrefix) && /female|woman|susan|serena|hazel|sonia|libby|kate/i.test(v.name));
-    const preferredLanguageVoice = availableVoices.find(v => v.lang.toLowerCase().startsWith(voicePrefix));
-    utterance.lang = speechLocale;
-    utterance.voice = selected || preferred || preferredLanguageVoice || availableVoices[0] || null;
-    utterance.lang = utterance.voice?.lang || (es ? 'es-ES' : 'en-GB');
-    utterance.onend = () => { if (handsFreeRef.current) window.setTimeout(() => startHandsFreeListening(), 450); };
-    utterance.onerror = () => { if (handsFreeRef.current) window.setTimeout(() => startHandsFreeListening(), 700); };
-    speechSynthesis.speak(utterance);
+    utterance.lang = language;
+    const languagePrefix = language.toLowerCase().split('-')[0];
+    const chosen = availableVoices.find(item => item.name === selectedVoice && item.lang.toLowerCase().startsWith(languagePrefix));
+    const matchingVoice = chosen || availableVoices.find(item => item.lang.toLowerCase().startsWith(languagePrefix));
+    if (matchingVoice) utterance.voice = matchingVoice;
+    window.speechSynthesis.speak(utterance);
   }
   const filtered = useMemo(
     () =>
@@ -718,7 +626,7 @@ function App() {
         r =>
           (region === 'All' ||
             r.region.toLowerCase().includes(region.toLowerCase())) &&
-          (r.name + ' ' + r.region + ' ' + r.intro + ' ' + r.tags.join(' ') + ' ' + r.ingredients.join(' '))
+          (r.name + ' ' + r.region + ' ' + r.tags.join(' '))
             .toLowerCase()
             .includes(query.toLowerCase())
       ),
@@ -730,26 +638,15 @@ function App() {
       .split(/[, ]+/)
       .filter(x => x.length > 2);
     return data
-      .map(r => {
-        const searchable = [...r.tags, ...r.ingredients].join(' ').toLowerCase();
-        return {
-          ...r,
-          matched: words.filter(w => searchable.includes(w) || (w.endsWith('s') && searchable.includes(w.slice(0, -1)))),
-        };
-      })
+      .map(r => ({
+        ...r,
+        matched: r.tags.filter(t =>
+          words.some(w => t.includes(w) || w.includes(t))
+        ),
+      }))
       .filter(r => r.matched.length)
       .sort((a, b) => b.matched.length - a.matched.length);
   }, [ingredients]);
-  async function activateRedAIBrain() {
-    if (redAiLoading || redAiReady) return;
-    setRedAiLoading(true); setRedAiError(''); setRedAiProgress(0);
-    try {
-      await loadRedAIBrain(percent => setRedAiProgress(percent));
-      setRedAiReady(true);
-    } catch (error: any) {
-      setRedAiError(error?.message || 'Could not load the RedAI brain.');
-    } finally { setRedAiLoading(false); }
-  }
   async function ask(text = input) {
     if (!text.trim() || busy) return;
     const msgs = [...chat, { role: 'user', content: text }];
@@ -757,16 +654,15 @@ function App() {
     setInput('');
     setBusy(true);
     try {
-      // A question about whether the assistant CAN create images is not an image-generation command.
-      // Only generate when the user actually asks for a picture, preferably with a subject.
-      const directImageRequest = /\b(show|give|make|create|generate|draw|render|produce|paint|illustrate)\s+(me\s+)?(an?\s+)?(image|picture|photo|illustration|artwork|portrait|wallpaper|graphic|visual)\b/i.test(text);
-      const describedImageRequest = /\b(generate|create|draw|make|render|paint|illustrate)\s+(me\s+)?(an?\s+)?(image|picture|photo|illustration|artwork|portrait|wallpaper|graphic|visual)\s+(of|showing|with|for)\s+\S+/i.test(text);
-      const capabilityOnlyQuestion = /\b(can|could|would|do)\s+you\s+(also\s+)?(generate|create|draw|make|render|paint|illustrate)\s+(an?\s+)?(images?|pictures?|photos?|illustrations?|artworks?|portraits?|wallpapers?|graphics?|visuals?)\s*[?!.]*$/i.test(text.trim());
-      const wantsImage = !capabilityOnlyQuestion && (directImageRequest || describedImageRequest);
+      const imageAction = /\b(generate|create|draw|make|render|design|produce|paint|illustrate)\b/i.test(text);
+      const imageSubject = /\b(images?|pictures?|photos?|illustrations?|artworks?|portraits?|wallpapers?|graphics?|visuals?|art)\b/i.test(text);
+      const directImageRequest = /\b(show|give|make|create|generate|draw|render|produce|paint)\s+(me\s+)?(an?\s+)?(image|picture|photo|illustration|artwork|portrait|wallpaper|graphic|visual)\b/i.test(text);
+      const wantsImage = (imageAction && imageSubject) || directImageRequest || /\b(can|could|would)\s+you\s+(generate|create|draw|make|render)\s+(images?|pictures?|photos?|artwork|visuals?)\b/i.test(text);
       if (wantsImage) {
         setImageBusy(true);
         const imageResult = await api.post('/api/generate-image', { prompt: text.trim() });
-        const imageUrl = imageResult.data?.imageUrl;
+        const imageData = imageResult.data?.image;
+        const imageUrl = imageResult.data?.imageUrl || (typeof imageData === 'string' && imageData.startsWith('data:') ? imageData : imageData ? 'data:' + (imageResult.data?.mimeType || 'image/png') + ';base64,' + imageData : '');
         if (!imageUrl) throw new Error(imageResult.data?.error || 'The image service returned no image.');
         setGeneratedImage(imageUrl);
         try {
@@ -781,11 +677,7 @@ function App() {
         speakReply(imageReply);
         return;
       }
-      const languageInstruction = language === 'auto' ? 'Detect the language of the latest user message and reply naturally in that same language. Follow language changes.' : es ? 'Responde siempre en español claro y natural, salvo que el usuario pida otro idioma.' : 'Reply in clear, natural English unless the user asks for another language.';
-      const companionRules = 'You are Red’s Kitchen Companion, a capable, thoughtful general-purpose assistant created for LittleRedBigSmile. Answer the exact question first, clearly and naturally. Help with cooking, ingredient ideas, quantities, unit conversions, recipe scaling, practical instructions, directions and everyday questions. Show calculations step by step when useful; use metric units by default and state assumptions. If asked whether you are working, say you are available and answer the specific capabilities accurately. Image creation is available through the Create Image feature; do not start image generation just because the user asks whether you can generate images. When live web search is enabled, real search results and available page text are retrieved and supplied to you; cite only the supplied source URLs. If search fails, say so clearly. Never output interface labels, download instructions, random numbers, rate limits or irrelevant fragments as an answer. Never claim a search, image or action succeeded unless it actually did. Be honest about limitations and ask one concise question only when needed. For food safety and allergies, be cautious and recommend authoritative checks.';
-      const bilingualMessages = [{ role: 'system', content: languageInstruction + ' ' + companionRules }, ...msgs.slice(-12)];
-      // Prefer the stronger online assistant for normal conversation. The local GGUF is retained as a fallback.
-      const r = await api.post('/api/ask', { messages: bilingualMessages, webSearch, language });
+      const r = await api.post('/api/ask', { messages: msgs.slice(-12), webSearch, language: ({ 'en-GB': 'English (UK)', 'en-US': 'English (US)', es: 'Spanish', fr: 'French', de: 'German', it: 'Italian', pt: 'Portuguese', nl: 'Dutch', pl: 'Polish', ar: 'Arabic', hi: 'Hindi', zh: 'Chinese (Mandarin)', ja: 'Japanese' } as Record<string, string>)[language] || 'English (UK)' });
       const answer =
         r.data?.answer ||
         'I could not get a response just now. Please try again.';
@@ -797,21 +689,17 @@ function App() {
         {
           role: 'assistant',
           content:
-            e?.response?.data?.error || e?.message || 'The companion could not complete that response.',
+            e?.response?.data?.error || e?.message || 'The AI service could not be reached. Check your connection and try again.',
         },
       ]);
     } finally {
       setBusy(false);
       setImageBusy(false);
-      if (handsFreeRef.current && (!voice || !('speechSynthesis' in window))) window.setTimeout(() => startHandsFreeListening(), 650);
     }
   }
   function chooseCameraPhoto(event: React.ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
-    if (!file) return;
-    event.target.value = '';
-    const looksLikeImage = file.type.startsWith('image/') || /\.(jpe?g|png|webp|gif|heic|heif|avif)$/i.test(file.name);
-    if (!looksLikeImage) { alert('Please choose an image from your camera or gallery.'); return; }
+    if (!file) return;    if (!file.type.startsWith('image/')) { alert('Please choose an image from your camera or gallery.'); return; }
     if (cameraPreview) URL.revokeObjectURL(cameraPreview);
     setCameraFile(file); setCameraPreview(URL.createObjectURL(file));
   }
@@ -824,7 +712,7 @@ function App() {
     setCameraBusy(true);
     try {
       const prepared = await imageTools.resizeIfNeeded(cameraFile, { maxDimension:1600, maxPixels:2000000, quality:0.82, mimeType:'image/jpeg' });
-      const r = await api.post('/api/ask-image', { image:prepared.data, mimeType:prepared.mimeType, question:cameraQuestion.trim() || 'Identify what is visible and suggest practical next steps.', language });
+      const r = await api.post('/api/ask-image', { image:prepared.data, mimeType:prepared.mimeType, question:cameraQuestion.trim() || 'Identify what is visible and suggest practical next steps.' });
       const answer = r.data?.answer || r.data?.error || 'I could not analyse that photo.';
       setChat(m => [...m, {role:'user',content:'📷 Photo shared: '+cameraQuestion},{role:'assistant',content:answer}]);
       setPage('assistant'); clearCameraPhoto();
@@ -842,7 +730,7 @@ function App() {
     downloadTextFile(safeFileName(active.name) + '.txt', content);
   }
   function downloadConversation() {
-    downloadTextFile('red-kitchen-companion-conversation.txt', chat.map(m => (m.role === 'user' ? 'YOU' : 'RED’S KITCHEN AI') + '\n' + m.content).join('\n\n'));
+    downloadTextFile('red-kitchen-ai-conversation.txt', chat.map(m => (m.role === 'user' ? 'YOU' : 'RED’S KITCHEN AI') + '\n' + m.content).join('\n\n'));
   }
   async function makeImage() {
     if (!imagePrompt.trim() || imageBusy) return;
@@ -850,7 +738,9 @@ function App() {
     setImageError('');
     try {
       const r = await api.post('/api/generate-image', { prompt: imagePrompt.trim() });
-      const dataUrl = r.data?.imageUrl;
+      const data = r.data?.image;
+      const mime = r.data?.mimeType || 'image/png';
+      const dataUrl = r.data?.imageUrl || (typeof data === 'string' && data.startsWith('data:') ? data : data ? 'data:' + mime + ';base64,' + data : '');
       if (!dataUrl) throw new Error(r.data?.error || 'No image was returned.');
       setGeneratedImage(dataUrl);
       try {
@@ -867,28 +757,17 @@ function App() {
     }
   }
   function mic() {
-    const SR = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
-    if (!SR) { alert('Voice input is not supported in this browser. Try Chrome.'); return; }
-    if (handsFree) stopHandsFree();
-    try { recognitionRef.current?.stop(); } catch {}
-    const rec = new SR();
-    recognitionRef.current = rec;
-    rec.lang = speechLocale; rec.continuous = false; rec.interimResults = false;
-    rec.onresult = (e: any) => { const transcript = e.results?.[0]?.[0]?.transcript; if (transcript) setInput(transcript); };
-    rec.onerror = () => alert('The microphone could not hear you. Check microphone permission and try again.');
-    rec.onend = () => { if (recognitionRef.current === rec) recognitionRef.current = null; };
-    try { rec.start(); } catch { recognitionRef.current = null; alert('The microphone could not start. Check browser microphone permission and try again.'); }
-  }
-  async function installApp() {
-    if (!installPrompt) { alert('To install, open your browser menu and choose Install app or Add to Home screen.'); return; }
-    try {
-      await installPrompt.prompt();
-      await installPrompt.userChoice;
-      setInstallPrompt(null);
-    } catch {
-      setInstallPrompt(null);
-      alert('Your browser could not start installation. Use its menu and choose Add to Home screen.');
+    const SR =
+      (window as any).SpeechRecognition ||
+      (window as any).webkitSpeechRecognition;
+    if (!SR) {
+      alert('Voice input is not supported in this browser. Try Chrome.');
+      return;
     }
+    const rec = new SR();
+    rec.lang = language;
+    rec.onresult = (e: any) => setInput(e.results[0][0].transcript);
+    rec.start();
   }
   function card(r: any) {
     return (
@@ -938,23 +817,28 @@ function App() {
           <b>LITTLE RED’S</b>
           <span>BIG COOKBOOK</span>
         </div>
-        <label className="language-switch" aria-label="Language / Idioma"><span>LANG / IDIOMA</span><select value={language} onChange={e => setLanguage(e.target.value)}><option value="auto">Auto-detect / Detectar idioma</option><option value="en">English</option><option value="es">Español</option></select></label>
         <nav>
           {nav.map(n => (
             <button
-              key={n[0]}
               className={page === n[0] ? 'on' : ''}
               onClick={() => {
                 setPage(n[0]);
                 setActive(null);
               }}
             >
-              {language === 'es' ? ({ home: 'Inicio', discover: 'Descubrir', ingredients: 'Ingredientes', assistant: 'Asistente IA', gallery: 'Galería', saved: 'Guardadas', hacks: 'Trucos de cocina' } as any)[n[0]] : n[1]}
+              {n[1]}
             </button>
           ))}
         </nav>
-        <button className="install" onClick={installApp} disabled={installed}>
-          <Download size={15} /> {installed ? 'INSTALLED' : 'INSTALL'}
+        <button
+          className="install"
+          onClick={() =>
+            alert(
+              'Open your browser menu and choose Install app or Add to Home screen.'
+            )
+          }
+        >
+          <Download size={15} /> INSTALL
         </button>
       </header>
       {active ? (
@@ -1002,11 +886,11 @@ function App() {
               </div>
               <ul>
                 {active.ingredients.map((x: string) => (
-                  <li key={x}>{scaledIngredient(x, active.servings, servings)}</li>
+                  <li>{scaledIngredient(x, active.servings, servings)}</li>
                 ))}
               </ul>
               <p className="muted">
-                Need exact scaled quantities? Change the servings above to scale every ingredient
+                Need exact scaled quantities? Ask the AI companion to scale this
                 recipe from {active.servings} to {servings} servings.
               </p>
               <button
@@ -1024,14 +908,14 @@ function App() {
                   );
                 }}
               >
-                <Sparkles size={16} /> Scale ingredients
+                <Sparkles size={16} /> Calculate with AI
               </button>
             </section>
             <section>
               <h2>Method</h2>
               <ol>
-                {active.steps.map((x: string, index: number) => (
-                  <li key={index}>{x}</li>
+                {active.steps.map((x: string) => (
+                  <li>{x}</li>
                 ))}
               </ol>
             </section>
@@ -1049,7 +933,7 @@ function App() {
                 <i>favourite dish.</i>
               </h1>
               <p>
-                A world of recipes, clever ingredient ideas and your AI kitchen companion
+                A world of recipes, clever ingredient ideas and a real AI
                 kitchen companion.
               </p>
               <button className="redbtn" onClick={() => setPage('discover')}>
@@ -1080,7 +964,7 @@ function App() {
             </div>
             <div>
               <Sparkles />
-              <b>Kitchen help</b>
+              <b>AI cooking help</b>
               <span>Ask, calculate and learn</span>
             </div>
             <div>
@@ -1112,15 +996,15 @@ function App() {
               </p>
             </div>
             <button className="redbtn" onClick={() => setPage('assistant')}>
-              OPEN AI COMPANION →
+              TALK TO THE AI →
             </button>
           </section>
         </main>
       ) : page === 'discover' ? (
         <main className="content">
           <small>THE RECIPE COLLECTION</small>
-          <h1>{tr('Explore the cookbook.', 'Explora el recetario.')}</h1>
-          <p>{tr('Browse dishes by country, craving or ingredient.', 'Explora platos por país, antojo o ingrediente.')}</p>
+          <h1>Explore the cookbook.</h1>
+          <p>Browse dishes by country, craving or ingredient.</p>
           <div className="filters">
             <div>
               <Search />
@@ -1146,31 +1030,16 @@ function App() {
                 'Greece',
                 'Morocco',
               ].map(x => (
-                <option key={x} value={x}>{x}</option>
+                <option>{x}</option>
               ))}
             </select>
           </div>
           <div className="grid">{filtered.map(card)}</div>
         </main>
-      ) : page === 'hacks' ? (
-        <main className="content">
-          <small>RED'S LITTLE KITCHEN SHORTCUTS</small>
-          <h1>25 kitchen hacks.</h1>
-          <p>Simple, useful tricks for less waste, easier prep and better results. Food safety always comes first.</p>
-          <div className="grid">
-            {kitchenHacks.map(([title, detail], index) => (
-              <article className="card" key={title} style={{ padding: 20 }}>
-                <small>HACK {String(index + 1).padStart(2, '0')}</small>
-                <h3>{title}</h3>
-                <p>{detail}</p>
-              </article>
-            ))}
-          </div>
-        </main>
       ) : page === 'ingredients' ? (
         <main className="content">
           <small>THE CUPBOARD RESCUE</small>
-          <h1>{tr('What have you got?', '¿Qué ingredientes tienes?')}</h1>
+          <h1>What have you got?</h1>
           <p>
             Enter ingredients separated by commas. Find dishes that use them.
           </p>
@@ -1187,7 +1056,7 @@ function App() {
                 'chicken, rice, peppers',
                 'pasta, garlic, spinach',
               ].map(x => (
-                <button key={x} onClick={() => setIngredients(x)}>{x}</button>
+                <button onClick={() => setIngredients(x)}>{x}</button>
               ))}
             </div>
           </div>
@@ -1201,7 +1070,7 @@ function App() {
       ) : page === 'saved' ? (
         <main className="content">
           <small>YOUR PERSONAL COLLECTION</small>
-          <h1>{tr('Saved recipes.', 'Recetas guardadas.')}</h1>
+          <h1>Saved recipes.</h1>
           <div className="grid">
             {data.filter(r => saved.includes(r.id)).map(card)}
           </div>
@@ -1222,7 +1091,7 @@ function App() {
             <div className="gallery-grid">
               {gallery.map(item => (
                 <article className="gallery-card" key={item.id}>
-                  <img src={item.dataUrl} alt={item.prompt || 'Saved image'}/>
+                  <img src={item.dataUrl} alt={item.prompt || 'AI-generated image'}/>
                   <div className="gallery-card-info"><p>{item.prompt}</p><small>{new Date(item.createdAt).toLocaleDateString()}</small>
                     <div className="gallery-actions"><a href={item.dataUrl} download={'little-red-image-' + item.id + '.png'}><Download size={15}/> DOWNLOAD</a>
                       <button onClick={() => removeGalleryImage(item.id)} aria-label="Delete saved image"><Trash2 size={15}/> DELETE</button></div>
@@ -1230,52 +1099,67 @@ function App() {
                 </article>
               ))}
             </div>
-          ) : <div className="gallery-empty"><Images size={48}/><h2>Your gallery is ready.</h2><p>This gallery is stored on your device. Images created by the companion appear here.</p><button className="redbtn" onClick={() => setPage('assistant')}><WandSparkles size={16}/> OPEN KITCHEN HELPER</button></div>}
+          ) : <div className="gallery-empty"><Images size={48}/><h2>Your gallery is ready.</h2><p>Generate an image in AI Companion and it will appear here automatically.</p><button className="redbtn" onClick={() => setPage('assistant')}><WandSparkles size={16}/> CREATE YOUR FIRST IMAGE</button></div>}
         </main>
       ) : (
         <main className="content chatpage">
           <small>YOUR COOKING SIDEKICK</small>
-          <h1>{tr('Ask Red’s Kitchen Companion.', 'Pregúntale a la IA de cocina de Red.')}</h1>
+          <h1>Ask Red’s Kitchen AI.</h1>
           <p>
-            General AI chat, cooking calculations, ingredient ideas, photo understanding and image creation.
+            Cooking help, calculations, clever substitutions and everyday
+            questions.
           </p>
           <section className="image-studio">
             <div className="image-studio-heading">
               <div>
-                <small>IMAGE CREATION</small>
-                <h2>Create an image from your words.</h2>
-                <p>Requests are sent to volunteer-powered AI workers. Free anonymous requests can queue or be temporarily unavailable.</p>
+                <small>AI IMAGE GENERATOR · GEMINI</small>
+                <h2>Create an original image.</h2>
+                <p>Describe what you want and generate a brand-new image. Food, artwork, scenes, designs or anything else.</p>
               </div>
               <ImagePlus size={30} />
             </div>
-            <div className="image-prompt-row"><input value={imagePrompt} onChange={e => setImagePrompt(e.target.value)} placeholder="Describe the image you want to create…"/><button className="redbtn" type="button" disabled={!imagePrompt.trim() || imageBusy} onClick={makeImage}>{imageBusy ? 'CREATING…' : 'CREATE IMAGE'}</button></div>
+            <form className="image-prompt" onSubmit={e => { e.preventDefault(); makeImage(); }}>
+              <input
+                value={imagePrompt}
+                onChange={e => setImagePrompt(e.target.value)}
+                placeholder="A beautiful Sunday roast on a rustic table…"
+                aria-label="Describe the image to generate"
+              />
+              <button className="redbtn" disabled={imageBusy || !imagePrompt.trim()}>
+                <WandSparkles size={17} /> {imageBusy ? 'CREATING…' : 'GENERATE IMAGE'}
+              </button>
+            </form>
+            {imageBusy && <p className="muted">Creating your image. This can take a little moment…</p>}
             {imageError && <p className="image-error" role="alert">{imageError}</p>}
             {generatedImage && (
               <div className="generated-image-wrap">
                 <img src={generatedImage} alt="AI-generated image" />
                 <div className="image-action-row"><a className="image-download" href={generatedImage} download="little-red-ai-image.png"><Download size={16}/> DOWNLOAD IMAGE</a><button className="image-download-button" onClick={() => setPage('gallery')}><Images size={16}/> OPEN MY GALLERY</button></div>
-                <p className="gallery-saved-note">Image ready · saving to your device gallery is best-effort</p>
+                <p className="gallery-saved-note">✓ Automatically saved to My Gallery on this device</p>
               </div>
             )}
           </section>
           <section className="camera-studio">
             <div className="camera-studio-heading">
-              <div><small>PHOTO UNDERSTANDING</small><h2>Ask about a photo.</h2>
-                <p>Choose a picture and ask the companion to describe it or help you understand what is shown. Photo interpretation depends on an available vision worker. Never rely on an AI image check for food safety or allergens.</p></div>
+              <div><small>SHOW THE AI WHAT YOU'VE GOT</small><h2>Ask about something you can see.</h2>
+                <p>Take a photo of your ingredients, fridge, cupboard, food label or a cooking problem. The AI will inspect the picture and give practical guidance.</p></div>
               <Camera size={30}/>
             </div>
-            <label className="camera-pick"><Camera size={18}/> TAKE A PHOTO OR CHOOSE FROM GALLERY<input type="file" accept="image/*" capture="environment" onChange={chooseCameraPhoto}/></label>
-            {cameraPreview && <div className="camera-preview"><img src={cameraPreview} alt="Selected photo"/><button type="button" className="camera-remove" onClick={clearCameraPhoto} aria-label="Remove photo"><X size={18}/></button></div>}
-            <textarea className="camera-question" value={cameraQuestion} onChange={e=>setCameraQuestion(e.target.value)} placeholder="What would you like to know about this photo?"/>
-            <button className="redbtn" type="button" disabled={!cameraFile || cameraBusy} onClick={analyseCameraPhoto}><Eye size={17}/>{cameraBusy ? 'ANALYSING…' : 'ANALYSE PHOTO'}</button>
-            <p className="camera-note">Your selected photo is sent to the community AI service for analysis. Do not upload private or sensitive images. AI can misidentify objects and ingredients.</p>
+            <label className="camera-pick"><Camera size={18}/> TAKE A PHOTO OR CHOOSE FROM GALLERY
+              <input type="file" accept="image/*" capture="environment" onChange={chooseCameraPhoto}/>
+            </label>
+            {cameraPreview && <div className="camera-preview"><img src={cameraPreview} alt="Photo ready for AI analysis"/>
+              <button type="button" className="camera-remove" onClick={clearCameraPhoto} aria-label="Remove photo"><X size={18}/></button></div>}
+            <textarea className="camera-question" value={cameraQuestion} onChange={e=>setCameraQuestion(e.target.value)} placeholder="What would you like the AI to check?"/>
+            <button className="redbtn" type="button" disabled={!cameraFile || cameraBusy} onClick={analyseCameraPhoto}><Eye size={17}/> {cameraBusy?'ANALYSING PHOTO…':'SHOW THIS TO THE AI'}</button>
+            <p className="camera-note">Photos are sent to the AI service for analysis. Check food freshness, allergens and safety yourself where uncertain. This uses individual photos, not continuous live video.</p>
           </section>
           <div className="web-search-control">
             <label>
               <input type="checkbox" checked={webSearch} onChange={e => setWebSearch(e.target.checked)} />
-              <Globe2 size={17} /> Search the live web and use results in answers
+              <Globe2 size={17} /> Search the live web for this question
             </label>
-            <span>The companion retrieves live results and uses their page text in its reply. Free search availability and limits can vary.</span>
+            <span>Current questions can also trigger a search automatically.</span>
           </div>
           <div className="chatlayout">
             <aside>
@@ -1283,12 +1167,7 @@ function App() {
                 <Sparkles />
               </div>
               <h3>Red’s Kitchen Companion</h3>
-              <p>{redAiReady ? 'RedAI local brain · running on this device' : 'Online AI first · local fallback when loaded'}</p>
-              <div className="handsfree-control">
-                <button type="button" className="redbtn" onClick={activateRedAIBrain} disabled={redAiReady || redAiLoading}>{redAiReady ? 'REDAI BRAIN READY' : redAiLoading ? `LOADING REDAI ${redAiProgress}%` : 'LOAD REDAI BRAIN'}</button>
-                <small>{redAiReady ? 'Your existing RedAI GGUF is connected. The local model is available as a fallback when online AI is unavailable.' : redAiLoading ? 'Downloading and preparing the 429 MB model. Keep this page open and use Wi-Fi.' : 'Optional one-time download: about 429 MB. The model is loaded only when you tap this button.'}</small>
-                {redAiError && <small role="alert">{redAiError}</small>}
-              </div>
+              <p>Integrated AI assistant · metric-first</p>
               <h4>Things I can help with</h4>
               {[
                 'Find dishes from your ingredients',
@@ -1296,33 +1175,44 @@ function App() {
                 'Convert weights, volumes and temperatures',
                 'Suggest swaps and budget alternatives',
                 'Explain techniques step by step',
-                'Give practical cooking guidance with clear limitations',
+                'Answer general questions too',
               ].map(x => (
-                <p key={x} className="cap">✓　{x}</p>
+                <p className="cap">✓　{x}</p>
               ))}
-              <label>
-                <input
-                  type="checkbox"
-                  checked={voice}
-                  onChange={e => setVoice(e.target.checked)}
-                />{' '}
-                Read replies aloud
+              <label className="voice-toggle">
+                <input type="checkbox" checked={voice} onChange={e => setVoice(e.target.checked)} /> Read replies aloud
               </label>
-              <label className="voice-choice-label">{tr('Choose a voice', 'Elige una voz')}
-                <select value={voiceChoice} onChange={e => setVoiceChoice(e.target.value)} disabled={!availableVoices.length}>
-                  <option value="">Automatic English voice</option>
-                  {availableVoices.map(v => <option key={v.name + v.lang} value={v.name}>{v.name} · {v.lang}</option>)}
+              <div className="assistant-preferences">
+                <label htmlFor="assistant-language">Assistant language</label>
+                <select id="assistant-language" value={language} onChange={e => setLanguage(e.target.value)}>
+                  <option value="en-GB">English (UK)</option>
+                  <option value="en-US">English (US)</option>
+                  <option value="es">Español</option>
+                  <option value="fr">Français</option>
+                  <option value="de">Deutsch</option>
+                  <option value="it">Italiano</option>
+                  <option value="pt">Português</option>
+                  <option value="nl">Nederlands</option>
+                  <option value="pl">Polski</option>
+                  <option value="ar">العربية</option>
+                  <option value="hi">हिन्दी</option>
+                  <option value="zh">中文（普通话）</option>
+                  <option value="ja">日本語</option>
                 </select>
-              </label>
-              <p className="muted">Voice choices are supplied by your Android device or browser. Add more voices in Android text-to-speech settings.</p>
-              <div className="handsfree-control"><button type="button" className="redbtn" onClick={() => { if (handsFree) stopHandsFree(); else { setHandsFree(true); startHandsFreeListening(true); } }}><Mic size={16}/>{handsFree ? tr('STOP HANDS-FREE', 'DETENER MANOS LIBRES') : tr('START HANDS-FREE', 'INICIAR MANOS LIBRES')}</button><small aria-live="polite">{handsFree ? (listening ? tr('Listening… speak naturally.', 'Escuchando… habla con naturalidad.') : tr('Hands-free on · waiting for reply.', 'Manos libres activado · esperando respuesta.')) : tr('Off · microphone only activates when you choose.', 'Desactivado · el micrófono solo se activa cuando tú lo eliges.')}</small></div>
+                <label htmlFor="assistant-voice">Spoken voice</label>
+                <select id="assistant-voice" value={selectedVoice} onChange={e => setSelectedVoice(e.target.value)}>
+                  <option value="">Device default voice</option>
+                  {availableVoices.filter(item => item.lang.toLowerCase().startsWith(language.slice(0, 2).toLowerCase())).map(item => <option key={item.voiceURI || item.name} value={item.name}>{item.name} · {item.lang}</option>)}
+                </select>
+                <small>Voice choices depend on the voices installed on your phone or browser. Install additional language voices in your Android text-to-speech settings.</small>
+              </div>
             </aside>
             <section className="chat">
               <div className="chathead">
                 <div><b>● Kitchen Companion</b><span>Ask in your own words</span></div>
                 <button className="chat-download" onClick={downloadConversation}><FileDown size={15}/> DOWNLOAD CHAT</button>
               </div>
-              <div className="messages" ref={messagesRef} aria-live="polite">
+              <div className="messages">
                 {chat.map((m, index) => (
                   <div className={'msg ' + m.role} key={index}>{m.content}{m.image && <div className="chat-generated-image"><img src={m.image} alt="Image generated by Red’s Kitchen Companion" style={{display:'block',width:'100%',maxWidth:520,height:'auto',borderRadius:14,marginTop:12}}/><a className="image-download" href={m.image} download="little-red-generated-image.png"><Download size={15}/> DOWNLOAD IMAGE</a></div>}{m.role === 'assistant' && <button className="answer-download" onClick={() => downloadTextFile('red-kitchen-answer.txt', m.content)}><Download size={13}/> DOWNLOAD ANSWER</button>}</div>
                 ))}
@@ -1334,7 +1224,7 @@ function App() {
                   'Scale a recipe to 6 people',
                   'How many grams are in 2 cups of flour?',
                 ].map(x => (
-                  <button key={x} onClick={() => ask(x)}>{x}</button>
+                  <button onClick={() => ask(x)}>{x}</button>
                 ))}
               </div>
               <form
@@ -1349,14 +1239,14 @@ function App() {
                 <input
                   value={input}
                   onChange={e => setInput(e.target.value)}
-                  placeholder={tr('Ask anything…', 'Pregunta lo que quieras…')}
+                  placeholder="Ask anything…"
                 />
                 <button className="send" disabled={busy || !input.trim()}>
                   <Send size={18} />
                 </button>
               </form>
               <small className="disclaimer">
-                This AI companion is not a substitute for checking critical allergy and food-safety
+                AI can make mistakes. Check critical allergy and food-safety
                 advice against trusted guidance.
               </small>
             </section>
@@ -1364,9 +1254,9 @@ function App() {
         </main>
       )}
       <footer>
-        <b>LITTLE RED’S BIG COOKBOOK · AI COMPANION</b>
+        <b>LITTLE RED’S BIG COOKBOOK WITH BUILT IN AI HELPER</b>
         <span>By LittleRedBigSmile</span>
-        <span>{tr('Good food. Big flavours. Your kitchen, your way.', 'Buena comida. Grandes sabores. Tu cocina, a tu manera.')}</span>
+        <span>Good food. Big flavours. Your kitchen, your way.</span>
       </footer>
     </div>
   );
