@@ -35,33 +35,70 @@ async function searchWeb(query: string) {
   }
 }
 
+async function askVexaAI(messages: Array<{ role: string; content: string }>, signal: AbortSignal) {
+  const response = await fetch('https://vexa-ai.pages.dev/chat', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream' },
+    body: JSON.stringify({ model: 'vexa', messages }),
+    signal,
+  });
+  if (!response.ok) {
+    const detail = await response.text().catch(() => '');
+    throw new Error('Vexa AI returned HTTP ' + response.status + ': ' + detail.slice(0, 180));
+  }
+  if (!response.body) throw new Error('The AI provider returned no response stream.');
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = '';
+  let answer = '';
+  while (true) {
+    const { done, value } = await reader.read();
+    buffer += decoder.decode(value || new Uint8Array(), { stream: !done });
+    const lines = buffer.split(/\\r?\\n/);
+    buffer = lines.pop() || '';
+    for (const line of lines) {
+      if (!line.startsWith('data:') || line.includes('[DONE]')) continue;
+      const payload = line.slice(5).trim();
+      if (!payload) continue;
+      let event: any;
+      try { event = JSON.parse(payload); } catch { continue; }
+      if (event?.error) throw new Error(event.error.message || 'The AI provider reported an error.');
+      const chunk = event?.choices?.[0]?.delta?.content;
+      if (typeof chunk === 'string') answer += chunk;
+    }
+    if (done) break;
+  }
+  if (!answer.trim()) throw new Error('The AI provider returned an empty reply.');
+  return answer.trim();
+}
+
 async function askHostedAI(messages: Array<{ role: string; content: string }>) {
   const controller = new AbortController();
-  const timer = window.setTimeout(() => controller.abort(), 55000);
-  let lastError: any;
+  const timer = window.setTimeout(() => controller.abort(), 65000);
+  const failures: string[] = [];
   try {
-    const endpoints = ['https://text.pollinations.ai/openai', 'https://text.pollinations.ai/'];
-    for (const endpoint of endpoints) {
-      try {
-        const response = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/plain' },
-          body: JSON.stringify({ model: 'openai-fast', messages, temperature: 0.65, max_tokens: 900, private: true }),
-          signal: controller.signal,
-        });
-        const raw = await response.text();
-        if (!response.ok) throw new Error('AI service returned HTTP ' + response.status + ': ' + raw.slice(0, 240));
-        let result: any;
-        try { result = JSON.parse(raw); } catch { result = { text: raw }; }
-        const answer = result?.choices?.[0]?.message?.content || result?.choices?.[0]?.text || result?.answer || result?.text || (typeof result === 'string' ? result : '');
-        if (typeof answer === 'string' && answer.trim()) return answer.trim();
-        throw new Error('The AI service returned an empty or unrecognised reply.');
-      } catch (error) {
-        lastError = error;
-        if (controller.signal.aborted) throw error;
-      }
+    try {
+      return await askVexaAI(messages, controller.signal);
+    } catch (error: any) {
+      failures.push(error?.message || 'Vexa AI was unavailable.');
+      if (controller.signal.aborted) throw error;
     }
-    throw lastError || new Error('The AI service could not be reached.');
+    const response = await fetch('https://text.pollinations.ai/openai', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/plain' },
+      body: JSON.stringify({ model: 'openai-fast', messages, temperature: 0.65, max_tokens: 900, private: true }),
+      signal: controller.signal,
+    });
+    const raw = await response.text();
+    if (!response.ok) throw new Error('Pollinations returned HTTP ' + response.status + ': ' + raw.slice(0, 180));
+    let result: any;
+    try { result = JSON.parse(raw); } catch { result = { text: raw }; }
+    const answer = result?.choices?.[0]?.message?.content || result?.choices?.[0]?.text || result?.answer || result?.text || (typeof result === 'string' ? result : '');
+    if (typeof answer === 'string' && answer.trim()) return answer.trim();
+    throw new Error('Pollinations returned an empty or unrecognised reply.');
+  } catch (error: any) {
+    failures.push(error?.message || 'The hosted AI providers could not be reached.');
+    throw new Error('The AI services are temporarily unavailable. ' + failures.join(' | '));
   } finally {
     window.clearTimeout(timer);
   }
@@ -112,27 +149,49 @@ export const api = {
     if (path === '/api/generate-image') {
       const prompt = String(payload?.prompt || '').trim();
       if (!prompt) throw new Error('Please describe the image you want to create.');
-      const url = new URL('https://image.pollinations.ai/prompt/' + encodeURIComponent(prompt));
-      url.searchParams.set('width', '768');
-      url.searchParams.set('height', '768');
-      url.searchParams.set('model', 'flux');
-      url.searchParams.set('nologo', 'true');
-      url.searchParams.set('private', 'true');
-      url.searchParams.set('safe', 'true');
-      url.searchParams.set('seed', String(Math.floor(Math.random() * 2147483647)));
       const controller = new AbortController();
-      const timer = window.setTimeout(() => controller.abort(), 90000);
+      const timer = window.setTimeout(() => controller.abort(), 120000);
       try {
-        const response = await fetch(url.toString(), { signal: controller.signal, cache: 'no-store' });
-        if (!response.ok) {
-          const detail = await response.text().catch(() => '');
-          if (response.status === 402 || response.status === 429) throw new Error('The free image service is busy or its free generation limit has been reached. Please wait about a minute and try again.');
-          throw new Error('Image generation returned HTTP ' + response.status + '. ' + detail.slice(0, 180));
+        let proxyUrl = '';
+        let providerError = '';
+        try {
+          const generated = await fetch('https://vexa-ai.pages.dev/image', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ prompt: prompt.slice(0, 1000), model: 'hd', preference: 'quality' }),
+            signal: controller.signal,
+          });
+          const result = await generated.json().catch(() => ({}));
+          if (!generated.ok || result?.success !== true || !result?.proxy_url) throw new Error(result?.error || 'Image provider returned HTTP ' + generated.status);
+          proxyUrl = String(result.proxy_url);
+        } catch (error: any) {
+          providerError = error?.message || 'The image provider was unavailable.';
         }
-        const blob = await response.blob();
-        if (!blob.type.startsWith('image/')) throw new Error('The image service did not return an image. Please try again.');
+        if (!proxyUrl) {
+          const url = new URL('https://image.pollinations.ai/prompt/' + encodeURIComponent(prompt));
+          url.searchParams.set('width', '768');
+          url.searchParams.set('height', '768');
+          url.searchParams.set('model', 'flux');
+          url.searchParams.set('nologo', 'true');
+          url.searchParams.set('private', 'true');
+          url.searchParams.set('safe', 'true');
+          url.searchParams.set('seed', String(Math.floor(Math.random() * 2147483647)));
+          const fallback = await fetch(url.toString(), { signal: controller.signal, cache: 'no-store' });
+          if (!fallback.ok) {
+            const detail = await fallback.text().catch(() => '');
+            throw new Error('Image generation failed. ' + providerError + ' | Pollinations HTTP ' + fallback.status + ': ' + detail.slice(0, 140));
+          }
+          const blob = await fallback.blob();
+          if (!blob.type.startsWith('image/')) throw new Error('The image service did not return an image.');
+          const imageUrl = await blobToDataUrl(blob);
+          return { data: { imageUrl, mimeType: blob.type, mode: 'fallback-image-service' } };
+        }
+        const imageResponse = await fetch(proxyUrl, { signal: controller.signal, cache: 'no-store' });
+        if (!imageResponse.ok) throw new Error('The generated image could not be retrieved (HTTP ' + imageResponse.status + ').');
+        const blob = await imageResponse.blob();
+        if (!blob.type.startsWith('image/')) throw new Error('The image service did not return an image.');
         const imageUrl = await blobToDataUrl(blob);
-        return { data: { imageUrl, mimeType: blob.type, mode: 'free-image-service' } };
+        return { data: { imageUrl, mimeType: blob.type, mode: 'multi-provider-image-service' } };
       } finally {
         window.clearTimeout(timer);
       }
