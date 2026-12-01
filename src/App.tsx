@@ -125,10 +125,10 @@ const recipeData = [
     ],
     steps: [
       'Cook the sausages in a frying pan over medium heat, turning regularly, for about 12–15 minutes or until browned and cooked through (75°C in the centre).',
-      'Boil potatoes and mash with butter and milk.',
-      'Fry onions until golden.',
-      'Stir in flour, gradually add stock and simmer until thick.',
-      'Serve gravy over sausages and mash.',
+      'Peel and cut the potatoes into even chunks. Boil in salted water for 15–20 minutes until tender, then drain and mash with the butter and warm milk. Season to taste.'
+      'In a separate pan, fry the sliced onions over medium-low heat for 10–12 minutes until soft and golden.'
+      'Stir the flour into the onions and cook for 1 minute. Gradually whisk in the stock, bring to a simmer and cook for 5–8 minutes until smooth and thickened. Season to taste.'
+      'Serve the sausages over the mash and spoon the onion gravy over the top.'
     ],
     tags: ['sausage', 'potato', 'onion', 'milk'],
   },
@@ -153,7 +153,6 @@ const recipeData = [
       'Fry the pancetta over medium heat for 5–7 minutes until golden and crisp. Remove the pan from the heat.',
       'Whisk the eggs with finely grated Parmesan and plenty of black pepper until combined.',
       'Reserve at least 150 ml pasta water. Drain the spaghetti and add it to the pancetta pan off the heat. Toss, then add the egg mixture while stirring continuously. Add pasta water a splash at a time until glossy and creamy; do not return to direct heat or the eggs may scramble.',
-      'Add egg mixture, tossing quickly; loosen with pasta water.',
     ],
     tags: ['pasta', 'egg', 'cheese', 'bacon'],
   },
@@ -177,11 +176,11 @@ const recipeData = [
       '200 g chopped tomatoes',
     ],
     steps: [
-      'Rinse lentils. Fry onion until soft.',
-      'Add garlic, ginger and spices.',
-      'Add tomatoes, lentils and stock.',
+      'Rinse the lentils in a sieve until the water runs mostly clear. Finely chop the onion and cook in 1 tbsp oil over medium heat for 5–7 minutes until soft.'
+      'Add the garlic, ginger, turmeric and cumin. Stir for 30 seconds until fragrant.'
+      'Add the chopped tomatoes, rinsed lentils and stock. Stir well and bring to a gentle boil.'
       'Simmer gently for 18–22 minutes, stirring regularly, until the lentils have broken down and are soft. Add a little hot water if it becomes thicker than you like.',
-      'Season and finish with lemon or coriander.',
+      'Season with salt and black pepper. Finish with lemon juice and chopped coriander, if available.'
     ],
     tags: ['lentils', 'onion', 'tomato', 'garlic', 'ginger'],
   },
@@ -203,10 +202,10 @@ const recipeData = [
       '200 g chopped tomatoes',
     ],
     steps: [
-      'Fry onion and garlic.',
-      'Add curry paste and cook briefly.',
-      'Add tomatoes and coconut milk.',
-      'Stir in chickpeas and simmer 15–20 minutes.',
+      'Heat 1 tbsp oil in a saucepan. Finely chop the onion and cook for 5–6 minutes until soft. Add the garlic and cook for 30 seconds.'
+      'Stir in the curry paste and cook for 1 minute, adding a splash of water if it begins to stick.'
+      'Add the chopped tomatoes and coconut milk. Stir and bring to a gentle simmer.'
+      'Drain and rinse the chickpeas, then stir them into the sauce. Simmer gently for 15–20 minutes until thickened.'
       'Taste and adjust salt, pepper and lemon juice. Finish with chopped coriander if available. Serve with cooked rice or flatbread (not included in the ingredient list).',
     ],
     tags: ['chickpeas', 'coconut', 'tomato', 'onion'],
@@ -229,11 +228,11 @@ const recipeData = [
       'Sesame oil',
     ],
     steps: [
-      'Scramble eggs in a hot wok and set aside.',
-      'Fry peas and spring onions.',
-      'Add chilled rice and break up clumps.',
-      'Add soy sauce and sesame oil.',
-      'Return eggs and toss until steaming hot throughout.',
+      'Heat 1 tsp neutral oil in a wok over medium-high heat. Beat the eggs, pour them in and scramble until just set. Transfer to a plate.'
+      'Add another teaspoon of oil if needed. Stir-fry the peas and sliced spring onions for 2–3 minutes.'
+      'Add the cold, cooked rice and break up any clumps. Toss for 3–4 minutes until piping hot throughout.'
+      'Add the soy sauce and 1 tsp sesame oil; toss to coat. Taste before adding any extra salt.'
+      'Return the scrambled eggs and toss until everything is steaming hot. Serve immediately. Use rice that was cooled promptly and kept refrigerated; do not leave cooked rice at room temperature.'
     ],
     tags: ['rice', 'egg', 'peas', 'spring onion'],
   },
@@ -257,11 +256,11 @@ const recipeData = [
       'Tomato purée',
     ],
     steps: [
-      'Blend tomatoes and pepper. Fry onion and garlic.',
-      'Add tomato purée and blended mixture; cook down until thick.',
-      'Add thyme, rice and stock.',
-      'Cover and cook gently until rice is tender, checking liquid.',
-      'Rest before serving.',
+      'Blend the tomatoes and red pepper until smooth. Heat 1 tbsp oil in a wide, heavy-based pan and cook the chopped onion for 5 minutes. Add the garlic and cook for 30 seconds.'
+      'Stir in 2 tbsp tomato purée and cook for 1 minute. Add the blended tomato and pepper mixture and simmer uncovered for 10–15 minutes, stirring, until reduced and rich.'
+      'Stir in the thyme, rinsed rice and hot stock. Season lightly, remembering the stock may already contain salt.'
+      'Cover tightly and cook over the lowest heat for 20–25 minutes, until the rice is tender. Check once or twice; if the pan is dry before the rice is cooked, add a small splash of hot water. Avoid stirring repeatedly.'
+      'Turn off the heat and leave covered for 5–10 minutes. Fluff gently with a fork and serve.'
     ],
     tags: ['rice', 'tomato', 'pepper', 'onion'],
   },
@@ -361,11 +360,11 @@ const recipeData = [
       '80 g sugar',
     ],
     steps: [
-      'Heat oven to 190°C conventional / 170°C fan.',
-      'Slice apples and toss with sugar and cinnamon.',
-      'Rub butter into flour until crumbly, then stir in sugar.',
-      'Cover apples with crumble.',
-      'Bake 30–40 minutes until golden.',
+      'Heat the oven to 190°C conventional / 170°C fan. Lightly butter a medium baking dish.'
+      'Peel, core and slice the apples. Toss with 2 tbsp sugar and the cinnamon, then spread in the baking dish.'
+      'Cut the cold butter into cubes. Rub it into the flour with your fingertips until the mixture resembles coarse breadcrumbs, then stir in the remaining 80 g sugar.'
+      'Scatter the crumble evenly over the apples without pressing it down.'
+      'Bake for 30–40 minutes until the topping is golden and the apples are bubbling at the edges. Rest for 10 minutes before serving.'
     ],
     tags: ['apple', 'flour', 'butter', 'sugar'],
   },
