@@ -1308,7 +1308,7 @@ function App() {
       ) : page === 'gallery' ? (
         <main className="content gallery-page">
           <div className="gallery-title-row">
-            <div><small>YOUR PRIVATE IMAGE COLLECTION</small><h1>My Gallery.</h1><p>Previously saved images stay here on this device. This edition does not create new images.</p></div>
+            <div><small>YOUR PRIVATE IMAGE COLLECTION</small><h1>My Gallery.</h1><p>Images you create with the AI studio can be saved here on this device.</p></div>
             <Images size={42}/>
           </div>
           <div className="gallery-toolbar"><span>{gallery.length} saved {gallery.length === 1 ? 'image' : 'images'}</span><span>Stored in this browser · not uploaded to a public gallery</span></div>
@@ -1324,7 +1324,7 @@ function App() {
                 </article>
               ))}
             </div>
-          ) : <div className="gallery-empty"><Images size={48}/><h2>Your gallery is ready.</h2><p>Your previously saved images remain stored here on this device. New image generation is not enabled in this no-API version.</p><button className="redbtn" onClick={() => setPage('assistant')}><WandSparkles size={16}/> BACK TO COMPANION</button></div>}
+          ) : <div className="gallery-empty"><Images size={48}/><h2>Your gallery is ready.</h2><p>Create an image in the AI Creative Studio and save it here on this device.</p><button className="redbtn" onClick={() => setPage('assistant')}><WandSparkles size={16}/> BACK TO COMPANION</button></div>}
         </main>
       ) : (
         <main className="content chatpage">
@@ -1435,10 +1435,22 @@ function App() {
           <section className="image-studio">
             <div className="image-studio-heading">
               <div><small>AI CREATIVE STUDIO</small><h2>Bring your ideas to life.</h2>
-                <p>Generate original images from your descriptions, save creations to your on-device gallery, and ask the companion to research current information online. Online AI and search services process relevant prompts when those features are used.</p>
+                <p>Describe the picture you want. Your creation can be saved to My Gallery on this device. Image generation depends on the availability and fair-use limits of free online providers.</p>
               </div>
               <Sparkles size={30}/>
             </div>
+            <form className="image-create-form" onSubmit={event => { event.preventDefault(); makeImage(); }} style={{display:'grid',gap:12,marginTop:18}}>
+              <label htmlFor="image-prompt" style={{fontWeight:700}}>Describe your image</label>
+              <textarea id="image-prompt" value={imagePrompt} onChange={event => setImagePrompt(event.target.value)} maxLength={1000} rows={3} placeholder="For example: A beautiful rustic kitchen with warm morning light, fresh herbs and a freshly baked loaf…" style={{width:'100%',minHeight:100,padding:14,borderRadius:12,background:'#171315',color:'#fff',border:'1px solid #59313b',font:'inherit',resize:'vertical'}} />
+              <button className="redbtn" type="submit" disabled={imageBusy || !imagePrompt.trim()} style={{justifySelf:'start',display:'inline-flex',alignItems:'center',gap:8,opacity:imageBusy || !imagePrompt.trim()?0.6:1}}>
+                <WandSparkles size={17}/>{imageBusy ? 'CREATING YOUR IMAGE…' : 'CREATE IMAGE'}
+              </button>
+            </form>
+            {imageError && <p role="alert" style={{color:'#ff9aa8',marginTop:12}}>{imageError}</p>}
+            {generatedImage && <div className="generated-image-preview" style={{marginTop:18}}>
+              <img src={generatedImage} alt="Your AI-generated creation" style={{display:'block',width:'100%',maxWidth:640,height:'auto',borderRadius:14}}/>
+              <a className="image-download" href={generatedImage} download="little-red-generated-image.png" style={{display:'inline-flex',marginTop:12,alignItems:'center',gap:8}}><Download size={15}/> DOWNLOAD IMAGE</a>
+            </div>}
           </section>
           <div className="web-search-control automatic-research">
             <span className="research-pulse" aria-hidden="true"></span>
