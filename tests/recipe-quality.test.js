@@ -44,6 +44,9 @@ test('every cookbook recipe has unique data, a method and its own declared photo
     const steps = body.match(/steps:\s*\[([\s\S]*?)\]\s*,?\s*tags:/);
     assert.ok(ingredients && ingredients[1].trim().length > 2, recipe[2] + ' ingredients must not be empty');
     assert.ok(steps && steps[1].trim().length > 2, recipe[2] + ' method must not be empty');
+    assert.match(body, /chefTip:\s*["'][^"']+["']/, recipe[2] + ' must include a practical chef note');
+    assert.match(body, /time:\s*\d+/, recipe[2] + ' must state an estimated time');
+    assert.match(body, /servings:\s*\d+/, recipe[2] + ' must state its serving yield');
     const image = body.match(/image:\s*appImage\('images\/food\/([^']+)'\)/);
     assert.ok(image, recipe[2] + ' must have a local food photograph');
     imageNames.push(image[1]);
