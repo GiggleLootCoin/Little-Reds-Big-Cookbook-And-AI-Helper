@@ -64,3 +64,10 @@ test('extracts external results from a Bing RSS feed', () => {
   assert.equal(results[0].url, 'https://example.org/report');
   assert.match(results[0].content, /Fresh search excerpt/);
 });
+
+
+test('unwraps Bing RSS article redirect links', () => {
+  const target = 'https://example.org/news/story';
+  const redirect = 'https://www.bing.com/news/apiclick.aspx?ref=feed&url=' + encodeURIComponent(target);
+  assert.equal(unwrapSearchResultUrl(redirect), target);
+});
