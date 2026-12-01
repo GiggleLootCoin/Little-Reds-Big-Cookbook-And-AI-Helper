@@ -603,6 +603,7 @@ function App() {
     [servings, setServings] = useState(4),
     [saved, setSaved] = useState<string[]>([]),
     [input, setInput] = useState(''),
+    [dockInput, setDockInput] = useState(''),
     [busy, setBusy] = useState(false),
     [voice, setVoice] = useState(true),
     [listening, setListening] = useState(false),
