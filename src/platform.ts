@@ -59,6 +59,48 @@ function pickModel(models: any[], vision = false) {
   return eligible[0] || null;
 }
 
+async function nativeChat(messages: any[]) {
+  // Native API backup for mobile browsers that cannot reach the OpenAI-compatible front.
+  const models = await requestJson(HORDE_API + '/v2/status/models?type=text&chat=true', {
+    timeoutMs: 25000, headers: { apikey: ANON_KEY },
+  });
+  const cards = Array.isArray(models) ? models : [];
+  const selected = cards
+    .filter((m: any) => typeof m?.name === 'string' && Number(m?.chat?.workers || 0) > 0)
+    .sort((a: any, b: any) => Number(b.chat.workers) - Number(a.chat.workers))[0];
+  if (!selected) throw new Error('No online text model is available on the backup AI route.');
+  const queued = await requestJson(HORDE_API + '/v2/generate/chat/async', {
+    method: 'POST', timeoutMs: 30000, headers: { apikey: ANON_KEY },
+    body: JSON.stringify({
+      model: selected.name,
+      messages: messages.slice(-10).map((m: any) => ({
+        role: ['system', 'user', 'assistant'].includes(m.role) ? m.role : 'user',
+        content: String(m.content || ''),
+      })),
+      max_tokens: Math.min(384, Math.max(64, Number(selected.chat.max_length) || 384)),
+      temperature: 0.7,
+      horde: { context_fit: 'truncate_oldest', max_context_length: Number(selected.chat.max_context_length) || 4096 },
+    }),
+  });
+  if (!queued?.id) throw new Error(queued?.message || 'The backup AI route did not accept the request.');
+  const deadline = Date.now() + 180000;
+  while (Date.now() < deadline) {
+    await wait(2000);
+    const status = await requestJson(HORDE_API + '/v2/generate/chat/status/' + encodeURIComponent(queued.id), {
+      timeoutMs: 20000, headers: { apikey: ANON_KEY },
+    });
+    if (status.faulted) throw new Error(status.fault_reason || status.message || 'The AI worker could not complete the reply.');
+    if (status.done) {
+      const generation = status.generations?.find((g: any) => g?.message?.content || g?.text);
+      const answer = generation?.message?.content || generation?.text;
+      if (typeof answer === 'string' && answer.trim()) return answer.trim();
+      throw new Error('The AI worker returned an empty reply.');
+    }
+    if (status.is_possible === false) throw new Error('No available AI worker can serve this request right now.');
+  }
+  throw new Error('The backup AI request is still queued. Please try again shortly.');
+}
+
 async function chat(messages: any[], imageData?: string) {
   const models = await getModels();
   const modelCard = pickModel(models, Boolean(imageData));
@@ -118,9 +160,13 @@ export const api = {
   async post(path: string, payload: any): Promise<{ data: any }> {
     if (path === '/api/ask') {
       try { return { data: { answer: await chat(payload?.messages || []) } }; }
-      catch (error: any) {
-        const local = answerOffline(payload?.messages || [], false);
-        return { data: { answer: local + '\n\nCommunity AI is temporarily unavailable: ' + (error?.message || 'connection problem') } };
+      catch (primaryError: any) {
+        try { return { data: { answer: await nativeChat(payload?.messages || []) } }; }
+        catch (backupError: any) {
+          const local = answerOffline(payload?.messages || [], false);
+          const reason = backupError?.message || primaryError?.message || 'connection problem';
+          return { data: { answer: local + '\\n\\nOnline AI could not connect: ' + reason + '\\nYour saved recipes and offline cooking tools are still available.' } };
+        }
       }
     }
     if (path === '/api/ask-image') {
