@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { api, image as imageTools } from './platform';
-import { scaledIngredient } from './recipe-utils.js';
+import { scaledIngredient, findIngredientMatches } from './recipe-utils.js';
 import {
   ChefHat,
   Search,
@@ -888,46 +888,7 @@ function App() {
       ),
     [region, query]
   );
-  const matches = useMemo(() => {
-    const aliases: Record<string, string[]> = {
-      aubergine: ['eggplant'], eggplant: ['aubergine'],
-      courgette: ['zucchini'], zucchini: ['courgette'],
-      coriander: ['cilantro'], cilantro: ['coriander'],
-      chickpea: ['garbanzo bean'], chickpeas: ['garbanzo', 'garbanzo beans'],
-      garbanzo: ['chickpea', 'chickpeas'],
-      prawn: ['shrimp'], prawns: ['shrimp'], shrimp: ['prawn', 'prawns'],
-      scallion: ['spring onion'], 'spring onion': ['scallion'],
-      capsicum: ['bell pepper', 'sweet pepper', 'pepper'], 'bell pepper': ['capsicum', 'sweet pepper', 'pepper'],
-      mince: ['minced beef', 'ground beef'], 'ground beef': ['mince', 'minced beef'],
-      courgettes: ['zucchini'], potatoes: ['potato'],
-      tomatoes: ['tomato'], onions: ['onion'], carrots: ['carrot'],
-      aubergines: ['eggplant'], chillies: ['chilli', 'chili']
-    };
-    const normalise = (value: string) => value.toLowerCase()
-      .replace(/^\s*\d+(?:\.\d+|\/\d+)?\s*(?:g|kg|ml|l|tbsp|tsp|cups?|oz|lb)?\s*/i, ' ')
-      .replace(/[½⅓⅔¼¾⅛⅜⅝⅞]/g, ' ')
-      .replace(/\b(tins?|cans?|fresh|frozen|chopped|dried|large|small|medium|boneless|skinless|peeled|grated|crushed|finely|roughly|sliced|diced|toasted|cooked|raw|ground|plain|unsalted|optional)\b/g, ' ')
-      .replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
-    const singular = (value: string) => value
-      .split(' ').map(word => word.length > 4 && word.endsWith('ies') ? word.slice(0, -3) + 'y' : word.length > 4 && word.endsWith('oes') ? word.slice(0, -2) : word.length > 3 && word.endsWith('s') ? word.slice(0, -1) : word).join(' ');
-    const requested = ingredients.split(/[,;\n]+/)
-      .map(x => singular(normalise(x))).filter(x => x.length > 1);
-    if (!requested.length) return [];
-    return data.map(recipe => {
-      const searchable = singular(normalise([...recipe.tags, ...recipe.ingredients].join(' ')));
-      const words = new Set(searchable.split(' '));
-      const padded = ' ' + searchable + ' ';
-      const matched = requested.filter(item => {
-        const variants = [item, ...(aliases[item] || []).map(alias => singular(normalise(alias)))];
-        return variants.some(variant => {
-          if (!variant || variant.length < 2) return false;
-          return variant.includes(' ') ? padded.includes(' ' + variant + ' ') : words.has(variant);
-        });
-      });
-      return { ...recipe, matched, matchCount: matched.length, requestedCount: requested.length };
-    }).filter(recipe => recipe.matchCount > 0)
-      .sort((a, b) => b.matchCount - a.matchCount || a.time - b.time);
-  }, [ingredients]);
+  const matches = useMemo(() => findIngredientMatches(data, ingredients), [ingredients]);
   async function ask(text = input) {
     if (!text.trim() || askLockRef.current) return;
     askLockRef.current = true;
