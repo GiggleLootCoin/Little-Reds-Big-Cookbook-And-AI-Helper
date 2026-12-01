@@ -848,18 +848,17 @@ function App() {
     }
   }
   function mic() {
-    const SR =
-      (window as any).SpeechRecognition ||
-      (window as any).webkitSpeechRecognition;
-    if (!SR) {
-      alert('Voice input is not supported in this browser. Try Chrome.');
-      return;
-    }
+    const SR = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    if (!SR) { alert('Voice input is not supported in this browser. Try Chrome.'); return; }
+    if (handsFree) stopHandsFree();
+    try { recognitionRef.current?.stop(); } catch {}
     const rec = new SR();
-    rec.lang = es ? 'es-ES' : 'en-GB'; rec.continuous = false; rec.interimResults = false;
-    rec.onresult = (e: any) => { const transcript = e.results[0][0].transcript; if (transcript) setInput(transcript); };
+    recognitionRef.current = rec;
+    rec.lang = speechLocale; rec.continuous = false; rec.interimResults = false;
+    rec.onresult = (e: any) => { const transcript = e.results?.[0]?.[0]?.transcript; if (transcript) setInput(transcript); };
     rec.onerror = () => alert('The microphone could not hear you. Check microphone permission and try again.');
-    try { rec.start(); } catch { alert('The microphone could not start. Check browser microphone permission and try again.'); }
+    rec.onend = () => { if (recognitionRef.current === rec) recognitionRef.current = null; };
+    try { rec.start(); } catch { recognitionRef.current = null; alert('The microphone could not start. Check browser microphone permission and try again.'); }
   }
   async function installApp() {
     if (!installPrompt) { alert('To install, open your browser menu and choose Install app or Add to Home screen.'); return; }
