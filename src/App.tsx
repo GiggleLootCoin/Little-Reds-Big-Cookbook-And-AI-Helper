@@ -1067,22 +1067,18 @@ function App() {
         </main>
       ) : page === 'home' ? (
         <main className="editorial-home">
-          <section className="cover-story" style={{ backgroundImage: `linear-gradient(90deg,rgba(35,10,19,.94) 0%,rgba(48,14,26,.78) 48%,rgba(35,10,19,.50) 100%),url("${heroSlides[heroIndex].image}")` }}>
+          <section className="cover-story" style={{ backgroundImage: `linear-gradient(90deg,rgba(20,8,13,.88) 0%,rgba(25,9,15,.67) 48%,rgba(25,9,15,.16) 100%),url("${heroSlides[heroIndex].image}")` }}>
             <div className="cover-copy">
-              <div className="eyebrow"><span/> THE GOOD FOOD EDITION <span/></div>
-              <p className="cover-kicker">A cookbook for curious cooks</p>
-              <h1>Cook something<br/><em>worth gathering for.</em></h1>
-              <p className="cover-description">Big-hearted recipes, beautiful flavours and clever ways to turn the ingredients you already have into something brilliant.</p>
+              <div className="eyebrow"><span/> LITTLE RED’S BIG COOKBOOK <span/></div>
+              <p className="cover-kicker">Good food. Real kitchens. Endless possibilities.</p>
+              <h1>Make something<br/><em>beautifully delicious.</em></h1>
+              <p className="cover-description">A generous collection of recipes, ingredient ideas and clever kitchen know-how. Start with what you have, then make it your own.</p>
               <div className="cover-actions">
-                <button className="cover-primary" onClick={() => setPage('discover')}>BROWSE THE RECIPES <span>↗</span></button>
-                <button className="cover-secondary" onClick={() => setPage('ingredients')}>WHAT’S IN YOUR CUPBOARD?</button>
+                <button className="cover-primary" onClick={() => setPage('discover')}>EXPLORE THE COOKBOOK <span>↗</span></button>
+                <button className="cover-secondary" onClick={() => setPage('ingredients')}>FIND WHAT TO MAKE</button>
               </div>
-              <div className="cover-note"><span>✳</span> Made for real kitchens. No rigid meal plans.</div>
-            </div>
-            <div className="cover-photo">
-              <img src={heroSlides[heroIndex].image} alt={heroSlides[heroIndex].name} onError={showFoodFallback}/>
-              <div className="photo-caption"><span>FROM THE COOKBOOK</span><b>{heroSlides[heroIndex].name}</b><small>{heroSlides[heroIndex].note}</small></div>
-              <div className="cover-index">ISSUE Nº 01 <i>·</i> THE EVERYDAY EDIT</div>
+              <div className="hero-dish-label"><span>ON THE MENU</span><b>{heroSlides[heroIndex].name}</b><small>{heroSlides[heroIndex].note}</small></div>
+              <div className="cover-note">Created by LittleRedBigSmile · Made for real kitchens</div>
             </div>
           </section>
           <section className="editorial-ribbon">
