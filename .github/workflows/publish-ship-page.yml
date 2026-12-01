@@ -1,7 +1,0 @@
-name: Retired temporary preview publisher
-on:
-  workflow_dispatch:
-permissions:
-  contents: read
-# Temporary ship.page previews are intentionally disabled.
-# The permanent public site is deployed by github-pages.yml.
