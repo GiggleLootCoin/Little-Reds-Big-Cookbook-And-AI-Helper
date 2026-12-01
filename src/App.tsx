@@ -605,6 +605,7 @@ function App() {
     [input, setInput] = useState(''),
     [busy, setBusy] = useState(false),
     [voice, setVoice] = useState(true),
+    [listening, setListening] = useState(false),
     [language, setLanguage] = useState('en-GB'),
     [availableVoices, setAvailableVoices] = useState<SpeechSynthesisVoice[]>([]),
     [selectedVoice, setSelectedVoice] = useState(''),
@@ -781,17 +782,27 @@ function App() {
     }
   }
   function mic() {
-    const SR =
-      (window as any).SpeechRecognition ||
-      (window as any).webkitSpeechRecognition;
+    const SR = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
     if (!SR) {
-      alert('Voice input is not supported in this browser. Try Chrome.');
+      alert('Voice input is not available in this browser. Try Chrome or use the keyboard.');
       return;
     }
+    if (listening || busy) return;
     const rec = new SR();
     rec.lang = language;
-    rec.onresult = (e: any) => setInput(e.results[0][0].transcript);
-    rec.start();
+    rec.continuous = false;
+    rec.interimResults = false;
+    rec.onstart = () => setListening(true);
+    rec.onresult = (e: any) => {
+      const transcript = String(e.results?.[0]?.[0]?.transcript || '').trim();
+      if (transcript) {
+        setInput(transcript);
+        ask(transcript);
+      }
+    };
+    rec.onerror = () => setListening(false);
+    rec.onend = () => setListening(false);
+    try { rec.start(); } catch { setListening(false); }
   }
   function card(r: any) {
     return (
@@ -1191,7 +1202,7 @@ function App() {
                 <input type="checkbox" checked={voice} onChange={e => setVoice(e.target.checked)} /> Read replies aloud
               </label>
               <div className="assistant-preferences">
-                <label htmlFor="assistant-language">Assistant language</label>
+                <label htmlFor="assistant-language">AI reply and spoken language</label>
                 <select id="assistant-language" value={language} onChange={e => setLanguage(e.target.value)}>
                   <option value="en-GB">English (UK)</option>
                   <option value="en-US">English (US)</option>
