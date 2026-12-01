@@ -1408,6 +1408,22 @@ function App() {
                   <button onClick={() => ask(x)}>{x}</button>
                 ))}
               </div>
+              <section className="photo-question" aria-label="Ask about a photo" style={{margin:'16px 0',padding:16,border:'1px solid #59313b',borderRadius:14,background:'#171315',display:'grid',gap:12}}>
+                <div style={{display:'flex',alignItems:'center',gap:9,fontWeight:800}}><Camera size={18}/> ASK ABOUT A PHOTO</div>
+                <p style={{margin:0,fontSize:13,opacity:.8}}>Choose a photo from your phone or take a new one. Ask me to identify ingredients, read a label, or explain what is shown.</p>
+                <label htmlFor="companion-photo" className="redbtn" style={{justifySelf:'start',cursor:'pointer'}}>
+                  <ImagePlus size={16}/> {cameraFile ? 'CHANGE PHOTO' : 'CHOOSE / TAKE PHOTO'}
+                </label>
+                <input id="companion-photo" type="file" accept="image/*" capture="environment" onChange={chooseCameraPhoto} style={{position:'absolute',width:1,height:1,opacity:0,pointerEvents:'none'}} />
+                {cameraPreview && <div style={{display:'grid',gap:10}}>
+                  <img src={cameraPreview} alt="Selected photo preview" style={{width:'100%',maxHeight:260,objectFit:'contain',borderRadius:10,background:'#08090b'}}/>
+                  <textarea value={cameraQuestion} onChange={e=>setCameraQuestion(e.target.value)} rows={2} maxLength={2000} aria-label="Question about this photo" style={{width:'100%',padding:12,borderRadius:9,background:'#08090b',color:'#fff',border:'1px solid #59313b',font:'inherit'}}/>
+                  <div style={{display:'flex',gap:10,flexWrap:'wrap'}}>
+                    <button type="button" className="redbtn" onClick={analyseCameraPhoto} disabled={cameraBusy}>{cameraBusy ? 'ANALYSING PHOTO…' : 'ANALYSE PHOTO'}</button>
+                    <button type="button" onClick={clearCameraPhoto} disabled={cameraBusy} aria-label="Remove selected photo" style={{padding:'10px 14px',border:'1px solid #59313b',borderRadius:8,background:'transparent',color:'#fff',display:'inline-flex',alignItems:'center',gap:6}}><X size={15}/> REMOVE</button>
+                  </div>
+                </div>}
+              </section>
               <form
                 onSubmit={e => {
                   e.preventDefault();
