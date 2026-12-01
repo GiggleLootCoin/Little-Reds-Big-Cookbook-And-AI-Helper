@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { answerOffline } from '../src/offline-assistant.js';
-
 const ask = text => answerOffline([{ role: 'user', content: text }]);
 
 test('converts Celsius to Fahrenheit without a network request', () => {
@@ -40,6 +39,7 @@ test('scales mixed-number and simple fractional quantities', () => {
 
 test('scales Unicode fraction quantities', () => {
   assert.equal(scaledIngredient('½ tsp turmeric', 4, 8), '1 tsp turmeric');
+  assert.equal(scaledIngredient('1½ cups oats', 4, 2), '0.75 cups oats');
 });
 
 test('leaves unquantified ingredients and invalid serving counts unchanged', () => {
