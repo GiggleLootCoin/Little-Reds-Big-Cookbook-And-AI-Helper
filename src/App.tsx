@@ -507,6 +507,55 @@ const data = [
     ],
     tags: ['chickpeas', 'carrot', 'courgette', 'tomato'],
   },
+
+  {
+    id: 'roast-chicken',
+    name: 'Sunday Roast Chicken',
+    region: 'British',
+    time: 90,
+    servings: 4,
+    image: '/images/roast-chicken.webp',
+    intro: 'Golden roast chicken with crisp-edged seasonal vegetables.',
+    ingredients: ['1 whole chicken (about 1.5 kg)', '700 g potatoes', '3 carrots', '2 onions', '2 tbsp oil', '1 lemon', 'Rosemary or thyme', 'Salt and black pepper'],
+    steps: ['Heat oven to 200°C conventional / 180°C fan. Pat the chicken dry and season inside and out.', 'Rub with oil, lemon and herbs. Place in a roasting tin with the chopped vegetables around it.', 'Roast until the thickest part of the thigh reaches 75°C and the juices run clear; allow roughly 20 minutes per 500 g plus 20 minutes.', 'Turn the vegetables once or twice and add a splash of water if the tin becomes dry.', 'Rest the chicken for 15 minutes before carving. Check it is fully cooked before serving.'],
+    tags: ['chicken', 'potato', 'carrot', 'onion']
+  },
+  {
+    id: 'tomato-soup',
+    name: 'Tomato Soup and Grilled Cheese',
+    region: 'Comfort Food',
+    time: 30,
+    servings: 4,
+    image: '/images/tomato-soup.webp',
+    intro: 'A velvety tomato soup with a crisp, cheesy toasted sandwich.',
+    ingredients: ['1 onion', '2 garlic cloves', '2 tbsp olive oil', '2 x 400 g tins chopped tomatoes', '500 ml vegetable stock', '1 tsp sugar (optional)', '4 slices bread', '100 g cheddar', 'Butter'],
+    steps: ['Soften chopped onion in oil for 6–8 minutes. Add garlic and cook for 30 seconds.', 'Add tomatoes and stock. Simmer for 15 minutes, then blend until smooth.', 'Taste and season; add a little sugar if the tomatoes are sharp.', 'Butter the bread and fill with grated cheddar. Toast in a pan on both sides until golden and melted.', 'Serve the hot soup with the grilled cheese sandwich.'],
+    tags: ['tomato', 'onion', 'garlic', 'cheese', 'bread']
+  },
+  {
+    id: 'lasagne',
+    name: 'Homestyle Beef Lasagne',
+    region: 'Italy',
+    time: 85,
+    servings: 6,
+    image: '/images/lasagne.webp',
+    intro: 'Layers of slow-simmered beef ragù, creamy white sauce and pasta.',
+    ingredients: ['500 g beef mince', '1 onion', '1 carrot', '2 garlic cloves', '700 g passata', '2 tbsp tomato purée', '9–12 lasagne sheets', '50 g butter', '50 g flour', '600 ml milk', '100 g grated cheese'],
+    steps: ['Fry onion and carrot until softened. Add beef and brown thoroughly.', 'Stir in garlic, tomato purée and passata. Simmer for 25–30 minutes until rich and thick.', 'For the white sauce, melt butter, stir in flour and cook for one minute. Gradually whisk in milk until smooth and thickened.', 'Layer ragù, pasta sheets and white sauce in a baking dish. Finish with white sauce and grated cheese.', 'Bake at 190°C conventional / 170°C fan for 35–40 minutes until bubbling and golden. Rest for 10 minutes before slicing.'],
+    tags: ['beef', 'pasta', 'tomato', 'cheese', 'milk']
+  },
+  {
+    id: 'prawn-pasta',
+    name: 'Garlic Prawn Pasta',
+    region: 'Italy',
+    time: 25,
+    servings: 4,
+    image: '/images/prawn-pasta.webp',
+    intro: 'Juicy prawns tossed with spaghetti, garlic, lemon and parsley.',
+    ingredients: ['400 g spaghetti', '400 g raw peeled prawns', '3 garlic cloves', '2 tbsp olive oil', '1 lemon', '½ tsp chilli flakes (optional)', 'A handful of parsley', 'Salt and black pepper'],
+    steps: ['Cook spaghetti in salted boiling water until al dente. Reserve a mug of pasta water.', 'Warm oil in a large pan. Add sliced garlic and optional chilli; cook gently for 30 seconds without browning.', 'Add prawns and cook until pink, opaque and piping hot throughout.', 'Add lemon zest and juice, parsley and the drained pasta. Toss with a splash of pasta water until glossy.', 'Season and serve immediately.'],
+    tags: ['prawns', 'pasta', 'garlic', 'lemon', 'parsley']
+  },
 ];
 const nav = [
   ['assistant', 'AI Companion'],
