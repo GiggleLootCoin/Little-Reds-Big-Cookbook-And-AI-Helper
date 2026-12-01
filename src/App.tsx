@@ -27,11 +27,26 @@ import {
 const FOOD_FALLBACK = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><defs><linearGradient id="b" x2="1" y2="1"><stop stop-color="#342027"/><stop offset="1" stop-color="#120d10"/></linearGradient><radialGradient id="p"><stop stop-color="#fff3d9"/><stop offset=".78" stop-color="#e8d5b8"/><stop offset="1" stop-color="#a77b5a"/></radialGradient><linearGradient id="s" x2="0" y2="1"><stop stop-color="#e7a34f"/><stop offset="1" stop-color="#a94327"/></linearGradient></defs><rect width="1200" height="800" fill="url(#b)"/><circle cx="600" cy="410" r="310" fill="#24171a" stroke="#73534a" stroke-width="18"/><circle cx="600" cy="395" r="270" fill="url(#p)"/><ellipse cx="600" cy="390" rx="220" ry="190" fill="url(#s)"/><path d="M440 390q80-150 170-30t150 5q-25 145-155 160T440 390" fill="#e8b45f"/><g fill="#5e793f"><ellipse cx="530" cy="310" rx="28" ry="13" transform="rotate(-35 530 310)"/><ellipse cx="690" cy="455" rx="34" ry="14" transform="rotate(28 690 455)"/><ellipse cx="600" cy="500" rx="27" ry="12" transform="rotate(-15 600 500)"/></g><g fill="#f3d7a3"><circle cx="480" cy="410" r="12"/><circle cx="720" cy="350" r="11"/><circle cx="620" cy="290" r="10"/></g><text x="600" y="735" fill="#f5e8d6" font-family="Georgia,serif" font-size="30" text-anchor="middle" letter-spacing="8">LITTLE RED’S KITCHEN</text></svg>');
 const appImage = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
 
+const appImage = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\\/+/, '')}`;
+
 function showFoodFallback(event: React.SyntheticEvent<HTMLImageElement>) {
   const image = event.currentTarget;
-  if (image.dataset.fallbackApplied) return;
-  image.dataset.fallbackApplied = 'true';
-  image.src = FOOD_FALLBACK;
+  const stage = Number(image.dataset.fallbackStage || '0');
+  if (stage === 0) {
+    image.dataset.fallbackStage = '1';
+    const label = `${image.alt || ''} ${image.getAttribute('data-food-kind') || ''}`.toLowerCase();
+    const localImage =
+      /prawn|fish|seafood|shrimp/.test(label) ? 'images/prawn-pasta.webp' :
+      /pasta|lasagne|macaroni|spaghetti|noodle|cheese/.test(label) ? 'images/lasagne.webp' :
+      /soup|dal|curry|lentil|chickpea|rice|shakshuka|tagine|ratatouille|vegetable|ingredient|tomato/.test(label) ? 'images/tomato-soup.webp' :
+      'images/roast-chicken.webp';
+    image.src = appImage(localImage);
+    return;
+  }
+  if (stage === 1) {
+    image.dataset.fallbackStage = '2';
+    image.src = FOOD_FALLBACK;
+  }
 }
 const data = [
   {
@@ -1095,21 +1110,21 @@ function App() {
             <div className="feature-heading"><div><small>01 / THE RECIPE SHELF</small><h2>Something good<br/><em>is always cooking.</em></h2></div><button onClick={() => setPage('discover')}>BROWSE EVERY RECIPE <span>↗</span></button></div>
             <div className="feature-layout">
               <button className="feature-main" onClick={() => {setActive(data[5]);setServings(data[5].servings);}}>
-                <img src={data[5].image} alt={data[5].name} onError={showFoodFallback} referrerPolicy="no-referrer"/>
+                <img src={data[5].image} alt={data[5].name} loading="lazy" decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/>
                 <span className="feature-label">A LITTLE RED FAVOURITE · {data[5].region.toUpperCase()}</span>
                 <span className="feature-title">{data[5].name}</span>
                 <span className="feature-meta">{data[5].time} MINUTES <i>·</i> {data[5].servings} SERVINGS <b>READ THE RECIPE ↗</b></span>
               </button>
-              <div className="feature-side">{data.slice(0,4).map((r,index) => <button className="side-recipe" key={r.id} onClick={() => {setActive(r);setServings(r.servings);}}><span className="side-number">0{index+1}</span><img src={r.image} alt="" onError={showFoodFallback} referrerPolicy="no-referrer"/><span className="side-info"><small>{r.region.toUpperCase()} · {r.time} MIN</small><b>{r.name}</b><i>VIEW RECIPE ↗</i></span></button>)}</div>
+              <div className="feature-side">{data.slice(0,4).map((r,index) => <button className="side-recipe" key={r.id} onClick={() => {setActive(r);setServings(r.servings);}}><span className="side-number">0{index+1}</span><img src={r.image} alt={r.name} loading="lazy" decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/><span className="side-info"><small>{r.region.toUpperCase()} · {r.time} MIN</small><b>{r.name}</b><i>VIEW RECIPE ↗</i></span></button>)}</div>
             </div>
           </section>
           <section className="ingredient-callout">
-            <div className="ingredient-art"><img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=1000&q=82&fit=crop&auto=format" alt="Fresh seasonal ingredients" onError={showFoodFallback} referrerPolicy="no-referrer"/><span className="ingredient-stamp">USE WHAT<br/>YOU’VE GOT</span></div>
+            <div className="ingredient-art"><img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=1000&q=82&fit=crop&auto=format" alt="Fresh seasonal ingredients" loading="lazy" decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/><span className="ingredient-stamp">USE WHAT<br/>YOU’VE GOT</span></div>
             <div className="ingredient-copy"><small>02 / THE CLEVER BIT</small><h2>Your fridge.<br/><em>Your rules.</em></h2><p>Half a bag of potatoes? A tin of chickpeas? A few odds and ends that need using? Start with the ingredients and find dishes that make sense. No day-by-day meal plans. No food waste lecture.</p><button onClick={() => setPage('ingredients')}>FIND SOMETHING TO MAKE <span>↗</span></button></div>
           </section>
           <section className="collection-preview">
             <div className="feature-heading"><div><small>03 / FOLLOW YOUR APPETITE</small><h2>Choose a craving.<br/><em>Meet your next favourite.</em></h2></div><p>Comforting classics, bright flavours and dishes from kitchens around the world. Pick what sounds good today.</p></div>
-            <div className="collection-grid">{data.slice(6,12).map((r,index) => <button className="collection-card" key={r.id} onClick={() => {setActive(r);setServings(r.servings);}}><div className="collection-image"><img src={r.image} alt={r.name} onError={showFoodFallback} referrerPolicy="no-referrer"/><span>0{index+1}</span></div><small>{r.region.toUpperCase()} · {r.time} MIN</small><b>{r.name}</b><i>DISCOVER RECIPE ↗</i></button>)}</div>
+            <div className="collection-grid">{data.slice(6,12).map((r,index) => <button className="collection-card" key={r.id} onClick={() => {setActive(r);setServings(r.servings);}}><div className="collection-image"><img src={r.image} alt={r.name} loading="lazy" decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/><span>0{index+1}</span></div><small>{r.region.toUpperCase()} · {r.time} MIN</small><b>{r.name}</b><i>DISCOVER RECIPE ↗</i></button>)}</div>
           </section>
           <section className="companion-strip"><div className="companion-mark">✳</div><div><small>04 / A SECOND PAIR OF HANDS</small><h2>Kitchen companion. Life companion.</h2><p>Get help with recipe steps, quantities, conversions and substitutions — or ask about anything beyond the kitchen.</p></div><button onClick={() => setPage('assistant')}>MEET YOUR AI COMPANION <span>↗</span></button></section>
           <p className="creator-signoff">MADE FOR CURIOUS COOKS · <b>LittleRedBigSmile</b> <span>♥</span></p>
@@ -1150,7 +1165,7 @@ function App() {
                 <p>{recipe.intro}</p>
                 <div className="book-recipe-meta">{recipe.time} MINUTES <span>·</span> {recipe.servings} SERVINGS</div>
               </div>
-              <img className="book-recipe-image" src={recipe.image} alt={recipe.name} loading="lazy" onError={showFoodFallback} referrerPolicy="no-referrer"/>
+              <img className="book-recipe-image" src={recipe.image} alt={recipe.name} loading="lazy" decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/>
               <div className="book-recipe-columns">
                 <section><h3>Ingredients</h3><ul>{recipe.ingredients.map((item:string,i:number)=><li key={i}>{item}</li>)}</ul></section>
                 <section><h3>Method</h3><ol>{recipe.steps.map((step:string,i:number)=><li key={i}>{step}</li>)}</ol></section>
@@ -1172,7 +1187,7 @@ function App() {
             {name:'The Caribbean',region:'Jamaica',note:'Island-inspired coconut and rice',img:'photo-1516684732162-798a0062be99'},
             {name:'North Africa',region:'North Africa',note:'Warm spices and shared plates',img:'photo-1590412200988-a436970781fa'},
             {name:'Mexico',region:'Mexico',note:'Fresh, lively and colourful food',img:'photo-1551505819-3b7f4a5b6f1a'}
-          ].map(place=><button className="place-card" key={place.region} onClick={()=>{setRegion(place.region);setPage('discover')}}><img src={'https://images.unsplash.com/'+place.img+'?w=900&q=80&fit=crop&auto=format'} alt={place.name} onError={showFoodFallback} referrerPolicy="no-referrer"/><span className="place-shade"/><span className="place-copy"><small>EXPLORE THE FLAVOURS</small><b>{place.name}</b><i>{place.note}</i><strong>VIEW RECIPES ↗</strong></span></button>)}</section>
+          ].map(place=><button className="place-card" key={place.region} onClick={()=>{setRegion(place.region);setPage('discover')}}><img src={'https://images.unsplash.com/'+place.img+'?w=900&q=80&fit=crop&auto=format'} alt={place.name} loading="lazy" decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/><span className="place-shade"/><span className="place-copy"><small>EXPLORE THE FLAVOURS</small><b>{place.name}</b><i>{place.note}</i><strong>VIEW RECIPES ↗</strong></span></button>)}</section>
           <p className="places-note">Regional inspiration for curious home cooks. Recipes may be adapted for everyday kitchens.</p>
         </main>
       ) : page === 'discover' ? (
