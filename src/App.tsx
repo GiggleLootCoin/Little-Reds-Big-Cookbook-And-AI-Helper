@@ -233,6 +233,7 @@ const recipeData = [
       '2 spring onions',
       '1 tbsp soy sauce',
       '1 tsp sesame oil',
+      '2 tsp neutral oil',
     ],
     steps: [
       'Heat 1 tsp neutral oil in a wok over medium-high heat. Beat the eggs, pour them in and scramble until just set. Transfer to a plate.',
@@ -283,13 +284,14 @@ const recipeData = [
       appImage('images/food/photo-1516684732162-798a0062be99.jpg'),
     intro: 'Rice and kidney beans simmered with coconut and thyme.',
     ingredients: [
-      '300 g rice',
-      '1 tin kidney beans',
+      '300 g long-grain rice',
+      '1 x 400 g tin kidney beans, drained and rinsed',
       '200 ml coconut milk',
-      '250 ml water',
-      '2 spring onions',
-      '2 garlic cloves',
+      '250 ml water or unsalted stock',
+      '2 spring onions, sliced',
+      '2 garlic cloves, crushed',
       '1 tsp dried thyme',
+      '1 tbsp neutral oil',
       'Salt and black pepper, to taste',
     ],
     steps: [
