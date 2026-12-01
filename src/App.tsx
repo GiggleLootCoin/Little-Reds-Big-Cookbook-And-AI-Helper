@@ -642,6 +642,14 @@ function linkedMessage(text: string) {
 }
 
 function App() {
+  const heroSlides = [
+    { name: 'Sunday Roast Chicken', image: '/images/roast-chicken.webp', note: 'Golden roast chicken with crisp-edged vegetables' },
+    { name: 'Tomato Soup and Grilled Cheese', image: '/images/tomato-soup.webp', note: 'Velvety tomato soup and a golden cheddar toastie' },
+    { name: 'Homestyle Beef Lasagne', image: '/images/lasagne.webp', note: 'Rich beef ragù, creamy sauce and bubbling cheese' },
+    { name: 'Garlic Prawn Pasta', image: '/images/prawn-pasta.webp', note: 'Garlic prawns, pasta, lemon and parsley' },
+  ];
+  const [heroIndex, setHeroIndex] = useState(0);
+
   const [page, setPage] = useState('home'),
     [installPrompt, setInstallPrompt] = useState<any>(null),
     [gallery, setGallery] = useState<GalleryImage[]>([]),
@@ -677,6 +685,10 @@ function App() {
       },
     ]; });
   const handsFreeRef = useRef(false);
+  useEffect(() => {
+    const heroRotationTimer = window.setInterval(() => setHeroIndex((current) => (current + 1) % heroSlides.length), 6500);
+    return () => window.clearInterval(heroRotationTimer);
+  }, []);
   const recognitionRef = useRef<any>(null);
   useEffect(() => {
     readGalleryImages().then(setGallery).catch(() => setGallery([])).finally(() => setGalleryReady(true));
@@ -1055,7 +1067,7 @@ function App() {
         </main>
       ) : page === 'home' ? (
         <main className="editorial-home">
-          <section className="cover-story">
+          <section className="cover-story" style={{ backgroundImage: `linear-gradient(90deg,rgba(35,10,19,.94) 0%,rgba(48,14,26,.78) 48%,rgba(35,10,19,.50) 100%),url("${heroSlides[heroIndex].image}")` }}>
             <div className="cover-copy">
               <div className="eyebrow"><span/> THE GOOD FOOD EDITION <span/></div>
               <p className="cover-kicker">A cookbook for curious cooks</p>
@@ -1068,8 +1080,8 @@ function App() {
               <div className="cover-note"><span>✳</span> Made for real kitchens. No rigid meal plans.</div>
             </div>
             <div className="cover-photo">
-              <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=2000&q=92&fit=crop&auto=format" alt="A colourful table of freshly prepared food" onError={showFoodFallback} referrerPolicy="no-referrer"/>
-              <div className="photo-caption"><span>THE TABLE IS SET</span><b>Good things<br/>start here.</b></div>
+              <img src={heroSlides[heroIndex].image} alt={heroSlides[heroIndex].name} onError={showFoodFallback}/>
+              <div className="photo-caption"><span>FROM THE COOKBOOK</span><b>{heroSlides[heroIndex].name}</b><small>{heroSlides[heroIndex].note}</small></div>
               <div className="cover-index">ISSUE Nº 01 <i>·</i> THE EVERYDAY EDIT</div>
             </div>
           </section>
