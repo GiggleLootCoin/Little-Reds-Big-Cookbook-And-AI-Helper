@@ -780,7 +780,7 @@ function App() {
     const normalise = (value: string) => value.toLowerCase()
       .replace(/\b(tins?|cans?|fresh|frozen|chopped|dried|large|small|medium)\b/g, ' ')
       .replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim()
-      .replace(/ies$/, 'y').replace(/s$/, '');
+      .replace(/oes$/, 'o').replace(/ies$/, 'y').replace(/s$/, '');
     const requested = ingredients.split(/[,;\n]+/)
       .map(x => x.trim()).filter(x => x.length > 1);
     if (!requested.length) return [];
@@ -1312,8 +1312,8 @@ function App() {
         </main>
       ) : (
         <main className="content chatpage">
-          <small>YOUR COOKING SIDEKICK</small>
-          <h1>Ask Red’s Kitchen AI.</h1>
+          <small>YOUR EVERYDAY AI COMPANION</small>
+          <h1>Ask Red’s AI Companion.</h1>
           <p>
             Your built-in AI companion is ready whenever you open the cookbook. Ask questions naturally—no separate RedAI download, model installation or setup is required. Online AI, web research, image creation and photo analysis depend on the availability and limits of free services. Avoid sharing private or sensitive information.
           </p>
@@ -1322,8 +1322,8 @@ function App() {
               <div className="aiicon">
                 <Sparkles />
               </div>
-              <h3>Red’s Kitchen Companion</h3>
-              <p>Built-in AI companion · metric-first</p>
+              <h3>Red’s AI Companion</h3>
+              <p>Everyday intelligence · kitchen know-how</p>
               <h4>Things I can help with</h4>
               {[
                 'Find dishes from the ingredients you already have',
@@ -1375,7 +1375,7 @@ function App() {
             </aside>
             <section className="chat">
               <div className="chathead">
-                <div><b>● Kitchen Companion</b><span>Ask in your own words</span></div>
+                <div><b>● Red’s AI Companion</b><span>Ask in your own words</span></div>
                 <button className="chat-download" onClick={downloadConversation}><FileDown size={15}/> DOWNLOAD CHAT</button>
               </div>
               <div className="messages" aria-live="polite">
