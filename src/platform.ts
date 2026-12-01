@@ -289,9 +289,14 @@ export const api = {
           }
         }
       }
+      const sourceMatches = [...webContext.matchAll(/URL:\s*(https?:\/\/\S+)/g)];
+      const uniqueSources = [...new Set(sourceMatches.map(match => match[1].replace(/[),.;]+$/, '')))].slice(0, 6);
+      const sourceFooter = uniqueSources.length
+        ? '\n\nSources checked:\n' + uniqueSources.map((url, index) => (index + 1) + '. ' + url).join('\n')
+        : '';
       try {
         const answer = await chat(messages);
-        return { data: { answer: answer + (searchFailure ? '\n\nLive web search could not complete: ' + searchFailure : '') } };
+        return { data: { answer: answer + sourceFooter + (searchFailure ? '\n\nLive web search could not complete: ' + searchFailure : '') } };
       } catch (primaryError: any) {
         try {
           const answer = await nativeChat(messages);
