@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { api, image as imageTools } from './platform';
-import { scaledIngredient, findIngredientMatches } from './recipe-utils.js';
+import { scaledIngredient, findIngredientMatches, getRecipeAllergens } from './recipe-utils.js';
 import { SUPPORTED_LANGUAGES, getInitialLanguage, getLanguageName, detectLanguageFromText } from './language-utils.js';
 import {
   ChefHat,
@@ -699,20 +699,6 @@ const recipeData = [
 ];
 const seenRecipeIds = new Set<string>();
 const seenRecipeNames = new Set<string>();
-function getRecipeAllergens(recipe: any): string[] {
-  const ingredients = recipe.ingredients.join(' ').toLowerCase();
-  const checks: Array<[string, RegExp]> = [
-    ['Wheat / gluten', /\b(wheat|flour|bread|pasta|lasagne|couscous|flatbreads?|macaroni|spaghetti)\b/],
-    ['Milk', /\b(milk|butter|cheese|cheddar|parmesan|yoghurt|yogurt)\b/],
-    ['Eggs', /\beggs?\b/],
-    ['Fish', /\b(fish|cod|haddock|salmon)\b/],
-    ['Crustaceans', /\b(prawns?|shrimp)\b/],
-    ['Soy', /\b(soy|soya|soy sauce)\b/],
-    ['Sesame', /\bsesame\b/],
-    ['Mustard', /\bmustard\b/],
-  ];
-  return checks.filter(([, pattern]) => pattern.test(ingredients)).map(([name]) => name);
-}
 const data = recipeData.filter((recipe) => {
   const id = String(recipe.id || '').trim().toLowerCase();
   const name = String(recipe.name || '').trim().toLowerCase().replace(/[^a-z0-9]+/g, ' ');
