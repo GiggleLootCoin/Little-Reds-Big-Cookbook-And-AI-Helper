@@ -809,7 +809,7 @@ function App() {
         ask(transcript);
       }
     };
-    rec.onerror = () => { setListening(false); if (handsFreeRef.current && !heardSpeech) window.setTimeout(() => mic(), 900); };
+    rec.onerror = () => setListening(false);
     rec.onend = () => { setListening(false); if (recognitionRef.current === rec) recognitionRef.current = null; if (handsFreeRef.current && !heardSpeech && !busy) window.setTimeout(() => mic(), 700); };
     try { rec.start(); } catch { setListening(false); }
   }
