@@ -1028,7 +1028,7 @@ function App() {
         </button>
       </header>
       <div className="always-ai" role="region" aria-label="Quick access to Red’s AI Companion">
-        <div className="always-ai-label"><Sparkles size={17}/><span><b>RED’S AI COMPANION</b><small>Ask anything · cooking, calculations and beyond</small></span></div>
+        <div className="always-ai-label"><Sparkles size={17}/><span><b>RED’S AI COMPANION</b><small>Cooking, calculations and practical everyday help</small></span></div>
         <form className="always-ai-form" onSubmit={e => { e.preventDefault(); const question = dockInput.trim(); if (!question || busy) return; setDockInput(''); setActive(null); setPage('assistant'); ask(question); }}>
           <input aria-label="Ask Red’s AI Companion" value={dockInput} onChange={e => setDockInput(e.target.value)} placeholder="Ask Red’s AI anything…" />
           <button type="button" className="always-ai-mic" onClick={() => { setActive(null); setPage('assistant'); mic(); }} disabled={busy || listening} aria-label="Speak to Red’s AI"><Mic size={19}/></button>
@@ -1305,7 +1305,7 @@ function App() {
       ) : page === 'gallery' ? (
         <main className="content gallery-page">
           <div className="gallery-title-row">
-            <div><small>YOUR PRIVATE IMAGE COLLECTION</small><h1>My Gallery.</h1><p>Every image you generate is saved here automatically on this device.</p></div>
+            <div><small>YOUR PRIVATE IMAGE COLLECTION</small><h1>My Gallery.</h1><p>Previously saved images stay here on this device. This edition does not create new images.</p></div>
             <Images size={42}/>
           </div>
           <div className="gallery-toolbar"><span>{gallery.length} saved {gallery.length === 1 ? 'image' : 'images'}</span><span>Stored in this browser · not uploaded to a public gallery</span></div>
@@ -1328,8 +1328,7 @@ function App() {
           <small>YOUR COOKING SIDEKICK</small>
           <h1>Ask Red’s Kitchen AI.</h1>
           <p>
-            Cooking help, calculations, clever substitutions and everyday
-            questions.
+            Cooking help, recipe scaling, measurement conversions and practical everyday questions. Download the optional local AI brain for broader generative chat; without it, the companion uses a limited offline helper.
           </p>
           <div className="chatlayout">
             <aside>
