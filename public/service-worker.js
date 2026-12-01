@@ -1,25 +1,48 @@
-const CACHE = 'little-red-cookbook-v5';
+const CACHE = 'little-red-cookbook-v6';
 const BASE = new URL('./', self.location.href);
+
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.add(BASE.href)).then(() => self.skipWaiting()));
+  event.waitUntil(
+    caches.open(CACHE)
+      .then(cache => cache.add(BASE.href))
+      .then(() => self.skipWaiting())
+  );
 });
+
 self.addEventListener('activate', event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim()));
+  event.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(
+        keys.filter(key => key !== CACHE).map(key => caches.delete(key))
+      ))
+      .then(() => self.clients.claim())
+  );
 });
+
 self.addEventListener('fetch', event => {
   const request = event.request;
-  if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
+  const url = new URL(request.url);
+  if (request.method !== 'GET' || url.origin !== self.location.origin) return;
+
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
-    if (request.mode === 'navigate') {
+    const isNavigation = request.mode === 'navigate';
+    const isAppAsset = url.pathname.includes('/assets/') || url.pathname.includes('/images/');
+
+    // Refresh the app shell, code and bundled cookbook photos on every online visit.
+    if (isNavigation || isAppAsset) {
       try {
-        const fresh = await fetch(request);
-        cache.put(BASE.href, fresh.clone());
+        const fresh = await fetch(request, { cache: 'no-cache' });
+        if (fresh.ok) cache.put(isNavigation ? BASE.href : request, fresh.clone());
         return fresh;
       } catch {
-        return (await cache.match(request)) || (await cache.match(BASE.href));
+        return (await cache.match(request)) || (await cache.match(BASE.href)) ||
+          new Response('You are offline. Reconnect to load the latest cookbook.', {
+            status: 503, statusText: 'Offline'
+          });
       }
     }
+
     const cached = await cache.match(request);
     if (cached) return cached;
     try {
