@@ -1421,7 +1421,7 @@ function App() {
                 <label htmlFor="companion-photo" className="redbtn" style={{justifySelf:'start',cursor:'pointer'}}>
                   <ImagePlus size={16}/> {cameraFile ? 'CHANGE PHOTO' : 'CHOOSE / TAKE PHOTO'}
                 </label>
-                <input id="companion-photo" type="file" accept="image/*" capture="environment" onChange={chooseCameraPhoto} style={{position:'absolute',width:1,height:1,opacity:0,pointerEvents:'none'}} />
+                <input id="companion-photo" type="file" accept="image/*" onChange={chooseCameraPhoto} style={{position:'absolute',width:1,height:1,opacity:0,pointerEvents:'none'}} />
                 {cameraPreview && <div style={{display:'grid',gap:10}}>
                   <img src={cameraPreview} alt="Selected photo preview" style={{width:'100%',maxHeight:260,objectFit:'contain',borderRadius:10,background:'#08090b'}}/>
                   <textarea value={cameraQuestion} onChange={e=>setCameraQuestion(e.target.value)} rows={2} maxLength={2000} aria-label="Question about this photo" style={{width:'100%',padding:12,borderRadius:9,background:'#08090b',color:'#fff',border:'1px solid #59313b',font:'inherit'}}/>
