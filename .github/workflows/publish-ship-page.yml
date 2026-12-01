@@ -1,0 +1,52 @@
+name: Build and publish cookbook off GitHub
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out cookbook source
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Run tests
+        run: npm test
+      - name: Build production cookbook
+        run: npm run build
+      - name: Package production site
+        run: |
+          cd dist
+          zip -qr ../cookbook-site.zip .
+          cd ..
+          test -s cookbook-site.zip
+          test $(stat -c%s cookbook-site.zip) -lt 26214400
+      - name: Publish to independent static hosting
+        id: publish
+        run: |
+          response=$(curl --fail-with-body --silent --show-error \
+            -X POST https://ship.page/deploy \
+            -H 'Content-Type: application/zip' \
+            --data-binary @cookbook-site.zip)
+          echo "$response"
+          url=$(python3 -c 'import json,sys; print(json.load(sys.stdin)["url"])' <<< "$response")
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          {
+            echo "## Cookbook published outside GitHub"
+            echo
+            echo "Live website: $url"
+            echo
+            echo "This is an independent Ship.page HTTPS site, not GitHub Pages."
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Show live website
+        run: echo "Cookbook is live at ${{ steps.publish.outputs.url }}"
