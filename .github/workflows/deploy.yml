@@ -1,5 +1,5 @@
-name: Build and deploy cookbook
-# GitHub Pages is the permanent public host. This workflow is manual validation only.
+name: Build and validate cookbook
+# Validate every default-branch update and allow a manual validation run.
 on:
   push:
     branches: [main]
