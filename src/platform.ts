@@ -102,6 +102,19 @@ async function nativeChat(messages: any[]) {
   throw new Error('No volunteer AI worker returned a reply within 45 seconds. The free AI queue is busy; please try again shortly.');
 }
 
+async function searchWeb(query: string) {
+  const response = await requestJson('https://api.tavily.com/search', {
+    method: 'POST', timeoutMs: 25000,
+    headers: { 'X-Tavily-Access-Mode': 'keyless' },
+    body: JSON.stringify({ query, topic: 'general', search_depth: 'basic', max_results: 5, include_raw_content: true }),
+  });
+  const results = Array.isArray(response.results) ? response.results : [];
+  if (!results.length) throw new Error('The web search service returned no results for this question.');
+  return results.map((item: any, index: number) => '[' + (index + 1) + '] ' +
+    String(item.title || 'Web result') + '\nURL: ' + String(item.url || '') + '\n' +
+    String(item.raw_content || item.content || '').slice(0, 4200)).join('\n\n');
+}
+
 async function chat(messages: any[], imageData?: string) {
   const models = await getModels();
   const modelCard = pickModel(models, Boolean(imageData));
@@ -138,24 +151,46 @@ async function chat(messages: any[], imageData?: string) {
 const wait = (ms: number) => new Promise(resolve => window.setTimeout(resolve, ms));
 
 async function generateImage(prompt: string) {
-  const submitted = await requestJson(HORDE_API + '/v2/generate/async', { timeoutMs: 30000,
-    method: 'POST',
-    headers: { apikey: ANON_KEY },
-    body: JSON.stringify({ prompt, params: { width: 640, height: 640, steps: 20, n: 1 } }),
-  });
-  if (!submitted.id) throw new Error(submitted.message || 'The image request was not accepted.');
-  const deadline = Date.now() + 240000;
-  while (Date.now() < deadline) {
-    await wait(2500);
-    const status = await requestJson(HORDE_API + '/v2/generate/status/' + encodeURIComponent(submitted.id), { timeoutMs: 15000, headers: { 'Content-Type': 'application/json' } });
-    if (status.faulted) throw new Error(status.message || 'The image worker could not complete the request.');
-    if (status.done) {
-      const imageUrl = status.generations?.find((g: any) => g.img)?.img;
-      if (imageUrl) return imageUrl;
-      throw new Error('The image request finished without returning an image.');
+  let hordeError: any = null;
+  try {
+    const submitted = await requestJson(HORDE_API + '/v2/generate/async', { timeoutMs: 30000,
+      method: 'POST', headers: { apikey: ANON_KEY },
+      body: JSON.stringify({ prompt, params: { width: 640, height: 640, steps: 20, n: 1 } }),
+    });
+    if (!submitted.id) throw new Error(submitted.message || 'The image request was not accepted.');
+    const deadline = Date.now() + 180000;
+    while (Date.now() < deadline) {
+      await wait(2500);
+      const status = await requestJson(HORDE_API + '/v2/generate/status/' + encodeURIComponent(submitted.id), { timeoutMs: 15000, headers: { 'Content-Type': 'application/json' } });
+      if (status.faulted) throw new Error(status.message || 'The image worker could not complete the request.');
+      if (status.done) {
+        const imageUrl = status.generations?.find((g: any) => g.img)?.img;
+        if (imageUrl) return imageUrl;
+        throw new Error('The image request finished without returning an image.');
+      }
     }
+    throw new Error('The community image queue timed out.');
+  } catch (error: any) { hordeError = error; }
+
+  try {
+    const url = 'https://image.pollinations.ai/prompt/' + encodeURIComponent(prompt) +
+      '?width=768&height=768&nologo=true&seed=' + String(Math.floor(Math.random() * 1000000000));
+    const response = await fetch(url);
+    if (!response.ok) throw new Error('Image fallback returned HTTP ' + response.status + '.');
+    const blob = await response.blob();
+    if (!blob.type.startsWith('image/')) throw new Error('Image fallback did not return an image file.');
+    const dataUrl = await new Promise<string>((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result));
+      reader.onerror = () => reject(new Error('Could not prepare the generated image for display.'));
+      reader.readAsDataURL(blob);
+    });
+    return dataUrl;
+  } catch (fallbackError: any) {
+    throw new Error('Both image services were unavailable. Community image service: ' +
+      (hordeError?.message || 'unavailable') + ' Image fallback: ' +
+      (fallbackError?.message || 'unavailable') + ' Please try again later.');
   }
-  throw new Error('The community image queue is taking too long. Your request may still be processing; please try again later.');
 }
 
 export { isRedAIBrainReady, loadRedAIBrain, askRedAIBrain };
@@ -163,23 +198,42 @@ export { isRedAIBrainReady, loadRedAIBrain, askRedAIBrain };
 export const api = {
   async post(path: string, payload: any): Promise<{ data: any }> {
     if (path === '/api/ask') {
-      try { return { data: { answer: await chat(payload?.messages || []) } }; }
-      catch (primaryError: any) {
-        try { return { data: { answer: await nativeChat(payload?.messages || []) } }; }
-        catch (backupError: any) {
+      let messages = payload?.messages || [];
+      let webContext = '';
+      let searchFailure = '';
+      if (payload?.webSearch) {
+        const latestQuestion = [...messages].reverse().find((message: any) => message?.role === 'user')?.content;
+        if (typeof latestQuestion === 'string' && latestQuestion.trim()) {
+          try {
+            webContext = await searchWeb(latestQuestion.trim());
+            messages = [...messages, { role: 'system', content: 'LIVE WEB SEARCH RESULTS retrieved for the latest user question. Answer using these actual results, distinguish facts from uncertainty, and cite sources inline using their exact URLs. Do not claim to have read material beyond the supplied page text.\n\n' + webContext }];
+          } catch (error: any) {
+            searchFailure = error?.message || 'The live web search could not complete.';
+            messages = [...messages, { role: 'system', content: 'The user requested live web search, but the search service failed: ' + searchFailure + ' Be transparent that no live results were retrieved. Do not invent current facts or pretend to have searched.' }];
+          }
+        }
+      }
+      try {
+        const answer = await chat(messages);
+        return { data: { answer: answer + (searchFailure ? '\n\nLive web search could not complete: ' + searchFailure : '') } };
+      } catch (primaryError: any) {
+        try {
+          const answer = await nativeChat(messages);
+          return { data: { answer: answer + (searchFailure ? '\n\nLive web search could not complete: ' + searchFailure : '') } };
+        } catch (backupError: any) {
           if (isRedAIBrainReady()) {
             try {
-              const localAnswer = await askRedAIBrain(payload?.messages || []);
-              return { data: { answer: localAnswer + '\\n\\n(Answered by your local RedAI model because online AI was unavailable.)' } };
+              const localAnswer = await askRedAIBrain(messages);
+              return { data: { answer: localAnswer + (webContext ? '\n\nSources:\n' + webContext : '') + (searchFailure ? '\n\nLive web search could not complete: ' + searchFailure : '') + '\n\n(Answered by your local RedAI model because online AI was unavailable.)' } };
             } catch (localError: any) {
-              const local = answerOffline(payload?.messages || [], false);
+              const local = answerOffline(messages, false);
               const reason = localError?.message || backupError?.message || primaryError?.message || 'connection problem';
-              return { data: { answer: local + '\\n\\nOnline AI and the local model could not complete the reply: ' + reason } };
+              return { data: { answer: local + '\n\nOnline AI and the local model could not complete the reply: ' + reason } };
             }
           }
-          const local = answerOffline(payload?.messages || [], false);
+          const local = answerOffline(messages, false);
           const reason = backupError?.message || primaryError?.message || 'connection problem';
-          return { data: { answer: local + '\\n\\nOnline AI could not connect: ' + reason + '\\nYour saved recipes and offline cooking tools are still available.' } };
+          return { data: { answer: local + '\n\nOnline AI could not connect: ' + reason + '\nYour saved recipes and offline cooking tools are still available.' } };
         }
       }
     }
