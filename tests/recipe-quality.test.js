@@ -22,7 +22,7 @@ test('rejects invalid serving counts without changing the ingredient', () => {
   assert.equal(scaledIngredient('200 g flour', 4, 0), '200 g flour');
 });
 
-test('every cookbook recipe has a unique id and name plus ingredients and method steps', () => {
+test('every cookbook recipe has unique data, a method and its own bundled photograph', () => {
   const source = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const start = source.indexOf('const recipeData = [');
   const end = source.indexOf('\n];', start);
@@ -44,10 +44,10 @@ test('every cookbook recipe has a unique id and name plus ingredients and method
     const steps = body.match(/steps:\s*\[([\s\S]*?)\]\s*,?\s*tags:/);
     assert.ok(ingredients && ingredients[1].trim().length > 2, recipe[2] + ' ingredients must not be empty');
     assert.ok(steps && steps[1].trim().length > 2, recipe[2] + ' method must not be empty');
-    const image = body.match(/image:\\s*appImage\\('images\\/food\\/([^']+)'\\)/);
+    const image = body.match(/image:\s*appImage\('images\/food\/([^']+)'\)/);
     assert.ok(image, recipe[2] + ' must have a local food photograph');
     imageNames.push(image[1]);
-    assert.ok(imageManifest.includes(image[1].replace(/\\.jpg$/, '')), recipe[2] + ' image must be bundled by the asset script');
+    assert.ok(imageManifest.includes(image[1].replace(/\.jpg$/, '')), recipe[2] + ' image must be bundled by the asset script');
   }
   assert.equal(new Set(imageNames).size, imageNames.length, 'every recipe must have its own photograph');
 });
