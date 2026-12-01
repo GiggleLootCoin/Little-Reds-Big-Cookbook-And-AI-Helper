@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, writeFile, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 
 const photoIds = [
@@ -29,6 +29,11 @@ await mkdir(outputDirectory, { recursive: true });
 const failures = [];
 let completed = 0;
 async function downloadPhoto(id) {
+  const destination = join(outputDirectory, `${id}.jpg`);
+  try {
+    const existing = await stat(destination);
+    if (existing.size >= 20000) { completed += 1; console.log(`Using bundled ${id} (${(existing.size / 1024).toFixed(0)} KB)`); return; }
+  } catch { /* Download only when the local image is absent. */ }
   const url = `https://images.unsplash.com/${id}?fit=crop&w=1600&q=78&fm=jpg`;
   let lastError;
   for (let attempt = 1; attempt <= 3; attempt += 1) {
@@ -40,7 +45,7 @@ async function downloadPhoto(id) {
       }
       const bytes = Buffer.from(await response.arrayBuffer());
       if (bytes.length < 20000) throw new Error(`Image response too small to be a full-quality food photograph (${bytes.length} bytes)`);
-      await writeFile(join(outputDirectory, `${id}.jpg`), bytes);
+      await writeFile(destination, bytes);
       completed += 1;
       console.log(`Downloaded ${id} at 1600px / quality 78 (${(bytes.length / 1024).toFixed(0)} KB)`);
       return;
@@ -62,5 +67,5 @@ await Promise.all(Array.from({ length: 4 }, () => worker()));
 console.log(`Bundled ${completed}/${photoIds.length} cookbook photographs.`);
 if (failures.length) {
   console.error('Photographs that could not be bundled:\n' + failures.join('\n'));
-  process.exitCode = 1;
+  console.warn('Continuing with the app’s built-in image fallbacks. A network image failure must not prevent the cookbook from building.');
 }
