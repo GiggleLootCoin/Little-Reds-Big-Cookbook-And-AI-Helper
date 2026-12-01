@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { api, image as imageTools, isRedAIBrainReady, loadRedAIBrain, askRedAIBrain } from './platform';
+import { isRedAIBrainReady, loadRedAIBrain, askRedAIBrain } from './platform';
+import { answerOffline } from './offline-assistant';
 import { scaledIngredient } from './recipe-utils';
 import {
   ChefHat,
@@ -758,36 +759,20 @@ function App() {
     setInput('');
     setBusy(true);
     try {
-      const imageAction = /\b(generate|create|draw|make|render|design|produce|paint|illustrate)\b/i.test(text);
-      const imageSubject = /\b(images?|pictures?|photos?|illustrations?|artworks?|portraits?|wallpapers?|graphics?|visuals?|art)\b/i.test(text);
-      const directImageRequest = /\b(show|give|make|create|generate|draw|render|produce|paint)\s+(me\s+)?(an?\s+)?(image|picture|photo|illustration|artwork|portrait|wallpaper|graphic|visual)\b/i.test(text);
-      const wantsImage = (imageAction && imageSubject) || directImageRequest || /\b(can|could|would)\s+you\s+(generate|create|draw|make|render)\s+(images?|pictures?|photos?|artwork|visuals?)\b/i.test(text);
-      if (wantsImage) {
-        setImageBusy(true);
-        const imageResult = await api.post('/api/generate-image', { prompt: text.trim() });
-        const imageUrl = imageResult.data?.imageUrl;
-        if (!imageUrl) throw new Error(imageResult.data?.error || 'The image service returned no image.');
-        setGeneratedImage(imageUrl);
-        try {
-          const savedImage: GalleryImage = { id: String(Date.now()) + '-' + Math.random().toString(36).slice(2,8), dataUrl: imageUrl, prompt: text.trim(), createdAt: Date.now() };
-          await writeGalleryImage(savedImage);
-          const allImages = await readGalleryImages();
-          if (allImages.length > 30) for (const oldImage of allImages.slice(30)) await eraseGalleryImage(oldImage.id);
-          setGallery(allImages.slice(0,30));
-        } catch (galleryError) { console.warn('Image generated but could not be saved to the local gallery.', galleryError); }
-        const imageReply = 'Your image has been created. You can view it here, download it, or find it in My Gallery.';
-        setChat(m => [...m, { role: 'assistant', content: imageReply, image: imageUrl }]);
-        speakReply(imageReply);
-        return;
-      }
       const languageInstruction = language === 'auto' ? 'Detecta el idioma del mensaje más reciente del usuario y responde en ese mismo idioma, de forma natural y clara. No limites la conversación al inglés o al español: admite cualquier idioma que puedas comprender. Si el usuario cambia de idioma, síguelo automáticamente. Si no puedes identificar el idioma con confianza, pregunta brevemente cuál prefiere.' : es ? 'Responde siempre en español claro y natural. Mantén nombres propios y unidades correctamente. Si el usuario pide otro idioma, cambia a ese idioma.' : 'Reply in clear, natural English. If the user asks for another language, switch to that language.';
-      const bilingualMessages = [{ role: 'system', content: languageInstruction }, ...msgs.slice(-12)];
-      const r = redAiReady
-        ? { data: { answer: await askRedAIBrain([{ role: 'system', content: 'You are Red’s Kitchen Companion, a thoughtful, caring, practical general-purpose assistant created for LittleRedBigSmile. Help with cooking, ingredients, measurements, conversions, recipe scaling, directions and everyday questions. Show calculations clearly, use metric units by default, ask when important details are missing, distinguish verified facts from uncertainty, and never invent web searches or claim live information. For food safety and allergies, be cautious and recommend authoritative checks.' }, ...bilingualMessages] as any) } }
-        : await api.post('/api/ask', { messages: bilingualMessages, webSearch: false, language });
-      const answer =
-        r.data?.answer ||
-        'I could not get a response just now. Please try again.';
+      const conversation = msgs.slice(-12);
+      const systemPrompt = [
+        'You are Red’s Kitchen Companion, a thoughtful, caring, practical general-purpose assistant created for LittleRedBigSmile.',
+        'Help with cooking, ingredients, measurements, conversions, recipe scaling, directions and everyday questions.',
+        'Show calculations clearly, use UK metric units by default, ask when important details are missing, distinguish known facts from uncertainty.',
+        'You run locally with no internet access to AI services. Never claim to have searched the web, inspected an image, created an image, or accessed live information.',
+        'You cannot create images or interpret photographs in this text-only model. Say so plainly if asked.',
+        'For food safety and allergies, be cautious and recommend checking current authoritative guidance.',
+        languageInstruction
+      ].join(' ');
+      const answer = redAiReady
+        ? await askRedAIBrain([{ role: 'system', content: systemPrompt }, ...conversation] as any)
+        : answerOffline(conversation, webSearch);
       setChat(m => [...m, { role: 'assistant', content: answer }]);
       speakReply(answer);
     } catch (e) {
@@ -1213,10 +1198,10 @@ function App() {
       ) : page === 'gallery' ? (
         <main className="content gallery-page">
           <div className="gallery-title-row">
-            <div><small>YOUR PRIVATE IMAGE COLLECTION</small><h1>My Gallery.</h1><p>Every image you generate is saved here automatically on this device.</p></div>
+            <div><small>YOUR PRIVATE IMAGE COLLECTION</small><h1>My Gallery.</h1><p>Images previously saved in this browser remain here. This no-API edition does not generate new images.</p></div>
             <Images size={42}/>
           </div>
-          <div className="gallery-toolbar"><span>{gallery.length} saved {gallery.length === 1 ? 'image' : 'images'}</span><span>Stored in this browser · not uploaded to a public gallery</span></div>
+          <div className="gallery-toolbar"><span>{gallery.length} saved {gallery.length === 1 ? 'image' : 'images'}</span><span>Stored in this browser · never uploaded by this cookbook</span></div>
           {!galleryReady ? <p className="muted">Opening your gallery…</p> : gallery.length ? (
             <div className="gallery-grid">
               {gallery.map(item => (
@@ -1229,7 +1214,7 @@ function App() {
                 </article>
               ))}
             </div>
-          ) : <div className="gallery-empty"><Images size={48}/><h2>Your gallery is ready.</h2><p>This gallery is stored on your device. Images created by the companion appear here.</p><button className="redbtn" onClick={() => setPage('assistant')}><WandSparkles size={16}/> OPEN KITCHEN HELPER</button></div>}
+          ) : <div className="gallery-empty"><Images size={48}/><h2>Your gallery is ready.</h2><p>This gallery is stored on your device. Previously saved images appear here.</p><button className="redbtn" onClick={() => setPage('assistant')}><WandSparkles size={16}/> OPEN KITCHEN HELPER</button></div>}
         </main>
       ) : (
         <main className="content chatpage">
@@ -1238,36 +1223,12 @@ function App() {
           <p>
             Local AI chat, cooking calculations, ingredient ideas and practical kitchen guidance. No external AI service.
           </p>
-          <section className="image-studio">
-            <div className="image-studio-heading">
-              <div>
-                <small>IMAGE CREATION</small>
-                <h2>Create an image from your words.</h2>
-                <p>This local text model does not generate images. Image creation is unavailable without an image-generation service.</p>
-              </div>
-              <ImagePlus size={30} />
+          <section className="local-capabilities">
+            <div><small>PRIVATE BY DESIGN</small><h2>Your companion runs on this device.</h2>
+              <p>Load the RedAI brain for open-ended conversation. Until then, built-in offline kitchen tools can handle common conversions, serving calculations, ingredient ideas and practical cooking questions. No AI API keys, paid AI services or community workers.</p>
+              <p className="muted">This text-only model cannot analyse photographs or generate images. Those features are not presented as working in this no-API edition.</p>
             </div>
-            <div className="image-prompt-row"><input value={imagePrompt} onChange={e => setImagePrompt(e.target.value)} placeholder="Describe the image you want to create…"/><button className="redbtn" type="button" disabled={!imagePrompt.trim() || imageBusy} onClick={makeImage}>{imageBusy ? 'CREATING…' : 'CREATE IMAGE'}</button></div>
-            {imageError && <p className="image-error" role="alert">{imageError}</p>}
-            {generatedImage && (
-              <div className="generated-image-wrap">
-                <img src={generatedImage} alt="AI-generated image" />
-                <div className="image-action-row"><a className="image-download" href={generatedImage} download="little-red-ai-image.png"><Download size={16}/> DOWNLOAD IMAGE</a><button className="image-download-button" onClick={() => setPage('gallery')}><Images size={16}/> OPEN MY GALLERY</button></div>
-                <p className="gallery-saved-note">Image ready · saving to your device gallery is best-effort</p>
-              </div>
-            )}
-          </section>
-          <section className="camera-studio">
-            <div className="camera-studio-heading">
-              <div><small>PHOTO UNDERSTANDING</small><h2>Ask about a photo.</h2>
-                <p>Choose a picture and ask the companion to describe it or help you understand what is shown. The installed local model is text-only and cannot interpret photographs.</p></div>
-              <Camera size={30}/>
-            </div>
-            <label className="camera-pick"><Camera size={18}/> TAKE A PHOTO OR CHOOSE FROM GALLERY<input type="file" accept="image/*" capture="environment" onChange={chooseCameraPhoto}/></label>
-            {cameraPreview && <div className="camera-preview"><img src={cameraPreview} alt="Selected photo"/><button type="button" className="camera-remove" onClick={clearCameraPhoto} aria-label="Remove photo"><X size={18}/></button></div>}
-            <textarea className="camera-question" value={cameraQuestion} onChange={e=>setCameraQuestion(e.target.value)} placeholder="What would you like to know about this photo?"/>
-            <button className="redbtn" type="button" disabled={!cameraFile || cameraBusy} onClick={analyseCameraPhoto}><Eye size={17}/>{cameraBusy ? 'ANALYSING…' : 'ANALYSE PHOTO'}</button>
-            <p className="camera-note">Photo analysis is disabled because this local model has no vision capability. Your selected photo stays on this device.</p>
+            <Sparkles size={30}/>
           </section>
           <div className="web-search-control">
             <label>
@@ -1285,7 +1246,7 @@ function App() {
               <p>{redAiReady ? 'RedAI local brain · running on this device' : 'Local AI · no API or community service'}</p>
               <div className="handsfree-control">
                 <button type="button" className="redbtn" onClick={activateRedAIBrain} disabled={redAiReady || redAiLoading}>{redAiReady ? 'REDAI BRAIN READY' : redAiLoading ? `LOADING REDAI ${redAiProgress}%` : 'LOAD REDAI BRAIN'}</button>
-                <small>{redAiReady ? 'Your existing RedAI GGUF is connected. Chat now runs locally on this device.' : redAiLoading ? 'Downloading and preparing the 429 MB model. Keep this page open and use Wi-Fi.' : 'One-time download: about 429 MB. After loading, chat runs locally and works offline.'}</small>
+                <small>{redAiReady ? 'Your RedAI GGUF is loaded. New AI replies run locally on this device.' : redAiLoading ? 'Downloading and preparing the 429 MB model. Keep this page open and use Wi-Fi.' : 'First download: about 429 MB. Wllama caches the model in browser storage for later loads. AI replies run locally; the first download needs internet.'}</small>
                 {redAiError && <small role="alert">{redAiError}</small>}
               </div>
               <h4>Things I can help with</h4>
@@ -1318,7 +1279,7 @@ function App() {
             </aside>
             <section className="chat">
               <div className="chathead">
-                <div><b>● Kitchen Companion</b><span>Ask in your own words</span></div>
+                <div><b>● Kitchen Companion</b><span>Ask in your own words · local AI when loaded</span></div>
                 <button className="chat-download" onClick={downloadConversation}><FileDown size={15}/> DOWNLOAD CHAT</button>
               </div>
               <div className="messages" ref={messagesRef} aria-live="polite">
@@ -1348,7 +1309,7 @@ function App() {
                 <input
                   value={input}
                   onChange={e => setInput(e.target.value)}
-                  placeholder={tr('Ask anything…', 'Pregunta lo que quieras…')}
+                  placeholder={tr(redAiReady ? 'Ask anything…' : 'Ask a kitchen question or load RedAI for broader chat…', 'Pregunta o carga RedAI para una conversación más amplia…')}
                 />
                 <button className="send" disabled={busy || !input.trim()}>
                   <Send size={18} />
