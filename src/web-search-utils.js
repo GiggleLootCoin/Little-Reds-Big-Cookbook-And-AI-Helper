@@ -48,7 +48,7 @@ export function extractReaderSearchResults(markdown, limit = 5) {
   const raw = String(markdown || '');
   const results = [];
   const seen = new Set();
-  const pattern = /\\[([^\\]]{3,180})\\]\\((https?:\\/\\/[^)\\s]+)\\)/g;
+  const pattern = /\[([^\]]{3,180})\]\((https?:\/\/[^)\s]+)\)/g;
   let match;
   while ((match = pattern.exec(raw)) && results.length < limit) {
     const url = unwrapSearchResultUrl(match[2]);
@@ -66,11 +66,11 @@ export function extractReaderSearchResults(markdown, limit = 5) {
     seen.add(url);
     const context = raw
       .slice(Math.max(0, match.index - 260), Math.min(raw.length, match.index + 1500))
-      .replace(/\\s+/g, ' ')
+      .replace(/\s+/g, ' ')
       .trim()
       .slice(0, 1600);
     results.push({
-      title: match[1].replace(/\\s+/g, ' ').trim(),
+      title: match[1].replace(/\s+/g, ' ').trim(),
       url,
       content: context || match[1],
       index: results.length + 1,
