@@ -102,39 +102,65 @@ async function nativeChat(messages: any[]) {
 }
 
 async function searchWeb(query: string) {
+  const errors: string[] = [];
+  // First try Tavily's keyless access. This may be unavailable in some regions or
+  // subject to provider limits, so it is never the only route.
   try {
     const response = await requestJson('https://api.tavily.com/search', {
-      method: 'POST', timeoutMs: 25000,
+      method: 'POST', timeoutMs: 18000,
       headers: { 'X-Tavily-Access-Mode': 'keyless' },
-      body: JSON.stringify({ query, topic: 'general', search_depth: 'basic', max_results: 5, include_raw_content: true }),
+      body: JSON.stringify({ query, topic: 'general', search_depth: 'basic', max_results: 5, include_raw_content: false }),
     });
     const results = Array.isArray(response.results) ? response.results : [];
-    if (results.length) return results.map((item: any, index: number) => '[' + (index + 1) + '] ' +
-      String(item.title || 'Web result') + '\nURL: ' + String(item.url || '') + '\n' +
-      String(item.raw_content || item.content || '').slice(0, 4200)).join('\n\n');
-  } catch (error) {
-    // Try the keyless search fallback below when Tavily is rate-limited or unavailable.
-  }
+    if (results.length) return results.map((item: any, index: number) =>
+      '[' + (index + 1) + '] ' + String(item.title || 'Web result') +
+      '\\nURL: ' + String(item.url || '') + '\\n' +
+      String(item.content || '').slice(0, 1800)).join('\\n\\n');
+    errors.push('Tavily returned no results');
+  } catch (error: any) { errors.push('Tavily: ' + (error?.message || 'unavailable')); }
 
   const target = 'https://html.duckduckgo.com/html/?q=' + encodeURIComponent(query);
-  const response = await fetch('https://proxy.cors.dev/' + target);
-  if (!response.ok) throw new Error('Both live web search services are unavailable (HTTP ' + response.status + ').');
-  const html = await response.text();
-  const documentPage = new DOMParser().parseFromString(html, 'text/html');
-  const results = Array.from(documentPage.querySelectorAll('.result')).slice(0, 5).map((node: any) => {
-    const anchor = node.querySelector('.result__a');
-    const snippet = node.querySelector('.result__snippet');
-    if (!anchor) return null;
-    let url = anchor.href;
+  // Jina Reader fetches the search-results page server-side and returns readable
+  // text, avoiding the browser CORS failure that affected the old proxy route.
+  try {
+    const response = await fetch('https://r.jina.ai/http://' + target.replace(/^https?:\\/\\//, ''), {
+      headers: { 'Accept': 'text/plain', 'X-Return-Format': 'text' },
+      signal: AbortSignal.timeout(22000),
+    });
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    const text = await response.text();
+    if (text.trim().length > 180) return text.slice(0, 12000);
+    throw new Error('The search page contained no readable results');
+  } catch (error: any) { errors.push('Reader fallback: ' + (error?.message || 'unavailable')); }
+
+  // Last-resort public CORS relays. These are best-effort free services, not
+  // guaranteed infrastructure; report failure honestly if they are unavailable.
+  for (const relay of [
+    'https://corsproxy.io/?url=' + encodeURIComponent(target),
+    'https://api.allorigins.win/raw?url=' + encodeURIComponent(target),
+  ]) {
     try {
-      const parsed = new URL(url, 'https://duckduckgo.com');
-      url = parsed.searchParams.get('uddg') ? decodeURIComponent(parsed.searchParams.get('uddg') as string) : parsed.href;
-    } catch {}
-    return { title: String(anchor.textContent || '').trim(), url, content: String(snippet?.textContent || '').trim() };
-  }).filter(Boolean);
-  if (!results.length) throw new Error('The live web search returned no readable results.');
-  return results.map((item: any, index: number) => '[' + (index + 1) + '] ' +
-    item.title + '\nURL: ' + item.url + '\n' + item.content).join('\n\n');
+      const response = await fetch(relay, { signal: AbortSignal.timeout(18000) });
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      const html = await response.text();
+      const documentPage = new DOMParser().parseFromString(html, 'text/html');
+      const results = Array.from(documentPage.querySelectorAll('.result')).slice(0, 5).map((node: any) => {
+        const anchor = node.querySelector('.result__a');
+        const snippet = node.querySelector('.result__snippet');
+        if (!anchor) return null;
+        let url = anchor.href;
+        try {
+          const parsed = new URL(url, 'https://duckduckgo.com');
+          url = parsed.searchParams.get('uddg') ? decodeURIComponent(parsed.searchParams.get('uddg') as string) : parsed.href;
+        } catch {}
+        return { title: String(anchor.textContent || '').trim(), url, content: String(snippet?.textContent || '').trim() };
+      }).filter(Boolean);
+      if (results.length) return results.map((item: any, index: number) =>
+        '[' + (index + 1) + '] ' + item.title + '\\nURL: ' + item.url + '\\n' + item.content).join('\\n\\n');
+      throw new Error('No search results could be parsed');
+    } catch (error: any) { errors.push((relay.includes('corsproxy') ? 'CORS relay 1: ' : 'CORS relay 2: ') + (error?.message || 'unavailable')); }
+  }
+  throw new Error('Live web search is unavailable right now. ' + errors.join(' · '));
 }
 
 async function chat(messages: any[], imageData?: string) {
