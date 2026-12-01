@@ -699,3 +699,35 @@ a,button{ -webkit-tap-highlight-color:transparent}
  .grid .card,.places-grid .place-card,.collection-grid .collection-card{animation-delay:0s}
  .logo{animation:none}
 }
+
+
+/* Sliding editorial panels and assistant workspace */
+@keyframes lrPageSlide{from{opacity:0;transform:translate3d(0,16px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes lrPanelSlide{from{opacity:0;transform:translate3d(-22px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes lrResearchPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,105,128,.22)}50%{box-shadow:0 0 0 7px rgba(255,105,128,0)}}
+.editorial-home,.places-page,.content,.detail{animation:lrPageSlide .48s cubic-bezier(.2,.7,.2,1) both}
+.chatlayout aside{position:sticky;top:104px;align-self:start;animation:lrPanelSlide .55s cubic-bezier(.2,.7,.2,1) both}
+.chat{animation:lrPageSlide .6s cubic-bezier(.2,.7,.2,1) both}
+.automatic-research{display:flex!important;align-items:center;gap:11px!important;flex-wrap:wrap;padding:14px 17px!important;border:1px solid rgba(230,94,119,.34)!important;border-radius:14px!important;background:linear-gradient(100deg,#1b1014,#100c0e)!important}
+.automatic-research strong{font-size:10px;letter-spacing:1.7px;color:#ff8d9e}
+.automatic-research>span:last-child{font-size:11px;color:#cdbfc0}
+.research-pulse{width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:#ff637c;animation:lrResearchPulse 2.2s ease-out infinite}
+.assistant-preferences{display:grid;gap:9px}
+.assistant-preferences select{width:100%;min-width:0}
+.messages{scroll-behavior:smooth}
+.msg{animation:lrPageSlide .28s ease-out both}
+.generated-image-wrap img,.chat-generated-image img{animation:lrPageSlide .65s ease-out both;box-shadow:0 18px 48px rgba(0,0,0,.4)}
+.image-studio,.camera-studio,.chatlayout aside,.chat{border-radius:18px!important}
+@media(max-width:760px){
+ .chatlayout{display:flex!important;flex-direction:column;gap:14px}
+ .chatlayout aside{position:relative;top:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;padding:16px}
+ .chatlayout aside .aiicon,.chatlayout aside h3,.chatlayout aside>p:first-of-type,.chatlayout aside h4,.assistant-preferences{grid-column:1/-1}
+ .chatlayout aside .cap{margin:2px 0;font-size:11px}
+ .chatlayout aside .voice-toggle{grid-column:1/-1}
+ .messages{max-height:55vh;overflow:auto}
+ .chat{min-width:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .editorial-home,.places-page,.content,.detail,.chatlayout aside,.chat,.msg,.generated-image-wrap img{animation:none!important}
+ .research-pulse{animation:none!important}
+}
