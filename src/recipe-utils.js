@@ -3,6 +3,8 @@ const FRACTIONS = { '½': 0.5, '⅓': 1/3, '⅔': 2/3, '¼': 0.25, '¾': 0.75, '
 function parseAmount(value) {
   const text = value.trim();
   if (FRACTIONS[text] !== undefined) return FRACTIONS[text];
+  const compactMixed = text.match(/^(\\d+)([½⅓⅔¼¾⅛⅜⅝⅞])$/);
+  if (compactMixed) return Number(compactMixed[1]) + FRACTIONS[compactMixed[2]];
   if (/^\d+\s+\d+\/\d+$/.test(text)) {
     const [whole, fraction] = text.split(/\s+/);
     const [numerator, denominator] = fraction.split('/').map(Number);
