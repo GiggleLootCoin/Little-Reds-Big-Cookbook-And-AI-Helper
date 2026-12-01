@@ -26,148 +26,126 @@ function isWebSearchRequest(messages: any[]) {
 
 async function searchWeb(query: string) {
   const failures: string[] = [];
-  const providers = [
-    async () => {
-      const endpoints = [
-        'https://s.jina.ai/?q=' + encodeURIComponent(query),
-        'https://s.jina.ai/' + encodeURIComponent(query),
-      ];
-      const endpointErrors: string[] = [];
-      for (const endpoint of endpoints) {
-        const controller = new AbortController();
-        const timer = window.setTimeout(() => controller.abort(), 16000);
-        try {
-          const response = await fetch(endpoint, {
-            method: 'GET',
-            headers: { Accept: 'application/json, text/plain' },
-            signal: controller.signal,
-            cache: 'no-store',
-          });
-          const raw = await response.text();
-          if (!response.ok) throw new Error('Jina Search returned HTTP ' + response.status + ': ' + raw.slice(0, 180));
-          let body: any;
-          try { body = JSON.parse(raw); } catch { body = { content: raw }; }
-          const data = Array.isArray(body?.data) ? body.data : Array.isArray(body?.results) ? body.results : [];
-          let results = data.map((item: any, index: number) => ({
-            title: String(item.title || item.name || 'Web result'),
-            url: String(item.url || item.link || ''),
-            content: String(item.content || item.description || item.snippet || '').slice(0, 1400),
-            index: index + 1,
-          })).filter((item: any) => /^https?:\/\//i.test(item.url));
-          if (!results.length) {
-            const textContent = String(body?.content || raw);
-            const blocks = textContent.split(/(?=Title:|^##? )/m).filter((part: string) => /https?:\/\//i.test(part));
-            results = blocks.slice(0, 5).map((part: string, index: number) => {
-              const title = part.match(/(?:Title:|^#{1,3} )\s*(.+)/m)?.[1]?.trim() || 'Web result';
-              const url = part.match(/(?:URL Source:|URL:|Source:)\s*(https?:\/\/[^\s]+)/i)?.[1] || part.match(/https?:\/\/[^\s)]+/)?.[0] || '';
-              return { title, url: url.replace(/[),.]+$/, ''), content: part.replace(/\s+/g, ' ').slice(0, 1400), index: index + 1 };
-            }).filter((item: any) => /^https?:\/\//i.test(item.url));
-          }
-          if (!results.length) throw new Error('Search returned no readable result links.');
-          return results.slice(0, 5);
-        } catch (error: any) {
-          endpointErrors.push(error?.message || 'Jina Search endpoint unavailable');
-        } finally {
-          window.clearTimeout(timer);
-        }
-      }
-      throw new Error(endpointErrors.join(' | '));
-    },
-    async () => {
-      const controller = new AbortController();
-      const timer = window.setTimeout(() => controller.abort(), 18000);
-      try {
-        // Search-engine HTML through Jina Reader is a fallback if its dedicated search endpoint is unavailable.
-        const url = 'https://r.jina.ai/http://www.bing.com/search?q=' + encodeURIComponent(query);
-        const response = await fetch(url, {
-          method: 'GET',
-          headers: { Accept: 'text/plain', 'X-Return-Format': 'markdown' },
-          signal: controller.signal,
-          cache: 'no-store',
-        });
-        const raw = await response.text();
-        if (!response.ok) throw new Error('Bing search reader returned HTTP ' + response.status + ': ' + raw.slice(0, 160));
-        const results: Array<{title:string;url:string;content:string;index:number}> = [];
-        const pattern = /\[([^\]]{3,180})\]\((https?:\/\/[^)\s]+)\)/g;
-        let match: RegExpExecArray | null;
-        while ((match = pattern.exec(raw)) && results.length < 5) {
-          const title = match[1].replace(/\s+/g, ' ').trim();
-          const resultUrl = match[2].replace(/&amp;/g, '&');
-          if (/bing\.com|microsoft\.com|r\.jina\.ai|s\.jina\.ai/i.test(resultUrl)) continue;
-          if (results.some(item => item.url === resultUrl)) continue;
-          const context = raw.slice(Math.max(0, match.index - 220), Math.min(raw.length, match.index + 900)).replace(/\s+/g, ' ').slice(0, 1100);
-          results.push({ title, url: resultUrl, content: context, index: results.length + 1 });
-        }
-        if (!results.length) throw new Error('Search reader returned no usable external result links.');
-        return results;
-      } finally {
-        window.clearTimeout(timer);
-      }
-    },
-    async () => {
-      const controller = new AbortController();
-      const timer = window.setTimeout(() => controller.abort(), 16000);
-      try {
-        const response = await fetch('https://api.tavily.com/search', {
-          method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Tavily-Access-Mode': 'keyless' },
-          body: JSON.stringify({ query, search_depth: 'basic', max_results: 5, include_answer: false }), signal: controller.signal,
-        });
-        const body = await response.json().catch(() => ({}));
-        if (!response.ok) throw new Error(body?.detail?.error || body?.error || body?.message || ('Tavily returned HTTP ' + response.status));
-        const results = (Array.isArray(body?.results) ? body.results : []).slice(0, 5).map((item: any, index: number) => ({
-          title: String(item.title || 'Web result'), url: String(item.url || ''),
-          content: String(item.content || '').slice(0, 1200), index: index + 1,
-        })).filter((item: any) => /^https?:\/\//i.test(item.url));
-        if (!results.length) throw new Error('Tavily returned no result links.');
-        return results;
-      } finally { window.clearTimeout(timer); }
-    },
-  ];
-  for (const provider of providers) {
-    try { return await provider(); }
-    catch (error: any) { failures.push(error?.message || 'Search provider unavailable'); }
-  }
-  throw new Error('All free web-search routes failed. ' + failures.join(' | '));
-}
 
-async function browseLiveWeb(query: string) {
-  const directUrl = query.match(/https?:\/\/[^\s)]+/i)?.[0]?.replace(/[.,!?]+$/, '');
-  const found = directUrl ? [{ title: directUrl, url: directUrl, content: '', index: 1 }] : await searchWeb(query);
-  const pages: Array<{ title: string; url: string; content: string; index: number; read: boolean }> = [];
-  for (const item of found.slice(0, 3)) {
+  // Tavily's keyless endpoint is designed for browser fetch and returns
+  // current search-result snippets without requiring an API key or backend.
+  try {
     const controller = new AbortController();
-    const timer = window.setTimeout(() => controller.abort(), 22000);
+    const timer = window.setTimeout(() => controller.abort(), 12000);
     try {
-      // Jina Reader retrieves public webpages and converts them to readable Markdown.
-      const response = await fetch('https://r.jina.ai/' + item.url, {
+      const response = await fetch('https://api.tavily.com/search', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Tavily-Access-Mode': 'keyless',
+          'Accept': 'application/json',
+        },
+        body: JSON.stringify({
+          query,
+          topic: 'general',
+          search_depth: 'basic',
+          max_results: 5,
+          include_answer: false,
+          include_raw_content: false,
+        }),
+        signal: controller.signal,
+        cache: 'no-store',
+      });
+      const body = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        const detail = body?.detail?.error || body?.error || body?.message || ('HTTP ' + response.status);
+        throw new Error('Tavily search: ' + detail);
+      }
+      const results = (Array.isArray(body?.results) ? body.results : [])
+        .slice(0, 5)
+        .map((item: any, index: number) => ({
+          title: String(item.title || 'Web result'),
+          url: String(item.url || ''),
+          content: String(item.content || item.raw_content || '').slice(0, 1800),
+          index: index + 1,
+        }))
+        .filter((item: any) => /^https?:\/\//i.test(item.url) && item.content.trim());
+      if (!results.length) throw new Error('Tavily returned no usable web results.');
+      return results;
+    } finally {
+      window.clearTimeout(timer);
+    }
+  } catch (error: any) {
+    failures.push(error?.message || 'Tavily search unavailable');
+  }
+
+  // Independent fallback: use Jina Reader to retrieve a live Bing results page.
+  try {
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 15000);
+    try {
+      const url = 'https://r.jina.ai/http://www.bing.com/search?q=' + encodeURIComponent(query);
+      const response = await fetch(url, {
         method: 'GET',
         headers: { Accept: 'text/plain', 'X-Return-Format': 'markdown' },
         signal: controller.signal,
         cache: 'no-store',
       });
+      const raw = await response.text();
+      if (!response.ok) throw new Error('Bing reader returned HTTP ' + response.status);
+      const results: Array<{title:string;url:string;content:string;index:number}> = [];
+      const pattern = /\[([^\]]{3,180})\]\((https?:\/\/[^)\s]+)\)/g;
+      let match: RegExpExecArray | null;
+      while ((match = pattern.exec(raw)) && results.length < 5) {
+        const resultUrl = match[2].replace(/&amp;/g, '&');
+        if (/bing\.com|microsoft\.com|r\.jina\.ai|s\.jina\.ai/i.test(resultUrl)) continue;
+        if (results.some(item => item.url === resultUrl)) continue;
+        const context = raw.slice(Math.max(0, match.index - 220), Math.min(raw.length, match.index + 1200)).replace(/\s+/g, ' ').slice(0, 1500);
+        results.push({
+          title: match[1].replace(/\s+/g, ' ').trim(),
+          url: resultUrl,
+          content: context,
+          index: results.length + 1,
+        });
+      }
+      if (!results.length) throw new Error('Bing reader returned no usable result links.');
+      return results;
+    } finally {
+      window.clearTimeout(timer);
+    }
+  } catch (error: any) {
+    failures.push(error?.message || 'Bing fallback unavailable');
+  }
+
+  throw new Error('Live web search is temporarily unavailable. ' + failures.join(' | '));
+}
+
+async function browseLiveWeb(query: string) {
+  const directUrl = query.match(/https?:\/\/[^\s)]+/i)?.[0]?.replace(/[.,!?]+$/, '');
+  if (directUrl) {
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 18000);
+    try {
+      // Reader fetches the supplied public page server-side; no page scraping runs on the phone.
+      const response = await fetch('https://r.jina.ai/' + directUrl, {
+        method: 'GET',
+        headers: { Accept: 'text/plain', 'X-Return-Format': 'markdown', 'X-No-Cache': 'true' },
+        signal: controller.signal,
+        cache: 'no-store',
+      });
       const pageText = await response.text();
-      if (!response.ok) throw new Error('Reader returned HTTP ' + response.status);
+      if (!response.ok) throw new Error('The supplied page could not be read (HTTP ' + response.status + ').');
       const cleaned = pageText.replace(/\u0000/g, '').trim();
-      if (!cleaned || cleaned.length < 120) throw new Error('The page returned too little readable text.');
-      const titleMatch = cleaned.match(/^Title:\\s*(.+)$/m);
-      pages.push({
-        title: titleMatch?.[1]?.trim() || item.title,
-        url: item.url,
-        content: cleaned.slice(0, 7200),
-        index: pages.length + 1,
-        read: true,
-      });
-    } catch (error: any) {
-      pages.push({
-        title: item.title, url: item.url,
-        content: 'The page itself could not be opened/read. Search-result excerpt only: ' + item.content + ' (Reason: ' + (error?.message || 'page reader unavailable') + ')',
-        index: pages.length + 1, read: false,
-      });
+      if (cleaned.length < 100) throw new Error('The supplied page returned too little readable text.');
+      return [{ title: directUrl, url: directUrl, content: cleaned.slice(0, 9000), index: 1, read: true }];
     } finally {
       window.clearTimeout(timer);
     }
   }
-  return pages;
+
+  // Do not serially fetch three full pages after searching. Search results are
+  // already live and contain excerpts; use them immediately so the AI can answer.
+  const found = await searchWeb(query);
+  return found.map((item: any, index: number) => ({
+    ...item,
+    index: index + 1,
+    read: false,
+  }));
 }
 
 async function askVexaAI(messages: Array<{ role: string; content: string }>, signal: AbortSignal) {
