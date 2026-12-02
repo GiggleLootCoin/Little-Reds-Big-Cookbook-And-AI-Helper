@@ -1556,3 +1556,35 @@ footer a{color:#ff9b82!important;font-size:9px;font-weight:900;letter-spacing:.0
  .chat form input{font-size:13px!important}
  .chatlayout>aside{padding:16px!important}
 }
+
+
+/* Little Red's Recipe Box, information pages and restrained motion */
+.recipe-box-page>h1,.information-page>h1{margin-bottom:12px}
+.recipe-box-page>p,.information-page>section>p{max-width:850px;line-height:1.85}
+.recipe-box-add{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px;margin:30px 0;padding:clamp(20px,4vw,38px);border:1px solid #704047;border-radius:18px;background:radial-gradient(ellipse at 0 0,#48202a 0,transparent 58%),linear-gradient(135deg,#1b1418,#101114);box-shadow:0 20px 55px #0005;color:#f8e9df}
+.recipe-box-add>div>span,.recipe-box-section-heading small{color:#ffad96;font-size:9px;font-weight:900;letter-spacing:.18em}
+.recipe-box-add h2,.recipe-box-section h2{margin:12px 0;color:#fff2e9;font:400 clamp(25px,3vw,36px)/1.1 'DM Serif Display',Georgia,serif}
+.recipe-box-add p{color:#d3c1b7;font-size:12px;line-height:1.8}
+.recipe-box-add form{display:grid;gap:13px;min-width:0}
+.recipe-box-add label{display:grid;gap:7px;color:#f6dcd0;font-size:11px;font-weight:800}
+.recipe-box-add label small{color:#bdaaa2;font-size:9px;font-weight:500}
+.recipe-box-add input,.recipe-box-add textarea{width:100%;min-width:0;padding:12px;border:1px solid #624047;border-radius:9px;background:#0b0c0f;color:#fff;font:inherit;font-size:13px}
+.recipe-box-add textarea{resize:vertical;line-height:1.6}
+.recipe-box-form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.recipe-box-section{margin:34px 0}
+.recipe-box-section-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:17px}
+.recipe-box-section-heading h2{margin:6px 0 0}
+.recipe-box-section-heading>span{color:#d8b4a8;font-size:11px}
+.recipe-box-storage-note{margin:28px 0;padding:14px 16px;border-left:3px solid #b94c4b;background:#20171a;color:#d7c5bc;font-size:11px;line-height:1.7}
+.information-page{max-width:1000px}
+.information-page>section{margin:24px 0;padding:clamp(18px,3vw,28px);border:1px solid #55373c;border-radius:15px;background:linear-gradient(145deg,#1b1518,#111215);color:#e9d9d1}
+.information-page>section h2{margin:0 0 12px;color:#ffb198;font:400 27px/1.15 'DM Serif Display',Georgia,serif}
+.information-page>section p{font-size:13px;line-height:1.85;color:#d8c9c1}
+.information-page>section b{color:#fff0e8}
+.feedback-youtube a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border:1px solid #a94b4b;border-radius:999px;background:linear-gradient(120deg,#e65043,#872538);color:#fff!important;font-size:10px;font-weight:900;letter-spacing:.08em;text-decoration:none}
+.recipe-box-page .card,.content .card{animation:recipeCardEnter .55s both}
+.recipe-box-add,.information-page>section{animation:softRise .65s both}
+@keyframes recipeCardEnter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes softRise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){.recipe-box-add{grid-template-columns:1fr;gap:12px}.recipe-box-form-row{grid-template-columns:1fr}.recipe-box-section-heading{align-items:start;flex-direction:column}.information-page>section h2{font-size:24px}}
+@media(prefers-reduced-motion:reduce){.recipe-box-page .card,.content .card,.recipe-box-add,.information-page>section{animation:none!important}}
