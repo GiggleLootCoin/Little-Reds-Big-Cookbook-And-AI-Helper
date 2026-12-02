@@ -1465,3 +1465,10 @@ footer a{color:#ff9b82!important;font-size:9px;font-weight:900;letter-spacing:.0
 .global-music-heading button{padding:7px 9px;border:1px solid #654047;border-radius:999px;background:#201619;color:#ffe2d8;font-size:8px;font-weight:800}
 .global-music-player iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:#050607}
 @media(max-width:520px){.global-music-toggle{right:12px;bottom:105px;min-height:39px;padding:0 13px}.global-music-player{right:10px;bottom:153px;width:calc(100vw - 20px)}}
+
+
+.creator-playlist-choices{display:grid;gap:8px;margin:14px 0}
+.creator-playlist-choices button{display:flex;align-items:center;min-height:43px;padding:0 13px;border:1px solid #594047;border-radius:9px;background:#171316;color:#e9d8d1;text-align:left;font-size:9px;font-weight:900;letter-spacing:.08em}
+.creator-playlist-choices button.is-selected{border-color:#e66a62;background:linear-gradient(110deg,#4b2029,#25171c);color:#fff1e9;box-shadow:inset 3px 0 #f07869}
+.creator-playlist-browse,.global-music-songlist{display:block;margin:10px 0 14px;color:#ffad96!important;font-size:9px;font-weight:900;letter-spacing:.08em;text-decoration:underline;text-underline-offset:3px}
+.global-music-songlist{margin:11px 2px 2px;text-align:center}
