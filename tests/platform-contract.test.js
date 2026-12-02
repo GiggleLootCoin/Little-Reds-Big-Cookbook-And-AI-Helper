@@ -150,3 +150,30 @@ test('offline fallback is specific to the latest question rather than repeating 
 test('photo-analysis replies retain the actual provider and mode returned by Supabase', () => {
   assert.ok(platform.includes("mode: result.mode || result.provider || 'supabase-photo-analysis'"));
 });
+
+
+test('personal Recipe Box stores user-created recipes locally and supports backup and deletion', async () => {
+  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  assert.ok(app.includes("little-red-cookbook-my-recipes-v1"));
+  assert.ok(app.includes("page === 'saved'"));
+  assert.ok(app.includes('SAVE TO MY RECIPE BOX'));
+  assert.ok(app.includes('BACK UP MY RECIPE BOX'));
+  assert.ok(app.includes("items.filter(item => item.id !== r.id)"));
+  assert.ok(app.includes("page === 'about'"));
+  assert.ok(app.includes("page === 'feedback'"));
+});
+
+test('privacy wording does not falsely promise developer-inaccessible cloud storage', async () => {
+  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  assert.ok(app.includes('this release does not provide end-to-end encryption'));
+  assert.ok(app.includes('online AI providers process the content you deliberately submit'));
+  assert.ok(app.includes('there is no cross-device account sync in this release'));
+});
+
+test('new page and card animations respect reduced-motion preferences', async () => {
+  const css = await readFile(new URL('../src/index.css', import.meta.url), 'utf8');
+  assert.ok(css.includes('@keyframes recipeCardEnter'));
+  assert.ok(css.includes('@keyframes softRise'));
+  assert.ok(css.includes('@media(prefers-reduced-motion:reduce)'));
+  assert.ok(css.includes('.recipe-box-page .card'));
+});
