@@ -947,9 +947,9 @@ function App() {
   const [musicPosition, setMusicPosition] = useState<{ x: number; y: number } | null>(null);
   const musicDrag = useRef<{ pointerId: number; startX: number; startY: number; originX: number; originY: number } | null>(null);
   const musicPlaylists = {
-    cooking: { title: 'LittleRedBigSmile Music', id: 'PLJjpSU2JUfak', url: 'https://www.youtube.com/playlist?list=PLJjpSU2JUfak' },
-    healing: { title: 'Healing Frequencies', id: 'PLdsayy-nZWw8', url: 'https://www.youtube.com/playlist?list=PLdsayy-nZWw8' },
-    christmas: { title: 'Christmas Music', id: 'PLKPBHrxHnFNo', url: 'https://www.youtube.com/playlist?list=PLKPBHrxHnFNo' },
+    cooking: { title: 'Red’s Original Music', id: 'PLJjpSU2JUfak', url: 'https://www.youtube.com/playlist?list=PLJjpSU2JUfak' },
+    healing: { title: 'Red’s Frequencies', id: 'PLdsayy-nZWw8', url: 'https://www.youtube.com/playlist?list=PLdsayy-nZWw8' },
+    christmas: { title: 'Red’s Original Christmas Songs', id: 'PLKPBHrxHnFNo', url: 'https://www.youtube.com/playlist?list=PLKPBHrxHnFNo' },
   };
   const activeMusicPlaylist = musicPlaylists[musicPlaylist as keyof typeof musicPlaylists];
 
@@ -1458,11 +1458,11 @@ function App() {
             </div>
             <div className="creator-player">
               <div className="creator-player-heading"><span>✦</span><div><b>MUSIC, YOUR WAY</b><small>Choose a playlist, then choose what to hear.</small></div></div>
-              <p className="creator-player-description">Cooking tunes, peaceful healing frequencies or Christmas favourites. Nothing starts automatically — press play yourself when you are ready.</p>
+              <p className="creator-player-description">Red’s original music, Red’s frequencies or Red’s original Christmas songs. Nothing starts automatically — press play yourself when you are ready.</p>
               <div className="creator-playlist-choices">
-                <button type="button" className={musicPlaylist === 'cooking' ? 'is-selected' : ''} onClick={() => setMusicPlaylist('cooking')}>♫ LITTLE RED’S MUSIC</button>
-                <button type="button" className={musicPlaylist === 'healing' ? 'is-selected' : ''} onClick={() => setMusicPlaylist('healing')}>✧ HEALING FREQUENCIES</button>
-                <button type="button" className={musicPlaylist === 'christmas' ? 'is-selected' : ''} onClick={() => setMusicPlaylist('christmas')}>❄ CHRISTMAS MUSIC</button>
+                <button type="button" className={musicPlaylist === 'cooking' ? 'is-selected' : ''} onClick={() => setMusicPlaylist('cooking')}>♫ RED’S ORIGINAL MUSIC</button>
+                <button type="button" className={musicPlaylist === 'healing' ? 'is-selected' : ''} onClick={() => setMusicPlaylist('healing')}>✧ RED’S FREQUENCIES</button>
+                <button type="button" className={musicPlaylist === 'christmas' ? 'is-selected' : ''} onClick={() => setMusicPlaylist('christmas')}>❄ RED’S ORIGINAL CHRISTMAS SONGS</button>
               </div>
               <a className="creator-playlist-browse" href={activeMusicPlaylist.url} target="_blank" rel="noopener noreferrer">VIEW SONGS & CHOOSE A TRACK ↗</a>
               <button type="button" className="creator-player-open" onClick={() => { setMusicReady(true); setMusicOpen(true); }}>OPEN PLAYER <span>♫</span></button>
