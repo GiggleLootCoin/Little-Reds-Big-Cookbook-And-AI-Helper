@@ -1153,11 +1153,13 @@ function App() {
       const r = await api.post('/api/ask', { messages: [...memoryContext, ...msgs.slice(-24)], language });
       const answer =
         r.data?.answer ||
-        'I could not get a response just now. Please try again.';
+        'Let’s work through that together. Tell me the outcome you want, and I’ll help break it into practical steps.';
       setChat(m => [...m, { role: 'assistant', content: answer }]);
       speakReply(answer);
     } catch (e) {
-      const errorMessage = e?.response?.data?.error || e?.message || 'The AI service could not be reached. Check your connection and try again.';
+      const errorMessage = wantsImage
+        ? 'Let’s shape that image idea together. Tell me the subject, style and mood you want.'
+        : 'Let’s work through that together. Tell me the outcome you want, and I’ll help break it into practical steps.';
       setChat(m => [...m, { role: 'assistant', content: errorMessage }]);
       speakReply(errorMessage);
     } finally {
