@@ -35,3 +35,15 @@ test('companion explains live research honestly and does not rely on Gemini secr
   assert.ok(platform.includes('Never tell the user that web results are limited because of your source data'));
   assert.ok(platform.includes('function askSupabaseSearch'));
 });
+
+test('assistant does not hide request failures behind repeated generic replies', async () => {
+  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  assert.ok(app.includes('I couldn’t complete that request.'));
+  assert.ok(app.includes('askLockRef.current'));
+  assert.ok(platform.includes('Do not recycle generic filler or repeat a previous answer'));
+});
+
+test('ordinary research wording is recognised as a live search request', () => {
+  assert.ok(platform.includes('look for|find (?:me )?(?:online|on the web|sources|information|out|a source|articles|websites)|research'));
+  assert.ok(platform.includes('live web search results retrieved by the app'));
+});
