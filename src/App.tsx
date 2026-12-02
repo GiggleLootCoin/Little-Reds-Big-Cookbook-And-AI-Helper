@@ -941,6 +941,8 @@ function App() {
     { name: 'Something Delicious', image: appImage('images/food/photo-1603894584373-5ac82b2ae398.jpg'), note: 'Big flavours and inspiration from kitchens around the world' },
   ];
   const [heroIndex, setHeroIndex] = useState(0);
+  const [musicOpen, setMusicOpen] = useState(false);
+  const [musicReady, setMusicReady] = useState(false);
 
   const [page, setPage] = useState('home'),
     [gallery, setGallery] = useState<GalleryImage[]>([]),
@@ -1289,6 +1291,11 @@ function App() {
           ))}
         </nav>
       </header>
+      {musicReady && <div className={'global-music-player' + (musicOpen ? ' is-open' : ' is-minimized')} aria-label="Persistent YouTube music player">
+        <div className="global-music-heading"><span>♫ MUSIC WHILE YOU COOK</span><button type="button" onClick={() => setMusicOpen(false)} aria-label="Minimise music player">MINIMISE −</button></div>
+        <iframe title="LittleRedBigSmile music playlist" src="https://www.youtube-nocookie.com/embed/videoseries?list=PLJjpSU2JUfak" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
+      </div>}
+      <button type="button" className="global-music-toggle" aria-expanded={musicOpen} onClick={() => { if (!musicReady) setMusicReady(true); setMusicOpen(current => !current); }}>♫ {musicOpen ? 'HIDE PLAYER' : 'MUSIC PLAYER'}</button>
       <div className="always-ai" role="region" aria-label="Quick access to Red’s AI Companion">
         <div className="always-ai-label"><Sparkles size={17}/><span><b>RED’S AI COMPANION</b><small>Recipes · live web research · AI image creation · everyday help</small></span></div>
         <form className="always-ai-form" onSubmit={e => { e.preventDefault(); const question = dockInput.trim(); if (!question || busy) return; setDockInput(''); setActive(null); setPage('assistant'); ask(question); }}>
@@ -1434,10 +1441,9 @@ function App() {
             </div>
             <div className="creator-player">
               <div className="creator-player-heading"><span>✦</span><div><b>MUSIC WHILE YOU MAKE</b><small>Press play and let it accompany your cooking.</small></div></div>
-              <div className="creator-player-frame">
-                <iframe title="LittleRedBigSmile music playlist" src="https://www.youtube-nocookie.com/embed/videoseries?list=PLJjpSU2JUfak" loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen></iframe>
-              </div>
-              <small className="creator-player-note">Optional listening · playback stays under your control.</small>
+              <p className="creator-player-description">Put the playlist on, then carry on browsing recipes or chatting with your AI companion. The player stays available as you move around the cookbook.</p>
+              <button type="button" className="creator-player-open" onClick={() => { setMusicReady(true); setMusicOpen(true); }}>OPEN MUSIC PLAYER <span>♫</span></button>
+              <small className="creator-player-note">Optional listening · nothing plays until you press play.</small>
             </div>
           </section>
           <section className="companion-strip"><div className="companion-mark">✳</div><div><small>06 / A SECOND PAIR OF HANDS</small><h2>Kitchen companion. Life companion.</h2><p>Get help with recipe steps, quantities, conversions and substitutions — or ask about anything beyond the kitchen.</p></div><button onClick={() => setPage('assistant')}>MEET YOUR AI COMPANION <span>↗</span></button></section>
