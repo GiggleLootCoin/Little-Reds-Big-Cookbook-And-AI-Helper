@@ -944,6 +944,8 @@ function App() {
   const [musicOpen, setMusicOpen] = useState(false);
   const [musicReady, setMusicReady] = useState(false);
   const [musicPlaylist, setMusicPlaylist] = useState('cooking');
+  const [musicPosition, setMusicPosition] = useState<{ x: number; y: number } | null>(null);
+  const musicDrag = useRef<{ pointerId: number; startX: number; startY: number; originX: number; originY: number } | null>(null);
   const musicPlaylists = {
     cooking: { title: 'LittleRedBigSmile Music', id: 'PLJjpSU2JUfak', url: 'https://www.youtube.com/playlist?list=PLJjpSU2JUfak' },
     healing: { title: 'Healing Frequencies', id: 'PLdsayy-nZWw8', url: 'https://www.youtube.com/playlist?list=PLdsayy-nZWw8' },
@@ -1298,8 +1300,8 @@ function App() {
           ))}
         </nav>
       </header>
-      {musicReady && <div className={'global-music-player' + (musicOpen ? ' is-open' : ' is-minimized')} aria-label="YouTube music player">
-        <div className="global-music-heading"><span>♫ {activeMusicPlaylist.title}</span><button type="button" onClick={() => setMusicOpen(false)} aria-label="Minimise music player">MINIMISE −</button></div>
+      {musicReady && <div className={'global-music-player' + (musicOpen ? ' is-open' : ' is-minimized')} style={musicPosition ? { left: musicPosition.x, top: musicPosition.y, right: 'auto', bottom: 'auto' } : undefined} aria-label="Movable and resizable YouTube music player">
+        <div className="global-music-heading" onPointerDown={e => { if ((e.target as HTMLElement).closest('button')) return; const rect = e.currentTarget.parentElement!.getBoundingClientRect(); musicDrag.current = { pointerId: e.pointerId, startX: e.clientX, startY: e.clientY, originX: rect.left, originY: rect.top }; e.currentTarget.setPointerCapture(e.pointerId); }} onPointerMove={e => { const drag = musicDrag.current; if (!drag || drag.pointerId !== e.pointerId) return; const x = Math.max(0, Math.min(window.innerWidth - 120, drag.originX + e.clientX - drag.startX)); const y = Math.max(0, Math.min(window.innerHeight - 90, drag.originY + e.clientY - drag.startY)); setMusicPosition({ x, y }); }} onPointerUp={e => { if (musicDrag.current?.pointerId === e.pointerId) musicDrag.current = null; }} onPointerCancel={() => { musicDrag.current = null; }}><span>⠿ &nbsp;♫ {activeMusicPlaylist.title} · DRAG TO MOVE</span><button type="button" onPointerDown={e => e.stopPropagation()} onClick={() => setMusicOpen(false)} aria-label="Minimise music player">MINIMISE −</button></div>
         <iframe title={activeMusicPlaylist.title + ' playlist'} src={'https://www.youtube-nocookie.com/embed/videoseries?list=' + activeMusicPlaylist.id} allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
         <a className="global-music-songlist" href={activeMusicPlaylist.url} target="_blank" rel="noopener noreferrer">VIEW SONGS & CHOOSE A TRACK ↗</a>
       </div>}
