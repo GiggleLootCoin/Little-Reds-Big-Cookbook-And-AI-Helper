@@ -102,3 +102,7 @@ test('offline fallback is specific to the latest question rather than repeating 
   assert.ok(answer.includes('I will not make one up.'));
   assert.ok(!answer.includes('Let’s work through that together.'));
 });
+
+test('photo-analysis replies retain the actual provider and mode returned by Supabase', () => {
+  assert.ok(platform.includes("mode: result.mode || result.provider || 'supabase-photo-analysis'"));
+});
