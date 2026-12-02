@@ -18,8 +18,8 @@ test('installable manifest describes the built-in AI honestly and uses a relativ
   assert.ok(manifest.icons.some(icon => icon.src === './images/cookbook-cover-original.png' && icon.type === 'image/png' && icon.sizes === 'any'));
   const cover = await readFile(new URL('../public/images/cookbook-cover-original.png', import.meta.url));
   assert.equal(cover.readUInt32BE(0), 0x89504e47);
-  assert.equal(cover.readUInt32BE(16), 1536);
-  assert.equal(cover.readUInt32BE(20), 1536);
+  assert.equal(cover.readUInt32BE(16), 1254);
+  assert.equal(cover.readUInt32BE(20), 1254);
   const icon = await readFile(new URL('../public/icon.svg', import.meta.url), 'utf8');
   assert.match(icon, /<svg[\s>]/);
   assert.match(icon, /<path/);
