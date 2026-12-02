@@ -1709,3 +1709,28 @@ html,body{background:#0b0a0c;color:#f7eee7}
 .app .signature-image:hover img{transform:scale(1.035);filter:saturate(1.08)}
 @media(max-width:620px){.ambient-lights i{filter:blur(34px);opacity:.11}.home-book-preview{margin-top:17px}.app .book-cover-image{width:min(100%,340px)}}
 @media(prefers-reduced-motion:reduce){.ambient-lights i,.signature-copy h1 em,.live-voice-hero h1 em,.about-complete>h1 em{animation:none!important}.home-book-preview,.app .signature-image img,.app .opening-slide-frame>img{transition:none!important}.home-book-preview:hover,.app .signature-image:hover img{transform:none}}
+
+/* HOME SCREEN GUIDE + COVER-FIRST LANDING FINISH */
+.signature-book-art{background:#100b0d;min-height:540px}
+.signature-book-art>img{object-fit:contain!important;padding:clamp(12px,2.5vw,34px);background:radial-gradient(ellipse at 50% 35%,#482027 0, #171014 60%,#0b090b 100%);filter:drop-shadow(0 22px 32px #0009)}
+.signature-book-art .signature-image-shade{background:linear-gradient(0deg,rgba(9,7,9,.92),transparent 42%)}
+.signature-book-art .signature-image-caption{left:clamp(24px,4vw,60px);bottom:clamp(28px,4vw,54px)}
+.signature-save-link{padding:12px 0;border:0;border-bottom:1px solid #b98d75;background:transparent;color:#f6e7d7;font-size:9px;font-weight:900;letter-spacing:.1em;transition:color .2s,border-color .2s}
+.signature-save-link:hover{color:#ffad96;border-color:#ffad96}
+.install-guide{display:grid;grid-template-columns:minmax(180px,.62fr) minmax(0,1.38fr);gap:clamp(20px,4vw,48px);align-items:center;margin:30px 0;padding:clamp(18px,3vw,34px);border:1px solid #80504b;border-radius:18px;background:radial-gradient(ellipse at 0 0,#48202a 0,transparent 60%),linear-gradient(145deg,#1d151a,#100e12);box-shadow:0 24px 60px #0006}
+.install-guide-art{display:grid;place-items:center;min-width:0}
+.install-guide-art img{display:block;width:min(100%,300px);aspect-ratio:1;object-fit:cover;border:1px solid #c99a68;border-radius:12px;box-shadow:0 20px 42px #0009,0 0 32px #d15b4433}
+.install-guide-copy>small{color:#ffad96;font-size:9px;font-weight:900;letter-spacing:.2em}
+.install-guide-copy h2{margin:9px 0 12px;color:#fff0e7;font:400 clamp(27px,4vw,42px)/1.08 'DM Serif Display',Georgia,serif}
+.install-guide-copy p,.install-guide-copy li{color:#d8c8c0;font-size:12px;line-height:1.8}
+.install-guide-copy ol{display:grid;gap:9px;padding-left:22px}
+.install-guide-copy li::marker{color:#ff9e83;font-weight:900}
+.install-guide-copy li b{color:#fff0e7}
+.install-guide-copy .install-guide-note{padding:12px 14px;border-left:3px solid #e65b4b;background:#27171c;color:#e8d7cf}
+.install-guide-copy .install-guide-ios{color:#bdaaa2;font-size:11px}
+.app button,.app a{ -webkit-tap-highlight-color:transparent}
+.app button:not(.signature-primary):not(.signature-link):not(.signature-save-link){transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease,background .22s ease}
+.app button:active{transform:scale(.985)}
+.app input,.app textarea,.app select{border-radius:12px}
+@media(max-width:760px){.signature-book-art{min-height:360px}.signature-book-art>img{padding:12px}.install-guide{grid-template-columns:1fr}.install-guide-art img{width:min(68vw,230px)}}
+@media(prefers-reduced-motion:reduce){.signature-save-link,.app button{transition:none!important}.app button:active{transform:none}}

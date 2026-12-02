@@ -839,7 +839,7 @@ const nav = [
   ['live', 'Live Voice'],
   ['saved', 'My Recipe Box'],
   ['gallery', 'Gallery'],
-  ['about', 'About & Privacy'],
+  ['about', 'Save & Help'],
   ['feedback', 'Feedback'],
 ];
 type GalleryImage = { id: string; dataUrl: string; prompt: string; createdAt: number };
@@ -1565,6 +1565,7 @@ function App() {
               <div className="signature-actions">
                 <button className="signature-primary" onClick={() => setPage('discover')}>OPEN THE COOKBOOK <span>↗</span></button>
                 <button className="signature-link" onClick={() => setPage('ingredients')}>I’VE GOT INGREDIENTS <span>→</span></button>
+                <button className="signature-save-link" onClick={() => setPage('about')}>SAVE TO MY HOME SCREEN <span>↓</span></button>
               </div>
               <button className="home-book-preview" type="button" onClick={() => setPage('book')} aria-label="Open the full cookbook">
                 <img src={appImage('images/cookbook-app-icon.jpg')} alt="" loading="lazy" decoding="async"/>
@@ -1572,10 +1573,11 @@ function App() {
               </button>
               <div className="signature-byline"><span>CURATED WITH CARE</span><b>LittleRedBigSmile</b></div>
             </div>
-            <div className="signature-image">
-              <img key={heroIndex} src={heroSlides[heroIndex].image} alt={heroSlides[heroIndex].name} fetchPriority="high" decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/>
+            <div className="signature-image signature-book-art">
+              <img src={appImage('images/cookbook-app-icon.jpg')} alt="Little Red’s Big Cookbook And AI Helper — the illustrated cover by LittleRedBigSmile" fetchPriority="high" decoding="async"/>
               <div className="signature-image-shade"/>
-              <div className="signature-image-caption"><small>ON THE TABLE</small><b>{heroSlides[heroIndex].name}</b><span>{heroSlides[heroIndex].note}</span></div>
+              <div className="signature-image-caption"><small>THE NEW EDITION · READY TO EXPLORE</small><b>Little Red’s Big Cookbook</b><span>Recipes, clever ingredient ideas and your built-in AI kitchen companion.</span></div>
+              <div className="signature-edition-mark">RED’S<br/><span>01</span></div>
             </div>
             <div className="signature-bottomline"><span>REAL FOOD · REAL KITCHENS · ENDLESS POSSIBILITIES</span><span>SCROLL TO EXPLORE ↓</span></div>
           </section>
@@ -1799,6 +1801,21 @@ function App() {
         <main className="content information-page about-complete">
           <small>YOUR GUIDE TO THE WHOLE KITCHEN</small><h1>Everything you can do.<br/><em>And how to do it.</em></h1>
           <p className="about-intro">Little Red’s Big Cookbook With Built In AI Helper brings recipes, kitchen tools and an all-round AI companion together in one place. Here is a straightforward guide to what is available, where to find it and how to get the best out of it.</p>
+          <section className="install-guide" aria-labelledby="install-guide-title">
+            <div className="install-guide-art"><img src={appImage('images/cookbook-app-icon.jpg')} alt="The cookbook cover used as the app icon" decoding="async"/></div>
+            <div className="install-guide-copy">
+              <small>KEEP IT CLOSE</small><h2 id="install-guide-title">Save the cookbook to your home screen.</h2>
+              <p>Add it once and it will sit on your phone like an app. The red-and-gold cookbook cover is the artwork used for its home-screen icon.</p>
+              <ol>
+                <li><b>Open this page in your browser.</b> Chrome or Brave on Android works best.</li>
+                <li><b>Tap the three dots ⋮</b> in the top-right corner of the browser.</li>
+                <li><b>Choose “Install app”</b> if it appears. Otherwise choose <b>“Add to Home screen”</b> (in Brave it may be under the browser menu’s additional options).</li>
+                <li><b>Confirm “Install” or “Add”.</b> Return to your phone’s home screen; the cookbook cover should appear as the app icon.</li>
+              </ol>
+              <p className="install-guide-note"><b>If you already saved an older version:</b> remove the old home-screen shortcut first, then open this updated page and add it again so your browser refreshes the icon.</p>
+              <p className="install-guide-ios"><b>On iPhone or iPad:</b> open the page in Safari, tap Share, then choose “Add to Home Screen”.</p>
+            </div>
+          </section>
           <section><h2>01 · The cookbook</h2><p><b>Browse Recipes:</b> explore the recipe collection, search by dish or ingredient, and filter by region. Open any recipe to read the ingredients, detailed method and chef’s notes. Adjust serving sizes and use the AI to calculate quantities.</p><p><b>Ingredients:</b> enter what you already have, separated by commas. The ingredient finder looks for matching recipes; if you want more ideas beyond the current collection, ask the AI companion.</p><p><b>Explore:</b> discover regional food traditions and open recipes from different cuisines. <b>Cookbook:</b> browse the collection in a print-friendly layout and use your Android browser’s print menu to save a PDF.</p></section>
           <section><h2>02 · Red’s AI Companion</h2><p>Open <b>AI Companion</b> to ask general questions, learn something, explore ideas, work through problems, get cooking help, calculate or scale ingredients, suggest substitutions, and request explanations. It is not limited to food.</p><p>For current information, clearly ask it to <b>search the live web</b>. When search succeeds, the app displays the sources and clickable links. For photos, choose or take a picture, write what you want to know, then tap <b>Analyse Photo</b>. The AI Creative Studio lets you describe an image, request a creation and save successful results to My Gallery. Online AI, search, photo analysis and image creation need internet access and can be affected by free-provider limits.</p></section>
           <section className="about-live-guide"><h2>03 · Live hands-free voice</h2><p>Open <b>Live Voice</b>, choose your conversation language and an installed spoken voice, then tap <b>Start Hands-Free Chat</b>. Allow microphone access when Android asks. Speak after the status says Listening. Red’s reply is spoken aloud; when it finishes, the microphone opens again for your next turn. Tap <b>Stop Speaking</b> to cancel the current spoken reply, or <b>End Voice Session</b> to stop listening and speaking.</p><p><b>Voice choices:</b> the list comes from voices installed on your phone or supplied by the browser. To add more, open Android Settings and look under Text-to-speech output / Preferred engine / Language and install available voice data. The app cannot create voices that the phone does not provide.</p><p><b>Language:</b> choose from the language list in Live Voice. Speech recognition support varies by browser and language; the AI may still answer in the language you request, but spoken input may not work in every combination.</p><p><b>Important:</b> this browser-based version takes turns listening and speaking. It does not yet have the same continuous, interruptible, low-latency full-duplex voice engine as ChatGPT Live. Keep the page open and the screen awake for the most reliable session. Chrome on Android is the best first browser to try.</p><button type="button" className="about-open-live" onClick={() => setPage('live')}>OPEN LIVE VOICE ↗</button></section>
