@@ -131,7 +131,6 @@ export const api = {
         .map((m: any) => m.content)
         .join('\n\n');
       const system = KITCHEN_SYSTEM + ' Reply in ' + language + '.' + (savedMemoryContext ? '\n\n' + savedMemoryContext : '');
-      const latestUser = [...messages].reverse().find((m: any) => m && m.role === 'user')?.content || '';
       const workingMessages = messages.filter((m: any) => m && m.role !== 'system').slice(-24);
       const requestMessages = [{ role: 'system', content: system }, ...workingMessages];
       try {
