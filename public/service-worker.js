@@ -1,4 +1,4 @@
-const CACHE = 'little-red-cookbook-v62';
+const CACHE = 'little-red-cookbook-v63';
 const CACHE_PREFIX = 'little-red-cookbook-';
 const BASE = new URL('./', self.location.href);
 
