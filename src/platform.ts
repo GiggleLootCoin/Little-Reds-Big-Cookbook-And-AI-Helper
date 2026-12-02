@@ -76,6 +76,25 @@ async function withProviderTimeout<T>(
 const SUPABASE_URL = 'https://pikjqncyiunmheyfgmll.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_f-dgKx9zNF-GRg1kTsnnnA_34W8_4G5';
 
+const LANGUAGE_NAMES: Record<string, string> = {
+  'en-GB': 'English (UK)',
+  'en-US': 'English (US)',
+  es: 'Spanish',
+  fr: 'French',
+  de: 'German',
+  it: 'Italian',
+  pt: 'Portuguese',
+  nl: 'Dutch',
+  pl: 'Polish',
+  ar: 'Arabic',
+  hi: 'Hindi',
+  zh: 'Mandarin Chinese',
+  ja: 'Japanese',
+};
+function languageLabel(value: string) {
+  return LANGUAGE_NAMES[value] || value || 'English (UK)';
+}
+
 async function askSupabaseImage(image: string, mimeType: string, question: string, signal: AbortSignal) {
   const response = await fetch(SUPABASE_URL + '/functions/v1/cookbook-ai', {
     method: 'POST',
@@ -102,7 +121,7 @@ async function askSupabaseGemini(messages: Array<{ role: string; content: string
     },
     body: JSON.stringify({
       route: '/api/ask',
-      payload: { messages, webSearch, language },
+      payload: { messages, webSearch, language: languageLabel(language) },
     }),
     signal,
   });
@@ -131,7 +150,7 @@ async function askSupabaseSearch(query: string, signal: AbortSignal) {
 
 function requiresLiveWebSearch(messages: Array<{ role: string; content: string }>) {
   const latest = [...messages].reverse().find(message => message.role === 'user')?.content || '';
-  return /\b(search|google|web search|look up|look for|find (?:me )?(?:online|on the web|sources|information|out|a source|articles|websites)|research|give (?:me )?sources|cite sources|check (?:the )?(?:latest|current)|latest|today|right now|currently|this week|recent news|breaking news|current price|weather|opening hours|live availability)\b/i.test(latest);
+  return /\b(search|google|web search|look up|look for|find(?: me)?|research|give (?:me )?sources|cite sources|check (?:the )?(?:latest|current)|latest|today|right now|currently|this week|recent news|breaking news|current price|weather|opening hours|live availability)\b/i.test(latest);
 }
 
 async function askHostedAI(messages: Array<{ role: string; content: string }>, language: string) {
@@ -221,7 +240,7 @@ export const api = {
         .filter((m: any) => m && m.role === 'system' && typeof m.content === 'string' && m.content.startsWith('USER-APPROVED SAVED MEMORIES.'))
         .map((m: any) => m.content)
         .join('\n\n');
-      const system = KITCHEN_SYSTEM + ' Reply in ' + language + '.' + (savedMemoryContext ? '\n\n' + savedMemoryContext : '');
+      const system = KITCHEN_SYSTEM + ' Reply in ' + languageLabel(language) + '.' + (savedMemoryContext ? '\n\n' + savedMemoryContext : '');
       const workingMessages = messages.filter((m: any) => m && m.role !== 'system').slice(-24);
       const requestMessages = [{ role: 'system', content: system }, ...workingMessages];
       try {
