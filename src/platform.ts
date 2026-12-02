@@ -27,128 +27,36 @@ function isWebSearchRequest(messages: any[]) {
 async function searchWeb(query: string) {
   const failures: string[] = [];
 
-  // Tavily's keyless endpoint is designed for browser fetch and returns
-  // current search-result snippets without requiring an API key or backend.
-  try {
-    const controller = new AbortController();
-    const timer = window.setTimeout(() => controller.abort(), 12000);
-    try {
-      const response = await fetch('https://api.tavily.com/search', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'X-Tavily-Access-Mode': 'keyless',
-          'Accept': 'application/json',
-        },
-        body: JSON.stringify({
-          query,
-          topic: 'general',
-          search_depth: 'basic',
-          max_results: 5,
-          include_answer: false,
-          include_raw_content: false,
-        }),
-        signal: controller.signal,
-        cache: 'no-store',
-      });
-      const body = await response.json().catch(() => ({}));
-      if (!response.ok) {
-        const detail = body?.detail?.error || body?.error || body?.message || ('HTTP ' + response.status);
-        throw new Error('Tavily search: ' + detail);
-      }
-      const results = (Array.isArray(body?.results) ? body.results : [])
-        .slice(0, 5)
-        .map((item: any, index: number) => ({
-          title: String(item.title || 'Web result'),
-          url: String(item.url || ''),
-          content: String(item.content || item.raw_content || '').slice(0, 1800),
-          index: index + 1,
-        }))
-        .filter((item: any) => /^https?:\/\//i.test(item.url) && item.content.trim());
-      if (!results.length) throw new Error('Tavily returned no usable web results.');
-      return results;
-    } finally {
-      window.clearTimeout(timer);
-    }
-  } catch (error: any) {
-    failures.push(error?.message || 'Tavily search unavailable');
-  }
-
-  // Browser-safe HTML search fallback: a GET request through a CORS proxy.
-  // Parse real search cards instead of assuming Reader always returns Markdown.
-  try {
-    const controller = new AbortController();
-    const timer = window.setTimeout(() => controller.abort(), 12000);
-    try {
-      const target = 'https://html.duckduckgo.com/html/?q=' + encodeURIComponent(query);
-      const response = await fetch('https://proxy.cors.dev/' + target, {
-        method: 'GET',
-        headers: { Accept: 'text/html,application/xhtml+xml' },
-        signal: controller.signal,
-        cache: 'no-store',
-      });
-      const html = await response.text();
-      const proxyError = response.headers.get('X-Cors-Error');
-      if (!response.ok || proxyError) throw new Error(proxyError || 'DuckDuckGo proxy returned HTTP ' + response.status);
-      const results = extractDuckDuckGoHtmlResults(html, 5);
-      if (!results.length) throw new Error('DuckDuckGo returned no extractable search cards.');
-      return results;
-    } finally {
-      window.clearTimeout(timer);
-    }
-  } catch (error: any) {
-    failures.push('DuckDuckGo HTML search: ' + (error?.message || 'unavailable'));
-  }
-
-  // RSS search fallback. Bing exposes a public RSS result feed; fetching it
-  // through the GET-only CORS proxy avoids browser CORS and does not need a key.
-  try {
-    const feedUrl = 'https://www.bing.com/search?format=rss&q=' + encodeURIComponent(query);
-    const controller = new AbortController();
-    const timer = window.setTimeout(() => controller.abort(), 12000);
-    try {
-      const response = await fetch('https://proxy.cors.dev/' + feedUrl, {
-        method: 'GET',
-        headers: { Accept: 'application/rss+xml, application/xml, text/xml' },
-        signal: controller.signal,
-        cache: 'no-store',
-      });
-      const xml = await response.text();
-      const proxyError = response.headers.get('X-Cors-Error');
-      if (!response.ok || proxyError) throw new Error(proxyError || 'Bing RSS returned HTTP ' + response.status);
-      const results = extractSearchFeedResults(xml, 5);
-      if (!results.length) throw new Error('Bing RSS returned no usable external results.');
-      return results;
-    } finally {
-      window.clearTimeout(timer);
-    }
-  } catch (error: any) {
-    failures.push('Bing RSS search: ' + (error?.message || 'unavailable'));
-  }
-
-  // Independent fallbacks: Jina Reader fetches public search-engine result pages
-  // server-side, avoiding browser CORS restrictions on the search engines themselves.
-  const readerTargets = [
+  // Use Jina Reader as a server-side bridge to public search-engine pages.
+  // This avoids browser CORS restrictions and requires no key or backend owned by the user.
+  const engines: Array<[string, string]> = [
     ['DuckDuckGo', 'https://r.jina.ai/http://html.duckduckgo.com/html/?q=' + encodeURIComponent(query)],
     ['Brave Search', 'https://r.jina.ai/https://search.brave.com/search?q=' + encodeURIComponent(query)],
     ['Bing', 'https://r.jina.ai/http://www.bing.com/search?q=' + encodeURIComponent(query)],
     ['Google', 'https://r.jina.ai/http://www.google.com/search?q=' + encodeURIComponent(query)],
-  ] as Array<[string, string]>;
+    ['Yahoo', 'https://r.jina.ai/https://search.yahoo.com/search?p=' + encodeURIComponent(query)],
+    ['Mojeek', 'https://r.jina.ai/https://www.mojeek.com/search?q=' + encodeURIComponent(query)],
+  ];
 
-  const readerAttempts = await Promise.allSettled(readerTargets.map(async ([name, url]) => {
+  // Run independent search engines together; use the first usable result set.
+  const attempts = await Promise.allSettled(engines.map(async ([name, url]) => {
     const controller = new AbortController();
-    const timer = window.setTimeout(() => controller.abort(), 10000);
+    const timer = window.setTimeout(() => controller.abort(), 18000);
     try {
       const response = await fetch(url, {
         method: 'GET',
-        headers: { Accept: 'text/plain', 'X-Return-Format': 'markdown', 'X-No-Cache': 'true' },
+        headers: {
+          Accept: 'text/plain, text/markdown, */*',
+          'X-Return-Format': 'markdown',
+          'X-No-Cache': 'true',
+        },
         signal: controller.signal,
         cache: 'no-store',
       });
       const raw = await response.text();
       if (!response.ok) throw new Error(name + ' reader returned HTTP ' + response.status);
-      const results = extractReaderSearchResults(raw, 5);
-      if (!results.length) throw new Error(name + ' returned no usable result links.');
+      const results = extractReaderSearchResults(raw, 6);
+      if (!results.length) throw new Error(name + ' returned a page but no usable result links.');
       return results;
     } catch (error: any) {
       throw new Error(name + ': ' + (error?.message || 'search unavailable'));
@@ -157,20 +65,23 @@ async function searchWeb(query: string) {
     }
   }));
 
-  for (const attempt of readerAttempts) {
+  for (const attempt of attempts) {
     if (attempt.status === 'fulfilled' && attempt.value.length) return attempt.value;
-    if (attempt.status === 'rejected') failures.push(attempt.reason?.message || 'Search engine fallback unavailable');
+    if (attempt.status === 'rejected') failures.push(attempt.reason?.message || 'Search engine unavailable');
   }
 
-  // Last no-key knowledge fallback. This is not a full search-results page,
-  // but can provide sourced abstracts and related pages when SERPs are blocked.
+  // DuckDuckGo's Instant Answer API is a limited final fallback, not a full search engine.
   try {
     const url = new URL('https://api.duckduckgo.com/');
     url.searchParams.set('q', query);
     url.searchParams.set('format', 'json');
     url.searchParams.set('no_html', '1');
     url.searchParams.set('skip_disambig', '1');
-    const response = await fetch(url.toString(), { method: 'GET', headers: { Accept: 'application/json' }, cache: 'no-store' });
+    const response = await fetch(url.toString(), {
+      method: 'GET',
+      headers: { Accept: 'application/json' },
+      cache: 'no-store',
+    });
     if (!response.ok) throw new Error('Instant Answer returned HTTP ' + response.status);
     const body = await response.json();
     const results: any[] = [];
@@ -179,19 +90,21 @@ async function searchWeb(query: string) {
     }
     const addTopics = (items: any[]) => {
       for (const item of items || []) {
-        if (item?.FirstURL && item?.Text) results.push({ title: String(item.Text).split(' - ')[0], url: item.FirstURL, content: item.Text, index: results.length + 1 });
+        if (item?.FirstURL && item?.Text) {
+          results.push({ title: String(item.Text).split(' - ')[0], url: item.FirstURL, content: item.Text, index: results.length + 1 });
+        }
         if (Array.isArray(item?.Topics)) addTopics(item.Topics);
         if (results.length >= 5) break;
       }
     };
     addTopics(body?.RelatedTopics || []);
     if (results.length) return results.slice(0, 5);
-    throw new Error('No instant-answer sources were returned.');
+    throw new Error('No Instant Answer sources were returned.');
   } catch (error: any) {
     failures.push('DuckDuckGo Instant Answer: ' + (error?.message || 'unavailable'));
   }
 
-  throw new Error('Live web search failed across all available providers. ' + failures.join(' | '));
+  throw new Error('Live web search could not reach a search provider. ' + failures.join(' | '));
 }
 
 async function browseLiveWeb(query: string) {
