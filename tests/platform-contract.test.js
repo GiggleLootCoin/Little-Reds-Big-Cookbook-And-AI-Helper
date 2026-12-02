@@ -61,6 +61,14 @@ test('web-search capability questions are answered directly without searching ge
   assert.ok(platform.includes('const query = getLiveSearchQuery(latestUserMessage)'));
 });
 
+test('natural web-access capability questions do not trigger a bogus search query', () => {
+  assert.ok(platform.includes('const asksAbility ='));
+  assert.ok(platform.includes('function isWebSearchCapabilityQuestion'));
+  assert.ok(platform.includes('if (isWebSearchCapabilityQuestion(latest)) return false'));
+  assert.ok(platform.includes("mode: 'web-search-capability'"));
+  assert.ok(platform.includes('The app retrieves current search results and passes them to me to analyse'));
+});
+
 test('ordinary research wording is recognised by the actual client search matcher', () => {
   const literal = platform.match(/return (\/.+\/i)\.test\(latest\)/)?.[1];
   assert.ok(literal, 'The live-search matcher must exist in the client');
@@ -80,7 +88,7 @@ test('the service worker shipped by Vite uses the same fresh cache version as it
     readFile(new URL('../public/service-worker.js', import.meta.url), 'utf8'),
   ]);
   assert.equal(deployed, source);
-  assert.match(deployed, /little-red-cookbook-v58/);
+  assert.match(deployed, /little-red-cookbook-v59/);
 });
 
 test('Gemini is the primary hosted AI and public free providers are explicit fallbacks', () => {
