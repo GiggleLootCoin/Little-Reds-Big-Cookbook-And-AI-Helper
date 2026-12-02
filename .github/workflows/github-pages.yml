@@ -15,12 +15,25 @@ jobs:
     steps:
       - name: Check out cookbook
         uses: actions/checkout@v4
+      - name: Set up Emscripten for the local voice engine
+        uses: emscripten-core/setup-emsdk@v15
+        with:
+          version: 3.1.56
+      - name: Cache the pinned KittenTTS web SDK build
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/little-red-cookbook-kitten-web-c846fe92858f3447f4912226471f5a63983b3f94
+          key: kitten-web-c846fe92858f3447f4912226471f5a63983b3f94-emsdk-3.1.56-${{ runner.os }}
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Install dependencies
         run: npm install
+      - name: Build the on-device KittenTTS speech engine
+        run: npm run setup:tts
+        env:
+          REQUIRE_KITTEN_TTS: '1'
       - name: Run tests
         run: npm test
       - name: Type-check
