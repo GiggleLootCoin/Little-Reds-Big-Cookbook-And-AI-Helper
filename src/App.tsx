@@ -986,6 +986,27 @@ function App() {
           'Hello! I’m your AI companion inside Little Red’s Big Cookbook. We can talk about anything — everyday life, ideas, questions, research, creativity, or cooking. I can help you work things out, explore possibilities and calculate recipes when you need me.',
       },
     ]; });
+  const [chatSessions, setChatSessions] = useState<any[]>(() => {
+    try {
+      const value = JSON.parse(localStorage.getItem('little-red-cookbook-chat-history-v2') || '[]');
+      return Array.isArray(value) ? value.filter((item: any) => item && typeof item.id === 'string' && Array.isArray(item.messages)) : [];
+    } catch { return []; }
+  });
+  const [activeChatId, setActiveChatId] = useState(() => {
+    try { return localStorage.getItem('little-red-cookbook-active-chat-v2') || 'chat-' + Date.now(); }
+    catch { return 'chat-' + Date.now(); }
+  });
+  const [historySearch, setHistorySearch] = useState('');
+  const [memoryDraft, setMemoryDraft] = useState('');
+  const [memories, setMemories] = useState<string[]>(() => {
+    try {
+      const value = JSON.parse(localStorage.getItem('little-red-cookbook-memories-v1') || '[]');
+      return Array.isArray(value) ? value.filter((item: any) => typeof item === 'string').slice(0,100) : [];
+    } catch { return []; }
+  });
+  const [memoryEnabled, setMemoryEnabled] = useState(() => {
+    try { return localStorage.getItem('little-red-cookbook-memory-enabled-v1') !== 'false'; } catch { return true; }
+  });
   const handsFreeRef = useRef(false);
   const askLockRef = useRef(false);
   useEffect(() => {
@@ -998,6 +1019,31 @@ function App() {
   }, []);
   useEffect(() => { try { localStorage.setItem('little-red-cookbook-saved-v1', JSON.stringify(saved)); } catch {} }, [saved]);
   useEffect(() => { try { localStorage.setItem('little-red-cookbook-chat-v1', JSON.stringify(chat.slice(-100))); } catch {} }, [chat]);
+  useEffect(() => {
+    try { localStorage.setItem('little-red-cookbook-memories-v1', JSON.stringify(memories)); } catch {}
+  }, [memories]);
+  useEffect(() => {
+    try {
+      localStorage.setItem('little-red-cookbook-memory-enabled-v1', String(memoryEnabled));
+      localStorage.setItem('little-red-cookbook-active-chat-v2', activeChatId);
+    } catch {}
+  }, [memoryEnabled, activeChatId]);
+  useEffect(() => {
+    if (!activeChatId || !chat.length) return;
+    setChatSessions(current => {
+      const firstUser = chat.find((message: any) => message.role === 'user');
+      const title = firstUser?.content?.replace(/^📷 Photo shared: /, '').trim().slice(0,72) || 'New conversation';
+      const existing = current.find((item: any) => item.id === activeChatId);
+      const session = { id: activeChatId, title: existing?.title && existing.title !== 'New conversation' ? existing.title : title, createdAt: existing?.createdAt || Date.now(), updatedAt: Date.now(), messages: chat.slice(-300) };
+      return [session, ...current.filter((item: any) => item.id !== activeChatId)].slice(0,100);
+    });
+  }, [chat, activeChatId]);
+  useEffect(() => {
+    try { localStorage.setItem('little-red-cookbook-chat-history-v2', JSON.stringify(chatSessions)); } catch {
+      // Browser storage is finite; retain the newest conversations if space is tight.
+      try { localStorage.setItem('little-red-cookbook-chat-history-v2', JSON.stringify(chatSessions.slice(0,20))); } catch {}
+    }
+  }, [chatSessions]);
   useEffect(() => {
     if (!('speechSynthesis' in window)) return;
     const loadVoices = () => setAvailableVoices(window.speechSynthesis.getVoices());
@@ -1034,6 +1080,41 @@ function App() {
     [region, query]
   );
   const matches = useMemo(() => findIngredientMatches(data, ingredients), [ingredients]);
+  function startNewChat() {
+    const id = 'chat-' + Date.now() + '-' + Math.random().toString(36).slice(2,7);
+    setActiveChatId(id);
+    setChat([{ role: 'assistant', content: 'A fresh conversation, with your saved memories available when memory is switched on. What would you like to talk about?' }]);
+    setInput('');
+    setPage('assistant');
+  }
+  function openSavedChat(session: any) {
+    setActiveChatId(session.id);
+    setChat(Array.isArray(session.messages) ? session.messages : []);
+    setInput('');
+    setPage('assistant');
+  }
+  function deleteSavedChat(id: string) {
+    if (!window.confirm('Delete this saved conversation from this device?')) return;
+    setChatSessions(current => current.filter((item: any) => item.id !== id));
+    if (id === activeChatId) startNewChat();
+  }
+  function renameSavedChat(session: any) {
+    const title = window.prompt('Rename this conversation', session.title || 'Conversation');
+    if (title?.trim()) setChatSessions(current => current.map((item: any) => item.id === session.id ? { ...item, title: title.trim().slice(0,72) } : item));
+  }
+  function saveMemory() {
+    const value = memoryDraft.trim();
+    if (!value) return;
+    if (memories.some(item => item.toLowerCase() === value.toLowerCase())) {
+      setMemoryDraft('');
+      return;
+    }
+    setMemories(current => [value, ...current].slice(0,100));
+    setMemoryDraft('');
+  }
+  function removeMemory(value: string) {
+    setMemories(current => current.filter(item => item !== value));
+  }
   async function ask(text = input) {
     if (!text.trim() || askLockRef.current) return;
     askLockRef.current = true;
@@ -1065,7 +1146,10 @@ function App() {
         speakReply(imageReply);
         return;
       }
-      const r = await api.post('/api/ask', { messages: msgs.slice(-24), language });
+      const memoryContext = memoryEnabled && memories.length
+        ? [{ role: 'system', content: 'USER-APPROVED SAVED MEMORIES. Use these details only when relevant. Do not claim to remember anything beyond this list and the current conversation. The user can review or delete these memories in the Memory panel.\\n' + memories.map(item => '• ' + item).join('\\n') }]
+        : [];
+      const r = await api.post('/api/ask', { messages: [...memoryContext, ...msgs.slice(-24)], language });
       const answer =
         r.data?.answer ||
         'I could not get a response just now. Please try again.';
@@ -1653,6 +1737,34 @@ function App() {
               </div>
               <h3>Red’s AI Companion</h3>
               <p>Everyday intelligence · kitchen know-how</p>
+              <section className="memory-history-panel" style={{margin:'18px 0',padding:14,border:'1px solid #59383c',borderRadius:12,background:'#111114'}}>
+                <h4 style={{marginTop:0}}>CHAT HISTORY</h4>
+                <button type="button" className="voice-toggle-action" onClick={startNewChat}><Plus size={15}/> START A NEW CHAT</button>
+                <input aria-label="Search saved chats" value={historySearch} onChange={e=>setHistorySearch(e.target.value)} placeholder="Search saved conversations…" style={{width:'100%',margin:'10px 0',padding:10,borderRadius:8,background:'#090a0c',color:'#fff',border:'1px solid #493337'}}/>
+                <div style={{display:'grid',gap:7,maxHeight:260,overflowY:'auto'}}>
+                  {chatSessions.filter((item:any)=>(item.title+' '+item.messages.map((m:any)=>m.content||'').join(' ')).toLowerCase().includes(historySearch.toLowerCase())).map((session:any)=>(
+                    <div key={session.id} style={{padding:9,border:'1px solid #382c30',borderRadius:8,background:session.id===activeChatId?'#28171b':'#171619'}}>
+                      <button type="button" onClick={()=>openSavedChat(session)} style={{display:'block;width:'100%',textAlign:'left',background:'transparent',border:0,color:'#fff',fontWeight:700,padding:0}}>{session.title || 'Conversation'}</button>
+                      <small style={{display:'block',marginTop:5,color:'#bbaaa2'}}>{new Date(session.updatedAt || session.createdAt).toLocaleString()} · {session.messages.length} messages</small>
+                      <div style={{display:'flex',gap:12,marginTop:7}}>
+                        <button type="button" onClick={()=>renameSavedChat(session)} style={{background:'transparent',border:0,color:'#ffad98',fontSize:10}}>RENAME</button>
+                        <button type="button" onClick={()=>deleteSavedChat(session.id)} style={{background:'transparent',border:0,color:'#ffad98',fontSize:10}}>DELETE</button>
+                      </div>
+                    </div>
+                  ))}
+                  {!chatSessions.length && <small style={{color:'#bbaaa2'}}>Your conversations will appear here as you chat.</small>}
+                </div>
+                <h4 style={{marginTop:20}}>SAVED MEMORY</h4>
+                <p style={{fontSize:11,lineHeight:1.6,color:'#c6b9b0'}}>Save useful details you want Red’s companion to use in future chats. Nothing is added automatically.</p>
+                <label style={{display:'flex',alignItems:'center',gap:8,fontSize:11,color:'#f4d8ce'}}><input type="checkbox" checked={memoryEnabled} onChange={e=>setMemoryEnabled(e.target.checked)}/> USE SAVED MEMORIES IN NEW QUESTIONS</label>
+                <textarea value={memoryDraft} onChange={e=>setMemoryDraft(e.target.value)} rows={2} maxLength={500} placeholder="Add a detail to remember…" style={{width:'100%',marginTop:10,padding:10,borderRadius:8,background:'#090a0c',color:'#fff',border:'1px solid #493337',font:'inherit'}}/>
+                <button type="button" className="voice-toggle-action" onClick={saveMemory} disabled={!memoryDraft.trim()}>SAVE MEMORY</button>
+                <div style={{display:'grid',gap:7,marginTop:10}}>
+                  {memories.map((memory:string,index:number)=><div key={index} style={{display:'flex',gap:8,alignItems:'start',padding:'8px',borderRadius:7,background:'#1b171a'}}><span style={{flex:1,fontSize:11,lineHeight:1.5,color:'#eee0d8'}}>{memory}</span><button type="button" onClick={()=>removeMemory(memory)} aria-label="Delete saved memory" style={{border:0,background:'transparent',color:'#ff9b87'}}><X size={14}/></button></div>)}
+                  {!memories.length && <small style={{color:'#bbaaa2'}}>No saved memories yet.</small>}
+                </div>
+                <small style={{display:'block',marginTop:10,color:'#a99790',lineHeight:1.5}}>Chats and memories are stored in this browser on this device. They do not automatically sync to other devices. Browser data clearing can erase them. Export important chats with DOWNLOAD CHAT.</small>
+              </section>
               <h4>Things I can help with</h4>
               {[
                 'Find dishes from the ingredients you already have',
@@ -1703,7 +1815,10 @@ function App() {
             <section className="chat">
               <div className="chathead">
                 <div><b>● Red’s AI Companion</b><span>Ask in your own words</span></div>
-                <button className="chat-download" onClick={downloadConversation}><FileDown size={15}/> DOWNLOAD CHAT</button>
+                <div style={{display:'flex',gap:8,flexWrap:'wrap',justifyContent:'flex-end'}}>
+                  <button className="chat-download" type="button" onClick={startNewChat}><Plus size={15}/> NEW CHAT</button>
+                  <button className="chat-download" type="button" onClick={downloadConversation}><FileDown size={15}/> DOWNLOAD CHAT</button>
+                </div>
               </div>
               <div className="messages" aria-live="polite">
                 {chat.map((m, index) => (
