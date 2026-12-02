@@ -76,6 +76,27 @@ async function withProviderTimeout<T>(
 const SUPABASE_URL = 'https://pikjqncyiunmheyfgmll.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_f-dgKx9zNF-GRg1kTsnnnA_34W8_4G5';
 
+let supabaseGeminiConfigured: boolean | null = null;
+async function isSupabaseGeminiConfigured(signal: AbortSignal) {
+  if (supabaseGeminiConfigured !== null) return supabaseGeminiConfigured;
+  try {
+    const response = await fetch(SUPABASE_URL + '/functions/v1/cookbook-ai', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: SUPABASE_ANON_KEY },
+      body: JSON.stringify({ route: '/api/health' }),
+      signal,
+    });
+    const result = await response.json().catch(() => ({}));
+    if (response.ok && typeof result?.aiConfigured === 'boolean') {
+      supabaseGeminiConfigured = result.aiConfigured;
+      return supabaseGeminiConfigured;
+    }
+  } catch {
+    // If the health check itself is unreachable, still try Gemini once before falling back.
+  }
+  return true;
+}
+
 const LANGUAGE_NAMES: Record<string, string> = {
   'en-GB': 'English (UK)',
   'en-US': 'English (US)',
@@ -170,12 +191,20 @@ async function askHostedAI(messages: Array<{ role: string; content: string }>, l
         { role: 'system', content: 'LIVE WEB SEARCH RESULTS RETRIEVED JUST NOW. Answer using these results, distinguish facts from uncertainty, do not invent details, cite exact URLs and titles, and say if the results do not answer the question.\n\n' + research },
       ];
     }
-    const providers: Array<[string, () => Promise<{ answer: string; sources: Array<{ title: string; url: string }> }>]> = [
-      ['Supabase Gemini', async () => withProviderTimeout(
+    const providers: Array<[string, () => Promise<{ answer: string; sources: Array<{ title: string; url: string }> }>]> = [];
+    const geminiReady = await withProviderTimeout(
+      signal => isSupabaseGeminiConfigured(signal),
+      controller.signal,
+      3500,
+    ).catch(() => true);
+    if (geminiReady) {
+      providers.push(['Supabase Gemini', async () => withProviderTimeout(
         signal => askSupabaseGemini(workingMessages, language, signal, false),
         controller.signal,
         18000,
-      )],
+      )]);
+    }
+    providers.push(
       ['Kilo free model router', async () => ({
         answer: await withProviderTimeout(signal => askKiloAI(workingMessages, signal), controller.signal, 20000),
         sources: [],
@@ -184,7 +213,7 @@ async function askHostedAI(messages: Array<{ role: string; content: string }>, l
         answer: await withProviderTimeout(signal => askVexaAI(workingMessages, signal), controller.signal, 20000),
         sources: [],
       })],
-    ];
+    );
     for (const [name, run] of providers) {
       try {
         const result = await run();
