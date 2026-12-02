@@ -181,3 +181,12 @@ test('new page and card animations respect reduced-motion preferences', async ()
   assert.ok(css.includes('@media(prefers-reduced-motion:reduce)'));
   assert.ok(css.includes('.recipe-box-page .card'));
 });
+
+
+test('feedback page provides the creator-approved cookbook support email and purpose-specific mail links', async () => {
+  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  assert.ok(app.includes('littleredsbigcookbook@gmail.com'));
+  assert.ok(app.includes('REPORT A COOKBOOK ISSUE'));
+  assert.ok(app.includes('SEND A SUGGESTION'));
+  assert.ok(app.includes('The creator will only respond to messages about this project.'));
+});
