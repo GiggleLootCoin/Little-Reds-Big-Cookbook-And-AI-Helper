@@ -1431,7 +1431,7 @@ function App() {
           <section className="creator-music" aria-labelledby="creator-music-title">
             <div className="creator-music-copy">
               <small>05 / FROM THE CREATOR</small>
-              <p className="creator-eyebrow">SUPPORT THY DEV</p>
+              <p className="creator-eyebrow">SUPPORT THE DEV</p>
               <h2 id="creator-music-title">A little love keeps independent creativity cooking.</h2>
               <p>If this cookbook brings something useful to your kitchen, please consider supporting the independent creator behind it. Visit LittleRedBigSmile on YouTube for her music, videos and other creative work. Every view, listen, like, comment, share and subscription is genuinely appreciated.</p>
               <div className="creator-music-links">
@@ -1772,7 +1772,7 @@ function App() {
         <b>LITTLE RED’S BIG COOKBOOK WITH BUILT IN AI HELPER</b>
         <span>By LittleRedBigSmile</span>
         <span>Good food. Big flavours. Creative ideas. Your kitchen, your way.</span>
-        <a href="https://youtube.com/@little-red-big-smile?si=U1pBT09zB91GBrW3" target="_blank" rel="noopener noreferrer">SUPPORT THY DEV · YOUTUBE ↗</a>
+        <a href="https://youtube.com/@little-red-big-smile?si=U1pBT09zB91GBrW3" target="_blank" rel="noopener noreferrer">SUPPORT THE DEV · YOUTUBE ↗</a>
         <a href="https://youtube.com/playlist?list=PLJjpSU2JUfak&si=8svXKNDe92XFA7__" target="_blank" rel="noopener noreferrer">LISTEN TO THE MUSIC ↗</a>
       </footer>
     </div>
