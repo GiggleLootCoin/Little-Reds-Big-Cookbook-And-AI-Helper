@@ -105,9 +105,23 @@ jobs:
           });
           const data = await response.json().catch(() => ({}));
           const answer = data?.choices?.[0]?.message?.content;
-          if (!response.ok || typeof answer !== 'string' || !answer.trim()) {
-            console.warn('Free multimodal photo analysis is not verified:', data?.error?.message || 'No image-aware reply returned.');
-          } else {
+          if (response.ok && typeof answer === 'string' && answer.trim()) {
             console.log('Free multimodal photo analysis returned a real image-aware reply:', answer.trim().slice(0, 180));
+          } else {
+            console.warn('Kilo vision unavailable:', data?.error?.message || 'No image-aware reply returned.');
+            const vexa = await fetch('https://vexa-ai.pages.dev/chat', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream' },
+              body: JSON.stringify({ model: 'vexa', messages: [{ role: 'user', content: [
+                { type: 'text', text: 'Describe the visible subject of this test image in one short sentence.' },
+                { type: 'image_url', image_url: { url: imageData } }
+              ] }] })
+            });
+            const raw = await vexa.text();
+            const vexaAnswer = raw.split(/\\r?\\n/).filter(line => line.startsWith('data:') && !line.includes('[DONE]')).map(line => {
+              try { return JSON.parse(line.slice(5).trim())?.choices?.[0]?.delta?.content || ''; } catch { return ''; }
+            }).join('').trim();
+            if (vexa.ok && vexaAnswer) console.log('Vexa free vision returned a real image-aware reply:', vexaAnswer.slice(0, 180));
+            else console.warn('No free multimodal photo-analysis provider passed.');
           }
           NODE
