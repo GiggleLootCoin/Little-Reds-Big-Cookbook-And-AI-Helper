@@ -130,7 +130,7 @@ async function askSupabaseSearch(query: string, signal: AbortSignal) {
 
 function requiresLiveWebSearch(messages: Array<{ role: string; content: string }>) {
   const latest = [...messages].reverse().find(message => message.role === 'user')?.content || '';
-  return /\b(search (?:the )?(?:live )?web|search online|look (?:this|that|it) up|find sources|give (?:me )?sources|cite sources|check (?:the )?(?:latest|current)|latest|today|right now|currently|this week|recent news|breaking news|current price|weather|opening hours|live availability)\b/i.test(latest);
+  return /\b(search|google|web search|search online|look up|find online|find sources|give (?:me )?sources|cite sources|check (?:the )?(?:latest|current)|latest|today|right now|currently|this week|recent news|breaking news|current price|weather|opening hours|live availability)\b/i.test(latest);
 }
 
 async function askHostedAI(messages: Array<{ role: string; content: string }>, language: string) {
