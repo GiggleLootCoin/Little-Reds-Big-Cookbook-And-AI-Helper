@@ -976,6 +976,7 @@ function App() {
     [recipeDraftNotes, setRecipeDraftNotes] = useState(''),
     [recipeDraftCollection, setRecipeDraftCollection] = useState('My favourites'),
     [editingRecipeId, setEditingRecipeId] = useState(''),
+    [recipeCollectionFilter, setRecipeCollectionFilter] = useState('All'),
     [input, setInput] = useState(''),
     [dockInput, setDockInput] = useState(''),
     [busy, setBusy] = useState(false),
@@ -1774,7 +1775,8 @@ function App() {
             </form>
           </section>
           <section className="recipe-box-section"><div className="recipe-box-section-heading"><div><small>YOUR OWN CREATIONS</small><h2>Recipes from your kitchen</h2></div><span>{myRecipes.length} saved</span></div>
-            {myRecipes.length ? <div className="grid">{myRecipes.map(card)}</div> : <p className="muted">Your own recipes will appear here when you add one above.</p>}
+            {myRecipes.length > 0 && <label className="recipe-collection-filter">SHOW COLLECTION <select value={recipeCollectionFilter} onChange={e=>setRecipeCollectionFilter(e.target.value)}><option value="All">All my recipes</option>{Array.from(new Set(myRecipes.map(item => item.collection || 'My favourites'))).map((name:any)=><option key={name} value={name}>{name}</option>)}</select></label>}
+            {myRecipes.length ? <div className="grid">{myRecipes.filter(item => recipeCollectionFilter === 'All' || (item.collection || 'My favourites') === recipeCollectionFilter).map(card)}</div> : <p className="muted">Your own recipes will appear here when you add one above.</p>}
           </section>
           <section className="recipe-box-section"><div className="recipe-box-section-heading"><div><small>BOOKMARKED FROM THE COOKBOOK</small><h2>Recipes you want to keep</h2></div><span>{saved.length} saved</span></div>
             <div className="grid">{data.filter(r => saved.includes(r.id)).map(card)}</div>
