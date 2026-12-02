@@ -1423,6 +1423,7 @@ function App() {
       recognitionRef.current?.stop?.();
       recognitionRef.current = null;
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      void kittenTtsRef.current?.stopSpeaking();
       setVoiceSpeaking(false);
       setListening(false);
     } else {
@@ -1917,10 +1918,10 @@ function App() {
             <h1>Let’s have a proper <em>conversation.</em></h1>
             <p>Talk naturally about cooking, ideas, everyday questions, learning and creative projects. Start hands-free, listen to spoken replies, and keep the conversation going without typing each turn.</p>
             <div className={'live-voice-status ' + (handsFree ? (listening ? 'is-listening' : voiceSpeaking || busy ? 'is-speaking' : 'is-active') : '')}><i/>{!handsFree ? 'VOICE SESSION OFF' : listening ? 'LISTENING — SPEAK WHEN READY' : voiceSpeaking ? 'RED IS SPEAKING' : busy ? 'THINKING' : 'VOICE SESSION ACTIVE'}</div>
-            <div className="live-voice-actions"><button type="button" className="live-voice-start" onClick={() => toggleHandsFree(!handsFree)}>{handsFree ? 'END VOICE SESSION' : 'START HANDS-FREE CHAT'}</button><button type="button" className="live-voice-secondary" onClick={() => { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); setVoiceSpeaking(false); if (handsFreeRef.current && !listening) window.setTimeout(() => mic(), 250); }}>STOP SPEAKING</button></div>
+            <div className="live-voice-actions"><button type="button" className="live-voice-start" onClick={() => toggleHandsFree(!handsFree)}>{handsFree ? 'END VOICE SESSION' : 'START HANDS-FREE CHAT'}</button><button type="button" className="live-voice-secondary" onClick={() => { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); void kittenTtsRef.current?.stopSpeaking(); setVoiceSpeaking(false); if (handsFreeRef.current && !listening) window.setTimeout(() => mic(), 250); }}>STOP SPEAKING</button></div>
             <small className="live-voice-hint">Keep this screen open. The first start may ask for microphone permission. You can stop the session at any time.</small>
           </div>
-          <section className="live-voice-settings"><div><small>MAKE IT SOUND RIGHT</small><h2>Your voice & language</h2><p>Choose the language for your replies and microphone recognition, then select a voice available on this phone.</p></div>
+          <section className="live-voice-settings"><div><small>MAKE IT SOUND RIGHT</small><h2>Your voice & language</h2><p>Choose a speech engine, language and voice. KittenTTS adds private on-device English voices; device voices cover additional languages.</p></div>
             <div className="live-voice-fields">
               <label htmlFor="live-engine">Speech engine<select id="live-engine" value={speechEngine} onChange={e => { const next = e.target.value as 'device' | 'kitten'; setSpeechEngine(next); try { localStorage.setItem('little-red-cookbook-speech-engine-v1', next); } catch {} }}><option value="device">Device voices · multilingual</option><option value="kitten">KittenTTS · local neural voices</option></select></label>
               <label htmlFor="live-language">Conversation language<select id="live-language" value={language} onChange={e => { setLanguage(e.target.value); setSelectedVoice(''); try { localStorage.setItem('little-red-cookbook-voice-v1',''); } catch {} }}><option value="en-GB">English · United Kingdom</option><option value="en-US">English · United States</option><option value="es-ES">Spanish</option><option value="fr-FR">French</option><option value="de-DE">German</option><option value="it-IT">Italian</option><option value="pt-BR">Portuguese · Brazil</option><option value="nl-NL">Dutch</option><option value="pl-PL">Polish</option><option value="ar-SA">Arabic</option><option value="hi-IN">Hindi</option><option value="zh-CN">Chinese · Mandarin</option><option value="ja-JP">Japanese</option><option value="ko-KR">Korean</option><option value="ru-RU">Russian</option><option value="tr-TR">Turkish</option><option value="sv-SE">Swedish</option><option value="el-GR">Greek</option></select></label>
@@ -1984,7 +1985,7 @@ function App() {
                 'Keep saved recipes and chat history privately on this device',
                 'Ask naturally for recipes, calculations, image ideas and everyday help—no separate AI installation is required',
                 'Speak hands-free and read answers aloud',
-                'Choose from the voices available on your device',
+                'Choose from KittenTTS neural voices or voices available on your device',
                 'Chat in English and a growing range of other languages',
                 'Use browser speech input and spoken replies where your phone supports them',
                 'Keep saved recipes and chat history on this device',
