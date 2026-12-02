@@ -65,7 +65,7 @@ jobs:
               });
               if (!response.ok) throw new Error('Vexa HTTP ' + response.status);
               const raw = await response.text();
-              const answer = raw.split(/\\r?\\n/).filter(line => line.startsWith('data:') && !line.includes('[DONE]')).map(line => {
+              const answer = raw.split(/\r?\n/).filter(line => line.startsWith('data:') && !line.includes('[DONE]')).map(line => {
                 try { return JSON.parse(line.slice(5).trim())?.choices?.[0]?.delta?.content || ''; } catch { return ''; }
               }).join('').trim();
               if (!answer) throw new Error('Vexa returned no answer');
