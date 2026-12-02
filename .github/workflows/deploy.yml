@@ -38,5 +38,5 @@ jobs:
             console.error('Live search smoke test failed:', data);
             process.exit(1);
           }
-          console.log('Live web search returned', data.results.length, 'real results from', data.provider);
+          console.log('Live web search v12 returned', data.results.length, 'real results from', data.provider);
           NODE
