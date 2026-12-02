@@ -158,11 +158,16 @@ jobs:
             })
           });
           const data = await response.json().catch(() => ({}));
-          const answer = data?.choices?.[0]?.message?.content;
-          if (response.ok && typeof answer === 'string' && answer.trim()) {
+          const rawAnswer = data?.choices?.[0]?.message?.content;
+          const answer = typeof rawAnswer === 'string'
+            ? rawAnswer
+            : Array.isArray(rawAnswer)
+              ? rawAnswer.map(part => typeof part?.text === 'string' ? part.text : '').join('')
+              : String(data?.answer || data?.output_text || '');
+          if (response.ok && answer.trim()) {
             console.log('Free multimodal photo analysis returned a real image-aware reply:', answer.trim().slice(0, 180));
           } else {
-            console.warn('Kilo vision unavailable:', data?.error?.message || 'No image-aware reply returned.');
+            console.warn('Kilo vision unavailable:', data?.error?.message || JSON.stringify(data).slice(0, 700) || 'No image-aware reply returned.');
             const vexa = await fetch('https://vexa-ai.pages.dev/chat', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream' },
