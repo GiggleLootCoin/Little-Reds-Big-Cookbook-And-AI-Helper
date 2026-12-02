@@ -73,11 +73,35 @@ async function withProviderTimeout<T>(
   }
 }
 
+const SUPABASE_URL = 'https://pikjqncyiunmheyfgmll.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_f-dgKx9zNF-GRg1kTsnnnA_34W8_4G5';
+
+async function askSupabaseGemini(messages: Array<{ role: string; content: string }>, signal: AbortSignal) {
+  const response = await fetch(SUPABASE_URL + '/functions/v1/cookbook-ai', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      apikey: SUPABASE_ANON_KEY,
+    },
+    body: JSON.stringify({
+      route: '/api/ask',
+      payload: { messages, webSearch: true, language: 'English (UK)' },
+    }),
+    signal,
+  });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok || typeof result?.answer !== 'string' || !result.answer.trim()) {
+    throw new Error(result?.error || 'Supabase AI returned HTTP ' + response.status + '.');
+  }
+  return result.answer.trim();
+}
+
 async function askHostedAI(messages: Array<{ role: string; content: string }>) {
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), 65000);
   const failures: string[] = [];
   const providers: Array<[string, () => Promise<string>]> = [
+    ['Little Red Cookbook Gemini + Google Search', () => withProviderTimeout(signal => askSupabaseGemini(messages, signal), controller.signal, 30000)],
     ['Kilo free model router', () => withProviderTimeout(signal => askKiloAI(messages, signal), controller.signal, 20000)],
     ['Vexa AI', () => withProviderTimeout(signal => askVexaAI(messages, signal), controller.signal, 20000)],
   ];
