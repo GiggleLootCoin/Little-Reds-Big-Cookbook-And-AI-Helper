@@ -1778,7 +1778,7 @@ function App() {
                 <Sparkles />
               </div>
               <h3>Red’s AI Companion</h3>
-              <p>Everyday help · live web search · kitchen know-how</p>
+              <p>Everyday help · live web search · kitchen know-how</p><p style={{fontSize:11,lineHeight:1.55,color:'#c6b9b0',marginTop:6}}>Your chat history and saved memories stay in this browser on this device. Messages you send are processed by the active AI provider; if private Gemini is unavailable, a free community provider may process them under its own terms. Please do not share passwords or confidential information.</p>
               <section className="memory-history-panel" style={{margin:'18px 0',padding:14,border:'1px solid #59383c',borderRadius:12,background:'#111114'}}>
                 <h4 style={{marginTop:0}}>CHAT HISTORY</h4>
                 <button type="button" className="voice-toggle-action" onClick={startNewChat}><Plus size={15}/> START A NEW CHAT</button>
