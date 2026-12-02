@@ -293,7 +293,7 @@ export const api = {
       const timer = window.setTimeout(() => controller.abort(), 90000);
       try {
         const result = await askSupabaseImage(imageBase64, mimeType, question, controller.signal);
-        return { data: { answer: result.answer, mode: 'supabase-gemini-vision', sources: result.sources || [] } };
+        return { data: { answer: result.answer, mode: result.mode || result.provider || 'supabase-photo-analysis', sources: result.sources || [] } };
       } finally {
         window.clearTimeout(timer);
       }
