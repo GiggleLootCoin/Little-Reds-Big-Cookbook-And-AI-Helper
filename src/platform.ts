@@ -93,7 +93,7 @@ async function askSupabaseImage(image: string, mimeType: string, question: strin
   return result;
 }
 
-async function askSupabaseGemini(messages: Array<{ role: string; content: string }>, signal: AbortSignal) {
+async function askSupabaseGemini(messages: Array<{ role: string; content: string }>, language: string, signal: AbortSignal) {
   const response = await fetch(SUPABASE_URL + '/functions/v1/cookbook-ai', {
     method: 'POST',
     headers: {
@@ -102,7 +102,7 @@ async function askSupabaseGemini(messages: Array<{ role: string; content: string
     },
     body: JSON.stringify({
       route: '/api/ask',
-      payload: { messages, webSearch: true, language: 'English (UK)' },
+      payload: { messages, webSearch: true, language },
     }),
     signal,
   });
@@ -110,17 +110,17 @@ async function askSupabaseGemini(messages: Array<{ role: string; content: string
   if (!response.ok || typeof result?.answer !== 'string' || !result.answer.trim()) {
     throw new Error(result?.error || 'Supabase AI returned HTTP ' + response.status + '.');
   }
-  return result.answer.trim();
+  return { answer: result.answer.trim(), sources: Array.isArray(result.sources) ? result.sources : [] };
 }
 
-async function askHostedAI(messages: Array<{ role: string; content: string }>) {
+async function askHostedAI(messages: Array<{ role: string; content: string }>, language: string) {
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), 65000);
   const failures: string[] = [];
-  const providers: Array<[string, () => Promise<string>]> = [
-    ['Little Red Cookbook Gemini + Google Search', () => withProviderTimeout(signal => askSupabaseGemini(messages, signal), controller.signal, 30000)],
-    ['Kilo free model router', () => withProviderTimeout(signal => askKiloAI(messages, signal), controller.signal, 20000)],
-    ['Vexa AI', () => withProviderTimeout(signal => askVexaAI(messages, signal), controller.signal, 20000)],
+  const providers: Array<[string, () => Promise<{ answer: string; sources: any[]; mode: string }>]> = [
+    ['Little Red Cookbook Gemini + Google Search', async () => { const result = await withProviderTimeout(signal => askSupabaseGemini(messages, language, signal), controller.signal, 35000); return { ...result, mode: 'supabase-gemini' }; }],
+    ['Kilo free model router', async () => ({ answer: await withProviderTimeout(signal => askKiloAI(messages, signal), controller.signal, 20000), sources: [], mode: 'kilo-free' })],
+    ['Vexa AI', async () => ({ answer: await withProviderTimeout(signal => askVexaAI(messages, signal), controller.signal, 20000), sources: [], mode: 'vexa' })],
   ];
   try {
     for (const [name, run] of providers) {
@@ -143,7 +143,7 @@ async function askHostedAI(messages: Array<{ role: string; content: string }>) {
         let result: any;
         try { result = JSON.parse(raw); } catch { result = { text: raw }; }
         const answer = result?.choices?.[0]?.message?.content || result?.choices?.[0]?.text || result?.answer || result?.text || (typeof result === 'string' ? result : '');
-        if (typeof answer === 'string' && answer.trim()) return answer.trim();
+        if (typeof answer === 'string' && answer.trim()) return { answer: answer.trim(), sources: [], mode: 'pollinations' };
         throw new Error('Pollinations returned an empty or unrecognised reply.');
       }, controller.signal, 22000);
     } catch (error: any) {
@@ -175,13 +175,14 @@ export const api = {
       const workingMessages = messages.filter((m: any) => m && m.role !== 'system').slice(-24);
       const requestMessages = [{ role: 'system', content: system }, ...workingMessages];
       try {
-        const answer = await askHostedAI(requestMessages);
-        return { data: { answer, mode: 'hosted-ai', sources: [] } };
-      } catch {
+        const result = await askHostedAI(requestMessages, language);
+        return { data: { answer: result.answer, mode: result.mode, sources: result.sources } };
+      } catch (error: any) {
         const offlineAnswer = answerOffline(workingMessages);
+        const reason = String(error?.message || 'The online AI services could not be reached.').slice(0, 220);
         return {
           data: {
-            answer: offlineAnswer,
+            answer: offlineAnswer + '\\n\\n— Offline kitchen helper — Online AI is currently unavailable, so this is a limited local cooking-help response, not a full general-AI answer. ' + reason,
             mode: 'offline-helper',
             sources: [],
           },
