@@ -190,3 +190,17 @@ test('feedback page provides the creator-approved cookbook support email and pur
   assert.ok(app.includes('SEND A SUGGESTION'));
   assert.ok(app.includes('The creator will only respond to messages about this project.'));
 });
+
+
+test('AI companion has a consistent private behavioural brief for strong reasoning, EQ, continuity and honesty', async () => {
+  const platform = await readFile(new URL('../src/platform.ts', import.meta.url), 'utf8');
+  assert.ok(platform.includes('CORE CHARACTER'));
+  assert.ok(platform.includes('INTELLIGENCE AND JUDGEMENT'));
+  assert.ok(platform.includes('Show emotional intelligence'));
+  assert.ok(platform.includes('Think through multi-step tasks'));
+  assert.ok(platform.includes('Maintain continuity across turns'));
+  assert.ok(platform.includes('Never claim to be human'));
+  assert.ok(platform.includes('Never fabricate facts, sources, quotes'));
+  assert.ok(platform.includes('LIVE WEB RESEARCH'));
+  assert.ok(platform.includes("'ko-KR': 'Korean'"));
+});
