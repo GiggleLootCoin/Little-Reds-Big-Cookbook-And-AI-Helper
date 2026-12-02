@@ -12,9 +12,9 @@ Product title: **Little Red’s Big Cookbook With Built In AI Helper**
 
 ## Required experience
 1. Ingredient-first discovery: visitors enter ingredients and see practical dishes they can make. Never turn this into a rigid day-by-day meal plan.
-2. Detailed recipes: metric quantities, adjustable servings, prep/cook times, clear numbered methods, substitutions and budget alternatives.
+2. Detailed recipes: metric quantities, adjustable servings, prep/cook times and clear numbered methods.
 3. General AI companion: cooking help, calculations, directions, everyday questions and transparent live web research with source URLs.
-4. Multilingual interaction: automatic language detection and a broad language selector. AI replies and speech locale follow the selected/detected language. Continue expanding interface translations beyond English and Spanish.
+4. Language selection: preserve the existing language choices from the original app; the selected language controls AI replies and spoken output.
 5. Voice: speech input, hands-free mode where supported, spoken replies and a selector for voices actually available on the device. Never claim a voice is available if the browser does not expose it.
 6. Photo understanding and image generation: use genuinely available community services; clearly report queue/provider failures instead of showing fake success.
 7. Local persistence: saved recipes, chat history and gallery remain available on the same browser/device; explain that they do not automatically sync.
