@@ -15,8 +15,8 @@ A responsive, installable ingredient-led cookbook with Red’s AI companion.
 - Ask questions about photos from the phone camera or gallery, including ingredient identification and label reading.
 - Save cookbook favourites and create a personal Recipe Box with your own recipes, ingredients, methods, notes and named collections; edit or delete personal entries and export a JSON backup to the device.
 - Keep chat history locally in the browser.
-- Read the About & Privacy page for current data-flow disclosures and the Feedback page for the creator's YouTube contact route.
-- Read replies aloud, use hands-free browser speech input, choose from the original reply-language options and select voices actually exposed by the device.
+- Read the About & Privacy page for current data-flow disclosures and the Feedback page for the creator's YouTube contact route. The About page explains the optional local KittenTTS download, the eight English neural voices and the multilingual device-voice fallback.
+- Read replies aloud with a selectable local KittenTTS neural voice engine (eight English voices) or the device's multilingual speech voices; use hands-free browser speech input and adjust the Kitten speaking speed.
 - Install as a Progressive Web App on supported Android browsers; the cookbook shell and previously loaded assets are cached for offline access.
 - Keep cookbook favourites, personal recipes, saved items and chat history in the browser on that device; they do not automatically sync between devices.
 
@@ -29,7 +29,7 @@ Photo understanding sends the resized image and question to the private Supabase
 Cookbook favourites, personal Recipe Box entries, chat history and generated gallery copies are stored locally in the user's browser. When hosted AI is used, up to the latest 24 chat messages are sent to the AI provider so it can answer with conversation context. Image-generation prompts are sent to the image provider. When you choose photo analysis, the resized photo and question are sent to the existing Supabase Edge Function for Gemini image processing, with the free NVIDIA Nemotron vision service as a fallback when Gemini is unavailable. The NVIDIA free trial endpoint may log requests and use them to improve its services, so do not upload private or confidential photos. Chat messages are sent to the configured AI provider. For live web search, the query is sent to public search providers to retrieve current results and source URLs. Image prompts are sent to the selected community image provider. The private Gemini API key remains stored as a Supabase Edge Function secret, not in this repository or the browser app.
 
 ## Device notes
-Browser speech input and voices vary by Android browser and device.
+KittenTTS Web is built from a pinned upstream source revision for the production release. The first Kitten voice use downloads the Nano int8 model (about 25 MB, plus phonemizer support assets) from Hugging Face and caches it in the browser. After download, Kitten speech synthesis runs on-device; KittenTTS analytics are explicitly disabled. KittenTTS Nano 0.8 provides eight English voices (Bella, Luna, Rosie, Kiki, Jasper, Bruno, Hugo and Leo). It is a developer-preview browser SDK, so performance and playback vary by browser and phone. The existing device speech engine remains available for other languages and as a fallback. Speech recognition still depends on browser and Android support.
 
 Do not rely on AI for allergy, medical, legal or critical food-safety decisions. Check important information against authoritative sources.
 
