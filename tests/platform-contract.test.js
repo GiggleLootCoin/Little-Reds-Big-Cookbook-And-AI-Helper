@@ -44,7 +44,7 @@ test('assistant does not hide request failures behind repeated generic replies',
 });
 
 test('ordinary research wording is recognised by a functioning word-boundary matcher', () => {
-  assert.ok(platform.includes(String.raw`return /\\b(search|google|web search`));
+  assert.ok(platform.includes(String.raw`return /\b(search|google|web search`));
   assert.ok(platform.includes('look for|find (?:me )?(?:online|on the web|sources|information|out|a source|articles|websites)|research'));
   assert.ok(platform.includes('live web search results retrieved by the app'));
   assert.ok(!platform.includes(String.raw`return /\\\\b(search|google|web search`));
