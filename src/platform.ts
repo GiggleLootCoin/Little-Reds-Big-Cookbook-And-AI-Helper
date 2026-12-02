@@ -153,7 +153,7 @@ async function browseLiveWeb(query: string) {
   // This gives the assistant actual page text, not merely search-result snippets,
   // while keeping the number of free Reader requests deliberately small.
   const found = await searchWeb(query);
-  const pageReads = await Promise.all(found.slice(0, 2).map(async (item: any) => {
+  const pageReads = await Promise.all(found.filter((item: any) => !item.read).slice(0, 2).map(async (item: any) => {
     const controller = new AbortController();
     const timer = window.setTimeout(() => controller.abort(), 16000);
     try {
@@ -177,7 +177,7 @@ async function browseLiveWeb(query: string) {
   return found.map((item: any, index: number) => ({
     ...(readByUrl.get(item.url) || item),
     index: index + 1,
-    read: Boolean(readByUrl.get(item.url)?.read),
+    read: Boolean(readByUrl.get(item.url)?.read || item.read),
   }));
 }
 
