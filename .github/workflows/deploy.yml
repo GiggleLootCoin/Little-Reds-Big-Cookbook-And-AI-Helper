@@ -142,7 +142,7 @@ jobs:
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
             body: JSON.stringify({
-              model: 'nvidia/nemotron-3.5-super-vl:free',
+              model: 'particle-ai/particle-1:free',
               messages: [{ role: 'user', content: [
                 { type: 'text', text: 'Describe the visible subject of this test image in one short sentence.' },
                 { type: 'image_url', image_url: { url: imageData } }
