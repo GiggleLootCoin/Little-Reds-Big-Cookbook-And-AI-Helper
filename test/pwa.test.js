@@ -15,5 +15,5 @@ test('installable manifest describes the built-in AI honestly and uses a relativ
   assert.equal(manifest.scope, './');
   assert.equal(manifest.display, 'standalone');
   assert.match(manifest.description, /built-in AI companion/i);
-  assert.ok(manifest.icons.some(icon => icon.src === './icon.svg'));
+  assert.ok(manifest.icons.some(icon => icon.src === './images/cookbook-app-icon.jpg'));
 });
