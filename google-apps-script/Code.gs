@@ -10,7 +10,7 @@ function doGet(e) {
   const query = String(params.q || '').trim().slice(0, 500);
   let payload;
   try {
-    if (!/^[$A-Z_a-z][$\\w]*$/.test(callback)) throw new Error('Invalid callback.');
+    if (!/^[$A-Z_a-z][$\w]*$/.test(callback)) throw new Error('Invalid callback.');
     if (!query) throw new Error('Enter a search question.');
     const props = PropertiesService.getScriptProperties();
     const apiKey = props.getProperty('TAVILY_API_KEY');
