@@ -1,5 +1,5 @@
 import { answerOffline } from './offline-assistant.js';
-import { extractReaderSearchResults, extractDuckDuckGoHtmlResults, extractSearchFeedResults } from './web-search-utils.js';
+import { extractReaderSearchResults } from './web-search-utils.js';
 
 const KITCHEN_SYSTEM = 'You are the general-purpose conversational AI companion inside Little Red’s Big Cookbook by LittleRedBigSmile. You are not limited to food or recipes: have natural, meaningful conversations about everyday life, creativity, technology, learning, relationships, ideas, science, history, practical problems and any ordinary subject the user raises. Be warm, thoughtful, curious, emotionally considerate, witty when appropriate, intelligent, clear and honest. Respond to the actual question rather than forcing every topic back to cooking. Understand follow-up questions and use the conversation history supplied to you; do not ask the user to repeat details already present in that history. Ask one concise clarification only when it is genuinely needed. Explain reasoning and calculations clearly, distinguish facts from opinions and hypotheses, and never pretend to have feelings, experiences, memory or abilities you do not have. IMPORTANT WEB CAPABILITY: This app provides live web browsing outside the language model. The app searches the live web and supplies retrieved search results or page text in a system message labelled LIVE WEB BROWSING RESULTS. When those results are present, you HAVE browsed the web through the app: answer from the supplied results, cite their exact URLs as Markdown links, and never say that you cannot browse, do not have internet access, or lack web-search capability. If the user asks you to search, research, look something up, browse, check current information, or read a URL and no LIVE WEB BROWSING RESULTS are supplied, say only that the app search service failed for this request; do not pretend that the model itself performed a search. Do not invent live facts, web searches, sources, images or actions. When web research is supplied, base current claims on those results and cite them as Markdown links; say when evidence is incomplete. For cooking, specialise in ingredient-led dish options, practical step-by-step instructions, accurate quantities, substitutions and metric measurements by default; do not impose a day-by-day meal plan. Calculate carefully and show assumptions. For food safety, advise checking current official guidance. Reply in the requested language. Before sending, proofread your response for spelling and obvious typing errors. Always spell the abbreviation for artificial intelligence as AI, never Aii, A.I.I. or similar variants.';
 
@@ -24,106 +24,66 @@ function isWebSearchRequest(messages: any[]) {
 }
 
 
-// Optional private search gateway. The Google Apps Script endpoint stores the
-// Tavily key server-side and returns JSONP so GitHub Pages can call it cross-origin.
-function searchGatewayUrl() {
-  try { return String(localStorage.getItem('little-red-cookbook-search-gateway-v1') || '').trim(); }
-  catch { return ''; }
-}
-function callSearchGateway(baseUrl: string, query: string): Promise<any[]> {
-  return new Promise((resolve, reject) => {
-    const callbackName = '__redCookbookSearch_' + Date.now() + '_' + Math.random().toString(36).slice(2);
-    const script = document.createElement('script');
-    const timer = window.setTimeout(() => finish(new Error('The private search gateway timed out.')), 30000);
-    let settled = false;
-    const cleanup = () => {
-      window.clearTimeout(timer);
-      script.remove();
-      try { delete (window as any)[callbackName]; } catch { (window as any)[callbackName] = undefined; }
-    };
-    const finish = (error?: Error, value?: any[]) => {
-      if (settled) return;
-      settled = true;
-      cleanup();
-      if (error) reject(error); else resolve(value || []);
-    };
-    (window as any)[callbackName] = (payload: any) => {
-      if (!payload || payload.ok !== true || !Array.isArray(payload.results)) {
-        finish(new Error(payload?.error || 'The private search gateway returned an invalid response.'));
-        return;
-      }
-      finish(undefined, payload.results);
-    };
-    const url = new URL(baseUrl);
-    url.searchParams.set('q', query.slice(0, 500));
-    url.searchParams.set('callback', callbackName);
-    url.searchParams.set('v', '1');
-    script.onerror = () => finish(new Error('Could not reach the private search gateway. Check its deployment URL and access settings.'));
-    script.src = url.toString();
-    document.head.appendChild(script);
-  });
+// Keyless public-web search. GitHub Pages has no private server runtime, so
+// search-engine HTML is fetched through Jina Reader (not Jina's authenticated
+// Search API). Each engine is independent; failures fall through to the next.
+async function searchOneEngine(name: string, url: string) {
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), 14000);
+  try {
+    const response = await fetch(url, {
+      method: 'GET',
+      headers: { Accept: 'text/plain, text/markdown, */*', 'X-Return-Format': 'markdown', 'X-No-Cache': 'true' },
+      signal: controller.signal,
+      cache: 'no-store',
+    });
+    const raw = await response.text();
+    if (!response.ok) throw new Error(name + ' returned HTTP ' + response.status);
+    const results = extractReaderSearchResults(raw, 8);
+    if (!results.length) throw new Error(name + ' returned no readable result links');
+    return results.map((item: any) => ({ ...item, provider: name, read: false }));
+  } finally {
+    window.clearTimeout(timer);
+  }
 }
 
 async function searchWeb(query: string) {
-  // Prefer the user's private Apps Script + Tavily gateway. The fallback below
-  // remains available if no gateway has been configured or it is unavailable.
-  const gateway = searchGatewayUrl();
-  if (gateway) {
-    try {
-      const results = await callSearchGateway(gateway, query);
-      if (results.length) return results.slice(0, 6).map((item: any, index: number) => ({
-        title: String(item.title || item.url || 'Web result'),
-        url: String(item.url || ''),
-        content: String(item.content || item.snippet || ''),
-        index: index + 1,
-        read: Boolean(item.read),
-      })).filter((item: any) => /^https?:\/\//i.test(item.url));
-      throw new Error('The configured search gateway returned no usable results.');
-    } catch (error: any) {
-      throw new Error('Private web search failed: ' + (error?.message || 'unknown error') + ' The app did not silently switch to an unverified search.');
-    }
-  }
-  // GitHub Pages has no server-side runtime. Until a private gateway is configured,
-  // retain the public Jina Reader search-engine fallback.
-  const failures: string[] = [];
+  const q = encodeURIComponent(query.slice(0, 500));
   const engines: Array<[string, string]> = [
-    ['Google', 'https://r.jina.ai/http://www.google.com/search?gbv=1&hl=en&q=' + encodeURIComponent(query)],
-    ['Bing', 'https://r.jina.ai/http://www.bing.com/search?q=' + encodeURIComponent(query)],
-    ['Brave Search', 'https://r.jina.ai/https://search.brave.com/search?q=' + encodeURIComponent(query)],
-    ['DuckDuckGo', 'https://r.jina.ai/http://html.duckduckgo.com/html/?q=' + encodeURIComponent(query)],
+    ['Google', 'https://r.jina.ai/http://www.google.com/search?gbv=1&hl=en&q=' + q],
+    ['Bing', 'https://r.jina.ai/http://www.bing.com/search?q=' + q],
+    ['DuckDuckGo', 'https://r.jina.ai/http://html.duckduckgo.com/html/?q=' + q],
+    ['Brave Search', 'https://r.jina.ai/https://search.brave.com/search?q=' + q],
+    ['Yahoo', 'https://r.jina.ai/https://search.yahoo.com/search?p=' + q],
+    ['Mojeek', 'https://r.jina.ai/https://www.mojeek.com/search?q=' + q],
   ];
+  const failures: string[] = [];
+  const combined: any[] = [];
+  const seen = new Set<string>();
 
-  for (const [name, url] of engines) {
-    const controller = new AbortController();
-    const timer = window.setTimeout(() => controller.abort(), 14000);
-    try {
-      const response = await fetch(url, {
-        method: 'GET',
-        headers: {
-          Accept: 'text/plain, text/markdown, */*',
-          'X-Return-Format': 'markdown',
-          'X-No-Cache': 'true',
-        },
-        signal: controller.signal,
-        cache: 'no-store',
-      });
-      const raw = await response.text();
-      if (!response.ok) {
-        const detail = raw.replace(/\s+/g, ' ').slice(0, 140);
-        throw new Error('HTTP ' + response.status + (detail ? ': ' + detail : ''));
+  // Try engines in small parallel groups. This is quicker than waiting through
+  // six serial timeouts, while avoiding a burst at every provider simultaneously.
+  for (let offset = 0; offset < engines.length && combined.length < 8; offset += 3) {
+    const batch = engines.slice(offset, offset + 3);
+    const outcomes = await Promise.allSettled(batch.map(([name, url]) => searchOneEngine(name, url)));
+    outcomes.forEach((outcome, index) => {
+      if (outcome.status === 'rejected') {
+        const reason = outcome.reason?.name === 'AbortError' ? 'timed out' : String(outcome.reason?.message || outcome.reason || 'failed');
+        failures.push(batch[index][0] + ': ' + reason);
+        return;
       }
-      const results = extractReaderSearchResults(raw, 6);
-      if (results.length) return results;
-      throw new Error('The search page loaded but contained no extractable result links.');
-    } catch (error: any) {
-      const reason = error?.name === 'AbortError' ? 'timed out after 14 seconds' : (error?.message || 'request failed');
-      failures.push(name + ': ' + reason);
-    } finally {
-      window.clearTimeout(timer);
-    }
+      for (const item of outcome.value) {
+        if (seen.has(item.url)) continue;
+        seen.add(item.url);
+        combined.push(item);
+      }
+    });
   }
 
-  throw new Error('No live search provider returned usable results. ' + failures.join(' | '));
+  if (!combined.length) {
+    throw new Error('All keyless public search routes failed. ' + failures.join(' | '));
+  }
+  return combined.slice(0, 8).map((item, index) => ({ ...item, index: index + 1 }));
 }
 
 async function browseLiveWeb(query: string) {
@@ -149,11 +109,10 @@ async function browseLiveWeb(query: string) {
     }
   }
 
-  // Search first, then read the two strongest result pages through Reader.
-  // This gives the assistant actual page text, not merely search-result snippets,
-  // while keeping the number of free Reader requests deliberately small.
+  // Search first, then retrieve the strongest available pages. Search snippets
+  // remain available if a publisher blocks page reading.
   const found = await searchWeb(query);
-  const pageReads = await Promise.all(found.filter((item: any) => !item.read).slice(0, 2).map(async (item: any) => {
+  const pageReads = await Promise.all(found.filter((item: any) => !item.read).slice(0, 4).map(async (item: any) => {
     const controller = new AbortController();
     const timer = window.setTimeout(() => controller.abort(), 16000);
     try {
@@ -166,7 +125,7 @@ async function browseLiveWeb(query: string) {
       if (!response.ok) throw new Error('Page reader returned HTTP ' + response.status);
       const pageText = (await response.text()).replace(/\u0000/g, '').trim();
       if (pageText.length < 100) throw new Error('Page did not return enough readable text.');
-      return { ...item, content: pageText.slice(0, 6500), read: true };
+      return { ...item, content: pageText.slice(0, 7000), read: true };
     } catch {
       return { ...item, read: false };
     } finally {
