@@ -795,7 +795,7 @@ const recipeData = [
     region: 'Everyday Cooking',
     time: 50,
     servings: 4,
-    image: appImage('images/food/photo-1672667509988-baade9ade083.jpg'),
+    image: appImage('images/food/photo-1659603903007-28c60a54687d.jpg'),
     intro: 'Colourful seasonal vegetables with crisp edges and fragrant herbs.',
     chefTip: "Give the vegetables room on the tray. If they are crowded they steam instead of roasting and caramelising.",
     ingredients: [
