@@ -943,6 +943,13 @@ function App() {
   const [heroIndex, setHeroIndex] = useState(0);
   const [musicOpen, setMusicOpen] = useState(false);
   const [musicReady, setMusicReady] = useState(false);
+  const [musicPlaylist, setMusicPlaylist] = useState('cooking');
+  const musicPlaylists = {
+    cooking: { title: 'LittleRedBigSmile Music', id: 'PLJjpSU2JUfak', url: 'https://www.youtube.com/playlist?list=PLJjpSU2JUfak' },
+    healing: { title: 'Healing Frequencies', id: 'PLdsayy-nZWw8', url: 'https://www.youtube.com/playlist?list=PLdsayy-nZWw8' },
+    christmas: { title: 'Christmas Music', id: 'PLKPBHrxHnFNo', url: 'https://www.youtube.com/playlist?list=PLKPBHrxHnFNo' },
+  };
+  const activeMusicPlaylist = musicPlaylists[musicPlaylist as keyof typeof musicPlaylists];
 
   const [page, setPage] = useState('home'),
     [gallery, setGallery] = useState<GalleryImage[]>([]),
@@ -1291,9 +1298,10 @@ function App() {
           ))}
         </nav>
       </header>
-      {musicReady && <div className={'global-music-player' + (musicOpen ? ' is-open' : ' is-minimized')} aria-label="Persistent YouTube music player">
-        <div className="global-music-heading"><span>♫ MUSIC WHILE YOU COOK</span><button type="button" onClick={() => setMusicOpen(false)} aria-label="Minimise music player">MINIMISE −</button></div>
-        <iframe title="LittleRedBigSmile music playlist" src="https://www.youtube-nocookie.com/embed/videoseries?list=PLJjpSU2JUfak" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
+      {musicReady && <div className={'global-music-player' + (musicOpen ? ' is-open' : ' is-minimized')} aria-label="YouTube music player">
+        <div className="global-music-heading"><span>♫ {activeMusicPlaylist.title}</span><button type="button" onClick={() => setMusicOpen(false)} aria-label="Minimise music player">MINIMISE −</button></div>
+        <iframe title={activeMusicPlaylist.title + ' playlist'} src={'https://www.youtube-nocookie.com/embed/videoseries?list=' + activeMusicPlaylist.id} allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
+        <a className="global-music-songlist" href={activeMusicPlaylist.url} target="_blank" rel="noopener noreferrer">VIEW SONGS & CHOOSE A TRACK ↗</a>
       </div>}
       <button type="button" className="global-music-toggle" aria-expanded={musicOpen} onClick={() => { if (!musicReady) setMusicReady(true); setMusicOpen(current => !current); }}>♫ {musicOpen ? 'HIDE PLAYER' : 'MUSIC PLAYER'}</button>
       <div className="always-ai" role="region" aria-label="Quick access to Red’s AI Companion">
@@ -1447,10 +1455,16 @@ function App() {
               </div>
             </div>
             <div className="creator-player">
-              <div className="creator-player-heading"><span>✦</span><div><b>MUSIC WHILE YOU MAKE</b><small>Press play and let it accompany your cooking.</small></div></div>
-              <p className="creator-player-description">Put the playlist on, then carry on browsing recipes or chatting with your AI companion. The player stays available as you move around the cookbook.</p>
-              <button type="button" className="creator-player-open" onClick={() => { setMusicReady(true); setMusicOpen(true); }}>OPEN MUSIC PLAYER <span>♫</span></button>
-              <small className="creator-player-note">Optional listening · nothing plays until you press play.</small>
+              <div className="creator-player-heading"><span>✦</span><div><b>MUSIC, YOUR WAY</b><small>Choose a playlist, then choose what to hear.</small></div></div>
+              <p className="creator-player-description">Cooking tunes, peaceful healing frequencies or Christmas favourites. Nothing starts automatically — press play yourself when you are ready.</p>
+              <div className="creator-playlist-choices">
+                <button type="button" className={musicPlaylist === 'cooking' ? 'is-selected' : ''} onClick={() => setMusicPlaylist('cooking')}>♫ LITTLE RED’S MUSIC</button>
+                <button type="button" className={musicPlaylist === 'healing' ? 'is-selected' : ''} onClick={() => setMusicPlaylist('healing')}>✧ HEALING FREQUENCIES</button>
+                <button type="button" className={musicPlaylist === 'christmas' ? 'is-selected' : ''} onClick={() => setMusicPlaylist('christmas')}>❄ CHRISTMAS MUSIC</button>
+              </div>
+              <a className="creator-playlist-browse" href={activeMusicPlaylist.url} target="_blank" rel="noopener noreferrer">VIEW SONGS & CHOOSE A TRACK ↗</a>
+              <button type="button" className="creator-player-open" onClick={() => { setMusicReady(true); setMusicOpen(true); }}>OPEN PLAYER <span>♫</span></button>
+              <small className="creator-player-note">The player opens paused. You choose when to press play. The song list can be browsed on YouTube.</small>
             </div>
           </section>
           <section className="companion-strip"><div className="companion-mark">✳</div><div><small>06 / A SECOND PAIR OF HANDS</small><h2>Kitchen companion. Life companion.</h2><p>Get help with recipe steps, quantities, conversions and substitutions — or ask about anything beyond the kitchen.</p></div><button onClick={() => setPage('assistant')}>MEET YOUR AI COMPANION <span>↗</span></button></section>
