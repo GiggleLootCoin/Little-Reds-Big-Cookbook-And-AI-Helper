@@ -8,7 +8,7 @@ const workflow = await readFile(new URL('../.github/workflows/github-pages.yml',
 
 test('KittenTTS Web SDK is pinned to a reproducible upstream commit', () => {
   assert.ok(setup.includes('c846fe92858f3447f4912226471f5a63983b3f94'));
-  assert.ok(setup.includes('npm run build'));
+  assert.ok(setup.includes("['run', 'build']"));
   assert.ok(setup.includes('REQUIRE_KITTEN_TTS'));
   assert.ok(workflow.includes('emscripten-core/setup-emsdk@v15'));
   assert.ok(workflow.includes('REQUIRE_KITTEN_TTS:'));
