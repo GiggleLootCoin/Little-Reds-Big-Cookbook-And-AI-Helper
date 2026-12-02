@@ -76,6 +76,23 @@ async function withProviderTimeout<T>(
 const SUPABASE_URL = 'https://pikjqncyiunmheyfgmll.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_f-dgKx9zNF-GRg1kTsnnnA_34W8_4G5';
 
+async function askSupabaseImage(image: string, mimeType: string, question: string, signal: AbortSignal) {
+  const response = await fetch(SUPABASE_URL + '/functions/v1/cookbook-ai', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', apikey: SUPABASE_ANON_KEY },
+    body: JSON.stringify({
+      route: '/api/ask-image',
+      payload: { image, mimeType, question, language: 'auto' },
+    }),
+    signal,
+  });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok || typeof result?.answer !== 'string' || !result.answer.trim()) {
+    throw new Error(result?.error || 'Supabase photo analysis returned HTTP ' + response.status + '.');
+  }
+  return result;
+}
+
 async function askSupabaseGemini(messages: Array<{ role: string; content: string }>, signal: AbortSignal) {
   const response = await fetch(SUPABASE_URL + '/functions/v1/cookbook-ai', {
     method: 'POST',
@@ -176,27 +193,13 @@ export const api = {
       const mimeType = String(payload?.mimeType || 'image/jpeg');
       const question = String(payload?.question || 'Describe this image and identify its main details.').trim();
       if (!imageBase64) throw new Error('Choose a photo before asking me to analyse it.');
-      if (!/^image\/(jpeg|png|webp|gif)$/i.test(mimeType)) throw new Error('Please choose a JPEG, PNG, WebP or GIF image.');
-      if (imageBase64.length > 12_000_000) throw new Error('This photo is too large to analyse. Please choose a smaller image.');
+      if (!/^image\\/(jpeg|png|webp)$/i.test(mimeType)) throw new Error('Please choose a JPEG, PNG or WebP image.');
+      if (imageBase64.length > 9_000_000) throw new Error('This photo is too large to analyse. Please choose a smaller image.');
       const controller = new AbortController();
       const timer = window.setTimeout(() => controller.abort(), 90000);
       try {
-        const response = await fetch('https://vexa-ai.pages.dev/visual', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            prompt: question.slice(0, 2000),
-            image_base64: imageBase64,
-            mime_type: mimeType,
-            template: 'summary',
-          }),
-          signal: controller.signal,
-        });
-        const result = await response.json().catch(() => ({}));
-        if (!response.ok || result?.success !== true || typeof result?.response !== 'string') {
-          throw new Error(result?.error || result?.detail || 'Photo analysis returned HTTP ' + response.status + '.');
-        }
-        return { data: { answer: result.response, mode: 'image-analysis', model: result.model || 'vision' } };
+        const result = await askSupabaseImage(imageBase64, mimeType, question, controller.signal);
+        return { data: { answer: result.answer, mode: 'supabase-gemini-vision', sources: result.sources || [] } };
       } finally {
         window.clearTimeout(timer);
       }
