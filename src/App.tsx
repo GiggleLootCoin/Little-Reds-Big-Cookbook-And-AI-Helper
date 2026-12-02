@@ -1384,6 +1384,7 @@ function App() {
         >
           {saved.includes(r.id) ? '♥' : '♡'}
         </button>
+        {r.custom && <button className="recipe-delete" type="button" aria-label={'Delete ' + r.name} onClick={event => { event.stopPropagation(); if (window.confirm('Delete this recipe from My Recipe Box?')) setMyRecipes(items => items.filter(item => item.id !== r.id)); }}>DELETE</button>}
         <div
           className="cardbody"
           onClick={() => {
@@ -1758,6 +1759,7 @@ function App() {
           <small>YOUR PERSONAL COOKBOOK · PRIVATE TO THIS BROWSER</small>
           <h1>My Recipe Box.</h1>
           <p>Keep the recipes you love, plus dishes you have created yourself. Your Recipe Box is saved in this browser on this device; it is not yet cloud-synchronised.</p>
+          <div className="recipe-box-tools"><span>{myRecipes.length + saved.length} recipes kept in this browser</span><button type="button" onClick={() => { const blob = new Blob([JSON.stringify({ version: 1, exportedAt: new Date().toISOString(), savedRecipeIds: saved, personalRecipes: myRecipes }, null, 2)], { type: 'application/json' }); const url = URL.createObjectURL(blob); const link = document.createElement('a'); link.href = url; link.download = 'little-reds-recipe-box-backup.json'; link.click(); URL.revokeObjectURL(url); }}><Download size={15}/> BACK UP MY RECIPE BOX</button></div>
           <section className="recipe-box-add">
             <div><span>ADD SOMETHING OF YOUR OWN</span><h2>Put your recipe in the book.</h2><p>Save your own dishes with ingredients, clear steps, notes and a collection name.</p></div>
             <form onSubmit={event => { event.preventDefault(); if (!recipeDraftName.trim() || !recipeDraftIngredients.trim() || !recipeDraftSteps.trim()) return; const recipe = { id: 'my-recipe-' + Date.now(), name: recipeDraftName.trim(), region: recipeDraftRegion.trim() || 'My kitchen', time: Math.max(1, Number(recipeDraftTime) || 30), servings: Math.max(1, Number(recipeDraftServings) || 4), image: appImage('images/food/photo-1547592180-85f173990554.jpg'), intro: recipeDraftNotes.trim() || 'A recipe from your own kitchen.', chefTip: recipeDraftNotes.trim(), ingredients: recipeDraftIngredients.split('\n').map((x:string)=>x.trim()).filter(Boolean), steps: recipeDraftSteps.split('\n').map((x:string)=>x.trim()).filter(Boolean), tags: recipeDraftIngredients.toLowerCase().split(/[^a-z]+/).filter(Boolean), collection: recipeDraftCollection.trim() || 'My favourites', personalNotes: recipeDraftNotes.trim(), createdAt: Date.now(), custom: true }; setMyRecipes(items => [recipe, ...items]); setRecipeDraftName(''); setRecipeDraftIngredients(''); setRecipeDraftSteps(''); setRecipeDraftNotes(''); }}>
