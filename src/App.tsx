@@ -1769,7 +1769,7 @@ function App() {
           <small>YOUR EVERYDAY AI COMPANION</small>
           <h1>Ask Red’s AI Companion.</h1>
           <p>
-            A proper all-round companion for cooking, research, everyday questions, technology, learning and creative work. Ask for a live web search whenever you need current information: the companion uses Google Search, checks the pages it finds and can show source links with its answer. It should never pass off old knowledge as a fresh search.
+            A proper all-round companion for cooking, research, everyday questions, technology, learning and creative work. Ask for a live web search whenever you need current information: when the online search service is available, the companion uses Google Search, checks the pages it finds and shows source links. If a search cannot be completed, it tells you instead of passing off old knowledge as fresh research.
           </p>
           <div className="chatlayout">
             <aside>
@@ -1777,7 +1777,7 @@ function App() {
                 <Sparkles />
               </div>
               <h3>Red’s AI Companion</h3>
-              <p>Everyday help · live web research · kitchen know-how</p>
+              <p>Everyday help · Google Search when available · kitchen know-how</p>
               <section className="memory-history-panel" style={{margin:'18px 0',padding:14,border:'1px solid #59383c',borderRadius:12,background:'#111114'}}>
                 <h4 style={{marginTop:0}}>CHAT HISTORY</h4>
                 <button type="button" className="voice-toggle-action" onClick={startNewChat}><Plus size={15}/> START A NEW CHAT</button>
@@ -1857,7 +1857,7 @@ function App() {
             </aside>
             <section className="chat">
               <div className="chathead">
-                <div><b>● Red’s AI Companion</b><span>General AI · Google Search for live research · source links when available</span></div>
+                <div><b>● Red’s AI Companion</b><span>General AI · Google Search when available · source links when returned</span></div>
                 <div style={{display:'flex',gap:8,flexWrap:'wrap',justifyContent:'flex-end'}}>
                   <button className="chat-download" type="button" onClick={startNewChat}><Plus size={15}/> NEW CHAT</button>
                   <button className="chat-download" type="button" onClick={downloadConversation}><FileDown size={15}/> DOWNLOAD CHAT</button>
