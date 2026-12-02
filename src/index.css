@@ -1598,3 +1598,6 @@ footer a{color:#ff9b82!important;font-size:9px;font-weight:900;letter-spacing:.0
 .recipe-edit{position:absolute;right:78px;top:54px;z-index:3;padding:6px 9px;border:1px solid #79505a;border-radius:999px;background:#171114ef;color:#ffe0c9;font-size:8px;font-weight:900;letter-spacing:.08em}
 .recipe-box-form-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .recipe-box-form-actions>button+button{min-height:42px;padding:0 14px;border:1px solid #76505a;border-radius:999px;background:#20171b;color:#ffe2d8;font-size:9px;font-weight:900;letter-spacing:.08em}
+
+.recipe-collection-filter{display:flex;align-items:center;gap:12px;margin:8px 0 18px;color:#ffb198;font-size:9px;font-weight:900;letter-spacing:.12em}
+.recipe-collection-filter select{min-height:40px;max-width:260px;padding:0 12px;border:1px solid #694047;border-radius:9px;background:#151216;color:#f8e9df;font-size:12px}
