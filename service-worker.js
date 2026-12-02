@@ -1,4 +1,4 @@
-const CACHE = 'little-red-cookbook-v73';
+const CACHE = 'little-red-cookbook-v74';
 const CACHE_PREFIX = 'little-red-cookbook-';
 const BASE = new URL('./', self.location.href);
 
@@ -30,7 +30,10 @@ self.addEventListener('fetch', event => {
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
     const isNavigation = request.mode === 'navigate';
-    const isAppAsset = url.pathname.includes('/assets/') || url.pathname.includes('/images/');
+    const isAppAsset = url.pathname.includes('/assets/') ||
+      url.pathname.includes('/images/') ||
+      url.pathname.endsWith('/icon-192.png') ||
+      url.pathname.endsWith('/manifest.json');
 
     if (isNavigation || isAppAsset) {
       try {
