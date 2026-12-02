@@ -1392,7 +1392,7 @@ function App() {
       </div>}
       <button type="button" className="global-music-toggle" aria-expanded={musicOpen} onClick={() => { if (!musicReady) setMusicReady(true); setMusicOpen(current => !current); }}>♫ {musicOpen ? 'HIDE PLAYER' : 'MUSIC PLAYER'}</button>
       <div className="always-ai" role="region" aria-label="Quick access to Red’s AI Companion">
-        <div className="always-ai-label"><Sparkles size={17}/><span><b>RED’S AI COMPANION</b><small>Recipes · live web research · AI image creation · everyday help</small></span></div>
+        <div className="always-ai-label"><Sparkles size={17}/><span><b>RED’S AI COMPANION</b><small>Recipes · cooking help · everyday answers · creative ideas</small></span></div>
         <form className="always-ai-form" onSubmit={e => { e.preventDefault(); const question = dockInput.trim(); if (!question || busy) return; setDockInput(''); setActive(null); setPage('assistant'); ask(question); }}>
           <input aria-label="Ask Red’s AI Companion" value={dockInput} onChange={e => setDockInput(e.target.value)} placeholder="Ask Red’s AI anything…" />
           <button type="button" className="always-ai-mic" onClick={() => { setActive(null); setPage('assistant'); mic(); }} disabled={busy || listening} aria-label="Speak to Red’s AI"><Mic size={19}/></button>
@@ -1729,7 +1729,7 @@ function App() {
           <small>YOUR EVERYDAY AI COMPANION</small>
           <h1>Ask Red’s AI Companion.</h1>
           <p>
-            Your built-in AI companion is here to help with recipes, ingredient ideas, kitchen calculations, everyday questions and creative projects. No separate model download or installation is required. AI, image creation and photo analysis rely on external services and may sometimes be unavailable. Avoid sharing private or sensitive information.
+            Meet Red’s AI Companion: your all-round helper for ingredient ideas, recipes, accurate measurements, cooking times, substitutions, photo questions, creative projects and everyday conversation. Ask naturally, follow up, explore ideas and work things out together. Red’s Companion is part of the cookbook and is ready whenever you need a hand.
           </p>
           <div className="chatlayout">
             <aside>
