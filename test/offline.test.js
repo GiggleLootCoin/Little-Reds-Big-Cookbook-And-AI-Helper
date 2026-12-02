@@ -22,10 +22,13 @@ test('suggests ingredient-led dishes from supplied ingredients', () => {
   assert.match(answer, /shakshuka/);
 });
 
-test('gives a natural conversational fallback without limitation warnings', () => {
-  const answer = ask('Can you help me think through a difficult decision?');
-  assert.match(answer, /work through that together/i);
-  assert.doesNotMatch(answer, /unavailable|unable|cannot|offline helper|try again/i);
+test('gives a question-specific honest offline fallback instead of repeating generic filler', () => {
+  const question = 'Can you help me think through a difficult decision?';
+  const answer = ask(question);
+  assert.ok(answer.includes(question));
+  assert.match(answer, /cannot give a reliable answer/i);
+  assert.match(answer, /will not make one up/i);
+  assert.doesNotMatch(answer, /Let’s work through that together/i);
 });
 
 import { scaledIngredient } from '../src/recipe-utils.js';
