@@ -357,7 +357,7 @@ export const api = {
         let answer = await askHostedAI(requestMessages);
         if (sources.length && /\b(i cannot|i can't|i do not|i don't)\b.{0,50}\b(browse|search the web|access the internet|go online)\b/i.test(answer)) {
           answer = 'The app has completed a live web search and retrieved source material. I will use those results below.\\n\\n' +
-            answer.replace(/.{0,180}\b(i cannot|i can't|i do not|i don't)\b.{0,50}\b(browse|search the web|access the internet|go online)\b[^\\n]*/i, '').trim();
+            answer.replace(/.{0,180}\b(i cannot|i can't|i do not|i don't)\b.{0,50}\b(browse|search the web|access the internet|go online)\b[^\n]*/i, '').trim();
         }
         const answerWithSources = sources.length
           ? answer + '\n\nSources checked:\n' + sources.map(s => '- [' + s.title + '](' + s.url + ')').join('\n')
