@@ -1434,6 +1434,13 @@ function App() {
               <p className="creator-eyebrow">SUPPORT THE DEV</p>
               <h2 id="creator-music-title">A little love keeps independent creativity cooking.</h2>
               <p>If this cookbook brings something useful to your kitchen, please consider supporting the independent creator behind it. Visit LittleRedBigSmile on YouTube for her music, videos and other creative work. Every view, listen, like, comment, share and subscription is genuinely appreciated.</p>
+              <div className="creator-support-links">
+                <small>SUPPORT LINKS</small>
+                <div className="creator-music-links">
+                  <a href="https://cash.app/$LittleRedBigSmile" target="_blank" rel="noopener noreferrer">CASH APP · $LittleRedBigSmile ↗</a>
+                  <a href="https://buymeacoffee.com/littleredbigsmile" target="_blank" rel="noopener noreferrer">BUY ME A COFFEE · INTERNATIONAL ☕💕 ↗</a>
+                </div>
+              </div>
               <div className="creator-music-links">
                 <a href="https://youtube.com/@little-red-big-smile?si=U1pBT09zB91GBrW3" target="_blank" rel="noopener noreferrer">VISIT MY YOUTUBE CHANNEL ↗</a>
                 <a href="https://youtube.com/playlist?list=PLJjpSU2JUfak&si=8svXKNDe92XFA7__" target="_blank" rel="noopener noreferrer">OPEN THE MUSIC PLAYLIST ↗</a>
