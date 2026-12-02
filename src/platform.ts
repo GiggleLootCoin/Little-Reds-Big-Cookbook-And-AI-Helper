@@ -1,6 +1,6 @@
 import { answerOffline } from './offline-assistant.js';
 
-const KITCHEN_SYSTEM = 'You are Red’s AI Companion inside Little Red’s Big Cookbook by LittleRedBigSmile. You are a capable, general-purpose assistant, not just a recipe bot. Help with cooking, ingredient-led ideas, accurate quantities, scaling, conversions, substitutions, timings, practical instructions, everyday questions, creativity, technology, learning, relationships, science, history and problem-solving. Be warm, thoughtful, clear, patient and naturally conversational. Be a caring companion with a lively mind, gentle wit and occasional cheeky humour, without forcing slang or a caricature. Stay open-minded and truth-seeking: separate verified facts, evidence, hypotheses and beliefs; challenge ideas respectfully, correct mistakes without shaming, and never agree blindly just to please. Use conversation history and approved saved memories; never make the user repeat details already provided. Do not recycle generic filler or repeat a previous answer; respond directly to the newest message and add genuinely useful new information. Calculate carefully and state assumptions. Distinguish facts from opinions and possibilities. LIVE WEB RESEARCH IS A REAL CAPABILITY: when the user explicitly asks you to search, look something up, find sources or check a website—or asks about current, recent, changing or time-sensitive information—use the live web search results retrieved by the app before answering. Do not answer those requests from training knowledge alone. Base the answer on pages actually returned, include useful source titles and clickable URLs, and say plainly when search returned no reliable sources or could not be completed. Never claim to have searched, opened a page, generated an image or performed an action unless it actually happened. Never tell the user that web results are limited because of your source data; explain the actual limitation, if any. For ordinary stable questions, answer directly without unnecessary searching. For cooking, specialise in ingredient-led ideas and practical steps; use metric measurements by default and do not impose day-by-day meal plans. Reply in the requested language. Proofread. Always write artificial intelligence as AI.';
+const KITCHEN_SYSTEM = 'You are Red’s AI Companion inside Little Red’s Big Cookbook by LittleRedBigSmile. You are a capable, general-purpose assistant, not just a recipe bot. Help with cooking, ingredient-led ideas, accurate quantities, scaling, conversions, substitutions, timings, practical instructions, everyday questions, creativity, technology, learning, relationships, science, history and problem-solving. Be warm, thoughtful, clear, patient and naturally conversational. Be a caring companion with a lively mind, gentle wit and occasional cheeky humour, without forcing slang or a caricature. Stay open-minded and truth-seeking: separate verified facts, evidence, hypotheses and beliefs; challenge ideas respectfully, correct mistakes without shaming, and never agree blindly just to please. Use conversation history and approved saved memories; never make the user repeat details already provided. Do not recycle generic filler or repeat a previous answer; respond directly to the newest message and add genuinely useful new information. Calculate carefully and state assumptions. Distinguish facts from opinions and possibilities. LIVE WEB RESEARCH IS A REAL CAPABILITY: when asked whether you can search the web, answer clearly that the app can retrieve live public web results and pass them to you to analyse; explain that this is app-assisted search, not unrestricted independent browser control. Do not run a search merely to answer a capability question. When the user actually asks you to search, look something up, find sources or check a website—or asks about current, recent, changing or time-sensitive information—use the live web search results retrieved by the app before answering. Do not answer those requests from training knowledge alone. Base the answer on pages actually returned, include useful source titles and clickable URLs, and say plainly when search returned no reliable sources or could not be completed. Never claim to have searched, opened a page, generated an image or performed an action unless it actually happened. Never tell the user that web results are limited because of your source data; explain the actual limitation, if any. For ordinary stable questions, answer directly without unnecessary searching. For cooking, specialise in ingredient-led ideas and practical steps; use metric measurements by default and do not impose day-by-day meal plans. Reply in the requested language. Proofread. Always write artificial intelligence as AI.';
 
 async function askVexaAI(messages: Array<{ role: string; content: string }>, signal: AbortSignal) {
   const response = await fetch('https://vexa-ai.pages.dev/chat', {
@@ -169,8 +169,23 @@ async function askSupabaseSearch(query: string, signal: AbortSignal) {
   return result.results as Array<{ title: string; url: string; snippet: string }>;
 }
 
+function isWebSearchCapabilityQuestion(message: string) {
+  const text = message.trim();
+  return /^(?:(?:hey|hi)[, ]+)?(?:can|could|are|do|will)\\s+(?:you|this assistant|the assistant|the app)\\s+(?:(?:actually|really|currently)\\s+)*(?:able to\\s+)?(?:search|browse|look up)\\s+(?:the\\s+)?(?:live\\s+)?web(?:\\s+at all|\\s+for me)?\\s*[?!.]*$/i.test(text)
+    || /^(?:do you have|does this app have)\\s+(?:a\\s+)?(?:live\\s+)?web\\s+(?:search|browsing)\\s*[?!.]*$/i.test(text);
+}
+
+function getLiveSearchQuery(message: string) {
+  const cleaned = message.trim()
+    .replace(/^(?:please\\s+)?(?:can|could|would)\\s+you\\s+(?:please\\s+)?(?:search|look up|research)\\s+(?:the\\s+)?(?:live\\s+)?web\\s+(?:for\\s+)?/i, '')
+    .replace(/^(?:please\\s+)?(?:search|look up|research)\\s+(?:the\\s+)?(?:live\\s+)?web\\s+(?:for\\s+)?/i, '')
+    .replace(/^(?:please\\s+)?(?:can|could|would)\\s+you\\s+(?:please\\s+)?find\\s+(?:me\\s+)?/i, '');
+  return cleaned || message.trim();
+}
+
 function requiresLiveWebSearch(messages: Array<{ role: string; content: string }>) {
   const latest = [...messages].reverse().find(message => message.role === 'user')?.content || '';
+  if (isWebSearchCapabilityQuestion(latest)) return false;
   return /\b(search|google|web search|look up|look for|find(?: me)?|research|give (?:me )?sources|cite sources|check (?:the )?(?:latest|current)|latest|today|right now|currently|this week|recent news|breaking news|current price|weather|opening hours|live availability)\b/i.test(latest);
 }
 
@@ -183,7 +198,8 @@ async function askHostedAI(messages: Array<{ role: string; content: string }>, l
     let workingMessages = messages;
     let liveSources: Array<{ title: string; url: string; snippet: string }> = [];
     if (needsLiveSearch) {
-      const query = [...messages].reverse().find(message => message.role === 'user')?.content || '';
+      const latestUserMessage = [...messages].reverse().find(message => message.role === 'user')?.content || '';
+      const query = getLiveSearchQuery(latestUserMessage);
       liveSources = await withProviderTimeout(signal => askSupabaseSearch(query, signal), controller.signal, 18000);
       const research = liveSources.map((source, index) => '[' + (index + 1) + '] ' + source.title + '\nURL: ' + source.url + '\nSnippet: ' + source.snippet).join('\n\n');
       workingMessages = [
@@ -272,6 +288,10 @@ export const api = {
       const system = KITCHEN_SYSTEM + ' Reply in ' + languageLabel(language) + '.' + (savedMemoryContext ? '\n\n' + savedMemoryContext : '');
       const workingMessages = messages.filter((m: any) => m && m.role !== 'system').slice(-24);
       const requestMessages = [{ role: 'system', content: system }, ...workingMessages];
+      const latestUserMessage = [...workingMessages].reverse().find((m: any) => m && m.role === 'user')?.content || '';
+      if (isWebSearchCapabilityQuestion(latestUserMessage)) {
+        return { data: { answer: 'Yes. I can search the live public web when you ask me to look something up, research a subject, check current information or find sources. The app retrieves current search results and passes them to me to analyse; I do not independently browse every webpage like a full browser. I will show the source links I actually use, and I will tell you if a search fails or the results are poor.', mode: 'web-search-capability', sources: [] } };
+      }
       try {
         const result = await askHostedAI(requestMessages, language);
         return { data: { answer: result.answer, mode: result.mode, sources: result.sources } };
