@@ -60,37 +60,55 @@ export function extractReaderSearchResults(markdown, limit = 5) {
   const raw = String(markdown || '');
   const results = [];
   const seen = new Set();
-  const pattern = /\[([^\]]{3,180})\]\((https?:\/\/[^)\s]+)\)/g;
-  let match;
-  while ((match = pattern.exec(raw)) && results.length < limit) {
-    const url = unwrapSearchResultUrl(match[2]);
-    if (!url || seen.has(url)) continue;
+  const add = (title, candidate, context) => {
+    const url = unwrapSearchResultUrl(candidate);
+    if (!url || seen.has(url)) return;
     let parsed;
-    try { parsed = new URL(url); } catch { continue; }
+    try { parsed = new URL(url); } catch { return; }
+    if (!/^https?:$/.test(parsed.protocol)) return;
     const host = parsed.hostname.toLowerCase();
     if (
       host === 'r.jina.ai' || host === 's.jina.ai' ||
       host === 'bing.com' || host.endsWith('.bing.com') ||
       host === 'google.com' || host.endsWith('.google.com') ||
       host === 'duckduckgo.com' || host.endsWith('.duckduckgo.com') ||
-      host === 'search.brave.com'
-    ) continue;
+      host === 'search.brave.com' ||
+      host === 'search.yahoo.com' ||
+      host === 'mojeek.com' || host.endsWith('.mojeek.com')
+    ) return;
     seen.add(url);
-    const context = raw
-      .slice(Math.max(0, match.index - 260), Math.min(raw.length, match.index + 1500))
-      .replace(/\s+/g, ' ')
-      .trim()
-      .slice(0, 1600);
     results.push({
-      title: match[1].replace(/\s+/g, ' ').trim(),
+      title: String(title || parsed.hostname).replace(/\\s+/g, ' ').trim().slice(0, 180),
       url,
-      content: context || match[1],
+      content: String(context || title || '').replace(/\\s+/g, ' ').trim().slice(0, 1800),
       index: results.length + 1,
     });
+  };
+
+  // Jina Reader usually returns Markdown links; keep the surrounding excerpt as context.
+  const markdownLinks = /\\[([^\\]]{3,220})\\]\\((https?:\\/\\/[^)\\s]+)\\)/g;
+  let match;
+  while ((match = markdownLinks.exec(raw)) && results.length < limit) {
+    const context = raw.slice(Math.max(0, match.index - 220), Math.min(raw.length, match.index + 1400));
+    add(match[1], match[2], context);
+  }
+
+  // Some engines are rendered as plain URL lines rather than Markdown links.
+  if (results.length < limit) {
+    const lines = raw.split(/\\r?\\n/);
+    for (let i = 0; i < lines.length && results.length < limit; i += 1) {
+      const urls = lines[i].match(/https?:\\/\\/[^\\s<>\\])}]+/g) || [];
+      for (const candidate of urls) {
+        const clean = candidate.replace(/[.,!?;:]+$/, '');
+        const title = lines[i].replace(clean, '').replace(/^#+\\s*/, '').trim();
+        const context = lines.slice(Math.max(0, i - 1), Math.min(lines.length, i + 3)).join(' ');
+        add(title, clean, context);
+        if (results.length >= limit) break;
+      }
+    }
   }
   return results;
 }
-
 
 function decodeHtmlText(value) {
   return String(value || '')
