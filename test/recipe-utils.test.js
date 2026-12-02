@@ -44,8 +44,8 @@ test('ingredient finder recognises common regional ingredient names', () => {
 });
 
 test('ingredient finder uses whole words rather than false substring matches', () => {
-  assert.deepEqual(findIngredientMatches(ingredientTestRecipes, 'eggplant'), [findIngredientMatches(ingredientTestRecipes, 'eggplant')[0]]);
-  assert.equal(findIngredientMatches(ingredientTestRecipes, 'egg')[0].id, 'hash');
+  assert.deepEqual(findIngredientMatches(ingredientTestRecipes, 'eggplant').map(recipe => recipe.id), ['curry']);
+  assert.deepEqual(findIngredientMatches(ingredientTestRecipes, 'egg').map(recipe => recipe.id), ['hash']);
   assert.deepEqual(findIngredientMatches(ingredientTestRecipes, 'spinach'), []);
 });
 
