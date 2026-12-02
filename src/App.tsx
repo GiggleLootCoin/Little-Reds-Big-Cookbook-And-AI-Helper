@@ -928,6 +928,10 @@ async function printCookbook() {
   window.print();
 }
 
+function isImageGenerationCapabilityQuestion(message: string) {
+  return /^(?:(?:hey|hi)[, ]+)?(?:can|could|does|is|are|will)\s+(?:you|this app|the app|the assistant|it)\s+(?:(?:actually|really|currently)\s+)*(?:(?:generate|create|make|draw|render|produce)\s+)?(?:ai\s+)?(?:images?|pictures?|photos?|artwork|visuals?)(?:\s+(?:for me|at all|right now|directly))?[?!.]*$/i.test(message.trim());
+}
+
 function App() {
   // The rotating cover uses the bundled 2560px / quality-95 photographs,
   // not the smaller legacy WebP thumbnails used by the earlier hero carousel.
@@ -1140,6 +1144,12 @@ function App() {
     setInput('');
     setBusy(true);
     try {
+      if (isImageGenerationCapabilityQuestion(text)) {
+        const capabilityReply = 'Yes. I can generate original images from a written prompt. The app tries its free image-generation providers in sequence and saves successful creations to My Gallery on this device. Free providers can occasionally be busy or unavailable; if generation fails, I will tell you rather than pretend an image was created.';
+        setChat(current => [...current, { role: 'assistant', content: capabilityReply }]);
+        speakReply(capabilityReply);
+        return;
+      }
       const imageAction = /\b(generate|create|draw|make|render|design|produce|paint|illustrate)\b/i.test(text);
       const imageSubject = /\b(images?|pictures?|photos?|illustrations?|artworks?|portraits?|wallpapers?|graphics?|visuals?|art)\b/i.test(text);
       const directImageRequest = /\b(show|give|make|create|generate|draw|render|produce|paint)\s+(me\s+)?(an?\s+)?(image|picture|photo|illustration|artwork|portrait|wallpaper|graphic|visual)\b/i.test(text);
