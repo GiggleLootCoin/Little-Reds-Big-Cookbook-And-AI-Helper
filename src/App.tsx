@@ -1458,7 +1458,7 @@ function App() {
             <h1>Little Red’s<br/><em>Big Cookbook</em></h1>
             <p className="book-subtitle">With Built In AI Helper</p>
             <p className="book-promise">A generous collection of recipes, ingredient inspiration and practical kitchen know-how.</p>
-            <div className="book-cover-image"><img src={heroSlides[0].image} alt="A dish from the cookbook" decoding="async" onError={showFoodFallback}/></div>
+            <div className="book-cover-image"><img src={appImage('images/little-red-cover-art.svg')} alt="Original illustrated signature food artwork for Little Red’s Big Cookbook" decoding="async"/></div>
             <p className="book-credit">CREATED BY <b>LittleRedBigSmile</b></p>
           </section>
           <section className="book-introduction">
