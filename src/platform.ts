@@ -93,7 +93,7 @@ async function askSupabaseImage(image: string, mimeType: string, question: strin
   return result;
 }
 
-async function askSupabaseGemini(messages: Array<{ role: string; content: string }>, language: string, signal: AbortSignal) {
+async function askSupabaseGemini(messages: Array<{ role: string; content: string }>, language: string, signal: AbortSignal, webSearch = false) {
   const response = await fetch(SUPABASE_URL + '/functions/v1/cookbook-ai', {
     method: 'POST',
     headers: {
@@ -102,13 +102,14 @@ async function askSupabaseGemini(messages: Array<{ role: string; content: string
     },
     body: JSON.stringify({
       route: '/api/ask',
-      payload: { messages, webSearch: true, language },
+      payload: { messages, webSearch, language },
     }),
     signal,
   });
   const result = await response.json().catch(() => ({}));
   if (!response.ok || typeof result?.answer !== 'string' || !result.answer.trim()) {
-    throw new Error(result?.error || 'Supabase AI returned HTTP ' + response.status + '.');
+    const detail = result?.detail ? ' ' + String(result.detail).slice(0, 180) : '';
+    throw new Error((result?.error || 'Supabase Gemini returned HTTP ' + response.status + '.') + detail);
   }
   return { answer: result.answer.trim(), sources: Array.isArray(result.sources) ? result.sources : [] };
 }
@@ -150,15 +151,33 @@ async function askHostedAI(messages: Array<{ role: string; content: string }>, l
         { role: 'system', content: 'LIVE WEB SEARCH RESULTS RETRIEVED JUST NOW. Answer using these results, distinguish facts from uncertainty, do not invent details, cite exact URLs and titles, and say if the results do not answer the question.\n\n' + research },
       ];
     }
-    const providers: Array<[string, () => Promise<string>]> = [
-      ['Kilo free model router', () => withProviderTimeout(signal => askKiloAI(workingMessages, signal), controller.signal, 20000)],
-      ['Vexa AI', () => withProviderTimeout(signal => askVexaAI(workingMessages, signal), controller.signal, 20000)],
+    const providers: Array<[string, () => Promise<{ answer: string; sources: Array<{ title: string; url: string }> }>]> = [
+      ['Supabase Gemini', async () => withProviderTimeout(
+        signal => askSupabaseGemini(workingMessages, language, signal, false),
+        controller.signal,
+        18000,
+      )],
+      ['Kilo free model router', async () => ({
+        answer: await withProviderTimeout(signal => askKiloAI(workingMessages, signal), controller.signal, 20000),
+        sources: [],
+      })],
+      ['Vexa AI', async () => ({
+        answer: await withProviderTimeout(signal => askVexaAI(workingMessages, signal), controller.signal, 20000),
+        sources: [],
+      })],
     ];
     for (const [name, run] of providers) {
       try {
-        const answer = await run();
-        const sourceText = needsLiveSearch ? '\n\nSources\n' + liveSources.map((source, index) => (index + 1) + '. [' + source.title + '](' + source.url + ')').join('\n') : '';
-        return { answer: answer + sourceText, sources: liveSources.map(({title,url}) => ({title,url})), mode: needsLiveSearch ? 'live-web-search-' + name.toLowerCase().replace(/[^a-z0-9]+/g,'-') : name.toLowerCase().replace(/[^a-z0-9]+/g,'-') };
+        const result = await run();
+        const finalSources = needsLiveSearch ? liveSources : result.sources;
+        const sourceText = finalSources.length
+          ? '\n\nSources\n' + finalSources.map((source, index) => (index + 1) + '. [' + source.title + '](' + source.url + ')').join('\n')
+          : '';
+        return {
+          answer: result.answer + sourceText,
+          sources: finalSources.map(({ title, url }) => ({ title, url })),
+          mode: needsLiveSearch ? 'live-web-search-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-') : name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+        };
       } catch (error: any) {
         failures.push(name + ': ' + (error?.message || 'unavailable'));
         if (controller.signal.aborted) throw error;
