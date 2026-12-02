@@ -1734,3 +1734,5 @@ html,body{background:#0b0a0c;color:#f7eee7}
 .app input,.app textarea,.app select{border-radius:12px}
 @media(max-width:760px){.signature-book-art{min-height:360px}.signature-book-art>img{padding:12px}.install-guide{grid-template-columns:1fr}.install-guide-art img{width:min(68vw,230px)}}
 @media(prefers-reduced-motion:reduce){.signature-save-link,.app button{transition:none!important}.app button:active{transform:none}}
+
+.signature-book-art>img{object-fit:contain!important;background:#100b0a}
