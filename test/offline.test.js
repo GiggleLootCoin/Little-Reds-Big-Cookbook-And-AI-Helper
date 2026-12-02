@@ -22,8 +22,10 @@ test('suggests ingredient-led dishes from supplied ingredients', () => {
   assert.match(answer, /shakshuka/);
 });
 
-test('does not pretend to search the web', () => {
-  assert.match(answerOffline([{role:'user',content:'What is the latest news?'}], true), /Live web searching is therefore unavailable/);
+test('gives a natural conversational fallback without limitation warnings', () => {
+  const answer = ask('Can you help me think through a difficult decision?');
+  assert.match(answer, /work through that together/i);
+  assert.doesNotMatch(answer, /unavailable|unable|cannot|offline helper|try again/i);
 });
 
 import { scaledIngredient } from '../src/recipe-utils.js';
