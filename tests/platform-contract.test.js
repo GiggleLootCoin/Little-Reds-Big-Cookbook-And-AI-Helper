@@ -17,12 +17,21 @@ test('photo MIME validation accepts only supported image formats', () => {
   assert.ok(platform.includes(String.raw`/^image\/(jpeg|png|webp)$/i`));
 });
 
-test('offline fallback is explicitly identified as limited', () => {
-  assert.ok(platform.includes('Offline kitchen helper'));
-  assert.ok(platform.includes('not a full general-AI answer'));
+test('explicit live web searches cannot silently fall back to an ungrounded model', () => {
+  assert.ok(platform.includes('function requiresLiveWebSearch'));
+  assert.ok(platform.includes('Google Search did not return verifiable source links'));
+  assert.ok(platform.includes('I have not substituted an answer from training knowledge'));
+  assert.ok(platform.includes("mode: 'search-unavailable'"));
 });
+
 
 test('Gemini response sources are preserved for the chat UI', () => {
   assert.ok(platform.includes('sources: Array.isArray(result.sources)'));
   assert.ok(platform.includes('sources: result.sources'));
+});
+
+test('companion explains live research honestly and supports source-backed answers', () => {
+  assert.ok(platform.includes('LIVE WEB RESEARCH IS A REAL CAPABILITY'));
+  assert.ok(platform.includes('Never tell the user that web results are limited because of your source data'));
+  assert.ok(platform.includes('sources: Array.isArray(result.sources)'));
 });
