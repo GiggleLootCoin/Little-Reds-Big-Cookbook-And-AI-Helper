@@ -1676,3 +1676,36 @@ html,body{background:#0b0a0c;color:#f7eee7}
 @media(max-width:760px){.app{padding-bottom:90px}.app>header{align-items:flex-start;flex-direction:column;gap:10px;padding:12px 14px}.app>header .brand{align-self:center;text-align:center}.app>header nav{width:100%;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;padding:2px 0 7px;scrollbar-width:thin}.app>header nav button{flex:0 0 auto;white-space:nowrap}.app main.content{padding-inline:14px}.app main.content .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.app main.content .card{border-radius:12px}}
 @media(max-width:390px){.app main.content .grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.app main.content .card,.app main.content button,.app>header nav button{transition:none!important}.app main.content .card:hover{transform:none}}
+
+
+/* THE SIGNATURE EDITION — quiet cinematic light, refined cover presentation */
+.app{position:relative;isolation:isolate}
+.ambient-lights{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;contain:strict}
+.ambient-lights i{position:absolute;display:block;width:clamp(150px,24vw,340px);aspect-ratio:1;border-radius:50%;filter:blur(46px);opacity:.15;mix-blend-mode:screen;will-change:transform,opacity}
+.ambient-lights i:nth-child(1){left:-8%;top:8%;background:radial-gradient(circle,#ff654f 0,rgba(196,49,64,.48) 34%,transparent 72%);animation:orbDriftOne 24s ease-in-out infinite alternate}
+.ambient-lights i:nth-child(2){right:-9%;top:34%;background:radial-gradient(circle,#d7a36a 0,rgba(177,99,66,.4) 35%,transparent 72%);animation:orbDriftTwo 29s ease-in-out infinite alternate}
+.ambient-lights i:nth-child(3){left:28%;bottom:-18%;background:radial-gradient(circle,#9d354a 0,rgba(120,37,57,.42) 36%,transparent 72%);animation:orbDriftThree 32s ease-in-out infinite alternate}
+.ambient-lights i:nth-child(4){right:24%;top:-20%;width:clamp(110px,17vw,230px);background:radial-gradient(circle,#f1c68b 0,rgba(209,155,98,.3) 35%,transparent 72%);animation:orbDriftTwo 35s ease-in-out infinite alternate-reverse}
+@keyframes orbDriftOne{0%{transform:translate3d(0,0,0) scale(.82);opacity:.09}50%{opacity:.2}100%{transform:translate3d(22vw,24vh,0) scale(1.2);opacity:.13}}
+@keyframes orbDriftTwo{0%{transform:translate3d(0,0,0) scale(1);opacity:.08}55%{opacity:.18}100%{transform:translate3d(-18vw,-16vh,0) scale(.78);opacity:.12}}
+@keyframes orbDriftThree{0%{transform:translate3d(0,0,0) scale(.9);opacity:.08}100%{transform:translate3d(16vw,-22vh,0) scale(1.18);opacity:.17}}
+.app>header,.app>main,.app>.global-music-player{position:relative;z-index:1}
+.signature-copy h1 em,.live-voice-hero h1 em,.about-complete>h1 em{animation:wordGlow 6s ease-in-out infinite}
+@keyframes wordGlow{0%,100%{text-shadow:0 0 0 rgba(255,156,130,0)}50%{text-shadow:0 0 24px rgba(255,126,105,.24)}}
+.home-book-preview{display:flex;align-items:center;gap:13px;width:min(100%,340px);margin:22px 0 0;padding:9px 15px 9px 9px;border:1px solid #8c5b4c;border-radius:13px;background:linear-gradient(125deg,rgba(48,24,29,.92),rgba(17,14,17,.94));color:#fff0e7;text-align:left;box-shadow:0 12px 34px #0006,inset 0 1px #ffffff12;cursor:pointer;transition:transform .3s,border-color .3s,box-shadow .3s}
+.home-book-preview:hover{transform:translateY(-3px);border-color:#d6a16c;box-shadow:0 18px 42px #0008,0 0 26px #d36b4930}
+.home-book-preview img{width:68px;height:68px;flex:0 0 68px;border-radius:8px;object-fit:cover;box-shadow:0 5px 16px #0008}
+.home-book-preview span{display:grid;gap:4px}
+.home-book-preview small{color:#d6a16c;font-size:8px;font-weight:900;letter-spacing:.18em}
+.home-book-preview b{font:400 20px/1.1 'DM Serif Display',Georgia,serif}
+.home-book-preview i{color:#ff9e83;font-size:8px;font-style:normal;font-weight:900;letter-spacing:.13em}
+.app .book-cover-image{overflow:hidden;border:1px solid #c08a5b;border-radius:8px;background:#100c0d;box-shadow:0 22px 55px #0009,0 0 34px #d25b4230}
+.app .book-cover-image img{display:block;width:100%;height:auto;max-height:540px;object-fit:cover;object-position:center}
+.app .book-cover{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 15%,#49202a 0,transparent 48%),linear-gradient(145deg,#171014,#09090b 78%)}
+.app .book-cover:after{content:"";position:absolute;inset:12px;border:1px solid #d0a36a35;border-radius:4px;pointer-events:none}
+.app .book-cover-image{position:relative;z-index:1;width:min(100%,460px);margin:24px auto}
+.app .book-cover-image img{aspect-ratio:1/1}
+.app .signature-image img,.app .opening-slide-frame>img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter 1s}
+.app .signature-image:hover img{transform:scale(1.035);filter:saturate(1.08)}
+@media(max-width:620px){.ambient-lights i{filter:blur(34px);opacity:.11}.home-book-preview{margin-top:17px}.app .book-cover-image{width:min(100%,340px)}}
+@media(prefers-reduced-motion:reduce){.ambient-lights i,.signature-copy h1 em,.live-voice-hero h1 em,.about-complete>h1 em{animation:none!important}.home-book-preview,.app .signature-image img,.app .opening-slide-frame>img{transition:none!important}.home-book-preview:hover,.app .signature-image:hover img{transform:none}}
