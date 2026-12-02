@@ -1729,7 +1729,7 @@ function App() {
           <small>YOUR EVERYDAY AI COMPANION</small>
           <h1>Ask Red’s AI Companion.</h1>
           <p>
-            Your built-in AI companion is ready whenever you open the cookbook. Ask questions naturally—no separate model download or installation is required. Live web research can use the optional private search connection below; AI, search, image creation and photo analysis depend on external services and their free-use limits. Avoid sharing private or sensitive information.
+            Your built-in AI companion is here to help with recipes, ingredient ideas, kitchen calculations, everyday questions and creative projects. No separate model download or installation is required. AI, image creation and photo analysis rely on external services and may sometimes be unavailable. Avoid sharing private or sensitive information.
           </p>
           <div className="chatlayout">
             <aside>
@@ -1755,8 +1755,6 @@ function App() {
                   ))}
                   {!chatSessions.length && <small style={{color:'#bbaaa2'}}>Your conversations will appear here as you chat.</small>}
                 </div>
-                <h4 style={{marginTop:20}}>LIVE WEB RESEARCH</h4>
-                <p style={{fontSize:11,lineHeight:1.6,color:'#c6b9b0'}}>Automatic keyless research uses multiple public search engines and retrieves readable webpages where the publisher permits it. No API key, account or search connection setup is required. Public providers and websites can still impose their own availability and access limits.</p>
                 <h4 style={{marginTop:20}}>SAVED MEMORY</h4>
                 <p style={{fontSize:11,lineHeight:1.6,color:'#c6b9b0'}}>Save useful details you want Red’s companion to use in future chats. Nothing is added automatically.</p>
                 <label style={{display:'flex',alignItems:'center',gap:8,fontSize:11,color:'#f4d8ce'}}><input type="checkbox" checked={memoryEnabled} onChange={e=>setMemoryEnabled(e.target.checked)}/> USE SAVED MEMORIES IN NEW QUESTIONS</label>
@@ -1774,7 +1772,7 @@ function App() {
                 'Scale recipes, calculate quantities and convert measurements',
                 'Use the built-in ingredient finder and practical offline kitchen tools',
                 'Keep saved recipes and chat history privately on this device',
-                'Ask naturally for web research, recipes, calculations, image ideas and everyday help—no separate AI installation is required',
+                'Ask naturally for recipes, calculations, image ideas and everyday help—no separate AI installation is required',
                 'Speak hands-free and read answers aloud',
                 'Choose from the voices available on your device',
                 'Chat in English and a growing range of other languages',
@@ -1838,9 +1836,6 @@ function App() {
                   <button onClick={() => ask(x)}>{x}</button>
                 ))}
               </div>
-              <div className="automatic-search-note" role="note" style={{display:'flex',alignItems:'center',gap:9,margin:'14px 0',padding:'11px 13px',border:'1px solid #59313b',borderRadius:9,background:'#171315',fontSize:13}}>
-                <Search size={17} style={{color:'#e34c43',flexShrink:0}}/><span><b>AUTOMATIC WEB RESEARCH</b><small style={{display:'block',opacity:.75,marginTop:3}}>Ask naturally. I’ll search online whenever your question needs current information or you ask me to look something up.</small></span>
-              </div>
               <section className="photo-question" aria-label="Ask about a photo" style={{margin:'16px 0',padding:16,border:'1px solid #59313b',borderRadius:14,background:'#171315',display:'grid',gap:12}}>
                 <div style={{display:'flex',alignItems:'center',gap:9,fontWeight:800}}><Camera size={18}/> ASK ABOUT A PHOTO</div>
                 <p style={{margin:0,fontSize:13,opacity:.8}}>Choose a photo from your phone or take a new one. Ask me to identify ingredients, read a label, or explain what is shown.</p>
@@ -1901,13 +1896,7 @@ function App() {
               <a className="image-download" href={generatedImage} download="little-red-generated-image.png" style={{display:'inline-flex',marginTop:12,alignItems:'center',gap:8}}><Download size={15}/> DOWNLOAD IMAGE</a>
             </div>}
           </section>
-          <div className="web-search-control automatic-research">
-            <span className="research-pulse" aria-hidden="true"></span>
-            <strong>AUTOMATIC WEB RESEARCH</strong>
-            <span>Red decides when a question needs fresh online information, searches automatically and includes source links when available.</span>
-          </div>
-
-        </main>
+          </main>
       )}
       <footer>
         <b>LITTLE RED’S BIG COOKBOOK WITH BUILT IN AI HELPER</b>
