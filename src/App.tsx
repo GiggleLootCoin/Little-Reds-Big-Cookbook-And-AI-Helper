@@ -1780,7 +1780,7 @@ function App() {
             <div className="grid">{data.filter(r => saved.includes(r.id)).map(card)}</div>
             {!saved.length && <p className="muted">Tap the heart on any cookbook recipe to keep it here.</p>}
           </section>
-          <p className="recipe-box-storage-note">Your recipes stay in this browser on this device. Export or cloud backup is not yet available for this section. Avoid clearing browser data until you have copied any important recipes elsewhere.</p>
+          <p className="recipe-box-storage-note">Your recipes stay in this browser on this device. Use BACK UP MY RECIPE BOX to download a JSON copy. Automatic cloud backup and cross-device sync are not available yet. Avoid clearing browser data until you have downloaded a backup.</p>
         </main>
       ) : page === 'about' ? (
         <main className="content information-page"><small>THE PROMISE BEHIND THE PROJECT</small><h1>Made with care. Built with respect.</h1>
