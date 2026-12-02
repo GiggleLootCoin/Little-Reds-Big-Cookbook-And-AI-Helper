@@ -10,7 +10,7 @@ A responsive, installable ingredient-led cookbook with Red’s AI companion.
 - Recipes include practical chef’s notes, detailed ingredients and clear cooking methods.
 - Scale ingredient quantities, convert kitchen measurements and follow practical instructions.
 - Chat with the built-in Gemini AI companion through the existing private Supabase Edge Function; the Gemini key stays in Supabase and is never shipped in browser code.
-- Use Google Search grounding for current questions; when Google returns source links, the companion includes those URLs with its answer.
+- Retrieve live public web results for explicit research and current questions, and include the exact result URLs as clickable sources. If the search service fails, report that honestly.
 - Generate original images from text prompts and save creations to the device gallery.
 - Ask questions about photos from the phone camera or gallery, including ingredient identification and label reading.
 - Save recipes and keep chat history locally in the browser.
@@ -21,10 +21,10 @@ A responsive, installable ingredient-led cookbook with Red’s AI companion.
 ## AI companion and image generation
 The companion provides general conversation, ingredient-led recipe ideas, cooking calculations, substitutions, practical instructions and creative help. Its primary AI route is Gemini through the existing Supabase `cookbook-ai` Edge Function, with Google Search grounding enabled for current questions. Source URLs are returned when Gemini supplies grounding sources. Free/community model routes are secondary fallbacks; if all online routes fail, the app clearly labels its limited local kitchen helper rather than presenting it as full general AI.
 
-Photo understanding sends the resized image and question to the same private Supabase Gemini function. Image generation uses the available community image providers and may be rate-limited or temporarily unavailable; the app reports provider failures rather than inventing a result. No AI model is downloaded to the phone.
+Photo understanding sends the resized image and question to the private Supabase Gemini function when its secret is configured; otherwise it reports that photo analysis is unavailable rather than pretending. Image generation uses community image providers and may be rate-limited or temporarily unavailable; the app reports provider failures rather than inventing a result. No AI model is downloaded to the phone.
 
 ## Privacy
-Recipe saves, chat history and generated gallery copies are stored locally in the user's browser. When hosted AI is used, up to the latest 24 chat messages are sent to the AI provider so it can answer with conversation context. Image-generation prompts are sent to the image provider. When you choose photo analysis, the resized photo and question are sent to the existing Supabase Edge Function for Gemini Vision processing. Chat messages are sent to the configured AI provider. If Google Search grounding is used, the request may retrieve relevant public web pages and return source URLs. Image prompts are sent to the selected community image provider. The private Gemini API key remains stored as a Supabase Edge Function secret, not in this repository or the browser app.
+Recipe saves, chat history and generated gallery copies are stored locally in the user's browser. When hosted AI is used, up to the latest 24 chat messages are sent to the AI provider so it can answer with conversation context. Image-generation prompts are sent to the image provider. When you choose photo analysis, the resized photo and question are sent to the existing Supabase Edge Function for Gemini Vision processing. Chat messages are sent to the configured AI provider. For live web search, the query is sent to public search providers to retrieve current results and source URLs. Image prompts are sent to the selected community image provider. The private Gemini API key remains stored as a Supabase Edge Function secret, not in this repository or the browser app.
 
 ## Device notes
 Browser speech input and voices vary by Android browser and device.
