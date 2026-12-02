@@ -32,7 +32,7 @@ jobs:
         run: npx tsc --noEmit
       - name: Build production site
         run: npm run build
-      - name: Verify private Gemini secret is configured in Supabase
+      - name: Check Supabase Gemini secret configuration
         run: |
           node --input-type=module <<'NODE'
           const response = await fetch('https://pikjqncyiunmheyfgmll.supabase.co/functions/v1/cookbook-ai', {
@@ -45,10 +45,12 @@ jobs:
             body: JSON.stringify({ route: '/api/health' })
           });
           const result = await response.json();
-          if (!response.ok || result.aiConfigured !== true) {
-            throw new Error(result.error || 'Supabase does not report GEMINI_API_KEY as configured.');
+          if (!response.ok) throw new Error('Supabase health endpoint returned HTTP ' + response.status + '.');
+          if (result.aiConfigured !== true) {
+            console.warn('GEMINI_API_KEY is not visible to the Edge Function yet. The cookbook will still publish; online Gemini chat and photo analysis will remain unavailable until the secret is added under Edge Functions → Secrets.');
+          } else {
+            console.log('Supabase AI secret detected. Configured model: ' + result.model);
           }
-          console.log('Supabase AI secret detected. Configured model: ' + result.model);
           NODE
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
