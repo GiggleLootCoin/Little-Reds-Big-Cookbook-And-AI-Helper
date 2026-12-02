@@ -53,5 +53,6 @@ export function answerOffline(messages) {
   if (/hello|hi there|hey red|good morning|good evening/.test(q)) {
     return 'Hello! I’m Red’s AI Companion. What are we making, solving, planning or exploring today?';
   }
-  return 'Let’s work through that together. I can help organise the question, identify the important details, compare possible approaches and turn the next step into something practical. Tell me the outcome you want, or share a little more context, and we’ll take it from there.';
+  const quotedQuestion = question.length > 180 ? question.slice(0, 177) + '…' : question;
+  return `I have your question about “${quotedQuestion}”. I cannot give a reliable answer on that subject while the online AI is unreachable, and I will not make one up. Offline, I can still help with recipe matching, serving calculations, kitchen conversions and practical cooking guidance.`;
 }
