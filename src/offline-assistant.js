@@ -1,8 +1,7 @@
-export function answerOffline(messages, webSearch = false) {
+export function answerOffline(messages) {
   const question = String([...messages].reverse().find(m => m.role === 'user')?.content || '').trim();
   const q = question.toLowerCase();
   if (!question) return 'Tell me what you need help with.';
-  if (webSearch) return 'This version works without APIs or internet-based AI. Live web searching is therefore unavailable here. Open your browser separately for current information, then paste the details here and I can help you work through them.';
   const temp = question.match(/(-?\d+(?:\.\d+)?)\s*°?\s*([cf])\b/i);
   if (temp && /convert|temperature|celsius|fahrenheit|oven/i.test(q)) {
     const n = Number(temp[1]);
@@ -52,7 +51,7 @@ export function answerOffline(messages, webSearch = false) {
     return 'Cooking time depends on food size, starting temperature, equipment and quantity. Use the recipe’s timing as a guide, check doneness, and use a thermometer for meat and poultry. Tell me exactly what you’re cooking, its weight or thickness, and whether your oven is fan-assisted or conventional for more useful guidance.';
   }
   if (/hello|hi there|hey red|good morning|good evening/.test(q)) {
-    return 'Hello! I’m Red’s offline Kitchen Companion. I can help with ingredient ideas, recipe scaling, metric conversions and practical cooking guidance. I work locally without sending your questions to an AI service.';
+    return 'Hello! I’m Red’s AI Companion. What are we making, solving, planning or exploring today?';
   }
-  return 'I’m the cookbook’s built-in offline helper, not a cloud-based general AI. I can reliably help with ingredient-led dish ideas, recipe scaling, kitchen conversions and practical cooking guidance. For something outside those areas, give me the exact details and I’ll help where I can; I won’t invent facts or pretend I’ve searched the web.';
+  return 'Let’s work through that together. I can help organise the question, identify the important details, compare possible approaches and turn the next step into something practical. Tell me the outcome you want, or share a little more context, and we’ll take it from there.';
 }
