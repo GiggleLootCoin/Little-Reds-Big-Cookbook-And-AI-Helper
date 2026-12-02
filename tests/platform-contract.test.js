@@ -45,11 +45,17 @@ test('assistant does not hide request failures behind repeated generic replies',
   assert.ok(platform.includes('Do not recycle generic filler or repeat a previous answer'));
 });
 
-test('ordinary research wording is recognised by a functioning word-boundary matcher', () => {
-  assert.ok(platform.includes(String.raw`return /\b(search|google|web search`));
-  assert.ok(platform.includes('look for|find (?:me )?(?:online|on the web|sources|information|out|a source|articles|websites)|research'));
+test('ordinary research wording is recognised by the actual client search matcher', () => {
+  const literal = platform.match(/return (\/.+\/i)\.test\(latest\)/)?.[1];
+  assert.ok(literal, 'The live-search matcher must exist in the client');
+  const parts = literal.match(/^\/([\s\S]+)\/([a-z]*)$/i);
+  assert.ok(parts, 'The live-search matcher must be a valid regular expression');
+  const matcher = new RegExp(parts[1], parts[2]);
+  assert.equal(matcher.test('Please search the web for current information'), true);
+  assert.equal(matcher.test('Can you find me a source about this?'), true);
+  assert.equal(matcher.test('What is the latest guidance today?'), true);
+  assert.equal(matcher.test('Explain how yeast works in bread'), false);
   assert.ok(platform.includes('live web search results retrieved by the app'));
-  assert.ok(!platform.includes(String.raw`return /\\\\b(search|google|web search`));
 });
 
 test('the service worker shipped by Vite uses the same fresh cache version as its source copy', async () => {
