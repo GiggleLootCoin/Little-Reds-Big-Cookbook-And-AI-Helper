@@ -171,8 +171,10 @@ async function askSupabaseSearch(query: string, signal: AbortSignal) {
 
 function isWebSearchCapabilityQuestion(message: string) {
   const text = message.trim();
-  return /^(?:(?:hey|hi)[, ]+)?(?:can|could|are|do|will)\s+(?:you|this assistant|the assistant|the app)\s+(?:(?:actually|really|currently)\s+)*(?:able to\s+)?(?:search|browse|look up)\s+(?:the\s+)?(?:live\s+)?web(?:\s+at all|\s+for me)?\s*[?!.]*$/i.test(text)
-    || /^(?:do you have|does this app have)\s+(?:a\s+)?(?:live\s+)?web\s+(?:search|browsing)\s*[?!.]*$/i.test(text);
+  const asksAbility = /\b(?:can|could|are|do|does|will)\b.{0,55}\b(?:you|this assistant|the assistant|the app|it)\b.{0,75}\b(?:search|browse|look up|access)\b.{0,45}\b(?:web|internet|online)\b/i.test(text)
+    || /\b(?:do you|does this app|can this assistant)\s+have\s+(?:live\s+)?(?:web|internet)\s+(?:access|search|browsing)\b/i.test(text)
+    || /\b(?:are you|is this assistant|is the app)\s+(?:able to|capable of)\s+(?:independently\s+)?(?:search|browse|access)\b.{0,35}\b(?:web|internet|online)\b/i.test(text);
+  return asksAbility && (text.includes('?') || text.split(/\s+/).length <= 18);
 }
 
 function getLiveSearchQuery(message: string) {
