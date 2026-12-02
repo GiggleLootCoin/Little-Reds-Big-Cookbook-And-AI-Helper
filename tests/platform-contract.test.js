@@ -158,6 +158,8 @@ test('personal Recipe Box stores user-created recipes locally and supports backu
   assert.ok(app.includes("page === 'saved'"));
   assert.ok(app.includes('SAVE TO MY RECIPE BOX'));
   assert.ok(app.includes('BACK UP MY RECIPE BOX'));
+  assert.ok(app.includes('SAVE RECIPE CHANGES'));
+  assert.ok(app.includes('setEditingRecipeId(r.id)'));
   assert.ok(app.includes("items.filter(item => item.id !== r.id)"));
   assert.ok(app.includes("page === 'about'"));
   assert.ok(app.includes("page === 'feedback'"));
