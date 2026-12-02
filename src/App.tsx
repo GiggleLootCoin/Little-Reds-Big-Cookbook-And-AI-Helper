@@ -1636,9 +1636,9 @@ function App() {
             <div className="book-cover-rule"/>
             <p className="book-kicker">A COOKBOOK FOR THE WAY WE REALLY EAT</p>
             <h1>Little Red’s<br/><em>Big Cookbook</em></h1>
-            <p className="book-subtitle">With Built In AI Helper</p>
+            <p className="book-subtitle">And AI Helper</p>
             <p className="book-promise">A generous collection of recipes, ingredient inspiration and practical kitchen know-how.</p>
-            <div className="book-cover-image"><img src={appImage('images/little-red-cover-art.svg')} alt="Original illustrated signature food artwork for Little Red’s Big Cookbook" decoding="async"/></div>
+            <div className="book-cover-image"><img src={appImage('images/little-red-cover-art.svg')} alt="Cookbook cover artwork for Little Red’s Big Cookbook And AI Helper" decoding="async"/></div>
             <p className="book-credit">CREATED BY <b>LittleRedBigSmile</b></p>
           </section>
           <section className="book-introduction">
