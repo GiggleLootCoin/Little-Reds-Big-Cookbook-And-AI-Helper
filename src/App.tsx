@@ -1568,13 +1568,13 @@ function App() {
                 <button className="signature-save-link" onClick={() => setPage('about')}>SAVE TO MY HOME SCREEN <span>↓</span></button>
               </div>
               <button className="home-book-preview" type="button" onClick={() => setPage('book')} aria-label="Open the full cookbook">
-                <img src={appImage('images/cookbook-app-icon.jpg')} alt="" loading="lazy" decoding="async"/>
+                <img src={appImage('icon.svg')} alt="" loading="lazy" decoding="async"/>
                 <span><small>THE NEW EDITION</small><b>Take a look inside</b><i>OPEN THE BOOK ↗</i></span>
               </button>
               <div className="signature-byline"><span>CURATED WITH CARE</span><b>LittleRedBigSmile</b></div>
             </div>
             <div className="signature-image signature-book-art">
-              <img src={appImage('images/cookbook-app-icon.jpg')} alt="Little Red’s Big Cookbook And AI Helper — the illustrated cover by LittleRedBigSmile" fetchPriority="high" decoding="async"/>
+              <img src={appImage('images/little-red-cover-art.svg')} alt="Little Red’s Big Cookbook signature food artwork" fetchPriority="high" decoding="async"/>
               <div className="signature-image-shade"/>
               <div className="signature-image-caption"><small>THE NEW EDITION · READY TO EXPLORE</small><b>Little Red’s Big Cookbook</b><span>Recipes, clever ingredient ideas and your built-in AI kitchen companion.</span></div>
               <div className="signature-edition-mark">RED’S<br/><span>01</span></div>
@@ -1645,7 +1645,7 @@ function App() {
             <h1>Little Red’s<br/><em>Big Cookbook</em></h1>
             <p className="book-subtitle">And AI Helper</p>
             <p className="book-promise">A generous collection of recipes, ingredient inspiration and practical kitchen know-how.</p>
-            <div className="book-cover-image"><img src={appImage('images/cookbook-app-icon.jpg')} alt="The finished Little Red’s Big Cookbook And AI Helper cover by LittleRedBigSmile" decoding="async" fetchPriority="high"/></div>
+            <div className="book-cover-image"><img src={appImage('images/little-red-cover-art.svg')} alt="Little Red’s Big Cookbook signature food artwork" decoding="async" fetchPriority="high"/></div>
             <p className="book-credit">CREATED BY <b>LittleRedBigSmile</b></p>
           </section>
           <section className="book-introduction">
@@ -1802,7 +1802,7 @@ function App() {
           <small>YOUR GUIDE TO THE WHOLE KITCHEN</small><h1>Everything you can do.<br/><em>And how to do it.</em></h1>
           <p className="about-intro">Little Red’s Big Cookbook With Built In AI Helper brings recipes, kitchen tools and an all-round AI companion together in one place. Here is a straightforward guide to what is available, where to find it and how to get the best out of it.</p>
           <section className="install-guide" aria-labelledby="install-guide-title">
-            <div className="install-guide-art"><img src={appImage('images/cookbook-app-icon.jpg')} alt="The cookbook cover used as the app icon" decoding="async"/></div>
+            <div className="install-guide-art"><img src={appImage('icon.svg')} alt="The cookbook cover used as the app icon" decoding="async"/></div>
             <div className="install-guide-copy">
               <small>KEEP IT CLOSE</small><h2 id="install-guide-title">Save the cookbook to your home screen.</h2>
               <p>Add it once and it will sit on your phone like an app. The red-and-gold cookbook cover is the artwork used for its home-screen icon.</p>
