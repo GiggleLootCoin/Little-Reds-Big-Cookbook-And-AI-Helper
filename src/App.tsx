@@ -1408,7 +1408,7 @@ function App() {
                 <span>{matches.length ? 'BEST MATCHES FIRST' : 'TRY ANOTHER COMBINATION'}</span>
               </div>
               {matches.length ? <div className="grid">{matches.map(card)}</div> : <p className="ingredient-no-match">Try a broader ingredient name, or ask Red’s AI Companion for ideas beyond the cookbook collection.</p>}
-              <button className="ingredient-ai-link" type="button" onClick={() => { setInput('Give me several practical dish ideas using these ingredients: ' + ingredients + '. Tell me which extra basics I might need, and give clear quantities and steps for the best options.'); setPage('assistant'); }}>ASK RED’S AI FOR MORE IDEAS <span>↗</span></button>
+              <button className="ingredient-ai-link" type="button" onClick={() => { setPage('assistant'); ask('Give me several practical dish ideas using these ingredients: ' + ingredients + '. Tell me which extra basics I might need, and give clear quantities and steps for the best options.'); }}>ASK RED’S AI FOR MORE IDEAS <span>↗</span></button>
             </section>
           )}
         </main>
