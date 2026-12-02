@@ -63,7 +63,7 @@ async function searchWeb(query: string) {
 
   // Try engines in small parallel groups. This is quicker than waiting through
   // six serial timeouts, while avoiding a burst at every provider simultaneously.
-  for (let offset = 0; offset < engines.length && combined.length < 8; offset += 3) {
+  for (let offset = 0; offset < engines.length; offset += 3) {
     const batch = engines.slice(offset, offset + 3);
     const outcomes = await Promise.allSettled(batch.map(([name, url]) => searchOneEngine(name, url)));
     outcomes.forEach((outcome, index) => {
@@ -83,7 +83,7 @@ async function searchWeb(query: string) {
   if (!combined.length) {
     throw new Error('All keyless public search routes failed. ' + failures.join(' | '));
   }
-  return combined.slice(0, 8).map((item, index) => ({ ...item, index: index + 1 }));
+  return combined.slice(0, 12).map((item, index) => ({ ...item, index: index + 1 }));
 }
 
 async function browseLiveWeb(query: string) {
@@ -112,7 +112,7 @@ async function browseLiveWeb(query: string) {
   // Search first, then retrieve the strongest available pages. Search snippets
   // remain available if a publisher blocks page reading.
   const found = await searchWeb(query);
-  const pageReads = await Promise.all(found.filter((item: any) => !item.read).slice(0, 4).map(async (item: any) => {
+  const pageReads = await Promise.all(found.filter((item: any) => !item.read).slice(0, 3).map(async (item: any) => {
     const controller = new AbortController();
     const timer = window.setTimeout(() => controller.abort(), 16000);
     try {
@@ -125,7 +125,7 @@ async function browseLiveWeb(query: string) {
       if (!response.ok) throw new Error('Page reader returned HTTP ' + response.status);
       const pageText = (await response.text()).replace(/\u0000/g, '').trim();
       if (pageText.length < 100) throw new Error('Page did not return enough readable text.');
-      return { ...item, content: pageText.slice(0, 7000), read: true };
+      return { ...item, content: pageText.slice(0, 6500), read: true };
     } catch {
       return { ...item, read: false };
     } finally {
