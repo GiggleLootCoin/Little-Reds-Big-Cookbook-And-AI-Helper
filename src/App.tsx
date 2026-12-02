@@ -1729,7 +1729,7 @@ function App() {
           <small>YOUR EVERYDAY AI COMPANION</small>
           <h1>Ask Red’s AI Companion.</h1>
           <p>
-            Your built-in AI companion is ready whenever you open the cookbook. Ask questions naturally—no separate model download, API key or installation is required. Online AI, web research, image creation and photo analysis depend on the availability and limits of free services. Avoid sharing private or sensitive information.
+            Your built-in AI companion is ready whenever you open the cookbook. Ask questions naturally—no separate model download or installation is required. Live web research can use the optional private search connection below; AI, search, image creation and photo analysis depend on external services and their free-use limits. Avoid sharing private or sensitive information.
           </p>
           <div className="chatlayout">
             <aside>
