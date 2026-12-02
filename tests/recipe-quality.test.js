@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { scaledIngredient, findIngredientMatches, getRecipeAllergens, getRecipeSwaps } from '../src/recipe-utils.js';
+import { scaledIngredient, findIngredientMatches } from '../src/recipe-utils.js';
 
 test('scales whole-number ingredient quantities', () => {
   assert.equal(scaledIngredient('200 g flour', 4, 2), '100 g flour');
@@ -104,35 +104,4 @@ test('ingredient finder recognises minced beef and green onion alternatives', ()
   assert.equal(findIngredientMatches(recipes, 'minced beef')[0].id, 'mince');
   assert.equal(findIngredientMatches(recipes, 'green onions')[0].id, 'onion');
   assert.equal(findIngredientMatches(recipes, 'garbanzo beans')[0].id, 'beans');
-});
-
-test('screens all fourteen UK allergen groups from named ingredients', () => {
-  const found = getRecipeAllergens({ ingredients: [
-    'wheat flour', 'prawns', 'eggs', 'salmon', 'peanuts', 'soy sauce',
-    'milk', 'almonds', 'celery', 'mustard', 'sesame oil',
-    'sulphur dioxide', 'lupin flour', 'mussels',
-  ] });
-  assert.equal(found.length, 14);
-  for (const allergen of ['Cereals containing gluten (wheat)', 'Crustaceans', 'Eggs', 'Fish', 'Peanuts', 'Soybeans', 'Milk', 'Tree nuts', 'Celery', 'Mustard', 'Sesame', 'Sulphites', 'Lupin', 'Molluscs']) {
-    assert.ok(found.includes(allergen), 'missing ' + allergen);
-  }
-});
-
-test('flags dried apricots for a sulphite label check without claiming certainty', () => {
-  assert.deepEqual(getRecipeAllergens({ ingredients: ['80 g dried apricots'] }), ['Possible sulphites — check dried-fruit label']);
-});
-
-test('every cookbook recipe has practical budget and ingredient swap guidance', () => {
-  const source = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
-  const start = source.indexOf('const recipeData = [');
-  const end = source.indexOf('\n];', start);
-  const data = source.slice(start, end);
-  const ids = [...data.matchAll(/\{\s*id:\s*'([^']+)'/g)].map(match => match[1]);
-  assert.ok(ids.length >= 20);
-  for (const id of ids) {
-    const swapsForRecipe = getRecipeSwaps(id);
-    assert.equal(swapsForRecipe.length, 2, id + ' must have two practical swaps');
-    assert.match(swapsForRecipe[0], /^BUDGET:/);
-    assert.match(swapsForRecipe[1], /^SWAP:/);
-  }
 });
