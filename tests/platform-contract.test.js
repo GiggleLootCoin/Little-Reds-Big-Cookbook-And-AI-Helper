@@ -17,21 +17,21 @@ test('photo MIME validation accepts only supported image formats', () => {
   assert.ok(platform.includes(String.raw`/^image\/(jpeg|png|webp)$/i`));
 });
 
-test('explicit live web searches cannot silently fall back to an ungrounded model', () => {
+test('explicit live web searches retrieve current web results before AI synthesis', () => {
   assert.ok(platform.includes('function requiresLiveWebSearch'));
-  assert.ok(platform.includes('Google Search did not return verifiable source links'));
-  assert.ok(platform.includes('I have not substituted an answer from training knowledge'));
+  assert.ok(platform.includes("route: '/api/search'"));
+  assert.ok(platform.includes('askSupabaseSearch(query, signal)'));
+  assert.ok(platform.includes('LIVE WEB SEARCH RESULTS RETRIEVED JUST NOW'));
   assert.ok(platform.includes("mode: 'search-unavailable'"));
 });
 
-
-test('Gemini response sources are preserved for the chat UI', () => {
-  assert.ok(platform.includes('sources: Array.isArray(result.sources)'));
-  assert.ok(platform.includes('sources: result.sources'));
+test('live search source titles and URLs are preserved as clickable citations', () => {
+  assert.ok(platform.includes('sources: liveSources.map'));
+  assert.ok(platform.includes("'](' + source.url + ')'"));
 });
 
-test('companion explains live research honestly and supports source-backed answers', () => {
+test('companion explains live research honestly and does not rely on Gemini secret', () => {
   assert.ok(platform.includes('LIVE WEB RESEARCH IS A REAL CAPABILITY'));
   assert.ok(platform.includes('Never tell the user that web results are limited because of your source data'));
-  assert.ok(platform.includes('sources: Array.isArray(result.sources)'));
+  assert.ok(platform.includes('function askSupabaseSearch'));
 });
