@@ -1769,7 +1769,7 @@ function App() {
           <small>YOUR EVERYDAY AI COMPANION</small>
           <h1>Ask Red’s AI Companion.</h1>
           <p>
-            Meet Red’s AI Companion: your all-round helper for ingredient ideas, recipes, accurate measurements, cooking times, substitutions, photo questions, creative projects and everyday conversation. Ask naturally, follow up, explore ideas and work things out together. Red’s Companion is part of the cookbook and is ready whenever you need a hand.
+            A proper all-round companion for cooking, research, everyday questions, technology, learning and creative work. Ask for a live web search whenever you need current information: the companion uses Google Search, checks the pages it finds and can show source links with its answer. It should never pass off old knowledge as a fresh search.
           </p>
           <div className="chatlayout">
             <aside>
@@ -1777,7 +1777,7 @@ function App() {
                 <Sparkles />
               </div>
               <h3>Red’s AI Companion</h3>
-              <p>Everyday intelligence · kitchen know-how</p>
+              <p>Everyday help · live web research · kitchen know-how</p>
               <section className="memory-history-panel" style={{margin:'18px 0',padding:14,border:'1px solid #59383c',borderRadius:12,background:'#111114'}}>
                 <h4 style={{marginTop:0}}>CHAT HISTORY</h4>
                 <button type="button" className="voice-toggle-action" onClick={startNewChat}><Plus size={15}/> START A NEW CHAT</button>
@@ -1810,6 +1810,8 @@ function App() {
               {[
                 'Find dishes from the ingredients you already have',
                 'Scale recipes, calculate quantities and convert measurements',
+                'Search the live web for current information, with source links when search succeeds',
+                'Compare information, explain evidence and separate verified facts from possibilities',
                 'Use the built-in ingredient finder and practical offline kitchen tools',
                 'Keep saved recipes and chat history privately on this device',
                 'Ask naturally for recipes, calculations, image ideas and everyday help—no separate AI installation is required',
@@ -1855,7 +1857,7 @@ function App() {
             </aside>
             <section className="chat">
               <div className="chathead">
-                <div><b>● Red’s AI Companion</b><span>Ask in your own words</span></div>
+                <div><b>● Red’s AI Companion</b><span>General AI · Google Search for live research · source links when available</span></div>
                 <div style={{display:'flex',gap:8,flexWrap:'wrap',justifyContent:'flex-end'}}>
                   <button className="chat-download" type="button" onClick={startNewChat}><Plus size={15}/> NEW CHAT</button>
                   <button className="chat-download" type="button" onClick={downloadConversation}><FileDown size={15}/> DOWNLOAD CHAT</button>
@@ -1871,7 +1873,7 @@ function App() {
                 {[
                   'What can I make with eggs and potatoes?',
                   'Scale a recipe to 6 people',
-                  'How many grams are in 2 cups of flour?',
+                  'Search the web for the latest guidance on storing cooked rice, with sources',
                 ].map(x => (
                   <button onClick={() => ask(x)}>{x}</button>
                 ))}
