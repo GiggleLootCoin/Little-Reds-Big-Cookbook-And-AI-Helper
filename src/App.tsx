@@ -1504,7 +1504,7 @@ function App() {
                   <option value="">Automatic female voice (when available)</option>
                   {availableVoices.filter(item => item.lang.toLowerCase().startsWith(language.slice(0, 2).toLowerCase())).map(item => <option key={item.voiceURI || item.name} value={item.name}>{item.name} · {item.lang}</option>)}
                 </select>
-                <small>Voice choices depend on the voices installed on your phone or browser. Install additional language voices in your Android text-to-speech settings.
+                <small>Voice choices depend on the voices installed on your phone or browser. Install additional language voices in your Android text-to-speech settings.</small>
               </div>
             </aside>
             <section className="chat">
