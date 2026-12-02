@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { api, image as imageTools } from './platform';
+import { KittenTTS, createBrowserAudioPlayer, type KittenTTSVoiceId } from '@kittentts/web';
 import { scaledIngredient, findIngredientMatches } from './recipe-utils.js';
 import {
   ChefHat,
@@ -988,6 +989,12 @@ function App() {
     [language, setLanguage] = useState('en-GB'),
     [availableVoices, setAvailableVoices] = useState<SpeechSynthesisVoice[]>([]),
     [selectedVoice, setSelectedVoice] = useState(() => { try { return localStorage.getItem('little-red-cookbook-voice-v1') || ''; } catch { return ''; } }),
+    [speechEngine, setSpeechEngine] = useState<'device' | 'kitten'>(() => { try { return localStorage.getItem('little-red-cookbook-speech-engine-v1') === 'kitten' ? 'kitten' : 'device'; } catch { return 'device'; } }),
+    [kittenVoice, setKittenVoice] = useState<KittenTTSVoiceId>(() => { try { return (localStorage.getItem('little-red-cookbook-kitten-voice-v1') as KittenTTSVoiceId) || 'bella'; } catch { return 'bella'; } }),
+    [kittenSpeed, setKittenSpeed] = useState(() => { try { return Number(localStorage.getItem('little-red-cookbook-kitten-speed-v1') || '1'); } catch { return 1; } }),
+    [kittenStatus, setKittenStatus] = useState('Not downloaded'),
+    [kittenProgress, setKittenProgress] = useState(0),
+    [kittenLoading, setKittenLoading] = useState(false),
     [imagePrompt, setImagePrompt] = useState(''),
     [generatedImage, setGeneratedImage] = useState(''),
     [imageBusy, setImageBusy] = useState(false),
@@ -1025,6 +1032,9 @@ function App() {
     try { return localStorage.getItem('little-red-cookbook-memory-enabled-v1') !== 'false'; } catch { return true; }
   });
   const handsFreeRef = useRef(false);
+  const kittenTtsRef = useRef<KittenTTS | null>(null);
+  const kittenInitRef = useRef<Promise<KittenTTS> | null>(null);
+  const kittenPlayer = useMemo(() => createBrowserAudioPlayer(), []);
   const askLockRef = useRef(false);
   useEffect(() => {
     const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -1081,6 +1091,7 @@ function App() {
       try { localStorage.setItem('little-red-cookbook-chat-history-v2', JSON.stringify(chatSessions.slice(0,20))); } catch {}
     }
   }, [chatSessions]);
+  useEffect(() => () => { void kittenTtsRef.current?.dispose(); }, []);
   useEffect(() => {
     if (!('speechSynthesis' in window)) return;
     const loadVoices = () => setAvailableVoices(window.speechSynthesis.getVoices());
@@ -1088,14 +1099,63 @@ function App() {
     window.speechSynthesis.addEventListener?.('voiceschanged', loadVoices);
     return () => window.speechSynthesis.removeEventListener?.('voiceschanged', loadVoices);
   }, []);
-  function speakReply(text: string, locale = language) {
-    if (!voice || !('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') return;
+  async function ensureKittenTts() {
+    if (kittenTtsRef.current) return kittenTtsRef.current;
+    if (kittenInitRef.current) return kittenInitRef.current;
+    if (!language.toLowerCase().startsWith('en')) throw new Error('KittenTTS Nano currently supports English only. Choose Device voices for other languages.');
+    setKittenLoading(true);
+    setKittenStatus('Preparing local voice model…');
+    setKittenProgress(0);
+    const pending = KittenTTS.create(
+      { model: 'nano-int8', defaultVoice: kittenVoice, speed: kittenSpeed, analytics: false, ortNumThreads: 2, player: kittenPlayer },
+      (progress, info) => {
+        setKittenProgress(Math.round(progress * 100));
+        if (info?.stage === 'downloading') setKittenStatus('Downloading local voice model…');
+        else if (info?.stage === 'cached' || info?.stage === 'complete') setKittenStatus('Ready · saved on this device');
+      },
+    );
+    kittenInitRef.current = pending;
+    try {
+      const engine = await pending;
+      kittenTtsRef.current = engine;
+      setKittenStatus('Ready · saved on this device');
+      setKittenProgress(100);
+      return engine;
+    } catch (error) {
+      setKittenStatus(error instanceof Error ? error.message : 'Could not load the local voice model.');
+      throw error;
+    } finally {
+      kittenInitRef.current = null;
+      setKittenLoading(false);
+    }
+  }
+  async function prepareKittenVoice() {
+    try { await ensureKittenTts(); } catch { /* Device voices remain available if model setup fails. */ }
+  }
+  async function speakReply(text: string, locale = language) {
+    if (!voice) return;
+    if (speechEngine === 'kitten' && locale.toLowerCase().startsWith('en')) {
+      try {
+        window.speechSynthesis?.cancel();
+        setVoiceSpeaking(true);
+        const engine = await ensureKittenTts();
+        await engine.speak(text, { voice: kittenVoice, speed: kittenSpeed, onPlaybackStart: () => setVoiceSpeaking(true) });
+        setVoiceSpeaking(false);
+        if (handsFreeRef.current) window.setTimeout(() => mic(), 500);
+        return;
+      } catch {
+        setVoiceSpeaking(false);
+      }
+    } else if (speechEngine === 'kitten' && !locale.toLowerCase().startsWith('en')) {
+      setKittenStatus('KittenTTS Nano is English-only. Device voices are being used for this language.');
+    }
+    if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') return;
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = locale;
     const languagePrefix = locale.toLowerCase().split('-')[0];
     const chosen = availableVoices.find(item => item.name === selectedVoice && item.lang.toLowerCase().startsWith(languagePrefix));
-    const femaleVoiceName = /\b(female|woman|zira|samantha|victoria|karen|moira|tessa|serena|susan|aria|jenny|sara|eva|amy|emma|libby|sonia|hazel)\b/i;
+    const femaleVoiceName = /\\b(female|woman|zira|samantha|victoria|karen|moira|tessa|serena|susan|aria|jenny|sara|eva|amy|emma|libby|sonia|hazel)\\b/i;
     const matchingVoice = chosen
       || availableVoices.find(item => item.lang.toLowerCase().startsWith(languagePrefix) && femaleVoiceName.test(item.name))
       || availableVoices.find(item => item.lang.toLowerCase().startsWith(languagePrefix));
