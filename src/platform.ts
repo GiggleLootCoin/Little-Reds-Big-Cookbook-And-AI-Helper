@@ -52,7 +52,7 @@ async function searchWeb(query: string) {
       });
       const raw = await response.text();
       if (!response.ok) {
-        const detail = raw.replace(/\\s+/g, ' ').slice(0, 140);
+        const detail = raw.replace(/\s+/g, ' ').slice(0, 140);
         throw new Error('HTTP ' + response.status + (detail ? ': ' + detail : ''));
       }
       const results = extractReaderSearchResults(raw, 6);
