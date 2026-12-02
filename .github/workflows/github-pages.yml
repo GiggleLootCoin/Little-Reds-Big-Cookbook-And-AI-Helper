@@ -47,7 +47,7 @@ jobs:
           const result = await response.json();
           if (!response.ok) throw new Error('Supabase health endpoint returned HTTP ' + response.status + '.');
           if (result.aiConfigured !== true) {
-            console.warn('GEMINI_API_KEY is not visible to the Edge Function yet. The cookbook will still publish; online Gemini chat and photo analysis will remain unavailable until the secret is added under Edge Functions → Secrets.');
+            console.warn('GEMINI_API_KEY is not visible to the Edge Function yet. Gemini is therefore skipped; the cookbook uses its verified free AI and photo-analysis fallbacks until the private Gemini secret becomes visible.');
           } else {
             console.log('Supabase AI secret detected. Configured model: ' + result.model);
           }
