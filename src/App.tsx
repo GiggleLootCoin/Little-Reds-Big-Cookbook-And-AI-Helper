@@ -836,8 +836,10 @@ const nav = [
   ['places', 'Explore'],
   ['book', 'Cookbook'],
   ['assistant', 'AI Companion'],
-  ['saved', 'Saved'],
+  ['saved', 'My Recipe Box'],
   ['gallery', 'Gallery'],
+  ['about', 'About & Privacy'],
+  ['feedback', 'Feedback'],
 ];
 type GalleryImage = { id: string; dataUrl: string; prompt: string; createdAt: number };
 const GALLERY_DB = 'little-red-big-cookbook-gallery';
@@ -964,6 +966,15 @@ function App() {
     [active, setActive] = useState<any>(null),
     [servings, setServings] = useState(4),
     [saved, setSaved] = useState<string[]>(() => { try { const value = JSON.parse(localStorage.getItem('little-red-cookbook-saved-v1') || '[]'); return Array.isArray(value) ? value.filter((item: any) => typeof item === 'string') : []; } catch { return []; } }),
+    [myRecipes, setMyRecipes] = useState<any[]>(() => { try { const value = JSON.parse(localStorage.getItem('little-red-cookbook-my-recipes-v1') || '[]'); return Array.isArray(value) ? value.filter((item: any) => item && typeof item.id === 'string' && typeof item.name === 'string') : []; } catch { return []; } }),
+    [recipeDraftName, setRecipeDraftName] = useState(''),
+    [recipeDraftRegion, setRecipeDraftRegion] = useState('My kitchen'),
+    [recipeDraftTime, setRecipeDraftTime] = useState('30'),
+    [recipeDraftServings, setRecipeDraftServings] = useState('4'),
+    [recipeDraftIngredients, setRecipeDraftIngredients] = useState(''),
+    [recipeDraftSteps, setRecipeDraftSteps] = useState(''),
+    [recipeDraftNotes, setRecipeDraftNotes] = useState(''),
+    [recipeDraftCollection, setRecipeDraftCollection] = useState('My favourites'),
     [input, setInput] = useState(''),
     [dockInput, setDockInput] = useState(''),
     [busy, setBusy] = useState(false),
@@ -1039,6 +1050,7 @@ function App() {
     readGalleryImages().then(setGallery).catch(() => setGallery([])).finally(() => setGalleryReady(true));
   }, []);
   useEffect(() => { try { localStorage.setItem('little-red-cookbook-saved-v1', JSON.stringify(saved)); } catch {} }, [saved]);
+  useEffect(() => { try { localStorage.setItem('little-red-cookbook-my-recipes-v1', JSON.stringify(myRecipes)); } catch {} }, [myRecipes]);
   useEffect(() => { try { localStorage.setItem('little-red-cookbook-chat-v1', JSON.stringify(chat.slice(-100))); } catch {} }, [chat]);
   useEffect(() => {
     try { localStorage.setItem('little-red-cookbook-memories-v1', JSON.stringify(memories)); } catch {}
@@ -1742,18 +1754,40 @@ function App() {
           )}
         </main>
       ) : page === 'saved' ? (
-        <main className="content">
-          <small>YOUR PERSONAL COLLECTION</small>
-          <h1>Saved recipes.</h1>
-          <div className="grid">
-            {data.filter(r => saved.includes(r.id)).map(card)}
-          </div>
-          {!saved.length && (
-            <p className="muted">
-              Tap the heart on any recipe to save it here on this device.
-            </p>
-          )}
+        <main className="content recipe-box-page">
+          <small>YOUR PERSONAL COOKBOOK · PRIVATE TO THIS BROWSER</small>
+          <h1>My Recipe Box.</h1>
+          <p>Keep the recipes you love, plus dishes you have created yourself. Your Recipe Box is saved in this browser on this device; it is not yet cloud-synchronised.</p>
+          <section className="recipe-box-add">
+            <div><span>ADD SOMETHING OF YOUR OWN</span><h2>Put your recipe in the book.</h2><p>Save your own dishes with ingredients, clear steps, notes and a collection name.</p></div>
+            <form onSubmit={event => { event.preventDefault(); if (!recipeDraftName.trim() || !recipeDraftIngredients.trim() || !recipeDraftSteps.trim()) return; const recipe = { id: 'my-recipe-' + Date.now(), name: recipeDraftName.trim(), region: recipeDraftRegion.trim() || 'My kitchen', time: Math.max(1, Number(recipeDraftTime) || 30), servings: Math.max(1, Number(recipeDraftServings) || 4), image: appImage('images/food/photo-1547592180-85f173990554.jpg'), intro: recipeDraftNotes.trim() || 'A recipe from your own kitchen.', chefTip: recipeDraftNotes.trim(), ingredients: recipeDraftIngredients.split('\n').map((x:string)=>x.trim()).filter(Boolean), steps: recipeDraftSteps.split('\n').map((x:string)=>x.trim()).filter(Boolean), tags: recipeDraftIngredients.toLowerCase().split(/[^a-z]+/).filter(Boolean), collection: recipeDraftCollection.trim() || 'My favourites', personalNotes: recipeDraftNotes.trim(), createdAt: Date.now(), custom: true }; setMyRecipes(items => [recipe, ...items]); setRecipeDraftName(''); setRecipeDraftIngredients(''); setRecipeDraftSteps(''); setRecipeDraftNotes(''); }}>
+              <label>Recipe name<input required value={recipeDraftName} onChange={e=>setRecipeDraftName(e.target.value)} placeholder="e.g. Mum’s Sunday stew"/></label>
+              <div className="recipe-box-form-row"><label>Collection<input value={recipeDraftCollection} onChange={e=>setRecipeDraftCollection(e.target.value)} placeholder="My favourites"/></label><label>Category / origin<input value={recipeDraftRegion} onChange={e=>setRecipeDraftRegion(e.target.value)} placeholder="My kitchen"/></label></div>
+              <div className="recipe-box-form-row"><label>Prep and cook time (minutes)<input type="number" min="1" value={recipeDraftTime} onChange={e=>setRecipeDraftTime(e.target.value)}/></label><label>Servings<input type="number" min="1" value={recipeDraftServings} onChange={e=>setRecipeDraftServings(e.target.value)}/></label></div>
+              <label>Ingredients <small>One ingredient per line, with quantities</small><textarea required rows={5} value={recipeDraftIngredients} onChange={e=>setRecipeDraftIngredients(e.target.value)} placeholder={'400 g potatoes\n1 onion\n2 tbsp olive oil'}/></label>
+              <label>Cooking instructions <small>One step per line</small><textarea required rows={5} value={recipeDraftSteps} onChange={e=>setRecipeDraftSteps(e.target.value)} placeholder={'Prepare the ingredients.\nCook until tender.\nSeason and serve.'}/></label>
+              <label>Personal notes, tips or changes<textarea rows={3} value={recipeDraftNotes} onChange={e=>setRecipeDraftNotes(e.target.value)} placeholder="What makes this recipe special? What would you change next time?"/></label>
+              <button className="redbtn" type="submit"><Plus size={16}/> SAVE TO MY RECIPE BOX</button>
+            </form>
+          </section>
+          <section className="recipe-box-section"><div className="recipe-box-section-heading"><div><small>YOUR OWN CREATIONS</small><h2>Recipes from your kitchen</h2></div><span>{myRecipes.length} saved</span></div>
+            {myRecipes.length ? <div className="grid">{myRecipes.map(card)}</div> : <p className="muted">Your own recipes will appear here when you add one above.</p>}
+          </section>
+          <section className="recipe-box-section"><div className="recipe-box-section-heading"><div><small>BOOKMARKED FROM THE COOKBOOK</small><h2>Recipes you want to keep</h2></div><span>{saved.length} saved</span></div>
+            <div className="grid">{data.filter(r => saved.includes(r.id)).map(card)}</div>
+            {!saved.length && <p className="muted">Tap the heart on any cookbook recipe to keep it here.</p>}
+          </section>
+          <p className="recipe-box-storage-note">Your recipes stay in this browser on this device. Export or cloud backup is not yet available for this section. Avoid clearing browser data until you have copied any important recipes elsewhere.</p>
         </main>
+      ) : page === 'about' ? (
+        <main className="content information-page"><small>THE PROMISE BEHIND THE PROJECT</small><h1>Made with care. Built with respect.</h1>
+          <section><h2>A note from the creator</h2><p>Little Red’s Big Cookbook was created with a great deal of love, care and consideration for the people who use it. It is intended to be useful, welcoming and enjoyable — a place to explore food, learn, create and get a helping hand. Its creator, <b>LittleRedBigSmile</b>, believes people deserve respect and clear information about the tools they use.</p></section>
+          <section><h2>How your information is handled today</h2><p><b>Saved recipes, chat history, memories and gallery copies</b> are stored in this browser on your device. They do not automatically synchronise between devices. Clearing browser data can remove them.</p><p><b>AI conversations:</b> when you send a message, the app sends the relevant conversation context (up to the latest 24 messages) to the active AI provider so it can respond. The creator does not operate or personally review those providers’ processing systems.</p><p><b>Photo analysis:</b> when you choose to analyse a photo, the resized image and your question are sent through the Supabase AI function to the configured vision provider. A free community vision fallback may be used and may log requests. Do not submit confidential or sensitive images.</p><p><b>Live web search:</b> your search query is sent to public search services to retrieve results. <b>Image generation:</b> your prompt is sent to the selected community image provider.</p><p><b>Important privacy limit:</b> this release does not provide end-to-end encryption or cloud storage designed to make user data technically inaccessible to the project administrator. The app is designed to keep personal saves local, but online AI providers process the content you deliberately submit. Please do not enter passwords, payment details or confidential information.</p></section>
+          <section><h2>What the app does</h2><p>The cookbook runs in your browser and can be installed as a Progressive Web App on supported devices. Recipes, favourites, your own recipe entries, chat history and gallery copies are stored locally. Online AI, live search, photo understanding and image creation require internet access and depend on third-party services and their availability. Device speech input and spoken voices depend on your browser and Android settings.</p></section>
+          <section><h2>Privacy controls</h2><p>You can remove individual saved conversations, memories, gallery images and your own recipe entries. Recipe Box and chat data currently live in browser storage; there is no cross-device account sync in this release. Keep a separate copy of anything you cannot afford to lose.</p></section>
+        </main>
+      ) : page === 'feedback' ? (
+        <main className="content information-page"><small>HELP MAKE THE COOKBOOK BETTER</small><h1>Issues & ideas.</h1><section><h2>Tell me what needs attention</h2><p>LittleRedBigSmile welcomes reports about problems with Little Red’s Big Cookbook and suggestions for improving this project. Suggestions are considered carefully, but the creator decides which changes are practical and suitable to add.</p><p>Email contact is reserved exclusively for cookbook-related problems and suggestions. A dedicated email address has not yet been configured in this release, so no non-working contact form or invented address is shown.</p></section><section className="feedback-youtube"><h2>The best way to reach the creator</h2><p>Visit the YouTube channel, join a livestream and speak with the creator there, or leave a comment on any video. Subscribe to keep up with new songs, livestreams and original content.</p><a href="https://youtube.com/@little-red-big-smile?si=U1pBT09zB91GBrW3" target="_blank" rel="noopener noreferrer">VISIT LITTLE REDBIGSMILE ON YOUTUBE ↗</a></section></main>
       ) : page === 'gallery' ? (
         <main className="content gallery-page">
           <div className="gallery-title-row">
