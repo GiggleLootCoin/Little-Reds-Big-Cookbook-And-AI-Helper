@@ -1601,3 +1601,9 @@ footer a{color:#ff9b82!important;font-size:9px;font-weight:900;letter-spacing:.0
 
 .recipe-collection-filter{display:flex;align-items:center;gap:12px;margin:8px 0 18px;color:#ffb198;font-size:9px;font-weight:900;letter-spacing:.12em}
 .recipe-collection-filter select{min-height:40px;max-width:260px;padding:0 12px;border:1px solid #694047;border-radius:9px;background:#151216;color:#f8e9df;font-size:12px}
+
+.feedback-email{margin:18px 0 4px;padding:16px;border:1px solid #704047;border-radius:12px;background:#171316}
+.feedback-email>b{display:block;margin-bottom:13px;color:#fff1e8;font-size:clamp(14px,2vw,18px);overflow-wrap:anywhere}
+.feedback-email>div{display:flex;flex-wrap:wrap;gap:10px}
+.feedback-email a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 14px;border:1px solid #a94b4b;border-radius:999px;background:linear-gradient(120deg,#e65043,#872538);color:#fff!important;font-size:9px;font-weight:900;letter-spacing:.06em;text-decoration:none}
+@media(max-width:520px){.feedback-email>div{flex-direction:column}.feedback-email a{width:100%}}
