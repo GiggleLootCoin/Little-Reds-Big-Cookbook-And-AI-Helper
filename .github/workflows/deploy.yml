@@ -18,7 +18,7 @@ jobs:
       - run: npm test
       - run: npx tsc --noEmit
       - run: npm run build
-      - name: Smoke-test live Bing web search
+      - name: Smoke-test live web search
         run: |
           node --input-type=module <<'NODE'
           const response = await fetch('https://pikjqncyiunmheyfgmll.supabase.co/functions/v1/cookbook-ai', {
@@ -38,5 +38,5 @@ jobs:
             console.error('Live search smoke test failed:', data);
             process.exit(1);
           }
-          console.log('Bing live web search returned', data.results.length, 'real results from', data.provider);
+          console.log('Live web search returned', data.results.length, 'real results from', data.provider);
           NODE
