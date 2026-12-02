@@ -21,8 +21,8 @@ Product title: **Little Red’s Big Cookbook With Built In AI Helper**
 8. Accessibility and responsive layout: usable on Android phones, tablets and desktop browsers, including installable PWA behaviour where supported.
 
 ## AI architecture
-- Use free/community inference endpoints directly from the browser only where their public terms and CORS support permit.
-- Never embed private credentials or ask visitors to paste secret keys into public client code.
+- Use the existing Supabase `cookbook-ai` Edge Function as the primary Gemini backend. Keep `GEMINI_API_KEY` only in Supabase Edge Function secrets; never embed private credentials in browser code or the repository.
+- Use free/community inference endpoints as secondary fallbacks only where their public terms and CORS support permit. Clearly identify the limited offline helper if every online route fails.
 - Keep an offline cooking helper as a fallback, but never describe canned offline responses as full general AI.
 - Live web research must retrieve actual results and include exact source URLs. If search or extraction fails, say so and do not invent current facts.
 - Community inference and search services can be rate-limited, queued or unavailable. Explain this honestly; do not promise unlimited availability.
@@ -32,8 +32,9 @@ Product title: **Little Red’s Big Cookbook With Built In AI Helper**
 - `npm test`, `npx tsc --noEmit` and `npm run build` pass in GitHub Actions.
 - No references to RedAI/GGUF remain in the Cookbook UI or runtime.
 - Main ingredient discovery, recipe details, serving scaling, saved recipes, downloads, photo upload, gallery, language selection, voice controls and live search are exercised.
-- Chat works without an AppDeploy allowance or AppDeploy account.
-- Live search returns clickable source URLs when it succeeds and an honest failure message when it does not.
+- Chat works through the existing Supabase Gemini function without an AppDeploy allowance or AppDeploy account.
+- GitHub Pages validation checks the Supabase function's health and reports whether the private Gemini secret is configured.
+- Live search returns clickable source URLs when Google Search grounding supplies them; otherwise it does not invent sources.
 - Verify mobile layout at phone width and avoid claims of device testing that has not been performed.
 
 ## Creator credit
