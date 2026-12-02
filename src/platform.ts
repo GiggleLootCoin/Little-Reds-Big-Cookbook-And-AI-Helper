@@ -130,7 +130,7 @@ async function askSupabaseSearch(query: string, signal: AbortSignal) {
 
 function requiresLiveWebSearch(messages: Array<{ role: string; content: string }>) {
   const latest = [...messages].reverse().find(message => message.role === 'user')?.content || '';
-  return /\\b(search|google|web search|look up|look for|find (?:me )?(?:online|on the web|sources|information|out|a source|articles|websites)|research|give (?:me )?sources|cite sources|check (?:the )?(?:latest|current)|latest|today|right now|currently|this week|recent news|breaking news|current price|weather|opening hours|live availability)\\b/i.test(latest);
+  return /\b(search|google|web search|look up|look for|find (?:me )?(?:online|on the web|sources|information|out|a source|articles|websites)|research|give (?:me )?sources|cite sources|check (?:the )?(?:latest|current)|latest|today|right now|currently|this week|recent news|breaking news|current price|weather|opening hours|live availability)\b/i.test(latest);
 }
 
 async function askHostedAI(messages: Array<{ role: string; content: string }>, language: string) {
