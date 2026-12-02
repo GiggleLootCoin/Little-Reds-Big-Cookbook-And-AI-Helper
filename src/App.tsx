@@ -1881,7 +1881,7 @@ function App() {
               </div>
               <section className="photo-question" aria-label="Ask about a photo" style={{margin:'16px 0',padding:16,border:'1px solid #59313b',borderRadius:14,background:'#171315',display:'grid',gap:12}}>
                 <div style={{display:'flex',alignItems:'center',gap:9,fontWeight:800}}><Camera size={18}/> ASK ABOUT A PHOTO</div>
-                <p style={{margin:0,fontSize:13,opacity:.8}}>Choose a photo from your phone or take a new one. Ask me to identify ingredients, read a label, or explain what is shown.</p>
+                <p style={{margin:0,fontSize:13,opacity:.8}}>Choose a photo from your phone or take a new one. Ask me to identify ingredients, read a label, or explain what is shown. Photos are sent to Supabase for analysis; if Gemini is unavailable, a free NVIDIA vision service may process the image. That trial service may log requests, so do not upload private or confidential photos.</p>
                 <label htmlFor="companion-photo" className="redbtn" style={{justifySelf:'start',cursor:'pointer'}}>
                   <ImagePlus size={16}/> {cameraFile ? 'CHANGE PHOTO' : 'CHOOSE / TAKE PHOTO'}
                 </label>
