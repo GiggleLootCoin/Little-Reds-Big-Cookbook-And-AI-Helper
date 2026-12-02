@@ -13,7 +13,7 @@ A responsive, installable ingredient-led cookbook with Red’s AI companion.
 - Retrieve live public web results for explicit research and current questions, and include the exact result URLs as clickable sources. If the search service fails, report that honestly.
 - Generate original images from text prompts and save creations to the device gallery.
 - Ask questions about photos from the phone camera or gallery, including ingredient identification and label reading.
-- Save cookbook favourites and create a personal Recipe Box with your own recipes, ingredients, methods, notes and named collections; delete personal entries and export a JSON backup to the device.
+- Save cookbook favourites and create a personal Recipe Box with your own recipes, ingredients, methods, notes and named collections; edit or delete personal entries and export a JSON backup to the device.
 - Keep chat history locally in the browser.
 - Read the About & Privacy page for current data-flow disclosures and the Feedback page for the creator's YouTube contact route.
 - Read replies aloud, use hands-free browser speech input, choose from the original reply-language options and select voices actually exposed by the device.
