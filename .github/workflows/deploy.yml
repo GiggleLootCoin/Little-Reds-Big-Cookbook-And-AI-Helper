@@ -39,7 +39,7 @@ jobs:
             console.error('Live search does not allow browser access from the published cookbook:', cors);
             process.exit(1);
           }
-          if (!response.ok || !Array.isArray(data.results) || data.results.length === 0 || !data.results.every(item => typeof item.title === 'string' && item.title.trim() && typeof item.url === 'string' && /^https?:\\/\\//i.test(item.url))) {
+          if (!response.ok || !Array.isArray(data.results) || data.results.length === 0 || !data.results.every(item => typeof item.title === 'string' && item.title.trim() && typeof item.url === 'string' && (item.url.startsWith('https://') || item.url.startsWith('http://')))) {
             console.error('Live search smoke test failed:', data);
             process.exit(1);
           }
