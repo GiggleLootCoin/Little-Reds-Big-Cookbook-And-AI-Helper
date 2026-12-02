@@ -9,11 +9,11 @@ test('browser client calls the existing private Supabase AI function', () => {
   assert.ok(platform.includes("route: '/api/ask'"));
   assert.ok(platform.includes("route: '/api/ask-image'"));
   assert.ok(platform.includes('payload: { messages, webSearch: true, language }'));
-  assert.doesNotMatch(platform, /GEMINI_API_KEY\\s*[:=]/);
+  assert.doesNotMatch(platform, /GEMINI_API_KEY\s*[:=]/);
 });
 
 test('photo MIME validation accepts only supported image formats', () => {
-  assert.ok(platform.includes(String.raw`/^image\\/(jpeg|png|webp)$/i`));
+  assert.ok(platform.includes(String.raw`/^image\/(jpeg|png|webp)$/i`));
 });
 
 test('offline fallback is explicitly identified as limited', () => {
