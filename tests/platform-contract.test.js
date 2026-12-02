@@ -51,3 +51,20 @@ test('ordinary research wording is recognised by a functioning word-boundary mat
   assert.ok(platform.includes('live web search results retrieved by the app'));
   assert.ok(!platform.includes(String.raw`return /\\\\b(search|google|web search`));
 });
+
+test('the service worker shipped by Vite uses the same fresh cache version as its source copy', async () => {
+  const [source, deployed] = await Promise.all([
+    readFile(new URL('../service-worker.js', import.meta.url), 'utf8'),
+    readFile(new URL('../public/service-worker.js', import.meta.url), 'utf8'),
+  ]);
+  assert.equal(deployed, source);
+  assert.match(deployed, /little-red-cookbook-v56/);
+});
+
+test('Gemini is the primary hosted AI and public free providers are explicit fallbacks', () => {
+  assert.ok(platform.includes("['Supabase Gemini', async () =>"));
+  assert.ok(platform.indexOf("['Supabase Gemini'") < platform.indexOf("['Kilo free model router'"));
+  assert.ok(platform.indexOf("['Kilo free model router'") < platform.indexOf("['Vexa AI'"));
+  assert.ok(platform.includes('function languageLabel'));
+  assert.ok(platform.includes("es: 'Spanish'"));
+});
