@@ -45,6 +45,37 @@ jobs:
           }
           console.log('Live web search v12 returned', data.results.length, 'real results from', data.provider);
           NODE
+      - name: Smoke-test working Supabase photo analysis
+        run: |
+          node --input-type=module <<'NODE'
+          const imageResponse = await fetch('https://upload.wikimedia.org/wikipedia/commons/3/3f/JPEG_example_flower.jpg');
+          if (!imageResponse.ok) throw new Error('Public test image could not be retrieved.');
+          const image = Buffer.from(await imageResponse.arrayBuffer()).toString('base64');
+          const response = await fetch('https://pikjqncyiunmheyfgmll.supabase.co/functions/v1/cookbook-ai', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'apikey': 'sb_publishable_f-dgKx9zNF-GRg1kTsnnnA_34W8_4G5',
+              'Origin': 'https://gigglelootcoin.github.io'
+            },
+            body: JSON.stringify({
+              route: '/api/ask-image',
+              payload: { image, mimeType: 'image/jpeg', question: 'Describe the visible subject of this image in one sentence.' }
+            }),
+            signal: AbortSignal.timeout(60000)
+          });
+          const data = await response.json().catch(() => ({}));
+          const cors = response.headers.get('access-control-allow-origin');
+          if (cors !== 'https://gigglelootcoin.github.io' && cors !== '*') {
+            console.error('Photo analysis endpoint does not permit browser CORS:', cors);
+            process.exit(1);
+          }
+          if (!response.ok || typeof data.answer !== 'string' || !data.answer.trim()) {
+            console.error('Supabase photo-analysis smoke test failed:', data);
+            process.exit(1);
+          }
+          console.log('Real photo analysis passed through Supabase using', data.provider || data.mode || 'Gemini', ':', data.answer.slice(0, 180));
+          NODE
       - name: Smoke-test free AI reply providers
         run: |
           node --input-type=module <<'NODE'
