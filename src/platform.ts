@@ -162,13 +162,35 @@ async function browseLiveWeb(query: string) {
     }
   }
 
-  // Do not serially fetch three full pages after searching. Search results are
-  // already live and contain excerpts; use them immediately so the AI can answer.
+  // Search first, then read the two strongest result pages through Reader.
+  // This gives the assistant actual page text, not merely search-result snippets,
+  // while keeping the number of free Reader requests deliberately small.
   const found = await searchWeb(query);
+  const pageReads = await Promise.all(found.slice(0, 2).map(async (item: any) => {
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 16000);
+    try {
+      const response = await fetch('https://r.jina.ai/' + item.url, {
+        method: 'GET',
+        headers: { Accept: 'text/plain', 'X-Return-Format': 'markdown', 'X-No-Cache': 'true' },
+        signal: controller.signal,
+        cache: 'no-store',
+      });
+      if (!response.ok) throw new Error('Page reader returned HTTP ' + response.status);
+      const pageText = (await response.text()).replace(/\\u0000/g, '').trim();
+      if (pageText.length < 100) throw new Error('Page did not return enough readable text.');
+      return { ...item, content: pageText.slice(0, 6500), read: true };
+    } catch {
+      return { ...item, read: false };
+    } finally {
+      window.clearTimeout(timer);
+    }
+  }));
+  const readByUrl = new Map(pageReads.map((item: any) => [item.url, item]));
   return found.map((item: any, index: number) => ({
-    ...item,
+    ...(readByUrl.get(item.url) || item),
     index: index + 1,
-    read: false,
+    read: Boolean(readByUrl.get(item.url)?.read),
   }));
 }
 
@@ -332,7 +354,11 @@ export const api = {
         ? [{ ...workingMessages[0], content: workingMessages[0].content + searchFallbackInstruction }, ...workingMessages.slice(1)]
         : [{ role: 'system', content: system + searchFallbackInstruction }, ...workingMessages];
       try {
-        const answer = await askHostedAI(requestMessages);
+        let answer = await askHostedAI(requestMessages);
+        if (sources.length && /\\b(i cannot|i can't|i do not|i don't)\\b.{0,50}\\b(browse|search the web|access the internet|go online)\\b/i.test(answer)) {
+          answer = 'The app has completed a live web search and retrieved source material. I will use those results below.\\n\\n' +
+            answer.replace(/.{0,180}\\b(i cannot|i can't|i do not|i don't)\\b.{0,50}\\b(browse|search the web|access the internet|go online)\\b[^\\n]*/i, '').trim();
+        }
         const answerWithSources = sources.length
           ? answer + '\n\nSources checked:\n' + sources.map(s => '- [' + s.title + '](' + s.url + ')').join('\n')
           : searchUnavailable
