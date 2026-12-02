@@ -78,29 +78,27 @@ export function extractReaderSearchResults(markdown, limit = 5) {
     ) return;
     seen.add(url);
     results.push({
-      title: String(title || parsed.hostname).replace(/\\s+/g, ' ').trim().slice(0, 180),
+      title: String(title || parsed.hostname).replace(/\s+/g, ' ').trim().slice(0, 180),
       url,
-      content: String(context || title || '').replace(/\\s+/g, ' ').trim().slice(0, 1800),
+      content: String(context || title || '').replace(/\s+/g, ' ').trim().slice(0, 1800),
       index: results.length + 1,
     });
   };
 
-  // Jina Reader usually returns Markdown links; keep the surrounding excerpt as context.
-  const markdownLinks = /\\[([^\\]]{3,220})\\]\\((https?:\\/\\/[^)\\s]+)\\)/g;
+  const markdownLinks = /\[([^\]]{3,220})\]\((https?:\/\/[^)\s]+)\)/g;
   let match;
   while ((match = markdownLinks.exec(raw)) && results.length < limit) {
     const context = raw.slice(Math.max(0, match.index - 220), Math.min(raw.length, match.index + 1400));
     add(match[1], match[2], context);
   }
 
-  // Some engines are rendered as plain URL lines rather than Markdown links.
   if (results.length < limit) {
-    const lines = raw.split(/\\r?\\n/);
+    const lines = raw.split(/\r?\n/);
     for (let i = 0; i < lines.length && results.length < limit; i += 1) {
-      const urls = lines[i].match(/https?:\\/\\/[^\\s<>\\])}]+/g) || [];
+      const urls = lines[i].match(/https?:\/\/[^\s<>\])}]+/g) || [];
       for (const candidate of urls) {
         const clean = candidate.replace(/[.,!?;:]+$/, '');
-        const title = lines[i].replace(clean, '').replace(/^#+\\s*/, '').trim();
+        const title = lines[i].replace(clean, '').replace(/^#+\s*/, '').trim();
         const context = lines.slice(Math.max(0, i - 1), Math.min(lines.length, i + 3)).join(' ');
         add(title, clean, context);
         if (results.length >= limit) break;
