@@ -1421,7 +1421,26 @@ function App() {
             <div className="feature-heading"><div><small>03 / FOLLOW YOUR APPETITE</small><h2>Choose a craving.<br/><em>Meet your next favourite.</em></h2></div><p>Comforting classics, bright flavours and dishes from kitchens around the world. Pick what sounds good today.</p></div>
             <div className="collection-grid">{data.slice(6,12).map((r,index) => <button className="collection-card" key={r.id} onClick={() => {setActive(r);setServings(r.servings);}}><div className="collection-image"><img src={r.image} alt={r.name} loading="lazy" decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/><span>0{index+1}</span></div><small>{r.region.toUpperCase()} · {r.time} MIN</small><b>{r.name}</b><i>DISCOVER RECIPE ↗</i></button>)}</div>
           </section>
-          <section className="companion-strip"><div className="companion-mark">✳</div><div><small>04 / A SECOND PAIR OF HANDS</small><h2>Kitchen companion. Life companion.</h2><p>Get help with recipe steps, quantities, conversions and substitutions — or ask about anything beyond the kitchen.</p></div><button onClick={() => setPage('assistant')}>MEET YOUR AI COMPANION <span>↗</span></button></section>
+          <section className="creator-music" aria-labelledby="creator-music-title">
+            <div className="creator-music-copy">
+              <small>05 / FROM THE CREATOR</small>
+              <p className="creator-eyebrow">SUPPORT THY DEV</p>
+              <h2 id="creator-music-title">A little love keeps independent creativity cooking.</h2>
+              <p>If this cookbook brings something useful to your kitchen, please consider supporting the independent creator behind it. Visit LittleRedBigSmile on YouTube for her music, videos and other creative work. Every view, listen, like, comment, share and subscription is genuinely appreciated.</p>
+              <div className="creator-music-links">
+                <a href="https://youtube.com/@little-red-big-smile?si=U1pBT09zB91GBrW3" target="_blank" rel="noopener noreferrer">VISIT MY YOUTUBE CHANNEL ↗</a>
+                <a href="https://youtube.com/playlist?list=PLJjpSU2JUfak&si=8svXKNDe92XFA7__" target="_blank" rel="noopener noreferrer">OPEN THE MUSIC PLAYLIST ↗</a>
+              </div>
+            </div>
+            <div className="creator-player">
+              <div className="creator-player-heading"><span>✦</span><div><b>MUSIC WHILE YOU MAKE</b><small>Press play and let it accompany your cooking.</small></div></div>
+              <div className="creator-player-frame">
+                <iframe title="LittleRedBigSmile music playlist" src="https://www.youtube-nocookie.com/embed/videoseries?list=PLJjpSU2JUfak" loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen></iframe>
+              </div>
+              <small className="creator-player-note">Optional listening · playback stays under your control.</small>
+            </div>
+          </section>
+          <section className="companion-strip"><div className="companion-mark">✳</div><div><small>06 / A SECOND PAIR OF HANDS</small><h2>Kitchen companion. Life companion.</h2><p>Get help with recipe steps, quantities, conversions and substitutions — or ask about anything beyond the kitchen.</p></div><button onClick={() => setPage('assistant')}>MEET YOUR AI COMPANION <span>↗</span></button></section>
           <p className="creator-signoff">MADE FOR CURIOUS COOKS · <b>LittleRedBigSmile</b> <span>♥</span></p>
         </main>
  ) : page === 'book' ? (
@@ -1432,7 +1451,7 @@ function App() {
             <p className="book-kicker">A COOKBOOK FOR THE WAY WE REALLY EAT</p>
             <h1>Little Red’s<br/><em>Big Cookbook</em></h1>
             <p className="book-subtitle">With Built In AI Helper</p>
-            <p className="book-promise">Good food. Big flavours. Your kitchen, your way.</p>
+            <p className="book-promise">A generous collection of recipes, ingredient inspiration and practical kitchen know-how.</p>
             <div className="book-cover-image"><img src={heroSlides[0].image} alt="A dish from the cookbook" decoding="async" onError={showFoodFallback}/></div>
             <p className="book-credit">CREATED BY <b>LittleRedBigSmile</b></p>
           </section>
@@ -1747,6 +1766,8 @@ function App() {
         <b>LITTLE RED’S BIG COOKBOOK WITH BUILT IN AI HELPER</b>
         <span>By LittleRedBigSmile</span>
         <span>Good food. Big flavours. Creative ideas. Your kitchen, your way.</span>
+        <a href="https://youtube.com/@little-red-big-smile?si=U1pBT09zB91GBrW3" target="_blank" rel="noopener noreferrer">SUPPORT THY DEV · YOUTUBE ↗</a>
+        <a href="https://youtube.com/playlist?list=PLJjpSU2JUfak&si=8svXKNDe92XFA7__" target="_blank" rel="noopener noreferrer">LISTEN TO THE MUSIC ↗</a>
       </footer>
     </div>
   );
