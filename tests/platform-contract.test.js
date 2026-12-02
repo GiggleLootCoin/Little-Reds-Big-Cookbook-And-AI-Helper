@@ -9,7 +9,7 @@ test('browser client calls the existing private Supabase AI function', () => {
   assert.ok(platform.includes("'/functions/v1/cookbook-ai'"));
   assert.ok(platform.includes("route: '/api/ask'"));
   assert.ok(platform.includes("route: '/api/ask-image'"));
-  assert.ok(platform.includes('payload: { messages, webSearch, language }'));
+  assert.ok(platform.includes('payload: { messages, webSearch, language: languageLabel(language) }'));
   assert.ok(platform.includes("['Supabase Gemini', async () =>"));
   assert.ok(platform.indexOf("['Supabase Gemini'") < platform.indexOf("['Kilo free model router'"));
   assert.doesNotMatch(platform, /GEMINI_API_KEY\s*[:=]/);
