@@ -83,6 +83,47 @@ jobs:
           console.error('No free AI reply provider passed:', failures);
           process.exit(1);
           NODE
+      - name: Smoke-test real image generation providers
+        run: |
+          node --input-type=module <<'NODE'
+          const prompt = 'A single red apple on a plain cream plate, simple studio photograph';
+          const providers = [
+            async () => {
+              const response = await fetch('https://vexa-ai.pages.dev/image', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ prompt, model: 'flux' }),
+                signal: AbortSignal.timeout(30000)
+              });
+              const data = await response.json().catch(() => ({}));
+              if (!response.ok || data?.success !== true || typeof data?.proxy_url !== 'string') {
+                throw new Error(data?.error || 'Vexa image endpoint returned HTTP ' + response.status);
+              }
+              const image = await fetch(data.proxy_url, { signal: AbortSignal.timeout(30000) });
+              if (!image.ok || !image.headers.get('content-type')?.startsWith('image/')) throw new Error('Vexa did not deliver an image file.');
+              return 'Vexa Flux';
+            },
+            async () => {
+              const url = new URL('https://image.pollinations.ai/prompt/' + encodeURIComponent(prompt));
+              url.searchParams.set('width', '512');
+              url.searchParams.set('height', '512');
+              url.searchParams.set('model', 'flux');
+              url.searchParams.set('nologo', 'true');
+              const response = await fetch(url, { signal: AbortSignal.timeout(45000) });
+              if (!response.ok || !response.headers.get('content-type')?.startsWith('image/')) throw new Error('Pollinations did not deliver an image file.');
+              return 'Pollinations';
+            }
+          ];
+          let passed = false;
+          for (const provider of providers) {
+            try {
+              console.log('Real image generation passed:', await provider());
+              passed = true;
+              break;
+            } catch (error) { console.warn('Image provider unavailable:', error.message); }
+          }
+          if (!passed) console.warn('No public image-generation provider passed this smoke test; the app must report provider failures honestly.');
+          NODE
       - name: Check free multimodal photo-analysis provider
         run: |
           node --input-type=module <<'NODE'
