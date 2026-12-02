@@ -1007,7 +1007,6 @@ function App() {
   const [memoryEnabled, setMemoryEnabled] = useState(() => {
     try { return localStorage.getItem('little-red-cookbook-memory-enabled-v1') !== 'false'; } catch { return true; }
   });
-  const [searchGateway, setSearchGateway] = useState(() => { try { return localStorage.getItem('little-red-cookbook-search-gateway-v1') || ''; } catch { return ''; } });
   const handsFreeRef = useRef(false);
   const askLockRef = useRef(false);
   useEffect(() => {
@@ -1016,6 +1015,7 @@ function App() {
   }, []);
   const recognitionRef = useRef<any>(null);
   useEffect(() => {
+    try { localStorage.removeItem('little-red-cookbook-search-gateway-v1'); } catch {}
     readGalleryImages().then(setGallery).catch(() => setGallery([])).finally(() => setGalleryReady(true));
   }, []);
   useEffect(() => { try { localStorage.setItem('little-red-cookbook-saved-v1', JSON.stringify(saved)); } catch {} }, [saved]);
@@ -1755,11 +1755,8 @@ function App() {
                   ))}
                   {!chatSessions.length && <small style={{color:'#bbaaa2'}}>Your conversations will appear here as you chat.</small>}
                 </div>
-                <h4 style={{marginTop:20}}>LIVE WEB SEARCH CONNECTION</h4>
-                <p style={{fontSize:11,lineHeight:1.6,color:'#c6b9b0'}}>For reliable live search, connect your own private Google Apps Script gateway. Its Tavily API key stays on the server and is never stored in this browser. Without this connection, the app uses its limited public search fallback.</p>
-                <input aria-label="Private web search gateway URL" inputMode="url" value={searchGateway} onChange={e=>setSearchGateway(e.target.value)} placeholder="Paste your Google Apps Script /exec URL" style={{width:'100%',margin:'8px 0',padding:10,borderRadius:8,background:'#090a0c',color:'#fff',border:'1px solid #493337'}}/>
-                <button type="button" className="voice-toggle-action" onClick={()=>{const value=searchGateway.trim();if(value&&!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec(?:\?.*)?$/i.test(value)){alert('Please paste the deployed Google Apps Script web app URL ending in /exec.');return;}try{localStorage.setItem('little-red-cookbook-search-gateway-v1',value);}catch{}setSearchGateway(value);alert(value?'Private search gateway saved on this device. Test it by asking for a live web search.':'Private search gateway disconnected.');}}>SAVE SEARCH CONNECTION</button>
-                <small style={{display:'block',marginTop:8,color:'#a99790',lineHeight:1.5}}>Setup instructions and the private server script are included in the project repository under google-apps-script/.</small>
+                <h4 style={{marginTop:20}}>LIVE WEB RESEARCH</h4>
+                <p style={{fontSize:11,lineHeight:1.6,color:'#c6b9b0'}}>Automatic keyless research uses multiple public search engines and retrieves readable webpages where the publisher permits it. No API key, account or search connection setup is required. Public providers and websites can still impose their own availability and access limits.</p>
                 <h4 style={{marginTop:20}}>SAVED MEMORY</h4>
                 <p style={{fontSize:11,lineHeight:1.6,color:'#c6b9b0'}}>Save useful details you want Red’s companion to use in future chats. Nothing is added automatically.</p>
                 <label style={{display:'flex',alignItems:'center',gap:8,fontSize:11,color:'#f4d8ce'}}><input type="checkbox" checked={memoryEnabled} onChange={e=>setMemoryEnabled(e.target.checked)}/> USE SAVED MEMORIES IN NEW QUESTIONS</label>
