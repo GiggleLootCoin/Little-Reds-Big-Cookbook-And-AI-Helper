@@ -15,7 +15,10 @@ test('installable manifest describes the built-in AI honestly and uses a relativ
   assert.equal(manifest.scope, './');
   assert.equal(manifest.display, 'standalone');
   assert.match(manifest.description, /built-in AI companion/i);
-  assert.ok(manifest.icons.some(icon => icon.src === './icon.svg' && icon.type === 'image/svg+xml' && icon.sizes === 'any'));
+  assert.ok(manifest.icons.some(icon => icon.src === './icon-192.png' && icon.type === 'image/png' && icon.sizes === '192x192'));
+  const png = await readFile(new URL('../public/icon-192.png', import.meta.url));
+  assert.equal(png.readUInt32BE(16), 192);
+  assert.equal(png.readUInt32BE(20), 192);
   const icon = await readFile(new URL('../public/icon.svg', import.meta.url), 'utf8');
   assert.match(icon, /<svg[\s>]/);
   assert.match(icon, /<path/);
