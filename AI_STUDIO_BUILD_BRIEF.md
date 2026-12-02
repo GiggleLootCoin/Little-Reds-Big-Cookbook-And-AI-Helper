@@ -21,7 +21,7 @@ Product title: **Little Red’s Big Cookbook With Built In AI Helper**
 8. Accessibility and responsive layout: usable on Android phones, tablets and desktop browsers, including installable PWA behaviour where supported.
 
 ## AI architecture
-- Use the existing Supabase `cookbook-ai` Edge Function as the primary Gemini backend. Keep `GEMINI_API_KEY` only in Supabase Edge Function secrets; never embed private credentials in browser code or the repository.
+- Use the existing Supabase `cookbook-ai` Edge Function as the primary Gemini backend. Keep `GEMINI_API_KEY` only in Supabase Edge Function secrets; never embed private credentials in browser code or the repository. If the secret is unavailable, use tested free/community AI fallbacks and clearly report which service answered.
 - Use free/community inference endpoints as secondary fallbacks only where their public terms and CORS support permit. Clearly identify the limited offline helper if every online route fails.
 - Keep an offline cooking helper as a fallback, but never describe canned offline responses as full general AI.
 - Live web research must retrieve actual results and include exact source URLs. If search or extraction fails, say so and do not invent current facts.
@@ -34,7 +34,7 @@ Product title: **Little Red’s Big Cookbook With Built In AI Helper**
 - Main ingredient discovery, recipe details, serving scaling, saved recipes, downloads, photo upload, gallery, language selection, voice controls and live search are exercised.
 - Chat works through the existing Supabase Gemini function without an AppDeploy allowance or AppDeploy account.
 - GitHub Pages validation checks the Supabase function's health and reports whether the private Gemini secret is configured.
-- Live search returns clickable source URLs when Google Search grounding supplies them; otherwise it does not invent sources.
+- Live search retrieves actual public web results through DuckDuckGo/Bing and includes exact clickable source URLs; if search fails it does not invent sources.
 - Verify mobile layout at phone width and avoid claims of device testing that has not been performed.
 
 ## Creator credit
