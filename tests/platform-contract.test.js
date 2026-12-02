@@ -87,3 +87,10 @@ test('assistant source citations display their titles as clickable links', async
   assert.ok(app.includes(String.raw`const links = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)|(https?:\/\/[^\s]+)/g`));
   assert.ok(app.includes('{match[1]}</a>'));
 });
+
+test('assistant explains local history storage and community AI privacy', async () => {
+  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  assert.ok(app.includes('Your chat history and saved memories stay in this browser on this device.'));
+  assert.ok(app.includes('a free community provider may process them under its own terms'));
+  assert.ok(app.includes('Please do not share passwords or confidential information.'));
+});
