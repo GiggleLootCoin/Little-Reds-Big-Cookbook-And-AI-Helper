@@ -52,11 +52,11 @@ async function searchWeb(query: string) {
       throw new Error('Tavily keyless search returned HTTP ' + response.status);
     }
     const tavilyResults = (Array.isArray(body?.results) ? body.results : [])
-      .filter((item: any) => typeof item?.url === 'string' && /^https?:\\/\\//i.test(item.url))
+      .filter((item: any) => typeof item?.url === 'string' && /^https?:\/\//i.test(item.url))
       .map((item: any, index: number) => ({
         title: String(item.title || item.url).slice(0, 180),
         url: item.url,
-        content: String(item.content || item.raw_content || item.title || '').replace(/\\s+/g, ' ').trim().slice(0, 1800),
+        content: String(item.content || item.raw_content || item.title || '').replace(/\s+/g, ' ').trim().slice(0, 1800),
         index: index + 1,
       }))
       .filter((item: any) => item.content.length > 0);
