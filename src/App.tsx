@@ -836,6 +836,7 @@ const nav = [
   ['places', 'Explore'],
   ['book', 'Cookbook'],
   ['assistant', 'AI Companion'],
+  ['live', 'Live Voice'],
   ['saved', 'My Recipe Box'],
   ['gallery', 'Gallery'],
   ['about', 'About & Privacy'],
@@ -981,6 +982,7 @@ function App() {
     [dockInput, setDockInput] = useState(''),
     [busy, setBusy] = useState(false),
     [voice, setVoice] = useState(true),
+    [voiceSpeaking, setVoiceSpeaking] = useState(false),
     [listening, setListening] = useState(false),
     [handsFree, setHandsFree] = useState(false),
     [language, setLanguage] = useState('en-GB'),
@@ -1098,8 +1100,9 @@ function App() {
       || availableVoices.find(item => item.lang.toLowerCase().startsWith(languagePrefix) && femaleVoiceName.test(item.name))
       || availableVoices.find(item => item.lang.toLowerCase().startsWith(languagePrefix));
     if (matchingVoice) utterance.voice = matchingVoice;
-    utterance.onend = () => { if (handsFreeRef.current) window.setTimeout(() => mic(), 500); };
-    utterance.onerror = () => { if (handsFreeRef.current) window.setTimeout(() => mic(), 800); };
+    utterance.onstart = () => setVoiceSpeaking(true);
+    utterance.onend = () => { setVoiceSpeaking(false); if (handsFreeRef.current) window.setTimeout(() => mic(), 500); };
+    utterance.onerror = () => { setVoiceSpeaking(false); if (handsFreeRef.current) window.setTimeout(() => mic(), 800); };
     window.speechSynthesis.speak(utterance);
   }
   const filtered = useMemo(
@@ -1352,12 +1355,15 @@ function App() {
     }
   }
   function toggleHandsFree(enabled: boolean) {
+    const SR = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    if (enabled && !SR) { alert('Live voice input is not supported by this browser. Try Chrome on Android, allow microphone access, or use typed chat.'); return; }
     handsFreeRef.current = enabled;
     setHandsFree(enabled);
     if (!enabled) {
       recognitionRef.current?.stop?.();
       recognitionRef.current = null;
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      setVoiceSpeaking(false);
       setListening(false);
     } else {
       window.setTimeout(() => mic(), 250);
@@ -1785,9 +1791,17 @@ function App() {
           <p className="recipe-box-storage-note">Your recipes stay in this browser on this device. Use BACK UP MY RECIPE BOX to download a JSON copy. Automatic cloud backup and cross-device sync are not available yet. Avoid clearing browser data until you have downloaded a backup.</p>
         </main>
       ) : page === 'about' ? (
-        <main className="content information-page"><small>THE PROMISE BEHIND THE PROJECT</small><h1>Made with care. Built with respect.</h1>
-          <section><h2>A note from the creator</h2><p>Little Red’s Big Cookbook was created with a great deal of love, care and consideration for the people who use it. It is intended to be useful, welcoming and enjoyable — a place to explore food, learn, create and get a helping hand. Its creator, <b>LittleRedBigSmile</b>, believes people deserve respect and clear information about the tools they use.</p></section>
-          <section><h2>How your information is handled today</h2><p><b>Saved recipes, chat history, memories and gallery copies</b> are stored in this browser on your device. They do not automatically synchronise between devices. Clearing browser data can remove them.</p><p><b>AI conversations:</b> when you send a message, the app sends the relevant conversation context (up to the latest 24 messages) to the active AI provider so it can respond. The creator does not operate or personally review those providers’ processing systems.</p><p><b>Photo analysis:</b> when you choose to analyse a photo, the resized image and your question are sent through the Supabase AI function to the configured vision provider. A free community vision fallback may be used and may log requests. Do not submit confidential or sensitive images.</p><p><b>Live web search:</b> your search query is sent to public search services to retrieve results. <b>Image generation:</b> your prompt is sent to the selected community image provider.</p><p><b>Important privacy limit:</b> this release does not provide end-to-end encryption or cloud storage designed to make user data technically inaccessible to the project administrator. The app is designed to keep personal saves local, but online AI providers process the content you deliberately submit. Please do not enter passwords, payment details or confidential information.</p></section>
+        <main className="content information-page about-complete">
+          <small>YOUR GUIDE TO THE WHOLE KITCHEN</small><h1>Everything you can do.<br/><em>And how to do it.</em></h1>
+          <p className="about-intro">Little Red’s Big Cookbook With Built In AI Helper brings recipes, kitchen tools and an all-round AI companion together in one place. Here is a straightforward guide to what is available, where to find it and how to get the best out of it.</p>
+          <section><h2>01 · The cookbook</h2><p><b>Browse Recipes:</b> explore the recipe collection, search by dish or ingredient, and filter by region. Open any recipe to read the ingredients, detailed method and chef’s notes. Adjust serving sizes and use the AI to calculate quantities.</p><p><b>Ingredients:</b> enter what you already have, separated by commas. The ingredient finder looks for matching recipes; if you want more ideas beyond the current collection, ask the AI companion.</p><p><b>Explore:</b> discover regional food traditions and open recipes from different cuisines. <b>Cookbook:</b> browse the collection in a print-friendly layout and use your Android browser’s print menu to save a PDF.</p></section>
+          <section><h2>02 · Red’s AI Companion</h2><p>Open <b>AI Companion</b> to ask general questions, learn something, explore ideas, work through problems, get cooking help, calculate or scale ingredients, suggest substitutions, and request explanations. It is not limited to food.</p><p>For current information, clearly ask it to <b>search the live web</b>. When search succeeds, the app displays the sources and clickable links. For photos, choose or take a picture, write what you want to know, then tap <b>Analyse Photo</b>. The AI Creative Studio lets you describe an image, request a creation and save successful results to My Gallery. Online AI, search, photo analysis and image creation need internet access and can be affected by free-provider limits.</p></section>
+          <section className="about-live-guide"><h2>03 · Live hands-free voice</h2><p>Open <b>Live Voice</b>, choose your conversation language and an installed spoken voice, then tap <b>Start Hands-Free Chat</b>. Allow microphone access when Android asks. Speak after the status says Listening. Red’s reply is spoken aloud; when it finishes, the microphone opens again for your next turn. Tap <b>Stop Speaking</b> to cancel the current spoken reply, or <b>End Voice Session</b> to stop listening and speaking.</p><p><b>Voice choices:</b> the list comes from voices installed on your phone or supplied by the browser. To add more, open Android Settings and look under Text-to-speech output / Preferred engine / Language and install available voice data. The app cannot create voices that the phone does not provide.</p><p><b>Language:</b> choose from the language list in Live Voice. Speech recognition support varies by browser and language; the AI may still answer in the language you request, but spoken input may not work in every combination.</p><p><b>Important:</b> this browser-based version takes turns listening and speaking. It does not yet have the same continuous, interruptible, low-latency full-duplex voice engine as ChatGPT Live. Keep the page open and the screen awake for the most reliable session. Chrome on Android is the best first browser to try.</p><button type="button" className="about-open-live" onClick={() => setPage('live')}>OPEN LIVE VOICE ↗</button></section>
+          <section><h2>04 · Your personal spaces</h2><p><b>My Recipe Box:</b> save your own recipes with ingredients, steps, notes and collections. Edit or delete your entries and download a JSON backup. Favourites from the main cookbook appear here too.</p><p><b>My Gallery:</b> find images you have successfully created, download them or remove them. <b>Chat History:</b> search, reopen, rename and delete conversations. <b>Saved Memory:</b> manually add useful details, switch memory use on or off, and remove individual saved items.</p></section>
+          <section><h2>05 · Voice, access and device tips</h2><p>Spoken replies can be switched on or off. The microphone and voice selector use your browser and Android speech services. If the microphone does not start, check the site’s microphone permission in your browser settings, make sure another app is not using the microphone, and try Chrome. If a language has no matching voice, install its voice data in Android text-to-speech settings or select Automatic best match.</p><p>The app is a responsive Progressive Web App. In a supported Android browser, open the browser menu and choose <b>Install app</b> or <b>Add to Home screen</b>. The cookbook shell and previously cached assets may remain available offline; online AI and media features do not.</p></section>
+          <section><h2>06 · Privacy in plain English</h2><p>Favourites, your own recipes, chat history, saved memories and gallery copies are stored in this browser on this device. They do not automatically sync to another phone or browser. Back up important recipes and conversations yourself; clearing browser data can erase local information.</p><p>When you send an AI message, up to the latest 24 conversation messages may be sent to the active AI provider. Live web search sends your query to search services. Photo analysis sends the selected resized photo and question to the configured vision service. Image creation sends your written prompt to the selected image provider. Third-party providers process what you choose to submit.</p><p>This release does not provide end-to-end encryption or encrypted cloud sync. Do not submit passwords, payment information, confidential material or private photographs. AI can make mistakes; verify important allergy, medical and food-safety advice with authoritative sources.</p></section>
+          <section><h2>A note from the creator</h2><p>Created by <b>LittleRedBigSmile</b> with the intention of making a useful, welcoming space for food, curiosity, learning and creativity. Thank you for being part of it.</p></section>
+<p><b>Saved recipes, chat history, memories and gallery copies</b> are stored in this browser on your device. They do not automatically synchronise between devices. Clearing browser data can remove them.</p><p><b>AI conversations:</b> when you send a message, the app sends the relevant conversation context (up to the latest 24 messages) to the active AI provider so it can respond. The creator does not operate or personally review those providers’ processing systems.</p><p><b>Photo analysis:</b> when you choose to analyse a photo, the resized image and your question are sent through the Supabase AI function to the configured vision provider. A free community vision fallback may be used and may log requests. Do not submit confidential or sensitive images.</p><p><b>Live web search:</b> your search query is sent to public search services to retrieve results. <b>Image generation:</b> your prompt is sent to the selected community image provider.</p><p><b>Important privacy limit:</b> this release does not provide end-to-end encryption or cloud storage designed to make user data technically inaccessible to the project administrator. The app is designed to keep personal saves local, but online AI providers process the content you deliberately submit. Please do not enter passwords, payment details or confidential information.</p></section>
           <section><h2>What the app does</h2><p>The cookbook runs in your browser and can be installed as a Progressive Web App on supported devices. Recipes, favourites, your own recipe entries, chat history and gallery copies are stored locally. Online AI, live search, photo understanding and image creation require internet access and depend on third-party services and their availability. Device speech input and spoken voices depend on your browser and Android settings.</p></section>
           <section><h2>Privacy controls</h2><p>You can remove individual saved conversations, memories, gallery images and your own recipe entries. Recipe Box and chat data currently live in browser storage; there is no cross-device account sync in this release. Keep a separate copy of anything you cannot afford to lose.</p></section>
         </main>
@@ -1813,6 +1827,28 @@ function App() {
               ))}
             </div>
           ) : <div className="gallery-empty"><Images size={48}/><h2>Your gallery is ready.</h2><p>Create an image in the AI Creative Studio and save it here on this device.</p><button className="redbtn" onClick={() => setPage('assistant')}><WandSparkles size={16}/> BACK TO COMPANION</button></div>}
+        </main>
+      ) : page === 'live' ? (
+        <main className="content live-voice-page">
+          <div className="live-voice-hero">
+            <div className="live-voice-orbit"><span><Mic size={38}/></span></div>
+            <small>RED’S LIVE VOICE COMPANION</small>
+            <h1>Let’s have a proper <em>conversation.</em></h1>
+            <p>Talk naturally about cooking, ideas, everyday questions, learning and creative projects. Start hands-free, listen to spoken replies, and keep the conversation going without typing each turn.</p>
+            <div className={'live-voice-status ' + (handsFree ? (listening ? 'is-listening' : voiceSpeaking || busy ? 'is-speaking' : 'is-active') : '')}><i/>{!handsFree ? 'VOICE SESSION OFF' : listening ? 'LISTENING — SPEAK WHEN READY' : voiceSpeaking ? 'RED IS SPEAKING' : busy ? 'THINKING' : 'VOICE SESSION ACTIVE'}</div>
+            <div className="live-voice-actions"><button type="button" className="live-voice-start" onClick={() => toggleHandsFree(!handsFree)}>{handsFree ? 'END VOICE SESSION' : 'START HANDS-FREE CHAT'}</button><button type="button" className="live-voice-secondary" onClick={() => { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); setVoiceSpeaking(false); if (handsFreeRef.current && !listening) window.setTimeout(() => mic(), 250); }}>STOP SPEAKING</button></div>
+            <small className="live-voice-hint">Keep this screen open. The first start may ask for microphone permission. You can stop the session at any time.</small>
+          </div>
+          <section className="live-voice-settings"><div><small>MAKE IT SOUND RIGHT</small><h2>Your voice & language</h2><p>Choose the language for your replies and microphone recognition, then select a voice available on this phone.</p></div>
+            <div className="live-voice-fields">
+              <label htmlFor="live-language">Conversation language<select id="live-language" value={language} onChange={e => { setLanguage(e.target.value); setSelectedVoice(''); try { localStorage.setItem('little-red-cookbook-voice-v1',''); } catch {} }}><option value="en-GB">English · United Kingdom</option><option value="en-US">English · United States</option><option value="es-ES">Spanish</option><option value="fr-FR">French</option><option value="de-DE">German</option><option value="it-IT">Italian</option><option value="pt-BR">Portuguese · Brazil</option><option value="nl-NL">Dutch</option><option value="pl-PL">Polish</option><option value="ar-SA">Arabic</option><option value="hi-IN">Hindi</option><option value="zh-CN">Chinese · Mandarin</option><option value="ja-JP">Japanese</option><option value="ko-KR">Korean</option><option value="ru-RU">Russian</option><option value="tr-TR">Turkish</option><option value="sv-SE">Swedish</option><option value="el-GR">Greek</option></select></label>
+              <label htmlFor="live-voice">Spoken voice<select id="live-voice" value={selectedVoice} onChange={e => { setSelectedVoice(e.target.value); try { localStorage.setItem('little-red-cookbook-voice-v1',e.target.value); } catch {} }}><option value="">Automatic best match</option>{availableVoices.filter(item => item.lang.toLowerCase().startsWith(language.slice(0,2).toLowerCase())).map(item => <option key={item.voiceURI || item.name} value={item.name}>{item.name} · {item.lang}{item.default ? ' · DEFAULT' : ''}</option>)}</select></label>
+              <div className="live-voice-buttons"><button type="button" onClick={() => speakReply('Hello! This is a preview of the voice and language you selected. Let’s get cooking.',language)}>PREVIEW VOICE</button><button type="button" onClick={() => setVoice(current => !current)}>{voice ? 'SPOKEN REPLIES ON' : 'SPOKEN REPLIES OFF'}</button></div>
+              <small>{availableVoices.filter(item => item.lang.toLowerCase().startsWith(language.slice(0,2).toLowerCase())).length ? 'Voice options shown are installed and supplied by your device or browser.' : 'No installed voices were found for this language yet. Your browser may use its default voice; install a matching text-to-speech voice in Android settings for more choices.'}</small>
+            </div>
+          </section>
+          <section className="live-voice-transcript"><div><small>YOUR CONVERSATION</small><h2>Chat transcript</h2></div><button type="button" onClick={() => setPage('assistant')}>OPEN FULL AI CHAT →</button><div className="live-voice-last">{chat.slice(-4).map((message:any,index:number)=><p key={index}><b>{message.role === 'user' ? 'YOU' : 'RED'}</b>{message.content}</p>)}</div></section>
+          <p className="live-voice-limit">Voice availability depends on your browser and Android speech services. This version uses browser speech recognition and text-to-speech in alternating turns; it is hands-free, but it is not the same low-latency, full-duplex voice engine used by ChatGPT Live. Online AI replies require an internet connection.</p>
         </main>
       ) : (
         <main className="content chatpage">
@@ -1883,19 +1919,7 @@ function App() {
               <div className="assistant-preferences">
                 <label htmlFor="assistant-language">AI reply and spoken language</label>
                 <select id="assistant-language" value={language} onChange={e => setLanguage(e.target.value)}>
-                  <option value="en-GB">English (UK)</option>
-                  <option value="en-US">English (US)</option>
-                  <option value="es">Español</option>
-                  <option value="fr">Français</option>
-                  <option value="de">Deutsch</option>
-                  <option value="it">Italiano</option>
-                  <option value="pt">Português</option>
-                  <option value="nl">Nederlands</option>
-                  <option value="pl">Polski</option>
-                  <option value="ar">العربية</option>
-                  <option value="hi">हिन्दी</option>
-                  <option value="zh">中文（普通话）</option>
-                  <option value="ja">日本語</option>
+                  <option value="en-GB">English (UK)</option><option value="en-US">English (US)</option><option value="es-ES">Español</option><option value="fr-FR">Français</option><option value="de-DE">Deutsch</option><option value="it-IT">Italiano</option><option value="pt-BR">Português (Brasil)</option><option value="nl-NL">Nederlands</option><option value="pl-PL">Polski</option><option value="ar-SA">العربية</option><option value="hi-IN">हिन्दी</option><option value="zh-CN">中文（普通话）</option><option value="ja-JP">日本語</option><option value="ko-KR">한국어</option><option value="ru-RU">Русский</option><option value="tr-TR">Türkçe</option><option value="sv-SE">Svenska</option><option value="el-GR">Ελληνικά</option>
                 </select>
                 <label htmlFor="assistant-voice">Spoken voice</label>
                 <select id="assistant-voice" value={selectedVoice} onChange={e => { setSelectedVoice(e.target.value); try { localStorage.setItem('little-red-cookbook-voice-v1', e.target.value); } catch {} }}>
