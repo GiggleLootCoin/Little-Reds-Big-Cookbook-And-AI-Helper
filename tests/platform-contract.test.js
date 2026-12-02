@@ -94,3 +94,11 @@ test('assistant explains local history storage and community AI privacy', async 
   assert.ok(app.includes('a free community provider may process them under its own terms'));
   assert.ok(app.includes('Please do not share passwords or confidential information.'));
 });
+
+test('offline fallback is specific to the latest question rather than repeating generic filler', async () => {
+  const { answerOffline } = await import('../src/offline-assistant.js');
+  const answer = answerOffline([{ role: 'user', content: 'Why does sourdough rise slowly in a cold kitchen?' }]);
+  assert.ok(answer.includes('Why does sourdough rise slowly in a cold kitchen?'));
+  assert.ok(answer.includes('I will not make one up.'));
+  assert.ok(!answer.includes('Let’s work through that together.'));
+});
