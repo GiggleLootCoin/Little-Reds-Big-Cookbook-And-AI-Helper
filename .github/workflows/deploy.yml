@@ -118,7 +118,7 @@ jobs:
               ] }] })
             });
             const raw = await vexa.text();
-            const vexaAnswer = raw.split(/\\r?\\n/).filter(line => line.startsWith('data:') && !line.includes('[DONE]')).map(line => {
+            const vexaAnswer = raw.split(/\r?\n/).filter(line => line.startsWith('data:') && !line.includes('[DONE]')).map(line => {
               try { return JSON.parse(line.slice(5).trim())?.choices?.[0]?.delta?.content || ''; } catch { return ''; }
             }).join('').trim();
             if (vexa.ok && vexaAnswer) console.log('Vexa free vision returned a real image-aware reply:', vexaAnswer.slice(0, 180));
