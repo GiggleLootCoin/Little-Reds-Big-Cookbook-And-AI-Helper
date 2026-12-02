@@ -177,7 +177,7 @@ async function browseLiveWeb(query: string) {
         cache: 'no-store',
       });
       if (!response.ok) throw new Error('Page reader returned HTTP ' + response.status);
-      const pageText = (await response.text()).replace(/\\u0000/g, '').trim();
+      const pageText = (await response.text()).replace(/\u0000/g, '').trim();
       if (pageText.length < 100) throw new Error('Page did not return enough readable text.');
       return { ...item, content: pageText.slice(0, 6500), read: true };
     } catch {
@@ -338,7 +338,7 @@ export const api = {
           searchFailure = String(error?.message || error || 'Unknown search-provider error').slice(0, 700);
         }
       }
-      if (needsLiveWeb && searchUnavailable && /\\b(search|browse|look up|research|google|check online|find sources|read this|open this)\\b/i.test(String(latestUser))) {
+      if (needsLiveWeb && searchUnavailable && /\b(search|browse|look up|research|google|check online|find sources|read this|open this)\b/i.test(String(latestUser))) {
         return {
           data: {
             answer: 'I attempted a live web search, but the search service did not return usable results. I will not pretend that I searched.\n\nTechnical detail: ' + (searchFailure || 'No provider returned results.') + '\n\nPlease try again shortly; this is a search-provider failure, not a limitation of the language model.',
@@ -355,9 +355,9 @@ export const api = {
         : [{ role: 'system', content: system + searchFallbackInstruction }, ...workingMessages];
       try {
         let answer = await askHostedAI(requestMessages);
-        if (sources.length && /\\b(i cannot|i can't|i do not|i don't)\\b.{0,50}\\b(browse|search the web|access the internet|go online)\\b/i.test(answer)) {
+        if (sources.length && /\b(i cannot|i can't|i do not|i don't)\b.{0,50}\b(browse|search the web|access the internet|go online)\b/i.test(answer)) {
           answer = 'The app has completed a live web search and retrieved source material. I will use those results below.\\n\\n' +
-            answer.replace(/.{0,180}\\b(i cannot|i can't|i do not|i don't)\\b.{0,50}\\b(browse|search the web|access the internet|go online)\\b[^\\n]*/i, '').trim();
+            answer.replace(/.{0,180}\b(i cannot|i can't|i do not|i don't)\b.{0,50}\b(browse|search the web|access the internet|go online)\b[^\\n]*/i, '').trim();
         }
         const answerWithSources = sources.length
           ? answer + '\n\nSources checked:\n' + sources.map(s => '- [' + s.title + '](' + s.url + ')').join('\n')
