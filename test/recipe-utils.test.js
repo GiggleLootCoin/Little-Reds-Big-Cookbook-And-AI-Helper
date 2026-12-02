@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { scaledIngredient } from '../src/recipe-utils.js';
+import { scaledIngredient, findIngredientMatches } from '../src/recipe-utils.js';
 
 test('scales whole-number ingredients up and down', () => {
   assert.equal(scaledIngredient('500 g flour', 4, 8), '1000 g flour');
@@ -22,4 +22,33 @@ test('leaves non-numeric ingredient quantities unchanged', () => {
 test('does not scale when serving counts are invalid', () => {
   assert.equal(scaledIngredient('200 g rice', 0, 4), '200 g rice');
   assert.equal(scaledIngredient('200 g rice', 4, 0), '200 g rice');
+});
+
+const ingredientTestRecipes = [
+  { id: 'hash', name: 'Potato and Egg Hash', tags: ['potato'], ingredients: ['2 potatoes', '2 eggs'], time: 20 },
+  { id: 'curry', name: 'Aubergine Chickpea Curry', tags: ['aubergine'], ingredients: ['1 aubergine', '1 tin chickpeas'], time: 30 },
+  { id: 'pasta', name: 'Courgette Pasta', tags: ['courgette'], ingredients: ['1 courgette', 'pasta'], time: 25 },
+];
+
+test('ingredient finder ranks recipes by the number of ingredients matched', () => {
+  const matches = findIngredientMatches(ingredientTestRecipes, 'potatoes, eggs, onion');
+  assert.equal(matches[0].id, 'hash');
+  assert.equal(matches[0].matchCount, 2);
+  assert.equal(matches[0].requestedCount, 3);
+});
+
+test('ingredient finder recognises common regional ingredient names', () => {
+  assert.equal(findIngredientMatches(ingredientTestRecipes, 'eggplant')[0].id, 'curry');
+  assert.equal(findIngredientMatches(ingredientTestRecipes, 'zucchini')[0].id, 'pasta');
+  assert.equal(findIngredientMatches(ingredientTestRecipes, 'garbanzo beans')[0].id, 'curry');
+});
+
+test('ingredient finder uses whole words rather than false substring matches', () => {
+  assert.deepEqual(findIngredientMatches(ingredientTestRecipes, 'eggplant'), [findIngredientMatches(ingredientTestRecipes, 'eggplant')[0]]);
+  assert.equal(findIngredientMatches(ingredientTestRecipes, 'egg')[0].id, 'hash');
+  assert.deepEqual(findIngredientMatches(ingredientTestRecipes, 'spinach'), []);
+});
+
+test('ingredient finder returns no results for an empty ingredient list', () => {
+  assert.deepEqual(findIngredientMatches(ingredientTestRecipes, ' , ; '), []);
 });
