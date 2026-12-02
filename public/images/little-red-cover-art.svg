@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">Little Red’s Big Cookbook — signature food artwork</title>
+<desc id="desc">A richly styled overhead kitchen table with a handmade ceramic bowl of glossy tomato pasta, roasted vegetables, herbs, tomatoes and warm candlelight on a deep charcoal surface.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#32171b"/><stop offset=".48" stop-color="#171316"/><stop offset="1" stop-color="#090a0d"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#a74431" stop-opacity=".48"/><stop offset="1" stop-color="#a74431" stop-opacity="0"/></radialGradient>
+ <radialGradient id="plate"><stop stop-color="#fff0d7"/><stop offset=".72" stop-color="#e4c9a7"/><stop offset=".9" stop-color="#9c6b52"/><stop offset="1" stop-color="#3a2524"/></radialGradient>
+ <radialGradient id="food"><stop stop-color="#f7c46d"/><stop offset=".5" stop-color="#c84d2f"/><stop offset="1" stop-color="#6b2025"/></radialGradient>
+ <linearGradient id="tomato" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff8a58"/><stop offset=".55" stop-color="#d83d2d"/><stop offset="1" stop-color="#7f1e28"/></linearGradient>
+ <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a8b56a"/><stop offset=".5" stop-color="#536b42"/><stop offset="1" stop-color="#263d2c"/></linearGradient>
+ <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="24"/></filter>
+ <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+ <pattern id="grain" width="90" height="90" patternUnits="userSpaceOnUse"><circle cx="8" cy="12" r="1" fill="#fff" opacity=".08"/><circle cx="54" cy="42" r="1.2" fill="#fff" opacity=".05"/><circle cx="27" cy="77" r=".8" fill="#fff" opacity=".07"/></pattern>
+</defs>
+<rect width="1600" height="900" fill="url(#bg)"/>
+<ellipse cx="820" cy="450" rx="720" ry="500" fill="url(#glow)"/>
+<path d="M0 670 Q340 560 620 700 T1200 660 T1600 690 V900 H0Z" fill="#0c0b0d" opacity=".6"/>
+<rect width="1600" height="900" fill="url(#grain)"/>
+<!-- folded linen -->
+<path d="M90 0 H480 Q430 130 500 270 L360 430 Q240 370 110 440 L0 350 V0Z" fill="#5b3030" opacity=".75"/>
+<path d="M100 0 Q280 120 420 265 M45 50 Q235 185 370 340" fill="none" stroke="#d49b7c" stroke-opacity=".24" stroke-width="5"/>
+<path d="M1260 0 H1600 V330 Q1480 270 1350 350 L1210 220Z" fill="#38252a" opacity=".8"/>
+<path d="M1290 0 Q1420 120 1570 185 M1240 40 Q1380 175 1530 245" fill="none" stroke="#c38d71" stroke-opacity=".18" stroke-width="5"/>
+<!-- soft table shadows -->
+<ellipse cx="815" cy="480" rx="490" ry="370" fill="#000" opacity=".72" filter="url(#shadow)"/>
+<!-- ceramic platter -->
+<ellipse cx="810" cy="458" rx="430" ry="350" fill="#080709" opacity=".5"/>
+<ellipse cx="800" cy="430" rx="425" ry="342" fill="url(#plate)" stroke="#f7e3c8" stroke-width="8"/>
+<ellipse cx="800" cy="430" rx="360" ry="282" fill="#372326" stroke="#a87961" stroke-width="7"/>
+<ellipse cx="800" cy="430" rx="337" ry="258" fill="url(#food)"/>
+<ellipse cx="800" cy="430" rx="314" ry="238" fill="#a93c2d" opacity=".45"/>
+<!-- pasta ribbons -->
+<g fill="none" stroke-linecap="round">
+ <path d="M555 420 C620 250 770 275 690 390 S770 570 860 440 S1030 330 1050 470" stroke="#f6cf83" stroke-width="25"/>
+ <path d="M580 480 C690 330 800 350 755 455 S840 555 930 425 S1020 410 1015 520" stroke="#f7d891" stroke-width="21"/>
+ <path d="M620 350 C700 250 875 310 820 415 S700 525 830 545 S980 475 1000 365" stroke="#eab866" stroke-width="18"/>
+ <path d="M620 530 C690 430 790 390 850 470 S940 565 1015 450" stroke="#ffe1a0" stroke-width="16"/>
+ <path d="M690 315 C760 280 885 325 880 400 S790 505 900 520" stroke="#fff0bc" stroke-width="8" opacity=".7"/>
+</g>
+<!-- glossy sauce highlights -->
+<g fill="none" stroke="#ffb66c" stroke-width="9" stroke-linecap="round" opacity=".72">
+ <path d="M620 390 Q680 320 735 342"/><path d="M875 350 Q950 310 1000 370"/><path d="M700 530 Q755 565 815 545"/>
+</g>
+<!-- tomatoes -->
+<g>
+ <g transform="translate(650 370)"><circle r="44" fill="url(#tomato)"/><path d="M0-40l7 17 22-8-14 18 17 13-23-3-9 22-5-22-23 4 17-15-14-17 22 8Z" fill="#617143"/><ellipse cx="-12" cy="-14" rx="12" ry="6" fill="#ffb18a" opacity=".45"/></g>
+ <g transform="translate(910 470)"><circle r="38" fill="url(#tomato)"/><path d="M0-34l7 14 20-5-13 16 14 11-20-2-8 19-6-19-20 3 14-13-12-16 19 6Z" fill="#617143"/></g>
+ <g transform="translate(770 520)"><circle r="31" fill="url(#tomato)"/><path d="M0-28l6 12 16-4-10 13 12 9-17-2-7 16-5-16-17 2 12-10-10-12 16 4Z" fill="#637846"/></g>
+</g>
+<!-- basil leaves -->
+<g fill="url(#leaf)" stroke="#263d2c" stroke-width="3">
+ <path d="M740 300 Q700 220 760 190 Q810 235 740 300Z"/><path d="M750 295 Q790 215 840 240 Q830 295 750 295Z"/>
+ <path d="M955 390 Q1010 320 1060 360 Q1040 425 955 390Z"/><path d="M560 470 Q500 410 535 360 Q595 390 560 470Z"/>
+ <path d="M845 555 Q880 480 940 500 Q930 565 845 555Z"/><path d="M700 450 Q640 390 665 345 Q730 380 700 450Z"/>
+</g>
+<g fill="none" stroke="#d2d59a" stroke-width="3" opacity=".6"><path d="M740 300L760 195M750 295L835 244M955 390L1055 365M560 470L540 365M845 555L935 505"/></g>
+<!-- parmesan curls -->
+<g fill="#f5e4bd" stroke="#c8a77c" stroke-width="2"><path d="M830 340q45-35 63-5q-28 12-45 38q-15-7-18-33Z"/><path d="M720 480q40-30 57-5q-22 13-38 35q-16-6-19-30Z"/><path d="M945 435q38-30 55-3q-24 11-40 34q-14-5-15-31Z"/></g>
+<!-- side bowl of cherry tomatoes -->
+<g transform="translate(1280 620)"><ellipse rx="175" ry="120" fill="#070709" opacity=".65" filter="url(#soft)"/><ellipse rx="165" ry="105" fill="#d4b99a" stroke="#f3dfc5" stroke-width="8"/><ellipse rx="139" ry="82" fill="#392326"/><g fill="url(#tomato)"><circle cx="-65" cy="-20" r="37"/><circle cx="15" cy="-35" r="40"/><circle cx="83" cy="16" r="38"/><circle cx="-20" cy="38" r="35"/></g><g fill="#687b4a"><path d="M-65-56l8 22 18-8-14 20-17-8Z"/><path d="M15-75l8 22 18-8-14 20-17-8Z"/><path d="M83-22l8 22 18-8-14 20-17-8Z"/></g></g>
+<!-- rosemary sprigs -->
+<g fill="none" stroke="#778451" stroke-width="6" stroke-linecap="round"><path d="M210 700 Q360 590 500 560"/><path d="M1120 155 Q1240 220 1400 250"/></g>
+<g fill="url(#leaf)"><path d="M275 660q-38-55-54-12q22 30 54 12Z"/><path d="M325 630q-20-60-50-27q12 35 50 27Z"/><path d="M380 604q-7-60-40-35q5 38 40 35Z"/><path d="M435 580q8-56-28-42q-5 39 28 42Z"/><path d="M1190 190q-35-58-53-15q23 31 53 15Z"/><path d="M1250 218q-22-59-51-26q14 36 51 26Z"/><path d="M1320 238q-7-60-40-34q6 38 40 34Z"/></g>
+<!-- copper fork and spoon -->
+<g fill="none" stroke="#c78a65" stroke-width="12" stroke-linecap="round" opacity=".9"><path d="M150 190L390 440"/><path d="M133 172l-24-28M151 160l-24-28M169 148l-24-28M187 136l-24-28"/><path d="M1420 390L1510 500"/><ellipse cx="1410" cy="375" rx="35" ry="52" transform="rotate(-38 1410 375)"/></g>
+<!-- scattered pepper and salt -->
+<g fill="#e9c9a6" opacity=".8"><circle cx="1160" cy="720" r="4"/><circle cx="1182" cy="746" r="3"/><circle cx="1144" cy="760" r="3"/><circle cx="475" cy="760" r="3"/><circle cx="500" cy="780" r="4"/><circle cx="530" cy="750" r="3"/></g>
+</svg>
