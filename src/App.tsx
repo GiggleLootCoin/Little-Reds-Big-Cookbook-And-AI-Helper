@@ -890,7 +890,7 @@ function safeFileName(value: string) {
 
 function linkedMessage(text: string) {
   const nodes: any[] = [];
-  const links = /\\[([^\\]]+)\\]\\((https?:\\/\\/[^)\\s]+)\\)|(https?:\\/\\/[^\\s]+)/g;
+  const links = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)|(https?:\/\/[^\s]+)/g;
   let cursor = 0;
   let match: RegExpExecArray | null;
   while ((match = links.exec(text))) {
