@@ -69,6 +69,18 @@ test('natural web-access capability questions do not trigger a bogus search quer
   assert.ok(platform.includes('The app retrieves current search results and passes them to me to analyse'));
 });
 
+test('capability questions do not swallow actual live research requests', () => {
+  const source = platform.split('const directQuestion = ')[1]?.split(';')[0] || '';
+  const match = source.match(/^\\/([\\s\\S]*)\\/i$/);
+  assert.ok(match, 'A properly anchored capability-question matcher must exist');
+  const detector = new RegExp(match[1], 'i');
+  assert.equal(detector.test('Can you search the live web?'), true);
+  assert.equal(detector.test('Are you able to search the web independently?'), true);
+  assert.equal(detector.test('Can you search the web for current food safety guidance?'), false);
+  assert.equal(detector.test('Please search the web for current food safety guidance'), false);
+  assert.ok(platform.includes('const query = getLiveSearchQuery(latestUserMessage)'));
+});
+
 test('ordinary research wording is recognised by the actual client search matcher', () => {
   const literal = platform.match(/return (\/.+\/i)\.test\(latest\)/)?.[1];
   assert.ok(literal, 'The live-search matcher must exist in the client');
@@ -88,7 +100,7 @@ test('the service worker shipped by Vite uses the same fresh cache version as it
     readFile(new URL('../public/service-worker.js', import.meta.url), 'utf8'),
   ]);
   assert.equal(deployed, source);
-  assert.match(deployed, /little-red-cookbook-v59/);
+  assert.match(deployed, /little-red-cookbook-v60/);
 });
 
 test('Gemini is the primary hosted AI and public free providers are explicit fallbacks', () => {
