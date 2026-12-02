@@ -15,6 +15,22 @@ test('browser client calls the existing private Supabase AI function', () => {
   assert.doesNotMatch(platform, /GEMINI_API_KEY\s*[:=]/);
 });
 
+test('image-generation capability questions are answered instead of triggering a generation request', async () => {
+  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  const source = app.split('function isImageGenerationCapabilityQuestion(message: string) {')[1]?.split('\n}')[0] || '';
+  const literal = source.match(/return (\/.+\/i)\.test\(message\.trim\(\)\)/)?.[1];
+  assert.ok(literal, 'The image capability matcher must be present');
+  const parts = literal.match(/^\/([\s\S]+)\/([a-z]*)$/i);
+  assert.ok(parts);
+  const matcher = new RegExp(parts[1], parts[2]);
+  assert.equal(matcher.test('Can you generate images?'), true);
+  assert.equal(matcher.test('Can it create pictures?'), true);
+  assert.equal(matcher.test('Does this app generate images?'), true);
+  assert.equal(matcher.test('Generate an image of a red rose'), false);
+  assert.ok(app.includes('if (isImageGenerationCapabilityQuestion(text))'));
+  assert.ok(app.includes('Yes. I can generate original images from a written prompt.'));
+});
+
 test('photo MIME validation accepts only supported image formats', () => {
   assert.ok(platform.includes(String.raw`/^image\/(jpeg|png|webp)$/i`));
 });
