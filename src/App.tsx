@@ -22,6 +22,8 @@ import {
   Images,
   Trash2,
   FileDown,
+  ThumbsUp,
+  ThumbsDown,
 } from 'lucide-react';
 
 const FOOD_FALLBACK = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><defs><linearGradient id="b" x2="1" y2="1"><stop stop-color="#342027"/><stop offset="1" stop-color="#120d10"/></linearGradient><radialGradient id="p"><stop stop-color="#fff3d9"/><stop offset=".78" stop-color="#e8d5b8"/><stop offset="1" stop-color="#a77b5a"/></radialGradient><linearGradient id="s" x2="0" y2="1"><stop stop-color="#e7a34f"/><stop offset="1" stop-color="#a94327"/></linearGradient></defs><rect width="1200" height="800" fill="url(#b)"/><circle cx="600" cy="410" r="310" fill="#24171a" stroke="#73534a" stroke-width="18"/><circle cx="600" cy="395" r="270" fill="url(#p)"/><ellipse cx="600" cy="390" rx="220" ry="190" fill="url(#s)"/><path d="M440 390q80-150 170-30t150 5q-25 145-155 160T440 390" fill="#e8b45f"/><g fill="#5e793f"><ellipse cx="530" cy="310" rx="28" ry="13" transform="rotate(-35 530 310)"/><ellipse cx="690" cy="455" rx="34" ry="14" transform="rotate(28 690 455)"/><ellipse cx="600" cy="500" rx="27" ry="12" transform="rotate(-15 600 500)"/></g><g fill="#f3d7a3"><circle cx="480" cy="410" r="12"/><circle cx="720" cy="350" r="11"/><circle cx="620" cy="290" r="10"/></g><text x="600" y="735" fill="#f5e8d6" font-family="Georgia,serif" font-size="30" text-anchor="middle" letter-spacing="8">LITTLE RED’S KITCHEN</text></svg>');
@@ -386,7 +388,7 @@ const recipeData = [
     time: 50,
     servings: 6,
     image:
-      appImage('images/food/photo-1501446529957-6226bd447c46.jpg'),
+      appImage('images/food/photo-1767065584578-19a28c672512.jpg'),
     intro: 'Tender cinnamon apples beneath a buttery golden crumble.',
     chefTip: "Use cold butter and rub it in lightly. Stop when you have coarse crumbs; compacting the topping makes it heavy instead of crisp.",
     ingredients: [
@@ -694,6 +696,127 @@ const recipeData = [
     ],
     steps: ['Cook spaghetti in salted boiling water until al dente. Reserve a mug of pasta water.', 'Warm oil in a large pan. Add sliced garlic and optional chilli; cook gently for 30 seconds without browning.', 'Add prawns and cook until pink, opaque and piping hot throughout.', 'Add lemon zest and juice, parsley and the drained pasta. Toss with a splash of pasta water until glossy.', 'Season and serve immediately.'],
     tags: ['prawns', 'pasta', 'garlic', 'lemon', 'parsley']
+  },
+  {
+    id: 'beef-stew',
+    name: 'Slow-Simmered Beef and Vegetable Stew',
+    region: 'British',
+    time: 150,
+    servings: 6,
+    image: appImage('images/food/photo-1519699788450-ad34386a3bfc.jpg'),
+    intro: 'Tender beef, carrots and potatoes in a rich, savoury gravy.',
+    chefTip: "A gentle simmer is the secret. Keep the bubbles lazy, not fierce, and give the stew time for the beef to become properly tender.",
+    ingredients: [
+      '800 g stewing beef, cut into 3 cm pieces',
+      '2 tbsp plain flour, seasoned',
+      '1 tbsp vegetable oil',
+      '1 onion, diced',
+      '3 carrots, cut into chunks',
+      '500 g potatoes, cut into chunks',
+      '2 tbsp tomato purée',
+      '700 ml beef stock',
+      '2 sprigs fresh thyme or ½ tsp dried thyme',
+      '1 bay leaf',
+      'Salt and black pepper, to taste'
+    ],
+    steps: [
+      'Pat the beef dry and toss with the seasoned flour. Heat the oil in a heavy casserole and brown the beef in batches; do not crowd the pan. Set aside.',
+      'Add the onion and carrots to the pan and cook for 5 minutes, scraping up the browned bits. Stir in the tomato purée for 1 minute.',
+      'Return the beef and its juices to the pan. Add the stock, thyme and bay leaf. Bring just to a simmer, cover and cook very gently on the hob for about 1½ hours, or in an oven at 160°C conventional / 140°C fan.',
+      'Add the potatoes and continue cooking for 30–40 minutes until the beef is tender and the potatoes are cooked. If the gravy is thin, simmer uncovered briefly; if too thick, add a little hot water or stock.',
+      'Remove the bay leaf, taste and adjust the seasoning. Serve hot.'
+    ],
+    tags: ['beef', 'carrot', 'potato', 'onion', 'stew']
+  },
+  {
+    id: 'chicken-soup',
+    name: 'Homemade Chicken and Vegetable Soup',
+    region: 'Comfort Food',
+    time: 45,
+    servings: 4,
+    image: appImage('images/food/photo-1672667509988-baade9ade083.jpg'),
+    intro: 'A comforting bowl of chicken, vegetables and fragrant broth.',
+    chefTip: "Cut the vegetables to a similar size so they cook evenly. Keep the broth at a gentle simmer to leave the chicken tender.",
+    ingredients: [
+      '300 g boneless chicken breast or thigh',
+      '1 tbsp olive oil',
+      '1 onion, finely diced',
+      '2 carrots, diced',
+      '2 celery sticks, diced',
+      '2 garlic cloves, finely chopped',
+      '1.2 litres chicken stock',
+      '1 bay leaf',
+      '75 g small pasta or rice (optional)',
+      '2 tbsp chopped parsley',
+      'Salt and black pepper, to taste'
+    ],
+    steps: [
+      'Heat the oil in a large saucepan. Add the onion, carrots and celery and cook gently for 6–8 minutes until beginning to soften. Stir in the garlic for 30 seconds.',
+      'Add the chicken, stock and bay leaf. Bring to a gentle simmer, cover partly and cook for 15–20 minutes, until the chicken reaches 75°C in the centre.',
+      'Lift out the chicken and shred it with two forks. If using pasta or rice, add it to the simmering broth and cook according to its packet instructions until tender.',
+      'Return the shredded chicken to the pan and simmer for 2 minutes until piping hot. Stir in the parsley, remove the bay leaf and season to taste.',
+      'Serve straight away. Cool leftovers promptly and refrigerate within 2 hours.'
+    ],
+    tags: ['chicken', 'carrot', 'celery', 'onion', 'garlic', 'stock']
+  },
+  {
+    id: 'banana-bread',
+    name: 'Golden Homemade Banana Bread',
+    region: 'Baking',
+    time: 65,
+    servings: 10,
+    image: appImage('images/food/photo-1632931057788-645c49bc0db5.jpg'),
+    intro: 'A soft, fragrant loaf that makes good use of ripe bananas.',
+    chefTip: "Use very ripe, spotty bananas and stop mixing as soon as the flour disappears. Overmixing makes the loaf tough.",
+    ingredients: [
+      '3 very ripe medium bananas, mashed (about 300 g peeled)',
+      '100 g unsalted butter, melted and cooled',
+      '120 g soft brown sugar',
+      '2 eggs',
+      '200 g plain flour',
+      '1 tsp baking powder',
+      '½ tsp bicarbonate of soda',
+      '1 tsp ground cinnamon (optional)',
+      '1 pinch fine salt'
+    ],
+    steps: [
+      'Heat the oven to 180°C conventional / 160°C fan. Grease and line a 900 g loaf tin with baking paper.',
+      'Mash the bananas in a large bowl. Whisk in the melted, cooled butter, sugar and eggs until combined.',
+      'In a separate bowl, mix the flour, baking powder, bicarbonate of soda, cinnamon and salt.',
+      'Fold the dry ingredients into the banana mixture just until no dry flour remains. Do not beat the batter. Spoon into the prepared tin and level the top.',
+      'Bake for 50–60 minutes until deeply golden and a skewer inserted into the centre comes out clean or with a few moist crumbs. If the top browns too quickly, loosely cover with foil.',
+      'Leave in the tin for 10 minutes, then turn out onto a rack and cool before slicing.'
+    ],
+    tags: ['banana', 'flour', 'butter', 'egg', 'sugar']
+  },
+  {
+    id: 'roast-vegetables',
+    name: 'Caramelised Garlic and Herb Roast Vegetables',
+    region: 'Everyday Cooking',
+    time: 50,
+    servings: 4,
+    image: appImage('images/food/photo-1672667509988-baade9ade083.jpg'),
+    intro: 'Colourful seasonal vegetables with crisp edges and fragrant herbs.',
+    chefTip: "Give the vegetables room on the tray. If they are crowded they steam instead of roasting and caramelising.",
+    ingredients: [
+      '500 g potatoes, cut into bite-sized chunks',
+      '2 carrots, cut into batons',
+      '1 red onion, cut into wedges',
+      '1 red pepper, cut into chunks',
+      '1 courgette, cut into thick half-moons',
+      '3 tbsp olive oil',
+      '3 garlic cloves, lightly crushed',
+      '1 tsp dried rosemary or thyme',
+      'Salt and black pepper, to taste'
+    ],
+    steps: [
+      'Heat the oven to 220°C conventional / 200°C fan. Put a large roasting tray in the oven to heat.',
+      'Cut the vegetables into similar-sized pieces. Pat them dry, then toss with the olive oil, garlic, herbs, salt and pepper.',
+      'Carefully spread the vegetables over the hot tray in one layer, leaving space between pieces. Use two trays if necessary.',
+      'Roast for 35–45 minutes, turning once halfway through, until the potatoes are tender and the edges are deeply golden.',
+      'Taste, adjust the seasoning and serve as a side dish or with beans, eggs or leftover meat.'
+    ],
+    tags: ['potato', 'carrot', 'onion', 'pepper', 'courgette', 'garlic']
   },
 ];
 const seenRecipeIds = new Set<string>();
@@ -1514,7 +1637,7 @@ function App() {
               </div>
               <div className="messages" aria-live="polite">
                 {chat.map((m, index) => (
-                  <div className={'msg ' + m.role} key={index}>{linkedMessage(m.content)}{m.image && <div className="chat-generated-image"><img src={m.image} alt="Image generated by Red’s Kitchen Companion" style={{display:'block',width:'100%',maxWidth:520,height:'auto',borderRadius:14,marginTop:12}}/><a className="image-download" href={m.image} download="little-red-generated-image.png"><Download size={15}/> DOWNLOAD IMAGE</a></div>}{m.role === 'assistant' && <button className="answer-download" onClick={() => downloadTextFile('red-kitchen-answer.txt', m.content)}><Download size={13}/> DOWNLOAD ANSWER</button>}</div>
+                  <div className={'msg ' + m.role} key={index}>{linkedMessage(m.content)}{m.image && <div className="chat-generated-image"><img src={m.image} alt="Image generated by Red’s Kitchen Companion" style={{display:'block',width:'100%',maxWidth:520,height:'auto',borderRadius:14,marginTop:12}}/><a className="image-download" href={m.image} download="little-red-generated-image.png"><Download size={15}/> DOWNLOAD IMAGE</a></div>}{m.role === 'assistant' && <div className="answer-feedback" aria-label="Rate this answer"><span>Was this helpful?</span><button type="button" className={m.feedback === 'up' ? 'selected' : ''} aria-label="This was helpful" aria-pressed={m.feedback === 'up'} onClick={() => setChat(current => current.map((entry, entryIndex) => entryIndex === index ? {...entry, feedback: entry.feedback === 'up' ? '' : 'up'} : entry))}><ThumbsUp size={15}/></button><button type="button" className={m.feedback === 'down' ? 'selected' : ''} aria-label="This was not helpful" aria-pressed={m.feedback === 'down'} onClick={() => setChat(current => current.map((entry, entryIndex) => entryIndex === index ? {...entry, feedback: entry.feedback === 'down' ? '' : 'down'} : entry))}><ThumbsDown size={15}/></button></div>}</div>
                 ))}
                 {busy && <div className="msg assistant">Thinking…</div>}
               </div>
