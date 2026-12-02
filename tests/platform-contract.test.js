@@ -28,7 +28,8 @@ test('explicit live web searches retrieve current web results before AI synthesi
 });
 
 test('live search source titles and URLs are preserved as clickable citations', () => {
-  assert.ok(platform.includes('sources: liveSources.map'));
+  assert.ok(platform.includes('const finalSources = needsLiveSearch ? liveSources : result.sources'));
+  assert.ok(platform.includes('sources: finalSources.map'));
   assert.ok(platform.includes("'](' + source.url + ')'"));
 });
 
