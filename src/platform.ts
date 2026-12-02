@@ -182,7 +182,7 @@ export const api = {
         const reason = String(error?.message || 'The online AI services could not be reached.').slice(0, 220);
         return {
           data: {
-            answer: offlineAnswer + '\\n\\n— Offline kitchen helper — Online AI is currently unavailable, so this is a limited local cooking-help response, not a full general-AI answer. ' + reason,
+            answer: offlineAnswer + '\n\n— Offline kitchen helper — Online AI is currently unavailable, so this is a limited local cooking-help response, not a full general-AI answer. ' + reason,
             mode: 'offline-helper',
             sources: [],
           },
@@ -194,7 +194,7 @@ export const api = {
       const mimeType = String(payload?.mimeType || 'image/jpeg');
       const question = String(payload?.question || 'Describe this image and identify its main details.').trim();
       if (!imageBase64) throw new Error('Choose a photo before asking me to analyse it.');
-      if (!/^image\\/(jpeg|png|webp)$/i.test(mimeType)) throw new Error('Please choose a JPEG, PNG or WebP image.');
+      if (!/^image\/(jpeg|png|webp)$/i.test(mimeType)) throw new Error('Please choose a JPEG, PNG or WebP image.');
       if (imageBase64.length > 9_000_000) throw new Error('This photo is too large to analyse. Please choose a smaller image.');
       const controller = new AbortController();
       const timer = window.setTimeout(() => controller.abort(), 90000);
