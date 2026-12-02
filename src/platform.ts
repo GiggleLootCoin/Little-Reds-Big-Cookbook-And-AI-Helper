@@ -77,7 +77,7 @@ async function searchWeb(query: string) {
         content: String(item.content || item.snippet || ''),
         index: index + 1,
         read: Boolean(item.read),
-      })).filter((item: any) => /^https?:\\/\\//i.test(item.url));
+      })).filter((item: any) => /^https?:\/\//i.test(item.url));
       throw new Error('The configured search gateway returned no usable results.');
     } catch (error: any) {
       throw new Error('Private web search failed: ' + (error?.message || 'unknown error') + ' The app did not silently switch to an unverified search.');
