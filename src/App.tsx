@@ -1176,7 +1176,11 @@ function App() {
       setChat(m => [...m, { role: 'assistant', content: answer }]);
       speakReply(answer);
     } catch (e) {
-      const errorMessage = 'Let’s work through that together. Tell me the outcome you want, and I’ll help break it into practical steps.';
+      // Never disguise a failed request as the same generic answer: show the real, useful failure.
+      const detail = e instanceof Error && e.message.trim()
+        ? e.message.trim().slice(0, 320)
+        : 'The request could not be completed. Please try again.';
+      const errorMessage = 'I couldn’t complete that request. ' + detail;
       setChat(m => [...m, { role: 'assistant', content: errorMessage }]);
       speakReply(errorMessage);
     } finally {
