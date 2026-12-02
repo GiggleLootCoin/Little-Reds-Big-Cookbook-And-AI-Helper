@@ -248,7 +248,11 @@ export const api = {
     if (path === '/api/ask') {
       const messages = Array.isArray(payload?.messages) ? payload.messages : [];
       const language = typeof payload?.language === 'string' ? payload.language : 'English (UK)';
-      const system = KITCHEN_SYSTEM + ' Reply in ' + language + '.';
+      const savedMemoryContext = messages
+        .filter((m: any) => m && m.role === 'system' && typeof m.content === 'string' && m.content.startsWith('USER-APPROVED SAVED MEMORIES.'))
+        .map((m: any) => m.content)
+        .join('\n\n');
+      const system = KITCHEN_SYSTEM + ' Reply in ' + language + '.' + (savedMemoryContext ? '\n\n' + savedMemoryContext : '');
       const latestUser = [...messages].reverse().find((m: any) => m && m.role === 'user')?.content || '';
       let workingMessages = messages.filter((m: any) => m && m.role !== 'system').slice(-24);
       let sources: Array<{ title: string; url: string; content: string; index: number }> = [];
