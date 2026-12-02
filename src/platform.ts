@@ -23,11 +23,68 @@ function isWebSearchRequest(messages: any[]) {
   return directIntent || directUrl || freshness || evidence || factualQuestion;
 }
 
+
+// Optional private search gateway. The Google Apps Script endpoint stores the
+// Tavily key server-side and returns JSONP so GitHub Pages can call it cross-origin.
+function searchGatewayUrl() {
+  try { return String(localStorage.getItem('little-red-cookbook-search-gateway-v1') || '').trim(); }
+  catch { return ''; }
+}
+function callSearchGateway(baseUrl: string, query: string): Promise<any[]> {
+  return new Promise((resolve, reject) => {
+    const callbackName = '__redCookbookSearch_' + Date.now() + '_' + Math.random().toString(36).slice(2);
+    const script = document.createElement('script');
+    const timer = window.setTimeout(() => finish(new Error('The private search gateway timed out.')), 30000);
+    let settled = false;
+    const cleanup = () => {
+      window.clearTimeout(timer);
+      script.remove();
+      try { delete (window as any)[callbackName]; } catch { (window as any)[callbackName] = undefined; }
+    };
+    const finish = (error?: Error, value?: any[]) => {
+      if (settled) return;
+      settled = true;
+      cleanup();
+      if (error) reject(error); else resolve(value || []);
+    };
+    (window as any)[callbackName] = (payload: any) => {
+      if (!payload || payload.ok !== true || !Array.isArray(payload.results)) {
+        finish(new Error(payload?.error || 'The private search gateway returned an invalid response.'));
+        return;
+      }
+      finish(undefined, payload.results);
+    };
+    const url = new URL(baseUrl);
+    url.searchParams.set('q', query.slice(0, 500));
+    url.searchParams.set('callback', callbackName);
+    url.searchParams.set('v', '1');
+    script.onerror = () => finish(new Error('Could not reach the private search gateway. Check its deployment URL and access settings.'));
+    script.src = url.toString();
+    document.head.appendChild(script);
+  });
+}
+
 async function searchWeb(query: string) {
-  // GitHub Pages has no server-side runtime. Use Jina Reader as the server-side
-  // fetch bridge for public search-engine result pages. Reader's free tier
-  // supports unauthenticated page reads; do not call Jina's Search API here,
-  // because that endpoint requires an API key.
+  // Prefer the user's private Apps Script + Tavily gateway. The fallback below
+  // remains available if no gateway has been configured or it is unavailable.
+  const gateway = searchGatewayUrl();
+  if (gateway) {
+    try {
+      const results = await callSearchGateway(gateway, query);
+      if (results.length) return results.slice(0, 6).map((item: any, index: number) => ({
+        title: String(item.title || item.url || 'Web result'),
+        url: String(item.url || ''),
+        content: String(item.content || item.snippet || ''),
+        index: index + 1,
+        read: Boolean(item.read),
+      })).filter((item: any) => /^https?:\\/\\//i.test(item.url));
+      throw new Error('The configured search gateway returned no usable results.');
+    } catch (error: any) {
+      throw new Error('Private web search failed: ' + (error?.message || 'unknown error') + ' The app did not silently switch to an unverified search.');
+    }
+  }
+  // GitHub Pages has no server-side runtime. Until a private gateway is configured,
+  // retain the public Jina Reader search-engine fallback.
   const failures: string[] = [];
   const engines: Array<[string, string]> = [
     ['Google', 'https://r.jina.ai/http://www.google.com/search?gbv=1&hl=en&q=' + encodeURIComponent(query)],
