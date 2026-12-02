@@ -1010,9 +1010,27 @@ function App() {
   const handsFreeRef = useRef(false);
   const askLockRef = useRef(false);
   useEffect(() => {
-    const heroRotationTimer = window.setInterval(() => setHeroIndex((current) => (current + 1) % heroSlides.length), 6500);
-    return () => window.clearInterval(heroRotationTimer);
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) return;
+    let timer: number | undefined;
+    const startRotation = () => {
+      if (timer !== undefined) window.clearInterval(timer);
+      if (!document.hidden) {
+        timer = window.setInterval(() => setHeroIndex(current => (current + 1) % heroSlides.length), 6500);
+      }
+    };
+    const handleVisibility = () => startRotation();
+    startRotation();
+    document.addEventListener('visibilitychange', handleVisibility);
+    return () => {
+      if (timer !== undefined) window.clearInterval(timer);
+      document.removeEventListener('visibilitychange', handleVisibility);
+    };
   }, []);
+  useEffect(() => {
+    const nextSlide = new Image();
+    nextSlide.src = heroSlides[(heroIndex + 1) % heroSlides.length].image;
+  }, [heroIndex]);
   const recognitionRef = useRef<any>(null);
   useEffect(() => {
     try { localStorage.removeItem('little-red-cookbook-search-gateway-v1'); } catch {}
@@ -1483,6 +1501,26 @@ function App() {
         </main>
       ) : page === 'home' ? (
         <main className="editorial-home">
+          <section className="opening-slideshow" aria-label="Featured cookbook food photography">
+            <div className="opening-slide-frame" aria-live="polite">
+              <img key={heroIndex} src={heroSlides[heroIndex].image} alt={heroSlides[heroIndex].name} fetchPriority="high" decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/>
+              <div className="opening-slide-shade"/>
+              <div className="opening-slide-caption">
+                <small>WELCOME TO LITTLE RED’S BIG COOKBOOK</small>
+                <h2>{heroSlides[heroIndex].name}</h2>
+                <p>{heroSlides[heroIndex].note}</p>
+              </div>
+              <div className="opening-slide-controls" aria-label="Slideshow controls">
+                <button type="button" aria-label="Previous food photograph" onClick={() => setHeroIndex(current => (current - 1 + heroSlides.length) % heroSlides.length)}>‹</button>
+                <div className="opening-slide-dots">
+                  {heroSlides.map((slide, index) => (
+                    <button key={slide.name} type="button" aria-label={`Show photograph: ${slide.name}`} aria-pressed={heroIndex === index} className={heroIndex === index ? 'active' : ''} onClick={() => setHeroIndex(index)}/>
+                  ))}
+                </div>
+                <button type="button" aria-label="Next food photograph" onClick={() => setHeroIndex(current => (current + 1) % heroSlides.length)}>›</button>
+              </div>
+            </div>
+          </section>
           <section className="signature-cover">
             <div className="signature-copy">
               <div className="signature-overline"><span>THE LITTLE RED EDITION</span><b>NO. 01</b></div>
