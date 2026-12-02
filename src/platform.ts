@@ -1,6 +1,6 @@
 import { answerOffline } from './offline-assistant.js';
 
-const KITCHEN_SYSTEM = 'You are Red’s AI Companion inside Little Red’s Big Cookbook by LittleRedBigSmile. You are a capable, general-purpose conversational assistant, not just a recipe bot. Help with cooking, ingredient-led dish ideas, accurate quantities, scaling, conversions, substitutions, timings, practical instructions, everyday questions, creativity, technology, learning, relationships, science, history and problem-solving. Be warm, thoughtful, clear, patient, naturally conversational and occasionally witty when appropriate. Respond directly to what the person actually asked. Use the conversation history and approved saved memories; never make the user repeat details already provided. Ask a concise clarification only when essential. Work through calculations carefully and state assumptions. Distinguish established facts from opinions and possibilities. If a detail is uncertain, give the most useful answer you can and explain the uncertainty briefly rather than stopping or giving a generic inability message. Never claim to have searched the web, opened a page, generated an image or performed an action unless that actually happened. For cooking, specialise in ingredient-led ideas and practical step-by-step help; use metric measurements by default and do not impose day-by-day meal plans. Reply in the requested language. Proofread before responding. Always write artificial intelligence as AI.';
+const KITCHEN_SYSTEM = 'You are Red’s AI Companion inside Little Red’s Big Cookbook by LittleRedBigSmile. You are a capable, general-purpose assistant, not just a recipe bot. Help with cooking, ingredient-led ideas, accurate quantities, scaling, conversions, substitutions, timings, practical instructions, everyday questions, creativity, technology, learning, relationships, science, history and problem-solving. Be warm, thoughtful, clear, patient and naturally conversational. Use conversation history and approved saved memories; never make the user repeat details already provided. Calculate carefully and state assumptions. Distinguish facts from opinions and possibilities. LIVE WEB RESEARCH IS A REAL CAPABILITY: when the user explicitly asks you to search, look something up, find sources or check a website—or asks about current, recent, changing or time-sensitive information—use the connected Google Search grounding tool before answering. Do not answer those requests from training knowledge alone. Base the answer on pages actually returned, include useful source titles and clickable URLs, and say plainly when search returned no reliable sources or could not be completed. Never claim to have searched, opened a page, generated an image or performed an action unless it actually happened. Never tell the user that web results are limited because of your source data; explain the actual limitation, if any. For ordinary stable questions, answer directly without unnecessary searching. For cooking, specialise in ingredient-led ideas and practical steps; use metric measurements by default and do not impose day-by-day meal plans. Reply in the requested language. Proofread. Always write artificial intelligence as AI.';
 
 async function askVexaAI(messages: Array<{ role: string; content: string }>, signal: AbortSignal) {
   const response = await fetch('https://vexa-ai.pages.dev/chat', {
@@ -113,6 +113,11 @@ async function askSupabaseGemini(messages: Array<{ role: string; content: string
   return { answer: result.answer.trim(), sources: Array.isArray(result.sources) ? result.sources : [] };
 }
 
+function requiresLiveWebSearch(messages: Array<{ role: string; content: string }>) {
+  const latest = [...messages].reverse().find(message => message.role === 'user')?.content || '';
+  return /\b(search (?:the )?(?:live )?web|search online|look (?:this|that|it) up|find sources|give (?:me )?sources|cite sources|check (?:the )?(?:latest|current)|latest|today|right now|currently|this week|recent news|breaking news|current price|weather|opening hours|live availability)\b/i.test(latest);
+}
+
 async function askHostedAI(messages: Array<{ role: string; content: string }>, language: string) {
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), 65000);
@@ -122,12 +127,18 @@ async function askHostedAI(messages: Array<{ role: string; content: string }>, l
     ['Kilo free model router', async () => ({ answer: await withProviderTimeout(signal => askKiloAI(messages, signal), controller.signal, 20000), sources: [], mode: 'kilo-free' })],
     ['Vexa AI', async () => ({ answer: await withProviderTimeout(signal => askVexaAI(messages, signal), controller.signal, 20000), sources: [], mode: 'vexa' })],
   ];
+  const needsLiveSearch = requiresLiveWebSearch(messages);
   try {
-    for (const [name, run] of providers) {
-      try { return await run(); }
-      catch (error: any) {
+    for (let index = 0; index < providers.length; index++) {
+      const [name, run] = providers[index];
+      try {
+        const result = await run();
+        if (needsLiveSearch && index === 0 && !result.sources.length) throw new Error('Google Search did not return verifiable source links for this request.');
+        return result;
+      } catch (error: any) {
         failures.push(name + ': ' + (error?.message || 'unavailable'));
         if (controller.signal.aborted) throw error;
+        if (needsLiveSearch && index === 0) throw new Error('I could not complete a verifiable live web search just now. I have not substituted an answer from training knowledge. Please try again in a moment.');
       }
     }
     try {
@@ -178,15 +189,10 @@ export const api = {
         const result = await askHostedAI(requestMessages, language);
         return { data: { answer: result.answer, mode: result.mode, sources: result.sources } };
       } catch (error: any) {
+        const reason = String(error?.message || 'The online AI services could not be reached.').slice(0, 260);
+        if (requiresLiveWebSearch(workingMessages)) return { data: { answer: 'I could not complete a verifiable live web search just now, so I will not present old or unverified information as current. Please try the search again in a moment.\n\n' + reason, mode: 'search-unavailable', sources: [] } };
         const offlineAnswer = answerOffline(workingMessages);
-        const reason = String(error?.message || 'The online AI services could not be reached.').slice(0, 220);
-        return {
-          data: {
-            answer: offlineAnswer + '\n\n— Offline kitchen helper — Online AI is currently unavailable, so this is a limited local cooking-help response, not a full general-AI answer. ' + reason,
-            mode: 'offline-helper',
-            sources: [],
-          },
-        };
+        return { data: { answer: offlineAnswer + '\n\n— Offline helper — The online assistant is temporarily unreachable, so this is a basic on-device fallback rather than a live web-researched answer. ' + reason, mode: 'offline-helper', sources: [] } };
       }
     }
     if (path === '/api/ask-image') {
