@@ -164,8 +164,9 @@ jobs:
             : Array.isArray(rawAnswer)
               ? rawAnswer.map(part => typeof part?.text === 'string' ? part.text : '').join('')
               : String(data?.answer || data?.output_text || '');
-          if (response.ok && answer.trim()) {
-            console.log('Free multimodal photo analysis returned a real image-aware reply:', answer.trim().slice(0, 180));
+          const cors = response.headers.get('access-control-allow-origin');
+          if (response.ok && answer.trim() && (cors === '*' || cors === 'https://gigglelootcoin.github.io')) {
+            console.log('Free browser-compatible multimodal photo analysis returned a real image-aware reply:', answer.trim().slice(0, 180));
           } else {
             console.warn('Kilo vision unavailable:', data?.error?.message || JSON.stringify(data).slice(0, 700) || 'No image-aware reply returned.');
             const vexa = await fetch('https://vexa-ai.pages.dev/chat', {
