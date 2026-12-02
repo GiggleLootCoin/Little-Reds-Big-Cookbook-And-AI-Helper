@@ -105,3 +105,8 @@ test('ingredient finder recognises minced beef and green onion alternatives', ()
   assert.equal(findIngredientMatches(recipes, 'green onions')[0].id, 'onion');
   assert.equal(findIngredientMatches(recipes, 'garbanzo beans')[0].id, 'beans');
 });
+
+test('ingredient discovery sends selected ingredients straight to the AI for more dish ideas', () => {
+  const source = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  assert.match(source, /setPage\('assistant'\); ask\('Give me several practical dish ideas using these ingredients:/);
+});
