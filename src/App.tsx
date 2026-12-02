@@ -890,26 +890,23 @@ function safeFileName(value: string) {
 
 function linkedMessage(text: string) {
   const nodes: any[] = [];
+  const links = /\\[([^\\]]+)\\]\\((https?:\\/\\/[^)\\s]+)\\)|(https?:\\/\\/[^\\s]+)/g;
   let cursor = 0;
-  while (cursor < text.length) {
-    const httpsIndex = text.indexOf('https://', cursor);
-    const httpIndex = text.indexOf('http://', cursor);
-    let start = httpsIndex < 0 ? httpIndex : httpIndex < 0 ? httpsIndex : Math.min(httpsIndex, httpIndex);
-    if (start < 0) {
-      nodes.push(text.slice(cursor));
-      break;
+  let match: RegExpExecArray | null;
+  while ((match = links.exec(text))) {
+    if (match.index > cursor) nodes.push(text.slice(cursor, match.index));
+    if (match[2]) {
+      nodes.push(<a key={nodes.length} href={match[2]} target="_blank" rel="noopener noreferrer">{match[1]}</a>);
+    } else {
+      let url = match[3];
+      while (url.length && '.,;:!?)]}'.includes(url[url.length - 1])) url = url.slice(0, -1);
+      nodes.push(<a key={nodes.length} href={url} target="_blank" rel="noopener noreferrer">{url}</a>);
+      const trailing = match[3].slice(url.length);
+      if (trailing) nodes.push(trailing);
     }
-    if (start > cursor) nodes.push(text.slice(cursor, start));
-    let finish = start;
-    while (finish < text.length && !/\s/.test(text[finish])) finish += 1;
-    let url = text.slice(start, finish);
-    while (url.length && '.,;:!?)]}'.includes(url[url.length - 1])) url = url.slice(0, -1);
-    if (url.length) nodes.push(<a key={nodes.length} href={url} target="_blank" rel="noreferrer">{url}</a>);
-    if (finish === start) finish += 1;
-    const trailing = text.slice(start + url.length, finish);
-    if (trailing) nodes.push(trailing);
-    cursor = finish;
+    cursor = links.lastIndex;
   }
+  if (cursor < text.length) nodes.push(text.slice(cursor));
   return nodes;
 }
 
