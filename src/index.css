@@ -1588,3 +1588,9 @@ footer a{color:#ff9b82!important;font-size:9px;font-weight:900;letter-spacing:.0
 @keyframes softRise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:760px){.recipe-box-add{grid-template-columns:1fr;gap:12px}.recipe-box-form-row{grid-template-columns:1fr}.recipe-box-section-heading{align-items:start;flex-direction:column}.information-page>section h2{font-size:24px}}
 @media(prefers-reduced-motion:reduce){.recipe-box-page .card,.content .card,.recipe-box-add,.information-page>section{animation:none!important}}
+
+.recipe-box-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0;padding:13px 15px;border:1px solid #56383d;border-radius:12px;background:#171316;color:#d7c5bc;font-size:11px}
+.recipe-box-tools button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 14px;border:1px solid #a94b4b;border-radius:999px;background:linear-gradient(120deg,#e65043,#872538);color:#fff;font-size:9px;font-weight:900;letter-spacing:.07em}
+.recipe-delete{position:absolute;right:14px;top:54px;z-index:3;padding:6px 9px;border:1px solid #79505a;border-radius:999px;background:#171114eF;color:#ffd6ca;font-size:8px;font-weight:900;letter-spacing:.08em}
+.card{position:relative}
+@media(max-width:520px){.recipe-box-tools{align-items:stretch;flex-direction:column}.recipe-box-tools button{width:100%}}
