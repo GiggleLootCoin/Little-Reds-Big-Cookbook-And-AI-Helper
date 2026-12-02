@@ -26,6 +26,46 @@ function isWebSearchRequest(messages: any[]) {
 async function searchWeb(query: string) {
   const failures: string[] = [];
 
+  // Primary: Tavily's browser-compatible keyless mode. It returns ranked web
+  // results with readable extracts, so the language model receives real sources.
+  // Keyless access is rate-limited by the provider; no secret key is embedded.
+  try {
+    const response = await fetch('https://api.tavily.com/search', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        'X-Tavily-Access-Mode': 'keyless',
+      },
+      body: JSON.stringify({
+        query,
+        topic: 'general',
+        search_depth: 'basic',
+        max_results: 6,
+        include_answer: false,
+        include_raw_content: false,
+      }),
+      cache: 'no-store',
+    });
+    const body = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      throw new Error('Tavily keyless search returned HTTP ' + response.status);
+    }
+    const tavilyResults = (Array.isArray(body?.results) ? body.results : [])
+      .filter((item: any) => typeof item?.url === 'string' && /^https?:\\/\\//i.test(item.url))
+      .map((item: any, index: number) => ({
+        title: String(item.title || item.url).slice(0, 180),
+        url: item.url,
+        content: String(item.content || item.raw_content || item.title || '').replace(/\\s+/g, ' ').trim().slice(0, 1800),
+        index: index + 1,
+      }))
+      .filter((item: any) => item.content.length > 0);
+    if (tavilyResults.length) return tavilyResults;
+    throw new Error('Tavily returned no usable source results.');
+  } catch (error: any) {
+    failures.push('Tavily: ' + (error?.message || 'unavailable'));
+  }
+
   // Use Jina Reader as a server-side bridge to public search-engine pages.
   // This avoids browser CORS restrictions and requires no key or backend owned by the user.
   const engines: Array<[string, string]> = [
