@@ -186,7 +186,7 @@ async function browseLiveWeb(query: string) {
       window.clearTimeout(timer);
     }
   }));
-  const readByUrl = new Map<string, any>(pageReads.map((item: any) => [item.url, item]));
+  const readByUrl = new Map<string, any>(pageReads.map((item: any) => [item.url, item] as [string, any]));
   return found.map((item: any, index: number) => ({
     ...(readByUrl.get(item.url) || item),
     index: index + 1,
