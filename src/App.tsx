@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { api, image as imageTools } from './platform';
-import { scaledIngredient, findIngredientMatches, getRecipeAllergens, getRecipeSwaps } from './recipe-utils.js';
-import { SUPPORTED_LANGUAGES, getInitialLanguage, getLanguageName, detectLanguageFromText } from './language-utils.js';
+import { scaledIngredient, findIngredientMatches } from './recipe-utils.js';
 import {
   ChefHat,
   Search,
@@ -835,7 +834,7 @@ function App() {
     [voice, setVoice] = useState(true),
     [listening, setListening] = useState(false),
     [handsFree, setHandsFree] = useState(false),
-    [language, setLanguage] = useState(() => { try { return getInitialLanguage(localStorage.getItem('little-red-cookbook-language-v1'), navigator.languages?.length ? navigator.languages : [navigator.language]); } catch { return getInitialLanguage('', []); } }),
+    [language, setLanguage] = useState('en-GB'),
     [availableVoices, setAvailableVoices] = useState<SpeechSynthesisVoice[]>([]),
     [selectedVoice, setSelectedVoice] = useState(() => { try { return localStorage.getItem('little-red-cookbook-voice-v1') || ''; } catch { return ''; } }),
     [imagePrompt, setImagePrompt] = useState(''),
@@ -932,15 +931,12 @@ function App() {
         speakReply(imageReply);
         return;
       }
-      const responseLanguage = detectLanguageFromText(text, language);
-      if (responseLanguage !== language) setLanguage(responseLanguage);
-      try { localStorage.setItem('little-red-cookbook-language-v1', responseLanguage); } catch {}
-      const r = await api.post('/api/ask', { messages: msgs.slice(-24), language: getLanguageName(responseLanguage) });
+      const r = await api.post('/api/ask', { messages: msgs.slice(-24), language });
       const answer =
         r.data?.answer ||
         'I could not get a response just now. Please try again.';
       setChat(m => [...m, { role: 'assistant', content: answer }]);
-      speakReply(answer, responseLanguage);
+      speakReply(answer);
     } catch (e) {
       const errorMessage = e?.response?.data?.error || e?.message || 'The AI service could not be reached. Check your connection and try again.';
       setChat(m => [...m, { role: 'assistant', content: errorMessage }]);
@@ -981,11 +977,7 @@ function App() {
   }
   function downloadRecipeFile() {
     if (!active) return;
-    const allergens = getRecipeAllergens(active);
-    const allergenNote = allergens.length
-      ? 'Listed ingredients indicate: ' + allergens.join(', ') + '.'
-      : 'No common allergens identified in the listed ingredients.';
-    const content = [active.name, active.region + ' · ' + active.time + ' minutes', active.intro, '', 'CHEF’S NOTE', active.chefTip || '', '', 'ALLERGEN CHECK', allergenNote, 'Always check product labels and cross-contamination warnings; prepared ingredients may contain additional allergens.', '', 'SMART SWAPS', ...getRecipeSwaps(active.id), '', 'INGREDIENTS · ' + servings + ' SERVINGS', ...active.ingredients.map((x: string) => '• ' + scaledIngredient(x, active.servings, servings)), '', 'METHOD', ...active.steps.map((x: string, i: number) => (i+1) + '. ' + x)].join('\n');
+    const content = [active.name, active.region + ' · ' + active.time + ' minutes', active.intro, '', 'CHEF’S NOTE', active.chefTip || '', '', 'INGREDIENTS · ' + servings + ' SERVINGS', ...active.ingredients.map((x: string) => '• ' + scaledIngredient(x, active.servings, servings)), '', 'METHOD', ...active.steps.map((x: string, i: number) => (i+1) + '. ' + x)].join('\n');
     downloadTextFile(safeFileName(active.name) + '.txt', content);
   }
   function downloadConversation() {
@@ -1186,12 +1178,7 @@ function App() {
           <div className="detail-download-row">
             <button className="redbtn" onClick={downloadRecipeFile}><FileDown size={17}/> DOWNLOAD THIS RECIPE</button>
           </div>
-          <aside className="allergen-note" aria-label="Allergen information">
-            <b>ALLERGEN CHECK</b>
-            <span>{getRecipeAllergens(active).length ? 'Listed ingredients indicate: ' + getRecipeAllergens(active).join(', ') + '.' : 'No common allergens identified in the listed ingredients.'} Always check product labels and cross-contamination warnings. Stocks, sauces and prepared ingredients may contain additional allergens.</span>
-          </aside>
           {active.chefTip && <aside className="chef-note"><b>CHEF’S NOTE</b><span>{active.chefTip}</span></aside>}
-          {getRecipeSwaps(active.id).length > 0 && <aside className="chef-note"><b>SMART SWAPS</b><span>{getRecipeSwaps(active.id).join(' · ')}</span></aside>}
           <div className="columns">
             <section>
               <div className="row">
@@ -1329,9 +1316,7 @@ function App() {
                 <div className="book-recipe-meta">{recipe.time} MINUTES <span>·</span> {recipe.servings} SERVINGS</div>
               </div>
               <img className="book-recipe-image" src={recipe.image} alt={recipe.name} decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/>
-              <p className="book-recipe-allergens"><b>ALLERGEN CHECK</b> {getRecipeAllergens(recipe).length ? 'Listed ingredients indicate: ' + getRecipeAllergens(recipe).join(', ') + '.' : 'No common allergens identified in the listed ingredients.'} Always check product labels and cross-contamination warnings.</p>
               {recipe.chefTip && <p className="book-recipe-chef-tip"><b>CHEF’S NOTE</b> {recipe.chefTip}</p>}
-              {getRecipeSwaps(recipe.id).length > 0 && <p className="book-recipe-chef-tip"><b>SMART SWAPS</b> {getRecipeSwaps(recipe.id).join(' · ')}</p>}
               <div className="book-recipe-columns">
                 <section><h3>Ingredients</h3><ul>{recipe.ingredients.map((item:string,i:number)=><li key={i}>{item}</li>)}</ul></section>
                 <section><h3>Method</h3><ol>{recipe.steps.map((step:string,i:number)=><li key={i}>{step}</li>)}</ol></section>
@@ -1499,18 +1484,27 @@ function App() {
               <small className="handsfree-note">When enabled, the microphone listens, reads the reply aloud, then listens again. Tap this off to stop. Keep this page open; your browser may require microphone permission.</small>
               <div className="assistant-preferences">
                 <label htmlFor="assistant-language">AI reply and spoken language</label>
-                <select id="assistant-language" value={language} onChange={e => { setLanguage(e.target.value); try { localStorage.setItem('little-red-cookbook-language-v1', e.target.value); } catch {} }}>
-                  {SUPPORTED_LANGUAGES.map(item => <option key={item.code} value={item.code}>{item.label}</option>)}
+                <select id="assistant-language" value={language} onChange={e => setLanguage(e.target.value)}>
+                  <option value="en-GB">English (UK)</option>
+                  <option value="en-US">English (US)</option>
+                  <option value="es">Español</option>
+                  <option value="fr">Français</option>
+                  <option value="de">Deutsch</option>
+                  <option value="it">Italiano</option>
+                  <option value="pt">Português</option>
+                  <option value="nl">Nederlands</option>
+                  <option value="pl">Polski</option>
+                  <option value="ar">العربية</option>
+                  <option value="hi">हिन्दी</option>
+                  <option value="zh">中文（普通话）</option>
+                  <option value="ja">日本語</option>
                 </select>
-                <small>Language is suggested from your device settings and can switch when your message clearly uses another supported language. You can always choose it yourself.</small>
                 <label htmlFor="assistant-voice">Spoken voice</label>
                 <select id="assistant-voice" value={selectedVoice} onChange={e => { setSelectedVoice(e.target.value); try { localStorage.setItem('little-red-cookbook-voice-v1', e.target.value); } catch {} }}>
                   <option value="">Automatic female voice (when available)</option>
                   {availableVoices.filter(item => item.lang.toLowerCase().startsWith(language.slice(0, 2).toLowerCase())).map(item => <option key={item.voiceURI || item.name} value={item.name}>{item.name} · {item.lang}</option>)}
                 </select>
-                <small>For extra voices, install the free HayaiTTS Android voice engine. It includes hundreds of downloadable neural voices and works offline after download. After installing it, open HayaiTTS, download a voice, then choose HayaiTTS under Android Settings → General management → Text-to-speech output → Preferred engine. Reopen this cookbook to refresh the voice list.</small>
-                <a className="voice-engine-link" href="https://github.com/HayaiApp/HayaiTTS/releases/download/v2.5.1/hayaitts-arm64-v8a-v2.5.1.apk" target="_blank" rel="noreferrer">GET FREE AI VOICE ENGINE · ARM64 APK (39 MB)</a>
-                <small>Voice selection here lists the voices exposed by your active Android speech engine. This app cannot install an APK or change Android system settings without your confirmation.</small>
+                <small>Voice choices depend on the voices installed on your phone or browser. Install additional language voices in your Android text-to-speech settings.
               </div>
             </aside>
             <section className="chat">
