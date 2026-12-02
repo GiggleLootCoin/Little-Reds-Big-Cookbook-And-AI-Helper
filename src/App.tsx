@@ -1157,9 +1157,7 @@ function App() {
       setChat(m => [...m, { role: 'assistant', content: answer }]);
       speakReply(answer);
     } catch (e) {
-      const errorMessage = wantsImage
-        ? 'Let’s shape that image idea together. Tell me the subject, style and mood you want.'
-        : 'Let’s work through that together. Tell me the outcome you want, and I’ll help break it into practical steps.';
+      const errorMessage = 'Let’s work through that together. Tell me the outcome you want, and I’ll help break it into practical steps.';
       setChat(m => [...m, { role: 'assistant', content: errorMessage }]);
       speakReply(errorMessage);
     } finally {
