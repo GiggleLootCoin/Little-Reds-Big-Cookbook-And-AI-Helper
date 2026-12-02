@@ -40,7 +40,7 @@ function doGet(e) {
     // is unavailable, retain the ranked search snippets instead.
     let extractedByUrl = {};
     try {
-      const urls = items.slice(0, 2).map(x => String(x.url || '')).filter(x => /^https?:\\/\\//i.test(x));
+      const urls = items.slice(0, 2).map(x => String(x.url || '')).filter(x => /^https?:\/\//i.test(x));
       if (urls.length) {
         const extractResponse = UrlFetchApp.fetch('https://api.tavily.com/extract', {
           method: 'post',
@@ -66,7 +66,7 @@ function doGet(e) {
         read: Boolean(extracted),
         score: Number(item.score || 0)
       };
-    }).filter(x => /^https?:\\/\\//i.test(x.url));
+    }).filter(x => /^https?:\/\//i.test(x.url));
     payload = { ok: true, results: results, provider: 'Tavily', extractedPages: Object.keys(extractedByUrl).length };
   } catch (error) {
     payload = { ok: false, error: String(error && error.message || error).slice(0, 500) };
