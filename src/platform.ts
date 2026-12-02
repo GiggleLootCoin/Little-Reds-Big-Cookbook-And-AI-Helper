@@ -171,15 +171,15 @@ async function askSupabaseSearch(query: string, signal: AbortSignal) {
 
 function isWebSearchCapabilityQuestion(message: string) {
   const text = message.trim();
-  return /^(?:(?:hey|hi)[, ]+)?(?:can|could|are|do|will)\\s+(?:you|this assistant|the assistant|the app)\\s+(?:(?:actually|really|currently)\\s+)*(?:able to\\s+)?(?:search|browse|look up)\\s+(?:the\\s+)?(?:live\\s+)?web(?:\\s+at all|\\s+for me)?\\s*[?!.]*$/i.test(text)
-    || /^(?:do you have|does this app have)\\s+(?:a\\s+)?(?:live\\s+)?web\\s+(?:search|browsing)\\s*[?!.]*$/i.test(text);
+  return /^(?:(?:hey|hi)[, ]+)?(?:can|could|are|do|will)\s+(?:you|this assistant|the assistant|the app)\s+(?:(?:actually|really|currently)\s+)*(?:able to\s+)?(?:search|browse|look up)\s+(?:the\s+)?(?:live\s+)?web(?:\s+at all|\s+for me)?\s*[?!.]*$/i.test(text)
+    || /^(?:do you have|does this app have)\s+(?:a\s+)?(?:live\s+)?web\s+(?:search|browsing)\s*[?!.]*$/i.test(text);
 }
 
 function getLiveSearchQuery(message: string) {
   const cleaned = message.trim()
-    .replace(/^(?:please\\s+)?(?:can|could|would)\\s+you\\s+(?:please\\s+)?(?:search|look up|research)\\s+(?:the\\s+)?(?:live\\s+)?web\\s+(?:for\\s+)?/i, '')
-    .replace(/^(?:please\\s+)?(?:search|look up|research)\\s+(?:the\\s+)?(?:live\\s+)?web\\s+(?:for\\s+)?/i, '')
-    .replace(/^(?:please\\s+)?(?:can|could|would)\\s+you\\s+(?:please\\s+)?find\\s+(?:me\\s+)?/i, '');
+    .replace(/^(?:please\s+)?(?:can|could|would)\s+you\s+(?:please\s+)?(?:search|look up|research)\s+(?:the\s+)?(?:live\s+)?web\s+(?:for\s+)?/i, '')
+    .replace(/^(?:please\s+)?(?:search|look up|research)\s+(?:the\s+)?(?:live\s+)?web\s+(?:for\s+)?/i, '')
+    .replace(/^(?:please\s+)?(?:can|could|would)\s+you\s+(?:please\s+)?find\s+(?:me\s+)?/i, '');
   return cleaned || message.trim();
 }
 
