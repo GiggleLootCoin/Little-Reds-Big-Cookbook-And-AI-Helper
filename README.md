@@ -9,7 +9,8 @@ A responsive, installable ingredient-led cookbook with Red’s AI companion.
 - Find dishes using the full ingredient lists, with whole-word matching, regional synonyms and common alternatives such as aubergine/eggplant, courgette/zucchini, coriander/cilantro, spring/green onions, chickpeas/garbanzo beans and mince/ground beef; no day-by-day meal plan.
 - Recipes include practical chef’s notes, detailed ingredients and clear cooking methods.
 - Scale ingredient quantities, convert kitchen measurements and follow practical instructions.
-- Chat with the built-in hosted AI companion; no separate model download, API key, Google account or paid subscription is required.
+- Chat with the built-in Gemini AI companion through the existing private Supabase Edge Function; the Gemini key stays in Supabase and is never shipped in browser code.
+- Use Google Search grounding for current questions; when Google returns source links, the companion includes those URLs with its answer.
 - Generate original images from text prompts and save creations to the device gallery.
 - Ask questions about photos from the phone camera or gallery, including ingredient identification and label reading.
 - Save recipes and keep chat history locally in the browser.
@@ -18,12 +19,12 @@ A responsive, installable ingredient-led cookbook with Red’s AI companion.
 - Keep recipes, saved items and chat history in the browser on that device; they do not automatically sync between devices.
 
 ## AI companion and image generation
-The companion provides general conversation, ingredient-led recipe ideas, cooking calculations, substitutions, practical instructions and creative help. It uses hosted AI models with a built-in local kitchen-help fallback. Image creation uses the available image-generation providers. The app does not include live web search or advertise it as a companion feature.
+The companion provides general conversation, ingredient-led recipe ideas, cooking calculations, substitutions, practical instructions and creative help. Its primary AI route is Gemini through the existing Supabase `cookbook-ai` Edge Function, with Google Search grounding enabled for current questions. Source URLs are returned when Gemini supplies grounding sources. Free/community model routes are secondary fallbacks; if all online routes fail, the app clearly labels its limited local kitchen helper rather than presenting it as full general AI.
 
-Hosted AI chat, photo analysis and image generation use online services. The companion also includes a local fallback for basic kitchen help. No model download or user-managed API key is needed.
+Photo understanding sends the resized image and question to the same private Supabase Gemini function. Image generation uses the available community image providers and may be rate-limited or temporarily unavailable; the app reports provider failures rather than inventing a result. No AI model is downloaded to the phone.
 
 ## Privacy
-Recipe saves, chat history and generated gallery copies are stored locally in the user's browser. When hosted AI is used, up to the latest 24 chat messages are sent to the AI provider so it can answer with conversation context. Image-generation prompts are sent to the image provider. When you choose photo analysis, the resized photo and your question are sent to the external Vexa AI visual-analysis service.
+Recipe saves, chat history and generated gallery copies are stored locally in the user's browser. When hosted AI is used, up to the latest 24 chat messages are sent to the AI provider so it can answer with conversation context. Image-generation prompts are sent to the image provider. When you choose photo analysis, the resized photo and question are sent to the existing Supabase Edge Function for Gemini Vision processing. Chat messages are sent to the configured AI provider. If Google Search grounding is used, the request may retrieve relevant public web pages and return source URLs. Image prompts are sent to the selected community image provider. The private Gemini API key remains stored as a Supabase Edge Function secret, not in this repository or the browser app.
 
 ## Device notes
 Browser speech input and voices vary by Android browser and device.
