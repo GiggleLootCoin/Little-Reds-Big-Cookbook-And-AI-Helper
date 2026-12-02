@@ -39,6 +39,12 @@ test('companion explains live research honestly and does not rely on Gemini secr
   assert.ok(platform.includes('function askSupabaseSearch'));
 });
 
+test('companion prompt preserves a warm, witty and truth-seeking personality', () => {
+  assert.ok(platform.includes('gentle wit and occasional cheeky humour'));
+  assert.ok(platform.includes('separate verified facts, evidence, hypotheses and beliefs'));
+  assert.ok(platform.includes('never agree blindly just to please'));
+});
+
 test('assistant does not hide request failures behind repeated generic replies', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   assert.ok(app.includes('I couldn’t complete that request.'));
