@@ -75,3 +75,9 @@ test('Gemini is the primary hosted AI and public free providers are explicit fal
   assert.ok(platform.includes('function languageLabel'));
   assert.ok(platform.includes("es: 'Spanish'"));
 });
+
+test('assistant source citations display their titles as clickable links', async () => {
+  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  assert.ok(app.includes(String.raw`const links = /\\[([^\\]]+)\\]\\((https?:\\/\\/[^)\\s]+)\\)/g`));
+  assert.ok(app.includes('{match[1]}</a>'));
+});
