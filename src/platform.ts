@@ -157,7 +157,7 @@ async function askHostedAI(messages: Array<{ role: string; content: string }>, l
     for (const [name, run] of providers) {
       try {
         const answer = await run();
-        const sourceText = needsLiveSearch ? '\n\nSources\n' + liveSources.map((source, index) => (index + 1) + '. ' + source.title + ' — ' + source.url).join('\n') : '';
+        const sourceText = needsLiveSearch ? '\n\nSources\n' + liveSources.map((source, index) => (index + 1) + '. [' + source.title + '](' + source.url + ')').join('\n') : '';
         return { answer: answer + sourceText, sources: liveSources.map(({title,url}) => ({title,url})), mode: needsLiveSearch ? 'live-web-search-' + name.toLowerCase().replace(/[^a-z0-9]+/g,'-') : name.toLowerCase().replace(/[^a-z0-9]+/g,'-') };
       } catch (error: any) {
         failures.push(name + ': ' + (error?.message || 'unavailable'));
