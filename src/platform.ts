@@ -24,61 +24,21 @@ function isWebSearchRequest(messages: any[]) {
 }
 
 async function searchWeb(query: string) {
+  // GitHub Pages has no server-side runtime. Use Jina Reader as the server-side
+  // fetch bridge for public search-engine result pages. Reader's free tier
+  // supports unauthenticated page reads; do not call Jina's Search API here,
+  // because that endpoint requires an API key.
   const failures: string[] = [];
-
-  // Primary: Tavily's browser-compatible keyless mode. It returns ranked web
-  // results with readable extracts, so the language model receives real sources.
-  // Keyless access is rate-limited by the provider; no secret key is embedded.
-  try {
-    const response = await fetch('https://api.tavily.com/search', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-        'X-Tavily-Access-Mode': 'keyless',
-      },
-      body: JSON.stringify({
-        query,
-        topic: 'general',
-        search_depth: 'basic',
-        max_results: 6,
-        include_answer: false,
-        include_raw_content: false,
-      }),
-      cache: 'no-store',
-    });
-    const body = await response.json().catch(() => ({}));
-    if (!response.ok) {
-      const detail = body?.detail?.error || body?.error?.message || body?.message || response.statusText;
-      throw new Error('Tavily keyless search returned HTTP ' + response.status + (detail ? ': ' + String(detail).slice(0, 220) : ''));
-    }
-    const tavilyResults = (Array.isArray(body?.results) ? body.results : [])
-      .filter((item: any) => typeof item?.url === 'string' && /^https?:\/\//i.test(item.url))
-      .map((item: any, index: number) => ({
-        title: String(item.title || item.url).slice(0, 180),
-        url: item.url,
-        content: String(item.content || item.raw_content || item.title || '').replace(/\s+/g, ' ').trim().slice(0, 1800),
-        index: index + 1,
-      }))
-      .filter((item: any) => item.content.length > 0);
-    if (tavilyResults.length) return tavilyResults;
-    throw new Error('Tavily returned no usable source results.');
-  } catch (error: any) {
-    failures.push('Tavily: ' + (error?.message || 'unavailable'));
-  }
-
-  // Fallback: use one Jina Reader request at a time. The free Reader tier
-  // is rate-limited, so firing six engines concurrently was exhausting it.
-  // DuckDuckGo is tried first; alternate engines are only contacted if needed.
   const engines: Array<[string, string]> = [
-    ['DuckDuckGo', 'https://r.jina.ai/http://html.duckduckgo.com/html/?q=' + encodeURIComponent(query)],
-    ['Brave Search', 'https://r.jina.ai/https://search.brave.com/search?q=' + encodeURIComponent(query)],
+    ['Google', 'https://r.jina.ai/http://www.google.com/search?gbv=1&hl=en&q=' + encodeURIComponent(query)],
     ['Bing', 'https://r.jina.ai/http://www.bing.com/search?q=' + encodeURIComponent(query)],
+    ['Brave Search', 'https://r.jina.ai/https://search.brave.com/search?q=' + encodeURIComponent(query)],
+    ['DuckDuckGo', 'https://r.jina.ai/http://html.duckduckgo.com/html/?q=' + encodeURIComponent(query)],
   ];
 
   for (const [name, url] of engines) {
     const controller = new AbortController();
-    const timer = window.setTimeout(() => controller.abort(), 18000);
+    const timer = window.setTimeout(() => controller.abort(), 14000);
     try {
       const response = await fetch(url, {
         method: 'GET',
@@ -91,52 +51,22 @@ async function searchWeb(query: string) {
         cache: 'no-store',
       });
       const raw = await response.text();
-      if (!response.ok) throw new Error(name + ' reader returned HTTP ' + response.status + ': ' + raw.slice(0, 180));
+      if (!response.ok) {
+        const detail = raw.replace(/\\s+/g, ' ').slice(0, 140);
+        throw new Error('HTTP ' + response.status + (detail ? ': ' + detail : ''));
+      }
       const results = extractReaderSearchResults(raw, 6);
       if (results.length) return results;
-      throw new Error(name + ' returned no usable result links.');
+      throw new Error('The search page loaded but contained no extractable result links.');
     } catch (error: any) {
-      failures.push(name + ': ' + (error?.message || 'search unavailable'));
+      const reason = error?.name === 'AbortError' ? 'timed out after 14 seconds' : (error?.message || 'request failed');
+      failures.push(name + ': ' + reason);
     } finally {
       window.clearTimeout(timer);
     }
   }
 
-  // DuckDuckGo's Instant Answer API is a limited final fallback, not a full search engine.
-  try {
-    const url = new URL('https://api.duckduckgo.com/');
-    url.searchParams.set('q', query);
-    url.searchParams.set('format', 'json');
-    url.searchParams.set('no_html', '1');
-    url.searchParams.set('skip_disambig', '1');
-    const response = await fetch(url.toString(), {
-      method: 'GET',
-      headers: { Accept: 'application/json' },
-      cache: 'no-store',
-    });
-    if (!response.ok) throw new Error('Instant Answer returned HTTP ' + response.status);
-    const body = await response.json();
-    const results: any[] = [];
-    if (body?.AbstractText && body?.AbstractURL) {
-      results.push({ title: body.Heading || 'DuckDuckGo answer', url: body.AbstractURL, content: body.AbstractText, index: 1 });
-    }
-    const addTopics = (items: any[]) => {
-      for (const item of items || []) {
-        if (item?.FirstURL && item?.Text) {
-          results.push({ title: String(item.Text).split(' - ')[0], url: item.FirstURL, content: item.Text, index: results.length + 1 });
-        }
-        if (Array.isArray(item?.Topics)) addTopics(item.Topics);
-        if (results.length >= 5) break;
-      }
-    };
-    addTopics(body?.RelatedTopics || []);
-    if (results.length) return results.slice(0, 5);
-    throw new Error('No Instant Answer sources were returned.');
-  } catch (error: any) {
-    failures.push('DuckDuckGo Instant Answer: ' + (error?.message || 'unavailable'));
-  }
-
-  throw new Error('Live web search could not reach a search provider. ' + failures.join(' | '));
+  throw new Error('No live search provider returned usable results. ' + failures.join(' | '));
 }
 
 async function browseLiveWeb(query: string) {
