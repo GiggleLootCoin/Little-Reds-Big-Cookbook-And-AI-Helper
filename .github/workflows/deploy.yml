@@ -34,7 +34,12 @@ jobs:
             })
           });
           const data = await response.json();
-          if (!response.ok || !Array.isArray(data.results) || data.results.length === 0) {
+          const cors = response.headers.get('access-control-allow-origin');
+          if (cors !== 'https://gigglelootcoin.github.io' && cors !== '*') {
+            console.error('Live search does not allow browser access from the published cookbook:', cors);
+            process.exit(1);
+          }
+          if (!response.ok || !Array.isArray(data.results) || data.results.length === 0 || !data.results.every(item => typeof item.title === 'string' && item.title.trim() && typeof item.url === 'string' && /^https?:\\/\\//i.test(item.url))) {
             console.error('Live search smoke test failed:', data);
             process.exit(1);
           }
