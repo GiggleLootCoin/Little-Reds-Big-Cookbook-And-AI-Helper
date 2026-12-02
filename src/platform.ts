@@ -113,6 +113,21 @@ async function askSupabaseGemini(messages: Array<{ role: string; content: string
   return { answer: result.answer.trim(), sources: Array.isArray(result.sources) ? result.sources : [] };
 }
 
+
+async function askSupabaseSearch(query: string, signal: AbortSignal) {
+  const response = await fetch(SUPABASE_URL + '/functions/v1/cookbook-ai', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', apikey: SUPABASE_ANON_KEY },
+    body: JSON.stringify({ route: '/api/search', payload: { query } }),
+    signal,
+  });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok || !Array.isArray(result?.results) || !result.results.length) {
+    throw new Error(result?.error || 'Live web search returned no usable results.');
+  }
+  return result.results as Array<{ title: string; url: string; snippet: string }>;
+}
+
 function requiresLiveWebSearch(messages: Array<{ role: string; content: string }>) {
   const latest = [...messages].reverse().find(message => message.role === 'user')?.content || '';
   return /\b(search (?:the )?(?:live )?web|search online|look (?:this|that|it) up|find sources|give (?:me )?sources|cite sources|check (?:the )?(?:latest|current)|latest|today|right now|currently|this week|recent news|breaking news|current price|weather|opening hours|live availability)\b/i.test(latest);
@@ -122,45 +137,50 @@ async function askHostedAI(messages: Array<{ role: string; content: string }>, l
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), 65000);
   const failures: string[] = [];
-  const providers: Array<[string, () => Promise<{ answer: string; sources: any[]; mode: string }>]> = [
-    ['Little Red Cookbook Gemini + Google Search', async () => { const result = await withProviderTimeout(signal => askSupabaseGemini(messages, language, signal), controller.signal, 35000); return { ...result, mode: 'supabase-gemini' }; }],
-    ['Kilo free model router', async () => ({ answer: await withProviderTimeout(signal => askKiloAI(messages, signal), controller.signal, 20000), sources: [], mode: 'kilo-free' })],
-    ['Vexa AI', async () => ({ answer: await withProviderTimeout(signal => askVexaAI(messages, signal), controller.signal, 20000), sources: [], mode: 'vexa' })],
-  ];
   const needsLiveSearch = requiresLiveWebSearch(messages);
   try {
-    for (let index = 0; index < providers.length; index++) {
-      const [name, run] = providers[index];
+    let workingMessages = messages;
+    let liveSources: Array<{ title: string; url: string; snippet: string }> = [];
+    if (needsLiveSearch) {
+      const query = [...messages].reverse().find(message => message.role === 'user')?.content || '';
+      liveSources = await withProviderTimeout(signal => askSupabaseSearch(query, signal), controller.signal, 18000);
+      const research = liveSources.map((source, index) => '[' + (index + 1) + '] ' + source.title + '\nURL: ' + source.url + '\nSnippet: ' + source.snippet).join('\n\n');
+      workingMessages = [
+        ...messages,
+        { role: 'system', content: 'LIVE WEB SEARCH RESULTS RETRIEVED JUST NOW. Answer using these results, distinguish facts from uncertainty, do not invent details, cite exact URLs and titles, and say if the results do not answer the question.\n\n' + research },
+      ];
+    }
+    const providers: Array<[string, () => Promise<string>]> = [
+      ['Kilo free model router', () => withProviderTimeout(signal => askKiloAI(workingMessages, signal), controller.signal, 20000)],
+      ['Vexa AI', () => withProviderTimeout(signal => askVexaAI(workingMessages, signal), controller.signal, 20000)],
+    ];
+    for (const [name, run] of providers) {
       try {
-        const result = await run();
-        if (needsLiveSearch && index === 0 && !result.sources.length) throw new Error('Google Search did not return verifiable source links for this request.');
-        return result;
+        const answer = await run();
+        const sourceText = needsLiveSearch ? '\n\nSources\n' + liveSources.map((source, index) => (index + 1) + '. ' + source.title + ' — ' + source.url).join('\n') : '';
+        return { answer: answer + sourceText, sources: liveSources.map(({title,url}) => ({title,url})), mode: needsLiveSearch ? 'live-web-search-' + name.toLowerCase().replace(/[^a-z0-9]+/g,'-') : name.toLowerCase().replace(/[^a-z0-9]+/g,'-') };
       } catch (error: any) {
         failures.push(name + ': ' + (error?.message || 'unavailable'));
         if (controller.signal.aborted) throw error;
-        if (needsLiveSearch && index === 0) throw new Error('I could not complete a verifiable live web search just now. I have not substituted an answer from training knowledge. Please try again in a moment.');
       }
     }
-    try {
-      return await withProviderTimeout(async signal => {
-        const response = await fetch('https://text.pollinations.ai/openai', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/plain' },
-          body: JSON.stringify({ model: 'openai-fast', messages, temperature: 0.65, max_tokens: 900, private: true }),
-          signal,
-        });
-        const raw = await response.text();
-        if (!response.ok) throw new Error('Pollinations returned HTTP ' + response.status + ': ' + raw.slice(0, 180));
-        let result: any;
-        try { result = JSON.parse(raw); } catch { result = { text: raw }; }
-        const answer = result?.choices?.[0]?.message?.content || result?.choices?.[0]?.text || result?.answer || result?.text || (typeof result === 'string' ? result : '');
-        if (typeof answer === 'string' && answer.trim()) return { answer: answer.trim(), sources: [], mode: 'pollinations' };
-        throw new Error('Pollinations returned an empty or unrecognised reply.');
-      }, controller.signal, 22000);
-    } catch (error: any) {
-      failures.push('Pollinations: ' + (error?.message || 'unavailable'));
-      throw new Error('All online AI routes are temporarily unavailable. ' + failures.join(' | '));
-    }
+    if (needsLiveSearch) throw new Error('Live search found sources, but the assistant could not summarise them: ' + failures.join(' | '));
+    const response = await withProviderTimeout(async signal => {
+      const result = await fetch('https://text.pollinations.ai/openai', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/plain' },
+        body: JSON.stringify({ model: 'openai-fast', messages: workingMessages, temperature: 0.65, max_tokens: 900, private: true }),
+        signal,
+      });
+      const raw = await result.text();
+      if (!result.ok) throw new Error('Pollinations returned HTTP ' + result.status + ': ' + raw.slice(0, 180));
+      let data: any;
+      try { data = JSON.parse(raw); } catch { data = { text: raw }; }
+      const answer = data?.choices?.[0]?.message?.content || data?.choices?.[0]?.text || data?.answer || data?.text || (typeof data === 'string' ? data : '');
+      if (typeof answer === 'string' && answer.trim()) return answer.trim();
+      throw new Error('Pollinations returned an empty or unrecognised reply.');
+    }, controller.signal, 22000);
+    return { answer: response, sources: [], mode: 'pollinations' };
   } finally { window.clearTimeout(timer); }
 }
 
