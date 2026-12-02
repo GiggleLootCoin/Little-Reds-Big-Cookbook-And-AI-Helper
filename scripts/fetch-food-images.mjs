@@ -44,7 +44,7 @@ async function downloadPhoto(id) {
     const existing = await stat(destination);
     if (existing.size >= 20000) { completed += 1; console.log(`Using bundled ${id} (${(existing.size / 1024).toFixed(0)} KB)`); return; }
   } catch { /* Download only when the local image is absent. */ }
-  const url = `https://images.unsplash.com/${id}?fit=crop&w=1600&q=78&fm=jpg`;
+  const url = `https://images.unsplash.com/${id}?fit=crop&w=2400&q=88&fm=jpg`;
   let lastError;
   for (let attempt = 1; attempt <= 3; attempt += 1) {
     try {
@@ -57,7 +57,7 @@ async function downloadPhoto(id) {
       if (bytes.length < 20000) throw new Error(`Image response too small to be a full-quality food photograph (${bytes.length} bytes)`);
       await writeFile(destination, bytes);
       completed += 1;
-      console.log(`Downloaded ${id} at 1600px / quality 78 (${(bytes.length / 1024).toFixed(0)} KB)`);
+      console.log(`Downloaded ${id} at 2400px / quality 88 (${(bytes.length / 1024).toFixed(0)} KB)`);
       return;
     } catch (error) {
       lastError = error;
