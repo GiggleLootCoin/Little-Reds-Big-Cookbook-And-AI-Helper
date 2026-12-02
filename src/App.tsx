@@ -1744,7 +1744,7 @@ function App() {
                 <div style={{display:'grid',gap:7,maxHeight:260,overflowY:'auto'}}>
                   {chatSessions.filter((item:any)=>(item.title+' '+item.messages.map((m:any)=>m.content||'').join(' ')).toLowerCase().includes(historySearch.toLowerCase())).map((session:any)=>(
                     <div key={session.id} style={{padding:9,border:'1px solid #382c30',borderRadius:8,background:session.id===activeChatId?'#28171b':'#171619'}}>
-                      <button type="button" onClick={()=>openSavedChat(session)} style={{display:'block;width:'100%',textAlign:'left',background:'transparent',border:0,color:'#fff',fontWeight:700,padding:0}}>{session.title || 'Conversation'}</button>
+                      <button type="button" onClick={()=>openSavedChat(session)} style={{display:'block',width:'100%',textAlign:'left',background:'transparent',border:0,color:'#fff',fontWeight:700,padding:0}}>{session.title || 'Conversation'}</button>
                       <small style={{display:'block',marginTop:5,color:'#bbaaa2'}}>{new Date(session.updatedAt || session.createdAt).toLocaleString()} · {session.messages.length} messages</small>
                       <div style={{display:'flex',gap:12,marginTop:7}}>
                         <button type="button" onClick={()=>renameSavedChat(session)} style={{background:'transparent',border:0,color:'#ffad98',fontSize:10}}>RENAME</button>
