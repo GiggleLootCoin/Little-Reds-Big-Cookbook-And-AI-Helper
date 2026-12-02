@@ -941,6 +941,7 @@ function App() {
     { name: 'Something Delicious', image: appImage('images/food/photo-1603894584373-5ac82b2ae398.jpg'), note: 'Big flavours and inspiration from kitchens around the world' },
   ];
   const [heroIndex, setHeroIndex] = useState(0);
+  const [heroPaused, setHeroPaused] = useState(false);
   const [musicOpen, setMusicOpen] = useState(false);
   const [musicReady, setMusicReady] = useState(false);
   const [musicPlaylist, setMusicPlaylist] = useState('cooking');
@@ -1011,7 +1012,7 @@ function App() {
   const askLockRef = useRef(false);
   useEffect(() => {
     const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    if (reduceMotion) return;
+    if (reduceMotion || heroPaused) return;
     let timer: number | undefined;
     const startRotation = () => {
       if (timer !== undefined) window.clearInterval(timer);
@@ -1026,7 +1027,7 @@ function App() {
       if (timer !== undefined) window.clearInterval(timer);
       document.removeEventListener('visibilitychange', handleVisibility);
     };
-  }, []);
+  }, [heroPaused]);
   useEffect(() => {
     const nextSlide = new Image();
     nextSlide.src = heroSlides[(heroIndex + 1) % heroSlides.length].image;
@@ -1517,6 +1518,7 @@ function App() {
                     <button key={slide.name} type="button" aria-label={`Show photograph: ${slide.name}`} aria-pressed={heroIndex === index} className={heroIndex === index ? 'active' : ''} onClick={() => setHeroIndex(index)}/>
                   ))}
                 </div>
+                <button type="button" aria-label={heroPaused ? 'Play slideshow' : 'Pause slideshow'} aria-pressed={heroPaused} onClick={() => setHeroPaused(paused => !paused)}>{heroPaused ? '▶' : 'Ⅱ'}</button>
                 <button type="button" aria-label="Next food photograph" onClick={() => setHeroIndex(current => (current + 1) % heroSlides.length)}>›</button>
               </div>
             </div>
