@@ -32,6 +32,24 @@ jobs:
         run: npx tsc --noEmit
       - name: Build production site
         run: npm run build
+      - name: Verify private Gemini secret is configured in Supabase
+        run: |
+          node --input-type=module <<'NODE'
+          const response = await fetch('https://pikjqncyiunmheyfgmll.supabase.co/functions/v1/cookbook-ai', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'apikey': 'sb_publishable_f-dgKx9zNF-GRg1kTsnnnA_34W8_4G5',
+              'Origin': 'https://gigglelootcoin.github.io'
+            },
+            body: JSON.stringify({ route: '/api/health' })
+          });
+          const result = await response.json();
+          if (!response.ok || result.aiConfigured !== true) {
+            throw new Error(result.error || 'Supabase does not report GEMINI_API_KEY as configured.');
+          }
+          console.log('Supabase AI secret detected. Configured model: ' + result.model);
+          NODE
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload production site
