@@ -53,6 +53,8 @@ jobs:
               });
               const data = await response.json().catch(() => ({}));
               if (!response.ok) throw new Error('Kilo HTTP ' + response.status);
+              const cors = response.headers.get('access-control-allow-origin');
+              if (cors !== '*' && cors !== 'https://gigglelootcoin.github.io') throw new Error('Kilo does not expose the browser CORS permission this app needs.');
               const answer = data?.choices?.[0]?.message?.content;
               if (typeof answer !== 'string' || !answer.trim()) throw new Error('Kilo returned no answer');
               return ['Kilo', answer.trim()];
@@ -64,6 +66,8 @@ jobs:
                 body: JSON.stringify({ model: 'vexa', messages: [{ role: 'user', content: prompt }] })
               });
               if (!response.ok) throw new Error('Vexa HTTP ' + response.status);
+              const cors = response.headers.get('access-control-allow-origin');
+              if (cors !== '*' && cors !== 'https://gigglelootcoin.github.io') throw new Error('Vexa does not expose the browser CORS permission this app needs.');
               const raw = await response.text();
               const answer = raw.split(/\r?\n/).filter(line => line.startsWith('data:') && !line.includes('[DONE]')).map(line => {
                 try { return JSON.parse(line.slice(5).trim())?.choices?.[0]?.delta?.content || ''; } catch { return ''; }
@@ -100,6 +104,8 @@ jobs:
                 throw new Error(data?.error || 'Vexa image endpoint returned HTTP ' + response.status);
               }
               const image = await fetch(data.proxy_url, { signal: AbortSignal.timeout(30000) });
+              const cors = image.headers.get('access-control-allow-origin');
+              if (cors !== '*' && cors !== 'https://gigglelootcoin.github.io') throw new Error('Vexa image download lacks browser CORS permission.');
               if (!image.ok || !image.headers.get('content-type')?.startsWith('image/')) throw new Error('Vexa did not deliver an image file.');
               return 'Vexa Flux';
             },
@@ -110,6 +116,8 @@ jobs:
               url.searchParams.set('model', 'flux');
               url.searchParams.set('nologo', 'true');
               const response = await fetch(url, { signal: AbortSignal.timeout(45000) });
+              const cors = response.headers.get('access-control-allow-origin');
+              if (cors !== '*' && cors !== 'https://gigglelootcoin.github.io') throw new Error('Pollinations image lacks browser CORS permission.');
               if (!response.ok || !response.headers.get('content-type')?.startsWith('image/')) throw new Error('Pollinations did not deliver an image file.');
               return 'Pollinations';
             }
