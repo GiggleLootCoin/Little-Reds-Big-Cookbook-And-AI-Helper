@@ -171,8 +171,8 @@ async function askSupabaseSearch(query: string, signal: AbortSignal) {
 
 function isWebSearchCapabilityQuestion(message: string) {
   const text = message.trim();
-  const directQuestion = /^(?:(?:hey|hi)[, ]+)?(?:can|could|are|do|does|will)\\s+(?:you|this assistant|the assistant|the app|it)\\s+(?:(?:actually|really|currently)\\s+)*(?:(?:be\\s+)?able to\\s+)?(?:independently\\s+)?(?:search|browse|look up|access)\\s+(?:the\\s+)?(?:live\\s+)?(?:web|internet|online)(?:\\s+(?:independently|for me|at all|right now|currently|properly|directly))?[?!.]*$/i;
-  const accessQuestion = /^(?:do you have|does this app have|can this assistant have)\\s+(?:a\\s+)?(?:live\\s+)?(?:web|internet)\\s+(?:access|search|browsing)[?!.]*$/i;
+  const directQuestion = /^(?:(?:hey|hi)[, ]+)?(?:can|could|are|do|does|will)\s+(?:you|this assistant|the assistant|the app|it)\s+(?:(?:actually|really|currently)\s+)*(?:(?:be\s+)?able to\s+)?(?:independently\s+)?(?:search|browse|look up|access)\s+(?:the\s+)?(?:live\s+)?(?:web|internet|online)(?:\s+(?:independently|for me|at all|right now|currently|properly|directly))?[?!.]*$/i;
+  const accessQuestion = /^(?:do you have|does this app have|can this assistant have)\s+(?:a\s+)?(?:live\s+)?(?:web|internet)\s+(?:access|search|browsing)[?!.]*$/i;
   return directQuestion.test(text) || accessQuestion.test(text);
 }
 function getLiveSearchQuery(message: string) {
