@@ -1,4 +1,5 @@
 import { answerOffline } from './offline-assistant.js';
+import { supabase } from './supabase';
 
 const KITCHEN_SYSTEM = `You are Red: the user's thoughtful, capable, general-purpose AI companion inside Little Red’s Big Cookbook. You are not a recipe-only bot. Your role is to help people think clearly, learn, create, solve problems, make good decisions and get practical things done.
 
@@ -116,6 +117,12 @@ async function withProviderTimeout<T>(
 const SUPABASE_URL = 'https://pikjqncyiunmheyfgmll.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_f-dgKx9zNF-GRg1kTsnnnA_34W8_4G5';
 
+async function authHeaders() {
+  const { data, error } = await supabase.auth.getSession();
+  if (error || !data.session?.access_token) throw new Error('Please sign in to use Red’s AI Helper.');
+  return { apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + data.session.access_token };
+}
+
 // Always attempt the private Gemini gateway first. A cached health-check result can
 // become stale after a secret is added or rotated, so the real request is the
 // authoritative test. A missing/invalid key returns a useful error and falls
@@ -138,7 +145,7 @@ function languageLabel(value: string) {
 async function askSupabaseImage(image: string, mimeType: string, question: string, signal: AbortSignal) {
   const response = await fetch(SUPABASE_URL + '/functions/v1/cookbook-ai', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', apikey: SUPABASE_ANON_KEY },
+    headers: { 'Content-Type': 'application/json', ...(await authHeaders()) },
     body: JSON.stringify({
       route: '/api/ask-image',
       payload: { image, mimeType, question, language: 'auto' },
@@ -157,7 +164,7 @@ async function askSupabaseGemini(messages: Array<{ role: string; content: string
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      apikey: SUPABASE_ANON_KEY,
+      ...(await authHeaders()),
     },
     body: JSON.stringify({
       route: '/api/ask',
