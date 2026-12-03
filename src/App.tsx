@@ -1799,7 +1799,7 @@ function App() {
               </div>
             </div>
             <div className="creator-player">
-              <div className="creator-player-heading"><span>✦</span><div><b>MUSIC, YOUR WAY</b><small>Choose a playlist, then choose what to hear.</small></div></div>
+              <div className="creator-player-heading"><span>✦</span><div><b>RED’S MUSIC, YOUR WAY</b><small>Choose a playlist, then choose what to hear.</small></div></div>
               <p className="creator-player-description">Choose from love songs, laid-back sounds, instrumentals and beats, frequencies or Christmas music. Pick a playlist, browse the tracks, and press play whenever you feel like listening. You can keep the player open while you cook or explore the cookbook.</p>
               <div className="creator-playlist-choices">
                 <button type="button" className={musicPlaylist === 'love' ? 'is-selected' : ''} onClick={() => setMusicPlaylist('love')}>❤️ LOVE SONGS</button>
