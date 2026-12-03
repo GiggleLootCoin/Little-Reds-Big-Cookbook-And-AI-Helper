@@ -13,8 +13,8 @@ test('Piper is the default local neural speech engine with multiple downloadable
   for (const voice of ['en_GB-alba-medium','en_GB-cori-medium','en_GB-jenny_dioco-medium','en_GB-alan-medium','en_US-amy-medium','en_US-hfc_female-medium','en_US-joe-medium']) {
     assert.ok(app.includes(voice), 'Missing voice option: ' + voice);
   }
-  assert.ok(app.includes('await piper.download(selectedVoice'));
-  assert.ok(app.includes('await piper.predict({ text: chunks[index], voiceId: selectedVoice })'));
+  assert.ok(app.includes('TtsSession.create({'));
+  assert.ok(app.includes('await session.predict(chunks[index])'));
   assert.ok(app.includes('await piper.stored()'));
   assert.ok(app.includes('DOWNLOAD VOICE PACK'));
   assert.ok(app.includes('Voice downloaded and saved on this device'));
