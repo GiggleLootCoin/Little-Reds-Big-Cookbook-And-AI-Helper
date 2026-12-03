@@ -50,7 +50,7 @@ test('every cookbook recipe has unique data, a method and its own declared photo
     const image = body.match(/image:\s*appImage\('images\/food\/([^']+)'\)/);
     assert.ok(image, recipe[2] + ' must have a local food photograph');
     imageNames.push(image[1]);
-    assert.ok(imageManifest.includes(image[1].replace(/\.jpg$/, '')), recipe[2] + ' image must be listed in the photo asset manifest');
+    assert.ok(imageManifest.includes(image[1].replace(/\.webp$/, '')), recipe[2] + ' image must be listed in the photo asset manifest');
   }
   assert.equal(new Set(imageNames).size, imageNames.length, 'every recipe must have its own photograph');
 });
