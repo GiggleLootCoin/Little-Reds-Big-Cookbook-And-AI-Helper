@@ -1679,6 +1679,7 @@ function App() {
     <div className="app">
       <div className="ambient-lights" aria-hidden="true"><i/><i/><i/><i/></div>
       <header>
+        <img className="logo" src="./icon.svg" alt="Little Red’s Big Cookbook logo" width="47" height="47" decoding="async" />
         <div className="brand">
           <b>LITTLE RED’S</b>
           <span>BIG COOKBOOK</span>
