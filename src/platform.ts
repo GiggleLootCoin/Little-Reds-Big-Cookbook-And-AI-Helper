@@ -239,12 +239,12 @@ async function askHostedAI(messages: Array<{ role: string; content: string }>, l
       18000,
     )]);
     providers.push(
-      ['Kilo free model router', async () => ({
-        answer: await withProviderTimeout(signal => askKiloAI(workingMessages, signal), controller.signal, 15000),
-        sources: [],
-      })],
       ['Vexa AI', async () => ({
         answer: await withProviderTimeout(signal => askVexaAI(workingMessages, signal), controller.signal, 15000),
+        sources: [],
+      })],
+      ['Kilo free model router', async () => ({
+        answer: await withProviderTimeout(signal => askKiloAI(workingMessages, signal), controller.signal, 15000),
         sources: [],
       })],
     );
