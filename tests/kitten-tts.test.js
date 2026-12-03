@@ -9,7 +9,7 @@ const deploy = await readFile(new URL('../.github/workflows/github-pages.yml', i
 test('Piper is the default local neural speech engine with multiple downloadable voices', () => {
   assert.equal(packageJson.dependencies['@realtimex/piper-tts-web'], '^1.1.1');
   assert.ok(app.includes("import('@realtimex/piper-tts-web')"));
-  assert.ok(app.includes("|| 'en_GB-alba-medium'"));
+  assert.ok(app.includes("|| 'en_GB-alba-medium'") || app.includes("? saved : 'en_GB-alba-medium'"));
   for (const voice of ['en_GB-alba-medium','en_GB-cori-medium','en_GB-jenny_dioco-medium','en_GB-alan-medium','en_US-amy-medium','en_US-hfc_female-medium','en_US-joe-medium']) {
     assert.ok(app.includes(voice), 'Missing voice option: ' + voice);
   }
