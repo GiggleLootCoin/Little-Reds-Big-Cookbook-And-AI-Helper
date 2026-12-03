@@ -1179,7 +1179,8 @@ function App() {
   }
   function previewDeviceVoice() { speakReply('Hello! This is a preview of your selected voice. You can change it at any time.', language, true); }
   async function speakReply(text: string, locale = language, preview = false) {
-    if (!voice && !preview) return;
+    // Hands-free conversations must speak replies even when the separate voice toggle is off.
+    if (!voice && !handsFreeRef.current && !preview) return;
     const usePhoneVoice = selectedVoice === 'device' || selectedVoice.startsWith('device:');
     const selectedPiperLanguage = selectedVoice.split('-')[0].split('_')[0].toLowerCase();
     if (!usePhoneVoice && selectedPiperLanguage === locale.toLowerCase().split('-')[0]) {
@@ -1206,13 +1207,17 @@ function App() {
         if (handsFreeRef.current && !preview) window.setTimeout(() => mic(), 500);
         return;
       } catch (error) {
+        // If local Piper playback fails, fall through to the phone's speech engine.
         remoteSpeechAudioRef.current?.pause(); remoteSpeechAudioRef.current = null; setVoiceSpeaking(false);
-        setSpeechStatus('Piper voice unavailable: ' + (error instanceof Error ? error.message : String(error)) + '. Download or select another voice, or choose Phone voice as fallback.');
-        if (handsFreeRef.current && !preview) window.setTimeout(() => mic(), 800);
-        return;
+        setSpeechStatus('Switching to your phone voice: ' + (error instanceof Error ? error.message : String(error)));
       }
     }
-    if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') { setVoiceSpeaking(false); setSpeechStatus('Phone speech is not supported in this browser.'); return; }
+    if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+      setVoiceSpeaking(false);
+      setSpeechStatus('Spoken replies are not supported by this browser. Try opening the app in Chrome and enabling Android text-to-speech.');
+      if (handsFreeRef.current && !preview) window.setTimeout(() => mic(), 900);
+      return;
+    }
     const synth = window.speechSynthesis; synth.cancel();
     const utterance = new SpeechSynthesisUtterance(text); utterance.lang = locale; utterance.rate = 0.96; utterance.pitch = 1.04;
     const languagePrefix = locale.toLowerCase().split('-')[0];
@@ -1333,7 +1338,7 @@ function App() {
       askLockRef.current = false;
       setBusy(false);
       setImageBusy(false);
-      if (handsFreeRef.current && (!voice || !('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined')) window.setTimeout(() => mic(), 600);
+      // The speech playback completion handler restarts the microphone after the reply is spoken.
     }
   }
   function chooseCameraPhoto(event: React.ChangeEvent<HTMLInputElement>) {
