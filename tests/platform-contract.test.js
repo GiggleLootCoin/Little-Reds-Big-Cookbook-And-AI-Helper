@@ -186,12 +186,12 @@ test('new page and card animations respect reduced-motion preferences', async ()
 });
 
 
-test('feedback page provides the creator-approved cookbook support email and purpose-specific mail links', async () => {
+test('feedback page directs cookbook questions and suggestions to the creator’s YouTube About page', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
-  assert.ok(app.includes('littleredbigsmile@gmail.com'));
-  assert.ok(app.includes('REPORT A COOKBOOK ISSUE'));
-  assert.ok(app.includes('SEND A SUGGESTION'));
-  assert.ok(app.includes('Please use it for cookbook-related problems and suggestions.'));
+  assert.doesNotMatch(app, /littleredbigsmile@gmail\.com|mailto:/i);
+  assert.ok(app.includes('CONTACT LITTLE REDBIGSMILE'));
+  assert.ok(app.includes('SEND A COOKBOOK SUGGESTION'));
+  assert.ok(app.includes('https://www.youtube.com/@little-red-big-smile/about'));
   assert.ok(app.includes('I look after this project myself, so replies may take a little time.'));
 });
 
