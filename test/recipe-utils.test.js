@@ -52,3 +52,32 @@ test('ingredient finder uses whole words rather than false substring matches', (
 test('ingredient finder returns no results for an empty ingredient list', () => {
   assert.deepEqual(findIngredientMatches(ingredientTestRecipes, ' , ; '), []);
 });
+
+
+import { filterRecipesByIngredientPreferences } from '../src/recipe-utils.js';
+
+const preferenceRecipes = [
+  { id: 'chickpea', name: 'Chickpea Curry', tags: [], ingredients: ['1 tin chickpeas', 'tomatoes'] },
+  { id: 'mushroom', name: 'Mushroom Pasta', tags: [], ingredients: ['200 g mushrooms', 'pasta'] },
+  { id: 'prawn', name: 'Prawn Pasta', tags: [], ingredients: ['200 g prawns', 'pasta'] },
+  { id: 'plain', name: 'Garlic Rice', tags: [], ingredients: ['rice', 'garlic'] },
+];
+
+test('preference filters include recipes with any liked ingredient', () => {
+  const result = filterRecipesByIngredientPreferences(preferenceRecipes, 'chickpeas, mushrooms');
+  assert.deepEqual(result.map(recipe => recipe.id), ['chickpea', 'mushroom']);
+});
+
+test('preference filters exclude recipes containing any avoided ingredient', () => {
+  const result = filterRecipesByIngredientPreferences(preferenceRecipes, '', 'prawns');
+  assert.deepEqual(result.map(recipe => recipe.id), ['chickpea', 'mushroom', 'plain']);
+});
+
+test('liked and avoided ingredients combine without allowing an avoided match', () => {
+  const result = filterRecipesByIngredientPreferences(preferenceRecipes, 'pasta, chickpeas', 'prawns');
+  assert.deepEqual(result.map(recipe => recipe.id), ['chickpea', 'mushroom']);
+});
+
+test('empty preferences leave the complete recipe collection unchanged', () => {
+  assert.deepEqual(filterRecipesByIngredientPreferences(preferenceRecipes), preferenceRecipes);
+});
