@@ -31,7 +31,11 @@ const photoIds = [
   "photo-1519699788450-ad34386a3bfc",
   "photo-1672667509988-baade9ade083",
   "photo-1632931057788-645c49bc0db5",
-  "photo-1659603903007-28c60a54687d"
+  "photo-1659603903007-28c60a54687d",
+  "photo-1512621776951-a57141f2eefd",
+  "photo-1509440159596-0249088772ff",
+  "photo-1473093295043-cdd812d0e601",
+  "photo-1490645935967-10de6ba17061"
 ];
 const outputDirectory = join(process.cwd(), 'public', 'images', 'food');
 await mkdir(outputDirectory, { recursive: true });
