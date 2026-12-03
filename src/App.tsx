@@ -55,7 +55,7 @@ function createKittenAudioPlayer(): AudioPlayer & { unlock: () => void } {
       if (audio.state !== 'running') await audio.resume();
       if (audio.state !== 'running') throw new Error('Android has not allowed audio playback. Tap Preview Voice again and check the phone media volume.');
       const buffer = audio.createBuffer(1, samples.length, sampleRate);
-      buffer.copyToChannel(samples, 0);
+      buffer.copyToChannel(new Float32Array(samples), 0);
       const node = audio.createBufferSource();
       node.buffer = buffer;
       node.connect(audio.destination);
