@@ -6,32 +6,33 @@ const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
 const packageJson = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
 const deploy = await readFile(new URL('../.github/workflows/github-pages.yml', import.meta.url), 'utf8');
 
-test('online speech is the default and does not rely on Android installed voices', () => {
-  assert.ok(app.includes('https://translate.google.com/translate_tts'));
-  assert.ok(app.includes('new Audio(url)'));
-  assert.ok(app.includes("selectedVoice !== 'device'"));
-  assert.ok(app.includes('Online Google voice · not your phone voice'));
-  assert.ok(app.includes('function previewDeviceVoice()'));
-  assert.ok(app.includes('TEST VOICE NOW'));
+test('Piper is the default local neural speech engine with multiple downloadable voices', () => {
+  assert.equal(packageJson.dependencies['@realtimex/piper-tts-web'], '^1.1.1');
+  assert.ok(app.includes("import('@realtimex/piper-tts-web')"));
+  assert.ok(app.includes("|| 'en_GB-alba-medium'"));
+  for (const voice of ['en_GB-alba-medium','en_GB-cori-medium','en_GB-jenny_dioco-medium','en_GB-alan-medium','en_US-amy-medium','en_US-hfc_female-medium','en_US-joe-medium']) {
+    assert.ok(app.includes(voice), 'Missing voice option: ' + voice);
+  }
+  assert.ok(app.includes('await piper.download(selectedVoice'));
+  assert.ok(app.includes('await piper.predict({ text: chunks[index], voiceId: selectedVoice })'));
+  assert.ok(app.includes('await piper.stored()'));
+  assert.ok(app.includes('DOWNLOAD VOICE PACK'));
+  assert.ok(app.includes('Voice downloaded and saved on this device'));
+  assert.doesNotMatch(app, /https:\/\/translate\.google\.com\/translate_tts/);
   assert.doesNotMatch(app, /KittenTTS|kittenTtsRef|createKittenAudioPlayer/);
   assert.equal(packageJson.scripts['setup:tts'], undefined);
   assert.doesNotMatch(deploy, /emscripten-core|setup:tts|KittenTTS/);
 });
 
-test('online speech is chunked for long replies and supports the selected language', () => {
-  assert.ok(app.includes('remaining.length > 190'));
-  assert.ok(app.includes("encodeURIComponent(locale)"));
-  assert.ok(app.includes("encodeURIComponent(chunk)"));
-  assert.ok(app.includes("setSpeechStatus('Speaking with the online Google voice.')"));
-});
-
-test('phone voice remains an explicit fallback and online failures are reported', () => {
+test('Piper model downloads show progress and preserve a phone fallback', () => {
+  assert.ok(app.includes('Downloading voice · '));
+  assert.ok(app.includes('voiceDownloadBusy'));
   assert.ok(app.includes('<option value="device">Phone voice · fallback</option>'));
-  assert.ok(app.includes('Online voice unavailable:'));
+  assert.ok(app.includes('Piper voice unavailable:'));
   assert.ok(app.includes('remoteSpeechAudioRef.current?.pause()'));
   assert.ok(app.includes('utterance.onerror'));
 });
 
-test('hands-free mode resumes listening after spoken replies', () => {
+test('hands-free mode resumes listening after local spoken replies', () => {
   assert.ok(app.includes('if (handsFreeRef.current && !preview) window.setTimeout(() => mic(), 500)'));
 });
