@@ -24,7 +24,7 @@ test('Piper is the default local neural speech engine with multiple downloadable
   assert.doesNotMatch(deploy, /emscripten-core|setup:tts|KittenTTS/);
 });
 
-test('Piper model downloads show progress and preserve a phone fallback', () => {
+test('Piper model downloads show progress and keep phone voice as explicit opt-in', () => {
   assert.ok(app.includes('Downloading voice · '));
   assert.ok(app.includes('voiceDownloadBusy'));
   assert.ok(app.includes('<option value="device">Automatic phone voice</option>'));
@@ -47,7 +47,9 @@ test('Piper model downloads show progress and preserve a phone fallback', () => 
 test('hands-free mode always speaks replies and only resumes listening after playback', () => {
   assert.ok(app.includes('if (!voice && !handsFreeRef.current && !preview) return;'));
   assert.ok(app.includes('if (handsFreeRef.current && !preview) window.setTimeout(() => mic(), 500)'));
-  assert.ok(app.includes('Switching to your phone voice:'));
+  assert.ok(app.includes('Your selected Piper neural voice could not play:'));
+  assert.ok(app.includes('context.decodeAudioData(await wav.arrayBuffer())'));
+  assert.doesNotMatch(app, /fall through to the phone's speech engine/);
   assert.ok(app.includes('The speech playback completion handler restarts the microphone after the reply is spoken.'));
   assert.doesNotMatch(app, /if \(handsFreeRef\.current && \(!voice \|\| !\('speechSynthesis' in window\)/);
 });
