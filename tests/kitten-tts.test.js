@@ -48,7 +48,7 @@ test('local Kitten playback can be stopped and the engine is disposed on exit', 
 test('Android KittenTTS preview unlocks Web Audio during the tap and reports playback failures', () => {
   assert.ok(app.includes('function createKittenAudioPlayer()'));
   assert.ok(app.includes('audio.resume()'));
-  assert.ok(app.includes('buffer.copyToChannel(samples, 0)'));
+  assert.ok(app.includes('buffer.copyToChannel(new Float32Array(samples), 0)'));
   assert.ok(app.includes('async function previewKittenVoice()'));
   assert.ok(app.includes('kittenPlayer.unlock();'));
   assert.ok(app.includes("setKittenStatus('Preview failed: ' + detail)"));
