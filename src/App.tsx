@@ -988,8 +988,11 @@ function App() {
     [handsFree, setHandsFree] = useState(false),
     [language, setLanguage] = useState('en-GB'),
     [availableVoices, setAvailableVoices] = useState<SpeechSynthesisVoice[]>([]),
-    [speechStatus, setSpeechStatus] = useState('Ready to use the online voice.'),
-    [selectedVoice, setSelectedVoice] = useState(() => { try { return localStorage.getItem('little-red-cookbook-voice-v1') || ''; } catch { return ''; } }),
+    [speechStatus, setSpeechStatus] = useState('Ready. Download a Piper voice to begin.'),
+    [selectedVoice, setSelectedVoice] = useState(() => { try { return localStorage.getItem('little-red-cookbook-voice-v1') || 'en_GB-alba-medium'; } catch { return 'en_GB-alba-medium'; } }),
+    [downloadedVoices, setDownloadedVoices] = useState<string[]>([]),
+    [voiceDownloadStatus, setVoiceDownloadStatus] = useState('Voice packs download only when you choose them.'),
+    [voiceDownloadBusy, setVoiceDownloadBusy] = useState(false),
     [imagePrompt, setImagePrompt] = useState(''),
     [generatedImage, setGeneratedImage] = useState(''),
     [imageBusy, setImageBusy] = useState(false),
@@ -1085,84 +1088,83 @@ function App() {
     }
   }, [chatSessions]);
   useEffect(() => {
-    if (!('speechSynthesis' in window)) return;
-    const loadVoices = () => setAvailableVoices(window.speechSynthesis.getVoices());
-    loadVoices();
-    window.speechSynthesis.addEventListener?.('voiceschanged', loadVoices);
-    return () => window.speechSynthesis.removeEventListener?.('voiceschanged', loadVoices);
+    let active = true;
+    import('@realtimex/piper-tts-web').then(async piper => {
+      try { const stored = await piper.stored(); if (active) setDownloadedVoices(stored); }
+      catch (error) { if (active) setVoiceDownloadStatus('Voice storage unavailable: ' + (error instanceof Error ? error.message : String(error))); }
+    }).catch(error => { if (active) setVoiceDownloadStatus('Piper engine could not start: ' + (error instanceof Error ? error.message : String(error))); });
+    return () => { active = false; };
   }, []);
-  function previewDeviceVoice() {
-    speakReply('Hello! This is a preview of the online voice. I am speaking independently of the voices installed on your phone.', language, true);
+  const piperVoiceOptions = [
+    { id: 'en_GB-alba-medium', label: 'Alba · British female', size: 'about 63 MB' },
+    { id: 'en_GB-cori-medium', label: 'Cori · British female', size: 'about 63 MB' },
+    { id: 'en_GB-jenny_dioco-medium', label: 'Jenny Dioco · British female', size: 'about 63 MB' },
+    { id: 'en_GB-alan-medium', label: 'Alan · British male', size: 'about 63 MB' },
+    { id: 'en_US-amy-medium', label: 'Amy · American female', size: 'about 63 MB' },
+    { id: 'en_US-hfc_female-medium', label: 'HFC Female · American female', size: 'about 63 MB' },
+    { id: 'en_US-joe-medium', label: 'Joe · American male', size: 'about 63 MB' }
+  ];
+  async function downloadSelectedVoice() {
+    if (selectedVoice === 'device') return;
+    setVoiceDownloadBusy(true); setVoiceDownloadStatus('Preparing voice download…');
+    try {
+      const piper = await import('@realtimex/piper-tts-web');
+      await piper.download(selectedVoice, (progress: any) => {
+        const loaded = Number(progress?.loaded || 0), total = Number(progress?.total || 0);
+        setVoiceDownloadStatus(total > 0 ? 'Downloading ' + (piperVoiceOptions.find(item => item.id === selectedVoice)?.label || selectedVoice) + ' · ' + Math.round(loaded * 100 / total) + '%' : 'Downloading voice pack…');
+      });
+      const stored = await piper.stored(); setDownloadedVoices(stored);
+      setVoiceDownloadStatus('Voice downloaded and saved on this device. It can now speak offline.');
+      setSpeechStatus('Piper voice is ready.');
+    } catch (error) {
+      setVoiceDownloadStatus('Voice download failed: ' + (error instanceof Error ? error.message : String(error)) + '. Check connection and phone storage, then retry.');
+    } finally { setVoiceDownloadBusy(false); }
   }
+  function previewDeviceVoice() { speakReply('Hello! This is a preview of your selected Piper voice.', language, true); }
   async function speakReply(text: string, locale = language, preview = false) {
     if (!voice && !preview) return;
-    // Default to Google's hosted speech audio so this is not the phone's TTS voice.
-    // The device engine remains an explicit fallback choice in Voice Settings.
     if (selectedVoice !== 'device') {
-      const chunks: string[] = [];
-      let remaining = text.trim();
-      while (remaining.length > 190) {
-        let cut = remaining.lastIndexOf(' ', 190);
-        if (cut < 90) cut = 190;
-        chunks.push(remaining.slice(0, cut));
-        remaining = remaining.slice(cut).trim();
-      }
+      const chunks: string[] = []; let remaining = text.trim();
+      while (remaining.length > 700) { let cut = remaining.lastIndexOf(' ', 700); if (cut < 300) cut = 700; chunks.push(remaining.slice(0, cut)); remaining = remaining.slice(cut).trim(); }
       if (remaining) chunks.push(remaining);
       try {
-        remoteSpeechAudioRef.current?.pause();
-        remoteSpeechAudioRef.current = null;
-        setSpeechStatus('Connecting to online voice…');
-        for (const chunk of chunks) {
-          const url = 'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl='
-            + encodeURIComponent(locale) + '&q=' + encodeURIComponent(chunk);
-          const audio = new Audio(url);
-          audio.preload = 'auto';
-          remoteSpeechAudioRef.current = audio;
-          audio.onplay = () => { setVoiceSpeaking(true); setSpeechStatus('Speaking with the online Google voice.'); };
-          await new Promise<void>((resolve, reject) => {
-            audio.onended = () => resolve();
-            audio.onerror = () => reject(new Error('The online voice service did not return playable audio.'));
-            audio.play().catch(reject);
-          });
+        remoteSpeechAudioRef.current?.pause(); remoteSpeechAudioRef.current = null;
+        setSpeechStatus('Loading local Piper voice…');
+        const piper = await import('@realtimex/piper-tts-web');
+        let stored = await piper.stored();
+        if (!stored.includes(selectedVoice)) {
+          setSpeechStatus('Downloading selected voice before first use…');
+          await piper.download(selectedVoice, (progress: any) => { const loaded = Number(progress?.loaded || 0), total = Number(progress?.total || 0); if (total > 0) setSpeechStatus('Downloading voice · ' + Math.round(loaded * 100 / total) + '%'); });
+          stored = await piper.stored(); setDownloadedVoices(stored);
         }
-        remoteSpeechAudioRef.current = null;
-        setVoiceSpeaking(false);
-        setSpeechStatus('Online voice finished.');
+        for (let index = 0; index < chunks.length; index++) {
+          setSpeechStatus(chunks.length > 1 ? 'Creating spoken reply · part ' + (index + 1) + ' of ' + chunks.length : 'Creating spoken reply…');
+          const wav = await piper.predict({ text: chunks[index], voiceId: selectedVoice });
+          const audioUrl = URL.createObjectURL(wav), audio = new Audio(audioUrl); remoteSpeechAudioRef.current = audio;
+          audio.onplay = () => { setVoiceSpeaking(true); setSpeechStatus('Speaking with your downloaded Piper voice.'); };
+          await new Promise<void>((resolve, reject) => { audio.onended = () => resolve(); audio.onerror = () => reject(new Error('Generated Piper audio could not be played.')); audio.play().catch(reject); }).finally(() => URL.revokeObjectURL(audioUrl));
+        }
+        remoteSpeechAudioRef.current = null; setVoiceSpeaking(false); setSpeechStatus('Piper voice finished.');
         if (handsFreeRef.current && !preview) window.setTimeout(() => mic(), 500);
         return;
       } catch (error) {
-        remoteSpeechAudioRef.current?.pause();
-        remoteSpeechAudioRef.current = null;
-        setVoiceSpeaking(false);
-        setSpeechStatus('Online voice unavailable: ' + (error instanceof Error ? error.message : String(error)) + ' Choose Phone voice as a fallback, or retry online voice.');
+        remoteSpeechAudioRef.current?.pause(); remoteSpeechAudioRef.current = null; setVoiceSpeaking(false);
+        setSpeechStatus('Piper voice unavailable: ' + (error instanceof Error ? error.message : String(error)) + '. Download or select another voice, or choose Phone voice as fallback.');
         if (handsFreeRef.current && !preview) window.setTimeout(() => mic(), 800);
         return;
       }
     }
-    if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
-      setVoiceSpeaking(false);
-      setSpeechStatus('Phone speech is not supported in this browser.');
-      return;
-    }
-    const synth = window.speechSynthesis;
-    synth.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = locale;
-    utterance.rate = 0.96;
-    utterance.pitch = 1.04;
+    if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') { setVoiceSpeaking(false); setSpeechStatus('Phone speech is not supported in this browser.'); return; }
+    const synth = window.speechSynthesis; synth.cancel();
+    const utterance = new SpeechSynthesisUtterance(text); utterance.lang = locale; utterance.rate = 0.96; utterance.pitch = 1.04;
     const languagePrefix = locale.toLowerCase().split('-')[0];
     const chosen = availableVoices.find(item => item.name === selectedVoice && item.lang.toLowerCase().startsWith(languagePrefix));
     const matchingVoice = chosen || availableVoices.find(item => item.lang.toLowerCase().startsWith(languagePrefix)) || null;
     if (matchingVoice) utterance.voice = matchingVoice;
     utterance.onstart = () => { setVoiceSpeaking(true); setSpeechStatus('Speaking with your phone voice.'); };
     utterance.onend = () => { setVoiceSpeaking(false); if (handsFreeRef.current && !preview) window.setTimeout(() => mic(), 500); };
-    utterance.onerror = (event) => {
-      setVoiceSpeaking(false);
-      setSpeechStatus('Phone voice playback error: ' + (event.error || 'Playback failed.'));
-      if (handsFreeRef.current && !preview) window.setTimeout(() => mic(), 800);
-    };
-    setSpeechStatus('Starting phone voice…');
-    synth.speak(utterance);
+    utterance.onerror = event => { setVoiceSpeaking(false); setSpeechStatus('Phone voice playback error: ' + (event.error || 'Playback failed.')); if (handsFreeRef.current && !preview) window.setTimeout(() => mic(), 800); };
+    setSpeechStatus('Starting phone voice…'); synth.speak(utterance);
   }
   const filtered = useMemo(
     () =>
@@ -1921,12 +1923,12 @@ function App() {
             <div className="live-voice-actions"><button type="button" className="live-voice-start" onClick={() => toggleHandsFree(!handsFree)}>{handsFree ? 'END VOICE SESSION' : 'START HANDS-FREE CHAT'}</button><button type="button" className="live-voice-secondary" onClick={() => { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); remoteSpeechAudioRef.current?.pause(); remoteSpeechAudioRef.current = null; setVoiceSpeaking(false); if (handsFreeRef.current && !listening) window.setTimeout(() => mic(), 250); }}>STOP SPEAKING</button></div>
             <small className="live-voice-hint">Keep this screen open. The first start may ask for microphone permission. You can stop the session at any time.</small>
           </div>
-          <section className="live-voice-settings"><div><small>MAKE IT SOUND RIGHT</small><h2>Your voice & language</h2><p>Default: an online Google speech voice, independent of your phone’s installed voices. Internet access is required; phone voice is an optional fallback.</p></div>
+          <section className="live-voice-settings"><div><small>MAKE IT SOUND RIGHT</small><h2>Your voice & language</h2><p>Choose a neural Piper voice. Download a voice pack once; it is stored on this device and speech is generated locally without sending your reply text to a voice server.</p></div>
             <div className="live-voice-fields">
               <label htmlFor="live-language">Conversation language<select id="live-language" value={language} onChange={e => { setLanguage(e.target.value); setSelectedVoice(''); try { localStorage.setItem('little-red-cookbook-voice-v1',''); } catch {} }}><option value="en-GB">English · United Kingdom</option><option value="en-US">English · United States</option><option value="es-ES">Spanish</option><option value="fr-FR">French</option><option value="de-DE">German</option><option value="it-IT">Italian</option><option value="pt-BR">Portuguese · Brazil</option><option value="nl-NL">Dutch</option><option value="pl-PL">Polish</option><option value="ar-SA">Arabic</option><option value="hi-IN">Hindi</option><option value="zh-CN">Chinese · Mandarin</option><option value="ja-JP">Japanese</option><option value="ko-KR">Korean</option><option value="ru-RU">Russian</option><option value="tr-TR">Turkish</option><option value="sv-SE">Swedish</option><option value="el-GR">Greek</option></select></label>
-              <label htmlFor="live-voice">Speech voice source<select id="live-voice" value={selectedVoice === 'device' ? 'device' : 'online'} onChange={e => { const value = e.target.value === 'device' ? 'device' : 'online-google'; setSelectedVoice(value); try { localStorage.setItem('little-red-cookbook-voice-v1',value); } catch {} }}><option value="online">Online Google voice · not your phone voice</option><option value="device">Phone voice · fallback</option></select></label>
-              <div className="live-voice-buttons"><button type="button" onClick={() => speakReply('Hello! This is a test of your selected phone voice. If you can hear me, voice playback is ready.',language,true)}>TEST VOICE NOW</button><button type="button" onClick={() => setVoice(current => !current)}>{voice ? 'SPOKEN REPLIES ON' : 'SPOKEN REPLIES OFF'}</button></div>
-              <small role="status">{speechStatus} The online voice is generated remotely; choose Phone voice only if the online service is unavailable.</small>
+              <label htmlFor="live-voice">Neural voice pack<select id="live-voice" value={selectedVoice} onChange={e => { setSelectedVoice(e.target.value); try { localStorage.setItem('little-red-cookbook-voice-v1',e.target.value); } catch {} }}>{piperVoiceOptions.map(item => <option key={item.id} value={item.id}>{item.label} · {item.size}</option>)}<option value="device">Phone voice · fallback</option></select></label>
+              <div className="live-voice-buttons"><button type="button" disabled={voiceDownloadBusy || selectedVoice === 'device' || downloadedVoices.includes(selectedVoice)} onClick={downloadSelectedVoice}>{voiceDownloadBusy ? 'DOWNLOADING…' : downloadedVoices.includes(selectedVoice) ? 'VOICE DOWNLOADED ✓' : 'DOWNLOAD VOICE PACK'}</button><button type="button" onClick={previewDeviceVoice}>TEST VOICE NOW</button><button type="button" onClick={() => setVoice(current => !current)}>{voice ? 'SPOKEN REPLIES ON' : 'SPOKEN REPLIES OFF'}</button></div>
+              <small role="status">{voiceDownloadStatus} {speechStatus}</small>
             </div>
           </section>
           <section className="live-voice-transcript"><div><small>YOUR CONVERSATION</small><h2>Chat transcript</h2></div><button type="button" onClick={() => setPage('assistant')}>OPEN FULL AI CHAT →</button><div className="live-voice-last">{chat.slice(-4).map((message:any,index:number)=><p key={index}><b>{message.role === 'user' ? 'YOU' : 'RED'}</b>{message.content}</p>)}</div></section>
@@ -2003,13 +2005,11 @@ function App() {
                 <select id="assistant-language" value={language} onChange={e => setLanguage(e.target.value)}>
                   <option value="en-GB">English (UK)</option><option value="en-US">English (US)</option><option value="es-ES">Español</option><option value="fr-FR">Français</option><option value="de-DE">Deutsch</option><option value="it-IT">Italiano</option><option value="pt-BR">Português (Brasil)</option><option value="nl-NL">Nederlands</option><option value="pl-PL">Polski</option><option value="ar-SA">العربية</option><option value="hi-IN">हिन्दी</option><option value="zh-CN">中文（普通话）</option><option value="ja-JP">日本語</option><option value="ko-KR">한국어</option><option value="ru-RU">Русский</option><option value="tr-TR">Türkçe</option><option value="sv-SE">Svenska</option><option value="el-GR">Ελληνικά</option>
                 </select>
-                <label htmlFor="assistant-voice">Speech voice source</label>
-                <select id="assistant-voice" value={selectedVoice === 'device' ? 'device' : 'online'} onChange={e => { const value = e.target.value === 'device' ? 'device' : 'online-google'; setSelectedVoice(value); try { localStorage.setItem('little-red-cookbook-voice-v1', value); } catch {} }}>
-                  <option value="online">Online Google voice · not your phone voice</option>
-                  <option value="device">Phone voice · fallback</option>
-                </select>
-                <button type="button" className="voice-toggle-action" onClick={previewDeviceVoice}>TEST MY VOICE</button>
-                <small role="status">{speechStatus} The online voice is generated remotely and does not use Android voice packs.</small>
+                <label htmlFor="assistant-voice">Neural voice pack</label>
+                <select id="assistant-voice" value={selectedVoice} onChange={e => { setSelectedVoice(e.target.value); try { localStorage.setItem('little-red-cookbook-voice-v1', e.target.value); } catch {} }}>{piperVoiceOptions.map(item => <option key={item.id} value={item.id}>{item.label} · {item.size}</option>)}<option value="device">Phone voice · fallback</option></select>
+                <button type="button" className="voice-toggle-action" disabled={voiceDownloadBusy || selectedVoice === 'device' || downloadedVoices.includes(selectedVoice)} onClick={downloadSelectedVoice}>{voiceDownloadBusy ? 'DOWNLOADING…' : downloadedVoices.includes(selectedVoice) ? 'VOICE DOWNLOADED ✓' : 'DOWNLOAD VOICE PACK'}</button>
+                <button type="button" className="voice-toggle-action" onClick={previewDeviceVoice}>TEST SELECTED VOICE</button>
+                <small role="status">{voiceDownloadStatus} {speechStatus}</small>
               </div>
             </aside>
             <section className="chat">
