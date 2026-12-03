@@ -8,9 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "node --test",
-    "prebuild": "node scripts/fetch-food-images.mjs && node scripts/setup-kitten-tts.mjs",
-    "predev": "node scripts/fetch-food-images.mjs && node scripts/setup-kitten-tts.mjs",
-    "setup:tts": "node scripts/setup-kitten-tts.mjs"
+    "prebuild": "node scripts/fetch-food-images.mjs",
+    "predev": "node scripts/fetch-food-images.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.469.0",
