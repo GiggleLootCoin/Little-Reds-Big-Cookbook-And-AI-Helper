@@ -380,7 +380,7 @@ export const api = {
         }
 
         try {
-          const generated = await fetch('https://vexa-ai.pages.dev/image',
+          const generated = await fetch('https://vexa-ai.pages.dev/image', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ prompt, model: 'flux' }),
