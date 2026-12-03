@@ -36,7 +36,7 @@ test('Piper model downloads show progress and preserve a phone fallback', () => 
   assert.ok(app.includes("es_MX-claude-high"));
   assert.ok(app.includes("fr_FR-siwis-medium"));
   assert.ok(app.includes("de_DE-thorsten-high"));
-  assert.ok(app.includes('Piper voice unavailable:'));
+  assert.ok(app.includes("Switching to your phone voice:"));
   assert.ok(app.includes('remoteSpeechAudioRef.current?.pause()'));
   assert.ok(app.includes('utterance.onerror'));
 });
