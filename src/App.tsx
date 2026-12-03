@@ -1135,7 +1135,7 @@ function App() {
   function previewDeviceVoice() { speakReply('Hello! This is a preview of your selected Piper voice.', language, true); }
   async function speakReply(text: string, locale = language, preview = false) {
     if (!voice && !preview) return;
-    if (selectedVoice !== 'device') {
+    if (selectedVoice !== 'device' && locale.toLowerCase().startsWith('en')) {
       const chunks: string[] = []; let remaining = text.trim();
       while (remaining.length > 700) { let cut = remaining.lastIndexOf(' ', 700); if (cut < 300) cut = 700; chunks.push(remaining.slice(0, cut)); remaining = remaining.slice(cut).trim(); }
       if (remaining) chunks.push(remaining);
