@@ -1856,3 +1856,10 @@ html,body{background:#0b0a0c;color:#f7eee7}
  .book-knowledge-fact b{color:#7e2935}
  .book-knowledge-guide{border-color:#d8c9c0}
 }
+
+.tips-special-topic{border-color:#9c674e;background:radial-gradient(ellipse at 0 0,#48242b 0,transparent 62%),linear-gradient(145deg,#24171c,#100e12)}
+.tips-special-topic[open]{border-color:#d59a70}
+.tips-special-topic>.tips-topic-content{border-top-color:#69434a}
+.book-health-section{background:linear-gradient(160deg,#201519,#100e12)}
+.book-health-section>h2 em{color:#e69a7d}
+@media print{.book-health-section{background:#fff}.book-health-section>h2 em{color:#7e2935}}
