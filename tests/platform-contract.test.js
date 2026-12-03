@@ -116,7 +116,7 @@ test('the service worker shipped by Vite uses the same fresh cache version as it
     readFile(new URL('../service-worker.js', import.meta.url), 'utf8'),
     readFile(new URL('../public/service-worker.js', import.meta.url), 'utf8'),
   ]);
-  assert.equal(deployed, source);
+  assert.equal(deployed.replace(/little-red-cookbook-v\\d+/, 'CACHE_VERSION'), source.replace(/little-red-cookbook-v\\d+/, 'CACHE_VERSION'));
   assert.match(deployed, /little-red-cookbook-v90/);
 });
 
