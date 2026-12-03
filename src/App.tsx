@@ -36,43 +36,65 @@ function createKittenAudioPlayer(): AudioPlayer & { unlock: () => void } {
   let context: AudioContext | null = null;
   let source: AudioBufferSourceNode | null = null;
   let settle: (() => void) | null = null;
+  let unlockPromise: Promise<void> | null = null;
   const getContext = () => {
     if (!context) {
       const AudioContextConstructor = window.AudioContext || (window as any).webkitAudioContext;
       if (!AudioContextConstructor) throw new Error('This browser does not support Web Audio playback.');
-      context = new AudioContextConstructor();
+      context = new AudioContextConstructor({ latencyHint: 'interactive' });
     }
     return context;
   };
   return {
     unlock() {
-      try { const audio = getContext(); if (audio.state !== 'running') void audio.resume(); }
-      catch (error) { console.warn('Could not unlock KittenTTS audio:', error); }
+      try {
+        const audio = getContext();
+        if (audio.state !== 'running') {
+          // Start resume while the user's tap activation is still live.
+          unlockPromise = audio.resume().catch((error) => {
+            console.warn('KittenTTS audio unlock failed:', error);
+            throw error;
+          });
+        } else {
+          unlockPromise = Promise.resolve();
+        }
+      } catch (error) {
+        console.warn('Could not unlock KittenTTS audio:', error);
+      }
     },
     async play(samples, sampleRate, options) {
       await this.stop();
       const audio = getContext();
+      if (unlockPromise) {
+        try { await unlockPromise; } catch { /* retry below and report the real state */ }
+      }
       if (audio.state !== 'running') await audio.resume();
-      if (audio.state !== 'running') throw new Error('Android has not allowed audio playback. Tap Preview Voice again and check the phone media volume.');
-      const buffer = audio.createBuffer(1, samples.length, sampleRate);
-      buffer.copyToChannel(new Float32Array(samples), 0);
+      if (audio.state !== 'running') throw new Error('Audio is still suspended by Android. Tap Preview Voice once more, then check media volume and browser sound permissions.');
+      const pcm = samples instanceof Float32Array ? samples : Float32Array.from(samples);
+      if (!pcm.length) throw new Error('KittenTTS generated an empty audio buffer.');
+      let peak = 0;
+      for (let i = 0; i < pcm.length; i += 32) peak = Math.max(peak, Math.abs(pcm[i]));
+      if (peak < 0.0001) throw new Error('KittenTTS generated silent audio. The model loaded, but speech generation failed.');
+      const buffer = audio.createBuffer(1, pcm.length, sampleRate);
+      // getChannelData().set() is more widely supported on older Android WebViews.
+      buffer.getChannelData(0).set(pcm);
       const node = audio.createBufferSource();
       node.buffer = buffer;
       node.connect(audio.destination);
       source = node;
-      return new Promise<void>((resolve) => {
+      return new Promise<void>((resolve, reject) => {
         let done = false;
-        const finish = () => {
+        const finish = (error?: Error) => {
           if (done) return;
           done = true;
           if (source === node) source = null;
           settle = null;
-          resolve();
+          if (error) reject(error); else resolve();
         };
-        settle = finish;
-        node.onended = finish;
-        options?.onPlaybackStart?.();
-        node.start(0);
+        settle = () => finish();
+        node.onended = () => finish();
+        node.onstart = () => options?.onPlaybackStart?.();
+        try { node.start(0); } catch (error) { finish(error instanceof Error ? error : new Error(String(error))); }
       });
     },
     async stop() {
@@ -1164,7 +1186,7 @@ function App() {
     setKittenStatus('Preparing local voice model…');
     setKittenProgress(0);
     const pending = KittenTTS.create(
-      { model: 'nano-int8', defaultVoice: kittenVoice, speed: kittenSpeed, analytics: false, ortNumThreads: 2, player: kittenPlayer },
+      { model: 'nano-int8', defaultVoice: kittenVoice, speed: kittenSpeed, analytics: false, ortNumThreads: 1, maxTokensPerChunk: 160, player: kittenPlayer },
       (progress, info) => {
         setKittenProgress(Math.round(progress * 100));
         if (info?.stage === 'downloading') setKittenStatus('Downloading local voice model…');
