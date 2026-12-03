@@ -836,7 +836,7 @@ const nav = [
   ['ingredients', 'Ingredients'],
   ['places', 'Explore'],
   ['book', 'Cookbook'],
-  ['assistant', 'AI Companion'],
+  ['assistant', 'AI Helper'],
   ['live', 'Live Voice'],
   ['saved', 'My Recipe Box'],
   ['gallery', 'Gallery'],
@@ -1007,7 +1007,7 @@ function App() {
       {
         role: 'assistant',
         content:
-          'Hello! I’m your AI companion inside Little Red’s Big Cookbook. We can talk about anything — everyday life, ideas, questions, research, creativity, or cooking. I can help you work things out, explore possibilities and calculate recipes when you need me.',
+          'Hello! I’m your AI Helper inside Little Red’s Big Cookbook. We can talk about anything — everyday life, ideas, questions, research, creativity, or cooking. I can help you work things out, explore possibilities and calculate recipes when you need me.',
       },
     ]; });
   const [chatSessions, setChatSessions] = useState<any[]>(() => {
@@ -1374,7 +1374,7 @@ function App() {
     downloadTextFile(safeFileName(active.name) + '.txt', content);
   }
   function downloadConversation() {
-    downloadTextFile('red-kitchen-ai-conversation.txt', chat.map(m => (m.role === 'user' ? 'YOU' : 'RED’S KITCHEN AI') + '\n' + m.content).join('\n\n'));
+    downloadTextFile('red-kitchen-ai-conversation.txt', chat.map(m => (m.role === 'user' ? 'YOU' : 'RED’S AI HELPER') + '\n' + m.content).join('\n\n'));
   }
   async function copyAnswer(text: string) {
     try {
@@ -1572,10 +1572,10 @@ function App() {
         <a className="global-music-songlist" href={activeMusicPlaylist.url} target="_blank" rel="noopener noreferrer">VIEW SONGS & CHOOSE A TRACK ↗</a>
       </div>}
       <button type="button" className="global-music-toggle" aria-expanded={musicOpen} onClick={() => { if (!musicReady) setMusicReady(true); setMusicOpen(current => !current); }}>♫ {musicOpen ? 'HIDE PLAYER' : 'MUSIC PLAYER'}</button>
-      <div className="always-ai" role="region" aria-label="Quick access to Red’s AI Companion">
-        <div className="always-ai-label"><Sparkles size={17}/><span><b>RED’S AI COMPANION</b><small>Recipes · cooking help · everyday answers · creative ideas</small></span></div>
+      <div className="always-ai" role="region" aria-label="Quick access to Red’s AI Helper">
+        <div className="always-ai-label"><Sparkles size={17}/><span><b>RED’S AI HELPER</b><small>Recipes · cooking help · everyday answers · creative ideas</small></span></div>
         <form className="always-ai-form" onSubmit={e => { e.preventDefault(); const question = dockInput.trim(); if (!question || busy) return; setDockInput(''); setActive(null); setPage('assistant'); ask(question); }}>
-          <input aria-label="Ask Red’s AI Companion" value={dockInput} onChange={e => setDockInput(e.target.value)} placeholder="Ask Red’s AI anything…" />
+          <input aria-label="Ask Red’s AI Helper Helper" value={dockInput} onChange={e => setDockInput(e.target.value)} placeholder="Ask Red’s AI Helper anything…" />
           <button type="button" className="always-ai-mic" onClick={() => { setActive(null); setPage('assistant'); mic(); }} disabled={busy || listening} aria-label="Speak to Red’s AI"><Mic size={19}/></button>
           <button type="submit" className="always-ai-send" disabled={busy || !dockInput.trim()} aria-label="Send question to Red’s AI"><Send size={18}/><span>ASK</span></button>
         </form>
@@ -1631,7 +1631,7 @@ function App() {
                 ))}
               </ul>
               <p className="muted">
-                Need exact scaled quantities? Ask the AI companion to scale this
+                Need exact scaled quantities? Ask the AI Helper to scale this
                 recipe from {active.servings} to {servings} servings.
               </p>
               <button
@@ -1911,7 +1911,7 @@ function App() {
                 <div><small>YOUR INGREDIENT MATCHES</small><h2>{matches.length ? `${matches.length} ideas to get you started` : 'Nothing close in the current collection yet'}</h2></div>
                 <span>{matches.length ? 'BEST MATCHES FIRST' : 'TRY ANOTHER COMBINATION'}</span>
               </div>
-              {matches.length ? <div className="grid">{matches.map(card)}</div> : <p className="ingredient-no-match">Try a broader ingredient name, or ask Red’s AI Companion for ideas beyond the cookbook collection.</p>}
+              {matches.length ? <div className="grid">{matches.map(card)}</div> : <p className="ingredient-no-match">Try a broader ingredient name, or ask Red’s AI Helper for ideas beyond the cookbook collection.</p>}
               <button className="ingredient-ai-link" type="button" onClick={() => { setPage('assistant'); ask('Give me several practical dish ideas using these ingredients: ' + ingredients + '. Tell me which extra basics I might need, and give clear quantities and steps for the best options.'); }}>ASK RED’S AI FOR MORE IDEAS <span>↗</span></button>
             </section>
           )}
@@ -1947,7 +1947,7 @@ function App() {
       ) : page === 'about' ? (
         <main className="content information-page about-complete">
           <small>YOUR GUIDE TO THE WHOLE KITCHEN</small><h1>Everything you can do.<br/><em>And how to do it.</em></h1>
-          <p className="about-intro">Little Red’s Big Cookbook And AI Helper brings recipes, kitchen tools and an all-round AI companion together in one place. Here is a straightforward guide to what is available, where to find it and how to get the best out of it.</p>
+          <p className="about-intro">Little Red’s Big Cookbook And AI Helper brings recipes, kitchen tools and an all-round AI Helper together in one place. Here is a straightforward guide to what is available, where to find it and how to get the best out of it.</p>
           <section className="install-guide" aria-labelledby="install-guide-title">
             <div className="install-guide-art"><img src={appImage('images/cookbook-cover-original.png')} alt="The cookbook cover used as the app icon" decoding="async"/></div>
             <div className="install-guide-copy">
@@ -1963,9 +1963,9 @@ function App() {
               <p className="install-guide-ios"><b>On iPhone or iPad:</b> open the page in Safari, tap Share, then choose “Add to Home Screen”.</p>
             </div>
           </section>
-          <section><h2>01 · The cookbook</h2><p><b>Browse Recipes:</b> explore the recipe collection, search by dish or ingredient, filter by region, and personalise results with ingredients you like or want to avoid. Open any recipe to read the ingredients, detailed method and chef’s notes. Adjust serving sizes and use the AI to calculate quantities.</p><p><b>Ingredients:</b> enter what you already have, separated by commas. The ingredient finder looks for matching recipes; if you want more ideas beyond the current collection, ask the AI companion.</p><p><b>Explore:</b> discover regional food traditions and open recipes from different cuisines. <b>Cookbook:</b> browse the collection in a print-friendly layout and use your Android browser’s print menu to save a PDF.</p></section>
-          <section><h2>02 · Red’s AI Companion</h2><p>Open <b>AI Companion</b> to ask general questions, learn something, explore ideas, work through problems, get cooking help, calculate or scale ingredients, suggest substitutions, and request explanations. It is not limited to food.</p><p>For current information, clearly ask it to <b>search the live web</b>. When search succeeds, the app displays the sources and clickable links. For photos, choose or take a picture, write what you want to know, then tap <b>Analyse Photo</b>. The AI Creative Studio lets you describe an image, request a creation and save successful results to My Gallery. Online AI, search, photo analysis and image creation need internet access and can be affected by free-provider limits.</p></section>
-          <section className="about-live-guide"><h2>03 · Live hands-free voice</h2><p>Open <b>Live Voice</b>, choose a speech engine and conversation language, then tap <b>Start Hands-Free Chat</b>. Allow microphone access when Android asks. Speak after the status says Listening. Red’s reply is spoken aloud; when it finishes, the microphone opens again for your next turn. Tap <b>Stop Speaking</b> to cancel the current spoken reply, or <b>End Voice Session</b> to stop listening and speaking.</p><p><b>Spoken replies:</b> use downloadable Piper neural voice packs. Choose a voice and tap Download Voice Pack (about 63 MB each for the medium English voices). The model is saved in this browser’s private device storage; speech is synthesised on the phone. The first download and speech-engine runtime need internet. English Piper voices are provided here; other languages can use the Phone voice fallback. Speech recognition is provided separately by the browser.</p><p><b>Important:</b> this browser-based version takes turns listening and speaking. It currently alternates between listening and speaking rather than listening continuously while speaking. Keep the page open and the screen awake for the most reliable session. Chrome on Android is the best first browser to try.</p><button type="button" className="about-open-live" onClick={() => setPage('live')}>OPEN LIVE VOICE ↗</button></section>
+          <section><h2>01 · The cookbook</h2><p><b>Browse Recipes:</b> explore the recipe collection, search by dish or ingredient, filter by region, and personalise results with ingredients you like or want to avoid. Open any recipe to read the ingredients, detailed method and chef’s notes. Adjust serving sizes and use the AI to calculate quantities.</p><p><b>Ingredients:</b> enter what you already have, separated by commas. The ingredient finder looks for matching recipes; if you want more ideas beyond the current collection, ask the AI Helper.</p><p><b>Explore:</b> discover regional food traditions and open recipes from different cuisines. <b>Cookbook:</b> browse the collection in a print-friendly layout and use your Android browser’s print menu to save a PDF.</p></section>
+          <section><h2>02 · Red’s AI Helper</h2><p>Open <b>AI Helper</b> to ask general questions, learn something, explore ideas, work through problems, get cooking help, calculate or scale ingredients, suggest substitutions, and request explanations. It is not limited to food.</p><p>For current information, clearly ask it to <b>search the live web</b>. When search succeeds, the app displays the sources and clickable links. For photos, choose or take a picture, write what you want to know, then tap <b>Analyse Photo</b>. The AI Creative Studio lets you describe an image, request a creation and save successful results to My Gallery. Online AI, search, photo analysis and image creation need internet access and can be affected by free-provider limits.</p></section>
+          <section className="about-live-guide"><h2>03 · Live hands-free voice</h2><p>Open <b>Live Voice</b>, choose a speech engine and conversation language, then tap <b>Start Hands-Free Chat</b>. Allow microphone access when Android asks. Speak after the status says Listening. Red’s AI Helper’s reply is spoken aloud; when it finishes, the microphone opens again for your next turn. Tap <b>Stop Speaking</b> to cancel the current spoken reply, or <b>End Voice Session</b> to stop listening and speaking.</p><p><b>Spoken replies:</b> use downloadable Piper neural voice packs. Choose a voice and tap Download Voice Pack (about 63 MB each for the medium English voices). The model is saved in this browser’s private device storage; speech is synthesised on the phone. The first download and speech-engine runtime need internet. English Piper voices are provided here; other languages can use the Phone voice fallback. Speech recognition is provided separately by the browser.</p><p><b>Important:</b> this browser-based version takes turns listening and speaking. It currently alternates between listening and speaking rather than listening continuously while speaking. Keep the page open and the screen awake for the most reliable session. Chrome on Android is the best first browser to try.</p><button type="button" className="about-open-live" onClick={() => setPage('live')}>OPEN LIVE VOICE ↗</button></section>
           <section><h2>04 · Your personal spaces</h2><p><b>My Recipe Box:</b> save your own recipes with ingredients, steps, notes and collections. Edit or delete your entries and download a JSON backup. Favourites from the main cookbook appear here too.</p><p><b>My Gallery:</b> find images you have successfully created, download them or remove them. <b>Chat History:</b> search, reopen, rename and delete conversations. <b>Saved Memory:</b> manually add useful details, switch memory use on or off, and remove individual saved items.</p></section>
           <section><h2>05 · Voice, access and device tips</h2><p>Spoken replies can be switched on or off. Downloaded Piper voice packs are synthesised locally after their model and runtime have been fetched; allow storage space and keep the connection active for the first download. You can also choose any compatible voice already installed on your phone, including enhanced voices supplied through Android’s speech settings. The microphone uses browser speech recognition: check the site’s microphone permission, make sure another app is not using the microphone, and try Chrome if it does not start.</p><p>The app is a responsive Progressive Web App. In a supported Android browser, open the browser menu and choose <b>Install app</b> or <b>Add to Home screen</b>. The cookbook shell and previously cached assets may remain available offline; online AI and media features do not.</p></section>
           <section><h2>06 · Privacy in plain English</h2><p>Favourites, your own recipes, liked and avoided ingredient preferences, chat history, saved memories and gallery copies are stored in this browser on this device. They do not automatically sync to another phone or browser. Back up important recipes and conversations yourself; clearing browser data can erase local information.</p><p><b>Speech:</b> selected Piper voice models are downloaded from the model host and stored in this browser’s private device storage. The speech is synthesised on the device; reply text is not sent to a voice-generation server. The speech runtime is fetched from its published CDN. If you select Phone voice, Android supplies that fallback voice. Microphone recognition is supplied by the browser and may use its own online service.</p><p>When you send an AI message, up to the latest 24 conversation messages may be sent to the active AI provider. Live web search sends your query to search services. Photo analysis sends the selected resized photo and question to the configured vision service. Image creation sends your written prompt to the selected image provider. Third-party providers process what you choose to submit.</p><p>Important: this release does not provide end-to-end encryption or encrypted cloud sync, and there is no cross-device account sync in this release. online AI providers process the content you deliberately submit. Do not submit passwords, payment information, confidential material or private photographs. AI can make mistakes; verify important allergy, medical and food-safety advice with authoritative sources.</p></section>
@@ -2000,10 +2000,10 @@ function App() {
         <main className="content live-voice-page">
           <div className="live-voice-hero">
             <div className="live-voice-orbit"><span><Mic size={38}/></span></div>
-            <small>RED’S LIVE VOICE COMPANION</small>
+            <small>RED’S AI HELPER · LIVE VOICE</small>
             <h1>Let’s have a proper <em>conversation.</em></h1>
             <p>Talk naturally about cooking, ideas, everyday questions, learning and creative projects. Start hands-free, listen to spoken replies, and keep the conversation going without typing each turn.</p>
-            <div className={'live-voice-status ' + (handsFree ? (listening ? 'is-listening' : voiceSpeaking || busy ? 'is-speaking' : 'is-active') : '')}><i/>{!handsFree ? 'VOICE SESSION OFF' : listening ? 'LISTENING — SPEAK WHEN READY' : voiceSpeaking ? 'RED IS SPEAKING' : busy ? 'THINKING' : 'VOICE SESSION ACTIVE'}</div>
+            <div className={'live-voice-status ' + (handsFree ? (listening ? 'is-listening' : voiceSpeaking || busy ? 'is-speaking' : 'is-active') : '')}><i/>{!handsFree ? 'VOICE SESSION OFF' : listening ? 'LISTENING — SPEAK WHEN READY' : voiceSpeaking ? 'RED’S AI HELPER IS SPEAKING' : busy ? 'THINKING' : 'VOICE SESSION ACTIVE'}</div>
             <div className="live-voice-actions"><button type="button" className="live-voice-start" onClick={() => toggleHandsFree(!handsFree)}>{handsFree ? 'END VOICE SESSION' : 'START HANDS-FREE CHAT'}</button><button type="button" className="live-voice-secondary" onClick={() => { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); remoteSpeechAudioRef.current?.pause(); remoteSpeechAudioRef.current = null; setVoiceSpeaking(false); if (handsFreeRef.current && !listening) window.setTimeout(() => mic(), 250); }}>STOP SPEAKING</button></div>
             <small className="live-voice-hint">Keep this screen open. The first start may ask for microphone permission. You can stop the session at any time.</small>
           </div>
@@ -2021,7 +2021,7 @@ function App() {
       ) : (
         <main className="content chatpage">
           <small>YOUR EVERYDAY AI COMPANION</small>
-          <h1>Ask Red’s AI Companion.</h1>
+          <h1>Ask Red’s AI Helper Helper.</h1>
           <p>
             A proper all-round companion for cooking, research, everyday questions, technology, learning and creative work. Ask for a live web search whenever you need current information: the companion retrieves current web results and shows the exact source links. If a search cannot be completed, it tells you instead of passing off old knowledge as fresh research.
           </p>
@@ -2030,7 +2030,7 @@ function App() {
               <div className="aiicon">
                 <Sparkles />
               </div>
-              <h3>Red’s AI Companion</h3>
+              <h3>Red’s AI Helper</h3>
               <p>Everyday help · live web search · kitchen know-how</p><p style={{fontSize:11,lineHeight:1.55,color:'#c6b9b0',marginTop:6}}>Your chat history and saved memories stay in this browser on this device. Messages you send are processed by the active AI provider; if private Gemini is unavailable, a free community provider may process them under its own terms. Please do not share passwords or confidential information.</p>
               <section className="memory-history-panel" style={{margin:'18px 0',padding:14,border:'1px solid #59383c',borderRadius:12,background:'#111114'}}>
                 <h4 style={{marginTop:0}}>CHAT HISTORY</h4>
@@ -2050,7 +2050,7 @@ function App() {
                   {!chatSessions.length && <small style={{color:'#bbaaa2'}}>Your conversations will appear here as you chat.</small>}
                 </div>
                 <h4 style={{marginTop:20}}>SAVED MEMORY</h4>
-                <p style={{fontSize:11,lineHeight:1.6,color:'#c6b9b0'}}>Save useful details you want Red’s companion to use in future chats. Nothing is added automatically.</p>
+                <p style={{fontSize:11,lineHeight:1.6,color:'#c6b9b0'}}>Save useful details you want Red’s AI Helper to use in future chats. Nothing is added automatically.</p>
                 <label style={{display:'flex',alignItems:'center',gap:8,fontSize:11,color:'#f4d8ce'}}><input type="checkbox" checked={memoryEnabled} onChange={e=>setMemoryEnabled(e.target.checked)}/> USE SAVED MEMORIES IN NEW QUESTIONS</label>
                 <textarea value={memoryDraft} onChange={e=>setMemoryDraft(e.target.value)} rows={2} maxLength={500} placeholder="Add a detail to remember…" style={{width:'100%',marginTop:10,padding:10,borderRadius:8,background:'#090a0c',color:'#fff',border:'1px solid #493337',font:'inherit'}}/>
                 <button type="button" className="voice-toggle-action" onClick={saveMemory} disabled={!memoryDraft.trim()}>SAVE MEMORY</button>
@@ -2099,7 +2099,7 @@ function App() {
             </aside>
             <section className="chat">
               <div className="chathead">
-                <div><b>● Red’s AI Companion</b><span>General AI · live web search · clickable source links</span></div>
+                <div><b>● Red’s AI Helper</b><span>General AI · live web search · clickable source links</span></div>
                 <div style={{display:'flex',gap:8,flexWrap:'wrap',justifyContent:'flex-end'}}>
                   <button className="chat-download" type="button" onClick={startNewChat}><Plus size={15}/> NEW CHAT</button>
                   <button className="chat-download" type="button" onClick={downloadConversation}><FileDown size={15}/> DOWNLOAD CHAT</button>
@@ -2107,7 +2107,7 @@ function App() {
               </div>
               <div className="messages" aria-live="polite">
                 {chat.map((m, index) => (
-                  <div className={'msg ' + m.role} key={index}>{linkedMessage(m.content)}{m.image && <div className="chat-generated-image"><img src={m.image} alt="Image generated by Red’s Kitchen Companion" style={{display:'block',width:'100%',maxWidth:520,height:'auto',borderRadius:14,marginTop:12}}/><a className="image-download" href={m.image} download="little-red-generated-image.png"><Download size={15}/> DOWNLOAD IMAGE</a></div>}{m.role === 'assistant' && <div className="answer-feedback"><button type="button" className="copy-answer" aria-label="Copy this answer" onClick={() => copyAnswer(m.content)}><Copy size={15}/><span>{m.copied ? 'COPIED' : 'COPY'}</span></button></div>}</div>
+                  <div className={'msg ' + m.role} key={index}>{linkedMessage(m.content)}{m.image && <div className="chat-generated-image"><img src={m.image} alt="Image generated by Red’s AI Helper" style={{display:'block',width:'100%',maxWidth:520,height:'auto',borderRadius:14,marginTop:12}}/><a className="image-download" href={m.image} download="little-red-generated-image.png"><Download size={15}/> DOWNLOAD IMAGE</a></div>}{m.role === 'assistant' && <div className="answer-feedback"><button type="button" className="copy-answer" aria-label="Copy this answer" onClick={() => copyAnswer(m.content)}><Copy size={15}/><span>{m.copied ? 'COPIED' : 'COPY'}</span></button></div>}</div>
                 ))}
                 {busy && <div className="msg assistant">Thinking…</div>}
               </div>
