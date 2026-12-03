@@ -1072,7 +1072,7 @@ function App() {
     [handsFree, setHandsFree] = useState(false),
     [language, setLanguage] = useState('en-GB'),
     [availableVoices, setAvailableVoices] = useState<SpeechSynthesisVoice[]>([]),
-    [speechStatus, setSpeechStatus] = useState('Ready. Download a Piper voice to begin.'),
+    [speechStatus, setSpeechStatus] = useState('Ready. Choose a voice to begin.'),
     [selectedVoice, setSelectedVoice] = useState(() => { try { const saved = localStorage.getItem('little-red-cookbook-voice-v1'); return saved && saved !== 'online-google' && saved !== 'en_GB-alba-medium' ? saved : 'en_GB-cori-high'; } catch { return 'en_GB-cori-high'; } }),
     [downloadedVoices, setDownloadedVoices] = useState<string[]>([]),
     [voiceDownloadStatus, setVoiceDownloadStatus] = useState('Voice packs download only when you choose them.'),
@@ -1169,7 +1169,7 @@ function App() {
     import('@realtimex/piper-tts-web').then(async piper => {
       try { const stored = await piper.stored(); if (active) setDownloadedVoices(stored); }
       catch (error) { if (active) setVoiceDownloadStatus('Voice storage unavailable: ' + (error instanceof Error ? error.message : String(error))); }
-    }).catch(error => { if (active) setVoiceDownloadStatus('Piper engine could not start: ' + (error instanceof Error ? error.message : String(error))); });
+    }).catch(error => { if (active) setVoiceDownloadStatus('Your voice could not be prepared: ' + (error instanceof Error ? error.message : String(error))); });
     return () => { active = false; };
   }, []);
   const piperVoiceOptions = [
@@ -1229,7 +1229,7 @@ function App() {
     try {
       const { piper, session } = await getPiperSession(selectedVoice, (progress: any) => {
         const loaded = Number(progress?.loaded || 0), total = Number(progress?.total || 0);
-        setVoiceDownloadStatus(total > 0 ? 'Downloading ' + (piperVoiceOptions.find(item => item.id === selectedVoice)?.label || selectedVoice) + ' · ' + Math.round(loaded * 100 / total) + '%' : 'Downloading voice pack…');
+        setVoiceDownloadStatus(total > 0 ? 'Downloading ' + (piperVoiceOptions.find(item => item.id === selectedVoice)?.label || selectedVoice) + ' · ' + Math.round(loaded * 100 / total) + '%' : 'Downloading your voice…');
       });
       await session.predict('Hello! Your selected voice is ready.');
       const stored = await piper.stored().catch(() => []);
@@ -1237,7 +1237,7 @@ function App() {
       setVoiceDownloadStatus(stored.includes(selectedVoice)
         ? 'Voice downloaded and saved on this device.'
         : 'Voice loaded for this session. Browser storage is unavailable, so it may need loading again next time.');
-      setSpeechStatus('Piper voice is ready.');
+      setSpeechStatus('Your selected voice is ready.');
     } catch (error) {
       setVoiceDownloadStatus('Voice download failed: ' + (error instanceof Error ? error.message : String(error)) + '. Check connection and phone storage, then retry.');
     } finally { setVoiceDownloadBusy(false); }
@@ -1254,7 +1254,7 @@ function App() {
       try {
         try { audioSourceRef.current?.stop(); } catch {}
         audioSourceRef.current = null;
-        setSpeechStatus('Loading local Piper voice…');
+        setSpeechStatus('Loading your selected voice…');
         const { piper, session } = await getPiperSession(selectedVoice, (progress: any) => {
           const loaded = Number(progress?.loaded || 0), total = Number(progress?.total || 0);
           if (total > 0) setSpeechStatus('Downloading voice · ' + Math.round(loaded * 100 / total) + '%');
@@ -1275,14 +1275,14 @@ function App() {
           source.connect(context.destination);
           audioSourceRef.current = source;
           setVoiceSpeaking(true);
-          setSpeechStatus('Speaking with your downloaded Piper neural voice.');
+          setSpeechStatus('Speaking with your selected voice.');
           await new Promise<void>((resolve, reject) => {
             source.onended = () => resolve();
             try { source.start(0); } catch (error) { reject(error); }
           });
           if (audioSourceRef.current === source) audioSourceRef.current = null;
         }
-        audioSourceRef.current = null; setVoiceSpeaking(false); setSpeechStatus('Piper neural voice finished.');
+        audioSourceRef.current = null; setVoiceSpeaking(false); setSpeechStatus('Voice playback finished.');
         if (handsFreeRef.current && !preview) window.setTimeout(() => mic(), 500);
         return;
       } catch (error) {
@@ -1300,13 +1300,13 @@ function App() {
           const languagePrefix = locale.toLowerCase().split('-')[0];
           const matchingVoice = availableVoices.find(item => item.lang.toLowerCase().startsWith(languagePrefix)) || availableVoices[0] || null;
           if (matchingVoice) fallback.voice = matchingVoice;
-          fallback.onstart = () => { setVoiceSpeaking(true); setSpeechStatus('Piper could not play (' + detail.slice(0, 100) + '). Speaking this reply with the phone voice as a temporary fallback.'); };
+          fallback.onstart = () => { setVoiceSpeaking(true); setSpeechStatus('Your selected voice could not play (' + detail.slice(0, 100) + '). Using your phone voice instead.'); };
           fallback.onend = () => { setVoiceSpeaking(false); if (handsFreeRef.current && !preview) window.setTimeout(() => mic(), 500); };
           fallback.onerror = event => { setVoiceSpeaking(false); setSpeechStatus('Neither Piper nor the phone voice could play this reply: ' + (event.error || detail)); if (handsFreeRef.current && !preview) window.setTimeout(() => mic(), 900); };
           synth.speak(fallback);
-          setSpeechStatus('Piper voice unavailable; trying the phone voice so this reply is still heard.');
+          setSpeechStatus('Your selected voice is unavailable; trying your phone voice.');
         } else {
-          setSpeechStatus('Spoken audio is unavailable in this browser. Piper error: ' + detail);
+          setSpeechStatus('Spoken audio is unavailable in this browser. ' + detail);
           if (handsFreeRef.current && !preview) window.setTimeout(() => mic(), 1000);
         }
         return;
@@ -2217,8 +2217,8 @@ function App() {
           <section className="live-voice-settings"><div><small>MAKE IT SOUND RIGHT</small><h2>Your voice & language</h2><p>Choose from downloadable neural voices or voices already installed on your phone. Voice selections are stored on this device and generated locally; phone voices are supplied by Android and your browser.</p></div>
             <div className="live-voice-fields">
               <label htmlFor="live-language">Conversation language<select id="live-language" value={language} onChange={e => setLanguage(e.target.value)}><option value="en-GB">English · United Kingdom</option><option value="en-US">English · United States</option><option value="es-ES">Spanish</option><option value="fr-FR">French</option><option value="de-DE">German</option><option value="it-IT">Italian</option><option value="pt-BR">Portuguese · Brazil</option><option value="nl-NL">Dutch</option><option value="pl-PL">Polish</option><option value="ar-SA">Arabic</option><option value="hi-IN">Hindi</option><option value="zh-CN">Chinese · Mandarin</option><option value="ja-JP">Japanese</option><option value="ko-KR">Korean</option><option value="ru-RU">Russian</option><option value="tr-TR">Turkish</option><option value="sv-SE">Swedish</option><option value="el-GR">Greek</option></select></label>
-              <label htmlFor="live-voice">Voice selection<select id="live-voice" value={selectedVoice} onChange={e => { setSelectedVoice(e.target.value); try { localStorage.setItem('little-red-cookbook-voice-v1',e.target.value); } catch {} }}><optgroup label="Neural voices · download to use">{piperVoiceOptions.map(item => <option key={item.id} value={item.id}>{item.label} · {item.size}</option>)}</optgroup><optgroup label="Voices installed on this phone">{availableVoices.map(item => <option key={'device:' + item.name + ':' + item.lang} value={'device:' + item.name}>{item.name} · {item.lang} · {item.localService ? 'on-device' : 'system voice'}</option>)}</optgroup><option value="device">Automatic phone voice</option></select></label>
-              <small className="voice-device-help">Neural voice packs are generated by Piper on this device. Android voices are available only if you deliberately select one of the phone-voice options.</small>
+              <label htmlFor="live-voice">Voice selection<select id="live-voice" value={selectedVoice} onChange={e => { setSelectedVoice(e.target.value); try { localStorage.setItem('little-red-cookbook-voice-v1',e.target.value); } catch {} }}><optgroup label="Downloadable voices">{piperVoiceOptions.map(item => <option key={item.id} value={item.id}>{item.label} · {item.size}</option>)}</optgroup><optgroup label="Voices installed on this phone">{availableVoices.map(item => <option key={'device:' + item.name + ':' + item.lang} value={'device:' + item.name}>{item.name} · {item.lang} · {item.localService ? 'on-device' : 'system voice'}</option>)}</optgroup><option value="device">Automatic phone voice</option></select></label>
+              <small className="voice-device-help">Download a voice or choose one already installed on your phone.</small>
               <div className="live-voice-buttons"><button type="button" disabled={voiceDownloadBusy || (selectedVoice === 'device' || selectedVoice.startsWith('device:')) || downloadedVoices.includes(selectedVoice)} onClick={downloadSelectedVoice}>{voiceDownloadBusy ? 'DOWNLOADING…' : downloadedVoices.includes(selectedVoice) ? 'VOICE DOWNLOADED ✓' : 'DOWNLOAD VOICE PACK'}</button><button type="button" onClick={previewDeviceVoice}>TEST VOICE NOW</button><button type="button" onClick={() => setVoice(current => !current)}>{voice ? 'SPOKEN REPLIES ON' : 'SPOKEN REPLIES OFF'}</button></div>
               <small role="status">{voiceDownloadStatus} {speechStatus}</small>
             </div>
@@ -2297,8 +2297,8 @@ function App() {
                   <option value="en-GB">English (UK)</option><option value="en-US">English (US)</option><option value="es-ES">Español</option><option value="fr-FR">Français</option><option value="de-DE">Deutsch</option><option value="it-IT">Italiano</option><option value="pt-BR">Português (Brasil)</option><option value="nl-NL">Nederlands</option><option value="pl-PL">Polski</option><option value="ar-SA">العربية</option><option value="hi-IN">हिन्दी</option><option value="zh-CN">中文（普通话）</option><option value="ja-JP">日本語</option><option value="ko-KR">한국어</option><option value="ru-RU">Русский</option><option value="tr-TR">Türkçe</option><option value="sv-SE">Svenska</option><option value="el-GR">Ελληνικά</option>
                 </select>
                 <label htmlFor="assistant-voice">Voice selection</label>
-                <select id="assistant-voice" value={selectedVoice} onChange={e => { setSelectedVoice(e.target.value); try { localStorage.setItem('little-red-cookbook-voice-v1', e.target.value); } catch {} }}><optgroup label="Neural voices · download to use">{piperVoiceOptions.map(item => <option key={item.id} value={item.id}>{item.label} · {item.size}</option>)}</optgroup><optgroup label="Voices installed on this phone">{availableVoices.map(item => <option key={'device:' + item.name + ':' + item.lang} value={'device:' + item.name}>{item.name} · {item.lang} · {item.localService ? 'on-device' : 'system voice'}</option>)}</optgroup><option value="device">Automatic phone voice</option></select>
-                <small className="voice-device-help">Choose a downloadable Piper neural voice for speech generated by Red’s AI Helper, independently of Android’s installed voices.</small>
+                <select id="assistant-voice" value={selectedVoice} onChange={e => { setSelectedVoice(e.target.value); try { localStorage.setItem('little-red-cookbook-voice-v1', e.target.value); } catch {} }}><optgroup label="Downloadable voices">{piperVoiceOptions.map(item => <option key={item.id} value={item.id}>{item.label} · {item.size}</option>)}</optgroup><optgroup label="Voices installed on this phone">{availableVoices.map(item => <option key={'device:' + item.name + ':' + item.lang} value={'device:' + item.name}>{item.name} · {item.lang} · {item.localService ? 'on-device' : 'system voice'}</option>)}</optgroup><option value="device">Automatic phone voice</option></select>
+                <small className="voice-device-help">Choose a downloadable voice or use a voice already installed on your phone.</small>
                 <button type="button" className="voice-toggle-action" disabled={voiceDownloadBusy || (selectedVoice === 'device' || selectedVoice.startsWith('device:')) || downloadedVoices.includes(selectedVoice)} onClick={downloadSelectedVoice}>{voiceDownloadBusy ? 'DOWNLOADING…' : downloadedVoices.includes(selectedVoice) ? 'VOICE DOWNLOADED ✓' : 'DOWNLOAD VOICE PACK'}</button>
                 <button type="button" className="voice-toggle-action" onClick={previewDeviceVoice}>TEST SELECTED VOICE</button>
                 <small role="status">{voiceDownloadStatus} {speechStatus}</small>
