@@ -1635,7 +1635,7 @@ function App() {
     <div className="app">
       <div className="ambient-lights" aria-hidden="true"><i/><i/><i/><i/></div>
       <header>
-        <div className="brand-mark" role="img" aria-label="Little Red’s Big Cookbook monogram logo"><span>LR</span></div>
+        <div className="brand-mark" role="img" aria-label="Original Little Red’s Big Cookbook cover artwork"><img src={appImage('images/cookbook-cover-original.png')} alt="" /></div>
         <div className="brand" aria-label="Little Red’s Big Cookbook and AI Helper">
           <b>Little Red’s</b>
           <span>Big Cookbook</span>
