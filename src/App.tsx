@@ -93,8 +93,13 @@ function createKittenAudioPlayer(): AudioPlayer & { unlock: () => void } {
         };
         settle = () => finish();
         node.onended = () => finish();
-        node.onstart = () => options?.onPlaybackStart?.();
-        try { node.start(0); } catch (error) { finish(error instanceof Error ? error : new Error(String(error))); }
+        try {
+          node.start(0);
+          // start() is synchronous; AudioBufferSourceNode has no onstart event.
+          options?.onPlaybackStart?.();
+        } catch (error) {
+          finish(error instanceof Error ? error : new Error(String(error)));
+        }
       });
     },
     async stop() {
