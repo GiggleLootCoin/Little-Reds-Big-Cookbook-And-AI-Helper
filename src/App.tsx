@@ -1785,7 +1785,7 @@ function App() {
               <div className="creator-support-links">
                 <small>SUPPORT LINKS</small>
                 <div className="creator-music-links">
-                  <a href="https://littleredbigsmile-shop.fourthwall.com/" target="_blank" rel="noopener noreferrer">SHOP LITTLE RED’S MERCH · FOURTHWALL ↗</a>
+                  <a href="https://littleredbigsmile-shop.fourthwall.com/" target="_blank" rel="noopener noreferrer">Shop For Merch At LittleRedBigSmile's Store</a>
                   <a href="https://cash.app/$LittleRedBigSmile" target="_blank" rel="noopener noreferrer">CASH APP · $LittleRedBigSmile ↗</a>
                   <a href="https://buymeacoffee.com/littleredbigsmile" target="_blank" rel="noopener noreferrer">BUY ME A COFFEE · INTERNATIONAL ☕💕 ↗</a>
                 </div>
@@ -2232,7 +2232,7 @@ function App() {
         <b>LITTLE RED’S BIG COOKBOOK WITH BUILT IN AI HELPER</b>
         <span>By LittleRedBigSmile</span>
         <span>Good food. Big flavours. Creative ideas. Your kitchen, your way.</span>
-        <a href="https://littleredbigsmile-shop.fourthwall.com/" target="_blank" rel="noopener noreferrer">SHOP LITTLE RED’S MERCH · FOURTHWALL ↗</a>
+        <a href="https://littleredbigsmile-shop.fourthwall.com/" target="_blank" rel="noopener noreferrer">Shop For Merch At LittleRedBigSmile's Store</a>
         <a href="https://youtube.com/@little-red-big-smile?si=U1pBT09zB91GBrW3" target="_blank" rel="noopener noreferrer">SUPPORT THE DEV · YOUTUBE ↗</a>
         <a href="https://youtube.com/playlist?list=PLJjpSU2JUfak&si=8svXKNDe92XFA7__" target="_blank" rel="noopener noreferrer">LISTEN TO THE MUSIC ↗</a>
       </footer>
