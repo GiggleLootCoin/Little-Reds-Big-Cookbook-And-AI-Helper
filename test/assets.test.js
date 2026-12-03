@@ -14,13 +14,14 @@ test('every cookbook photo reference is bundled by the prebuild downloader', asy
 });
 
 
-test('header uses the cookbook monogram and matching editorial wordmark', async () => {
+test('header uses the original creator-supplied cookbook artwork, not a monogram', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const css = await readFile(new URL('../src/index.css', import.meta.url), 'utf8');
-  assert.match(app, /brand-mark[^>]*aria-label="Little Red’s Big Cookbook monogram logo"/);
-  assert.match(app, /<b>Little Red’s<\\/b>\\s*<span>Big Cookbook<\\/span>/);
+  assert.match(app, /brand-mark[^>]*aria-label="Original Little Red’s Big Cookbook cover artwork"/);
+  assert.match(app, /appImage\('images\/cookbook-cover-original\.png'\)/);
   assert.match(css, /Signature identity system/);
-  assert.match(css, /brand-mark span[\\s\\S]*DM Serif Display/);
+  assert.match(css, /brand-mark img/);
+  assert.doesNotMatch(app, /<span>LR<\/span>/);
   assert.match(css, /header nav button:after/);
 });
 
