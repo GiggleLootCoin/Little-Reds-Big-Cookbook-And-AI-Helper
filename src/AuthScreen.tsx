@@ -31,7 +31,7 @@ export default function AuthScreen({ user, onContinue }: Props) {
         setMessage('Signed in successfully.');
       }
     } catch (e: any) {
-      setError(e?.message || 'We could not complete that request. Please try again.');
+      setError(e?.message || 'I couldn’t complete that request. Please try again.');
     } finally { setBusy(false); }
   }
 
