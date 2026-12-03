@@ -46,9 +46,9 @@ async function downloadPhoto(id) {
   const destination = join(outputDirectory, `${id}.jpg`);
   try {
     const existing = await stat(destination);
-    if (existing.size >= 20000) { completed += 1; console.log(`Using bundled ${id} (${(existing.size / 1024).toFixed(0)} KB)`); return; }
+    if (existing.size >= 35000) { completed += 1; console.log(`Using bundled ${id} (${(existing.size / 1024).toFixed(0)} KB)`); return; }
   } catch { /* Download only when the local image is absent. */ }
-  const url = `https://images.unsplash.com/${id}?fit=crop&w=2400&q=88&fm=jpg`;
+  const url = `https://images.unsplash.com/${id}?fit=crop&w=3840&q=95&fm=jpg`;
   let lastError;
   for (let attempt = 1; attempt <= 3; attempt += 1) {
     try {
@@ -58,10 +58,10 @@ async function downloadPhoto(id) {
         throw new Error(`HTTP ${response.status}; content-type ${contentType || 'missing'}`);
       }
       const bytes = Buffer.from(await response.arrayBuffer());
-      if (bytes.length < 20000) throw new Error(`Image response too small to be a full-quality food photograph (${bytes.length} bytes)`);
+      if (bytes.length < 35000) throw new Error(`Image response too small to be a full-quality food photograph (${bytes.length} bytes)`);
       await writeFile(destination, bytes);
       completed += 1;
-      console.log(`Downloaded ${id} at 2400px / quality 88 (${(bytes.length / 1024).toFixed(0)} KB)`);
+      console.log(`Downloaded ${id} at up to 3840px / quality 95 (${(bytes.length / 1024).toFixed(0)} KB)`);
       return;
     } catch (error) {
       lastError = error;
@@ -81,5 +81,5 @@ await Promise.all(Array.from({ length: 4 }, () => worker()));
 console.log(`Bundled ${completed}/${photoIds.length} cookbook photographs.`);
 if (failures.length) {
   console.error('Photographs that could not be bundled:\n' + failures.join('\n'));
-  console.warn('Continuing with the app’s built-in image fallbacks. A network image failure must not prevent the cookbook from building.');
+  throw new Error('Cookbook release blocked: one or more high-resolution dish photographs could not be downloaded. No generic or placeholder images will be substituted.');
 }
