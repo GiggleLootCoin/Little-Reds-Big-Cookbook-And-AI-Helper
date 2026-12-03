@@ -1,41 +1,46 @@
-# Little Red’s Big Cookbook With Built In AI Helper — GitHub Finish Brief
+# Little Red’s Big Cookbook And AI Helper — Product and Release Brief
 
-Project owner and creator: **LittleRedBigSmile**  
-Product title: **Little Red’s Big Cookbook With Built In AI Helper**
+Creator and sole credit: **LittleRedBigSmile**  
+Product: **Little Red’s Big Cookbook And AI Helper**  
+Published app: https://gigglelootcoin.github.io/Little-Reds-Big-Cookbook-And-AI-Helper/
 
 ## Source and hosting
-- This GitHub repository is the sole source of truth.
-- Publish the responsive PWA through GitHub Pages and GitHub Actions.
-- Do not use AppDeploy, paid hosting, usage-credit platforms, Cloudflare, Netlify, Render, Replit, Lovable or Base44.
-- Keep the site static and phone-first. Do not pretend GitHub Pages supplies a private backend.
-- Do not add RedAI GGUF, Buddy, Pocket Companion or other separate projects to this Cookbook.
+- This GitHub repository is the source of truth.
+- Publish the phone-first Progressive Web App through GitHub Pages and GitHub Actions.
+- Keep the implementation free to host and maintain where possible. Do not introduce paid hosting, usage-credit platforms, Cloudflare, Netlify, Render, Replit, Lovable, Base44, AppDeploy or a separate RedAI/GGUF project.
+- Do not claim GitHub Pages provides private backend functionality.
 
-## Required experience
-1. Ingredient-first discovery: visitors enter ingredients and see practical dishes they can make. Never turn this into a rigid day-by-day meal plan.
-2. Detailed recipes: metric quantities, adjustable servings, prep/cook times and clear numbered methods.
-3. General AI companion: cooking help, calculations, directions, everyday questions and transparent live web research with source URLs.
-4. Language selection: preserve the existing language choices from the original app; the selected language controls AI replies and spoken output.
-5. Voice: speech input, hands-free mode where supported, spoken replies and a selector for voices actually available on the device. Never claim a voice is available if the browser does not expose it.
-6. Photo understanding and image generation: use genuinely available community services; clearly report queue/provider failures instead of showing fake success.
-7. Local persistence: saved recipes, chat history and gallery remain available on the same browser/device; explain that they do not automatically sync.
-8. Accessibility and responsive layout: usable on Android phones, tablets and desktop browsers, including installable PWA behaviour where supported.
+## Product experience
+1. Ingredient-first discovery: visitors enter ingredients and see dishes they can make. This is not a rigid day-by-day meal plan.
+2. A varied, international recipe collection with matching food photography, metric quantities, adjustable servings, prep/cook times, chef notes and clear numbered methods.
+3. General AI companion for cooking, calculations, everyday questions, learning, creativity and problem-solving.
+4. Language selection that informs AI replies and available spoken output.
+5. Downloadable Piper voice packs, phone voice fallback, browser speech input and hands-free turn-taking where supported. Be honest about browser/device limitations; do not compare the feature to another AI brand.
+6. Live web research with actual retrieved results and clickable source URLs.
+7. Photo understanding and AI image creation through available community services; report failures and provider limits honestly.
+8. Local favourites, personal Recipe Box, saved chat history, gallery and backups. Clearly explain that local data does not automatically sync across devices.
+9. Responsive Android-first layout, accessibility, and installable PWA behaviour on supported browsers.
+10. Creator, support, feedback, About and privacy information using the exact creator name LittleRedBigSmile.
 
-## AI architecture
-- Use the existing Supabase `cookbook-ai` Edge Function as the primary Gemini backend. Keep `GEMINI_API_KEY` only in Supabase Edge Function secrets; never embed private credentials in browser code or the repository. If the secret is unavailable, use tested free/community AI fallbacks and clearly report which service answered.
-- Use free/community inference endpoints as secondary fallbacks only where their public terms and CORS support permit. Clearly identify the limited offline helper if every online route fails.
-- Keep an offline cooking helper as a fallback, but never describe canned offline responses as full general AI.
-- Live web research must retrieve actual results and include exact source URLs. If search or extraction fails, say so and do not invent current facts.
-- Community inference and search services can be rate-limited, queued or unavailable. Explain this honestly; do not promise unlimited availability.
-- Do not add any AppDeploy SDK, server endpoint, model downloader, or local GGUF runtime.
+## AI architecture and limitations
+- Use the existing Supabase `cookbook-ai` Edge Function as the hosted AI gateway.
+- Keep private API credentials only in Supabase Edge Function secrets; never embed them in browser code or repository files.
+- Gemini is available only when `GEMINI_API_KEY` is configured and visible to the function. Otherwise use tested community fallbacks and identify provider limitations.
+- Community inference, search, vision and image-generation services may be rate-limited, queued, changed or unavailable. Never promise unlimited service.
+- Live web research must retrieve actual results and include exact source URLs; never invent citations.
+- An offline kitchen helper is only a limited fallback, not full general AI.
+- No local GGUF model or model-upload workflow is part of this cookbook.
 
-## Acceptance checks
-- `npm test`, `npx tsc --noEmit` and `npm run build` pass in GitHub Actions.
-- No references to RedAI/GGUF remain in the Cookbook UI or runtime.
-- Main ingredient discovery, recipe details, serving scaling, saved recipes, downloads, photo upload, gallery, language selection, voice controls and live search are exercised.
-- Chat works through the existing Supabase Gemini function without an AppDeploy allowance or AppDeploy account.
-- GitHub Pages validation checks the Supabase function's health and reports whether the private Gemini secret is configured.
-- Live search retrieves actual public web results through DuckDuckGo/Bing and includes exact clickable source URLs; if search fails it does not invent sources.
-- Verify mobile layout at phone width and avoid claims of device testing that has not been performed.
+## Current release limitations to resolve before paid launch
+- The published app currently has no customer account system, subscription, checkout or purchase entitlement enforcement.
+- Recipe Box, favourites, chat history, saved memory and gallery are stored locally per browser/device and do not sync across devices.
+- The app currently depends on third-party AI and media providers for online assistant, search, photo analysis and image creation.
+- The Gemini secret must be configured and verified if Gemini is intended to be the primary AI provider.
+- Paid access, product pricing, refunds, terms of sale and the chosen payment provider require an explicit owner decision and valid merchant account before implementation.
 
-## Creator credit
-Use **LittleRedBigSmile** as the sole creator/developer credit.
+## Validation
+- `npm test`
+- `npx tsc --noEmit`
+- `npm run build`
+- GitHub Actions health checks for Supabase, live search and production deployment.
+- Do not claim physical-device playback or testing unless actually performed.
