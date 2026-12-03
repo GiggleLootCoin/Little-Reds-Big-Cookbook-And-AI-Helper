@@ -211,7 +211,7 @@ function getLiveSearchQuery(message: string) {
 function requiresLiveWebSearch(messages: Array<{ role: string; content: string }>) {
   const latest = [...messages].reverse().find(message => message.role === 'user')?.content || '';
   if (isWebSearchCapabilityQuestion(latest)) return false;
-  return /\b(search|google|web search|look up|look for|find(?: me)?|research|give (?:me )?sources|cite sources|check (?:the )?(?:latest|current)|latest|today|right now|currently|this week|recent news|breaking news|news|updates?|updated|release|version|who won|results?|scores?|forecast|election|law|laws|regulation|policy|statistics|stud(?:y|ies)|papers?|publications?|reviews?|best|top|near me|nearby|where can i buy|buy online|current price|price|cost|weather|opening hours|live availability|schedule|availability)\b/i.test(latest);
+  return /\b(search|google|web search|look up|look for|find(?: me)?|research|give (?:me )?sources|cite sources|check (?:the )?(?:latest|current)|latest|today|right now|currently|this week|recent news|breaking news|what happened|what is happening|what's happening|what's new|what changed|is it true|fact check|verify|official|newest|recently|news|updates?|updated|release|version|who won|results?|scores?|forecast|election|law|laws|regulation|policy|statistics|stud(?:y|ies)|papers?|publications?|reviews?|best|top|near me|nearby|where can i buy|buy online|current price|price|cost|weather|opening hours|live availability|schedule|availability)\b/i.test(latest);
 }
 
 async function askHostedAI(messages: Array<{ role: string; content: string }>, language: string) {
