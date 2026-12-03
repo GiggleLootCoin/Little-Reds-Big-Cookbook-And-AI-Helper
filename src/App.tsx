@@ -1104,17 +1104,29 @@ function App() {
     { id: 'en_US-hfc_female-medium', label: 'HFC Female · American female', size: 'about 63 MB' },
     { id: 'en_US-joe-medium', label: 'Joe · American male', size: 'about 63 MB' }
   ];
+  async function getPiperSession(voiceId: string, onProgress?: (progress: any) => void) {
+    const piper = await import('@realtimex/piper-tts-web');
+    if (piper.TtsSession._instance && piper.TtsSession._instance.voiceId !== voiceId) {
+      piper.TtsSession._instance = null;
+    }
+    const session = await piper.TtsSession.create({
+      voiceId,
+      progress: onProgress,
+      fallbackStrategy: 'auto'
+    });
+    return { piper, session };
+  }
   async function downloadSelectedVoice() {
     if (selectedVoice === 'device') return;
     setVoiceDownloadBusy(true); setVoiceDownloadStatus('Preparing voice download…');
     try {
-      const piper = await import('@realtimex/piper-tts-web');
-      await piper.download(selectedVoice, (progress: any) => {
+      const { piper, session } = await getPiperSession(selectedVoice, (progress: any) => {
         const loaded = Number(progress?.loaded || 0), total = Number(progress?.total || 0);
         setVoiceDownloadStatus(total > 0 ? 'Downloading ' + (piperVoiceOptions.find(item => item.id === selectedVoice)?.label || selectedVoice) + ' · ' + Math.round(loaded * 100 / total) + '%' : 'Downloading voice pack…');
       });
+      await session.predict('Hello! Your selected voice is ready.');
       const stored = await piper.stored(); setDownloadedVoices(stored);
-      setVoiceDownloadStatus('Voice downloaded and saved on this device. It can now speak offline.');
+      setVoiceDownloadStatus('Voice downloaded and saved on this device.');
       setSpeechStatus('Piper voice is ready.');
     } catch (error) {
       setVoiceDownloadStatus('Voice download failed: ' + (error instanceof Error ? error.message : String(error)) + '. Check connection and phone storage, then retry.');
@@ -1130,16 +1142,14 @@ function App() {
       try {
         remoteSpeechAudioRef.current?.pause(); remoteSpeechAudioRef.current = null;
         setSpeechStatus('Loading local Piper voice…');
-        const piper = await import('@realtimex/piper-tts-web');
-        let stored = await piper.stored();
-        if (!stored.includes(selectedVoice)) {
-          setSpeechStatus('Downloading selected voice before first use…');
-          await piper.download(selectedVoice, (progress: any) => { const loaded = Number(progress?.loaded || 0), total = Number(progress?.total || 0); if (total > 0) setSpeechStatus('Downloading voice · ' + Math.round(loaded * 100 / total) + '%'); });
-          stored = await piper.stored(); setDownloadedVoices(stored);
-        }
+        const { piper, session } = await getPiperSession(selectedVoice, (progress: any) => {
+          const loaded = Number(progress?.loaded || 0), total = Number(progress?.total || 0);
+          if (total > 0) setSpeechStatus('Downloading voice · ' + Math.round(loaded * 100 / total) + '%');
+        });
+        const stored = await piper.stored(); setDownloadedVoices(stored);
         for (let index = 0; index < chunks.length; index++) {
           setSpeechStatus(chunks.length > 1 ? 'Creating spoken reply · part ' + (index + 1) + ' of ' + chunks.length : 'Creating spoken reply…');
-          const wav = await piper.predict({ text: chunks[index], voiceId: selectedVoice });
+          const wav = await session.predict(chunks[index]);
           const audioUrl = URL.createObjectURL(wav), audio = new Audio(audioUrl); remoteSpeechAudioRef.current = audio;
           audio.onplay = () => { setVoiceSpeaking(true); setSpeechStatus('Speaking with your downloaded Piper voice.'); };
           await new Promise<void>((resolve, reject) => { audio.onended = () => resolve(); audio.onerror = () => reject(new Error('Generated Piper audio could not be played.')); audio.play().catch(reject); }).finally(() => URL.revokeObjectURL(audioUrl));
