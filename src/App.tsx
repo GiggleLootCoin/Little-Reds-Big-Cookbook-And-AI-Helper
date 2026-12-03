@@ -1175,6 +1175,16 @@ function App() {
   };
   const activeMusicPlaylist = musicPlaylists[musicPlaylist as keyof typeof musicPlaylists];
 
+  const welcomeBackLines = [
+    "Lovely to see you again. What shall we make today?",
+    "Back for another little kitchen adventure? Let's do it.",
+    "Your kitchen missed you. Fancy making something brilliant?",
+    "Ready for another round of delicious mischief?",
+    "Pull up a chair. There's always room for one more good idea.",
+    "Back in the kitchen, where the good stuff happens!"
+  ];
+  const [welcomeBackLine] = useState(() => welcomeBackLines[Math.floor(Math.random() * welcomeBackLines.length)]);
+  const welcomeName = String(authUser?.user_metadata?.full_name || authUser?.user_metadata?.name || authUser?.user_metadata?.display_name || "there").trim().split(/\\s+/)[0] || "there";
   const [heroSlide, setHeroSlide] = useState(0);
   const [page, setPage] = useState('home'),
     [gallery, setGallery] = useState<GalleryImage[]>([]),
@@ -1941,6 +1951,10 @@ function App() {
           </section>
           <section className="signature-cover">
             <div className="signature-copy">
+              <div className="cookbook-welcome">
+                <p className="cookbook-welcome-slogan">Hey Good Lookin! Let’s Get To Cooking!</p>
+                <p className="cookbook-welcome-back">Welcome back, <strong>{welcomeName}</strong>! {welcomeBackLine}</p>
+              </div>
               <div className="signature-overline"><span>THE LITTLE RED EDITION</span><b>NO. 01</b></div>
               <p className="signature-kicker">A COOKBOOK FOR THE WAY WE REALLY EAT</p>
               <h1>Good food.<br/><em>Big-hearted</em><br/>cooking.</h1>
