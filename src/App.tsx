@@ -133,6 +133,36 @@ const recipeData = [
     tags: ['sausage', 'potato', 'onion', 'milk'],
   },
   {
+    id: 'irish-stew',
+    name: 'Traditional Irish Lamb Stew',
+    region: 'Irish',
+    time: 110,
+    servings: 4,
+    image: appImage('images/food/photo-1547592180-85f173990554.webp'),
+    intro: 'A comforting one-pot stew with tender lamb, potatoes, carrots and herbs.',
+    chefTip: 'Keep the stew at a gentle simmer rather than a hard boil. The lamb becomes tender and the broth stays clear.',
+    ingredients: [
+      '700 g stewing lamb, cut into chunks',
+      '1 tbsp cooking oil',
+      '1 large onion, roughly chopped',
+      '3 carrots, cut into chunks',
+      '700 g potatoes, peeled and cut into chunks',
+      '750 ml lamb or beef stock',
+      '2 bay leaves',
+      '1 tsp fresh thyme leaves, or ½ tsp dried thyme',
+      '2 tbsp chopped fresh parsley',
+      'Salt and black pepper, to taste',
+    ],
+    steps: [
+      'Heat the oil in a large heavy-based pot. Brown the lamb in batches, then set it aside.',
+      'Add the onion and carrots to the pot and cook for 5 minutes, stirring to soften.',
+      'Return the lamb to the pot. Add the stock, bay leaves and thyme. Bring to a gentle simmer, cover and cook for 45 minutes.',
+      'Add the potatoes, cover again and simmer gently for 35–45 minutes until the lamb is tender and the potatoes are cooked through.',
+      'Taste and season with salt and black pepper. Remove the bay leaves, stir through the parsley and serve hot.',
+    ],
+    tags: ['lamb', 'potato', 'carrot', 'onion', 'stew', 'parsley'],
+  },
+  {
     id: 'carbonara',
     name: 'Spaghetti Carbonara',
     region: 'Italy',
@@ -2023,7 +2053,8 @@ function App() {
         <main className="places-page">
           <section className="places-hero"><span className="places-kicker">A TASTE OF SOMETHING DIFFERENT</span><h1>So many flavours.<br/><em>So many good things to cook.</em></h1><p>Take a look at dishes, flavours and cooking traditions from different places. Choose a region and see what takes your fancy.</p><img src={appImage('images/food/photo-1547592180-85f173990554.webp')} alt="A colourful table of food" loading="lazy" decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/></section>
           <section className="places-grid">{[
-            {name:'Britain & Ireland',region:'British',note:'Comfort food and beloved classics',img:'photo-1544025162-d76694265947'},
+            {name:'Britain',region:'British',note:'Comfort food and much-loved British classics',img:'photo-1544025162-d76694265947'},
+            {name:'Ireland',region:'Irish',note:'Hearty Irish cooking, warming stews and homely favourites',img:'photo-1547592180-85f173990554'},
             {name:'Italy',region:'Italy',note:'Pasta, sauces and simple pleasures',img:'photo-1551183053-bf91a1d81141'},
             {name:'India',region:'India',note:'Fragrant spices and warming curries',img:'photo-1603894584373-5ac82b2ae398'},
             {name:'East Asia',region:'China',note:'Wok dishes, rice and bright flavours',img:'photo-1603133872878-684f208fb84b'},
