@@ -1971,3 +1971,10 @@ header nav button:hover:after,header nav button.on:after{transform:scaleX(1)}
   header nav button:after{left:9px;right:9px}
 }
 @media(prefers-reduced-motion:reduce){header nav button:after{transition:none}}
+
+
+/* Use the creator's original cookbook artwork in the header; never replace it with a monogram. */
+.brand-mark{width:58px;height:58px;flex:0 0 58px;display:flex;align-items:center;justify-content:center;overflow:hidden;transform:none;border:0;border-radius:5px;background:transparent;box-shadow:none}
+.brand-mark:before{content:none}
+.brand-mark img{display:block;width:100%;height:100%;object-fit:contain;border:0;border-radius:3px;box-shadow:none}
+@media(max-width:560px){.brand-mark{width:46px;height:46px;flex-basis:46px}}
