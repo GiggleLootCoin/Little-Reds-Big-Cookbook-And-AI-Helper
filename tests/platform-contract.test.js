@@ -191,8 +191,8 @@ test('feedback page provides the creator-approved cookbook support email and pur
   assert.ok(app.includes('littleredbigsmile@gmail.com'));
   assert.ok(app.includes('REPORT A COOKBOOK ISSUE'));
   assert.ok(app.includes('SEND A SUGGESTION'));
-  assert.ok(app.includes('Please use this email address only for cookbook-related problems and suggestions.'));
-  assert.ok(app.includes('I can only reply to messages about this project.'));
+  assert.ok(app.includes('Please use it for cookbook-related problems and suggestions.'));
+  assert.ok(app.includes('I look after this project myself, so replies may take a little time.'));
 });
 
 
