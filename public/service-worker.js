@@ -1,4 +1,4 @@
-const CACHE = 'little-red-cookbook-v86';
+const CACHE = 'little-red-cookbook-v87';
 const CACHE_PREFIX = 'little-red-cookbook-';
 const BASE = new URL('./', self.location.href);
 
@@ -60,4 +60,4 @@ self.addEventListener('fetch', event => {
       return new Response('', { status: 503, statusText: 'Offline and not cached' });
     }
   })());
-});
+}
