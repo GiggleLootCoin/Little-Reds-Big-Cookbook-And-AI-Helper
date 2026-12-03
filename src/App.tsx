@@ -937,6 +937,24 @@ function isImageGenerationCapabilityQuestion(message: string) {
   return /^(?:(?:hey|hi)[, ]+)?(?:can|could|does|is|are|will)\s+(?:you|this app|the app|the assistant|it)\s+(?:(?:actually|really|currently)\s+)*(?:(?:generate|create|make|draw|render|produce)\s+)?(?:ai\s+)?(?:images?|pictures?|photos?|artwork|visuals?)(?:\s+(?:for me|at all|right now|directly))?[?!.]*$/i.test(message.trim());
 }
 
+const weightSupportSection = {
+  id: 'healthier-happier',
+  number: '13',
+  title: 'The Healthier, Happier You Collection',
+  subtitle: 'A kind, practical approach to nourishing meals, satisfying portions and steady habits — without crash diets.',
+  guides: [
+    { title: 'Start with a plate that satisfies', intro: 'A useful starting point is to make meals filling and varied, rather than trying to eat as little as possible. You can adapt the balance to appetite, culture, budget and individual needs.', steps: ['Aim to include vegetables or fruit regularly, choosing fresh, frozen or tinned options that suit your budget.', 'Include a protein source such as beans, lentils, eggs, yoghurt, tofu, fish or meat.', 'Choose a satisfying carbohydrate such as potatoes, oats, rice, pasta or wholegrain bread; portions can be adjusted to hunger and activity.', 'Add a little flavour and satisfaction with herbs, spices, dressings, nuts, seeds or oils rather than making meals feel joyless.', 'Eat slowly enough to notice comfort and fullness, and allow yourself more if you are still genuinely hungry.'], fact: 'There is no single perfect plate for every person. Needs vary with health, age, activity, appetite, culture and circumstances.' },
+    { title: 'Protein, fibre and staying satisfied', intro: 'Meals that combine protein, fibre and enough energy can be more satisfying than meals built around a single low-calorie food.', steps: ['Use beans, lentils, peas, eggs, dairy, tofu, fish, poultry or other preferred proteins.', 'Add fibre-rich foods such as vegetables, fruit, oats, beans, lentils and wholegrains.', 'Build meals you enjoy: lentil chilli with rice, eggs with vegetables and toast, yoghurt with fruit and oats, or bean and vegetable soup.', 'Increase fibre gradually and drink enough fluids, especially if your usual intake is low.', 'If you have a medical condition requiring dietary restrictions, get individual advice before making major changes.'], fact: 'Beans and lentils can provide both protein and fibre, making them especially useful budget ingredients.' },
+    { title: 'Portions without weighing every bite', intro: 'Portion awareness can help some people, but weighing everything is not necessary and can become stressful. Start with practical cues and your own hunger.', steps: ['Serve a comfortable first portion rather than automatically taking the largest one.', 'Use a plate or bowl that makes the meal easy to see, and include foods that genuinely satisfy you.', 'Pause partway through and check whether you are still hungry, comfortably satisfied or full.', 'Keep leftovers safely for another meal if you are comfortably full; do not force yourself to finish them.', 'Remember that appetite changes from day to day. A larger meal after a very active day may be entirely reasonable.'], fact: 'Hand-size portion guides can be rough visual prompts, but hands, energy needs and foods differ. Treat them as optional aids, not strict limits.' },
+    { title: 'Make favourite meals work for you', intro: 'You do not have to give up favourite foods. Small changes to ingredients, cooking methods or what you serve alongside them can make a meal more balanced while keeping the pleasure.', steps: ['Add extra vegetables to pasta sauces, curries, pies, stews and mince dishes.', 'Use beans or lentils to stretch suitable dishes and add fibre.', 'Try roasting, grilling, baking or pan-cooking when those methods suit the food; frying is not forbidden.', 'Keep the part of the dish you love and adjust one thing at a time instead of changing everything.', 'Enjoy treats without guilt. A sustainable pattern has room for foods chosen for pleasure too.'], fact: 'Adding vegetables or pulses is often more satisfying than simply removing ingredients and making a favourite meal smaller.' },
+    { title: 'Budget-friendly meals that feel generous', intro: 'Eating well does not require expensive powders, special bars or branded diet foods. Everyday ingredients can make filling, comforting meals.', steps: ['Build around oats, potatoes, rice, pasta, beans, lentils, eggs and seasonal or frozen vegetables.', 'Make a large pot of soup, chilli, dhal or stew and freeze meal-sized portions safely.', 'Use tinned beans and tomatoes as convenient cupboard staples; compare unit prices.', 'Choose plain yoghurt, fruit, eggs or homemade snacks when they suit your tastes and budget.', 'Plan around ingredients you already have and repeat meals you enjoy.'], fact: 'Frozen vegetables can be just as useful as fresh ones in many cooked dishes, and they help reduce waste.' },
+    { title: 'Drinks, hunger and everyday routines', intro: 'Drinks and routines can influence how you feel, but there is no need for rigid rules or detox products.', steps: ['Keep water available and drink regularly, especially in hot weather or when active.', 'Notice how sugary drinks, alcohol or frequent high-calorie coffees fit into your own routine, without assuming every person needs the same changes.', 'Do not use water, caffeine or appetite suppressants to ignore hunger.', 'Try to keep regular meal opportunities if skipping meals leaves you ravenous later.', 'Sleep, stress, medication, pain and life circumstances can all affect appetite and weight. Be kind to yourself while working out what is realistic.'], fact: 'No tea, drink, detox or “fat-burning” food can reliably melt body fat. Be wary of products promising rapid results.' },
+    { title: 'Progress that is about more than scales', intro: 'Body weight is only one measure and can fluctuate naturally. Habits, energy, strength, comfort and wellbeing matter too.', steps: ['Choose one or two habits that feel manageable, such as adding vegetables to lunch or taking a comfortable walk if appropriate.', 'Notice changes in energy, stamina, sleep, mood, strength and how consistently you can follow your routine.', 'If you choose to weigh yourself, consider trends over time rather than reacting to a single reading.', 'Avoid punishing exercise or skipping meals to compensate for something you ate.', 'If tracking weight or food makes you anxious or obsessive, step back and seek supportive guidance.'], fact: 'Short-term weight changes can reflect water, digestion, hormones and other normal variation, not just changes in body fat.' },
+    { title: 'A gentle guide to building a week of options', intro: 'This is not a day-by-day diet plan. It is a way to keep flexible meal ideas ready so you can choose what suits your appetite and ingredients.', steps: ['Pick two breakfasts you enjoy, such as porridge with fruit or eggs on toast.', 'Keep a few lunch ideas ready: soup and bread, a bean bowl, leftovers or a jacket potato with a filling.', 'Choose several adaptable dinners: vegetable dhal, chilli, tray-baked vegetables with protein, pasta with a rich vegetable sauce or a hearty omelette.', 'Keep snacks that suit you available, such as fruit, yoghurt, nuts, toast or vegetables with hummus.', 'Swap, repeat and change the ideas freely. The aim is choice and consistency, not a rigid schedule.'], fact: 'A flexible collection of meal ideas can be more useful than a strict menu that does not fit real life.' },
+    { title: 'When extra support is the right move', intro: 'Weight is affected by many things, including health conditions, medication, hormones, sleep, stress, mobility and life circumstances. You deserve advice that takes the whole picture into account.', steps: ['Speak with a qualified healthcare professional or registered dietitian if you have a medical condition, take medicines that affect appetite or weight, or are unsure what is safe for you.', 'Get individual guidance if you are pregnant, breastfeeding, under 18, frail, recovering from illness or have a history of an eating disorder.', 'Seek help if attempts to lose weight lead to dizziness, fainting, severe restriction, bingeing, purging or distress.', 'Avoid unregulated slimming pills, laxatives, detoxes and extreme fasting plans.', 'Focus on health-supporting changes that are safe and possible in your circumstances.'], fact: 'There is no shame in needing tailored help. General cookbook guidance cannot replace individual medical care.' }
+  ]
+};
+
 const knowledgeSections = [
   { id: 'ingredient-smarts', number: '01', title: 'The Ingredient Detective', subtitle: 'Understand what you have before you decide what to cook.', guides: [
     { title: 'Build a meal from almost anything', intro: 'Think in building blocks rather than hunting for a perfect recipe. Most satisfying meals have a base, something filling, vegetables, flavour and a finishing touch.', steps: ['Choose a base: rice, pasta, potatoes, bread, oats, noodles or another grain.', 'Add a filling ingredient: beans, lentils, eggs, cheese, yoghurt, tofu, fish or meat.', 'Add colour and texture with fresh, frozen or tinned vegetables.', 'Bring it together with a sauce, stock, tomatoes, spices, herbs or a little cooking water.', 'Finish with contrast: lemon, vinegar, fresh herbs, toasted seeds, crunchy crumbs or a little cheese.'], fact: 'A meal does not need five separate ingredients groups in equal amounts. This is a flexible way to think, not a rulebook.' },
@@ -1913,6 +1931,19 @@ function App() {
               </details>
             ))}
           </section>
+            <details className="tips-topic tips-special-topic">
+              <summary><span className="tips-topic-number">♥</span><span className="tips-topic-title"><b>The Healthier, Happier You Collection</b><small>A supportive, flexible guide to weight management, satisfying meals and everyday wellbeing.</small></span><span className="tips-topic-count">8 guides</span><span className="tips-topic-plus" aria-hidden="true">+</span></summary>
+              <div className="tips-topic-content">
+                {weightSupportSection.guides.map((guide,index)=>(
+                  <article className="tips-guide" key={guide.title}>
+                    <p className="tips-guide-label">HEALTH &amp; WELLBEING GUIDE {String(index+1).padStart(2,'0')}</p>
+                    <h3>{guide.title}</h3><p>{guide.intro}</p>
+                    <ol>{guide.steps.map((step,stepIndex)=><li key={stepIndex}>{step}</li>)}</ol>
+                    <p className="tips-did-you-know"><b>GOOD TO KNOW</b> {guide.fact}</p>
+                  </article>
+                ))}
+              </div>
+            </details>
           <p className="tips-library-signoff">A little know-how goes a long way. Keep what works, make it your own, and pass the good ideas along. <b>LittleRedBigSmile</b></p>
         </main>
  ) : page === 'book' ? (
@@ -1944,6 +1975,7 @@ function App() {
             <h2>Tips, tricks, hacks &amp; useful things to know</h2>
             <p className="book-contents-intro">Twelve subject areas, with practical guides and explanations to dip into whenever you need them.</p>
             <ol>{knowledgeSections.map(section=><li key={section.id}><span>{section.number}</span>{section.title}<i>{section.guides.length} guides</i></li>)}</ol>
+            <ol><li><span>♥</span>The Healthier, Happier You Collection<i>{weightSupportSection.guides.length} guides</i></li></ol>
           </section>
           <div className="book-toolbar no-print">
             <div><b>Your cookbook, ready to keep.</b><span>Use your Android browser’s print menu, then choose “Save as PDF”.</span></div>
@@ -1970,6 +2002,19 @@ function App() {
             <p className="book-kicker">THE LITTLE RED KNOW-HOW LIBRARY</p>
             <h2>Useful things to know.<br/><em>Good ideas to keep.</em></h2>
             <p>Cooking gets easier when you understand a few simple principles. This collection is here to help you make confident choices, solve little kitchen problems and get more from the ingredients you already have.</p>
+          </section>
+          <section className="book-knowledge-section book-health-section">
+            <p className="book-kicker">THE HEALTHIER, HAPPIER YOU COLLECTION</p>
+            <h2>Food that nourishes.<br/><em>Habits that feel possible.</em></h2>
+            <p className="book-knowledge-subtitle">A kind, flexible collection for people who want to manage their weight while still enjoying satisfying food. No crash diets, shame or miracle promises.</p>
+            {weightSupportSection.guides.map((guide,index)=>(
+              <article className="book-knowledge-guide" key={guide.title}>
+                <p className="book-kicker">WELLBEING GUIDE {String(index+1).padStart(2,'0')}</p>
+                <h3>{guide.title}</h3><p>{guide.intro}</p>
+                <ol>{guide.steps.map((step,stepIndex)=><li key={stepIndex}>{step}</li>)}</ol>
+                <p className="book-knowledge-fact"><b>GOOD TO KNOW</b> {guide.fact}</p>
+              </article>
+            ))}
           </section>
           {knowledgeSections.map(section=>(
             <section className="book-knowledge-section" key={section.id}>
