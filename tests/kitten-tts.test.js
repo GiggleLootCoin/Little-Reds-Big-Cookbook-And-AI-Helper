@@ -7,7 +7,7 @@ const packageJson = JSON.parse(await readFile(new URL('../package.json', import.
 const deploy = await readFile(new URL('../.github/workflows/github-pages.yml', import.meta.url), 'utf8');
 
 test('cookbook speech uses the phone speech engine without downloading a neural model', () => {
-  assert.ok(app.includes('window.speechSynthesis.speak(utterance)'));
+  assert.ok(app.includes('synth.speak(utterance)'));
   assert.ok(app.includes('new SpeechSynthesisUtterance(text)'));
   assert.ok(app.includes('function previewDeviceVoice()'));
   assert.ok(app.includes('TEST MY VOICE'));
