@@ -988,7 +988,7 @@ function App() {
     [handsFree, setHandsFree] = useState(false),
     [language, setLanguage] = useState('en-GB'),
     [availableVoices, setAvailableVoices] = useState<SpeechSynthesisVoice[]>([]),
-    [speechStatus, setSpeechStatus] = useState('Ready to use your phone voice.'),
+    [speechStatus, setSpeechStatus] = useState('Ready to use the online voice.'),
     [selectedVoice, setSelectedVoice] = useState(() => { try { return localStorage.getItem('little-red-cookbook-voice-v1') || ''; } catch { return ''; } }),
     [imagePrompt, setImagePrompt] = useState(''),
     [generatedImage, setGeneratedImage] = useState(''),
@@ -1051,6 +1051,7 @@ function App() {
     nextSlide.src = heroSlides[(heroIndex + 1) % heroSlides.length].image;
   }, [heroIndex]);
   const recognitionRef = useRef<any>(null);
+  const remoteSpeechAudioRef = useRef<HTMLAudioElement | null>(null);
   useEffect(() => {
     try { localStorage.removeItem('little-red-cookbook-search-gateway-v1'); } catch {}
     readGalleryImages().then(setGallery).catch(() => setGallery([])).finally(() => setGalleryReady(true));
@@ -1091,13 +1092,56 @@ function App() {
     return () => window.speechSynthesis.removeEventListener?.('voiceschanged', loadVoices);
   }, []);
   function previewDeviceVoice() {
-    speakReply('Hello! This is your selected voice. If you can hear this, spoken replies are ready.', language, true);
+    speakReply('Hello! This is a preview of the online voice. I am speaking independently of the voices installed on your phone.', language, true);
   }
-  function speakReply(text: string, locale = language, preview = false) {
+  async function speakReply(text: string, locale = language, preview = false) {
     if (!voice && !preview) return;
+    // Default to Google's hosted speech audio so this is not the phone's TTS voice.
+    // The device engine remains an explicit fallback choice in Voice Settings.
+    if (selectedVoice !== 'device') {
+      const chunks: string[] = [];
+      let remaining = text.trim();
+      while (remaining.length > 190) {
+        let cut = remaining.lastIndexOf(' ', 190);
+        if (cut < 90) cut = 190;
+        chunks.push(remaining.slice(0, cut));
+        remaining = remaining.slice(cut).trim();
+      }
+      if (remaining) chunks.push(remaining);
+      try {
+        remoteSpeechAudioRef.current?.pause();
+        remoteSpeechAudioRef.current = null;
+        setSpeechStatus('Connecting to online voice…');
+        for (const chunk of chunks) {
+          const url = 'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl='
+            + encodeURIComponent(locale) + '&q=' + encodeURIComponent(chunk);
+          const audio = new Audio(url);
+          audio.preload = 'auto';
+          remoteSpeechAudioRef.current = audio;
+          audio.onplay = () => { setVoiceSpeaking(true); setSpeechStatus('Speaking with the online Google voice.'); };
+          await new Promise<void>((resolve, reject) => {
+            audio.onended = () => resolve();
+            audio.onerror = () => reject(new Error('The online voice service did not return playable audio.'));
+            audio.play().catch(reject);
+          });
+        }
+        remoteSpeechAudioRef.current = null;
+        setVoiceSpeaking(false);
+        setSpeechStatus('Online voice finished.');
+        if (handsFreeRef.current && !preview) window.setTimeout(() => mic(), 500);
+        return;
+      } catch (error) {
+        remoteSpeechAudioRef.current?.pause();
+        remoteSpeechAudioRef.current = null;
+        setVoiceSpeaking(false);
+        setSpeechStatus('Online voice unavailable: ' + (error instanceof Error ? error.message : String(error)) + ' Choose Phone voice as a fallback, or retry online voice.');
+        if (handsFreeRef.current && !preview) window.setTimeout(() => mic(), 800);
+        return;
+      }
+    }
     if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
       setVoiceSpeaking(false);
-      setSpeechStatus('Speech is not supported in this browser. Open the cookbook in Chrome or Samsung Internet.');
+      setSpeechStatus('Phone speech is not supported in this browser.');
       return;
     }
     const synth = window.speechSynthesis;
@@ -1108,22 +1152,16 @@ function App() {
     utterance.pitch = 1.04;
     const languagePrefix = locale.toLowerCase().split('-')[0];
     const chosen = availableVoices.find(item => item.name === selectedVoice && item.lang.toLowerCase().startsWith(languagePrefix));
-    const femaleVoiceName = /\\b(female|woman|zira|samantha|victoria|karen|moira|tessa|serena|susan|aria|jenny|sara|eva|amy|emma|libby|sonia|hazel)\\b/i;
-    const matchingVoice = chosen
-      || availableVoices.find(item => item.lang.toLowerCase().startsWith(languagePrefix) && femaleVoiceName.test(item.name))
-      || availableVoices.find(item => item.lang.toLowerCase().startsWith(languagePrefix))
-      || null;
+    const matchingVoice = chosen || availableVoices.find(item => item.lang.toLowerCase().startsWith(languagePrefix)) || null;
     if (matchingVoice) utterance.voice = matchingVoice;
-    utterance.onstart = () => { setVoiceSpeaking(true); setSpeechStatus('Speaking with your phone’s installed text-to-speech voice.'); };
+    utterance.onstart = () => { setVoiceSpeaking(true); setSpeechStatus('Speaking with your phone voice.'); };
     utterance.onend = () => { setVoiceSpeaking(false); if (handsFreeRef.current && !preview) window.setTimeout(() => mic(), 500); };
     utterance.onerror = (event) => {
       setVoiceSpeaking(false);
-      setSpeechStatus('Voice playback error: ' + (event.error || 'The phone speech engine did not play audio.') + '. Check Android Text-to-speech settings and media volume.');
+      setSpeechStatus('Phone voice playback error: ' + (event.error || 'Playback failed.'));
       if (handsFreeRef.current && !preview) window.setTimeout(() => mic(), 800);
     };
     setSpeechStatus('Starting phone voice…');
-    // Android Chrome can return its voice list asynchronously; speak still uses
-    // the system default voice when no explicit voice is available.
     synth.speak(utterance);
   }
   const filtered = useMemo(
@@ -1384,6 +1422,8 @@ function App() {
       recognitionRef.current?.stop?.();
       recognitionRef.current = null;
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      remoteSpeechAudioRef.current?.pause();
+      remoteSpeechAudioRef.current = null;
       setVoiceSpeaking(false);
       setListening(false);
     } else {
@@ -1878,15 +1918,15 @@ function App() {
             <h1>Let’s have a proper <em>conversation.</em></h1>
             <p>Talk naturally about cooking, ideas, everyday questions, learning and creative projects. Start hands-free, listen to spoken replies, and keep the conversation going without typing each turn.</p>
             <div className={'live-voice-status ' + (handsFree ? (listening ? 'is-listening' : voiceSpeaking || busy ? 'is-speaking' : 'is-active') : '')}><i/>{!handsFree ? 'VOICE SESSION OFF' : listening ? 'LISTENING — SPEAK WHEN READY' : voiceSpeaking ? 'RED IS SPEAKING' : busy ? 'THINKING' : 'VOICE SESSION ACTIVE'}</div>
-            <div className="live-voice-actions"><button type="button" className="live-voice-start" onClick={() => toggleHandsFree(!handsFree)}>{handsFree ? 'END VOICE SESSION' : 'START HANDS-FREE CHAT'}</button><button type="button" className="live-voice-secondary" onClick={() => { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); setVoiceSpeaking(false); if (handsFreeRef.current && !listening) window.setTimeout(() => mic(), 250); }}>STOP SPEAKING</button></div>
+            <div className="live-voice-actions"><button type="button" className="live-voice-start" onClick={() => toggleHandsFree(!handsFree)}>{handsFree ? 'END VOICE SESSION' : 'START HANDS-FREE CHAT'}</button><button type="button" className="live-voice-secondary" onClick={() => { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); remoteSpeechAudioRef.current?.pause(); remoteSpeechAudioRef.current = null; setVoiceSpeaking(false); if (handsFreeRef.current && !listening) window.setTimeout(() => mic(), 250); }}>STOP SPEAKING</button></div>
             <small className="live-voice-hint">Keep this screen open. The first start may ask for microphone permission. You can stop the session at any time.</small>
           </div>
-          <section className="live-voice-settings"><div><small>MAKE IT SOUND RIGHT</small><h2>Your voice & language</h2><p>Uses your phone’s built-in text-to-speech engine. No model download, account or extra app is needed.</p></div>
+          <section className="live-voice-settings"><div><small>MAKE IT SOUND RIGHT</small><h2>Your voice & language</h2><p>Default: an online Google speech voice, independent of your phone’s installed voices. Internet access is required; phone voice is an optional fallback.</p></div>
             <div className="live-voice-fields">
               <label htmlFor="live-language">Conversation language<select id="live-language" value={language} onChange={e => { setLanguage(e.target.value); setSelectedVoice(''); try { localStorage.setItem('little-red-cookbook-voice-v1',''); } catch {} }}><option value="en-GB">English · United Kingdom</option><option value="en-US">English · United States</option><option value="es-ES">Spanish</option><option value="fr-FR">French</option><option value="de-DE">German</option><option value="it-IT">Italian</option><option value="pt-BR">Portuguese · Brazil</option><option value="nl-NL">Dutch</option><option value="pl-PL">Polish</option><option value="ar-SA">Arabic</option><option value="hi-IN">Hindi</option><option value="zh-CN">Chinese · Mandarin</option><option value="ja-JP">Japanese</option><option value="ko-KR">Korean</option><option value="ru-RU">Russian</option><option value="tr-TR">Turkish</option><option value="sv-SE">Swedish</option><option value="el-GR">Greek</option></select></label>
-              <label htmlFor="live-voice">Installed phone voice<select id="live-voice" value={selectedVoice} onChange={e => { setSelectedVoice(e.target.value); try { localStorage.setItem('little-red-cookbook-voice-v1',e.target.value); } catch {} }}><option value="">Automatic phone voice</option>{availableVoices.filter(item => item.lang.toLowerCase().startsWith(language.slice(0,2).toLowerCase())).map(item => <option key={item.voiceURI || item.name} value={item.name}>{item.name} · {item.lang}</option>)}</select></label>
+              <label htmlFor="live-voice">Speech voice source<select id="live-voice" value={selectedVoice === 'device' ? 'device' : 'online'} onChange={e => { const value = e.target.value === 'device' ? 'device' : 'online-google'; setSelectedVoice(value); try { localStorage.setItem('little-red-cookbook-voice-v1',value); } catch {} }}><option value="online">Online Google voice · not your phone voice</option><option value="device">Phone voice · fallback</option></select></label>
               <div className="live-voice-buttons"><button type="button" onClick={() => speakReply('Hello! This is a test of your selected phone voice. If you can hear me, voice playback is ready.',language,true)}>TEST VOICE NOW</button><button type="button" onClick={() => setVoice(current => !current)}>{voice ? 'SPOKEN REPLIES ON' : 'SPOKEN REPLIES OFF'}</button></div>
-              <small role="status">{speechStatus} For better voice quality, install voice data in Android Settings → General management → Text-to-speech, then return and tap Test Voice Now.</small>
+              <small role="status">{speechStatus} The online voice is generated remotely; choose Phone voice only if the online service is unavailable.</small>
             </div>
           </section>
           <section className="live-voice-transcript"><div><small>YOUR CONVERSATION</small><h2>Chat transcript</h2></div><button type="button" onClick={() => setPage('assistant')}>OPEN FULL AI CHAT →</button><div className="live-voice-last">{chat.slice(-4).map((message:any,index:number)=><p key={index}><b>{message.role === 'user' ? 'YOU' : 'RED'}</b>{message.content}</p>)}</div></section>
@@ -1963,13 +2003,13 @@ function App() {
                 <select id="assistant-language" value={language} onChange={e => setLanguage(e.target.value)}>
                   <option value="en-GB">English (UK)</option><option value="en-US">English (US)</option><option value="es-ES">Español</option><option value="fr-FR">Français</option><option value="de-DE">Deutsch</option><option value="it-IT">Italiano</option><option value="pt-BR">Português (Brasil)</option><option value="nl-NL">Nederlands</option><option value="pl-PL">Polski</option><option value="ar-SA">العربية</option><option value="hi-IN">हिन्दी</option><option value="zh-CN">中文（普通话）</option><option value="ja-JP">日本語</option><option value="ko-KR">한국어</option><option value="ru-RU">Русский</option><option value="tr-TR">Türkçe</option><option value="sv-SE">Svenska</option><option value="el-GR">Ελληνικά</option>
                 </select>
-                <label htmlFor="assistant-voice">Installed phone voice</label>
-                <select id="assistant-voice" value={selectedVoice} onChange={e => { setSelectedVoice(e.target.value); try { localStorage.setItem('little-red-cookbook-voice-v1', e.target.value); } catch {} }}>
-                  <option value="">Automatic phone voice</option>
-                  {availableVoices.filter(item => item.lang.toLowerCase().startsWith(language.slice(0, 2).toLowerCase())).map(item => <option key={item.voiceURI || item.name} value={item.name}>{item.name} · {item.lang}</option>)}
+                <label htmlFor="assistant-voice">Speech voice source</label>
+                <select id="assistant-voice" value={selectedVoice === 'device' ? 'device' : 'online'} onChange={e => { const value = e.target.value === 'device' ? 'device' : 'online-google'; setSelectedVoice(value); try { localStorage.setItem('little-red-cookbook-voice-v1', value); } catch {} }}>
+                  <option value="online">Online Google voice · not your phone voice</option>
+                  <option value="device">Phone voice · fallback</option>
                 </select>
                 <button type="button" className="voice-toggle-action" onClick={previewDeviceVoice}>TEST MY VOICE</button>
-                <small role="status">{speechStatus} For better voices, open Android Settings → General management → Text-to-speech → Install voice data, then return here and test again.</small>
+                <small role="status">{speechStatus} The online voice is generated remotely and does not use Android voice packs.</small>
               </div>
             </aside>
             <section className="chat">
