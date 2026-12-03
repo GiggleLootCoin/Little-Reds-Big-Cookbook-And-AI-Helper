@@ -92,3 +92,18 @@ export function findIngredientMatches(recipes, ingredientInput) {
     .sort((a, b) => b.matchCount - a.matchCount || a.time - b.time);
 }
 
+
+
+export function filterRecipesByIngredientPreferences(recipes, likedInput = '', dislikedInput = '') {
+  const likedText = String(likedInput || '').trim();
+  const dislikedText = String(dislikedInput || '').trim();
+  const likedIds = likedText
+    ? new Set(findIngredientMatches(recipes, likedText).map(recipe => recipe.id))
+    : null;
+  const dislikedIds = dislikedText
+    ? new Set(findIngredientMatches(recipes, dislikedText).map(recipe => recipe.id))
+    : new Set();
+  return recipes.filter(recipe =>
+    (!likedIds || likedIds.has(recipe.id)) && !dislikedIds.has(recipe.id)
+  );
+}
