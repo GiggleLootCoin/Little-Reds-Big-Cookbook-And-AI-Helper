@@ -1,0 +1,79 @@
+import { useState } from 'react';
+import { supabase } from './supabase';
+
+type Props = { user: any; onContinue: () => void };
+
+export default function AuthScreen({ user, onContinue }: Props) {
+  const [mode, setMode] = useState<'signin'|'signup'>('signin');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [displayName, setDisplayName] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState('');
+  const [error, setError] = useState('');
+
+  async function submit(event: React.FormEvent) {
+    event.preventDefault();
+    setBusy(true); setMessage(''); setError('');
+    try {
+      if (mode === 'signup') {
+        const { data, error } = await supabase.auth.signUp({
+          email: email.trim(),
+          password,
+          options: { data: { display_name: displayName.trim() } },
+        });
+        if (error) throw error;
+        if (!data.session) setMessage('Account created. Check your email for the confirmation link, then return here to sign in.');
+        else setMessage('Your account is ready.');
+      } else {
+        const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+        if (error) throw error;
+        setMessage('Signed in successfully.');
+      }
+    } catch (e: any) {
+      setError(e?.message || 'We could not complete that request. Please try again.');
+    } finally { setBusy(false); }
+  }
+
+  async function signOut() {
+    setBusy(true); setError(''); setMessage('');
+    const { error } = await supabase.auth.signOut();
+    if (error) setError(error.message);
+    setBusy(false);
+  }
+
+  return <main style={{minHeight:'100vh',padding:'28px 18px',boxSizing:'border-box',display:'grid',placeItems:'center',background:'radial-gradient(ellipse at 20% 10%,#301219,#08090b 65%)',color:'#f7eee9',fontFamily:'system-ui,sans-serif'}}>
+    <section style={{width:'min(100%,440px)',boxSizing:'border-box',padding:26,border:'1px solid #63303b',borderTop:'4px solid #d64b55',borderRadius:18,background:'#151114',boxShadow:'0 22px 70px #0009'}}>
+      <p style={{fontSize:11,letterSpacing:3,color:'#f18a91',fontWeight:800}}>LITTLE RED’S BIG COOKBOOK</p>
+      <h1 style={{fontFamily:'Georgia,serif',fontWeight:400,fontSize:34,lineHeight:1.08,margin:'10px 0'}}>Your kitchen.<br/><em>Your account.</em></h1>
+      {user ? <>
+        <p style={{color:'#c9b9b6',lineHeight:1.6}}>You’re signed in as <b style={{color:'#fff',overflowWrap:'anywhere'}}>{user.email}</b>.</p>
+        <button type="button" onClick={onContinue} style={primary}>CONTINUE TO THE COOKBOOK</button>
+        <button type="button" disabled={busy} onClick={signOut} style={secondary}>{busy?'PLEASE WAIT…':'SIGN OUT'}</button>
+      </> : <>
+        <p style={{color:'#c9b9b6',lineHeight:1.6}}>Sign in to use Red’s AI Helper and access your private areas. The public cookbook remains open to everyone.</p>
+        <div style={{display:'flex',gap:8,margin:'18px 0'}}>
+          <button type="button" onClick={()=>{setMode('signin');setError('');setMessage('');}} style={mode==='signin'?tabOn:tabOff}>SIGN IN</button>
+          <button type="button" onClick={()=>{setMode('signup');setError('');setMessage('');}} style={mode==='signup'?tabOn:tabOff}>CREATE ACCOUNT</button>
+        </div>
+        <form onSubmit={submit} style={{display:'grid',gap:12}}>
+          {mode==='signup' && <label style={fieldLabel}>Name<input value={displayName} onChange={e=>setDisplayName(e.target.value)} autoComplete="name" required style={field}/></label>}
+          <label style={fieldLabel}>Email address<input type="email" value={email} onChange={e=>setEmail(e.target.value)} autoComplete="email" required style={field}/></label>
+          <label style={fieldLabel}>Password<input type="password" value={password} onChange={e=>setPassword(e.target.value)} autoComplete={mode==='signup'?'new-password':'current-password'} minLength={8} required style={field}/></label>
+          <button type="submit" disabled={busy} style={{...primary,opacity:busy?.65:1}}>{busy?'PLEASE WAIT…':mode==='signup'?'CREATE MY ACCOUNT':'SIGN IN SECURELY'}</button>
+        </form>
+      </>}
+      {message && <p role="status" style={{color:'#a8e2b5',lineHeight:1.5}}>{message}</p>}
+      {error && <p role="alert" style={{color:'#ff9da5',lineHeight:1.5}}>{error}</p>}
+      <button type="button" onClick={onContinue} style={{...secondary,marginTop:12}}>BACK TO PUBLIC COOKBOOK</button>
+      <p style={{fontSize:11,color:'#96878a',lineHeight:1.5,marginTop:18}}>Your password is handled by Supabase Auth and is never stored in the cookbook database.</p>
+    </section>
+  </main>;
+}
+
+const primary: React.CSSProperties = {width:'100%',padding:'13px 16px',border:0,borderRadius:9,background:'linear-gradient(110deg,#9f263c,#e0525b)',color:'#fff',fontWeight:800,letterSpacing:1,cursor:'pointer'};
+const secondary: React.CSSProperties = {width:'100%',padding:'12px 16px',border:'1px solid #69404a',borderRadius:9,background:'transparent',color:'#f4e8e6',fontWeight:700,cursor:'pointer'};
+const tabOn: React.CSSProperties = {flex:1,padding:11,border:'1px solid #c84c5b',borderRadius:8,background:'#55202b',color:'#fff',fontWeight:800};
+const tabOff: React.CSSProperties = {flex:1,padding:11,border:'1px solid #49323a',borderRadius:8,background:'transparent',color:'#c9b9b6',fontWeight:700};
+const fieldLabel: React.CSSProperties = {display:'grid',gap:6,fontSize:13,fontWeight:700,color:'#e9d9d8'};
+const field: React.CSSProperties = {width:'100%',boxSizing:'border-box',padding:13,border:'1px solid #60404a',borderRadius:8,background:'#09090c',color:'#fff',font:'inherit'};
