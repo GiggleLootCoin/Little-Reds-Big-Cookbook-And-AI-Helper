@@ -12,7 +12,8 @@ test('browser client calls the existing private Supabase AI function', () => {
   assert.ok(platform.includes("route: '/api/generate-image'"));
   assert.ok(platform.includes('payload: { messages, webSearch, language: languageLabel(language) }'));
   assert.ok(platform.includes("['Supabase Gemini', async () =>"));
-  assert.ok(platform.indexOf("['Supabase Gemini'") < platform.indexOf("['Kilo free model router'"));
+  assert.ok(platform.indexOf("['Supabase Gemini'") < platform.indexOf("['Vexa AI'"));
+  assert.ok(platform.indexOf("['Vexa AI'") < platform.indexOf("['Kilo free model router'"));
   assert.doesNotMatch(platform, /GEMINI_API_KEY\s*[:=]/);
 });
 
