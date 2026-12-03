@@ -1978,3 +1978,108 @@ header nav button:hover:after,header nav button.on:after{transform:scaleX(1)}
 .brand-mark:before{content:none}
 .brand-mark img{display:block;width:100%;height:100%;object-fit:contain;border:0;border-radius:3px;box-shadow:none}
 @media(max-width:560px){.brand-mark{width:46px;height:46px;flex-basis:46px}}
+
+
+/* FINAL PREMIUM SYSTEM — consistent finish across every screen */
+:root{
+  --paper:#f4eee5;--paper-deep:#e9dfd2;--card:#fffaf3;--ink:#211916;
+  --ink-soft:#51433c;--muted:#82746a;--line:#dfd1c2;
+  --tomato:#b63b2e;--tomato-dark:#81271f;--gold:#c7a36a;
+  --shadow:0 20px 56px rgba(42,25,18,.12);
+}
+html{background:#f4eee5}
+body{background:#f4eee5;color:var(--ink)}
+.app{position:relative;background:linear-gradient(180deg,#f6f0e7 0%,#eee5d9 100%)}
+.app:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 8% 12%,rgba(186,61,46,.07),transparent 28%),radial-gradient(ellipse at 92% 55%,rgba(199,163,106,.10),transparent 30%)}
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(22px);background:rgba(27,20,18,.97);border-bottom:1px solid rgba(213,174,119,.38);box-shadow:0 12px 34px rgba(25,15,12,.2)}
+.brand-mark{overflow:hidden;border-radius:8px!important}
+.brand-mark img{object-fit:contain!important}
+header nav button{min-height:40px;border-radius:6px;transition:background .2s ease,color .2s ease,transform .2s ease}
+header nav button:hover{transform:translateY(-1px)}
+header nav button.on{background:linear-gradient(135deg,#a93429,#76231f);box-shadow:0 7px 18px rgba(148,43,33,.24)}
+.content{max-width:1440px;margin:0 auto;padding:clamp(34px,5vw,76px) clamp(18px,5vw,76px);background:transparent}
+.content>small,.section>small,.gallery-title-row small{color:#a63228;letter-spacing:.22em}
+.content h1,.gallery-title-row h1{font-size:clamp(39px,5.4vw,68px);letter-spacing:-.04em;line-height:.99}
+.content>p{max-width:760px;font-size:14px;line-height:1.9;color:#75675e}
+.filters{gap:12px;margin:30px 0}
+.filters>div,.filters select,.assistant-preferences select,.language-switch select{
+  min-height:54px;border:1px solid #d9c9b9;border-radius:10px;background:rgba(255,251,245,.92);
+  box-shadow:0 5px 16px rgba(48,30,20,.045);transition:border-color .2s,box-shadow .2s;
+}
+.filters>div:focus-within{border-color:#b64a3b;box-shadow:0 0 0 3px rgba(182,59,46,.1)}
+.filters input{font-size:13px}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:28px}
+.card{border:1px solid rgba(191,166,143,.55);border-radius:15px;background:rgba(255,251,245,.96);box-shadow:0 9px 28px rgba(49,30,20,.065);transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover{transform:translateY(-6px);border-color:#bd8d70;box-shadow:0 22px 46px rgba(49,30,20,.14)}
+.photo{height:clamp(190px,22vw,270px);background:#e3d6c7}
+.photo img{transition:transform .7s cubic-bezier(.2,.75,.25,1)}
+.photo span{left:15px;bottom:15px;padding:8px 11px;border:1px solid rgba(255,255,255,.22);border-radius:5px;background:rgba(35,24,20,.82);backdrop-filter:blur(8px);font-size:8px;letter-spacing:.14em}
+.bookmark{right:14px;top:14px;width:40px;height:40px;border:1px solid rgba(255,255,255,.7);background:rgba(255,250,242,.94);box-shadow:0 4px 14px #21191622;transition:transform .2s}
+.bookmark:hover{transform:scale(1.08)}
+.cardbody{padding:20px 21px 22px}
+.cardbody small{font-size:8px;letter-spacing:.17em}
+.cardbody h3{font-size:clamp(21px,2vw,26px);line-height:1.08;letter-spacing:-.015em}
+.cardbody p{min-height:48px;color:#766960;font-size:12px;line-height:1.75}
+.cardbody b{display:inline-flex;align-items:center;gap:8px;padding-top:8px;font-size:8px;letter-spacing:.16em}
+.banner{border:1px solid #ddc7b3;border-radius:16px;background:linear-gradient(120deg,#2a1b18,#48251f);box-shadow:0 16px 38px rgba(42,25,18,.12)}
+.section{max-width:1440px;margin:0 auto;padding:clamp(32px,5vw,70px) clamp(18px,5vw,76px)}
+.finder,.ingredient-finder,.preference-filters{border-radius:16px!important;box-shadow:0 14px 40px rgba(30,18,14,.12)}
+input,textarea,select{accent-color:#a93429}
+button,.redbtn,.install{ -webkit-tap-highlight-color:transparent }
+.redbtn,.install,.voice-toggle-action,.chat-download,.image-download,.image-download-button{
+  border-radius:8px!important;letter-spacing:.09em;transition:transform .2s,filter .2s,box-shadow .2s;
+}
+.redbtn:hover,.install:hover,.voice-toggle-action:hover,.chat-download:hover{transform:translateY(-2px)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid rgba(190,73,55,.48);outline-offset:3px}
+.chatlayout{grid-template-columns:minmax(245px,300px) minmax(0,1fr);gap:18px;align-items:start}
+.chatlayout aside,.chat{border:1px solid #dfd0c1;border-radius:15px;background:rgba(255,251,245,.97);box-shadow:0 14px 38px rgba(43,27,19,.075)}
+.chatlayout aside{padding:22px}
+.aiicon{width:58px;height:58px;border:1px solid #e7b69a;border-radius:16px;background:linear-gradient(145deg,#c94a36,#842820);box-shadow:0 9px 22px rgba(147,47,34,.2)}
+.chathead{padding:18px 20px;background:linear-gradient(110deg,#f5ece1,#fffaf3);border-bottom:1px solid #e5d8ca}
+.chathead b{font:600 15px Manrope,Arial,sans-serif;letter-spacing:-.02em}
+.chathead span{font-size:10px}
+.chat-download{border:1px solid #d7c4b1;background:#fffaf3;color:#6f342a}
+.messages{min-height:340px;max-height:58vh;padding:20px;background:linear-gradient(180deg,#fffdf9,#f8f1e8)}
+.msg{max-width:min(88%,720px);border:1px solid #e7d9ca;border-radius:14px;background:#fffdf9;box-shadow:0 5px 16px rgba(41,26,18,.045);padding:14px 16px;font-size:13px;line-height:1.75}
+.msg.user{margin-left:auto;border-color:#b94a3a;background:#9e342a;color:#fffaf4}
+.quick{padding:12px 16px;display:flex;gap:8px;flex-wrap:wrap;background:#faf4ec}
+.quick button{border:1px solid #dfcdbb;border-radius:999px;background:#fffaf3;color:#744035;padding:9px 12px;font-size:10px;line-height:1.4}
+.chat form{padding:14px 16px;border-top:1px solid #e5d8ca;background:#fffaf3}
+.chat form input{min-height:48px;border:1px solid #e0d0c0;border-radius:9px;background:#fff;color:#211916;padding:0 14px}
+.chat form button{border-radius:9px}
+.image-studio{margin-top:26px;padding:clamp(20px,3vw,34px);border:1px solid #dfcbb9;border-radius:17px;background:linear-gradient(145deg,#2a1b18,#1b1513);box-shadow:0 18px 42px rgba(32,19,15,.14);color:#fff4e9}
+.image-studio-heading h2{color:#fff4e9;font:400 clamp(30px,4vw,44px)/1.05 'DM Serif Display',Georgia,serif}
+.image-studio-heading p{max-width:680px;color:#d5c2b3;font-size:12px;line-height:1.8}
+footer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 28px;padding:42px clamp(20px,7vw,100px);background:#1c1412;color:#d7c6b7;border-top:1px solid #c49b6a55}
+footer b{grid-column:1/-1;color:#f4dfc5;letter-spacing:.15em;font-size:10px}
+footer span{font-size:11px;color:#bba99b}
+footer a{color:#f0b18d;font-size:11px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.chatlayout{grid-template-columns:1fr}.chatlayout aside{order:2}.chat{order:1}}
+@media(max-width:620px){
+ .content{padding:30px 15px 44px}
+ .content h1,.gallery-title-row h1{font-size:clamp(35px,10vw,48px)}
+ .filters{display:grid;grid-template-columns:1fr;gap:9px;margin:22px 0}
+ .filters>div,.filters select{width:100%;min-height:50px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+ .photo{height:clamp(132px,43vw,190px)}
+ .card{border-radius:11px}
+ .cardbody{padding:12px 12px 14px}
+ .cardbody h3{font-size:18px}
+ .cardbody p{font-size:10px;line-height:1.55;min-height:48px}
+ .cardbody small{font-size:7px;letter-spacing:.11em}
+ .cardbody b{font-size:7px}
+ .bookmark{width:33px;height:33px;right:9px;top:9px}
+ .chathead{align-items:flex-start;flex-direction:column}
+ .messages{max-height:55vh;min-height:260px;padding:13px}
+ .msg{max-width:94%;font-size:12px;padding:12px}
+ .quick{padding:10px;gap:6px}
+ .quick button{font-size:9px;padding:8px 10px}
+ .chat form{padding:10px}
+ .chat form input{min-width:0}
+ .chatlayout aside{padding:17px}
+ footer{grid-template-columns:1fr;padding:32px 20px;gap:12px}
+ footer b{grid-column:auto}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
