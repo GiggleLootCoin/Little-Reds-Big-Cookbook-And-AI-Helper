@@ -18,9 +18,10 @@ test('homepage uses the creator-supplied cookbook cover, never a food photo as t
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const homeStart = app.indexOf('aria-label="Featured cookbook and food photography"');
   assert.ok(homeStart >= 0, 'homepage cover feature must be present');
-  const homeSection = app.slice(homeStart, homeStart + 650);
+  const homeSection = app.slice(homeStart, homeStart + 2200);
   assert.match(homeSection, /appImage\('images\/cookbook-cover-original\.png'\)/, 'homepage slideshow must include the original cookbook cover artwork');
-  assert.match(homeSection, /slide-cover-image/, 'original cover must be treated as a cover, not a food slide');
+  assert.match(homeSection, /cover: true/, 'original cover slide must be explicitly identified as the cover');
+  assert.match(homeSection, /slide\.cover \? 'slide-cover-image'/, 'original cover must use the dedicated contain-fit cover styling');
 });
 
 test('missing food photos are never replaced with generic illustrations or unrelated dishes', async () => {
