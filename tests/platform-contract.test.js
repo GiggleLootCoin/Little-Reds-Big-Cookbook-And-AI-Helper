@@ -61,9 +61,9 @@ test('companion prompt preserves a warm, witty and truth-seeking personality', (
   assert.ok(platform.includes('never agree blindly just to please'));
 });
 
-test('assistant does not hide request failures behind repeated generic replies', async () => {
+test('assistant shows a clear, friendly message when a request cannot connect', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
-  assert.ok(app.includes('I couldn’t complete that request.'));
+  assert.ok(app.includes('I’m having trouble connecting right now. Please try again in a moment.'));
   assert.ok(app.includes('askLockRef.current'));
   assert.ok(platform.includes('Do not recycle generic filler or repeat a previous answer'));
 });
@@ -132,11 +132,11 @@ test('assistant source citations display their titles as clickable links', async
   assert.ok(app.includes('{match[1]}</a>'));
 });
 
-test('assistant explains local history storage and community AI privacy', async () => {
+test('assistant gives a simple, accurate privacy note without provider jargon', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
-  assert.ok(app.includes('Your chat history and saved memories stay in this browser on this device.'));
-  assert.ok(app.includes('a free community provider may process them under its own terms'));
-  assert.ok(app.includes('Please do not share passwords or confidential information.'));
+  assert.ok(app.includes('Your chats and saved memories stay in this browser on this device.'));
+  assert.ok(app.includes('Don’t include passwords or private account details.'));
+  assert.ok(!app.includes('a free community provider may process them under its own terms'));
 });
 
 test('offline fallback is specific to the latest question rather than repeating generic filler', async () => {
