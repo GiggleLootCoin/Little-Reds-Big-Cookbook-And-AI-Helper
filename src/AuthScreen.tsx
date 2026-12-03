@@ -7,6 +7,7 @@ export default function AuthScreen({ user, onContinue }: Props) {
   const [mode, setMode] = useState<'signin'|'signup'>('signin');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [displayName, setDisplayName] = useState('');
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
@@ -59,7 +60,12 @@ export default function AuthScreen({ user, onContinue }: Props) {
         <form onSubmit={submit} style={{display:'grid',gap:12}}>
           {mode==='signup' && <label style={fieldLabel}>Name<input value={displayName} onChange={e=>setDisplayName(e.target.value)} autoComplete="name" required style={field}/></label>}
           <label style={fieldLabel}>Email address<input type="email" value={email} onChange={e=>setEmail(e.target.value)} autoComplete="email" required style={field}/></label>
-          <label style={fieldLabel}>Password<input type="password" value={password} onChange={e=>setPassword(e.target.value)} autoComplete={mode==='signup'?'new-password':'current-password'} minLength={8} required style={field}/></label>
+          <label style={fieldLabel}>Password
+            <span style={{position:'relative',display:'block'}}>
+              <input type={showPassword?'text':'password'} value={password} onChange={e=>setPassword(e.target.value)} autoComplete={mode==='signup'?'new-password':'current-password'} minLength={8} required style={{...field,paddingRight:54}}/>
+              <button type="button" onClick={()=>setShowPassword(v=>!v)} aria-label={showPassword?'Hide password':'Show password'} aria-pressed={showPassword} style={{position:'absolute',right:6,top:'50%',transform:'translateY(-50%)',border:0,background:'transparent',color:'#f18a91',padding:9,cursor:'pointer',fontSize:18,lineHeight:1}}>{showPassword?'◉':'◉'}</button>
+            </span>
+          </label>
           <button type="submit" disabled={busy} style={{...primary,opacity:busy ? 0.65 : 1}}>{busy?'PLEASE WAIT…':mode==='signup'?'CREATE MY ACCOUNT':'SIGN IN SECURELY'}</button>
         </form>
       </>}
