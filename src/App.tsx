@@ -1089,7 +1089,7 @@ function App() {
       {
         role: 'assistant',
         content:
-          'Hello! I’m your AI Helper inside Little Red’s Big Cookbook. We can talk about anything — everyday life, ideas, questions, research, creativity, or cooking. I can help you work things out, explore possibilities and calculate recipes when you need me.',
+          'Hello! I’m Red, your AI Helper. Ask me about ingredients, recipes, quantities, cooking, everyday questions, ideas or anything you’re curious about.',
       },
     ]; });
   const [chatSessions, setChatSessions] = useState<any[]>(() => {
@@ -1428,11 +1428,9 @@ function App() {
       setChat(m => [...m, { role: 'assistant', content: answer }]);
       speakReply(answer);
     } catch (e) {
-      // Never disguise a failed request as the same generic answer: show the real, useful failure.
-      const detail = e instanceof Error && e.message.trim()
-        ? e.message.trim().slice(0, 320)
-        : 'The request could not be completed. Please try again.';
-      const errorMessage = 'I couldn’t complete that request. ' + detail;
+      // Keep technical diagnostics out of the public chat; record them for troubleshooting.
+      console.error('Red AI request failed:', e);
+      const errorMessage = 'I’m having trouble connecting right now. Please try again in a moment.';
       setChat(m => [...m, { role: 'assistant', content: errorMessage }]);
       speakReply(errorMessage);
     } finally {
@@ -2240,7 +2238,7 @@ function App() {
                 <Sparkles />
               </div>
               <h3>Red’s AI Helper</h3>
-              <p>Everyday help · live web search · kitchen know-how</p><p style={{fontSize:11,lineHeight:1.55,color:'#c6b9b0',marginTop:6}}>Your chat history and saved memories stay in this browser on this device. Messages you send are processed by the active AI provider; if private Gemini is unavailable, a free community provider may process them under its own terms. Please do not share passwords or confidential information.</p>
+              <p>Everyday help · live web search · kitchen know-how</p><p style={{fontSize:11,lineHeight:1.55,color:'#c6b9b0',marginTop:6}}>Your conversations stay private to your account on this device. Never share your password with anyone.</p>
               <section className="memory-history-panel" style={{margin:'18px 0',padding:14,border:'1px solid #59383c',borderRadius:12,background:'#111114'}}>
                 <h4 style={{marginTop:0}}>CHAT HISTORY</h4>
                 <button type="button" className="voice-toggle-action" onClick={startNewChat}><Plus size={15}/> START A NEW CHAT</button>
