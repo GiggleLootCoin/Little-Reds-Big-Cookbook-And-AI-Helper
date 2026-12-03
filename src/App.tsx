@@ -1112,7 +1112,7 @@ function App() {
     const session = await piper.TtsSession.create({
       voiceId,
       progress: onProgress,
-      fallbackStrategy: 'auto'
+      fallbackStrategy: 'cdn'
     });
     return { piper, session };
   }
@@ -1125,8 +1125,11 @@ function App() {
         setVoiceDownloadStatus(total > 0 ? 'Downloading ' + (piperVoiceOptions.find(item => item.id === selectedVoice)?.label || selectedVoice) + ' · ' + Math.round(loaded * 100 / total) + '%' : 'Downloading voice pack…');
       });
       await session.predict('Hello! Your selected voice is ready.');
-      const stored = await piper.stored(); setDownloadedVoices(stored);
-      setVoiceDownloadStatus('Voice downloaded and saved on this device.');
+      const stored = await piper.stored().catch(() => []);
+      setDownloadedVoices(stored.includes(selectedVoice) ? stored : [...stored, selectedVoice]);
+      setVoiceDownloadStatus(stored.includes(selectedVoice)
+        ? 'Voice downloaded and saved on this device.'
+        : 'Voice loaded for this session. Browser storage is unavailable, so it may need loading again next time.');
       setSpeechStatus('Piper voice is ready.');
     } catch (error) {
       setVoiceDownloadStatus('Voice download failed: ' + (error instanceof Error ? error.message : String(error)) + '. Check connection and phone storage, then retry.');
@@ -1146,7 +1149,8 @@ function App() {
           const loaded = Number(progress?.loaded || 0), total = Number(progress?.total || 0);
           if (total > 0) setSpeechStatus('Downloading voice · ' + Math.round(loaded * 100 / total) + '%');
         });
-        const stored = await piper.stored(); setDownloadedVoices(stored);
+        const stored = await piper.stored().catch(() => []);
+        setDownloadedVoices(stored.includes(selectedVoice) ? stored : [...stored, selectedVoice]);
         for (let index = 0; index < chunks.length; index++) {
           setSpeechStatus(chunks.length > 1 ? 'Creating spoken reply · part ' + (index + 1) + ' of ' + chunks.length : 'Creating spoken reply…');
           const wav = await session.predict(chunks[index]);
