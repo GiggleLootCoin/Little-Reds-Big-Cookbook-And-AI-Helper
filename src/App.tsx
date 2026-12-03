@@ -1056,7 +1056,8 @@ function App() {
     nextSlide.src = heroSlides[(heroIndex + 1) % heroSlides.length].image;
   }, [heroIndex]);
   const recognitionRef = useRef<any>(null);
-  const remoteSpeechAudioRef = useRef<HTMLAudioElement | null>(null);
+  const audioContextRef = useRef<AudioContext | null>(null);
+  const audioSourceRef = useRef<AudioBufferSourceNode | null>(null);
   useEffect(() => {
     try { localStorage.removeItem('little-red-cookbook-search-gateway-v1'); } catch {}
     readGalleryImages().then(setGallery).catch(() => setGallery([])).finally(() => setGalleryReady(true));
@@ -1183,7 +1184,7 @@ function App() {
     if (!voice && !handsFreeRef.current && !preview) return;
     const usePhoneVoice = selectedVoice === 'device' || selectedVoice.startsWith('device:');
     const selectedPiperLanguage = selectedVoice.split('-')[0].split('_')[0].toLowerCase();
-    if (!usePhoneVoice && selectedPiperLanguage === locale.toLowerCase().split('-')[0]) {
+    if (!usePhoneVoice) {
       const chunks: string[] = []; let remaining = text.trim();
       while (remaining.length > 700) { let cut = remaining.lastIndexOf(' ', 700); if (cut < 300) cut = 700; chunks.push(remaining.slice(0, cut)); remaining = remaining.slice(cut).trim(); }
       if (remaining) chunks.push(remaining);
@@ -1199,17 +1200,34 @@ function App() {
         for (let index = 0; index < chunks.length; index++) {
           setSpeechStatus(chunks.length > 1 ? 'Creating spoken reply · part ' + (index + 1) + ' of ' + chunks.length : 'Creating spoken reply…');
           const wav = await session.predict(chunks[index]);
-          const audioUrl = URL.createObjectURL(wav), audio = new Audio(audioUrl); remoteSpeechAudioRef.current = audio;
-          audio.onplay = () => { setVoiceSpeaking(true); setSpeechStatus('Speaking with your downloaded Piper voice.'); };
-          await new Promise<void>((resolve, reject) => { audio.onended = () => resolve(); audio.onerror = () => reject(new Error('Generated Piper audio could not be played.')); audio.play().catch(reject); }).finally(() => URL.revokeObjectURL(audioUrl));
+          const AudioContextClass = window.AudioContext || (window as any).webkitAudioContext;
+          if (!AudioContextClass) throw new Error('This browser does not support neural audio playback. Please use Chrome.');
+          const context = audioContextRef.current || new AudioContextClass();
+          audioContextRef.current = context;
+          if (context.state === 'suspended') await context.resume();
+          const decoded = await context.decodeAudioData(await wav.arrayBuffer());
+          const source = context.createBufferSource();
+          source.buffer = decoded;
+          source.connect(context.destination);
+          audioSourceRef.current = source;
+          setVoiceSpeaking(true);
+          setSpeechStatus('Speaking with your downloaded Piper neural voice.');
+          await new Promise<void>((resolve, reject) => {
+            source.onended = () => resolve();
+            try { source.start(0); } catch (error) { reject(error); }
+          });
+          if (audioSourceRef.current === source) audioSourceRef.current = null;
         }
-        remoteSpeechAudioRef.current = null; setVoiceSpeaking(false); setSpeechStatus('Piper voice finished.');
+        audioSourceRef.current = null; setVoiceSpeaking(false); setSpeechStatus('Piper neural voice finished.');
         if (handsFreeRef.current && !preview) window.setTimeout(() => mic(), 500);
         return;
       } catch (error) {
-        // If local Piper playback fails, fall through to the phone's speech engine.
-        remoteSpeechAudioRef.current?.pause(); remoteSpeechAudioRef.current = null; setVoiceSpeaking(false);
-        setSpeechStatus('Switching to your phone voice: ' + (error instanceof Error ? error.message : String(error)));
+        // Never silently substitute an Android voice for a selected neural voice.
+        try { audioSourceRef.current?.stop(); } catch {}
+        audioSourceRef.current = null; setVoiceSpeaking(false);
+        setSpeechStatus('Your selected Piper neural voice could not play: ' + (error instanceof Error ? error.message : String(error)) + '. Check that its voice pack is downloaded, then tap Download Voice Pack again.');
+        if (handsFreeRef.current && !preview) window.setTimeout(() => mic(), 1000);
+        return;
       }
     }
     if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
@@ -1490,11 +1508,20 @@ function App() {
       recognitionRef.current?.stop?.();
       recognitionRef.current = null;
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-      remoteSpeechAudioRef.current?.pause();
-      remoteSpeechAudioRef.current = null;
+      try { audioSourceRef.current?.stop(); } catch {}
+      audioSourceRef.current = null;
       setVoiceSpeaking(false);
       setListening(false);
     } else {
+      // Unlock Web Audio during this user tap so Piper replies can play after the AI response arrives.
+      try {
+        const AudioContextClass = window.AudioContext || (window as any).webkitAudioContext;
+        if (AudioContextClass) {
+          const context = audioContextRef.current || new AudioContextClass();
+          audioContextRef.current = context;
+          void context.resume();
+        }
+      } catch {}
       window.setTimeout(() => mic(), 250);
     }
   }
@@ -2004,14 +2031,14 @@ function App() {
             <h1>Let’s have a proper <em>conversation.</em></h1>
             <p>Talk naturally about cooking, ideas, everyday questions, learning and creative projects. Start hands-free, listen to spoken replies, and keep the conversation going without typing each turn.</p>
             <div className={'live-voice-status ' + (handsFree ? (listening ? 'is-listening' : voiceSpeaking || busy ? 'is-speaking' : 'is-active') : '')}><i/>{!handsFree ? 'VOICE SESSION OFF' : listening ? 'LISTENING — SPEAK WHEN READY' : voiceSpeaking ? 'RED’S AI HELPER IS SPEAKING' : busy ? 'THINKING' : 'VOICE SESSION ACTIVE'}</div>
-            <div className="live-voice-actions"><button type="button" className="live-voice-start" onClick={() => toggleHandsFree(!handsFree)}>{handsFree ? 'END VOICE SESSION' : 'START HANDS-FREE CHAT'}</button><button type="button" className="live-voice-secondary" onClick={() => { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); remoteSpeechAudioRef.current?.pause(); remoteSpeechAudioRef.current = null; setVoiceSpeaking(false); if (handsFreeRef.current && !listening) window.setTimeout(() => mic(), 250); }}>STOP SPEAKING</button></div>
+            <div className="live-voice-actions"><button type="button" className="live-voice-start" onClick={() => toggleHandsFree(!handsFree)}>{handsFree ? 'END VOICE SESSION' : 'START HANDS-FREE CHAT'}</button><button type="button" className="live-voice-secondary" onClick={() => { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); try { audioSourceRef.current?.stop(); } catch {} audioSourceRef.current = null; setVoiceSpeaking(false); if (handsFreeRef.current && !listening) window.setTimeout(() => mic(), 250); }}>STOP SPEAKING</button></div>
             <small className="live-voice-hint">Keep this screen open. The first start may ask for microphone permission. You can stop the session at any time.</small>
           </div>
           <section className="live-voice-settings"><div><small>MAKE IT SOUND RIGHT</small><h2>Your voice & language</h2><p>Choose from downloadable neural voices or voices already installed on your phone. Voice selections are stored on this device and generated locally; phone voices are supplied by Android and your browser.</p></div>
             <div className="live-voice-fields">
               <label htmlFor="live-language">Conversation language<select id="live-language" value={language} onChange={e => setLanguage(e.target.value)}><option value="en-GB">English · United Kingdom</option><option value="en-US">English · United States</option><option value="es-ES">Spanish</option><option value="fr-FR">French</option><option value="de-DE">German</option><option value="it-IT">Italian</option><option value="pt-BR">Portuguese · Brazil</option><option value="nl-NL">Dutch</option><option value="pl-PL">Polish</option><option value="ar-SA">Arabic</option><option value="hi-IN">Hindi</option><option value="zh-CN">Chinese · Mandarin</option><option value="ja-JP">Japanese</option><option value="ko-KR">Korean</option><option value="ru-RU">Russian</option><option value="tr-TR">Turkish</option><option value="sv-SE">Swedish</option><option value="el-GR">Greek</option></select></label>
               <label htmlFor="live-voice">Voice selection<select id="live-voice" value={selectedVoice} onChange={e => { setSelectedVoice(e.target.value); try { localStorage.setItem('little-red-cookbook-voice-v1',e.target.value); } catch {} }}><optgroup label="Neural voices · download to use">{piperVoiceOptions.map(item => <option key={item.id} value={item.id}>{item.label} · {item.size}</option>)}</optgroup><optgroup label="Voices installed on this phone">{availableVoices.map(item => <option key={'device:' + item.name + ':' + item.lang} value={'device:' + item.name}>{item.name} · {item.lang} · {item.localService ? 'on-device' : 'system voice'}</option>)}</optgroup><option value="device">Automatic phone voice</option></select></label>
-              <small className="voice-device-help">Phone voices come from Android. To add more, check Android Settings → General management → Text-to-speech output and available voice data. Menu names vary by phone. Download only the neural packs you want; each uses roughly 63–114 MB.</small>
+              <small className="voice-device-help">Neural voice packs are generated by Piper on this device. Android voices are available only if you deliberately select one of the phone-voice options.</small>
               <div className="live-voice-buttons"><button type="button" disabled={voiceDownloadBusy || (selectedVoice === 'device' || selectedVoice.startsWith('device:')) || downloadedVoices.includes(selectedVoice)} onClick={downloadSelectedVoice}>{voiceDownloadBusy ? 'DOWNLOADING…' : downloadedVoices.includes(selectedVoice) ? 'VOICE DOWNLOADED ✓' : 'DOWNLOAD VOICE PACK'}</button><button type="button" onClick={previewDeviceVoice}>TEST VOICE NOW</button><button type="button" onClick={() => setVoice(current => !current)}>{voice ? 'SPOKEN REPLIES ON' : 'SPOKEN REPLIES OFF'}</button></div>
               <small role="status">{voiceDownloadStatus} {speechStatus}</small>
             </div>
@@ -2091,7 +2118,7 @@ function App() {
                 </select>
                 <label htmlFor="assistant-voice">Voice selection</label>
                 <select id="assistant-voice" value={selectedVoice} onChange={e => { setSelectedVoice(e.target.value); try { localStorage.setItem('little-red-cookbook-voice-v1', e.target.value); } catch {} }}><optgroup label="Neural voices · download to use">{piperVoiceOptions.map(item => <option key={item.id} value={item.id}>{item.label} · {item.size}</option>)}</optgroup><optgroup label="Voices installed on this phone">{availableVoices.map(item => <option key={'device:' + item.name + ':' + item.lang} value={'device:' + item.name}>{item.name} · {item.lang} · {item.localService ? 'on-device' : 'system voice'}</option>)}</optgroup><option value="device">Automatic phone voice</option></select>
-                <small className="voice-device-help">To add more phone voices, check Android Settings → General management → Text-to-speech output and install available voice data. Download only the neural packs you want; each uses roughly 63–114 MB.</small>
+                <small className="voice-device-help">Choose a downloadable Piper neural voice for speech generated by Red’s AI Helper, independently of Android’s installed voices.</small>
                 <button type="button" className="voice-toggle-action" disabled={voiceDownloadBusy || (selectedVoice === 'device' || selectedVoice.startsWith('device:')) || downloadedVoices.includes(selectedVoice)} onClick={downloadSelectedVoice}>{voiceDownloadBusy ? 'DOWNLOADING…' : downloadedVoices.includes(selectedVoice) ? 'VOICE DOWNLOADED ✓' : 'DOWNLOAD VOICE PACK'}</button>
                 <button type="button" className="voice-toggle-action" onClick={previewDeviceVoice}>TEST SELECTED VOICE</button>
                 <small role="status">{voiceDownloadStatus} {speechStatus}</small>
