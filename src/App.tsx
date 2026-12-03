@@ -1183,13 +1183,13 @@ function App() {
     // Hands-free conversations must speak replies even when the separate voice toggle is off.
     if (!voice && !handsFreeRef.current && !preview) return;
     const usePhoneVoice = selectedVoice === 'device' || selectedVoice.startsWith('device:');
-    const selectedPiperLanguage = selectedVoice.split('-')[0].split('_')[0].toLowerCase();
     if (!usePhoneVoice) {
       const chunks: string[] = []; let remaining = text.trim();
       while (remaining.length > 700) { let cut = remaining.lastIndexOf(' ', 700); if (cut < 300) cut = 700; chunks.push(remaining.slice(0, cut)); remaining = remaining.slice(cut).trim(); }
       if (remaining) chunks.push(remaining);
       try {
-        remoteSpeechAudioRef.current?.pause(); remoteSpeechAudioRef.current = null;
+        try { audioSourceRef.current?.stop(); } catch {}
+        audioSourceRef.current = null;
         setSpeechStatus('Loading local Piper voice…');
         const { piper, session } = await getPiperSession(selectedVoice, (progress: any) => {
           const loaded = Number(progress?.loaded || 0), total = Number(progress?.total || 0);
