@@ -4,23 +4,31 @@ import { readFile } from 'node:fs/promises';
 
 test('PWA cache updates do not clear caches belonging to other apps on the same origin', async () => {
   const worker = await readFile(new URL('../public/service-worker.js', import.meta.url), 'utf8');
-  assert.match(worker, /const CACHE = 'little-red-cookbook-v\d+'/);
-  assert.match(worker, /key\.startsWith\(CACHE_PREFIX\) && key !== CACHE/);
-  assert.doesNotMatch(worker, /filter\(key => key !== CACHE\)/);
+  assert.match(worker, /const CACHE = 'little-red-cookbook-v\\d+'/);
+  assert.match(worker, /key\\.startsWith\\(CACHE_PREFIX\\) && key !== CACHE/);
+  assert.doesNotMatch(worker, /filter\\(key => key !== CACHE\\)/);
 });
 
-test('installable manifest describes the built-in AI honestly and uses a relative scope', async () => {
+test('installable manifest uses the original cookbook cover and a relative scope', async () => {
   const manifest = JSON.parse(await readFile(new URL('../public/manifest.json', import.meta.url), 'utf8'));
+  const sourceManifest = JSON.parse(await readFile(new URL('../manifest.json', import.meta.url), 'utf8'));
+  assert.deepEqual(manifest, sourceManifest, 'source and deployed manifests must stay aligned');
   assert.equal(manifest.start_url, './');
   assert.equal(manifest.scope, './');
   assert.equal(manifest.display, 'standalone');
   assert.match(manifest.description, /built-in AI companion/i);
-  assert.ok(manifest.icons.some(icon => icon.src === './images/cookbook-cover-original.png' && icon.type === 'image/png' && icon.sizes === 'any'));
+  assert.deepEqual(manifest.icons, [{
+    src: './images/cookbook-cover-original.png',
+    sizes: 'any',
+    type: 'image/png',
+    purpose: 'any'
+  }]);
   const cover = await readFile(new URL('../public/images/cookbook-cover-original.png', import.meta.url));
   assert.equal(cover.readUInt32BE(0), 0x89504e47);
   assert.equal(cover.readUInt32BE(16), 1254);
   assert.equal(cover.readUInt32BE(20), 1254);
-  const icon = await readFile(new URL('../public/icon.svg', import.meta.url), 'utf8');
-  assert.match(icon, /<svg[\s>]/);
-  assert.match(icon, /<path/);
+  const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  assert.match(html, /rel="icon" type="image\\/png" href="\\.\\/images\\/cookbook-cover-original\\.png"/);
+  assert.match(html, /rel="apple-touch-icon" href="\\.\\/images\\/cookbook-cover-original\\.png"/);
+  assert.doesNotMatch(html, /cookbook-app-icon\\.jpg/);
 });
