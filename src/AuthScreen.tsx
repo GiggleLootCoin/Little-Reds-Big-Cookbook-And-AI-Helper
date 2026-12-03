@@ -20,7 +20,7 @@ export default function AuthScreen({ user, onContinue }: Props) {
         const { data, error } = await supabase.auth.signUp({
           email: email.trim(),
           password,
-          options: { data: { display_name: displayName.trim() } },
+          options: { data: { display_name: displayName.trim() }, emailRedirectTo: window.location.origin + window.location.pathname },
         });
         if (error) throw error;
         if (!data.session) setMessage('Account created. Check your email for the confirmation link, then return here to sign in.');
