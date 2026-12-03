@@ -138,7 +138,7 @@ const recipeData = [
     region: 'Irish',
     time: 110,
     servings: 4,
-    image: appImage('images/food/photo-1547592180-85f173990554.webp'),
+    image: appImage('images/food/photo-1579208030886-b937da0925dc.webp'),
     intro: 'A comforting one-pot stew with tender lamb, potatoes, carrots and herbs.',
     chefTip: 'Keep the stew at a gentle simmer rather than a hard boil. The lamb becomes tender and the broth stays clear.',
     ingredients: [
