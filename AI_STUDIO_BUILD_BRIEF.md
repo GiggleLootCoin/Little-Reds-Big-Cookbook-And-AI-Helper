@@ -25,7 +25,7 @@ This is a **free pilot** for the creator, channel members, and a small circle of
 1. Ingredient-first discovery: visitors enter what they have and see dishes they can make. This is not a rigid day-by-day meal plan.
 2. Personal ingredient preferences: allow people to show recipes containing ingredients they like and hide recipes containing ingredients they want to avoid; save and clear those choices locally. Clearly state that preference filters do not replace allergy checks.
 3. A varied, international recipe collection with matching food photography, metric quantities, adjustable servings, prep/cook times, chef notes and clear numbered methods.
-4. Red’s general AI companion for cooking, calculations, everyday questions, learning, creativity and problem-solving.
+4. Red’s AI Helper, a general-purpose assistant for cooking, calculations, everyday questions, learning, creativity and problem-solving.
 5. Language selection that informs AI replies and available spoken output.
 6. Expanded downloadable Piper voice packs across supported languages, dynamic discovery and selection of compatible Android/browser-installed speech voices, browser speech input and hands-free turn-taking where supported. Be honest about browser/device limitations; do not compare the feature to another AI brand.
 7. Live web research with actual retrieved results and clickable source URLs.
