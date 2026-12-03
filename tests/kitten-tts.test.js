@@ -6,30 +6,32 @@ const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
 const packageJson = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
 const deploy = await readFile(new URL('../.github/workflows/github-pages.yml', import.meta.url), 'utf8');
 
-test('cookbook speech uses the phone speech engine without downloading a neural model', () => {
-  assert.ok(app.includes('synth.speak(utterance)'));
-  assert.ok(app.includes('new SpeechSynthesisUtterance(text)'));
+test('online speech is the default and does not rely on Android installed voices', () => {
+  assert.ok(app.includes('https://translate.google.com/translate_tts'));
+  assert.ok(app.includes('new Audio(url)'));
+  assert.ok(app.includes("selectedVoice !== 'device'"));
+  assert.ok(app.includes('Online Google voice · not your phone voice'));
   assert.ok(app.includes('function previewDeviceVoice()'));
-  assert.ok(app.includes('TEST MY VOICE'));
+  assert.ok(app.includes('TEST VOICE NOW'));
   assert.doesNotMatch(app, /KittenTTS|kittenTtsRef|createKittenAudioPlayer/);
   assert.equal(packageJson.scripts['setup:tts'], undefined);
   assert.doesNotMatch(deploy, /emscripten-core|setup:tts|KittenTTS/);
 });
 
-test('phone voice selection follows the chosen language and persists locally', () => {
-  assert.ok(app.includes('little-red-cookbook-voice-v1'));
-  assert.ok(app.includes('availableVoices.filter(item => item.lang.toLowerCase().startsWith(language.slice(0, 2).toLowerCase()))'));
-  assert.ok(app.includes('utterance.lang = locale'));
+test('online speech is chunked for long replies and supports the selected language', () => {
+  assert.ok(app.includes('remaining.length > 190'));
+  assert.ok(app.includes("encodeURIComponent(locale)"));
+  assert.ok(app.includes("encodeURIComponent(chunk)"));
+  assert.ok(app.includes("setSpeechStatus('Speaking with the online Google voice.')"));
 });
 
-test('speech errors are reported clearly and hands-free mode resumes after speech', () => {
+test('phone voice remains an explicit fallback and online failures are reported', () => {
+  assert.ok(app.includes('<option value="device">Phone voice · fallback</option>'));
+  assert.ok(app.includes('Online voice unavailable:'));
+  assert.ok(app.includes('remoteSpeechAudioRef.current?.pause()'));
   assert.ok(app.includes('utterance.onerror'));
-  assert.ok(app.includes('Voice playback error:'));
-  assert.ok(app.includes('if (handsFreeRef.current && !preview) window.setTimeout(() => mic(), 500)'));
 });
 
-test('Android voice installation instructions are shown in the voice controls', () => {
-  assert.ok(app.includes('General management'));
-  assert.ok(app.includes('Text-to-speech'));
-  assert.ok(app.includes('Install voice data'));
+test('hands-free mode resumes listening after spoken replies', () => {
+  assert.ok(app.includes('if (handsFreeRef.current && !preview) window.setTimeout(() => mic(), 500)'));
 });
