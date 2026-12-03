@@ -1779,3 +1779,80 @@ html,body{background:#0b0a0c;color:#f7eee7}
 .opening-slide-stars i:nth-child(8){left:91%;top:76%;width:2px;height:2px;animation-delay:-1.9s}
 @keyframes slideStarTwinkle{0%,100%{opacity:.12;transform:scale(.7)}50%{opacity:.82;transform:scale(1.45)}}
 @media(prefers-reduced-motion:reduce){.opening-slide-stars i{animation:none;opacity:.35}}
+
+
+/* THE KNOW-HOW LIBRARY — expandable guides on screen and full chapters in the book */
+.tips-library-page{max-width:1120px!important;margin:0 auto;padding-top:clamp(34px,6vw,76px)!important}
+.tips-library-page>h1{max-width:950px}
+.tips-library-page .about-intro{max-width:900px;margin:22px 0 28px}
+.tips-library-toolbar{display:flex;flex-wrap:wrap;gap:10px 26px;padding:17px 20px;margin:28px 0 18px;border:1px solid #69434a;border-radius:14px;background:linear-gradient(110deg,#24151b,#121014);color:#d8c6bd;font-size:11px;letter-spacing:.07em}
+.tips-library-toolbar b{color:#ffad96;font-size:17px;margin-right:5px}
+.tips-section-list{display:grid;gap:12px}
+.tips-topic{overflow:hidden;border:1px solid #593840;border-radius:16px;background:linear-gradient(145deg,#1b151a,#100e12);box-shadow:0 13px 34px #0004;transition:border-color .2s,box-shadow .2s}
+.tips-topic[open]{border-color:#a95a59;box-shadow:0 18px 42px #0006}
+.tips-topic>summary{display:flex;align-items:center;gap:16px;min-height:90px;padding:18px 22px;cursor:pointer;list-style:none}
+.tips-topic>summary::-webkit-details-marker{display:none}
+.tips-topic-number{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border:1px solid #9a5555;border-radius:50%;color:#ffad96;font:20px 'DM Serif Display',Georgia,serif}
+.tips-topic-title{display:grid;gap:5px;flex:1;min-width:0}
+.tips-topic-title>b{color:#fff0e8;font:23px/1.2 'DM Serif Display',Georgia,serif}
+.tips-topic-title>small{color:#bca9a2;font-size:11px;line-height:1.5}
+.tips-topic-count{color:#d9a88c;font-size:9px;letter-spacing:.13em;text-transform:uppercase;white-space:nowrap}
+.tips-topic-plus{display:grid;place-items:center;width:30px;height:30px;border:1px solid #69434a;border-radius:50%;color:#ffad96;font-size:20px;transition:transform .2s}
+.tips-topic[open] .tips-topic-plus{transform:rotate(45deg)}
+.tips-topic-content{padding:0 22px 22px;border-top:1px solid #49343a}
+.tips-guide{padding:25px 0 22px;border-bottom:1px solid #382a30}
+.tips-guide:last-child{border-bottom:0;padding-bottom:4px}
+.tips-guide-label{margin:0 0 8px!important;color:#d69a7e!important;font-size:9px!important;font-weight:800;letter-spacing:.18em}
+.tips-guide h3{margin:0 0 9px;color:#fff0e8;font:26px/1.2 'DM Serif Display',Georgia,serif}
+.tips-guide>p:not(.tips-guide-label):not(.tips-did-you-know){max-width:850px;color:#d2c1b8;font-size:13px;line-height:1.8}
+.tips-guide ol{display:grid;gap:9px;padding-left:24px;margin:15px 0;color:#e7d9d1;font-size:12px;line-height:1.75}
+.tips-guide li{padding-left:5px}
+.tips-guide li::marker{color:#ff9c82;font-weight:800}
+.tips-did-you-know{margin:17px 0 0;padding:14px 16px;border-left:3px solid #d6a56e;border-radius:0 10px 10px 0;background:#21191a;color:#e4cdbd;font-size:11px;line-height:1.75}
+.tips-did-you-know b{display:block;margin-bottom:4px;color:#ffc19f;font-size:9px;letter-spacing:.15em}
+.tips-library-signoff{max-width:800px;margin:35px auto 10px;color:#cdbab0;text-align:center;font:italic 17px/1.7 'DM Serif Display',Georgia,serif}
+.tips-library-signoff b{display:block;margin-top:8px;color:#ffad96;font:800 10px Manrope,sans-serif;letter-spacing:.15em}
+.book-knowledge-contents{margin-top:22px}
+.book-contents-intro{max-width:620px;color:#c8b7ad;font-size:12px;line-height:1.8}
+.book-knowledge-opening{max-width:760px;margin:0 auto;padding:70px 35px;text-align:center;break-after:page;page-break-after:always}
+.book-knowledge-opening h2{color:#fff0e8;font:44px/1.12 'DM Serif Display',Georgia,serif}
+.book-knowledge-opening h2 em{color:#e69a7d}
+.book-knowledge-opening>p:last-child{color:#d4c2b8;font-size:14px;line-height:1.9}
+.book-knowledge-section{max-width:850px;margin:0 auto;padding:48px 38px 36px;break-before:page;page-break-before:always;border-top:1px solid #69434a}
+.book-knowledge-section>h2{margin:5px 0 8px;color:#fff0e8;font:38px/1.12 'DM Serif Display',Georgia,serif}
+.book-knowledge-subtitle{margin:0 0 25px;color:#c8b7ad;font-size:13px;line-height:1.7}
+.book-knowledge-guide{padding:20px 0;border-top:1px solid #49343a;break-inside:avoid;page-break-inside:avoid}
+.book-knowledge-guide h3{margin:4px 0 8px;color:#ffb198;font:25px/1.2 'DM Serif Display',Georgia,serif}
+.book-knowledge-guide>p:not(.book-kicker):not(.book-knowledge-fact){color:#e0d1c8;font-size:12px;line-height:1.8}
+.book-knowledge-guide ol{padding-left:22px;color:#e9ddd5;font-size:11px;line-height:1.8}
+.book-knowledge-guide li{padding-left:4px;margin:5px 0}
+.book-knowledge-fact{padding:12px 14px;border-left:3px solid #d6a56e;background:#21191a;color:#e7d0bd;font-size:11px;line-height:1.75}
+.book-knowledge-fact b{display:block;color:#ffc19f;font-size:9px;letter-spacing:.14em}
+@media(max-width:620px){
+ .tips-library-toolbar{gap:10px 16px;padding:14px;font-size:9px}
+ .tips-topic>summary{gap:10px;min-height:78px;padding:14px 12px}
+ .tips-topic-number{flex-basis:35px;width:35px;height:35px;font-size:16px}
+ .tips-topic-title>b{font-size:19px}
+ .tips-topic-title>small{font-size:9px}
+ .tips-topic-count{display:none}
+ .tips-topic-plus{width:26px;height:26px;flex:0 0 26px}
+ .tips-topic-content{padding:0 14px 16px}
+ .tips-guide{padding:20px 0}
+ .tips-guide h3{font-size:22px}
+ .tips-guide>p:not(.tips-guide-label):not(.tips-did-you-know){font-size:12px}
+ .tips-guide ol{font-size:11px;padding-left:20px}
+ .book-knowledge-opening{padding:45px 18px}
+ .book-knowledge-opening h2{font-size:34px}
+ .book-knowledge-section{padding:35px 18px}
+ .book-knowledge-section>h2{font-size:31px}
+}
+@media print{
+ .tips-library-page{display:none!important}
+ .book-knowledge-opening,.book-knowledge-section{color:#21191a;background:#fff;box-shadow:none}
+ .book-knowledge-section{border-color:#cbb9ae}
+ .book-knowledge-section>h2,.book-knowledge-guide h3{color:#7e2935}
+ .book-knowledge-subtitle,.book-knowledge-guide>p:not(.book-kicker):not(.book-knowledge-fact),.book-knowledge-guide ol{color:#302925}
+ .book-knowledge-fact{background:#f6eee7;color:#302925;border-color:#a66c4d}
+ .book-knowledge-fact b{color:#7e2935}
+ .book-knowledge-guide{border-color:#d8c9c0}
+}
