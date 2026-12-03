@@ -8,6 +8,7 @@ A phone-first, installable cookbook and general-purpose AI companion. The cookbo
 
 - A responsive cookbook with recipe browsing, food photography, cuisine/region categories and ingredient search.
 - Ingredient matching across full ingredient lists, whole words, common regional names and alternatives (for example aubergine/eggplant, courgette/zucchini and coriander/cilantro).
+- Personal recipe filters for ingredients a person likes or wants to avoid, saved locally on that device and easy to clear.
 - Detailed recipes with metric quantities, preparation and cooking times, numbered methods and chef’s notes.
 - Adjustable servings and kitchen measurement conversions.
 - Red’s general-purpose AI companion for cooking, calculations, everyday questions, learning, creativity and problem-solving.
