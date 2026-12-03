@@ -17,7 +17,7 @@ test('KittenTTS Web SDK is pinned to a reproducible upstream commit', () => {
 test('KittenTTS is configured as local private speech with the compact int8 model', () => {
   assert.ok(app.includes("model: 'nano-int8'"));
   assert.ok(app.includes('analytics: false'));
-  assert.ok(app.includes('ortNumThreads: 2'));
+  assert.ok(app.includes('ortNumThreads: 1'));
   assert.ok(app.includes('engine.speak(text'));
   assert.ok(app.includes('createKittenAudioPlayer'));
 });
@@ -48,7 +48,7 @@ test('local Kitten playback can be stopped and the engine is disposed on exit', 
 test('Android KittenTTS preview unlocks Web Audio during the tap and reports playback failures', () => {
   assert.ok(app.includes('function createKittenAudioPlayer()'));
   assert.ok(app.includes('audio.resume()'));
-  assert.ok(app.includes('buffer.copyToChannel(new Float32Array(samples), 0)'));
+  assert.ok(app.includes('buffer.getChannelData(0).set(pcm)'));
   assert.ok(app.includes('async function previewKittenVoice()'));
   assert.ok(app.includes('kittenPlayer.unlock();'));
   assert.ok(app.includes("setKittenStatus('Preview failed: ' + detail)"));
