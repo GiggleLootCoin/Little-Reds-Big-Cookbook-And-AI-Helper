@@ -1911,7 +1911,7 @@ function App() {
           <h1>Tips, Tricks, Hacks,<br/><em>How To’s &amp; Did You Know…</em></h1>
           <p className="about-intro">A proper collection of useful things worth knowing — from clever cooking techniques and ingredient know-how to old-fashioned kitchen wisdom, food storage, money-saving ideas and the little details that make everyday cooking easier. Open any subject to explore it.</p>
           <div className="tips-library-toolbar">
-            <span><b>{knowledgeSections.length}</b> subject areas</span><span><b>{knowledgeSections.reduce((sum,section)=>sum+section.guides.length,0)}</b> in-depth guides</span><span>More to grow over time</span>
+            <span><b>{knowledgeSections.length + 1}</b> subject areas</span><span><b>{knowledgeSections.reduce((sum,section)=>sum+section.guides.length,0) + weightSupportSection.guides.length}</b> in-depth guides</span><span>More to grow over time</span>
           </div>
           <section className="tips-section-list">
             {knowledgeSections.map(section=>(
@@ -1974,8 +1974,8 @@ function App() {
             <p className="book-kicker">THE KNOW-HOW LIBRARY</p>
             <h2>Tips, tricks, hacks &amp; useful things to know</h2>
             <p className="book-contents-intro">Twelve subject areas, with practical guides and explanations to dip into whenever you need them.</p>
-            <ol>{knowledgeSections.map(section=><li key={section.id}><span>{section.number}</span>{section.title}<i>{section.guides.length} guides</i></li>)}</ol>
-            <ol><li><span>♥</span>The Healthier, Happier You Collection<i>{weightSupportSection.guides.length} guides</i></li></ol>
+            <ol>{knowledgeSections.map(section=><li key={section.id}><span>{section.number}</span>{section.title}<i>{section.guides.length} guides</i></li>)}<li><span>♥</span>The Healthier, Happier You Collection<i>{weightSupportSection.guides.length} guides</i></li></ol>
+
           </section>
           <div className="book-toolbar no-print">
             <div><b>Your cookbook, ready to keep.</b><span>Use your Android browser’s print menu, then choose “Save as PDF”.</span></div>
