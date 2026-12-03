@@ -1096,6 +1096,9 @@ function App() {
     return () => { active = false; };
   }, []);
   const piperVoiceOptions = [
+    { id: 'en_GB-cori-high', label: 'Cori · British female · HIGH QUALITY', size: 'about 114 MB' },
+    { id: 'en_US-ljspeech-high', label: 'LJ Speech · American female · HIGH QUALITY', size: 'about 114 MB' },
+    { id: 'en_US-ryan-high', label: 'Ryan · American male · HIGH QUALITY', size: 'about 114 MB' },
     { id: 'en_GB-alba-medium', label: 'Alba · British female', size: 'about 63 MB' },
     { id: 'en_GB-cori-medium', label: 'Cori · British female', size: 'about 63 MB' },
     { id: 'en_GB-jenny_dioco-medium', label: 'Jenny Dioco · British female', size: 'about 63 MB' },
@@ -1951,7 +1954,6 @@ function App() {
             </div>
           </section>
           <section className="live-voice-transcript"><div><small>YOUR CONVERSATION</small><h2>Chat transcript</h2></div><button type="button" onClick={() => setPage('assistant')}>OPEN FULL AI CHAT →</button><div className="live-voice-last">{chat.slice(-4).map((message:any,index:number)=><p key={index}><b>{message.role === 'user' ? 'YOU' : 'RED'}</b>{message.content}</p>)}</div></section>
-          <p className="live-voice-limit">Voice availability depends on your browser and Android speech services. This version uses browser speech recognition and text-to-speech in alternating turns; it is hands-free, but it is not the same low-latency, full-duplex voice engine used by ChatGPT Live. Online AI replies require an internet connection.</p>
         </main>
       ) : (
         <main className="content chatpage">
