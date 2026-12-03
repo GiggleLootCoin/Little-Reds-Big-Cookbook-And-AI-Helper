@@ -20,7 +20,7 @@ export default function AuthScreen({ user, onContinue }: Props) {
         const { data, error } = await supabase.auth.signUp({
           email: email.trim(),
           password,
-          options: { data: { display_name: displayName.trim() }, emailRedirectTo: window.location.origin + window.location.pathname },
+          options: { data: { display_name: displayName.trim() }, emailRedirectTo: 'https://gigglelootcoin.github.io/Little-Reds-Big-Cookbook-And-AI-Helper/' },
         });
         if (error) throw error;
         if (!data.session) setMessage('Account created. Check your email for the confirmation link, then return here to sign in.');
@@ -66,7 +66,7 @@ export default function AuthScreen({ user, onContinue }: Props) {
       {message && <p role="status" style={{color:'#a8e2b5',lineHeight:1.5}}>{message}</p>}
       {error && <p role="alert" style={{color:'#ff9da5',lineHeight:1.5}}>{error}</p>}
       <button type="button" onClick={onContinue} style={{...secondary,marginTop:12}}>BACK TO PUBLIC COOKBOOK</button>
-      <p style={{fontSize:11,color:'#96878a',lineHeight:1.5,marginTop:18}}>Your password is handled by Supabase Auth and is never stored in the cookbook database.</p>
+      <p style={{fontSize:11,color:'#96878a',lineHeight:1.5,marginTop:18}}>Your password stays private and is never displayed in your cookbook profile.</p>
     </section>
   </main>;
 }
