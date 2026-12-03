@@ -204,3 +204,13 @@ test('AI companion has a consistent private behavioural brief for strong reasoni
   assert.ok(platform.includes('LIVE WEB RESEARCH'));
   assert.ok(platform.includes("'ko-KR': 'Korean'"));
 });
+
+
+test('public product copy uses the approved title and does not compare the voice feature to another AI brand', async () => {
+  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8');
+  assert.ok(app.includes('Little Red’s Big Cookbook And AI Helper'));
+  assert.doesNotMatch(app, /ChatGPT Live/i);
+  assert.ok(readme.includes('Piper neural voice packs'));
+  assert.doesNotMatch(readme, /KittenTTS/i);
+});
