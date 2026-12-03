@@ -1007,20 +1007,6 @@ const knowledgeSections = [
 ];
 
 function App() {
-  // The rotating cover uses the bundled 2560px / quality-95 photographs,
-  // not the smaller legacy WebP thumbnails used by the earlier hero carousel.
-  const heroSlides = [
-    { name: 'Sunday Roast Chicken', image: appImage('images/food/photo-1544025162-d76694265947.jpg'), note: 'A generous Sunday table, golden and full of flavour' },
-    { name: 'A Table Full of Good Things', image: appImage('images/food/photo-1547592180-85f173990554.jpg'), note: 'Fresh colour, beautiful ingredients and proper food' },
-    { name: 'Pasta Night', image: appImage('images/food/photo-1551183053-bf91a1d81141.jpg'), note: 'Comforting pasta, rich sauce and a little indulgence' },
-    { name: 'Something Delicious', image: appImage('images/food/photo-1603894584373-5ac82b2ae398.jpg'), note: 'Big flavours and inspiration from all sorts of kitchens' },
-    { name: 'Fresh From the Market', image: appImage('images/food/photo-1512621776951-a57141f2eefd.jpg'), note: 'Bright, fresh ingredients and plenty of ways to use them' },
-    { name: 'A Proper Comforting Bowl', image: appImage('images/food/photo-1512058564366-18510be2db19.jpg'), note: 'Simple ingredients made into something satisfying' },
-    { name: 'A Little Taste of Jamaica', image: appImage('images/food/photo-1516684732162-798a0062be99.jpg'), note: 'Colourful food, warming flavours and generous portions' },
-    { name: 'Something for the Weekend', image: appImage('images/food/photo-1590412200988-a436970781fa.jpg'), note: 'A little inspiration for your next kitchen adventure' },
-  ];
-  const [heroIndex, setHeroIndex] = useState(0);
-  const [heroPaused, setHeroPaused] = useState(false);
   const [musicOpen, setMusicOpen] = useState(false);
   const [musicReady, setMusicReady] = useState(false);
   const [musicPlaylist, setMusicPlaylist] = useState('cooking');
@@ -1110,28 +1096,6 @@ function App() {
   });
   const handsFreeRef = useRef(false);
   const askLockRef = useRef(false);
-  useEffect(() => {
-    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    if (reduceMotion || heroPaused) return;
-    let timer: number | undefined;
-    const startRotation = () => {
-      if (timer !== undefined) window.clearInterval(timer);
-      if (!document.hidden) {
-        timer = window.setInterval(() => setHeroIndex(current => (current + 1) % heroSlides.length), 6500);
-      }
-    };
-    const handleVisibility = () => startRotation();
-    startRotation();
-    document.addEventListener('visibilitychange', handleVisibility);
-    return () => {
-      if (timer !== undefined) window.clearInterval(timer);
-      document.removeEventListener('visibilitychange', handleVisibility);
-    };
-  }, [heroPaused]);
-  useEffect(() => {
-    const nextSlide = new Image();
-    nextSlide.src = heroSlides[(heroIndex + 1) % heroSlides.length].image;
-  }, [heroIndex]);
   const recognitionRef = useRef<any>(null);
   const audioContextRef = useRef<AudioContext | null>(null);
   const audioSourceRef = useRef<AudioBufferSourceNode | null>(null);
