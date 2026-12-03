@@ -19,7 +19,7 @@ test('KittenTTS is configured as local private speech with the compact int8 mode
   assert.ok(app.includes('analytics: false'));
   assert.ok(app.includes('ortNumThreads: 2'));
   assert.ok(app.includes('engine.speak(text'));
-  assert.ok(app.includes('createBrowserAudioPlayer'));
+  assert.ok(app.includes('createKittenAudioPlayer'));
 });
 
 test('voice library exposes all eight built-in Kitten voices', () => {
@@ -43,4 +43,14 @@ test('non-English speech keeps the existing multilingual device-voice fallback',
 test('local Kitten playback can be stopped and the engine is disposed on exit', () => {
   assert.ok(app.includes('kittenTtsRef.current?.stopSpeaking()'));
   assert.ok(app.includes('kittenTtsRef.current?.dispose()'));
+});
+
+test('Android KittenTTS preview unlocks Web Audio during the tap and reports playback failures', () => {
+  assert.ok(app.includes('function createKittenAudioPlayer()'));
+  assert.ok(app.includes('audio.resume()'));
+  assert.ok(app.includes('buffer.copyToChannel(samples, 0)'));
+  assert.ok(app.includes('async function previewKittenVoice()'));
+  assert.ok(app.includes('kittenPlayer.unlock();'));
+  assert.ok(app.includes("setKittenStatus('Preview failed: ' + detail)"));
+  assert.ok(app.includes("if (voice && speechEngine === 'kitten') kittenPlayer.unlock();"));
 });
