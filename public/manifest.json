@@ -1,11 +1,11 @@
 {
   "name": "Little Red’s Big Cookbook And AI Helper",
   "short_name": "Red’s Cookbook",
-  "description": "Little Red’s Big Cookbook with a built-in AI companion by LittleRedBigSmile. Find dishes from ingredients you already have.",
+  "description": "Ingredient-led recipes and a built-in AI companion by LittleRedBigSmile.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#171211",
+  "background_color": "#08090b",
   "theme_color": "#9f3028",
   "orientation": "any",
   "icons": [
@@ -13,12 +13,6 @@
       "src": "./images/cookbook-cover-original.png",
       "sizes": "any",
       "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./images/cookbook-app-icon.jpg",
-      "sizes": "any",
-      "type": "image/jpeg",
       "purpose": "any"
     }
   ]
