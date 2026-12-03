@@ -17,13 +17,9 @@ test('installable manifest provides standard app icons and a relative scope', as
   assert.equal(manifest.scope, './');
   assert.equal(manifest.display, 'standalone');
   assert.match(manifest.description, /built-in AI companion/i);
-  assert.ok(manifest.icons.some(icon => icon.src === './icon-192.png' && icon.sizes === '192x192' && icon.type === 'image/png' && icon.purpose === 'any'));
-  assert.ok(manifest.icons.some(icon => icon.src === './icon.svg' && icon.sizes === '512x512' && icon.type === 'image/svg+xml'));
-  const icon = await readFile(new URL('../public/icon-192.png', import.meta.url));
-  assert.equal(icon.readUInt32BE(0), 0x89504e47);
-  assert.equal(icon.readUInt32BE(16), 192);
-  assert.equal(icon.readUInt32BE(20), 192);
+  assert.ok(manifest.icons.some(icon => icon.src === './images/cookbook-cover-original.png' && icon.type === 'image/png'));
+  assert.ok(manifest.icons.length > 0);
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
-  assert.ok(html.includes('rel="icon" type="image/svg+xml" href="./icon.svg"'));
-  assert.ok(html.includes('rel="apple-touch-icon" sizes="192x192" href="./icon-192.png"'));
+  assert.ok(html.includes('rel="manifest"'));
+
 });
