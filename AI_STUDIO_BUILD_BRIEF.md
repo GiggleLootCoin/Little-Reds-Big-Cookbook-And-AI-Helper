@@ -23,15 +23,16 @@ This is a **free pilot** for the creator, channel members, and a small circle of
 ## Product experience
 
 1. Ingredient-first discovery: visitors enter what they have and see dishes they can make. This is not a rigid day-by-day meal plan.
-2. A varied, international recipe collection with matching food photography, metric quantities, adjustable servings, prep/cook times, chef notes and clear numbered methods.
-3. Red’s general AI companion for cooking, calculations, everyday questions, learning, creativity and problem-solving.
-4. Language selection that informs AI replies and available spoken output.
-5. Downloadable Piper voice packs, phone voice fallback, browser speech input and hands-free turn-taking where supported. Be honest about browser/device limitations; do not compare the feature to another AI brand.
-6. Live web research with actual retrieved results and clickable source URLs.
-7. Photo understanding and AI image creation through available community services; report failures and provider limits honestly.
-8. Local favourites, personal Recipe Box, saved chat history, gallery and backups. Clearly explain that local data does not automatically sync across devices.
-9. Responsive Android-first layout, accessibility, and installable PWA behaviour on supported browsers.
-10. Creator, support, feedback, About and privacy information using the exact creator name LittleRedBigSmile.
+2. Personal ingredient preferences: allow people to show recipes containing ingredients they like and hide recipes containing ingredients they want to avoid; save and clear those choices locally. Clearly state that preference filters do not replace allergy checks.
+3. A varied, international recipe collection with matching food photography, metric quantities, adjustable servings, prep/cook times, chef notes and clear numbered methods.
+4. Red’s general AI companion for cooking, calculations, everyday questions, learning, creativity and problem-solving.
+5. Language selection that informs AI replies and available spoken output.
+6. Downloadable Piper voice packs, phone voice fallback, browser speech input and hands-free turn-taking where supported. Be honest about browser/device limitations; do not compare the feature to another AI brand.
+7. Live web research with actual retrieved results and clickable source URLs.
+8. Photo understanding and AI image creation through available community services; report failures and provider limits honestly.
+9. Local favourites, personal Recipe Box, saved chat history, gallery and backups. Clearly explain that local data does not automatically sync across devices.
+10. Responsive Android-first layout, accessibility, and installable PWA behaviour on supported browsers.
+11. Creator, support, feedback, About and privacy information using the exact creator name LittleRedBigSmile.
 
 ## AI architecture and current availability
 
