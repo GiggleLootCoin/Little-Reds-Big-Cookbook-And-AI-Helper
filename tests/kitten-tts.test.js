@@ -47,7 +47,7 @@ test('Piper model downloads show progress and keep phone voice as explicit opt-i
 test('hands-free mode always speaks replies and only resumes listening after playback', () => {
   assert.ok(app.includes('if (!voice && !handsFreeRef.current && !preview) return;'));
   assert.ok(app.includes('if (handsFreeRef.current && !preview) window.setTimeout(() => mic(), 500)'));
-  assert.ok(app.includes('Your selected Piper neural voice could not play:'));
+  assert.ok(app.includes('Piper could not play ('));
   assert.ok(app.includes('context.decodeAudioData(await wav.arrayBuffer())'));
   assert.ok(app.includes('Speaking this reply with the phone voice as a temporary fallback.'));
   assert.ok(app.includes('The speech playback completion handler restarts the microphone after the reply is spoken.'));
