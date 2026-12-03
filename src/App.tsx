@@ -1854,7 +1854,7 @@ function App() {
           <section className="creator-music" aria-labelledby="creator-music-title">
             <div className="creator-music-copy">
               <small>05 / FROM THE CREATOR</small>
-              <p className="creator-eyebrow">SUPPORT THE DEV</p>
+              <p className="creator-eyebrow">SUPPORT MY CREATIVE WORK</p>
               <h2 id="creator-music-title">A little support helps me keep creating.</h2>
               <p>If you’re enjoying the cookbook, you can support my creative work here. Have a look at LittleRedBigSmile on YouTube for my music, videos and other projects. Every view, listen, like, comment, share and subscription means a lot. Thank you.</p>
               <div className="creator-support-links">
@@ -2093,7 +2093,7 @@ function App() {
           <small>THE CUPBOARD RESCUE</small>
           <h1>What have you got?</h1>
           <p>
-            Tell us what ingredients you have, separated by commas, and find dishes you can make with them.
+            Tell me what ingredients you have, separated by commas, and I’ll help you find dishes you can make with them.
           </p>
           <div className="finder">
             <textarea
