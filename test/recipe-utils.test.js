@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { scaledIngredient, findIngredientMatches } from '../src/recipe-utils.js';
+import { scaledIngredient, findIngredientMatches, filterRecipesByIngredientPreferences } from '../src/recipe-utils.js';
 
 test('scales whole-number ingredients up and down', () => {
   assert.equal(scaledIngredient('500 g flour', 4, 8), '1000 g flour');
@@ -54,7 +54,6 @@ test('ingredient finder returns no results for an empty ingredient list', () => 
 });
 
 
-import { filterRecipesByIngredientPreferences } from '../src/recipe-utils.js';
 
 const preferenceRecipes = [
   { id: 'chickpea', name: 'Chickpea Curry', tags: [], ingredients: ['1 tin chickpeas', 'tomatoes'] },
