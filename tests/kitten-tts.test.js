@@ -27,7 +27,15 @@ test('Piper is the default local neural speech engine with multiple downloadable
 test('Piper model downloads show progress and preserve a phone fallback', () => {
   assert.ok(app.includes('Downloading voice · '));
   assert.ok(app.includes('voiceDownloadBusy'));
-  assert.ok(app.includes('<option value="device">Phone voice · fallback</option>'));
+  assert.ok(app.includes('<option value="device">Automatic phone voice</option>'));
+  assert.ok(app.includes("synth.getVoices()"));
+  assert.ok(app.includes("synth.addEventListener('voiceschanged', updateVoices)"));
+  assert.ok(app.includes("value={'device:' + item.name}"));
+  assert.ok(app.includes("en_GB-northern_english_male-medium"));
+  assert.ok(app.includes("en_US-kristin-medium"));
+  assert.ok(app.includes("es_MX-claude-high"));
+  assert.ok(app.includes("fr_FR-siwis-medium"));
+  assert.ok(app.includes("de_DE-thorsten-high"));
   assert.ok(app.includes('Piper voice unavailable:'));
   assert.ok(app.includes('remoteSpeechAudioRef.current?.pause()'));
   assert.ok(app.includes('utterance.onerror'));
