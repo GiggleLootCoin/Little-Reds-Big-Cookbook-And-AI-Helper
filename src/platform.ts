@@ -216,7 +216,7 @@ function requiresLiveWebSearch(messages: Array<{ role: string; content: string }
 
 async function askHostedAI(messages: Array<{ role: string; content: string }>, language: string) {
   const controller = new AbortController();
-  const timer = window.setTimeout(() => controller.abort(), 65000);
+  const timer = window.setTimeout(() => controller.abort(), 78000);
   const failures: string[] = [];
   const needsLiveSearch = requiresLiveWebSearch(messages);
   try {
@@ -240,11 +240,11 @@ async function askHostedAI(messages: Array<{ role: string; content: string }>, l
     )]);
     providers.push(
       ['Kilo free model router', async () => ({
-        answer: await withProviderTimeout(signal => askKiloAI(workingMessages, signal), controller.signal, 20000),
+        answer: await withProviderTimeout(signal => askKiloAI(workingMessages, signal), controller.signal, 15000),
         sources: [],
       })],
       ['Vexa AI', async () => ({
-        answer: await withProviderTimeout(signal => askVexaAI(workingMessages, signal), controller.signal, 20000),
+        answer: await withProviderTimeout(signal => askVexaAI(workingMessages, signal), controller.signal, 15000),
         sources: [],
       })],
     );
