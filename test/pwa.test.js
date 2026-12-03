@@ -4,9 +4,9 @@ import { readFile } from 'node:fs/promises';
 
 test('PWA cache updates do not clear caches belonging to other apps on the same origin', async () => {
   const worker = await readFile(new URL('../public/service-worker.js', import.meta.url), 'utf8');
-  assert.match(worker, /const CACHE = 'little-red-cookbook-v\\d+'/);
-  assert.match(worker, /key\\.startsWith\\(CACHE_PREFIX\\) && key !== CACHE/);
-  assert.doesNotMatch(worker, /filter\\(key => key !== CACHE\\)/);
+  assert.match(worker, /const CACHE = 'little-red-cookbook-v\d+'/);
+  assert.match(worker, /key\.startsWith\(CACHE_PREFIX\) && key !== CACHE/);
+  assert.doesNotMatch(worker, /filter\(key => key !== CACHE\)/);
 });
 
 test('installable manifest uses the original cookbook cover and a relative scope', async () => {
@@ -28,7 +28,7 @@ test('installable manifest uses the original cookbook cover and a relative scope
   assert.equal(cover.readUInt32BE(16), 1254);
   assert.equal(cover.readUInt32BE(20), 1254);
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
-  assert.match(html, /rel="icon" type="image\\/png" href="\\.\\/images\\/cookbook-cover-original\\.png"/);
-  assert.match(html, /rel="apple-touch-icon" href="\\.\\/images\\/cookbook-cover-original\\.png"/);
-  assert.doesNotMatch(html, /cookbook-app-icon\\.jpg/);
+  assert.match(html, /rel="icon" type="image\/png" href="\.\/images\/cookbook-cover-original\.png"/);
+  assert.match(html, /rel="apple-touch-icon" href="\.\/images\/cookbook-cover-original\.png"/);
+  assert.doesNotMatch(html, /cookbook-app-icon\.jpg/);
 });
