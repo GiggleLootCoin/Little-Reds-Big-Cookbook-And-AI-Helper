@@ -43,25 +43,25 @@ await mkdir(outputDirectory, { recursive: true });
 const failures = [];
 let completed = 0;
 async function downloadPhoto(id) {
-  const destination = join(outputDirectory, `${id}.jpg`);
+  const destination = join(outputDirectory, `${id}.webp`);
   try {
     const existing = await stat(destination);
-    if (existing.size >= 35000) { completed += 1; console.log(`Using bundled ${id} (${(existing.size / 1024).toFixed(0)} KB)`); return; }
+    if (existing.size >= 30000) { completed += 1; console.log(`Using bundled ${id} (${(existing.size / 1024).toFixed(0)} KB)`); return; }
   } catch { /* Download only when the local image is absent. */ }
-  const url = `https://images.unsplash.com/${id}?fit=crop&w=3840&q=95&fm=jpg`;
+  const url = `https://images.unsplash.com/${id}?fit=crop&w=1920&q=85&fm=webp`;
   let lastError;
   for (let attempt = 1; attempt <= 3; attempt += 1) {
     try {
       const response = await fetch(url, { signal: AbortSignal.timeout(25000) });
       const contentType = response.headers.get('content-type') || '';
-      if (!response.ok || !contentType.toLowerCase().startsWith('image/')) {
+      if (!response.ok || !contentType.toLowerCase().startsWith('image/webp')) {
         throw new Error(`HTTP ${response.status}; content-type ${contentType || 'missing'}`);
       }
       const bytes = Buffer.from(await response.arrayBuffer());
-      if (bytes.length < 35000) throw new Error(`Image response too small to be a full-quality food photograph (${bytes.length} bytes)`);
+      if (bytes.length < 30000) throw new Error(`Image response too small to be a high-quality WebP food photograph (${bytes.length} bytes)`);
       await writeFile(destination, bytes);
       completed += 1;
-      console.log(`Downloaded ${id} at up to 3840px / quality 95 (${(bytes.length / 1024).toFixed(0)} KB)`);
+      console.log(`Downloaded ${id} at up to 1920px WebP / quality 85 (${(bytes.length / 1024).toFixed(0)} KB)`);
       return;
     } catch (error) {
       lastError = error;
