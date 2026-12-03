@@ -6,10 +6,11 @@ const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
 const packageJson = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
 const deploy = await readFile(new URL('../.github/workflows/github-pages.yml', import.meta.url), 'utf8');
 
-test('Piper is the default local neural speech engine with multiple downloadable voices', () => {
+test('Phone speech is the instant default and Piper remains available as an optional downloadable voice engine', () => {
   assert.equal(packageJson.dependencies['@realtimex/piper-tts-web'], '^1.1.1');
   assert.ok(app.includes("import('@realtimex/piper-tts-web')"));
-  assert.ok(app.includes("? saved : 'en_GB-cori-high'") || app.includes("return 'en_GB-cori-high'"));
+  assert.ok(app.includes("saved?.startsWith('device:') ? saved : 'device'"));
+  assert.ok(app.includes("!downloadedVoices.includes(selectedVoice)"));
   for (const voice of ['en_GB-alba-medium','en_GB-cori-medium','en_GB-jenny_dioco-medium','en_GB-alan-medium','en_US-amy-medium','en_US-hfc_female-medium','en_US-joe-medium','en_GB-cori-high','en_US-lessac-high','en_US-ljspeech-high','en_US-ryan-high']) {
     assert.ok(app.includes(voice), 'Missing voice option: ' + voice);
   }
@@ -24,7 +25,7 @@ test('Piper is the default local neural speech engine with multiple downloadable
   assert.doesNotMatch(deploy, /emscripten-core|setup:tts|KittenTTS/);
 });
 
-test('Piper model downloads show progress and keep phone voice as explicit opt-in', () => {
+test('Piper model downloads are user-selected while the phone voice remains available by default', () => {
   assert.ok(app.includes('Downloading voice · '));
   assert.ok(app.includes('voiceDownloadBusy'));
   assert.ok(app.includes('<option value="device">Automatic phone voice</option>'));
