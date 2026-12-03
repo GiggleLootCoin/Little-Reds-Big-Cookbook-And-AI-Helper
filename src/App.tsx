@@ -1635,11 +1635,11 @@ function App() {
     <div className="app">
       <div className="ambient-lights" aria-hidden="true"><i/><i/><i/><i/></div>
       <header>
-        <div className="brand-mark" aria-hidden="true"><span>LR</span></div>
-        <div className="brand">
-          <b>LITTLE RED’S</b>
-          <span>BIG COOKBOOK</span>
-          <small>WITH BUILT IN AI HELPER</small>
+        <div className="brand-mark" role="img" aria-label="Little Red’s Big Cookbook monogram logo"><span>LR</span></div>
+        <div className="brand" aria-label="Little Red’s Big Cookbook and AI Helper">
+          <b>Little Red’s</b>
+          <span>Big Cookbook</span>
+          <small>AND AI HELPER</small>
         </div>
         <nav>
           {nav.map(n => (
