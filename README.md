@@ -33,7 +33,7 @@ No conversational AI model is downloaded to the phone. Piper is a separate speec
 
 ## Privacy and data
 
-- Favourites, personal recipes, chat history, saved memories and gallery copies are stored in the browser on the current device. They do not automatically synchronise between devices.
+- Favourites, personal recipes, liked/avoided ingredient preferences, chat history, saved memories and gallery copies are stored in the browser on the current device. They do not automatically synchronise between devices.
 - Back up personal recipes before clearing browser data or changing devices.
 - When hosted AI is used, up to the latest 24 chat messages may be sent to the active AI provider for context.
 - Live search sends the search query to public search services.
