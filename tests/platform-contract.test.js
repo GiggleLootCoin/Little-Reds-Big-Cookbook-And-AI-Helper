@@ -9,6 +9,7 @@ test('browser client calls the existing private Supabase AI function', () => {
   assert.ok(platform.includes("'/functions/v1/cookbook-ai'"));
   assert.ok(platform.includes("route: '/api/ask'"));
   assert.ok(platform.includes("route: '/api/ask-image'"));
+  assert.ok(platform.includes("route: '/api/generate-image'"));
   assert.ok(platform.includes('payload: { messages, webSearch, language: languageLabel(language) }'));
   assert.ok(platform.includes("['Supabase Gemini', async () =>"));
   assert.ok(platform.indexOf("['Supabase Gemini'") < platform.indexOf("['Kilo free model router'"));
@@ -28,7 +29,7 @@ test('image-generation capability questions are answered instead of triggering a
   assert.equal(matcher.test('Does this app generate images?'), true);
   assert.equal(matcher.test('Generate an image of a red rose'), false);
   assert.ok(app.includes('if (isImageGenerationCapabilityQuestion(text))'));
-  assert.ok(app.includes('Yes. I can generate original images from a written prompt.'));
+  assert.ok(app.includes('Yes. I can create original images from your description and save successful creations to My Gallery.'));
 });
 
 test('photo MIME validation accepts only supported image formats', () => {
@@ -169,9 +170,10 @@ test('personal Recipe Box stores user-created recipes locally and supports backu
 
 test('privacy wording does not falsely promise developer-inaccessible cloud storage', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
-  assert.ok(app.includes('this release does not provide end-to-end encryption'));
-  assert.ok(app.includes('online AI providers process the content you deliberately submit'));
-  assert.ok(app.includes('there is no cross-device account sync in this release'));
+  assert.ok(app.includes('Your favourites, recipes, ingredient preferences, chats, saved memories and gallery images stay on this device.'));
+  assert.ok(app.includes('When you use AI, live search, photo analysis or image creation'));
+  assert.ok(app.includes('Do not submit passwords, payment details, confidential material or private photographs.'));
+  assert.ok(app.includes('They won’t automatically appear on another phone.'));
 });
 
 test('new page and card animations respect reduced-motion preferences', async () => {
