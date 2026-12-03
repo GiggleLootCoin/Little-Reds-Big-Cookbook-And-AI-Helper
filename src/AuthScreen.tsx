@@ -60,7 +60,7 @@ export default function AuthScreen({ user, onContinue }: Props) {
           {mode==='signup' && <label style={fieldLabel}>Name<input value={displayName} onChange={e=>setDisplayName(e.target.value)} autoComplete="name" required style={field}/></label>}
           <label style={fieldLabel}>Email address<input type="email" value={email} onChange={e=>setEmail(e.target.value)} autoComplete="email" required style={field}/></label>
           <label style={fieldLabel}>Password<input type="password" value={password} onChange={e=>setPassword(e.target.value)} autoComplete={mode==='signup'?'new-password':'current-password'} minLength={8} required style={field}/></label>
-          <button type="submit" disabled={busy} style={{...primary,opacity:busy?.65:1}}>{busy?'PLEASE WAIT…':mode==='signup'?'CREATE MY ACCOUNT':'SIGN IN SECURELY'}</button>
+          <button type="submit" disabled={busy} style={{...primary,opacity:busy ? 0.65 : 1}}>{busy?'PLEASE WAIT…':mode==='signup'?'CREATE MY ACCOUNT':'SIGN IN SECURELY'}</button>
         </form>
       </>}
       {message && <p role="status" style={{color:'#a8e2b5',lineHeight:1.5}}>{message}</p>}
