@@ -1103,7 +1103,7 @@ function App() {
     [language, setLanguage] = useState('en-GB'),
     [availableVoices, setAvailableVoices] = useState<SpeechSynthesisVoice[]>([]),
     [speechStatus, setSpeechStatus] = useState('Ready. Choose a voice to begin.'),
-    [selectedVoice, setSelectedVoice] = useState(() => { try { const saved = localStorage.getItem('little-red-cookbook-voice-v1'); return saved && saved !== 'online-google' && saved !== 'en_GB-alba-medium' ? saved : 'en_GB-cori-high'; } catch { return 'en_GB-cori-high'; } }),
+    [selectedVoice, setSelectedVoice] = useState(() => { try { const saved = localStorage.getItem('little-red-cookbook-voice-v1'); return saved?.startsWith('device:') ? saved : 'device'; } catch { return 'device'; } }),
     [downloadedVoices, setDownloadedVoices] = useState<string[]>([]),
     [voiceDownloadStatus, setVoiceDownloadStatus] = useState('Voice packs download only when you choose them.'),
     [voiceDownloadBusy, setVoiceDownloadBusy] = useState(false),
@@ -1276,7 +1276,7 @@ function App() {
   async function speakReply(text: string, locale = language, preview = false) {
     // Hands-free conversations must speak replies even when the separate voice toggle is off.
     if (!voice && !handsFreeRef.current && !preview) return;
-    const usePhoneVoice = selectedVoice === 'device' || selectedVoice.startsWith('device:');
+    const usePhoneVoice = selectedVoice === 'device' || selectedVoice.startsWith('device:') || !downloadedVoices.includes(selectedVoice);
     if (!usePhoneVoice) {
       const chunks: string[] = []; let remaining = text.trim();
       while (remaining.length > 700) { let cut = remaining.lastIndexOf(' ', 700); if (cut < 300) cut = 700; chunks.push(remaining.slice(0, cut)); remaining = remaining.slice(cut).trim(); }
@@ -1353,7 +1353,7 @@ function App() {
     const languagePrefix = locale.toLowerCase().split('-')[0];
     const requestedDeviceName = selectedVoice.startsWith('device:') ? selectedVoice.slice(7) : '';
     const chosen = requestedDeviceName ? availableVoices.find(item => item.name === requestedDeviceName) : null;
-    const matchingVoice = chosen || availableVoices.find(item => item.lang.toLowerCase().startsWith(languagePrefix)) || availableVoices[0] || null;
+    const matchingVoice = chosen || availableVoices.find(item => item.lang.toLowerCase().startsWith(languagePrefix)) || availableVoices.find(item => item.lang.toLowerCase().startsWith('en')) || availableVoices[0] || null;
     if (matchingVoice) utterance.voice = matchingVoice;
     utterance.onstart = () => { setVoiceSpeaking(true); setSpeechStatus('Speaking with ' + (matchingVoice?.name || 'your phone voice') + '.'); };
     utterance.onend = () => { setVoiceSpeaking(false); if (handsFreeRef.current && !preview) window.setTimeout(() => mic(), 500); };
