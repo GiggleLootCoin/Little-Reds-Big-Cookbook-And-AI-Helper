@@ -1,4 +1,3 @@
-import { answerOffline } from './offline-assistant.js';
 import { supabase } from './supabase';
 
 const KITCHEN_SYSTEM = `You are Red: the user's thoughtful, capable, general-purpose AI companion inside Little Red’s Big Cookbook. You are not a recipe-only bot. Your role is to help people think clearly, learn, create, solve problems, make good decisions and get practical things done.
@@ -295,6 +294,33 @@ function blobToDataUrl(blob: Blob): Promise<string> {
   });
 }
 
+async function generateSupabaseImage(prompt: string, signal: AbortSignal) {
+  const response = await fetch(SUPABASE_URL + '/functions/v1/cookbook-ai', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...(await authHeaders()) },
+    body: JSON.stringify({ route: '/api/generate-image', payload: { prompt } }),
+    signal,
+  });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(result?.error || 'Image creation is temporarily unavailable.');
+  if (typeof result?.image === 'string' && result.image) {
+    return { image: result.image, mimeType: result.mimeType || 'image/png', mode: 'pollinations-image' };
+  }
+  if (typeof result?.imageUrl === 'string' && /^https:\/\//i.test(result.imageUrl)) {
+    try {
+      const imageResponse = await fetch(result.imageUrl, { signal, cache: 'no-store' });
+      if (imageResponse.ok) {
+        const blob = await imageResponse.blob();
+        if (blob.type.startsWith('image/')) {
+          return { imageUrl: await blobToDataUrl(blob), mimeType: blob.type, mode: 'pollinations-image' };
+        }
+      }
+    } catch { /* The original image URL can still be displayed directly. */ }
+    return { imageUrl: result.imageUrl, mimeType: result.mimeType || 'image/jpeg', mode: 'pollinations-image' };
+  }
+  throw new Error('The image service returned no usable image.');
+}
+
 export const api = {
   async post(path: string, payload: any): Promise<{ data: any }> {
     if (path === '/api/ask') {
@@ -316,9 +342,9 @@ export const api = {
         return { data: { answer: result.answer, mode: result.mode, sources: result.sources } };
       } catch (error: any) {
         const reason = String(error?.message || 'The online AI services could not be reached.').slice(0, 260);
-        if (requiresLiveWebSearch(workingMessages)) return { data: { answer: 'I could not complete a verifiable live web search just now, so I will not present old or unverified information as current. Please try the search again in a moment.\n\n' + reason, mode: 'search-unavailable', sources: [] } };
-        const offlineAnswer = answerOffline(workingMessages);
-        return { data: { answer: offlineAnswer + '\n\n— Offline helper — The online assistant is temporarily unreachable, so this is a basic on-device fallback rather than a live web-researched answer. ' + reason, mode: 'offline-helper', sources: [] } };
+        if (requiresLiveWebSearch(workingMessages)) return { data: { answer: 'I couldn’t complete that search just now. Please try again in a moment.', mode: 'search-unavailable', sources: [] } };
+        console.error('Red AI providers unavailable:', reason);
+        return { data: { answer: 'I’m having trouble connecting right now. Please try again in a moment.', mode: 'unavailable', sources: [] } };
       }
     }
     if (path === '/api/ask-image') {
@@ -346,7 +372,15 @@ export const api = {
       const failures: string[] = [];
       try {
         try {
-          const generated = await fetch('https://vexa-ai.pages.dev/image', {
+          const generatedImage = await generateSupabaseImage(prompt, controller.signal);
+          if (generatedImage.imageUrl || generatedImage.image) return { data: generatedImage };
+        } catch (error: any) {
+          if (controller.signal.aborted) throw error;
+          failures.push(error?.message || 'The cookbook image service was unavailable.');
+        }
+
+        try {
+          const generated = await fetch('https://vexa-ai.pages.dev/image',
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ prompt, model: 'flux' }),
