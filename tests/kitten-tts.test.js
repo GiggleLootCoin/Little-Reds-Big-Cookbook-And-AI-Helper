@@ -41,6 +41,10 @@ test('Piper model downloads show progress and preserve a phone fallback', () => 
   assert.ok(app.includes('utterance.onerror'));
 });
 
-test('hands-free mode resumes listening after local spoken replies', () => {
+test('hands-free mode always speaks replies and only resumes listening after playback', () => {
+  assert.ok(app.includes('if (!voice && !handsFreeRef.current && !preview) return;'));
   assert.ok(app.includes('if (handsFreeRef.current && !preview) window.setTimeout(() => mic(), 500)'));
+  assert.ok(app.includes('Switching to your phone voice:'));
+  assert.ok(app.includes('The speech playback completion handler restarts the microphone after the reply is spoken.'));
+  assert.doesNotMatch(app, /if \(handsFreeRef\.current && \(!voice \|\| !\('speechSynthesis' in window\)/);
 });
