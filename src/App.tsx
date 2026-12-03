@@ -989,7 +989,7 @@ function App() {
     [language, setLanguage] = useState('en-GB'),
     [availableVoices, setAvailableVoices] = useState<SpeechSynthesisVoice[]>([]),
     [speechStatus, setSpeechStatus] = useState('Ready. Download a Piper voice to begin.'),
-    [selectedVoice, setSelectedVoice] = useState(() => { try { const saved = localStorage.getItem('little-red-cookbook-voice-v1'); return saved && saved !== 'online-google' ? saved : 'en_GB-alba-medium'; } catch { return 'en_GB-alba-medium'; } }),
+    [selectedVoice, setSelectedVoice] = useState(() => { try { const saved = localStorage.getItem('little-red-cookbook-voice-v1'); return saved && saved !== 'online-google' && saved !== 'en_GB-alba-medium' ? saved : 'en_GB-cori-high'; } catch { return 'en_GB-cori-high'; } }),
     [downloadedVoices, setDownloadedVoices] = useState<string[]>([]),
     [voiceDownloadStatus, setVoiceDownloadStatus] = useState('Voice packs download only when you choose them.'),
     [voiceDownloadBusy, setVoiceDownloadBusy] = useState(false),
@@ -1097,6 +1097,7 @@ function App() {
   }, []);
   const piperVoiceOptions = [
     { id: 'en_GB-cori-high', label: 'Cori · British female · HIGH QUALITY', size: 'about 114 MB' },
+    { id: 'en_US-lessac-high', label: 'Lessac · American female · HIGH QUALITY', size: 'about 114 MB' },
     { id: 'en_US-ljspeech-high', label: 'LJ Speech · American female · HIGH QUALITY', size: 'about 114 MB' },
     { id: 'en_US-ryan-high', label: 'Ryan · American male · HIGH QUALITY', size: 'about 114 MB' },
     { id: 'en_GB-alba-medium', label: 'Alba · British female', size: 'about 63 MB' },
