@@ -26,30 +26,17 @@ import {
   Check,
 } from 'lucide-react';
 
-const FOOD_FALLBACK = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><defs><linearGradient id="b" x2="1" y2="1"><stop stop-color="#342027"/><stop offset="1" stop-color="#120d10"/></linearGradient><radialGradient id="p"><stop stop-color="#fff3d9"/><stop offset=".78" stop-color="#e8d5b8"/><stop offset="1" stop-color="#a77b5a"/></radialGradient><linearGradient id="s" x2="0" y2="1"><stop stop-color="#e7a34f"/><stop offset="1" stop-color="#a94327"/></linearGradient></defs><rect width="1200" height="800" fill="url(#b)"/><circle cx="600" cy="410" r="310" fill="#24171a" stroke="#73534a" stroke-width="18"/><circle cx="600" cy="395" r="270" fill="url(#p)"/><ellipse cx="600" cy="390" rx="220" ry="190" fill="url(#s)"/><path d="M440 390q80-150 170-30t150 5q-25 145-155 160T440 390" fill="#e8b45f"/><g fill="#5e793f"><ellipse cx="530" cy="310" rx="28" ry="13" transform="rotate(-35 530 310)"/><ellipse cx="690" cy="455" rx="34" ry="14" transform="rotate(28 690 455)"/><ellipse cx="600" cy="500" rx="27" ry="12" transform="rotate(-15 600 500)"/></g><g fill="#f3d7a3"><circle cx="480" cy="410" r="12"/><circle cx="720" cy="350" r="11"/><circle cx="620" cy="290" r="10"/></g><text x="600" y="735" fill="#f5e8d6" font-family="Georgia,serif" font-size="30" text-anchor="middle" letter-spacing="8">LITTLE RED’S KITCHEN</text></svg>');
+
 
 const appImage = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
 
 
 function showFoodFallback(event: React.SyntheticEvent<HTMLImageElement>) {
+  // Never replace a missing dish photograph with an unrelated stock image or illustration.
   const image = event.currentTarget;
-  const stage = Number(image.dataset.fallbackStage || '0');
-  image.addEventListener('load', () => { delete image.dataset.fallbackStage; }, { once: true });
-  if (stage === 0) {
-    image.dataset.fallbackStage = '1';
-    const label = `${image.alt || ''} ${image.getAttribute('data-food-kind') || ''}`.toLowerCase();
-    const localImage =
-      /prawn|fish|seafood|shrimp/.test(label) ? 'images/food/photo-1579208030886-b937da0925dc.jpg' :
-      /pasta|lasagne|macaroni|spaghetti|noodle|cheese/.test(label) ? 'images/food/photo-1551183053-bf91a1d81141.jpg' :
-      /soup|dal|curry|lentil|chickpea|rice|shakshuka|tagine|ratatouille|vegetable|ingredient|tomato/.test(label) ? 'images/food/photo-1590412200988-a436970781fa.jpg' :
-      'images/food/photo-1544025162-d76694265947.jpg';
-    image.src = appImage(localImage);
-    return;
-  }
-  if (stage === 1) {
-    image.dataset.fallbackStage = '2';
-    image.src = FOOD_FALLBACK;
-  }
+  image.hidden = true;
+  image.setAttribute('aria-hidden', 'true');
+  image.closest('.photo, .feature-main, .side-recipe, .collection-image, .place-card, .opening-slide-frame')?.classList.add('image-unavailable');
 }
 const recipeData = [
   {
@@ -1800,26 +1787,9 @@ function App() {
         </main>
       ) : page === 'home' ? (
         <main className="editorial-home">
-          <section className="opening-slideshow" aria-label="Featured cookbook food photography">
-            <div className="opening-slide-frame" aria-live="polite">
-              <img key={heroIndex} src={heroSlides[heroIndex].image} alt={heroSlides[heroIndex].name} fetchPriority="high" decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/>
-              <div className="opening-slide-shade"/>
-              <div className="opening-slide-stars" aria-hidden="true"><i/><i/><i/><i/><i/><i/><i/><i/></div>
-              <div className="opening-slide-caption">
-                <small>WELCOME TO LITTLE RED’S BIG COOKBOOK</small>
-                <h2>{heroSlides[heroIndex].name}</h2>
-                <p>{heroSlides[heroIndex].note}</p>
-              </div>
-              <div className="opening-slide-controls" aria-label="Slideshow controls">
-                <button type="button" aria-label="Previous food photograph" onClick={() => setHeroIndex(current => (current - 1 + heroSlides.length) % heroSlides.length)}>‹</button>
-                <div className="opening-slide-dots">
-                  {heroSlides.map((slide, index) => (
-                    <button key={slide.name} type="button" aria-label={`Show photograph: ${slide.name}`} aria-pressed={heroIndex === index} className={heroIndex === index ? 'active' : ''} onClick={() => setHeroIndex(index)}/>
-                  ))}
-                </div>
-                <button type="button" aria-label={heroPaused ? 'Play slideshow' : 'Pause slideshow'} aria-pressed={heroPaused} onClick={() => setHeroPaused(paused => !paused)}>{heroPaused ? '▶' : 'Ⅱ'}</button>
-                <button type="button" aria-label="Next food photograph" onClick={() => setHeroIndex(current => (current + 1) % heroSlides.length)}>›</button>
-              </div>
+          <section className="opening-slideshow" aria-label="The original Little Red’s Big Cookbook cover">
+            <div className="opening-slide-frame cookbook-cover-feature">
+              <img src={appImage('images/cookbook-cover-original.png')} alt="The original Little Red’s Big Cookbook cover, created by LittleRedBigSmile" fetchPriority="high" decoding="async"/>
             </div>
           </section>
           <section className="signature-cover">
@@ -1834,13 +1804,13 @@ function App() {
                 <button className="signature-save-link" onClick={() => setPage('about')}>SAVE TO MY HOME SCREEN <span>↓</span></button>
               </div>
               <button className="home-book-preview" type="button" onClick={() => setPage('book')} aria-label="Open the full cookbook">
-                <img src={heroSlides[0].image} alt="Sunday roast chicken, featured on the cookbook cover" loading="lazy" decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/>
+                <img src={appImage('images/cookbook-cover-original.png')} alt="The original Little Red’s Big Cookbook cover by LittleRedBigSmile" loading="lazy" decoding="async"/>
                 <span><small>THE NEW EDITION</small><b>Take a look inside</b><i>OPEN THE BOOK ↗</i></span>
               </button>
               <div className="signature-byline"><span>MADE WITH CARE</span><b>LittleRedBigSmile</b></div>
             </div>
             <div className="signature-image signature-book-art">
-              <img src={heroSlides[0].image} alt="Sunday roast chicken, the featured photograph on Little Red’s Big Cookbook cover" fetchPriority="high" decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/>
+              <img src={appImage('images/cookbook-cover-original.png')} alt="The original Little Red’s Big Cookbook cover by LittleRedBigSmile" fetchPriority="high" decoding="async"/>
               
               
               
