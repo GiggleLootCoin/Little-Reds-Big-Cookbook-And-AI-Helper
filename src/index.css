@@ -1764,3 +1764,18 @@ html,body{background:#0b0a0c;color:#f7eee7}
 
 .voice-device-help{display:block;margin:8px 0 12px;color:#aa9b92;font-size:10px;line-height:1.6}
 .voice-device-help::selection{background:#9b443e;color:#fff}
+
+
+/* Subtle starlight over the homepage food photography */
+.opening-slide-stars{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+.opening-slide-stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff5d8;box-shadow:0 0 7px 2px rgba(255,224,174,.72),0 0 18px 4px rgba(255,164,125,.28);opacity:.28;animation:slideStarTwinkle 4.8s ease-in-out infinite}
+.opening-slide-stars i:nth-child(1){left:12%;top:19%;animation-delay:-.8s}
+.opening-slide-stars i:nth-child(2){left:27%;top:38%;width:2px;height:2px;animation-delay:-2.1s}
+.opening-slide-stars i:nth-child(3){left:43%;top:14%;animation-delay:-3.2s}
+.opening-slide-stars i:nth-child(4){left:59%;top:28%;width:2px;height:2px;animation-delay:-1.4s}
+.opening-slide-stars i:nth-child(5){left:73%;top:17%;animation-delay:-2.7s}
+.opening-slide-stars i:nth-child(6){left:86%;top:43%;width:2px;height:2px;animation-delay:-.4s}
+.opening-slide-stars i:nth-child(7){left:35%;top:72%;animation-delay:-3.8s}
+.opening-slide-stars i:nth-child(8){left:91%;top:76%;width:2px;height:2px;animation-delay:-1.9s}
+@keyframes slideStarTwinkle{0%,100%{opacity:.12;transform:scale(.7)}50%{opacity:.82;transform:scale(1.45)}}
+@media(prefers-reduced-motion:reduce){.opening-slide-stars i{animation:none;opacity:.35}}
