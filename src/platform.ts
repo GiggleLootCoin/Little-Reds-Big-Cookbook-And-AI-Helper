@@ -216,7 +216,7 @@ function requiresLiveWebSearch(messages: Array<{ role: string; content: string }
 
 async function askHostedAI(messages: Array<{ role: string; content: string }>, language: string) {
   const controller = new AbortController();
-  const timer = window.setTimeout(() => controller.abort(), 78000);
+  const timer = window.setTimeout(() => controller.abort(), 52000);
   const failures: string[] = [];
   const needsLiveSearch = requiresLiveWebSearch(messages);
   try {
@@ -225,7 +225,7 @@ async function askHostedAI(messages: Array<{ role: string; content: string }>, l
     if (needsLiveSearch) {
       const latestUserMessage = [...messages].reverse().find(message => message.role === 'user')?.content || '';
       const query = getLiveSearchQuery(latestUserMessage);
-      liveSources = await withProviderTimeout(signal => askSupabaseSearch(query, signal), controller.signal, 18000);
+      liveSources = await withProviderTimeout(signal => askSupabaseSearch(query, signal), controller.signal, 16000);
       const research = liveSources.map((source, index) => '[' + (index + 1) + '] ' + source.title + '\nURL: ' + source.url + '\nSnippet: ' + source.snippet).join('\n\n');
       workingMessages = [
         ...messages,
@@ -236,34 +236,37 @@ async function askHostedAI(messages: Array<{ role: string; content: string }>, l
     providers.push(['Supabase Gemini', async () => withProviderTimeout(
       signal => askSupabaseGemini(workingMessages, language, signal, false),
       controller.signal,
-      18000,
+      14000,
     )]);
     providers.push(
       ['Vexa AI', async () => ({
-        answer: await withProviderTimeout(signal => askVexaAI(workingMessages, signal), controller.signal, 15000),
+        answer: await withProviderTimeout(signal => askVexaAI(workingMessages, signal), controller.signal, 12000),
         sources: [],
       })],
       ['Kilo free model router', async () => ({
-        answer: await withProviderTimeout(signal => askKiloAI(workingMessages, signal), controller.signal, 15000),
+        answer: await withProviderTimeout(signal => askKiloAI(workingMessages, signal), controller.signal, 12000),
         sources: [],
       })],
     );
-    for (const [name, run] of providers) {
-      try {
-        const result = await run();
-        const finalSources = needsLiveSearch ? liveSources : result.sources;
-        const sourceText = finalSources.length
-          ? '\n\nSources\n' + finalSources.map((source, index) => (index + 1) + '. [' + source.title + '](' + source.url + ')').join('\n')
-          : '';
-        return {
-          answer: result.answer + sourceText,
-          sources: finalSources.map(({ title, url }) => ({ title, url })),
-          mode: needsLiveSearch ? 'live-web-search-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-') : name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
-        };
-      } catch (error: any) {
-        failures.push(name + ': ' + (error?.message || 'unavailable'));
-        if (controller.signal.aborted) throw error;
-      }
+    const attempts = providers.map(async ([name, run]) => ({ name, result: await run() }));
+    let winner: { name: string; result: { answer: string; sources: Array<{ title: string; url: string }> } } | null = null;
+    try {
+      winner = await Promise.any(attempts);
+    } catch (error: any) {
+      const reasons = Array.isArray(error?.errors) ? error.errors : [];
+      failures.push(...reasons.map((reason: any, index: number) => providers[index]?.[0] + ': ' + (reason?.message || 'unavailable')));
+    }
+    if (winner) {
+      const { name, result } = winner;
+      const finalSources = needsLiveSearch ? liveSources : result.sources;
+      const sourceText = finalSources.length
+        ? '\n\nSources\n' + finalSources.map((source, index) => (index + 1) + '. [' + source.title + '](' + source.url + ')').join('\n')
+        : '';
+      return {
+        answer: result.answer + sourceText,
+        sources: finalSources.map(({ title, url }) => ({ title, url })),
+        mode: needsLiveSearch ? 'live-web-search-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-') : name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+      };
     }
     if (needsLiveSearch) throw new Error('Live search found sources, but the assistant could not summarise them: ' + failures.join(' | '));
     const response = await withProviderTimeout(async signal => {
@@ -280,7 +283,7 @@ async function askHostedAI(messages: Array<{ role: string; content: string }>, l
       const answer = data?.choices?.[0]?.message?.content || data?.choices?.[0]?.text || data?.answer || data?.text || (typeof data === 'string' ? data : '');
       if (typeof answer === 'string' && answer.trim()) return answer.trim();
       throw new Error('Pollinations returned an empty or unrecognised reply.');
-    }, controller.signal, 22000);
+    }, controller.signal, 16000);
     return { answer: response, sources: [], mode: 'pollinations' };
   } finally { window.clearTimeout(timer); }
 }
