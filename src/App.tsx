@@ -1022,6 +1022,7 @@ function App() {
   };
   const activeMusicPlaylist = musicPlaylists[musicPlaylist as keyof typeof musicPlaylists];
 
+  const [heroSlide, setHeroSlide] = useState(0);
   const [page, setPage] = useState('home'),
     [gallery, setGallery] = useState<GalleryImage[]>([]),
     [galleryReady, setGalleryReady] = useState(false),
@@ -1099,6 +1100,10 @@ function App() {
   const recognitionRef = useRef<any>(null);
   const audioContextRef = useRef<AudioContext | null>(null);
   const audioSourceRef = useRef<AudioBufferSourceNode | null>(null);
+  useEffect(() => {
+    const timer = window.setInterval(() => setHeroSlide(current => (current + 1) % 7), 6500);
+    return () => window.clearInterval(timer);
+  }, []);
   useEffect(() => {
     try { localStorage.removeItem('little-red-cookbook-search-gateway-v1'); } catch {}
     readGalleryImages().then(setGallery).catch(() => setGallery([])).finally(() => setGalleryReady(true));
@@ -1630,7 +1635,7 @@ function App() {
     <div className="app">
       <div className="ambient-lights" aria-hidden="true"><i/><i/><i/><i/></div>
       <header>
-        <img className="logo" src="./icon.svg" alt="Little Red’s Big Cookbook logo" width="47" height="47" decoding="async" />
+        <div className="brand-mark" aria-hidden="true"><span>LR</span></div>
         <div className="brand">
           <b>LITTLE RED’S</b>
           <span>BIG COOKBOOK</span>
@@ -1751,9 +1756,27 @@ function App() {
         </main>
       ) : page === 'home' ? (
         <main className="editorial-home">
-          <section className="opening-slideshow" aria-label="The original Little Red’s Big Cookbook cover">
-            <div className="opening-slide-frame cookbook-cover-feature">
-              <img src={appImage('images/cookbook-cover-original.png')} alt="The original Little Red’s Big Cookbook cover, created by LittleRedBigSmile" fetchPriority="high" decoding="async"/>
+          <section className="opening-slideshow" aria-label="Featured cookbook and food photography">
+            <div className="opening-slide-frame">
+              {[
+                { image: appImage('images/cookbook-cover-original.png'), title: 'Little Red’s Big Cookbook', eyebrow: 'THE ORIGINAL EDITION', copy: 'A beautiful collection of food, ideas and inspiration by LittleRedBigSmile.', cover: true },
+                ...data.slice(0, 6).map((recipe: any) => ({ image: recipe.image, title: recipe.name, eyebrow: recipe.region.toUpperCase() + ' · ' + recipe.time + ' MINUTES', copy: recipe.intro, recipe, cover: false }))
+              ].map((slide, index) => (
+                <div key={index} className={'opening-slide ' + (heroSlide === index ? 'is-active' : '')} aria-hidden={heroSlide !== index}>
+                  <img src={slide.image} alt={slide.cover ? 'Original Little Red’s Big Cookbook cover by LittleRedBigSmile' : slide.title} className={slide.cover ? 'slide-cover-image' : ''} fetchPriority={index === 0 ? 'high' : 'auto'} decoding="async"/>
+                  <div className="opening-slide-shade"/>
+                  <div className="opening-slide-caption">
+                    <small>{slide.eyebrow}</small><h2>{slide.title}</h2><p>{slide.copy}</p>
+                    {slide.recipe && <button className="slide-cta" onClick={() => { setActive(slide.recipe); setServings(slide.recipe.servings); }}>VIEW THIS RECIPE <span>↗</span></button>}
+                    {slide.cover && <button className="slide-cta" onClick={() => setPage('book')}>EXPLORE THE COOKBOOK <span>↗</span></button>}
+                  </div>
+                </div>
+              ))}
+              <div className="opening-slide-controls">
+                <button type="button" aria-label="Previous slide" onClick={() => setHeroSlide(current => (current + 6) % 7)}>‹</button>
+                <div className="opening-slide-dots">{Array.from({length:7}, (_, index) => <button key={index} type="button" aria-label={'Show slide ' + (index + 1)} className={heroSlide === index ? 'active' : ''} onClick={() => setHeroSlide(index)}/>)}</div>
+                <button type="button" aria-label="Next slide" onClick={() => setHeroSlide(current => (current + 1) % 7)}>›</button>
+              </div>
             </div>
           </section>
           <section className="signature-cover">
