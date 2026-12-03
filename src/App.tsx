@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { api, image as imageTools } from './platform';
-import { scaledIngredient, findIngredientMatches } from './recipe-utils.js';
+import { scaledIngredient, findIngredientMatches, filterRecipesByIngredientPreferences } from './recipe-utils.js';
 import {
   ChefHat,
   Search,
@@ -964,6 +964,8 @@ function App() {
     [galleryReady, setGalleryReady] = useState(false),
     [query, setQuery] = useState(''),
     [region, setRegion] = useState('All'),
+    [likedIngredients, setLikedIngredients] = useState(() => { try { return localStorage.getItem('little-red-cookbook-liked-ingredients-v1') || ''; } catch { return ''; } }),
+    [dislikedIngredients, setDislikedIngredients] = useState(() => { try { return localStorage.getItem('little-red-cookbook-disliked-ingredients-v1') || ''; } catch { return ''; } }),
     [ingredients, setIngredients] = useState(''),
     [active, setActive] = useState<any>(null),
     [servings, setServings] = useState(4),
@@ -1060,6 +1062,8 @@ function App() {
     readGalleryImages().then(setGallery).catch(() => setGallery([])).finally(() => setGalleryReady(true));
   }, []);
   useEffect(() => { try { localStorage.setItem('little-red-cookbook-saved-v1', JSON.stringify(saved)); } catch {} }, [saved]);
+  useEffect(() => { try { localStorage.setItem('little-red-cookbook-liked-ingredients-v1', likedIngredients); } catch {} }, [likedIngredients]);
+  useEffect(() => { try { localStorage.setItem('little-red-cookbook-disliked-ingredients-v1', dislikedIngredients); } catch {} }, [dislikedIngredients]);
   useEffect(() => { try { localStorage.setItem('little-red-cookbook-my-recipes-v1', JSON.stringify(myRecipes)); } catch {} }, [myRecipes]);
   useEffect(() => { try { localStorage.setItem('little-red-cookbook-chat-v1', JSON.stringify(chat.slice(-100))); } catch {} }, [chat]);
   useEffect(() => {
@@ -1189,17 +1193,19 @@ function App() {
     utterance.onerror = event => { setVoiceSpeaking(false); setSpeechStatus('Phone voice playback error: ' + (event.error || 'Playback failed.')); if (handsFreeRef.current && !preview) window.setTimeout(() => mic(), 800); };
     setSpeechStatus('Starting phone voice…'); synth.speak(utterance);
   }
+  const preferenceFiltered = useMemo(
+    () => filterRecipesByIngredientPreferences(data, likedIngredients, dislikedIngredients),
+    [likedIngredients, dislikedIngredients]
+  );
   const filtered = useMemo(
-    () =>
-      data.filter(
-        r =>
-          (region === 'All' ||
-            r.region.toLowerCase().includes(region.toLowerCase())) &&
-          (r.name + ' ' + r.region + ' ' + r.tags.join(' ') + ' ' + r.ingredients.join(' '))
-            .toLowerCase()
-            .includes(query.toLowerCase())
-      ),
-    [region, query]
+    () => preferenceFiltered.filter(
+      r =>
+        (region === 'All' || r.region.toLowerCase().includes(region.toLowerCase())) &&
+        (r.name + ' ' + r.region + ' ' + r.tags.join(' ') + ' ' + r.ingredients.join(' '))
+          .toLowerCase()
+          .includes(query.toLowerCase())
+    ),
+    [region, query, preferenceFiltered]
   );
   const matches = useMemo(() => findIngredientMatches(data, ingredients), [ingredients]);
   function startNewChat() {
@@ -1818,6 +1824,24 @@ function App() {
               ))}
             </select>
           </div>
+          <section className="preference-filters" aria-label="Personal food preferences">
+            <div className="preference-filters-heading">
+              <div><small>MAKE THE COLLECTION YOURS</small><b>Food preferences.</b></div>
+              <button type="button" onClick={() => { setLikedIngredients(''); setDislikedIngredients(''); }}>CLEAR PREFERENCES</button>
+            </div>
+            <div className="preference-inputs">
+              <label>Ingredients you like
+                <input value={likedIngredients} onChange={e => setLikedIngredients(e.target.value)} placeholder="e.g. chickpeas, mushrooms, spinach" aria-label="Ingredients you like, separated by commas"/>
+                <small>Show recipes containing at least one of these.</small>
+              </label>
+              <label>Ingredients you want to avoid
+                <input value={dislikedIngredients} onChange={e => setDislikedIngredients(e.target.value)} placeholder="e.g. prawns, olives, peanuts" aria-label="Ingredients to avoid, separated by commas"/>
+                <small>Hide recipes containing any of these.</small>
+              </label>
+            </div>
+            <p className="preference-filters-note">Separate ingredients with commas. Your choices are saved on this device. These are browsing preferences, not an allergy-safety check — always read the full ingredients and verify anything important.</p>
+          </section>
+          <div className="preference-result-count" aria-live="polite">{filtered.length} {filtered.length === 1 ? 'recipe' : 'recipes'} match your current search and preferences.</div>
           <div className="grid">{filtered.map(card)}</div>
         </main>
       ) : page === 'ingredients' ? (
