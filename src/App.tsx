@@ -944,6 +944,10 @@ function App() {
     { name: 'A Table Full of Good Things', image: appImage('images/food/photo-1547592180-85f173990554.jpg'), note: 'Fresh colour, beautiful ingredients and proper food' },
     { name: 'Pasta Night', image: appImage('images/food/photo-1551183053-bf91a1d81141.jpg'), note: 'Comforting pasta, rich sauce and a little indulgence' },
     { name: 'Something Delicious', image: appImage('images/food/photo-1603894584373-5ac82b2ae398.jpg'), note: 'Big flavours and inspiration from all sorts of kitchens' },
+    { name: 'Fresh From the Market', image: appImage('images/food/photo-1512621776951-a57141f2eefd.jpg'), note: 'Bright, fresh ingredients and plenty of ways to use them' },
+    { name: 'A Proper Comforting Bowl', image: appImage('images/food/photo-1512058564366-18510be2db19.jpg'), note: 'Simple ingredients made into something satisfying' },
+    { name: 'A Little Taste of Jamaica', image: appImage('images/food/photo-1516684732162-798a0062be99.jpg'), note: 'Colourful food, warming flavours and generous portions' },
+    { name: 'Something for the Weekend', image: appImage('images/food/photo-1590412200988-a436970781fa.jpg'), note: 'A little inspiration for your next kitchen adventure' },
   ];
   const [heroIndex, setHeroIndex] = useState(0);
   const [heroPaused, setHeroPaused] = useState(false);
@@ -1716,6 +1720,7 @@ function App() {
             <div className="opening-slide-frame" aria-live="polite">
               <img key={heroIndex} src={heroSlides[heroIndex].image} alt={heroSlides[heroIndex].name} fetchPriority="high" decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/>
               <div className="opening-slide-shade"/>
+              <div className="opening-slide-stars" aria-hidden="true"><i/><i/><i/><i/><i/><i/><i/><i/></div>
               <div className="opening-slide-caption">
                 <small>WELCOME TO LITTLE RED’S BIG COOKBOOK</small>
                 <h2>{heroSlides[heroIndex].name}</h2>
@@ -1745,13 +1750,13 @@ function App() {
                 <button className="signature-save-link" onClick={() => setPage('about')}>SAVE TO MY HOME SCREEN <span>↓</span></button>
               </div>
               <button className="home-book-preview" type="button" onClick={() => setPage('book')} aria-label="Open the full cookbook">
-                <img src={appImage('images/cookbook-cover-original.png')} alt="" loading="lazy" decoding="async"/>
+                <img src={heroSlides[0].image} alt="Sunday roast chicken, featured on the cookbook cover" loading="lazy" decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/>
                 <span><small>THE NEW EDITION</small><b>Take a look inside</b><i>OPEN THE BOOK ↗</i></span>
               </button>
               <div className="signature-byline"><span>MADE WITH CARE</span><b>LittleRedBigSmile</b></div>
             </div>
             <div className="signature-image signature-book-art">
-              <img src={appImage('images/cookbook-cover-original.png')} alt="Original Little Red’s Big Cookbook And AI Helper cover by LittleRedBigSmile" fetchPriority="high" decoding="async"/>
+              <img src={heroSlides[0].image} alt="Sunday roast chicken, the featured photograph on Little Red’s Big Cookbook cover" fetchPriority="high" decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/>
               
               
               
