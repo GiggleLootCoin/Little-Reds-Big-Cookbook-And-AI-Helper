@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { api, image as imageTools } from './platform';
-import { KittenTTS, type KittenTTSVoiceId, type AudioPlayer } from '@kittentts/web';
 import { scaledIngredient, findIngredientMatches } from './recipe-utils.js';
 import {
   ChefHat,
@@ -28,89 +27,6 @@ import {
 } from 'lucide-react';
 
 const FOOD_FALLBACK = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><defs><linearGradient id="b" x2="1" y2="1"><stop stop-color="#342027"/><stop offset="1" stop-color="#120d10"/></linearGradient><radialGradient id="p"><stop stop-color="#fff3d9"/><stop offset=".78" stop-color="#e8d5b8"/><stop offset="1" stop-color="#a77b5a"/></radialGradient><linearGradient id="s" x2="0" y2="1"><stop stop-color="#e7a34f"/><stop offset="1" stop-color="#a94327"/></linearGradient></defs><rect width="1200" height="800" fill="url(#b)"/><circle cx="600" cy="410" r="310" fill="#24171a" stroke="#73534a" stroke-width="18"/><circle cx="600" cy="395" r="270" fill="url(#p)"/><ellipse cx="600" cy="390" rx="220" ry="190" fill="url(#s)"/><path d="M440 390q80-150 170-30t150 5q-25 145-155 160T440 390" fill="#e8b45f"/><g fill="#5e793f"><ellipse cx="530" cy="310" rx="28" ry="13" transform="rotate(-35 530 310)"/><ellipse cx="690" cy="455" rx="34" ry="14" transform="rotate(28 690 455)"/><ellipse cx="600" cy="500" rx="27" ry="12" transform="rotate(-15 600 500)"/></g><g fill="#f3d7a3"><circle cx="480" cy="410" r="12"/><circle cx="720" cy="350" r="11"/><circle cx="620" cy="290" r="10"/></g><text x="600" y="735" fill="#f5e8d6" font-family="Georgia,serif" font-size="30" text-anchor="middle" letter-spacing="8">LITTLE RED’S KITCHEN</text></svg>');
-
-// Android Chrome can reject HTMLAudioElement.play() when speech generation
-// finishes after the original tap. Web Audio is unlocked directly by the tap
-// and plays the generated PCM without creating a delayed autoplay request.
-function createKittenAudioPlayer(): AudioPlayer & { unlock: () => void } {
-  let context: AudioContext | null = null;
-  let source: AudioBufferSourceNode | null = null;
-  let settle: (() => void) | null = null;
-  let unlockPromise: Promise<void> | null = null;
-  const getContext = () => {
-    if (!context) {
-      const AudioContextConstructor = window.AudioContext || (window as any).webkitAudioContext;
-      if (!AudioContextConstructor) throw new Error('This browser does not support Web Audio playback.');
-      context = new AudioContextConstructor({ latencyHint: 'interactive' });
-    }
-    return context;
-  };
-  return {
-    unlock() {
-      try {
-        const audio = getContext();
-        if (audio.state !== 'running') {
-          // Start resume while the user's tap activation is still live.
-          unlockPromise = audio.resume().catch((error) => {
-            console.warn('KittenTTS audio unlock failed:', error);
-            throw error;
-          });
-        } else {
-          unlockPromise = Promise.resolve();
-        }
-      } catch (error) {
-        console.warn('Could not unlock KittenTTS audio:', error);
-      }
-    },
-    async play(samples, sampleRate, options) {
-      await this.stop();
-      const audio = getContext();
-      if (unlockPromise) {
-        try { await unlockPromise; } catch { /* retry below and report the real state */ }
-      }
-      if (audio.state !== 'running') await audio.resume();
-      if (audio.state !== 'running') throw new Error('Audio is still suspended by Android. Tap Preview Voice once more, then check media volume and browser sound permissions.');
-      const pcm = samples instanceof Float32Array ? samples : Float32Array.from(samples);
-      if (!pcm.length) throw new Error('KittenTTS generated an empty audio buffer.');
-      let peak = 0;
-      for (let i = 0; i < pcm.length; i += 32) peak = Math.max(peak, Math.abs(pcm[i]));
-      if (peak < 0.0001) throw new Error('KittenTTS generated silent audio. The model loaded, but speech generation failed.');
-      const buffer = audio.createBuffer(1, pcm.length, sampleRate);
-      // getChannelData().set() is more widely supported on older Android WebViews.
-      buffer.getChannelData(0).set(pcm);
-      const node = audio.createBufferSource();
-      node.buffer = buffer;
-      node.connect(audio.destination);
-      source = node;
-      return new Promise<void>((resolve, reject) => {
-        let done = false;
-        const finish = (error?: Error) => {
-          if (done) return;
-          done = true;
-          if (source === node) source = null;
-          settle = null;
-          if (error) reject(error); else resolve();
-        };
-        settle = () => finish();
-        node.onended = () => finish();
-        try {
-          node.start(0);
-          // start() is synchronous; AudioBufferSourceNode has no onstart event.
-          options?.onPlaybackStart?.();
-        } catch (error) {
-          finish(error instanceof Error ? error : new Error(String(error)));
-        }
-      });
-    },
-    async stop() {
-      const current = source;
-      source = null;
-      if (current) { current.onended = null; try { current.stop(); } catch {} }
-      settle?.();
-    },
-    isPlaying() { return Boolean(source); },
-  };
-}
 
 const appImage = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
 
@@ -1073,12 +989,6 @@ function App() {
     [language, setLanguage] = useState('en-GB'),
     [availableVoices, setAvailableVoices] = useState<SpeechSynthesisVoice[]>([]),
     [selectedVoice, setSelectedVoice] = useState(() => { try { return localStorage.getItem('little-red-cookbook-voice-v1') || ''; } catch { return ''; } }),
-    [speechEngine, setSpeechEngine] = useState<'device' | 'kitten'>(() => { try { return localStorage.getItem('little-red-cookbook-speech-engine-v1') === 'kitten' ? 'kitten' : 'device'; } catch { return 'device'; } }),
-    [kittenVoice, setKittenVoice] = useState<KittenTTSVoiceId>(() => { try { return (localStorage.getItem('little-red-cookbook-kitten-voice-v1') as KittenTTSVoiceId) || 'bella'; } catch { return 'bella'; } }),
-    [kittenSpeed, setKittenSpeed] = useState(() => { try { return Number(localStorage.getItem('little-red-cookbook-kitten-speed-v1') || '1'); } catch { return 1; } }),
-    [kittenStatus, setKittenStatus] = useState('Not downloaded'),
-    [kittenProgress, setKittenProgress] = useState(0),
-    [kittenLoading, setKittenLoading] = useState(false),
     [imagePrompt, setImagePrompt] = useState(''),
     [generatedImage, setGeneratedImage] = useState(''),
     [imageBusy, setImageBusy] = useState(false),
@@ -1116,9 +1026,6 @@ function App() {
     try { return localStorage.getItem('little-red-cookbook-memory-enabled-v1') !== 'false'; } catch { return true; }
   });
   const handsFreeRef = useRef(false);
-  const kittenTtsRef = useRef<KittenTTS | null>(null);
-  const kittenInitRef = useRef<Promise<KittenTTS> | null>(null);
-  const kittenPlayer = useMemo(() => createKittenAudioPlayer(), []);
   const askLockRef = useRef(false);
   useEffect(() => {
     const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -1175,7 +1082,6 @@ function App() {
       try { localStorage.setItem('little-red-cookbook-chat-history-v2', JSON.stringify(chatSessions.slice(0,20))); } catch {}
     }
   }, [chatSessions]);
-  useEffect(() => () => { void kittenTtsRef.current?.dispose(); }, []);
   useEffect(() => {
     if (!('speechSynthesis' in window)) return;
     const loadVoices = () => setAvailableVoices(window.speechSynthesis.getVoices());
@@ -1183,91 +1089,41 @@ function App() {
     window.speechSynthesis.addEventListener?.('voiceschanged', loadVoices);
     return () => window.speechSynthesis.removeEventListener?.('voiceschanged', loadVoices);
   }, []);
-  async function ensureKittenTts() {
-    if (kittenTtsRef.current) return kittenTtsRef.current;
-    if (kittenInitRef.current) return kittenInitRef.current;
-    if (!language.toLowerCase().startsWith('en')) throw new Error('KittenTTS Nano currently supports English only. Choose Device voices for other languages.');
-    setKittenLoading(true);
-    setKittenStatus('Preparing local voice model…');
-    setKittenProgress(0);
-    const pending = KittenTTS.create(
-      { model: 'nano-int8', defaultVoice: kittenVoice, speed: kittenSpeed, analytics: false, ortNumThreads: 1, maxTokensPerChunk: 160, player: kittenPlayer },
-      (progress, info) => {
-        setKittenProgress(Math.round(progress * 100));
-        if (info?.stage === 'downloading') setKittenStatus('Downloading local voice model…');
-        else if (info?.stage === 'cached' || info?.stage === 'complete') setKittenStatus('Ready · saved on this device');
-      },
-    );
-    kittenInitRef.current = pending;
-    try {
-      const engine = await pending;
-      kittenTtsRef.current = engine;
-      setKittenStatus('Ready · saved on this device');
-      setKittenProgress(100);
-      return engine;
-    } catch (error) {
-      setKittenStatus(error instanceof Error ? error.message : 'Could not load the local voice model.');
-      throw error;
-    } finally {
-      kittenInitRef.current = null;
-      setKittenLoading(false);
-    }
+  function previewDeviceVoice() {
+    speakReply('Hello! This is your selected voice. If you can hear this, spoken replies are ready.', language, true);
   }
-  async function previewKittenVoice() {
-    // This must run synchronously from the button tap, before any await.
-    kittenPlayer.unlock();
-    setVoiceSpeaking(true);
-    setKittenStatus('Generating and playing voice preview…');
-    try {
-      const engine = await ensureKittenTts();
-      await engine.speak('Hello! This is a preview of your selected local Kitten neural voice.', {
-        voice: kittenVoice,
-        speed: kittenSpeed,
-        onPlaybackStart: () => setVoiceSpeaking(true),
-      });
-      setKittenStatus('Ready · preview played');
-    } catch (error) {
-      const detail = error instanceof Error ? error.message : String(error);
-      setKittenStatus('Preview failed: ' + detail);
-    } finally {
+  function speakReply(text: string, locale = language, preview = false) {
+    if (!voice && !preview) return;
+    if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
       setVoiceSpeaking(false);
+      setSpeechStatus('Speech is not supported in this browser. Open the cookbook in Chrome or Samsung Internet.');
+      return;
     }
-  }
-  async function prepareKittenVoice() {
-    try { await ensureKittenTts(); } catch { /* Device voices remain available if model setup fails. */ }
-  }
-  async function speakReply(text: string, locale = language) {
-    if (!voice) return;
-    if (speechEngine === 'kitten' && locale.toLowerCase().startsWith('en')) {
-      try {
-        window.speechSynthesis?.cancel();
-        setVoiceSpeaking(true);
-        const engine = await ensureKittenTts();
-        await engine.speak(text, { voice: kittenVoice, speed: kittenSpeed, onPlaybackStart: () => setVoiceSpeaking(true) });
-        setVoiceSpeaking(false);
-        if (handsFreeRef.current) window.setTimeout(() => mic(), 500);
-        return;
-      } catch {
-        setVoiceSpeaking(false);
-      }
-    } else if (speechEngine === 'kitten' && !locale.toLowerCase().startsWith('en')) {
-      setKittenStatus('KittenTTS Nano is English-only. Device voices are being used for this language.');
-    }
-    if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') return;
-    window.speechSynthesis.cancel();
+    const synth = window.speechSynthesis;
+    synth.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = locale;
+    utterance.rate = 0.96;
+    utterance.pitch = 1.04;
     const languagePrefix = locale.toLowerCase().split('-')[0];
     const chosen = availableVoices.find(item => item.name === selectedVoice && item.lang.toLowerCase().startsWith(languagePrefix));
     const femaleVoiceName = /\\b(female|woman|zira|samantha|victoria|karen|moira|tessa|serena|susan|aria|jenny|sara|eva|amy|emma|libby|sonia|hazel)\\b/i;
     const matchingVoice = chosen
       || availableVoices.find(item => item.lang.toLowerCase().startsWith(languagePrefix) && femaleVoiceName.test(item.name))
-      || availableVoices.find(item => item.lang.toLowerCase().startsWith(languagePrefix));
+      || availableVoices.find(item => item.lang.toLowerCase().startsWith(languagePrefix))
+      || null;
     if (matchingVoice) utterance.voice = matchingVoice;
-    utterance.onstart = () => setVoiceSpeaking(true);
-    utterance.onend = () => { setVoiceSpeaking(false); if (handsFreeRef.current) window.setTimeout(() => mic(), 500); };
-    utterance.onerror = () => { setVoiceSpeaking(false); if (handsFreeRef.current) window.setTimeout(() => mic(), 800); };
-    window.speechSynthesis.speak(utterance);
+    utterance.onstart = () => { setVoiceSpeaking(true); setSpeechStatus('Speaking with your phone’s installed text-to-speech voice.'); };
+    utterance.onend = () => { setVoiceSpeaking(false); if (handsFreeRef.current && !preview) window.setTimeout(() => mic(), 500); };
+    utterance.onerror = (event) => {
+      setVoiceSpeaking(false);
+      setSpeechStatus('Voice playback error: ' + (event.error || 'The phone speech engine did not play audio.') + '. Check Android Text-to-speech settings and media volume.');
+      if (handsFreeRef.current && !preview) window.setTimeout(() => mic(), 800);
+    };
+    setSpeechStatus('Starting phone voice…');
+    // Android Chrome can return its voice list asynchronously; speak still uses
+    // the system default voice when no explicit voice is available.
+    synth.speak(utterance);
   }
   const filtered = useMemo(
     () =>
