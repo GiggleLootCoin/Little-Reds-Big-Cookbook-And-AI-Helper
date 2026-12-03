@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { api, image as imageTools } from './platform';
+import { supabase } from './supabase';
+import AuthScreen from './AuthScreen';
 import { scaledIngredient, findIngredientMatches, filterRecipesByIngredientPreferences } from './recipe-utils.js';
 import {
   ChefHat,
@@ -1007,6 +1009,22 @@ const knowledgeSections = [
 ];
 
 function App() {
+  const [authUser, setAuthUser] = useState<any>(null);
+  const [authLoading, setAuthLoading] = useState(true);
+  useEffect(() => {
+    let alive = true;
+    supabase.auth.getSession().then(({ data, error }) => {
+      if (!alive) return;
+      if (error) console.warn('Could not restore Supabase session:', error.message);
+      setAuthUser(data.session?.user ?? null);
+      setAuthLoading(false);
+    });
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      setAuthUser(session?.user ?? null);
+      setAuthLoading(false);
+    });
+    return () => { alive = false; subscription.unsubscribe(); };
+  }, []);
   const [musicOpen, setMusicOpen] = useState(false);
   const [musicReady, setMusicReady] = useState(false);
   const [musicPlaylist, setMusicPlaylist] = useState('cooking');
@@ -1363,6 +1381,7 @@ function App() {
     setMemories(current => current.filter(item => item !== value));
   }
   async function ask(text = input) {
+    if (!authUser) { setPage('account'); return; }
     if (!text.trim() || askLockRef.current) return;
     askLockRef.current = true;
     const msgs = [...chat, { role: 'user', content: text.trim() }];
@@ -1631,6 +1650,13 @@ function App() {
       </article>
     );
   }
+  const protectedPages = ['assistant', 'live', 'saved', 'gallery'];
+  if (authLoading && (protectedPages.includes(page) || page === 'account')) {
+    return <main style={{minHeight:'100vh',display:'grid',placeItems:'center',background:'#08090b',color:'#f5f0e9'}}>Checking your secure session…</main>;
+  }
+  if (page === 'account' || (protectedPages.includes(page) && !authUser)) {
+    return <AuthScreen user={authUser} onContinue={() => setPage('home')} />;
+  }
   return (
     <div className="app">
       <div className="ambient-lights" aria-hidden="true"><i/><i/><i/><i/></div>
@@ -1649,7 +1675,7 @@ function App() {
               aria-current={page === n[0] ? 'page' : undefined}
               className={page === n[0] ? 'on' : ''}
               onClick={() => {
-                setPage(n[0]);
+                setPage((['assistant', 'live', 'saved', 'gallery'].includes(n[0]) && !authUser) ? 'account' : n[0]);
                 setActive(null);
               }}
             >
@@ -1657,6 +1683,7 @@ function App() {
             </button>
           ))}
         </nav>
+        <button type="button" className="account-link" onClick={() => setPage('account')}>{authUser ? 'MY ACCOUNT' : 'SIGN IN'}</button>
       </header>
       {musicReady && <div className={'global-music-player' + (musicOpen ? ' is-open' : ' is-minimized')} style={musicPosition ? { left: musicPosition.x, top: musicPosition.y, right: 'auto', bottom: 'auto' } : undefined} aria-label="Movable and resizable YouTube music player">
         <div className="global-music-heading" onPointerDown={e => { if ((e.target as HTMLElement).closest('button')) return; const rect = e.currentTarget.parentElement!.getBoundingClientRect(); musicDrag.current = { pointerId: e.pointerId, startX: e.clientX, startY: e.clientY, originX: rect.left, originY: rect.top }; e.currentTarget.setPointerCapture(e.pointerId); }} onPointerMove={e => { const drag = musicDrag.current; if (!drag || drag.pointerId !== e.pointerId) return; const x = Math.max(0, Math.min(window.innerWidth - 120, drag.originX + e.clientX - drag.startX)); const y = Math.max(0, Math.min(window.innerHeight - 90, drag.originY + e.clientY - drag.startY)); setMusicPosition({ x, y }); }} onPointerUp={e => { if (musicDrag.current?.pointerId === e.pointerId) musicDrag.current = null; }} onPointerCancel={() => { musicDrag.current = null; }}><span>⠿ &nbsp;♫ {activeMusicPlaylist.title} · DRAG TO MOVE</span><button type="button" onPointerDown={e => e.stopPropagation()} onClick={() => setMusicOpen(false)} aria-label="Minimise music player">MINIMISE −</button></div>
