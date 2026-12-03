@@ -27,7 +27,7 @@ This is a **free pilot** for the creator, channel members, and a small circle of
 3. A varied, international recipe collection with matching food photography, metric quantities, adjustable servings, prep/cook times, chef notes and clear numbered methods.
 4. Red’s general AI companion for cooking, calculations, everyday questions, learning, creativity and problem-solving.
 5. Language selection that informs AI replies and available spoken output.
-6. Downloadable Piper voice packs, phone voice fallback, browser speech input and hands-free turn-taking where supported. Be honest about browser/device limitations; do not compare the feature to another AI brand.
+6. Expanded downloadable Piper voice packs across supported languages, dynamic discovery and selection of compatible Android/browser-installed speech voices, browser speech input and hands-free turn-taking where supported. Be honest about browser/device limitations; do not compare the feature to another AI brand.
 7. Live web research with actual retrieved results and clickable source URLs.
 8. Photo understanding and AI image creation through available community services; report failures and provider limits honestly.
 9. Local favourites, personal Recipe Box, saved chat history, gallery and backups. Clearly explain that local data does not automatically sync across devices.
@@ -54,7 +54,7 @@ This is a **free pilot** for the creator, channel members, and a small circle of
 - Recipe Box, favourites, chat history, saved memory and gallery are stored locally in each browser. They do not sync between devices.
 - The app depends on third-party providers for online AI, search, photo analysis and image creation. Their free availability can change without notice.
 - Gemini can be enabled later by adding the private key in Supabase Edge Function secrets; never ask the creator to paste a private key into chat or commit it to GitHub.
-- Browser speech recognition and hands-free turn-taking depend on the browser and Android device. The physical Galaxy A12 experience must be confirmed by an actual device test; automated checks cannot prove speaker playback or microphone behaviour.
+- Browser speech recognition, available installed speech voices and hands-free turn-taking depend on the browser and Android device. The physical Galaxy A12 experience must be confirmed by an actual device test; automated checks cannot prove speaker playback or microphone behaviour.
 - The app should explain its limits clearly and keep working with available fallbacks wherever possible.
 
 ## Release validation
