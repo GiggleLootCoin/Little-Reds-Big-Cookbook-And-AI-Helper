@@ -1292,6 +1292,8 @@ function App() {
   }
   async function ask(text = input) {
     if (!text.trim() || askLockRef.current) return;
+    // Unlock Web Audio while this send action still has the user's tap activation.
+    if (voice && speechEngine === 'kitten') kittenPlayer.unlock();
     askLockRef.current = true;
     const msgs = [...chat, { role: 'user', content: text.trim() }];
     setChat(msgs);
