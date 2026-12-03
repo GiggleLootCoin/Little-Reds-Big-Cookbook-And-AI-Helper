@@ -36,8 +36,11 @@ test('Piper model downloads show progress and preserve a phone fallback', () => 
   assert.ok(app.includes("es_MX-claude-high"));
   assert.ok(app.includes("fr_FR-siwis-medium"));
   assert.ok(app.includes("de_DE-thorsten-high"));
-  assert.ok(app.includes("Switching to your phone voice:"));
-  assert.ok(app.includes('remoteSpeechAudioRef.current?.pause()'));
+  assert.ok(app.includes("Your selected Piper neural voice could not play:"));
+  assert.ok(app.includes('audioContextRef.current'));
+  assert.ok(app.includes('context.decodeAudioData(await wav.arrayBuffer())'));
+  assert.doesNotMatch(app, /fall through to the phone's speech engine/);
+  assert.ok(app.includes('audioSourceRef.current?.stop()'));
   assert.ok(app.includes('utterance.onerror'));
 });
 
