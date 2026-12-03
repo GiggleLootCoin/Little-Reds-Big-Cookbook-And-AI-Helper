@@ -953,6 +953,9 @@ function App() {
   const [musicPosition, setMusicPosition] = useState<{ x: number; y: number } | null>(null);
   const musicDrag = useRef<{ pointerId: number; startX: number; startY: number; originX: number; originY: number } | null>(null);
   const musicPlaylists = {
+    love: { title: 'Love Songs By LittleRedBigSmile', id: 'PLP6Bh2QOhlDM', url: 'https://www.youtube.com/playlist?list=PLP6Bh2QOhlDM' },
+    puff: { title: 'Puff On This! Playlist By LittleRedBigSmile', id: 'PLL6ycCI-V4bw', url: 'https://www.youtube.com/playlist?list=PLL6ycCI-V4bw' },
+    beats: { title: 'Instrumentals & Beats By LittleRedBigSmile', id: 'PLJFApLzOaNXQ', url: 'https://www.youtube.com/playlist?list=PLJFApLzOaNXQ' },
     cooking: { title: 'Red’s Original Music', id: 'PLJjpSU2JUfak', url: 'https://www.youtube.com/playlist?list=PLJjpSU2JUfak' },
     healing: { title: 'Red’s Frequencies', id: 'PLdsayy-nZWw8', url: 'https://www.youtube.com/playlist?list=PLdsayy-nZWw8' },
     christmas: { title: 'Red’s Original Christmas Songs', id: 'PLKPBHrxHnFNo', url: 'https://www.youtube.com/playlist?list=PLKPBHrxHnFNo' },
@@ -1786,19 +1789,22 @@ function App() {
                 <small>SUPPORT LINKS</small>
                 <div className="creator-music-links">
                   <a href="https://littleredbigsmile-shop.fourthwall.com/" target="_blank" rel="noopener noreferrer">🛍 LittleRedBigSmile's Shop</a>
-                  <a href="https://cash.app/$LittleRedBigSmile" target="_blank" rel="noopener noreferrer">CASH APP · $LittleRedBigSmile ↗</a>
-                  <a href="https://buymeacoffee.com/littleredbigsmile" target="_blank" rel="noopener noreferrer">BUY ME A COFFEE · INTERNATIONAL ☕💕 ↗</a>
+                  <a href="https://cash.app/$LittleRedBigSmile" target="_blank" rel="noopener noreferrer">💚 CashApp</a>
+                  <a href="https://buymeacoffee.com/littleredbigsmile" target="_blank" rel="noopener noreferrer">☕ 💕 Buymeacoffee (International)</a>
                 </div>
               </div>
               <div className="creator-music-links">
-                <a href="https://youtube.com/@little-red-big-smile?si=U1pBT09zB91GBrW3" target="_blank" rel="noopener noreferrer">VISIT MY YOUTUBE CHANNEL ↗</a>
-                <a href="https://youtube.com/playlist?list=PLJjpSU2JUfak&si=8svXKNDe92XFA7__" target="_blank" rel="noopener noreferrer">OPEN THE MUSIC PLAYLIST ↗</a>
+                <a href="https://youtube.com/@little-red-big-smile?si=U1pBT09zB91GBrW3" target="_blank" rel="noopener noreferrer">❤️ Visit My YouTube Channel</a>
+                <a href="https://youtube.com/playlist?list=PLJjpSU2JUfak&si=8svXKNDe92XFA7__" target="_blank" rel="noopener noreferrer">🎶 Open The Music Playlists</a>
               </div>
             </div>
             <div className="creator-player">
               <div className="creator-player-heading"><span>✦</span><div><b>MUSIC, YOUR WAY</b><small>Choose a playlist, then choose what to hear.</small></div></div>
-              <p className="creator-player-description">Red’s original music, Red’s frequencies or Red’s original Christmas songs. Nothing starts automatically — press play yourself when you are ready.</p>
+              <p className="creator-player-description">Choose from love songs, laid-back sounds, instrumentals and beats, frequencies or Christmas music. Pick a playlist, browse the tracks, and press play whenever you feel like listening. You can keep the player open while you cook or explore the cookbook.</p>
               <div className="creator-playlist-choices">
+                <button type="button" className={musicPlaylist === 'love' ? 'is-selected' : ''} onClick={() => setMusicPlaylist('love')}>❤️ LOVE SONGS</button>
+                <button type="button" className={musicPlaylist === 'puff' ? 'is-selected' : ''} onClick={() => setMusicPlaylist('puff')}>🌬🔥 PUFF ON THIS!</button>
+                <button type="button" className={musicPlaylist === 'beats' ? 'is-selected' : ''} onClick={() => setMusicPlaylist('beats')}>🎧 INSTRUMENTALS &amp; BEATS</button>
                 <button type="button" className={musicPlaylist === 'cooking' ? 'is-selected' : ''} onClick={() => setMusicPlaylist('cooking')}>♫ RED’S ORIGINAL MUSIC</button>
                 <button type="button" className={musicPlaylist === 'healing' ? 'is-selected' : ''} onClick={() => setMusicPlaylist('healing')}>✧ RED’S FREQUENCIES</button>
                 <button type="button" className={musicPlaylist === 'christmas' ? 'is-selected' : ''} onClick={() => setMusicPlaylist('christmas')}>❄ RED’S ORIGINAL CHRISTMAS SONGS</button>
