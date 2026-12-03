@@ -17,7 +17,7 @@ A phone-first, installable cookbook and general-purpose AI companion. The cookbo
 - AI image creation through community providers, with successful creations saved to the local gallery. Providers may be rate-limited or unavailable; the app reports failures rather than pretending.
 - Saved favourites, a personal Recipe Box, editable personal recipes, collections and JSON backup.
 - Local chat history and saved memory features.
-- Downloadable Piper neural voice packs, including high-quality British and American English choices, plus a phone-speech fallback for other available languages.
+- Downloadable Piper neural voice packs with expanded British and American English choices plus Spanish, French, German, Italian, Dutch, Hindi, Arabic, Portuguese, Russian and Swedish options where a matching model is available. Compatible voices already installed on the device are discovered and selectable through the browser speech engine.
 - Browser speech recognition and hands-free turn-taking where supported by the browser and Android device.
 - Installable Progressive Web App support on compatible browsers. The app shell and previously cached assets may be available offline; online AI, search and image services require an internet connection.
 
@@ -39,7 +39,7 @@ No conversational AI model is downloaded to the phone. Piper is a separate speec
 - Live search sends the search query to public search services.
 - Photo analysis sends the selected resized photo and question to the configured vision provider.
 - Image creation sends the written prompt to the selected image provider.
-- Piper speech is synthesised locally after the selected voice model and speech runtime have been downloaded. Phone speech and speech recognition depend on Android/browser services.
+- Piper speech is synthesised locally after the selected voice model and speech runtime have been downloaded. Device voice selection discovers the voices exposed by Android/browser speech services; available voices and quality depend on what is installed on the device. Speech recognition depends on Android/browser services.
 - Third-party providers process information sent to them under their own terms. Do not submit passwords, payment details, confidential material or private photographs.
 - The app does not currently provide customer accounts, encrypted cloud sync or cross-device storage.
 
