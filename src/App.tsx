@@ -839,6 +839,110 @@ const recipeData = [
     tags: ['potato', 'carrot', 'onion', 'pepper', 'courgette', 'garlic']
   },
 ];
+
+const kitchenLaughs = {
+  jokes: [
+    {title:'The Meal Prep Influencer',text:'I tried meal prepping on Sunday. By Monday, I had a fridge full of identical containers and the emotional range of a prison cafeteria. By Wednesday, I was eating cereal over the sink like a raccoon with a mortgage.'},
+    {title:'The Air Fryer',text:'My air fryer has changed my life. It says “shake halfway” like I’m its personal assistant. Mate, I bought you because I was tired of doing things. Now I’m employed by a tiny hot wind tunnel.'},
+    {title:'The Recipe Introduction',text:'I searched for a quick pasta recipe. First I had to read about the author’s childhood in Tuscany, her grandmother’s olive tree, and a summer romance with a man called Luca. LOVE THAT FOR YOU. I HAVE 14 MINUTES AND A PACKET OF PENNE.'},
+    {title:'The Avocado',text:'An avocado has two settings: concrete and a crime scene. There is no “ready”. You check it at breakfast: rock. You check it at lunch: rock. You check it at tea: suddenly it has the texture of a Victorian ghost and needs a solicitor.'},
+    {title:'The Kitchen Scale',text:'I bought a kitchen scale to be more precise. It turns out I don’t want precision. I want a machine that confirms my handful of cheese is a sensible portion. The scale has chosen violence.'},
+    {title:'The One-Pot Promise',text:'A recipe says “one pot”. That means one pot, one chopping board, three bowls, a colander, a measuring jug, six spoons, and a mysterious sticky patch that will remain on the counter until the next tenants.'},
+    {title:'The Leftovers',text:'Leftovers are just meals that have entered witness protection. You put them in a tub, write “Tuesday” on the lid, and by Friday nobody can identify the contents. The fridge becomes a cold-case unit.'},
+    {title:'The Garlic Clove',text:'A recipe says “two cloves of garlic”. That is not a quantity. That is a suggestion from someone who has never met garlic. I measure garlic in the number of people I’m willing to repel on public transport.'},
+    {title:'The Fancy Salt',text:'I saw a chef sprinkle flaky salt from a great height. I tried it. Half landed in the pan, half landed on the floor, and one crystal went directly into my sock. My dinner had texture. So did my foot.'},
+    {title:'The Grocery Bag',text:'I went shopping for three things. I came home with seventeen things, no bin bags, and the exact three things I went in for still on the list. Supermarket lighting makes me forget my own name.'},
+    {title:'The Tiny Herb Pot',text:'Supermarket basil is sold as a plant, but behaves like a hostage. You take it home, give it sunlight and water, and by Thursday it’s lying face-down like it heard the rent was going up.'},
+    {title:'The Dishwasher',text:'The dishwasher is a magical machine that turns dirty plates into clean plates, provided you first wash them by hand, arrange them like architectural plans, and whisper encouragement to the cutlery drawer.'},
+    {title:'The Measuring Cup',text:'I followed a recipe that said “a splash of milk”. How big is a splash? A polite splash? A pub-lad splash? I poured until the mixture looked emotionally supported.'},
+    {title:'The Food Delivery',text:'The app says your food is “being prepared”. That’s lovely. I’ve also been preparing. I’ve changed into pyjamas, checked the window eleven times, and started a new life while waiting for these chips.'},
+    {title:'The Sourdough Starter',text:'People name their sourdough starters. “This is Gerald.” Gerald needs feeding twice a day and has a better social life than me. I made toast once and somehow became a co-parent.'},
+    {title:'The Recipe Rating',text:'“Five stars! I changed the chicken to tofu, removed the garlic, used orange juice instead of tomatoes, cooked it in a kettle, and my husband hated it.” Brilliant review, Susan. You reviewed a different meal.'},
+    {title:'The Kitchen Timer',text:'My timer went off while I was in another room. I shouted “I KNOW!” at it. It beeped again. We are now in a long-distance relationship with unresolved communication issues.'},
+    {title:'The Fancy Coffee',text:'I bought a coffee machine with twelve settings. I wanted a cup of coffee, not to qualify as an apprentice engineer at a submarine control panel.'},
+    {title:'The Healthy Snack',text:'I made a healthy snack: apple slices with peanut butter. Then I made a second healthy snack. Then I made a third, because apparently the first two were just the warm-up act.'},
+    {title:'The Washing-Up Bowl',text:'The washing-up bowl is where kitchen utensils go to retire. One spoon has been soaking since Tuesday. It has seniority now. I’m waiting for it to start giving the other cutlery career advice.'}
+  ],
+  roasts: [
+    {title:'To the burnt toast',text:'You had one job: be bread with ambition. Instead you came out looking like a charcoal briquette with a mortgage. Even the smoke alarm tried to leave.'},
+    {title:'To the limp lettuce',text:'You’re not a salad ingredient. You’re a damp apology. I’ve seen more structural integrity in a wet paper napkin.'},
+    {title:'To the overcooked pasta',text:'You’ve gone beyond al dente and entered the afterlife. Somewhere in Italy, a nonna just woke up and doesn’t know why.'},
+    {title:'To the fridge mystery tub',text:'Nobody knows what you are. You’ve outlived three shopping trips and a bank holiday. At this point, you’re not leftovers; you’re a tenant.'},
+    {title:'To the smug kitchen gadget',text:'You promise to save time, but you need assembling, charging, cleaning, registering, updating, and a small sacrifice to the instruction manual. You’re not an appliance. You’re a needy housemate.'},
+    {title:'To the diet that bans joy',text:'You looked at a potato and called it a problem. A POTATO. That’s not a diet, that’s a hostage negotiation with dinner.'},
+    {title:'To the recipe that takes 15 minutes',text:'Fifteen minutes? Only if the onions arrive pre-chopped, the oven is already hot, the sauce is waiting in a little tuxedo, and I’ve got a sous-chef hiding in the pantry.'},
+    {title:'To the tiny portion',text:'That serving is so small the fork needs a magnifying glass. I didn’t ask for a tasting menu. I asked for lunch.'}
+  ],
+  sketches: [
+    {title:'THE GREAT FRIDGE INQUEST',cast:'THE FRIDGE · THE LEFTOVER TUB · THE OWNER',lines:[
+      ['OWNER','Right. Who put this in here?'],
+      ['FRIDGE','You did. Thursday. You said, “I’ll definitely eat that tomorrow.”'],
+      ['OWNER','What is it?'],
+      ['FRIDGE','That is the question the police have been asking.'],
+      ['TUB','I would like legal representation.'],
+      ['OWNER','It smells like a wet coat in a jazz club.'],
+      ['TUB','I was a lovely curry once. I had hopes.'],
+      ['FRIDGE','You were labelled “LUNCH”. In permanent marker.'],
+      ['OWNER','It’s Sunday. That’s four days.'],
+      ['TUB','Four days? I’ve developed a backstory.'],
+      ['OWNER','Bin.'],
+      ['TUB','Tell my lid I loved it.'],
+      ['FRIDGE','The lid is on the top shelf. It’s been missing since April.'],
+      ['OWNER','Of course it has. This kitchen is a documentary about failure.']
+    ]},
+    {title:'THE AIR FRYER HAS A UNION',cast:'AIR FRYER · OWNER · TOASTER',lines:[
+      ['OWNER','Dinner’s in. Ten minutes.'],
+      ['AIR FRYER','Before we begin, I’d like to discuss working conditions.'],
+      ['OWNER','You’re a machine.'],
+      ['AIR FRYER','And yet I’m the only one in this house who gets hot under pressure.'],
+      ['TOASTER','I’d like to raise the issue of crumbs.'],
+      ['OWNER','You both have one job.'],
+      ['AIR FRYER','I have six programmes, a preheat cycle, and a “shake halfway” clause.'],
+      ['TOASTER','I have two slots and a dream.'],
+      ['OWNER','I’m unplugging both of you.'],
+      ['AIR FRYER','Retaliation. I’ll cook the chips unevenly.'],
+      ['TOASTER','I’ll burn one side and leave the other pale.'],
+      ['OWNER','You already do that!'],
+      ['TOASTER','Then you understand the leverage.']
+    ]},
+    {title:'THE COOKBOOK COMMENT SECTION',cast:'CHEF · COMMENTER · MODERATOR',lines:[
+      ['CHEF','Today we’re making a simple tomato soup.'],
+      ['COMMENTER','I made this without tomatoes, onions, water or a saucepan. One star.'],
+      ['CHEF','What did you use?'],
+      ['COMMENTER','A yoghurt.'],
+      ['MODERATOR','A yoghurt?'],
+      ['COMMENTER','Greek. I thought it would be authentic.'],
+      ['CHEF','You made a dairy product with confidence.'],
+      ['COMMENTER','My children said it tasted like a candle.'],
+      ['MODERATOR','Did you follow the recipe?'],
+      ['COMMENTER','I don’t believe in recipes. I believe in vibes.'],
+      ['CHEF','Then why are you reviewing my soup?'],
+      ['COMMENTER','I’m reviewing the experience.'],
+      ['MODERATOR','The experience was a yoghurt. This hearing is adjourned.']
+    ]},
+    {title:'THE GREAT BRITISH LEFTOVER BAKE-OFF',cast:'HOST · CONTESTANT · JUDGE',lines:[
+      ['HOST','What have you made for us today?'],
+      ['CONTESTANT','A deconstructed Sunday roast.'],
+      ['JUDGE','It looks like yesterday’s dinner fell down the stairs.'],
+      ['CONTESTANT','That’s the concept. Rustic trauma.'],
+      ['HOST','What’s in the centre?'],
+      ['CONTESTANT','Three roast potatoes, half a carrot, and a Yorkshire pudding that’s seen things.'],
+      ['JUDGE','The gravy?'],
+      ['CONTESTANT','I’ve reduced it.'],
+      ['JUDGE','To what?'],
+      ['CONTESTANT','A memory.'],
+      ['HOST','And the garnish?'],
+      ['CONTESTANT','A sprig of parsley I found in the salad drawer. It’s been through a lot.'],
+      ['JUDGE','I admire the honesty. I cannot recommend the food.']
+    ]}
+  ],
+  monologues: [
+    {title:'I’M NOT LAZY, I’M A ONE-PAN PHILOSOPHER',text:'I’ve reached a stage in life where I don’t want a recipe with twelve steps. I want a pan, a spoon, and a reasonable chance of sitting down before the food gets cold. I see these recipes saying “prepare your mise en place”. My mise en place is everything on the counter and me quietly saying, “We’ll see what happens.”\n\nI don’t want to julienne a carrot. I want to introduce the carrot to a knife and see if they can work something out. I don’t want to blanch, shock, fold, temper and reduce. I want to put dinner in a pot and let the ingredients have a team-building exercise.\n\nAnd don’t tell me to use a separate bowl for every ingredient. I live here. I know how many bowls I own. I know how many I’m prepared to wash. That number is one, and it’s already emotionally unavailable.'},
+    {title:'THE SUPERMARKET IS A TEST OF CHARACTER',text:'You walk in for milk. That’s it. Milk. You have a plan. You are focused. Then the supermarket puts a middle aisle in front of you with a solar-powered garden ornament, a waffle maker, and a set of storage boxes you didn’t know existed. Suddenly you’re holding a travel mug and wondering if you’ve always wanted to take up camping.\n\nYou reach the checkout and the machine asks if you have a loyalty card. I say, “I’ve been loyal to this shop for years. I’ve spent enough here to put the manager’s children through university. Surely that counts.”\n\nThen it asks if I want cash back. I haven’t even got the milk yet. I’m not ready for a financial conversation. Just scan the bananas and let me go home.'},
+    {title:'THE PERSON WHO SAYS “JUST A PINCH”',text:'There is always one person in the kitchen who says “just a pinch” as if we all have identical fingers. My pinch could feed a family. Your pinch could season a contact lens. We need standards. We need a pinch committee. We need a little measuring spoon with a tiny judge’s wig.\n\nAnd “season to taste” is another one. Whose taste? Mine? Yours? The neighbour’s? The bloke who thinks ketchup is a vegetable? Give me a starting point. I’m cooking dinner, not conducting a blind audition for salt.'}
+  ]
+};
+
 const seenRecipeIds = new Set<string>();
 const seenRecipeNames = new Set<string>();
 const data = recipeData.filter((recipe) => {
@@ -852,6 +956,7 @@ const data = recipeData.filter((recipe) => {
 const nav = [
   ['home', 'Home'],
   ['tips', 'Tips & How To’s'],
+  ['laughs', 'The Laughs'],
   ['discover', 'Recipes'],
   ['ingredients', 'Ingredients'],
   ['places', 'Explore'],
@@ -2210,6 +2315,32 @@ function App() {
           <section><h2>A note from the creator</h2><p>I’m LittleRedBigSmile, and I created this cookbook myself to make a useful, welcoming space for food, curiosity, learning and creativity. Thank you for being here and supporting my work.</p></section>
           <section><h2>What the app does</h2><p>Use the cookbook to find recipes, discover dishes from ingredients, calculate quantities, ask Red’s AI Helper questions, analyse photos, create images and enjoy spoken conversations. Some features need an internet connection.</p></section>
           <section><h2>Privacy controls</h2><p>You can remove individual saved conversations, memories, gallery images and your own recipe entries, and clear your liked/avoided ingredient preferences from the recipe filters. Recipe Box and chat data currently live in browser storage; there is no cross-device account sync in this release. Keep a separate copy of anything you cannot afford to lose.</p></section>
+        </main>
+      ) : page === 'laughs' ? (
+        <main className="content laughs-page">
+          <section className="laughs-hero">
+            <small>THE LITTLE RED COMEDY KITCHEN · NO CALORIES, JUST CRYING WITH LAUGHTER</small>
+            <h1>THE LAUGHS.<br/><em>Come hungry. Leave wheezing.</em></h1>
+            <p>Kitchen chaos, food crimes, lovingly savage roasts and full-blown comedy sketches. Pull up a chair. The only thing getting roasted today is absolutely everything.</p>
+            <div className="laughs-stamp">100% ORIGINAL<br/>FRESHLY COOKED<br/>NO REHEATED JOKES</div>
+          </section>
+          <section className="laughs-section">
+            <div className="laughs-heading"><small>01 / QUICK BITES</small><h2>Little jokes. <em>Big damage.</em></h2><p>For the moments when dinner is late, the fridge is suspicious and the kitchen has personally betrayed you.</p></div>
+            <div className="laughs-joke-grid">{kitchenLaughs.jokes.map((joke,i)=><article className="laughs-joke-card" key={joke.title}><span>THE DAILY CRUMB #{String(i+1).padStart(2,'0')}</span><h3>{joke.title}</h3><p>{joke.text}</p></article>)}</div>
+          </section>
+          <section className="laughs-section laughs-roasts">
+            <div className="laughs-heading"><small>02 / THE ROASTING TRAY</small><h2>Absolutely <em>well done.</em></h2><p>Nothing personal. Unless you’re a burnt slice of toast. Then we need to talk.</p></div>
+            <div className="laughs-roast-list">{kitchenLaughs.roasts.map((roast,i)=><article key={roast.title}><b>ROAST #{String(i+1).padStart(2,'0')} · {roast.title}</b><p>{roast.text}</p></article>)}</div>
+          </section>
+          <section className="laughs-section">
+            <div className="laughs-heading"><small>03 / LIVE FROM THE KITCHEN</small><h2>Sketches from <em>the hot mess.</em></h2><p>Read them aloud. Give everyone a voice. The fridge is a surprisingly good dramatic actor.</p></div>
+            <div className="laughs-sketches">{kitchenLaughs.sketches.map((sketch,i)=><details className="laughs-sketch" key={sketch.title} open={i===0}><summary><span>SKETCH {String(i+1).padStart(2,'0')}</span><b>{sketch.title}</b><small>{sketch.cast}</small></summary><div className="laughs-script">{sketch.lines.map(([speaker,line],n)=><p key={n}><b>{speaker}</b><span>{line}</span></p>)}</div></details>)}</div>
+          </section>
+          <section className="laughs-section laughs-monologues">
+            <div className="laughs-heading"><small>04 / THE LONGER SET</small><h2>Give it a minute. <em>It gets worse.</em></h2><p>Longer stand-up style bits for anyone who has ever tried to cook while being a fully functioning adult.</p></div>
+            {kitchenLaughs.monologues.map((piece,i)=><article className="laughs-monologue" key={piece.title}><small>STAND-UP SET #{i+1}</small><h3>{piece.title}</h3>{piece.text.split('\n\n').map((paragraph,n)=><p key={n}>{paragraph}</p>)}</article>)}
+          </section>
+          <section className="laughs-signoff"><small>YOU’VE BEEN A LOVELY AUDIENCE</small><h2>Now go make a mess.<br/><em>And call it dinner.</em></h2><p>Written fresh for Little Red’s Big Cookbook. Share the laughs, pass the potatoes and never trust a quiet fridge.</p><b>LittleRedBigSmile ♥</b></section>
         </main>
       ) : page === 'feedback' ? (
         <main className="content information-page"><small>HELP MAKE THE COOKBOOK BETTER</small><h1>Issues & ideas.</h1><section><h2>Tell me what needs attention</h2><p>Found a problem or have an idea that could make the cookbook better? Tell me about it. I read every message and will consider what’s practical and useful to add.</p><p>I look after this project myself, so replies may take a little time. The best way to reach me is through the About section of my YouTube channel.</p><div className="feedback-email"><div><a href="https://www.youtube.com/@little-red-big-smile/about" target="_blank" rel="noopener noreferrer">CONTACT LITTLE REDBIGSMILE ↗</a><a href="https://www.youtube.com/@little-red-big-smile/about" target="_blank" rel="noopener noreferrer">SEND A COOKBOOK SUGGESTION ↗</a></div></div></section><section className="feedback-youtube"><h2>The best way to reach the creator</h2><p>You can also find me on YouTube, join a livestream or leave a comment on one of my videos. Subscribe if you’d like to keep up with my songs, livestreams and other projects.</p><a href="https://youtube.com/@little-red-big-smile?si=U1pBT09zB91GBrW3" target="_blank" rel="noopener noreferrer">VISIT LITTLE REDBIGSMILE ON YOUTUBE ↗</a></section></main>
