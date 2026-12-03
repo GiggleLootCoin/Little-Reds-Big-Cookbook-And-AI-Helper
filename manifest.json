@@ -1,7 +1,7 @@
 {
   "name": "Little Red’s Big Cookbook And AI Helper",
   "short_name": "Red’s Cookbook",
-  "description": "Ingredient-led recipes with a built-in Red’s AI Helper by LittleRedBigSmile.",
+  "description": "Ingredient-led recipes with a built-in AI companion by LittleRedBigSmile.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -9,12 +9,6 @@
   "theme_color": "#c63835",
   "orientation": "any",
   "icons": [
-    {
-      "src": "./icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
     {
       "src": "./images/cookbook-cover-original.png",
       "sizes": "any",
