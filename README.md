@@ -45,7 +45,9 @@ No conversational AI model is downloaded to the phone. Piper is a separate speec
 
 AI can make mistakes. Do not rely on it as the sole authority for allergy, medical, legal or critical food-safety decisions; verify important information with authoritative sources.
 
-## Creator and support
+## Creator and contact
+
+This is my personal project, created by me, **LittleRedBigSmile**. I work on it independently; there is no company or support team behind it.
 
 Creator credit: **LittleRedBigSmile**
 
