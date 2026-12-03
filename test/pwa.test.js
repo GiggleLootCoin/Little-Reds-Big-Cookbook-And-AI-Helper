@@ -9,7 +9,7 @@ test('PWA cache updates do not clear caches belonging to other apps on the same 
   assert.doesNotMatch(worker, /filter\(key => key !== CACHE\)/);
 });
 
-test('installable manifest uses the original cookbook cover and a relative scope', async () => {
+test('installable manifest provides standard app icons and a relative scope', async () => {
   const manifest = JSON.parse(await readFile(new URL('../public/manifest.json', import.meta.url), 'utf8'));
   const sourceManifest = JSON.parse(await readFile(new URL('../manifest.json', import.meta.url), 'utf8'));
   assert.deepEqual(manifest, sourceManifest, 'source and deployed manifests must stay aligned');
@@ -17,19 +17,13 @@ test('installable manifest uses the original cookbook cover and a relative scope
   assert.equal(manifest.scope, './');
   assert.equal(manifest.display, 'standalone');
   assert.match(manifest.description, /built-in AI companion/i);
-  assert.deepEqual(manifest.icons, [{
-    src: './images/cookbook-cover-original.png',
-    sizes: '1254x1254',
-    type: 'image/png',
-    purpose: 'any'
-  }]);
-  const cover = await readFile(new URL('../public/images/cookbook-cover-original.png', import.meta.url));
-  assert.equal(cover.readUInt32BE(0), 0x89504e47);
-  assert.equal(cover.readUInt32BE(16), 1254);
-  assert.equal(cover.readUInt32BE(20), 1254);
-  assert.equal(manifest.icons[0].sizes, `${cover.readUInt32BE(16)}x${cover.readUInt32BE(20)}`);
+  assert.ok(manifest.icons.some(icon => icon.src === './icon-192.png' && icon.sizes === '192x192' && icon.type === 'image/png' && icon.purpose === 'any'));
+  assert.ok(manifest.icons.some(icon => icon.src === './icon.svg' && icon.sizes === '512x512' && icon.type === 'image/svg+xml'));
+  const icon = await readFile(new URL('../public/icon-192.png', import.meta.url));
+  assert.equal(icon.readUInt32BE(0), 0x89504e47);
+  assert.equal(icon.readUInt32BE(16), 192);
+  assert.equal(icon.readUInt32BE(20), 192);
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
-  assert.ok(html.includes('rel="icon" type="image/png" href="./images/cookbook-cover-original.png"'));
-  assert.ok(html.includes('rel="apple-touch-icon" href="./images/cookbook-cover-original.png"'));
-  assert.ok(!html.includes("cookbook-app-icon.jpg"));
+  assert.ok(html.includes('rel="icon" type="image/svg+xml" href="./icon.svg"'));
+  assert.ok(html.includes('rel="apple-touch-icon" sizes="192x192" href="./icon-192.png"'));
 });
