@@ -184,7 +184,7 @@ async function askSupabaseGemini(messages: Array<{ role: string; content: string
 async function askSupabaseSearch(query: string, signal: AbortSignal) {
   const response = await fetch(SUPABASE_URL + '/functions/v1/cookbook-ai', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', apikey: SUPABASE_ANON_KEY },
+    headers: { 'Content-Type': 'application/json', ...(await authHeaders()) },
     body: JSON.stringify({ route: '/api/search', payload: { query } }),
     signal,
   });
