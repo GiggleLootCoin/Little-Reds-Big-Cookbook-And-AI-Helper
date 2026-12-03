@@ -2,7 +2,7 @@
 
 **Created by LittleRedBigSmile**
 
-A phone-first, installable cookbook and general-purpose AI companion. The cookbook is ingredient-led: enter what you have and discover dishes you can make. It is not a day-by-day meal plan.
+A phone-first, installable cookbook and general-purpose AI Helper. The cookbook is ingredient-led: enter what you have and discover dishes you can make. It is not a day-by-day meal plan.
 
 ## What is included
 
@@ -11,7 +11,7 @@ A phone-first, installable cookbook and general-purpose AI companion. The cookbo
 - Personal recipe filters for ingredients a person likes or wants to avoid, saved locally on that device and easy to clear.
 - Detailed recipes with metric quantities, preparation and cooking times, numbered methods and chef’s notes.
 - Adjustable servings and kitchen measurement conversions.
-- Red’s general-purpose AI companion for cooking, calculations, everyday questions, learning, creativity and problem-solving.
+- Red’s AI Helper, a general-purpose assistant for cooking, calculations, everyday questions, learning, creativity and problem-solving.
 - Live web search for current information, with clickable source links when search results are successfully retrieved.
 - Photo analysis for selected camera/gallery images, including ingredient identification and label reading.
 - AI image creation through community providers, with successful creations saved to the local gallery. Providers may be rate-limited or unavailable; the app reports failures rather than pretending.
