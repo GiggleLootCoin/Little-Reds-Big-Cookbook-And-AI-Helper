@@ -1863,3 +1863,13 @@ html,body{background:#0b0a0c;color:#f7eee7}
 .book-health-section{background:linear-gradient(160deg,#201519,#100e12)}
 .book-health-section>h2 em{color:#e69a7d}
 @media print{.book-health-section{background:#fff}.book-health-section>h2 em{color:#7e2935}}
+
+
+/* Original creator-supplied cookbook cover: show the complete cover artwork, never crop it into a food photograph. */
+.cookbook-cover-feature{height:clamp(360px,62vw,760px);min-height:360px;background:#09090b;display:grid;place-items:center;padding:18px}
+.cookbook-cover-feature>img{position:relative;inset:auto;width:100%;height:100%;max-width:100%;object-fit:contain;object-position:center;background:#09090b;animation:none}
+.signature-book-art>img{object-fit:contain!important;object-position:center;background:#09090b}
+.home-book-preview img{object-fit:contain!important;object-position:center;background:#09090b}
+.image-unavailable{background:transparent!important}
+.image-unavailable img{display:none!important}
+@media(max-width:650px){.cookbook-cover-feature{height:clamp(300px,105vw,520px);min-height:300px;padding:10px}}
