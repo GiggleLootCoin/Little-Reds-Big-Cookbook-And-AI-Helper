@@ -116,26 +116,10 @@ async function withProviderTimeout<T>(
 const SUPABASE_URL = 'https://pikjqncyiunmheyfgmll.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_f-dgKx9zNF-GRg1kTsnnnA_34W8_4G5';
 
-let supabaseGeminiConfigured: boolean | null = null;
-async function isSupabaseGeminiConfigured(signal: AbortSignal) {
-  if (supabaseGeminiConfigured !== null) return supabaseGeminiConfigured;
-  try {
-    const response = await fetch(SUPABASE_URL + '/functions/v1/cookbook-ai', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', apikey: SUPABASE_ANON_KEY },
-      body: JSON.stringify({ route: '/api/health' }),
-      signal,
-    });
-    const result = await response.json().catch(() => ({}));
-    if (response.ok && typeof result?.aiConfigured === 'boolean') {
-      supabaseGeminiConfigured = result.aiConfigured;
-      return supabaseGeminiConfigured;
-    }
-  } catch {
-    // If the health check itself is unreachable, still try Gemini once before falling back.
-  }
-  return true;
-}
+// Always attempt the private Gemini gateway first. A cached health-check result can
+// become stale after a secret is added or rotated, so the real request is the
+// authoritative test. A missing/invalid key returns a useful error and falls
+// through to the community providers below.
 
 const LANGUAGE_NAMES: Record<string, string> = {
   'en-GB': 'English (UK)', 'en-US': 'English (US)',
@@ -243,18 +227,11 @@ async function askHostedAI(messages: Array<{ role: string; content: string }>, l
       ];
     }
     const providers: Array<[string, () => Promise<{ answer: string; sources: Array<{ title: string; url: string }> }>]> = [];
-    const geminiReady = await withProviderTimeout(
-      signal => isSupabaseGeminiConfigured(signal),
+    providers.push(['Supabase Gemini', async () => withProviderTimeout(
+      signal => askSupabaseGemini(workingMessages, language, signal, false),
       controller.signal,
-      3500,
-    ).catch(() => true);
-    if (geminiReady) {
-      providers.push(['Supabase Gemini', async () => withProviderTimeout(
-        signal => askSupabaseGemini(workingMessages, language, signal, false),
-        controller.signal,
-        18000,
-      )]);
-    }
+      18000,
+    )]);
     providers.push(
       ['Kilo free model router', async () => ({
         answer: await withProviderTimeout(signal => askKiloAI(workingMessages, signal), controller.signal, 20000),
