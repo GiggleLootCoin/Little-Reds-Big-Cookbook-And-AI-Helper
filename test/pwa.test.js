@@ -19,7 +19,7 @@ test('installable manifest uses the original cookbook cover and a relative scope
   assert.match(manifest.description, /built-in AI companion/i);
   assert.deepEqual(manifest.icons, [{
     src: './images/cookbook-cover-original.png',
-    sizes: 'any',
+    sizes: '1254x1254',
     type: 'image/png',
     purpose: 'any'
   }]);
@@ -27,6 +27,7 @@ test('installable manifest uses the original cookbook cover and a relative scope
   assert.equal(cover.readUInt32BE(0), 0x89504e47);
   assert.equal(cover.readUInt32BE(16), 1254);
   assert.equal(cover.readUInt32BE(20), 1254);
+  assert.equal(manifest.icons[0].sizes, `${cover.readUInt32BE(16)}x${cover.readUInt32BE(20)}`);
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
   assert.ok(html.includes('rel="icon" type="image/png" href="./images/cookbook-cover-original.png"'));
   assert.ok(html.includes('rel="apple-touch-icon" href="./images/cookbook-cover-original.png"'));
