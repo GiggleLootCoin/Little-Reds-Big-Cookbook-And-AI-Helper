@@ -1109,12 +1109,17 @@ function App() {
     if (piper.TtsSession._instance && piper.TtsSession._instance.voiceId !== voiceId) {
       piper.TtsSession._instance = null;
     }
-    const session = await piper.TtsSession.create({
-      voiceId,
-      progress: onProgress,
-      fallbackStrategy: 'cdn'
-    });
-    return { piper, session };
+    try {
+      const session = await piper.TtsSession.create({
+        voiceId,
+        progress: onProgress,
+        fallbackStrategy: 'cdn'
+      });
+      return { piper, session };
+    } catch (error) {
+      piper.TtsSession._instance = null;
+      throw error;
+    }
   }
   async function downloadSelectedVoice() {
     if (selectedVoice === 'device') return;
