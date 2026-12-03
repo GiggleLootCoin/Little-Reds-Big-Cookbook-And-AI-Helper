@@ -17,7 +17,7 @@ a{color:var(--tomato);text-decoration:none}
 a:hover{text-decoration:underline}
 .app{min-height:100vh;overflow:hidden;padding-bottom:120px;background:var(--paper)}
 header{height:82px;display:flex;align-items:center;gap:20px;padding:0 clamp(16px,5vw,76px);position:sticky;top:0;z-index:50;background:rgba(250,247,240,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(18px)}
-.logo{width:47px;height:47px;flex:0 0 47px;display:grid;place-items:center;border-radius:50%;background:var(--tomato);border:1px solid #8e2c23;color:#fff;font:italic 24px 'DM Serif Display',Georgia,serif;box-shadow:0 6px 18px #842b232b}
+.logo{width:47px;height:47px;flex:0 0 47px;display:block;object-fit:contain;border-radius:12px;box-shadow:0 5px 16px #842b232b}
 .brand{display:flex;flex-direction:column;gap:2px;min-width:max-content;color:var(--ink);font-size:12px;font-weight:800;letter-spacing:2px}
 .brand span{color:var(--tomato);font-size:10px;letter-spacing:3.7px}
 .brand small{color:var(--muted);font-size:8px;letter-spacing:1.35px;font-weight:700}
@@ -338,7 +338,7 @@ footer span{line-height:1.5}
  body{padding-bottom:0}
  .app{padding-bottom:145px}
  header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;padding:9px 12px}
- .logo{width:39px;height:39px;flex-basis:39px;font-size:20px}
+ .logo{width:39px;height:39px;flex-basis:39px}
  .brand{min-width:0;font-size:10px;letter-spacing:1.4px}
  .brand span{font-size:9px;letter-spacing:2.3px}
  .brand small{font-size:7px;letter-spacing:.6px}
@@ -644,7 +644,7 @@ img{display:block;max-width:100%;background:#e8dfd2;color:transparent}
 /* Premium editorial refinement — remove monogram circles and strengthen hierarchy */
 @media screen{
   header{gap:clamp(14px,2.2vw,30px);padding-inline:clamp(18px,5vw,76px);background:rgba(250,247,240,.97);border-bottom:1px solid #d8c8b7;box-shadow:0 5px 24px rgba(39,27,19,.045)}
-  .logo,.signature-edition-mark{display:none!important}
+  .signature-edition-mark{display:none!important}
   .brand{gap:3px;min-width:max-content;line-height:1.05}
   .brand>b{font-size:13px;letter-spacing:.19em}
   .brand>span{font-size:11px;letter-spacing:.28em}
@@ -708,7 +708,7 @@ img{display:block;max-width:100%;background:#e8dfd2;color:transparent}
   .collection-card{box-shadow:0 5px 18px rgba(45,32,20,.05)}
 }
 @media print{
-  .logo,.signature-edition-mark{display:none!important}
+  .signature-edition-mark{display:none!important}
 }
 
 
