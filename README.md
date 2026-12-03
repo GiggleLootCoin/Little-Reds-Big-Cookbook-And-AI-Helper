@@ -47,13 +47,13 @@ AI can make mistakes. Do not rely on it as the sole authority for allergy, medic
 
 ## Creator and contact
 
-This is my personal project, created by me, **LittleRedBigSmile**. I work on it independently; there is no company or support team behind it.
+This is my personal project. I’m **LittleRedBigSmile**, and I create and look after the cookbook myself. There is no company or support team behind it.
 
 Creator credit: **LittleRedBigSmile**
 
 YouTube About: https://www.youtube.com/@little-red-big-smile/about
 
-Creator contact information is available in the About section of the LittleRedBigSmile YouTube channel.
+For cookbook questions, issues or suggestions, contact me at **littleredbigsmile@gmail.com**. I also share my other work on my YouTube channel.
 
 ## Build and validation
 
