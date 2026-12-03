@@ -1620,7 +1620,7 @@ function App() {
       <div className="always-ai" role="region" aria-label="Quick access to Red’s AI Helper">
         <div className="always-ai-label"><Sparkles size={17}/><span><b>RED’S AI HELPER</b><small>Recipes · cooking help · everyday answers · creative ideas</small></span></div>
         <form className="always-ai-form" onSubmit={e => { e.preventDefault(); const question = dockInput.trim(); if (!question || busy) return; setDockInput(''); setActive(null); setPage('assistant'); ask(question); }}>
-          <input aria-label="Ask Red’s AI Helper Helper" value={dockInput} onChange={e => setDockInput(e.target.value)} placeholder="Ask Red’s AI Helper anything…" />
+          <input aria-label="Ask Red’s AI Helper" value={dockInput} onChange={e => setDockInput(e.target.value)} placeholder="Ask Red’s AI Helper anything…" />
           <button type="button" className="always-ai-mic" onClick={() => { setActive(null); setPage('assistant'); mic(); }} disabled={busy || listening} aria-label="Speak to Red’s AI"><Mic size={19}/></button>
           <button type="submit" className="always-ai-send" disabled={busy || !dockInput.trim()} aria-label="Send question to Red’s AI"><Send size={18}/><span>ASK</span></button>
         </form>
