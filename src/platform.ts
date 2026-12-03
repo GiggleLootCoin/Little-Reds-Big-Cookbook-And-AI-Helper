@@ -211,7 +211,7 @@ function getLiveSearchQuery(message: string) {
 function requiresLiveWebSearch(messages: Array<{ role: string; content: string }>) {
   const latest = [...messages].reverse().find(message => message.role === 'user')?.content || '';
   if (isWebSearchCapabilityQuestion(latest)) return false;
-  return /\b(search|google|web search|look up|look for|find(?: me)?|research|give (?:me )?sources|cite sources|check (?:the )?(?:latest|current)|latest|today|right now|currently|this week|recent news|breaking news|current price|weather|opening hours|live availability)\b/i.test(latest);
+  return /\\b(search|google|web search|look up|look for|find(?: me)?|research|give (?:me )?sources|cite sources|check (?:the )?(?:latest|current)|latest|today|right now|currently|this week|recent news|breaking news|news|updates?|updated|release|version|who won|results?|scores?|forecast|election|law|laws|regulation|policy|statistics|stud(?:y|ies)|papers?|publications?|reviews?|best|top|near me|nearby|where can i buy|buy online|current price|price|cost|weather|opening hours|live availability|schedule|availability)\\b/i.test(latest);
 }
 
 async function askHostedAI(messages: Array<{ role: string; content: string }>, language: string) {
@@ -234,7 +234,7 @@ async function askHostedAI(messages: Array<{ role: string; content: string }>, l
     }
     const providers: Array<[string, () => Promise<{ answer: string; sources: Array<{ title: string; url: string }> }>]> = [];
     providers.push(['Supabase Gemini', async () => withProviderTimeout(
-      signal => askSupabaseGemini(workingMessages, language, signal, false),
+      signal => askSupabaseGemini(workingMessages, language, signal, needsLiveSearch),
       controller.signal,
       14000,
     )]);
@@ -258,7 +258,7 @@ async function askHostedAI(messages: Array<{ role: string; content: string }>, l
     }
     if (winner) {
       const { name, result } = winner;
-      const finalSources = needsLiveSearch ? liveSources : result.sources;
+      const finalSources = needsLiveSearch ? [...liveSources, ...result.sources.filter(source => !liveSources.some(found => found.url === source.url))] : result.sources;
       const sourceText = finalSources.length
         ? '\n\nSources\n' + finalSources.map((source, index) => (index + 1) + '. [' + source.title + '](' + source.url + ')').join('\n')
         : '';
