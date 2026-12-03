@@ -120,10 +120,10 @@ test('the service worker shipped by Vite uses the same fresh cache version as it
   assert.match(deployed, /little-red-cookbook-v88/);
 });
 
-test('Gemini is the primary hosted AI and public free providers are explicit fallbacks', () => {
+test('Gemini is primary and the verified free AI fallback is tried next', () => {
   assert.ok(platform.includes("['Supabase Gemini', async () =>"));
-  assert.ok(platform.indexOf("['Supabase Gemini'") < platform.indexOf("['Kilo free model router'"));
-  assert.ok(platform.indexOf("['Kilo free model router'") < platform.indexOf("['Vexa AI'"));
+  assert.ok(platform.indexOf("['Supabase Gemini'") < platform.indexOf("['Vexa AI'"));
+  assert.ok(platform.indexOf("['Vexa AI'") < platform.indexOf("['Kilo free model router'"));
   assert.ok(platform.includes('function languageLabel'));
   assert.ok(platform.includes("es: 'Spanish'"));
 });
