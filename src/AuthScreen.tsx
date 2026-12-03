@@ -23,7 +23,7 @@ export default function AuthScreen({ user, onContinue }: Props) {
           options: { data: { display_name: displayName.trim() }, emailRedirectTo: 'https://gigglelootcoin.github.io/Little-Reds-Big-Cookbook-And-AI-Helper/' },
         });
         if (error) throw error;
-        if (!data.session) setMessage('Account created. Check your email for the confirmation link, then return here to sign in.');
+        if (!data.session) setMessage('A warm welcome! I’m so glad you’re here. I created this cookbook myself, and I hope it makes cooking easier, more affordable and more enjoyable. Please check your inbox for the confirmation link, then return here to sign in. If you need to contact me about the cookbook, write to littleredbigsmile@gmail.com.');
         else setMessage('Your account is ready.');
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
