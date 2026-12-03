@@ -1785,7 +1785,7 @@ function App() {
               <div className="creator-support-links">
                 <small>SUPPORT LINKS</small>
                 <div className="creator-music-links">
-                  <a href="https://littleredbigsmile-shop.fourthwall.com/" target="_blank" rel="noopener noreferrer">LittleRedBigSmile's Shop</a>
+                  <a href="https://littleredbigsmile-shop.fourthwall.com/" target="_blank" rel="noopener noreferrer">🛍 LittleRedBigSmile's Shop</a>
                   <a href="https://cash.app/$LittleRedBigSmile" target="_blank" rel="noopener noreferrer">CASH APP · $LittleRedBigSmile ↗</a>
                   <a href="https://buymeacoffee.com/littleredbigsmile" target="_blank" rel="noopener noreferrer">BUY ME A COFFEE · INTERNATIONAL ☕💕 ↗</a>
                 </div>
@@ -2233,11 +2233,11 @@ function App() {
         <span>By LittleRedBigSmile</span>
         <span>Good food. Big flavours. Creative ideas. Your kitchen, your way.</span>
         <a href="https://littleredbigsmile-shop.fourthwall.com/" target="_blank" rel="noopener noreferrer">LittleRedBigSmile's Shop</a>
-        <a href="https://youtube.com/@little-red-big-smile?si=U1pBT09zB91GBrW3" target="_blank" rel="noopener noreferrer">SUPPORT THE DEV · YOUTUBE ↗</a>
-        <a href="https://youtube.com/playlist?list=PLJjpSU2JUfak&si=8svXKNDe92XFA7__" target="_blank" rel="noopener noreferrer">LISTEN TO THE MUSIC ↗</a>
-        <a href="https://www.youtube.com/playlist?list=PLP6Bh2QOhlDM" target="_blank" rel="noopener noreferrer">LOVE SONGS BY LITTLEREDBIGSMILE ↗</a>
-        <a href="https://www.youtube.com/playlist?list=PLL6ycCI-V4bw" target="_blank" rel="noopener noreferrer">PUFF ON THIS! 🌬🔥♡ PLAYLIST ♡ BY LITTLEREDBIGSMILE ↗</a>
-        <a href="https://www.youtube.com/playlist?list=PLJFApLzOaNXQ" target="_blank" rel="noopener noreferrer">INSTRUMENTALS &amp; BEATS BY LITTLEREDBIGSMILE ↗</a>
+        <a href="https://youtube.com/@little-red-big-smile?si=U1pBT09zB91GBrW3" target="_blank" rel="noopener noreferrer">❤️ Visit My YouTube Channel ↗</a>
+        <a href="https://youtube.com/playlist?list=PLJjpSU2JUfak&si=8svXKNDe92XFA7__" target="_blank" rel="noopener noreferrer">🎶 Open The Music Playlists ↗</a>
+        <a href="https://www.youtube.com/playlist?list=PLP6Bh2QOhlDM" target="_blank" rel="noopener noreferrer">Love Songs By LittleRedBigSmile ↗</a>
+        <a href="https://www.youtube.com/playlist?list=PLL6ycCI-V4bw" target="_blank" rel="noopener noreferrer">Puff On This! 🌬🔥♡ Playlist ♡ By LittleRedBigSmile ↗</a>
+        <a href="https://www.youtube.com/playlist?list=PLJFApLzOaNXQ" target="_blank" rel="noopener noreferrer">Instrumentals &amp; Beats By LittleRedBigSmile ↗</a>
       </footer>
     </div>
   );
