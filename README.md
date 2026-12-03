@@ -41,7 +41,7 @@ No conversational AI model is downloaded to the phone. Piper is a separate speec
 - Image creation sends the written prompt to the selected image provider.
 - Piper speech is synthesised locally after the selected voice model and speech runtime have been downloaded. Device voice selection discovers the voices exposed by Android/browser speech services; available voices and quality depend on what is installed on the device. Speech recognition depends on Android/browser services.
 - Third-party providers process information sent to them under their own terms. Do not submit passwords, payment details, confidential material or private photographs.
-- The app does not currently provide customer accounts, encrypted cloud sync or cross-device storage.
+- Account registration and sign-in are handled by Supabase Auth. The app stores the account profile name in the cookbook database; favourites, personal recipes, ingredient preferences, chat history, saved memories and gallery copies remain on the current browser/device and do not automatically synchronise. There is no cross-device sync.
 
 AI can make mistakes. Do not rely on it as the sole authority for allergy, medical, legal or critical food-safety decisions; verify important information with authoritative sources.
 
@@ -49,9 +49,9 @@ AI can make mistakes. Do not rely on it as the sole authority for allergy, medic
 
 Creator credit: **LittleRedBigSmile**
 
-YouTube: https://youtube.com/@little-red-big-smile?si=U1pBT09zB91GBrW3
+YouTube About: https://www.youtube.com/@little-red-big-smile/about
 
-Project support: littleredsbigcookbook@gmail.com
+Creator contact information is available in the About section of the LittleRedBigSmile YouTube channel.
 
 ## Build and validation
 
