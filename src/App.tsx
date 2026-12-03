@@ -1092,6 +1092,14 @@ function App() {
     }
   }, [chatSessions]);
   useEffect(() => {
+    if (!('speechSynthesis' in window)) return;
+    const synth = window.speechSynthesis;
+    const updateVoices = () => setAvailableVoices(synth.getVoices().slice().sort((a, b) => a.lang.localeCompare(b.lang) || a.name.localeCompare(b.name)));
+    updateVoices();
+    synth.addEventListener('voiceschanged', updateVoices);
+    return () => synth.removeEventListener('voiceschanged', updateVoices);
+  }, []);
+  useEffect(() => {
     let active = true;
     import('@realtimex/piper-tts-web').then(async piper => {
       try { const stored = await piper.stored(); if (active) setDownloadedVoices(stored); }
@@ -1108,9 +1116,29 @@ function App() {
     { id: 'en_GB-cori-medium', label: 'Cori · British female', size: 'about 63 MB' },
     { id: 'en_GB-jenny_dioco-medium', label: 'Jenny Dioco · British female', size: 'about 63 MB' },
     { id: 'en_GB-alan-medium', label: 'Alan · British male', size: 'about 63 MB' },
+    { id: 'en_GB-northern_english_male-medium', label: 'Northern English · male', size: 'about 63 MB' },
+    { id: 'en_GB-southern_english_female-low', label: 'Southern English · female · LOW QUALITY', size: 'about 63 MB' },
     { id: 'en_US-amy-medium', label: 'Amy · American female', size: 'about 63 MB' },
+    { id: 'en_US-bryce-medium', label: 'Bryce · American male', size: 'about 63 MB' },
     { id: 'en_US-hfc_female-medium', label: 'HFC Female · American female', size: 'about 63 MB' },
-    { id: 'en_US-joe-medium', label: 'Joe · American male', size: 'about 63 MB' }
+    { id: 'en_US-hfc_male-medium', label: 'HFC Male · American male', size: 'about 63 MB' },
+    { id: 'en_US-joe-medium', label: 'Joe · American male', size: 'about 63 MB' },
+    { id: 'en_US-john-medium', label: 'John · American male', size: 'about 63 MB' },
+    { id: 'en_US-kristin-medium', label: 'Kristin · American female', size: 'about 63 MB' },
+    { id: 'en_US-kusal-medium', label: 'Kusal · American male', size: 'about 63 MB' },
+    { id: 'en_US-norman-medium', label: 'Norman · American male', size: 'about 63 MB' },
+    { id: 'en_US-sam-medium', label: 'Sam · American male', size: 'about 63 MB' },
+    { id: 'es_AR-daniela-high', label: 'Daniela · Argentine Spanish · HIGH QUALITY', size: 'about 114 MB' },
+    { id: 'es_ES-davefx-medium', label: 'Spanish · Spain · male', size: 'about 63 MB' },
+    { id: 'de_DE-thorsten-high', label: 'Thorsten · German male · HIGH QUALITY', size: 'about 114 MB' },
+    { id: 'fr_FR-siwis-medium', label: 'Siwis · French', size: 'about 63 MB' },
+    { id: 'it_IT-paola-medium', label: 'Paola · Italian female', size: 'about 63 MB' },
+    { id: 'nl_NL-ronnie-medium', label: 'Ronnie · Dutch male', size: 'about 63 MB' },
+    { id: 'hi_IN-priyamvada-medium', label: 'Priyamvada · Hindi female', size: 'about 63 MB' },
+    { id: 'ar_JO-kareem-medium', label: 'Kareem · Arabic male', size: 'about 63 MB' },
+    { id: 'pt_BR-cadu-medium', label: 'Cadu · Brazilian Portuguese male', size: 'about 63 MB' },
+    { id: 'ru_RU-irina-medium', label: 'Irina · Russian female', size: 'about 63 MB' },
+    { id: 'sv_SE-lisa-medium', label: 'Lisa · Swedish female', size: 'about 63 MB' }
   ];
   async function getPiperSession(voiceId: string, onProgress?: (progress: any) => void) {
     const piper = await import('@realtimex/piper-tts-web');
@@ -1130,7 +1158,7 @@ function App() {
     }
   }
   async function downloadSelectedVoice() {
-    if (selectedVoice === 'device') return;
+    if (selectedVoice === 'device' || selectedVoice.startsWith('device:')) return;
     setVoiceDownloadBusy(true); setVoiceDownloadStatus('Preparing voice download…');
     try {
       const { piper, session } = await getPiperSession(selectedVoice, (progress: any) => {
@@ -1148,10 +1176,12 @@ function App() {
       setVoiceDownloadStatus('Voice download failed: ' + (error instanceof Error ? error.message : String(error)) + '. Check connection and phone storage, then retry.');
     } finally { setVoiceDownloadBusy(false); }
   }
-  function previewDeviceVoice() { speakReply('Hello! This is a preview of your selected Piper voice.', language, true); }
+  function previewDeviceVoice() { speakReply('Hello! This is a preview of your selected voice. You can change it at any time.', language, true); }
   async function speakReply(text: string, locale = language, preview = false) {
     if (!voice && !preview) return;
-    if (selectedVoice !== 'device' && locale.toLowerCase().startsWith('en')) {
+    const usePhoneVoice = selectedVoice === 'device' || selectedVoice.startsWith('device:');
+    const selectedPiperLanguage = selectedVoice.split('-')[0].split('_')[0].toLowerCase();
+    if (!usePhoneVoice && selectedPiperLanguage === locale.toLowerCase().split('-')[0]) {
       const chunks: string[] = []; let remaining = text.trim();
       while (remaining.length > 700) { let cut = remaining.lastIndexOf(' ', 700); if (cut < 300) cut = 700; chunks.push(remaining.slice(0, cut)); remaining = remaining.slice(cut).trim(); }
       if (remaining) chunks.push(remaining);
@@ -1185,10 +1215,11 @@ function App() {
     const synth = window.speechSynthesis; synth.cancel();
     const utterance = new SpeechSynthesisUtterance(text); utterance.lang = locale; utterance.rate = 0.96; utterance.pitch = 1.04;
     const languagePrefix = locale.toLowerCase().split('-')[0];
-    const chosen = availableVoices.find(item => item.name === selectedVoice && item.lang.toLowerCase().startsWith(languagePrefix));
-    const matchingVoice = chosen || availableVoices.find(item => item.lang.toLowerCase().startsWith(languagePrefix)) || null;
+    const requestedDeviceName = selectedVoice.startsWith('device:') ? selectedVoice.slice(7) : '';
+    const chosen = requestedDeviceName ? availableVoices.find(item => item.name === requestedDeviceName) : null;
+    const matchingVoice = chosen || availableVoices.find(item => item.lang.toLowerCase().startsWith(languagePrefix)) || availableVoices[0] || null;
     if (matchingVoice) utterance.voice = matchingVoice;
-    utterance.onstart = () => { setVoiceSpeaking(true); setSpeechStatus('Speaking with your phone voice.'); };
+    utterance.onstart = () => { setVoiceSpeaking(true); setSpeechStatus('Speaking with ' + (matchingVoice?.name || 'your phone voice') + '.'); };
     utterance.onend = () => { setVoiceSpeaking(false); if (handsFreeRef.current && !preview) window.setTimeout(() => mic(), 500); };
     utterance.onerror = event => { setVoiceSpeaking(false); setSpeechStatus('Phone voice playback error: ' + (event.error || 'Playback failed.')); if (handsFreeRef.current && !preview) window.setTimeout(() => mic(), 800); };
     setSpeechStatus('Starting phone voice…'); synth.speak(utterance);
@@ -1930,10 +1961,10 @@ function App() {
           <section><h2>02 · Red’s AI Companion</h2><p>Open <b>AI Companion</b> to ask general questions, learn something, explore ideas, work through problems, get cooking help, calculate or scale ingredients, suggest substitutions, and request explanations. It is not limited to food.</p><p>For current information, clearly ask it to <b>search the live web</b>. When search succeeds, the app displays the sources and clickable links. For photos, choose or take a picture, write what you want to know, then tap <b>Analyse Photo</b>. The AI Creative Studio lets you describe an image, request a creation and save successful results to My Gallery. Online AI, search, photo analysis and image creation need internet access and can be affected by free-provider limits.</p></section>
           <section className="about-live-guide"><h2>03 · Live hands-free voice</h2><p>Open <b>Live Voice</b>, choose a speech engine and conversation language, then tap <b>Start Hands-Free Chat</b>. Allow microphone access when Android asks. Speak after the status says Listening. Red’s reply is spoken aloud; when it finishes, the microphone opens again for your next turn. Tap <b>Stop Speaking</b> to cancel the current spoken reply, or <b>End Voice Session</b> to stop listening and speaking.</p><p><b>Spoken replies:</b> use downloadable Piper neural voice packs. Choose a voice and tap Download Voice Pack (about 63 MB each for the medium English voices). The model is saved in this browser’s private device storage; speech is synthesised on the phone. The first download and speech-engine runtime need internet. English Piper voices are provided here; other languages can use the Phone voice fallback. Speech recognition is provided separately by the browser.</p><p><b>Important:</b> this browser-based version takes turns listening and speaking. It currently alternates between listening and speaking rather than listening continuously while speaking. Keep the page open and the screen awake for the most reliable session. Chrome on Android is the best first browser to try.</p><button type="button" className="about-open-live" onClick={() => setPage('live')}>OPEN LIVE VOICE ↗</button></section>
           <section><h2>04 · Your personal spaces</h2><p><b>My Recipe Box:</b> save your own recipes with ingredients, steps, notes and collections. Edit or delete your entries and download a JSON backup. Favourites from the main cookbook appear here too.</p><p><b>My Gallery:</b> find images you have successfully created, download them or remove them. <b>Chat History:</b> search, reopen, rename and delete conversations. <b>Saved Memory:</b> manually add useful details, switch memory use on or off, and remove individual saved items.</p></section>
-          <section><h2>05 · Voice, access and device tips</h2><p>Spoken replies can be switched on or off. Downloaded Piper voice packs are synthesised locally after their model and runtime have been fetched; allow storage space and keep the connection active for the first download. The phone voice is available as a fallback, including for languages without a Piper pack in this release. The microphone uses browser speech recognition: check the site’s microphone permission, make sure another app is not using the microphone, and try Chrome if it does not start.</p><p>The app is a responsive Progressive Web App. In a supported Android browser, open the browser menu and choose <b>Install app</b> or <b>Add to Home screen</b>. The cookbook shell and previously cached assets may remain available offline; online AI and media features do not.</p></section>
+          <section><h2>05 · Voice, access and device tips</h2><p>Spoken replies can be switched on or off. Downloaded Piper voice packs are synthesised locally after their model and runtime have been fetched; allow storage space and keep the connection active for the first download. You can also choose any compatible voice already installed on your phone, including enhanced voices supplied through Android’s speech settings. The microphone uses browser speech recognition: check the site’s microphone permission, make sure another app is not using the microphone, and try Chrome if it does not start.</p><p>The app is a responsive Progressive Web App. In a supported Android browser, open the browser menu and choose <b>Install app</b> or <b>Add to Home screen</b>. The cookbook shell and previously cached assets may remain available offline; online AI and media features do not.</p></section>
           <section><h2>06 · Privacy in plain English</h2><p>Favourites, your own recipes, liked and avoided ingredient preferences, chat history, saved memories and gallery copies are stored in this browser on this device. They do not automatically sync to another phone or browser. Back up important recipes and conversations yourself; clearing browser data can erase local information.</p><p><b>Speech:</b> selected Piper voice models are downloaded from the model host and stored in this browser’s private device storage. The speech is synthesised on the device; reply text is not sent to a voice-generation server. The speech runtime is fetched from its published CDN. If you select Phone voice, Android supplies that fallback voice. Microphone recognition is supplied by the browser and may use its own online service.</p><p>When you send an AI message, up to the latest 24 conversation messages may be sent to the active AI provider. Live web search sends your query to search services. Photo analysis sends the selected resized photo and question to the configured vision service. Image creation sends your written prompt to the selected image provider. Third-party providers process what you choose to submit.</p><p>Important: this release does not provide end-to-end encryption or encrypted cloud sync, and there is no cross-device account sync in this release. online AI providers process the content you deliberately submit. Do not submit passwords, payment information, confidential material or private photographs. AI can make mistakes; verify important allergy, medical and food-safety advice with authoritative sources.</p></section>
           <section><h2>A note from the creator</h2><p>Created by <b>LittleRedBigSmile</b> with the intention of making a useful, welcoming space for food, curiosity, learning and creativity. Thank you for being part of it.</p></section>
-          <section><h2>What the app does</h2><p>The cookbook runs in your browser and can be installed as a Progressive Web App on supported devices. Recipes, favourites, your own recipe entries, chat history and gallery copies are stored locally. Online AI, live search, photo understanding and image creation require internet access and depend on third-party services and their availability. Speech input depends on browser support. Spoken replies use downloadable Piper neural voices, synthesised on-device after the selected voice pack and speech runtime have been fetched. A phone-supplied voice remains available as a fallback.</p></section>
+          <section><h2>What the app does</h2><p>The cookbook runs in your browser and can be installed as a Progressive Web App on supported devices. Recipes, favourites, your own recipe entries, chat history and gallery copies are stored locally. Online AI, live search, photo understanding and image creation require internet access and depend on third-party services and their availability. Speech input depends on browser support. Spoken replies offer downloadable Piper neural voices plus a selector for compatible voices installed on the phone. Piper speech is synthesised on-device after the selected voice pack and speech runtime have been fetched; Android supplies the phone voices.</p></section>
           <section><h2>Privacy controls</h2><p>You can remove individual saved conversations, memories, gallery images and your own recipe entries, and clear your liked/avoided ingredient preferences from the recipe filters. Recipe Box and chat data currently live in browser storage; there is no cross-device account sync in this release. Keep a separate copy of anything you cannot afford to lose.</p></section>
         </main>
       ) : page === 'feedback' ? (
@@ -1970,11 +2001,11 @@ function App() {
             <div className="live-voice-actions"><button type="button" className="live-voice-start" onClick={() => toggleHandsFree(!handsFree)}>{handsFree ? 'END VOICE SESSION' : 'START HANDS-FREE CHAT'}</button><button type="button" className="live-voice-secondary" onClick={() => { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); remoteSpeechAudioRef.current?.pause(); remoteSpeechAudioRef.current = null; setVoiceSpeaking(false); if (handsFreeRef.current && !listening) window.setTimeout(() => mic(), 250); }}>STOP SPEAKING</button></div>
             <small className="live-voice-hint">Keep this screen open. The first start may ask for microphone permission. You can stop the session at any time.</small>
           </div>
-          <section className="live-voice-settings"><div><small>MAKE IT SOUND RIGHT</small><h2>Your voice & language</h2><p>Choose a neural Piper voice. Download a voice pack once; it is stored on this device and speech is generated locally without sending your reply text to a voice server.</p></div>
+          <section className="live-voice-settings"><div><small>MAKE IT SOUND RIGHT</small><h2>Your voice & language</h2><p>Choose from downloadable neural voices or voices already installed on your phone. Neural voice packs are stored on this device and generated locally; phone voices are supplied by Android and your browser.</p></div>
             <div className="live-voice-fields">
               <label htmlFor="live-language">Conversation language<select id="live-language" value={language} onChange={e => setLanguage(e.target.value)}><option value="en-GB">English · United Kingdom</option><option value="en-US">English · United States</option><option value="es-ES">Spanish</option><option value="fr-FR">French</option><option value="de-DE">German</option><option value="it-IT">Italian</option><option value="pt-BR">Portuguese · Brazil</option><option value="nl-NL">Dutch</option><option value="pl-PL">Polish</option><option value="ar-SA">Arabic</option><option value="hi-IN">Hindi</option><option value="zh-CN">Chinese · Mandarin</option><option value="ja-JP">Japanese</option><option value="ko-KR">Korean</option><option value="ru-RU">Russian</option><option value="tr-TR">Turkish</option><option value="sv-SE">Swedish</option><option value="el-GR">Greek</option></select></label>
-              <label htmlFor="live-voice">Neural voice pack<select id="live-voice" value={selectedVoice} onChange={e => { setSelectedVoice(e.target.value); try { localStorage.setItem('little-red-cookbook-voice-v1',e.target.value); } catch {} }}>{piperVoiceOptions.map(item => <option key={item.id} value={item.id}>{item.label} · {item.size}</option>)}<option value="device">Phone voice · fallback</option></select></label>
-              <div className="live-voice-buttons"><button type="button" disabled={voiceDownloadBusy || selectedVoice === 'device' || downloadedVoices.includes(selectedVoice)} onClick={downloadSelectedVoice}>{voiceDownloadBusy ? 'DOWNLOADING…' : downloadedVoices.includes(selectedVoice) ? 'VOICE DOWNLOADED ✓' : 'DOWNLOAD VOICE PACK'}</button><button type="button" onClick={previewDeviceVoice}>TEST VOICE NOW</button><button type="button" onClick={() => setVoice(current => !current)}>{voice ? 'SPOKEN REPLIES ON' : 'SPOKEN REPLIES OFF'}</button></div>
+              <label htmlFor="live-voice">Neural voice pack<select id="live-voice" value={selectedVoice} onChange={e => { setSelectedVoice(e.target.value); try { localStorage.setItem('little-red-cookbook-voice-v1',e.target.value); } catch {} }}><optgroup label="Neural voices · download to use">{piperVoiceOptions.map(item => <option key={item.id} value={item.id}>{item.label} · {item.size}</option>)}</optgroup><optgroup label="Voices installed on this phone">{availableVoices.map(item => <option key={'device:' + item.name + ':' + item.lang} value={'device:' + item.name}>{item.name} · {item.lang} · {item.localService ? 'on-device' : 'system voice'}</option>)}</optgroup><option value="device">Automatic phone voice</option></select></label>
+              <div className="live-voice-buttons"><button type="button" disabled={voiceDownloadBusy || (selectedVoice === 'device' || selectedVoice.startsWith('device:')) || downloadedVoices.includes(selectedVoice)} onClick={downloadSelectedVoice}>{voiceDownloadBusy ? 'DOWNLOADING…' : downloadedVoices.includes(selectedVoice) ? 'VOICE DOWNLOADED ✓' : 'DOWNLOAD VOICE PACK'}</button><button type="button" onClick={previewDeviceVoice}>TEST VOICE NOW</button><button type="button" onClick={() => setVoice(current => !current)}>{voice ? 'SPOKEN REPLIES ON' : 'SPOKEN REPLIES OFF'}</button></div>
               <small role="status">{voiceDownloadStatus} {speechStatus}</small>
             </div>
           </section>
@@ -2052,8 +2083,8 @@ function App() {
                   <option value="en-GB">English (UK)</option><option value="en-US">English (US)</option><option value="es-ES">Español</option><option value="fr-FR">Français</option><option value="de-DE">Deutsch</option><option value="it-IT">Italiano</option><option value="pt-BR">Português (Brasil)</option><option value="nl-NL">Nederlands</option><option value="pl-PL">Polski</option><option value="ar-SA">العربية</option><option value="hi-IN">हिन्दी</option><option value="zh-CN">中文（普通话）</option><option value="ja-JP">日本語</option><option value="ko-KR">한국어</option><option value="ru-RU">Русский</option><option value="tr-TR">Türkçe</option><option value="sv-SE">Svenska</option><option value="el-GR">Ελληνικά</option>
                 </select>
                 <label htmlFor="assistant-voice">Neural voice pack</label>
-                <select id="assistant-voice" value={selectedVoice} onChange={e => { setSelectedVoice(e.target.value); try { localStorage.setItem('little-red-cookbook-voice-v1', e.target.value); } catch {} }}>{piperVoiceOptions.map(item => <option key={item.id} value={item.id}>{item.label} · {item.size}</option>)}<option value="device">Phone voice · fallback</option></select>
-                <button type="button" className="voice-toggle-action" disabled={voiceDownloadBusy || selectedVoice === 'device' || downloadedVoices.includes(selectedVoice)} onClick={downloadSelectedVoice}>{voiceDownloadBusy ? 'DOWNLOADING…' : downloadedVoices.includes(selectedVoice) ? 'VOICE DOWNLOADED ✓' : 'DOWNLOAD VOICE PACK'}</button>
+                <select id="assistant-voice" value={selectedVoice} onChange={e => { setSelectedVoice(e.target.value); try { localStorage.setItem('little-red-cookbook-voice-v1', e.target.value); } catch {} }}><optgroup label="Neural voices · download to use">{piperVoiceOptions.map(item => <option key={item.id} value={item.id}>{item.label} · {item.size}</option>)}</optgroup><optgroup label="Voices installed on this phone">{availableVoices.map(item => <option key={'device:' + item.name + ':' + item.lang} value={'device:' + item.name}>{item.name} · {item.lang} · {item.localService ? 'on-device' : 'system voice'}</option>)}</optgroup><option value="device">Automatic phone voice</option></select>
+                <button type="button" className="voice-toggle-action" disabled={voiceDownloadBusy || (selectedVoice === 'device' || selectedVoice.startsWith('device:')) || downloadedVoices.includes(selectedVoice)} onClick={downloadSelectedVoice}>{voiceDownloadBusy ? 'DOWNLOADING…' : downloadedVoices.includes(selectedVoice) ? 'VOICE DOWNLOADED ✓' : 'DOWNLOAD VOICE PACK'}</button>
                 <button type="button" className="voice-toggle-action" onClick={previewDeviceVoice}>TEST SELECTED VOICE</button>
                 <small role="status">{voiceDownloadStatus} {speechStatus}</small>
               </div>
