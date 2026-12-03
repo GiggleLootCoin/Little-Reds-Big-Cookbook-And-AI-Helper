@@ -1873,3 +1873,41 @@ html,body{background:#0b0a0c;color:#f7eee7}
 .image-unavailable{background:transparent!important}
 .image-unavailable img{display:none!important}
 @media(max-width:650px){.cookbook-cover-feature{height:clamp(300px,105vw,520px);min-height:300px;padding:10px}}
+
+
+/* Premium editorial refresh — Little Red’s Big Cookbook */
+:root{--paper:#f2ece2;--paper-deep:#e7ddcf;--card:#fffaf2;--ink:#211b19;--tomato:#bd382d;--tomato-dark:#81251f;--gold:#c7a36a;--shadow:0 24px 70px rgba(38,22,17,.13)}
+body,.app{background:radial-gradient(ellipse at 12% 8%,rgba(190,70,51,.10),transparent 30%),radial-gradient(ellipse at 88% 34%,rgba(195,158,102,.13),transparent 32%),linear-gradient(135deg,#f6f0e7,#eae0d2 55%,#f5eee4)}
+header{height:86px;background:rgba(28,22,20,.96);border-bottom:1px solid rgba(213,166,112,.34);box-shadow:0 12px 36px rgba(20,12,10,.18);color:#fff}
+.brand-mark{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border:1px solid #c79a64;border-radius:14px;background:linear-gradient(145deg,#6e201d,#211516 70%);box-shadow:0 7px 22px #0005;transform:rotate(-3deg)}
+.brand-mark span{font:italic 20px/1 'DM Serif Display',Georgia,serif;color:#f7d9ae;letter-spacing:-.08em}
+.brand{color:#fff8ed}.brand span{color:#f08a68}.brand small{color:#b9a99a}
+nav button{color:#e6d9cb;border-radius:999px;padding:12px 15px;letter-spacing:.07em}
+nav button:hover,nav button.on{background:linear-gradient(135deg,#c94432,#8f2923);color:#fff;box-shadow:0 7px 20px #a3312638}
+.install,.redbtn,.signature-primary,.ingredient-copy button,.feature-heading>button,.slide-cta{border-radius:999px!important;background:linear-gradient(135deg,#d64b36,#922b26)!important;border:1px solid rgba(255,214,178,.55)!important;box-shadow:0 10px 26px rgba(135,39,30,.25)!important;transition:transform .25s ease,box-shadow .25s ease,filter .25s ease}
+.install:hover,.redbtn:hover,.signature-primary:hover,.ingredient-copy button:hover,.feature-heading>button:hover,.slide-cta:hover{transform:translateY(-3px)!important;filter:brightness(1.09);box-shadow:0 16px 34px rgba(135,39,30,.32)!important}
+.opening-slideshow{padding:22px clamp(12px,3vw,42px);background:linear-gradient(120deg,#211714,#3a211b 48%,#1b1513)}
+.opening-slide-frame{height:clamp(360px,49vw,650px);border-radius:24px;box-shadow:0 25px 65px #0006;background:#17110f}
+.opening-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1.05s ease,visibility 1.05s ease;transform:scale(1.025)}
+.opening-slide.is-active{opacity:1;visibility:visible;animation:slideLuxury 7s ease both}
+.opening-slide>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%;display:block}
+.opening-slide>img.slide-cover-image{object-fit:contain;padding:18px;background:radial-gradient(ellipse at center,#4a3026,#17110f 72%)}
+.opening-slide-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,9,8,.78),rgba(13,9,8,.24) 68%,rgba(13,9,8,.08)),linear-gradient(0deg,rgba(8,5,4,.78),transparent 68%)}
+.opening-slide-caption{max-width:min(650px,76%);bottom:clamp(46px,7vw,88px)}
+.opening-slide-caption small{color:#f2b17e;letter-spacing:.25em}
+.opening-slide-caption h2{font-size:clamp(36px,6vw,76px);text-shadow:0 4px 25px #0008}
+.opening-slide-caption p{font-size:clamp(12px,1.4vw,16px);max-width:510px}
+.slide-cta{margin-top:22px;padding:14px 22px;color:white;font-size:10px;font-weight:900;letter-spacing:.12em}
+.slide-cta span{margin-left:9px}
+.opening-slide-controls{right:clamp(22px,5vw,70px);bottom:26px}
+.opening-slide-controls>button{border-radius:50%;width:44px;height:44px;background:rgba(12,8,7,.55)}
+.opening-slide-dots button{width:9px;height:9px}
+.signature-cover{background:radial-gradient(ellipse at 0 100%,#67251f 0,transparent 48%),linear-gradient(135deg,#171211,#2b1a17);border-top:1px solid #c49b6a55}
+.signature-copy{background:radial-gradient(ellipse at 0 100%,#54201c 0,transparent 48%),linear-gradient(135deg,#171211,#241715)}
+.signature-image{background:#1c1311}
+.editorial-ribbon{background:linear-gradient(90deg,#76251f,#b23a2c,#76251f);color:#fff0df}
+.feature-main,.side-recipe,.collection-card,.home-book-preview{border-radius:18px;overflow:hidden;box-shadow:0 16px 42px rgba(40,25,17,.12);transition:transform .28s ease,box-shadow .28s ease}
+.feature-main:hover,.side-recipe:hover,.collection-card:hover,.home-book-preview:hover{transform:translateY(-5px);box-shadow:0 22px 48px rgba(40,25,17,.19)}
+@keyframes slideLuxury{0%{transform:scale(1.035)}100%{transform:scale(1)}}
+@media(max-width:650px){header{height:auto;min-height:72px;gap:10px;padding:10px 13px}.brand-mark{width:40px;height:40px;flex-basis:40px}.brand{font-size:10px}.brand span{font-size:9px}.brand small{font-size:7px}nav{gap:2px}nav button{padding:9px 8px;font-size:8px}.opening-slideshow{padding:10px}.opening-slide-frame{height:clamp(330px,88vw,470px);min-height:330px;border-radius:17px}.opening-slide-caption{left:19px;right:16px;bottom:68px;max-width:92%}.opening-slide-caption h2{font-size:clamp(32px,9vw,46px)}.opening-slide-caption p{font-size:11px}.opening-slide-controls{right:12px;bottom:12px}.opening-slide-controls>button{width:34px;height:34px}.signature-cover{grid-template-columns:1fr}.signature-image{min-height:340px}}
+@media(prefers-reduced-motion:reduce){.opening-slide,.opening-slide.is-active{animation:none;transition:none}.feature-main,.side-recipe,.collection-card,.home-book-preview,.install,.redbtn,.signature-primary{transition:none}}
