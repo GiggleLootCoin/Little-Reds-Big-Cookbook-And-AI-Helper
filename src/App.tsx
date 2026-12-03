@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { api, image as imageTools } from './platform';
-import { KittenTTS, createBrowserAudioPlayer, type KittenTTSVoiceId } from '@kittentts/web';
+import { KittenTTS, type KittenTTSVoiceId, type AudioPlayer } from '@kittentts/web';
 import { scaledIngredient, findIngredientMatches } from './recipe-utils.js';
 import {
   ChefHat,
@@ -28,6 +28,63 @@ import {
 } from 'lucide-react';
 
 const FOOD_FALLBACK = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><defs><linearGradient id="b" x2="1" y2="1"><stop stop-color="#342027"/><stop offset="1" stop-color="#120d10"/></linearGradient><radialGradient id="p"><stop stop-color="#fff3d9"/><stop offset=".78" stop-color="#e8d5b8"/><stop offset="1" stop-color="#a77b5a"/></radialGradient><linearGradient id="s" x2="0" y2="1"><stop stop-color="#e7a34f"/><stop offset="1" stop-color="#a94327"/></linearGradient></defs><rect width="1200" height="800" fill="url(#b)"/><circle cx="600" cy="410" r="310" fill="#24171a" stroke="#73534a" stroke-width="18"/><circle cx="600" cy="395" r="270" fill="url(#p)"/><ellipse cx="600" cy="390" rx="220" ry="190" fill="url(#s)"/><path d="M440 390q80-150 170-30t150 5q-25 145-155 160T440 390" fill="#e8b45f"/><g fill="#5e793f"><ellipse cx="530" cy="310" rx="28" ry="13" transform="rotate(-35 530 310)"/><ellipse cx="690" cy="455" rx="34" ry="14" transform="rotate(28 690 455)"/><ellipse cx="600" cy="500" rx="27" ry="12" transform="rotate(-15 600 500)"/></g><g fill="#f3d7a3"><circle cx="480" cy="410" r="12"/><circle cx="720" cy="350" r="11"/><circle cx="620" cy="290" r="10"/></g><text x="600" y="735" fill="#f5e8d6" font-family="Georgia,serif" font-size="30" text-anchor="middle" letter-spacing="8">LITTLE RED’S KITCHEN</text></svg>');
+
+// Android Chrome can reject HTMLAudioElement.play() when speech generation
+// finishes after the original tap. Web Audio is unlocked directly by the tap
+// and plays the generated PCM without creating a delayed autoplay request.
+function createKittenAudioPlayer(): AudioPlayer & { unlock: () => void } {
+  let context: AudioContext | null = null;
+  let source: AudioBufferSourceNode | null = null;
+  let settle: (() => void) | null = null;
+  const getContext = () => {
+    if (!context) {
+      const AudioContextConstructor = window.AudioContext || (window as any).webkitAudioContext;
+      if (!AudioContextConstructor) throw new Error('This browser does not support Web Audio playback.');
+      context = new AudioContextConstructor();
+    }
+    return context;
+  };
+  return {
+    unlock() {
+      try { const audio = getContext(); if (audio.state !== 'running') void audio.resume(); }
+      catch (error) { console.warn('Could not unlock KittenTTS audio:', error); }
+    },
+    async play(samples, sampleRate, options) {
+      await this.stop();
+      const audio = getContext();
+      if (audio.state !== 'running') await audio.resume();
+      if (audio.state !== 'running') throw new Error('Android has not allowed audio playback. Tap Preview Voice again and check the phone media volume.');
+      const buffer = audio.createBuffer(1, samples.length, sampleRate);
+      buffer.copyToChannel(samples, 0);
+      const node = audio.createBufferSource();
+      node.buffer = buffer;
+      node.connect(audio.destination);
+      source = node;
+      return new Promise<void>((resolve) => {
+        let done = false;
+        const finish = () => {
+          if (done) return;
+          done = true;
+          if (source === node) source = null;
+          settle = null;
+          resolve();
+        };
+        settle = finish;
+        node.onended = finish;
+        options?.onPlaybackStart?.();
+        node.start(0);
+      });
+    },
+    async stop() {
+      const current = source;
+      source = null;
+      if (current) { current.onended = null; try { current.stop(); } catch {} }
+      settle?.();
+    },
+    isPlaying() { return Boolean(source); },
+  };
+}
+
 const appImage = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
 
 
@@ -1034,7 +1091,7 @@ function App() {
   const handsFreeRef = useRef(false);
   const kittenTtsRef = useRef<KittenTTS | null>(null);
   const kittenInitRef = useRef<Promise<KittenTTS> | null>(null);
-  const kittenPlayer = useMemo(() => createBrowserAudioPlayer(), []);
+  const kittenPlayer = useMemo(() => createKittenAudioPlayer(), []);
   const askLockRef = useRef(false);
   useEffect(() => {
     const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -1127,6 +1184,26 @@ function App() {
     } finally {
       kittenInitRef.current = null;
       setKittenLoading(false);
+    }
+  }
+  async function previewKittenVoice() {
+    // This must run synchronously from the button tap, before any await.
+    kittenPlayer.unlock();
+    setVoiceSpeaking(true);
+    setKittenStatus('Generating and playing voice preview…');
+    try {
+      const engine = await ensureKittenTts();
+      await engine.speak('Hello! This is a preview of your selected local Kitten neural voice.', {
+        voice: kittenVoice,
+        speed: kittenSpeed,
+        onPlaybackStart: () => setVoiceSpeaking(true),
+      });
+      setKittenStatus('Ready · preview played');
+    } catch (error) {
+      const detail = error instanceof Error ? error.message : String(error);
+      setKittenStatus('Preview failed: ' + detail);
+    } finally {
+      setVoiceSpeaking(false);
     }
   }
   async function prepareKittenVoice() {
@@ -1925,7 +2002,7 @@ function App() {
             <div className="live-voice-fields">
               <label htmlFor="live-engine">Speech engine<select id="live-engine" value={speechEngine} onChange={e => { const next = e.target.value as 'device' | 'kitten'; setSpeechEngine(next); try { localStorage.setItem('little-red-cookbook-speech-engine-v1', next); } catch {} }}><option value="device">Device voices · multilingual</option><option value="kitten">KittenTTS · local neural voices</option></select></label>
               <label htmlFor="live-language">Conversation language<select id="live-language" value={language} onChange={e => { setLanguage(e.target.value); setSelectedVoice(''); try { localStorage.setItem('little-red-cookbook-voice-v1',''); } catch {} }}><option value="en-GB">English · United Kingdom</option><option value="en-US">English · United States</option><option value="es-ES">Spanish</option><option value="fr-FR">French</option><option value="de-DE">German</option><option value="it-IT">Italian</option><option value="pt-BR">Portuguese · Brazil</option><option value="nl-NL">Dutch</option><option value="pl-PL">Polish</option><option value="ar-SA">Arabic</option><option value="hi-IN">Hindi</option><option value="zh-CN">Chinese · Mandarin</option><option value="ja-JP">Japanese</option><option value="ko-KR">Korean</option><option value="ru-RU">Russian</option><option value="tr-TR">Turkish</option><option value="sv-SE">Swedish</option><option value="el-GR">Greek</option></select></label>
-              {speechEngine === 'kitten' ? <><label htmlFor="kitten-voice">Kitten neural voice<select id="kitten-voice" value={kittenVoice} onChange={e => { const next = e.target.value as KittenTTSVoiceId; setKittenVoice(next); try { localStorage.setItem('little-red-cookbook-kitten-voice-v1', next); } catch {} }}><option value="bella">Bella · Female</option><option value="luna">Luna · Female</option><option value="rosie">Rosie · Female</option><option value="kiki">Kiki · Female</option><option value="jasper">Jasper · Male</option><option value="bruno">Bruno · Male</option><option value="hugo">Hugo · Male</option><option value="leo">Leo · Male</option></select></label><label htmlFor="kitten-speed">Speaking speed · {kittenSpeed.toFixed(2)}×<input id="kitten-speed" type="range" min="0.7" max="1.3" step="0.05" value={kittenSpeed} onChange={e => { const next = Number(e.target.value); setKittenSpeed(next); try { localStorage.setItem('little-red-cookbook-kitten-speed-v1', String(next)); } catch {} }} /></label><div className="live-voice-buttons"><button type="button" onClick={prepareKittenVoice} disabled={kittenLoading}>{kittenLoading ? `PREPARING ${kittenProgress}%` : 'DOWNLOAD / PREPARE VOICE'}</button><button type="button" onClick={() => speakReply('Hello! This is a preview of your selected local Kitten neural voice.', language)}>PREVIEW VOICE</button></div><small>{kittenStatus}. First download approximately 25 MB. Speech is generated on this device; anonymous Kitten analytics are disabled. Kitten Nano is English-only; other languages use the device voice.</small></> : <><label htmlFor="live-voice">Spoken voice<select id="live-voice" value={selectedVoice} onChange={e => { setSelectedVoice(e.target.value); try { localStorage.setItem('little-red-cookbook-voice-v1',e.target.value); } catch {} }}><option value="">Automatic best match</option>{availableVoices.filter(item => item.lang.toLowerCase().startsWith(language.slice(0,2).toLowerCase())).map(item => <option key={item.voiceURI || item.name} value={item.name}>{item.name} · {item.lang}{item.default ? ' · DEFAULT' : ''}</option>)}</select></label>
+              {speechEngine === 'kitten' ? <><label htmlFor="kitten-voice">Kitten neural voice<select id="kitten-voice" value={kittenVoice} onChange={e => { const next = e.target.value as KittenTTSVoiceId; setKittenVoice(next); try { localStorage.setItem('little-red-cookbook-kitten-voice-v1', next); } catch {} }}><option value="bella">Bella · Female</option><option value="luna">Luna · Female</option><option value="rosie">Rosie · Female</option><option value="kiki">Kiki · Female</option><option value="jasper">Jasper · Male</option><option value="bruno">Bruno · Male</option><option value="hugo">Hugo · Male</option><option value="leo">Leo · Male</option></select></label><label htmlFor="kitten-speed">Speaking speed · {kittenSpeed.toFixed(2)}×<input id="kitten-speed" type="range" min="0.7" max="1.3" step="0.05" value={kittenSpeed} onChange={e => { const next = Number(e.target.value); setKittenSpeed(next); try { localStorage.setItem('little-red-cookbook-kitten-speed-v1', String(next)); } catch {} }} /></label><div className="live-voice-buttons"><button type="button" onClick={prepareKittenVoice} disabled={kittenLoading}>{kittenLoading ? `PREPARING ${kittenProgress}%` : 'DOWNLOAD / PREPARE VOICE'}</button><button type="button" onClick={previewKittenVoice}>PREVIEW VOICE</button></div><small>{kittenStatus}. First download approximately 25 MB. Speech is generated on this device; anonymous Kitten analytics are disabled. Kitten Nano is English-only; other languages use the device voice.</small></> : <><label htmlFor="live-voice">Spoken voice<select id="live-voice" value={selectedVoice} onChange={e => { setSelectedVoice(e.target.value); try { localStorage.setItem('little-red-cookbook-voice-v1',e.target.value); } catch {} }}><option value="">Automatic best match</option>{availableVoices.filter(item => item.lang.toLowerCase().startsWith(language.slice(0,2).toLowerCase())).map(item => <option key={item.voiceURI || item.name} value={item.name}>{item.name} · {item.lang}{item.default ? ' · DEFAULT' : ''}</option>)}</select></label>
               <div className="live-voice-buttons"><button type="button" onClick={() => speakReply('Hello! This is a preview of the voice and language you selected. Let’s get cooking.',language)}>PREVIEW VOICE</button><button type="button" onClick={() => setVoice(current => !current)}>{voice ? 'SPOKEN REPLIES ON' : 'SPOKEN REPLIES OFF'}</button></div>
               <small>{availableVoices.filter(item => item.lang.toLowerCase().startsWith(language.slice(0,2).toLowerCase())).length ? 'Voice options shown are installed and supplied by your device or browser.' : 'No installed voices were found for this language yet. Your browser may use its default voice; install a matching text-to-speech voice in Android settings for more choices.'}</small></>}
             </div>
