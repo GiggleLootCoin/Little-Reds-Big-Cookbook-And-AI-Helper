@@ -1222,11 +1222,29 @@ function App() {
         if (handsFreeRef.current && !preview) window.setTimeout(() => mic(), 500);
         return;
       } catch (error) {
-        // Never silently substitute an Android voice for a selected neural voice.
+        // Keep hands-free replies audible if Piper fails on a mobile browser.
         try { audioSourceRef.current?.stop(); } catch {}
         audioSourceRef.current = null; setVoiceSpeaking(false);
-        setSpeechStatus('Your selected Piper neural voice could not play: ' + (error instanceof Error ? error.message : String(error)) + '. Check that its voice pack is downloaded, then tap Download Voice Pack again.');
-        if (handsFreeRef.current && !preview) window.setTimeout(() => mic(), 1000);
+        const detail = error instanceof Error ? error.message : String(error);
+        if ('speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined') {
+          const synth = window.speechSynthesis;
+          synth.cancel();
+          const fallback = new SpeechSynthesisUtterance(text);
+          fallback.lang = locale;
+          fallback.rate = 0.96;
+          fallback.pitch = 1.04;
+          const languagePrefix = locale.toLowerCase().split('-')[0];
+          const matchingVoice = availableVoices.find(item => item.lang.toLowerCase().startsWith(languagePrefix)) || availableVoices[0] || null;
+          if (matchingVoice) fallback.voice = matchingVoice;
+          fallback.onstart = () => { setVoiceSpeaking(true); setSpeechStatus('Piper could not play (' + detail.slice(0, 100) + '). Speaking this reply with the phone voice as a temporary fallback.'); };
+          fallback.onend = () => { setVoiceSpeaking(false); if (handsFreeRef.current && !preview) window.setTimeout(() => mic(), 500); };
+          fallback.onerror = event => { setVoiceSpeaking(false); setSpeechStatus('Neither Piper nor the phone voice could play this reply: ' + (event.error || detail)); if (handsFreeRef.current && !preview) window.setTimeout(() => mic(), 900); };
+          synth.speak(fallback);
+          setSpeechStatus('Piper voice unavailable; trying the phone voice so this reply is still heard.');
+        } else {
+          setSpeechStatus('Spoken audio is unavailable in this browser. Piper error: ' + detail);
+          if (handsFreeRef.current && !preview) window.setTimeout(() => mic(), 1000);
+        }
         return;
       }
     }
