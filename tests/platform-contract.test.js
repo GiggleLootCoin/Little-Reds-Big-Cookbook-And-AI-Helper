@@ -188,7 +188,7 @@ test('new page and card animations respect reduced-motion preferences', async ()
 
 test('feedback page provides the creator-approved cookbook support email and purpose-specific mail links', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
-  assert.ok(app.includes('littleredsbigcookbook@gmail.com'));
+  assert.ok(app.includes('littleredbigsmile@gmail.com'));
   assert.ok(app.includes('REPORT A COOKBOOK ISSUE'));
   assert.ok(app.includes('SEND A SUGGESTION'));
   assert.ok(app.includes('Please use this email address only for cookbook-related problems and suggestions.'));
