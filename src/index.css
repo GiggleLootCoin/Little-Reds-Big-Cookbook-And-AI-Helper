@@ -1760,3 +1760,7 @@ html,body{background:#0b0a0c;color:#f7eee7}
 .recipe-empty-state h2{margin:0 0 8px;color:#fff1e7;font:400 25px/1.2 'DM Serif Display',Georgia,serif}
 .recipe-empty-state p{max-width:520px;margin:0 auto 17px;color:#b9ada2;font-size:12px;line-height:1.7}
 .recipe-empty-state button{min-height:42px;padding:0 16px;border:1px solid #a44b45;border-radius:3px;background:#281619;color:#ffe7dc;font-size:9px;font-weight:800;letter-spacing:.12em}
+
+
+.voice-device-help{display:block;margin:8px 0 12px;color:#aa9b92;font-size:10px;line-height:1.6}
+.voice-device-help::selection{background:#9b443e;color:#fff}
