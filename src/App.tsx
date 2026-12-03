@@ -1300,9 +1300,9 @@ function App() {
           const languagePrefix = locale.toLowerCase().split('-')[0];
           const matchingVoice = availableVoices.find(item => item.lang.toLowerCase().startsWith(languagePrefix)) || availableVoices[0] || null;
           if (matchingVoice) fallback.voice = matchingVoice;
-          fallback.onstart = () => { setVoiceSpeaking(true); setSpeechStatus('Your selected voice could not play (' + detail.slice(0, 100) + '). Using your phone voice instead.'); };
+          fallback.onstart = () => { setVoiceSpeaking(true); setSpeechStatus('Your selected voice could not play. Using your phone voice instead.'); };
           fallback.onend = () => { setVoiceSpeaking(false); if (handsFreeRef.current && !preview) window.setTimeout(() => mic(), 500); };
-          fallback.onerror = event => { setVoiceSpeaking(false); setSpeechStatus('Your selected voice could not play this reply. Please try again.); if (handsFreeRef.current && !preview) window.setTimeout(() => mic(), 900); };
+          fallback.onerror = event => { setVoiceSpeaking(false); setSpeechStatus('Your selected voice could not play this reply. Please try again.'); if (handsFreeRef.current && !preview) window.setTimeout(() => mic(), 900); };
           synth.speak(fallback);
           setSpeechStatus('Your selected voice is unavailable; trying your phone voice.');
         } else {
