@@ -943,7 +943,7 @@ function App() {
     { name: 'Sunday Roast Chicken', image: appImage('images/food/photo-1544025162-d76694265947.jpg'), note: 'A generous Sunday table, golden and full of flavour' },
     { name: 'A Table Full of Good Things', image: appImage('images/food/photo-1547592180-85f173990554.jpg'), note: 'Fresh colour, beautiful ingredients and proper food' },
     { name: 'Pasta Night', image: appImage('images/food/photo-1551183053-bf91a1d81141.jpg'), note: 'Comforting pasta, rich sauce and a little indulgence' },
-    { name: 'Something Delicious', image: appImage('images/food/photo-1603894584373-5ac82b2ae398.jpg'), note: 'Big flavours and inspiration from kitchens around the world' },
+    { name: 'Something Delicious', image: appImage('images/food/photo-1603894584373-5ac82b2ae398.jpg'), note: 'Big flavours and inspiration from all sorts of kitchens' },
   ];
   const [heroIndex, setHeroIndex] = useState(0);
   const [heroPaused, setHeroPaused] = useState(false);
@@ -1735,7 +1735,7 @@ function App() {
               <div className="signature-overline"><span>THE LITTLE RED EDITION</span><b>NO. 01</b></div>
               <p className="signature-kicker">A COOKBOOK FOR THE WAY WE REALLY EAT</p>
               <h1>Good food.<br/><em>Big-hearted</em><br/>cooking.</h1>
-              <p className="signature-description">A generous collection of proper recipes, clever ingredient ideas and kitchen know-how. No rigid meal plans. Just brilliant things to make with what you have.</p>
+              <p className="signature-description">Good, honest recipes, ideas for using what you have, and handy kitchen know-how. No set meal plans. Just plenty of ways to make something lovely with what’s already in your kitchen.</p>
               <div className="signature-actions">
                 <button className="signature-primary" onClick={() => setPage('discover')}>OPEN THE COOKBOOK <span>↗</span></button>
                 <button className="signature-link" onClick={() => setPage('ingredients')}>I’VE GOT INGREDIENTS <span>→</span></button>
@@ -1745,7 +1745,7 @@ function App() {
                 <img src={appImage('images/cookbook-cover-original.png')} alt="" loading="lazy" decoding="async"/>
                 <span><small>THE NEW EDITION</small><b>Take a look inside</b><i>OPEN THE BOOK ↗</i></span>
               </button>
-              <div className="signature-byline"><span>CURATED WITH CARE</span><b>LittleRedBigSmile</b></div>
+              <div className="signature-byline"><span>MADE WITH CARE</span><b>LittleRedBigSmile</b></div>
             </div>
             <div className="signature-image signature-book-art">
               <img src={appImage('images/cookbook-cover-original.png')} alt="Original Little Red’s Big Cookbook And AI Helper cover by LittleRedBigSmile" fetchPriority="high" decoding="async"/>
@@ -1770,18 +1770,18 @@ function App() {
           </section>
           <section className="ingredient-callout">
             <div className="ingredient-art"><img src={appImage('images/food/photo-1540420773420-3366772f4999.jpg')} alt="Fresh seasonal ingredients" loading="lazy" decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/><span className="ingredient-stamp">USE WHAT<br/>YOU’VE GOT</span></div>
-            <div className="ingredient-copy"><small>02 / THE CLEVER BIT</small><h2>Your fridge.<br/><em>Your rules.</em></h2><p>Half a bag of potatoes? A tin of chickpeas? A few odds and ends that need using? Start with the ingredients and find dishes that make sense. No day-by-day meal plans. No food waste lecture.</p><button onClick={() => setPage('ingredients')}>FIND SOMETHING TO MAKE <span>↗</span></button></div>
+            <div className="ingredient-copy"><small>02 / MAKE THE MOST OF IT</small><h2>Your fridge.<br/><em>Your rules.</em></h2><p>Got half a bag of potatoes? A tin of chickpeas? A few bits and pieces that need using up? Start with what you have and see what you can make. Spend wisely, use things up and make a meal that suits you. No lectures — just useful ideas.</p><button onClick={() => setPage('ingredients')}>FIND SOMETHING TO MAKE <span>↗</span></button></div>
           </section>
           <section className="collection-preview">
-            <div className="feature-heading"><div><small>03 / FOLLOW YOUR APPETITE</small><h2>Choose a craving.<br/><em>Meet your next favourite.</em></h2></div><p>Comforting classics, bright flavours and dishes from kitchens around the world. Pick what sounds good today.</p></div>
+            <div className="feature-heading"><div><small>03 / FOLLOW YOUR APPETITE</small><h2>Choose a craving.<br/><em>Meet your next favourite.</em></h2></div><p>Comforting favourites, fresh flavours and dishes inspired by different cuisines. Pick what sounds good today.</p></div>
             <div className="collection-grid">{data.slice(6,12).map((r,index) => <button className="collection-card" key={r.id} onClick={() => {setActive(r);setServings(r.servings);}}><div className="collection-image"><img src={r.image} alt={r.name} loading="lazy" decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/><span>0{index+1}</span></div><small>{r.region.toUpperCase()} · {r.time} MIN</small><b>{r.name}</b><i>DISCOVER RECIPE ↗</i></button>)}</div>
           </section>
           <section className="creator-music" aria-labelledby="creator-music-title">
             <div className="creator-music-copy">
               <small>05 / FROM THE CREATOR</small>
               <p className="creator-eyebrow">SUPPORT THE DEV</p>
-              <h2 id="creator-music-title">A little love keeps independent creativity cooking.</h2>
-              <p>If this cookbook brings something useful to your kitchen, please consider supporting the independent creator behind it. Visit LittleRedBigSmile on YouTube for her music, videos and other creative work. Every view, listen, like, comment, share and subscription is genuinely appreciated.</p>
+              <h2 id="creator-music-title">A little support helps me keep creating.</h2>
+              <p>If you’re enjoying the cookbook, you can support my creative work here. Have a look at LittleRedBigSmile on YouTube for my music, videos and other projects. Every view, listen, like, comment, share and subscription means a lot. Thank you.</p>
               <div className="creator-support-links">
                 <small>SUPPORT LINKS</small>
                 <div className="creator-music-links">
@@ -1808,7 +1808,7 @@ function App() {
               <small className="creator-player-note">The player opens paused. You choose when to press play. The song list can be browsed on YouTube.</small>
             </div>
           </section>
-          <section className="companion-strip"><div className="companion-mark">✳</div><div><small>06 / A SECOND PAIR OF HANDS</small><h2>Kitchen companion. Life companion.</h2><p>Get help with recipe steps, quantities, conversions and substitutions — or ask about anything beyond the kitchen.</p></div><button onClick={() => setPage('assistant')}>MEET YOUR AI COMPANION <span>↗</span></button></section>
+          <section className="companion-strip"><div className="companion-mark">✳</div><div><small>06 / A HELPFUL EXTRA HAND</small><h2>A hand in the kitchen. Help with the rest of life, too.</h2><p>Get help with recipe steps, quantities, conversions and substitutions — or ask about anything beyond the kitchen.</p></div><button onClick={() => setPage('assistant')}>MEET YOUR AI COMPANION <span>↗</span></button></section>
           <p className="creator-signoff">MADE FOR CURIOUS COOKS · <b>LittleRedBigSmile</b> <span>♥</span></p>
         </main>
  ) : page === 'book' ? (
@@ -1819,15 +1819,15 @@ function App() {
             <p className="book-kicker">A COOKBOOK FOR THE WAY WE REALLY EAT</p>
             <h1>Little Red’s<br/><em>Big Cookbook</em></h1>
             <p className="book-subtitle">And AI Helper</p>
-            <p className="book-promise">A generous collection of recipes, ingredient inspiration and practical kitchen know-how.</p>
+            <p className="book-promise">Good recipes, ideas for using what you have, and practical tips to make cooking easier.</p>
             <div className="book-cover-image"><img src={appImage('images/cookbook-cover-original.png')} alt="Original Little Red’s Big Cookbook And AI Helper cover by LittleRedBigSmile" decoding="async" fetchPriority="high"/></div>
             <p className="book-credit">CREATED BY <b>LittleRedBigSmile</b></p>
           </section>
           <section className="book-introduction">
             <p className="book-kicker">A NOTE FROM THE KITCHEN</p>
             <h2>Cook with what you have.<br/><em>Make it your own.</em></h2>
-            <p>This book is about useful, generous cooking: familiar favourites, flavours from around the world, and clever ways to turn the ingredients already in your kitchen into something worth sitting down for.</p>
-            <p>There are no rigid day-by-day meal plans here. Browse by appetite, explore the ingredient list, adjust the servings, and make each dish work for your table.</p>
+            <p>This book is about making the most of what you have, bringing familiar favourites back to the table, trying new flavours and turning everyday ingredients into something worth sitting down for. There’s no need to make cooking complicated.</p>
+            <p>There’s no day-by-day meal plan here. Have a browse, start with the ingredients you’ve got, change the servings to suit, and make each dish your own.</p>
             <p className="book-credit">LittleRedBigSmile</p>
           </section>
           <section className="book-contents">
@@ -1860,7 +1860,7 @@ function App() {
         </main>
  ) : page === 'places' ? (
         <main className="places-page">
-          <section className="places-hero"><span className="places-kicker">A PASSPORT FOR YOUR PALATE</span><h1>One world.<br/><em>So many tables.</em></h1><p>Explore the flavours, traditions and comfort dishes of different places. Choose a region to discover recipes inspired by its food culture.</p><img src={appImage('images/food/photo-1547592180-85f173990554.jpg')} alt="A colourful table of food" loading="lazy" decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/></section>
+          <section className="places-hero"><span className="places-kicker">A TASTE OF SOMETHING DIFFERENT</span><h1>So many flavours.<br/><em>So many good things to cook.</em></h1><p>Take a look at dishes, flavours and cooking traditions from different places. Choose a region and see what takes your fancy.</p><img src={appImage('images/food/photo-1547592180-85f173990554.jpg')} alt="A colourful table of food" loading="lazy" decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/></section>
           <section className="places-grid">{[
             {name:'Britain & Ireland',region:'British',note:'Comfort food and beloved classics',img:'photo-1544025162-d76694265947'},
             {name:'Italy',region:'Italy',note:'Pasta, sauces and simple pleasures',img:'photo-1551183053-bf91a1d81141'},
@@ -1871,13 +1871,13 @@ function App() {
             {name:'North Africa',region:'North Africa',note:'Warm spices and shared plates',img:'photo-1590412200988-a436970781fa'},
             {name:'Mexico',region:'Mexico',note:'Fresh, lively and colourful food',img:'photo-1722631864812-36f55a8dfcf2'}
           ].map(place=><button className="place-card" key={place.region} onClick={()=>{setRegion(place.region);setPage('discover')}}><img src={appImage('images/food/'+place.img+'.jpg')} alt={place.name} loading="lazy" decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/><span className="place-shade"/><span className="place-copy"><small>EXPLORE THE FLAVOURS</small><b>{place.name}</b><i>{place.note}</i><strong>VIEW RECIPES ↗</strong></span></button>)}</section>
-          <p className="places-note">Regional inspiration for curious home cooks. Recipes may be adapted for everyday kitchens.</p>
+          <p className="places-note">Ideas inspired by different food traditions, made approachable for everyday home cooking.</p>
         </main>
       ) : page === 'discover' ? (
         <main className="content">
           <small>THE RECIPE COLLECTION</small>
           <h1>Explore the cookbook.</h1>
-          <p>Browse dishes by country, craving or ingredient.</p>
+          <p>Browse by dish, cuisine or ingredient. Find something you fancy.</p>
           <div className="filters">
             <div>
               <Search />
@@ -1932,7 +1932,7 @@ function App() {
           <small>THE CUPBOARD RESCUE</small>
           <h1>What have you got?</h1>
           <p>
-            Enter ingredients separated by commas. Find dishes that use them.
+            Tell us what ingredients you have, separated by commas, and find dishes you can make with them.
           </p>
           <div className="finder">
             <textarea
@@ -1966,7 +1966,7 @@ function App() {
         <main className="content recipe-box-page">
           <small>YOUR PERSONAL COOKBOOK · PRIVATE TO THIS BROWSER</small>
           <h1>My Recipe Box.</h1>
-          <p>Keep the recipes you love, plus dishes you have created yourself. Your Recipe Box is saved in this browser on this device; it is not yet cloud-synchronised.</p>
+          <p>Keep the recipes you love and add your own. Your Recipe Box is saved in this browser on this device, so it won’t automatically appear on your other devices.</p>
           <div className="recipe-box-tools"><span>{myRecipes.length + saved.length} recipes kept in this browser</span><button type="button" onClick={() => { const blob = new Blob([JSON.stringify({ version: 1, exportedAt: new Date().toISOString(), savedRecipeIds: saved, personalRecipes: myRecipes }, null, 2)], { type: 'application/json' }); const url = URL.createObjectURL(blob); const link = document.createElement('a'); link.href = url; link.download = 'little-reds-recipe-box-backup.json'; link.click(); URL.revokeObjectURL(url); }}><Download size={15}/> BACK UP MY RECIPE BOX</button></div>
           <section className="recipe-box-add">
             <div><span>{editingRecipeId ? 'UPDATE YOUR OWN CREATION' : 'ADD SOMETHING OF YOUR OWN'}</span><h2>{editingRecipeId ? 'Give your recipe a refresh.' : 'Put your recipe in the book.'}</h2><p>Save your own dishes with ingredients, clear steps, notes and a collection name.</p></div>
@@ -1992,8 +1992,8 @@ function App() {
         </main>
       ) : page === 'about' ? (
         <main className="content information-page about-complete">
-          <small>YOUR GUIDE TO THE WHOLE KITCHEN</small><h1>Everything you can do.<br/><em>And how to do it.</em></h1>
-          <p className="about-intro">Little Red’s Big Cookbook And AI Helper brings recipes, kitchen tools and an all-round AI Helper together in one place. Here is a straightforward guide to what is available, where to find it and how to get the best out of it.</p>
+          <small>A QUICK GUIDE</small><h1>Everything you can do.<br/><em>And how to do it.</em></h1>
+          <p className="about-intro">The cookbook, kitchen tools and AI Helper are all together here. This guide shows you what’s included, where to find it and how to use it.</p>
           <section className="install-guide" aria-labelledby="install-guide-title">
             <div className="install-guide-art"><img src={appImage('images/cookbook-cover-original.png')} alt="The cookbook cover used as the app icon" decoding="async"/></div>
             <div className="install-guide-copy">
@@ -2020,7 +2020,7 @@ function App() {
           <section><h2>Privacy controls</h2><p>You can remove individual saved conversations, memories, gallery images and your own recipe entries, and clear your liked/avoided ingredient preferences from the recipe filters. Recipe Box and chat data currently live in browser storage; there is no cross-device account sync in this release. Keep a separate copy of anything you cannot afford to lose.</p></section>
         </main>
       ) : page === 'feedback' ? (
-        <main className="content information-page"><small>HELP MAKE THE COOKBOOK BETTER</small><h1>Issues & ideas.</h1><section><h2>Tell me what needs attention</h2><p>LittleRedBigSmile welcomes reports about problems with Little Red’s Big Cookbook and suggestions for improving this project. Suggestions are considered carefully, but the creator decides which changes are practical and suitable to add.</p><p>Email contact is reserved exclusively for cookbook-related problems and suggestions. Please use this address only for issues with the cookbook or ideas to improve it. The creator will only respond to messages about this project.</p><div className="feedback-email"><b>littleredsbigcookbook@gmail.com</b><div><a href="mailto:littleredsbigcookbook@gmail.com?subject=Little%20Red%E2%80%99s%20Big%20Cookbook%20%E2%80%94%20Report%20an%20Issue&body=What%20happened%3F%0A%0AWhich%20part%20of%20the%20cookbook%20were%20you%20using%3F%0A%0AWhat%20device%20and%20browser%20are%20you%20using%3F%0A%0AOptional%20steps%20to%20reproduce%3A">REPORT A COOKBOOK ISSUE ↗</a><a href="mailto:littleredsbigcookbook@gmail.com?subject=Little%20Red%E2%80%99s%20Big%20Cookbook%20%E2%80%94%20Suggestion&body=My%20suggestion%3A%0A%0AWhy%20it%20would%20be%20useful%3A">SEND A SUGGESTION ↗</a></div></div></section><section className="feedback-youtube"><h2>The best way to reach the creator</h2><p>Visit the YouTube channel, join a livestream and speak with the creator there, or leave a comment on any video. Subscribe to keep up with new songs, livestreams and original content.</p><a href="https://youtube.com/@little-red-big-smile?si=U1pBT09zB91GBrW3" target="_blank" rel="noopener noreferrer">VISIT LITTLE REDBIGSMILE ON YOUTUBE ↗</a></section></main>
+        <main className="content information-page"><small>HELP MAKE THE COOKBOOK BETTER</small><h1>Issues & ideas.</h1><section><h2>Tell me what needs attention</h2><p>Found a problem or have an idea that could make the cookbook better? Tell me about it. I read every message and will consider what’s practical and useful to add.</p><p>Please use this email address only for cookbook-related problems and suggestions. I can only reply to messages about this project.</p><div className="feedback-email"><b>littleredsbigcookbook@gmail.com</b><div><a href="mailto:littleredsbigcookbook@gmail.com?subject=Little%20Red%E2%80%99s%20Big%20Cookbook%20%E2%80%94%20Report%20an%20Issue&body=What%20happened%3F%0A%0AWhich%20part%20of%20the%20cookbook%20were%20you%20using%3F%0A%0AWhat%20device%20and%20browser%20are%20you%20using%3F%0A%0AOptional%20steps%20to%20reproduce%3A">REPORT A COOKBOOK ISSUE ↗</a><a href="mailto:littleredsbigcookbook@gmail.com?subject=Little%20Red%E2%80%99s%20Big%20Cookbook%20%E2%80%94%20Suggestion&body=My%20suggestion%3A%0A%0AWhy%20it%20would%20be%20useful%3A">SEND A SUGGESTION ↗</a></div></div></section><section className="feedback-youtube"><h2>The best way to reach the creator</h2><p>You can also find me on YouTube, join a livestream or leave a comment on one of my videos. Subscribe if you’d like to keep up with my songs, livestreams and other projects.</p><a href="https://youtube.com/@little-red-big-smile?si=U1pBT09zB91GBrW3" target="_blank" rel="noopener noreferrer">VISIT LITTLE REDBIGSMILE ON YOUTUBE ↗</a></section></main>
       ) : page === 'gallery' ? (
         <main className="content gallery-page">
           <div className="gallery-title-row">
@@ -2067,9 +2067,9 @@ function App() {
       ) : (
         <main className="content chatpage">
           <small>YOUR EVERYDAY AI COMPANION</small>
-          <h1>Ask Red’s AI Helper Helper.</h1>
+          <h1>Ask Red’s AI Helper.</h1>
           <p>
-            A proper all-round companion for cooking, research, everyday questions, technology, learning and creative work. Ask for a live web search whenever you need current information: the companion retrieves current web results and shows the exact source links. If a search cannot be completed, it tells you instead of passing off old knowledge as fresh research.
+            Ask me about cooking, everyday life, ideas, research, technology, learning or anything you’re curious about. If you need up-to-date information, ask me to search the live web. I’ll show you the links I find, and I’ll tell you if I can’t complete a search rather than pretend I’ve checked.
           </p>
           <div className="chatlayout">
             <aside>
