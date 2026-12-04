@@ -215,7 +215,7 @@ test('public product copy uses the approved title and does not compare the voice
   const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8');
   assert.ok(app.includes('Little Red’s Big Cookbook And AI Helper'));
   assert.doesNotMatch(app, /ChatGPT Live/i);
-  assert.ok(readme.includes('does not require downloadable voice-model packs'));
-  assert.ok(readme.toLowerCase().includes('browser speech recognition and speech synthesis'));
-  assert.doesNotMatch(readme, /Piper neural voice packs|KittenTTS/i);
+  assert.ok(readme.includes('Piper neural voice packs'));
+  assert.ok(readme.toLowerCase().includes('browser speech recognition'));
+  assert.doesNotMatch(readme, /device speech synthesis|KittenTTS/i);
 });
