@@ -2157,7 +2157,7 @@ And there's a whole Laughs section, because onions make people cry enough alread
             </div>
           </section>
           <section className="ingredient-callout">
-            <div className="ingredient-art"><img src={''} alt="Fresh seasonal ingredients" loading="lazy" decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/><span className="ingredient-stamp">USE WHAT<br/>YOU’VE GOT</span></div>
+            <div className="ingredient-art"><img src={appImage('images/tomato-soup.webp')} alt="A real photograph of homemade tomato soup, an example of a meal made from everyday ingredients" loading="lazy" decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/><span className="ingredient-stamp">USE WHAT<br/>YOU’VE GOT</span></div>
             <div className="ingredient-copy"><small>02 / MAKE THE MOST OF IT</small><h2>Your fridge.<br/><em>Your rules.</em></h2><p>Got half a bag of potatoes? A tin of chickpeas? A few bits and pieces that need using up? Start with what you have and see what you can make. Spend wisely, use things up and make a meal that suits you. No lectures — just useful ideas.</p><button onClick={() => setPage('ingredients')}>FIND SOMETHING TO MAKE <span>↗</span></button></div>
           </section>
 
@@ -2337,7 +2337,7 @@ And there's a whole Laughs section, because onions make people cry enough alread
         </main>
  ) : page === 'places' ? (
         <main className="places-page">
-          <section className="places-hero"><span className="places-kicker">A TASTE OF SOMETHING DIFFERENT</span><h1>So many flavours.<br/><em>So many good things to cook.</em></h1><p>Take a look at dishes, flavours and cooking traditions from different places. Choose a region and see what takes your fancy.</p><img src={''} alt="Moroccan chickpea tagine with vegetables" loading="lazy" decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/></section>
+          <section className="places-hero"><span className="places-kicker">A TASTE OF SOMETHING DIFFERENT</span><h1>So many flavours.<br/><em>So many good things to cook.</em></h1><p>Take a look at dishes, flavours and cooking traditions from different places. Choose a region and see what takes your fancy.</p></section>
           <section className="places-grid">{[
             {name:'Britain',region:'British',note:'Comfort food and much-loved British classics',img:'recipe-bangers-and-mash.jpg'},
             {name:'Ireland',region:'Irish',note:'Hearty Irish cooking, warming stews and homely favourites',img:'recipe-irish-stew.jpg'},
