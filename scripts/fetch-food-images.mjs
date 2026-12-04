@@ -11,6 +11,10 @@ const curatedFoodPhotos = [
   { recipe: 'Turkish-Style Baklava', file: 'sweet-baklava.jpg', title: 'Baklava 1.jpg' },
   { recipe: 'Cinnamon-Sugar Churros', file: 'sweet-churros.jpg', title: 'Mexican churro.jpg' },
   { recipe: 'Sicilian Cannoli', file: 'sweet-cannoli.jpg', title: 'Cannoli siciliani.jpg' },
+  { recipe: 'Welsh Cakes', file: 'sweet-welsh-cakes.jpg', title: 'Welsh Cakes at Senedd Cymru.jpg' },
+  { recipe: 'Scottish Shortbread', file: 'sweet-shortbread.jpg', title: 'Scottish Shortbread Biscuits.jpg' },
+  { recipe: 'Brazilian Chocolate Brigadeiros', file: 'sweet-brigadeiros.jpg', title: 'BrigadeiroBrazil.jpg' },
+  { recipe: 'Indian Coconut Ladoo', file: 'sweet-coconut-ladoo.jpg', title: 'Coconut Ladoo Indian Sweets.jpg' },
 
   { recipe: 'Proper Cottage Pie', file: 'recipe-pie.jpg', title: 'Cottage pie (beef) and shepherds pie (lamb).jpg' },
   { recipe: 'Fish and Chips', file: 'recipe-fish-and-chips.jpg', title: 'A dish of fish and chips containing fried cod, pea puree, tartar sauce and chips.jpg' },
