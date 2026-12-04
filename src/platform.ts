@@ -143,6 +143,51 @@ function languageLabel(value: string) {
   return LANGUAGE_NAMES[value] || value || 'English (UK)';
 }
 
+async function askVexaImage(image: string, mimeType: string, question: string, signal: AbortSignal) {
+  const response = await fetch('https://vexa-ai.pages.dev/chat', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream' },
+    body: JSON.stringify({
+      model: 'vexa',
+      messages: [{ role: 'user', content: [
+        { type: 'text', text: question },
+        { type: 'image_url', image_url: { url: 'data:' + mimeType + ';base64,' + image } },
+      ] }],
+    }),
+    signal,
+  });
+  if (!response.ok || !response.body) {
+    const detail = await response.text().catch(() => '');
+    throw new Error('Vexa photo analysis returned HTTP ' + response.status + ': ' + detail.slice(0, 180));
+  }
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = '';
+  let answer = '';
+  while (true) {
+    const { done, value } = await reader.read();
+    buffer += decoder.decode(value || new Uint8Array(), { stream: !done });
+    if (done) buffer += '\\n';
+    const lines = buffer.split(/\\r?\\n/);
+    buffer = lines.pop() || '';
+    for (const line of lines) {
+      if (!line.startsWith('data:') || line.includes('[DONE]')) continue;
+      try {
+        const event = JSON.parse(line.slice(5).trim());
+        if (event?.error) throw new Error(event.error.message || 'Vexa photo analysis failed.');
+        const chunk = event?.choices?.[0]?.delta?.content;
+        if (typeof chunk === 'string') answer += chunk;
+      } catch (error: any) {
+        if (error instanceof SyntaxError) continue;
+        throw error;
+      }
+    }
+    if (done) break;
+  }
+  if (!answer.trim()) throw new Error('Vexa returned no image-aware reply.');
+  return answer.trim();
+}
+
 async function askSupabaseImage(image: string, mimeType: string, question: string, signal: AbortSignal) {
   const response = await fetch(SUPABASE_URL + '/functions/v1/cookbook-ai', {
     method: 'POST',
@@ -371,8 +416,14 @@ export const api = {
       const controller = new AbortController();
       const timer = window.setTimeout(() => controller.abort(), 90000);
       try {
-        const result = await askSupabaseImage(imageBase64, mimeType, question, controller.signal);
-        return { data: { answer: result.answer, mode: result.mode || result.provider || 'supabase-photo-analysis', sources: result.sources || [] } };
+        try {
+          const result = await askSupabaseImage(imageBase64, mimeType, question, controller.signal);
+          return { data: { answer: result.answer, mode: result.mode || result.provider || 'supabase-photo-analysis', sources: result.sources || [] } };
+        } catch (primaryError: any) {
+          if (controller.signal.aborted) throw primaryError;
+          const answer = await askVexaImage(imageBase64, mimeType, question, controller.signal);
+          return { data: { answer, mode: 'vexa-photo-analysis', sources: [] } };
+        }
       } finally {
         window.clearTimeout(timer);
       }
