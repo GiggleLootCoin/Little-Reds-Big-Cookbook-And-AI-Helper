@@ -2605,3 +2605,39 @@ header .brand-mark img{display:block;width:100%;height:100%;object-fit:cover;bor
 }
 .signature-book-art .signature-image-shade{z-index:1!important}
 .signature-book-art .signature-image-caption{z-index:2!important}
+
+
+/* Mobile homecoming card: restore strong text contrast above the food atmosphere layer. */
+.signature-copy .cookbook-welcome{
+  position:relative!important;
+  z-index:5!important;
+  isolation:isolate!important;
+  display:block!important;
+  min-height:112px!important;
+  opacity:1!important;
+  visibility:visible!important;
+  background:linear-gradient(115deg,#fff8ee 0%,#f2dfca 100%)!important;
+  border:1px solid #d8b18b!important;
+  border-left:5px solid #a94735!important;
+  box-shadow:0 7px 22px rgba(0,0,0,.2)!important;
+}
+.signature-copy .cookbook-welcome-slogan{
+  display:block!important;
+  color:#8e3027!important;
+  opacity:1!important;
+  visibility:visible!important;
+  font-size:clamp(18px,4.8vw,23px)!important;
+  font-weight:800!important;
+  line-height:1.25!important;
+  text-shadow:none!important;
+}
+.signature-copy .cookbook-welcome-back{
+  display:block!important;
+  color:#49332a!important;
+  opacity:1!important;
+  visibility:visible!important;
+  font-size:13px!important;
+  line-height:1.6!important;
+  text-shadow:none!important;
+}
+.signature-copy .cookbook-welcome-back strong{color:#251713!important}
