@@ -2547,3 +2547,16 @@ header{background:rgba(18,13,15,.88);border-bottom:1px solid rgba(218,158,117,.2
 
 header .brand-wordmark{display:flex;flex-direction:column;gap:3px;min-width:max-content;color:#fff8ed}
 header .brand-mark img{display:block;width:100%;height:100%;object-fit:cover;border-radius:13px}
+
+/* International baked goods and sweet treats */
+.sweets-page{padding-bottom:70px}
+.sweets-intro-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:24px 0;padding:17px 20px;border:1px solid rgba(222,163,117,.32);border-radius:14px;background:linear-gradient(110deg,rgba(116,35,42,.42),rgba(35,20,24,.72));color:#f8e8d8}
+.sweets-intro-strip b,.sweet-facts>small{font-size:10px;letter-spacing:.18em;color:#f2bb84}
+.sweets-intro-strip span{font-size:12px;color:#d9c7bd}
+.sweet-facts{margin:42px 0 20px;padding:28px;border:1px solid rgba(222,163,117,.25);border-radius:18px;background:rgba(25,17,19,.72)}
+.sweet-facts h2{font:400 clamp(25px,4vw,38px)/1.1 'DM Serif Display',Georgia,serif;color:#fff0df;margin:10px 0 20px}
+.sweet-facts article{padding:14px 0;border-top:1px solid rgba(222,163,117,.18)}
+.sweet-facts article b{color:#f2c18d}
+.sweet-facts article p{margin:6px 0 0;color:#d9cbc3;line-height:1.65}
+.sweets-note{font-size:12px;color:#c9b8b0;line-height:1.7}
+@media(max-width:650px){.sweets-intro-strip{align-items:flex-start;flex-direction:column}.sweet-facts{padding:20px}}
