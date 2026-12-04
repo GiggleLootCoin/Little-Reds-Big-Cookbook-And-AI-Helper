@@ -130,3 +130,10 @@ test('ingredient discovery sends selected ingredients straight to the AI for mor
   const source = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
   assert.match(source, /setPage\('assistant'\); ask\('Give me several practical dish ideas using these ingredients:/);
 });
+
+test('personal recipes never borrow an unrelated stock dish photograph', () => {
+  assert.ok(app.includes("image: '', intro: recipeDraftNotes.trim()"));
+  assert.ok(app.includes('className="photo-no-image"'));
+  assert.ok(app.includes('className="book-recipe-no-image"'));
+  assert.ok(app.includes("item.image.includes('recipe-roasted-vegetables.jpg')"));
+});
