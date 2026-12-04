@@ -13,7 +13,7 @@ test('installable manifest provides standard app icons and a relative scope', as
   const manifest = JSON.parse(await readFile(new URL('../public/manifest.json', import.meta.url), 'utf8'));
   const sourceManifest = JSON.parse(await readFile(new URL('../manifest.json', import.meta.url), 'utf8'));
   assert.deepEqual(manifest, sourceManifest, 'source and deployed manifests must stay aligned');
-  assert.equal(manifest.name, 'Little Red’s Big Cookbook With AI Helper', 'installed app name must use the approved cookbook title');
+  assert.equal(manifest.name, 'Little Red’s Big Cookbook And AI Helper', 'installed app name must use the approved cookbook title');
   assert.equal(manifest.start_url, './');
   assert.equal(manifest.scope, './');
   assert.equal(manifest.display, 'standalone');
