@@ -593,7 +593,7 @@ const recipeData = [
     region: 'British',
     time: 110,
     servings: 4,
-    image: 'https://images.unsplash.com/photo-1630564510846-09d14907db47?auto=format&fit=crop&fm=jpg&q=92&w=2400',
+    image: appImage('images/food/recipe-roast-chicken.jpg'),
     intro: 'Golden roast chicken with crisp-edged seasonal vegetables.',
     chefTip: "Dry the skin thoroughly before roasting and use a thermometer at the thickest part of the thigh. Resting is essential before carving.",
     ingredients: [
@@ -622,7 +622,7 @@ const recipeData = [
     region: 'Comfort Food',
     time: 35,
     servings: 4,
-    image: 'https://images.unsplash.com/photo-1776429054130-480a95531159?auto=format&fit=crop&fm=jpg&q=92&w=2400',
+    image: appImage('images/food/recipe-tomato-soup.jpg'),
     intro: 'A velvety tomato soup with a crisp, cheesy toasted sandwich.',
     chefTip: "Cook the onion gently without browning it. For the smoothest soup, blend carefully in batches and keep the lid vented for hot steam.",
     ingredients: [
@@ -652,7 +652,7 @@ const recipeData = [
     region: 'Italy',
     time: 95,
     servings: 6,
-    image: 'https://images.unsplash.com/photo-1759409117421-1a64af35f118?auto=format&fit=crop&fm=jpg&q=92&w=2400',
+    image: appImage('images/food/recipe-lasagne.jpg'),
     intro: 'Layers of slow-simmered beef ragù, creamy white sauce and pasta.',
     chefTip: "The ragù should be thick, not watery. Rest the baked lasagne for 10–15 minutes so the layers settle and each slice holds its shape.",
     ingredients: [
@@ -685,7 +685,7 @@ const recipeData = [
     region: 'Italy',
     time: 25,
     servings: 4,
-    image: 'https://images.unsplash.com/photo-1759283100861-b967347ea7ae?auto=format&fit=crop&fm=jpg&q=92&w=2400',
+    image: appImage('images/food/recipe-prawn-pasta.jpg'),
     intro: 'Juicy prawns tossed with spaghetti, garlic, lemon and parsley.',
     chefTip: "Prawns cook quickly and turn rubbery if left too long. Have the pasta ready and finish everything together with lemon and pasta water.",
     ingredients: [
