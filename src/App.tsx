@@ -609,7 +609,7 @@ const recipeData = [
     region: 'British',
     time: 110,
     servings: 4,
-    image: '',
+    image: appImage('images/roast-chicken.webp'),
     intro: 'Golden roast chicken with crisp-edged seasonal vegetables.',
     chefTip: "Dry the skin thoroughly before roasting and use a thermometer at the thickest part of the thigh. Resting is essential before carving.",
     ingredients: [
@@ -638,7 +638,7 @@ const recipeData = [
     region: 'Comfort Food',
     time: 35,
     servings: 4,
-    image: '',
+    image: appImage('images/tomato-soup.webp'),
     intro: 'A velvety tomato soup with a crisp, cheesy toasted sandwich.',
     chefTip: "Cook the onion gently without browning it. For the smoothest soup, blend carefully in batches and keep the lid vented for hot steam.",
     ingredients: [
@@ -668,7 +668,7 @@ const recipeData = [
     region: 'Italy',
     time: 95,
     servings: 6,
-    image: '',
+    image: appImage('images/lasagne.webp'),
     intro: 'Layers of slow-simmered beef ragù, creamy white sauce and pasta.',
     chefTip: "The ragù should be thick, not watery. Rest the baked lasagne for 10–15 minutes so the layers settle and each slice holds its shape.",
     ingredients: [
@@ -701,7 +701,7 @@ const recipeData = [
     region: 'Italy',
     time: 25,
     servings: 4,
-    image: '',
+    image: appImage('images/prawn-pasta.webp'),
     intro: 'Juicy prawns tossed with spaghetti, garlic, lemon and parsley.',
     chefTip: "Prawns cook quickly and turn rubbery if left too long. Have the pasta ready and finish everything together with lemon and pasta water.",
     ingredients: [
