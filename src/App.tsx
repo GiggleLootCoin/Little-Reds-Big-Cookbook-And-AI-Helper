@@ -1311,9 +1311,11 @@ function App() {
   }, [memoryEnabled, activeChatId]);
   useEffect(() => {
     if (!activeChatId || !chat.length) return;
+    const firstUser = chat.find((message: any) => message.role === 'user');
+    // Do not create empty history entries for a fresh chat or after the user clears history.
+    if (!firstUser) return;
     setChatSessions(current => {
-      const firstUser = chat.find((message: any) => message.role === 'user');
-      const title = firstUser?.content?.replace(/^📷 Photo shared: /, '').trim().slice(0,72) || 'New conversation';
+      const title = firstUser.content?.replace(/^📷 Photo shared: /, '').trim().slice(0,72) || 'Conversation';
       const existing = current.find((item: any) => item.id === activeChatId);
       const session = { id: activeChatId, title: existing?.title && existing.title !== 'New conversation' ? existing.title : title, createdAt: existing?.createdAt || Date.now(), updatedAt: Date.now(), messages: chat.slice(-300) };
       return [session, ...current.filter((item: any) => item.id !== activeChatId)].slice(0,100);
@@ -1531,6 +1533,20 @@ function App() {
     if (!window.confirm('Delete this saved conversation from this device?')) return;
     setChatSessions(current => current.filter((item: any) => item.id !== id));
     if (id === activeChatId) startNewChat();
+  }
+  function deleteAllChatHistory() {
+    if (!window.confirm('Delete ALL saved conversations and the current chat from this browser on this device? This cannot be undone.')) return;
+    const id = 'chat-' + Date.now() + '-' + Math.random().toString(36).slice(2,7);
+    setChatSessions([]);
+    setActiveChatId(id);
+    setChat([{ role: 'assistant', content: 'A fresh conversation. Your previous chat history has been cleared from this browser on this device.' }]);
+    setInput('');
+    setHistorySearch('');
+    try {
+      localStorage.removeItem('little-red-cookbook-chat-history-v2');
+      localStorage.removeItem('little-red-cookbook-chat-v1');
+      localStorage.setItem('little-red-cookbook-active-chat-v2', id);
+    } catch {}
   }
   function renameSavedChat(session: any) {
     const title = window.prompt('Rename this conversation', session.title || 'Conversation');
@@ -2479,7 +2495,14 @@ And there's a whole Laughs section, because onions make people cry enough alread
               <section className="memory-history-panel" style={{margin:'18px 0',padding:14,border:'1px solid #59383c',borderRadius:12,background:'#111114'}}>
                 <h4 style={{marginTop:0}}>CHAT HISTORY</h4>
                 <button type="button" className="voice-toggle-action" onClick={startNewChat}><Plus size={15}/> START A NEW CHAT</button>
-                <input aria-label="Search saved chats" value={historySearch} onChange={e=>setHistorySearch(e.target.value)} placeholder="Search saved conversations…" style={{width:'100%',margin:'10px 0',padding:10,borderRadius:8,background:'#090a0c',color:'#fff',border:'1px solid #493337'}}/>
+                <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:8,marginTop:10}}>
+                  <small style={{color:'#bbaaa2'}}>{chatSessions.length} saved conversation{chatSessions.length===1?'':'s'} on this device</small>
+                  <button type="button" onClick={deleteAllChatHistory} disabled={!chatSessions.length} style={{border:'1px solid #87404a',borderRadius:7,padding:'7px 9px',background:chatSessions.length?'#35171e':'#211c1e',color:chatSessions.length?'#ffb1a5':'#756a6a',fontSize:10,fontWeight:800,cursor:chatSessions.length?'pointer':'not-allowed'}}>DELETE ALL HISTORY</button>
+                </div>
+                <div style={{display:'flex',gap:6,alignItems:'center',margin:'10px 0'}}>
+                  <input aria-label="Search saved chats" value={historySearch} onChange={e=>setHistorySearch(e.target.value)} placeholder="Search saved conversations…" style={{flex:1,minWidth:0,padding:10,borderRadius:8,background:'#090a0c',color:'#fff',border:'1px solid #493337'}}/>
+                  {historySearch && <button type="button" onClick={()=>setHistorySearch('')} style={{border:'1px solid #493337',borderRadius:7,padding:'8px 10px',background:'#21171b',color:'#ffb1a5'}}>CLEAR</button>}
+                </div>
                 <div style={{display:'grid',gap:7,maxHeight:260,overflowY:'auto'}}>
                   {chatSessions.filter((item:any)=>(item.title+' '+item.messages.map((m:any)=>m.content||'').join(' ')).toLowerCase().includes(historySearch.toLowerCase())).map((session:any)=>(
                     <div key={session.id} style={{padding:9,border:'1px solid #382c30',borderRadius:8,background:session.id===activeChatId?'#28171b':'#171619'}}>
