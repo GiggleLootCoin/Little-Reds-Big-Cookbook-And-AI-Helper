@@ -118,9 +118,10 @@ const SUPABASE_URL = 'https://pikjqncyiunmheyfgmll.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_f-dgKx9zNF-GRg1kTsnnnA_34W8_4G5';
 
 async function authHeaders() {
-  const { data, error } = await supabase.auth.getSession();
-  if (error || !data.session?.access_token) throw new Error('Please sign in to use Red’s AI Helper.');
-  return { apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + data.session.access_token };
+  // Guest access is intentional: signing in is optional, never required for AI.
+  // Supabase's publishable key identifies the public app; the Edge Function
+  // keeps provider API keys server-side and applies its own rate limiting.
+  return { apikey: SUPABASE_ANON_KEY };
 }
 
 // Always attempt the private Gemini gateway first. A cached health-check result can
