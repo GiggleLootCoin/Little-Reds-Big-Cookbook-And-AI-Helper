@@ -1202,6 +1202,26 @@ const knowledgeSections = [
 
 ];
 
+
+const knowledgeSectionImages: Record<string, { src: string; alt: string }> = {
+  'ingredient-smarts': { src: 'images/food/photo-1540420773420-3366772f4999.webp', alt: 'Fresh vegetables and ingredients ready to prepare' },
+  'flavour-lab': { src: 'images/food/photo-1701190884222-a2139c70ab84.webp', alt: 'A colourful selection of whole spices and seasonings' },
+  'cooking-methods': { src: 'images/food/photo-1556910636-c508da52e01c.webp', alt: 'A home cook preparing food at the kitchen counter' },
+  'smart-leftovers': { src: 'images/food/photo-1768875845344-5663fa9acf15.webp', alt: 'A well-organised food pantry with ingredients ready to use' },
+  'store-smarter': { src: 'images/food/photo-1768875845344-5663fa9acf15.webp', alt: 'A tidy pantry with clearly organised food storage' },
+  'budget-brilliance': { src: 'images/food/photo-1768875845344-5663fa9acf15.webp', alt: 'Everyday cupboard ingredients organised for budget cooking' },
+  'baking-secrets': { src: 'images/food/photo-1765005249334-8194ce969b64.webp', alt: 'Hands kneading fresh bread dough in a mixing bowl' },
+  'old-fashioned': { src: 'images/food/photo-1556910636-c508da52e01c.webp', alt: 'A welcoming home kitchen where food is being prepared' },
+  'knife-and-prep': { src: 'images/food/photo-1556910636-c508da52e01c.webp', alt: 'A cook preparing ingredients in a working kitchen' },
+  'preserving': { src: 'images/food/photo-1768875845344-5663fa9acf15.webp', alt: 'A pantry arranged for storing and using ingredients' },
+  'troubleshooting': { src: 'images/food/photo-1556910636-c508da52e01c.webp', alt: 'A practical home cooking workspace' },
+  'curious-facts': { src: 'images/food/photo-1701190884222-a2139c70ab84.webp', alt: 'A close-up selection of herbs and spices' },
+  'grow-more': { src: 'images/food/photo-1687592847050-65b620684c9f.webp', alt: 'A young edible green plant growing in a pot' },
+  'ingredient-encyclopedia': { src: 'images/food/photo-1540420773420-3366772f4999.webp', alt: 'Fresh produce and ingredients' },
+  'seasonal-kitchen': { src: 'images/food/photo-1495107334309-fcf20504a5ab.webp', alt: 'Green fields and countryside in the United Kingdom' },
+  'little-red-almanac': { src: 'images/food/photo-1495107334309-fcf20504a5ab.webp', alt: 'A peaceful green countryside landscape' },
+};
+
 function App() {
   const [authUser, setAuthUser] = useState<any>(null);
   const [authLoading, setAuthLoading] = useState(true);
@@ -2266,8 +2286,8 @@ And there's a whole Laughs section, because onions make people cry enough alread
           <section className="tips-section-list">
             {knowledgeSections.filter(section=>section.id==='budget-brilliance' || section.id==='smart-leftovers' || section.id==='store-smarter' || section.id==='seasonal-kitchen').map(section=>(
               <details className="tips-topic" key={section.id} open={section.id==='budget-brilliance'}>
-                <summary><span className="tips-topic-number">{section.number}</span><span className="tips-topic-title"><b>{section.title}</b><small>{section.subtitle}</small></span><span className="tips-topic-count">{section.guides.length} guides</span><span className="tips-topic-plus" aria-hidden="true">+</span></summary>
-                <div className="tips-topic-content">{section.guides.map((guide,index)=>(
+                <summary><span className="tips-topic-number">{section.number}</span><img className="tips-topic-thumb" src={appImage(knowledgeSectionImages[section.id].src)} alt={knowledgeSectionImages[section.id].alt} loading="lazy"/><span className="tips-topic-title"><b>{section.title}</b><small>{section.subtitle}</small></span><span className="tips-topic-count">{section.guides.length} guides</span><span className="tips-topic-plus" aria-hidden="true">+</span></summary>
+                <div className="tips-topic-content"><figure className="tips-topic-hero"><img src={appImage(knowledgeSectionImages[section.id].src)} alt={knowledgeSectionImages[section.id].alt} loading="lazy"/></figure>{section.guides.map((guide,index)=>(
                   <article className="tips-guide" key={guide.title}><p className="tips-guide-label">BUDGET KITCHEN GUIDE {String(index+1).padStart(2,'0')}</p><h3>{guide.title}</h3><p>{guide.intro}</p><ol>{guide.steps.map((step,stepIndex)=><li key={stepIndex}>{step}</li>)}</ol><p className="tips-did-you-know"><b>GOOD TO KNOW</b> {guide.fact}</p></article>
                 ))}</div>
               </details>
@@ -2289,6 +2309,7 @@ And there's a whole Laughs section, because onions make people cry enough alread
           <small>THE LITTLE RED GROWING PATCH</small>
           <h1>Grow More,<br/><em>Waste Less.</em></h1>
           <p className="about-intro">A proper, practical guide to growing food at home — from windowsill herbs and salad leaves to tomatoes, potatoes, garlic, composting, seed saving and seasonal crops. You do not need a big garden; start with the space, light and time you have.</p>
+          <figure className="grow-library-hero"><img src={appImage(knowledgeSectionImages['grow-more'].src)} alt={knowledgeSectionImages['grow-more'].alt} loading="eager"/></figure>
           <section className="tips-topic tips-special-topic" aria-label="Wait a minute, don't bin it. Bury it.">
             <p className="tips-guide-label">THE LITTLE RED SCRAP-SAVING MOTTO</p>
             <h2>Wait a minute, don’t bin it. Bury it.</h2>
@@ -2299,7 +2320,7 @@ And there's a whole Laughs section, because onions make people cry enough alread
           <section className="tips-section-list">
             {knowledgeSections.filter(section=>section.id==='grow-more').map(section=>(
               <details className="tips-topic" key={section.id} open>
-                <summary><span className="tips-topic-number">♥</span><span className="tips-topic-title"><b>{section.title}</b><small>{section.subtitle}</small></span><span className="tips-topic-count">{section.guides.length} guides</span><span className="tips-topic-plus" aria-hidden="true">+</span></summary>
+                <summary><span className="tips-topic-number">♥</span><img className="tips-topic-thumb" src={appImage(knowledgeSectionImages[section.id].src)} alt={knowledgeSectionImages[section.id].alt} loading="lazy"/><span className="tips-topic-title"><b>{section.title}</b><small>{section.subtitle}</small></span><span className="tips-topic-count">{section.guides.length} guides</span><span className="tips-topic-plus" aria-hidden="true">+</span></summary>
                 <div className="tips-topic-content">{section.guides.map((guide,index)=>(
                   <article className="tips-guide" key={guide.title}><p className="tips-guide-label">GROWING GUIDE {String(index+1).padStart(2,'0')}</p><h3>{guide.title}</h3><p>{guide.intro}</p><ol>{guide.steps.map((step,stepIndex)=><li key={stepIndex}>{step}</li>)}</ol><p className="tips-did-you-know"><b>GROWING NOTE</b> {guide.fact}</p></article>
                 ))}</div>
@@ -2313,6 +2334,7 @@ And there's a whole Laughs section, because onions make people cry enough alread
           <small>THE LITTLE RED’S KNOW-HOW COLLECTION</small>
           <h1>Tips, Tricks, Hacks,<br/><em>How To’s &amp; Did You Know…</em></h1>
           <p className="about-intro">A proper collection of useful things worth knowing — from clever cooking techniques and ingredient know-how to old-fashioned kitchen wisdom, food storage, money-saving ideas and the little details that make everyday cooking easier. Open any subject to explore it.</p>
+          <figure className="tips-library-hero"><img src={appImage(knowledgeSectionImages['cooking-methods'].src)} alt="A cook preparing a meal in a real home kitchen" loading="eager"/></figure>
           <div className="tips-library-toolbar">
             <span><b>{knowledgeSections.length + 1}</b> subject areas</span><span><b>{knowledgeSections.reduce((sum,section)=>sum+section.guides.length,0) + weightSupportSection.guides.length}</b> in-depth guides</span><span>More to grow over time</span>
           </div>
@@ -2321,6 +2343,7 @@ And there's a whole Laughs section, because onions make people cry enough alread
               <details className="tips-topic" key={section.id}>
                 <summary><span className="tips-topic-number">{section.number}</span><span className="tips-topic-title"><b>{section.title}</b><small>{section.subtitle}</small></span><span className="tips-topic-count">{section.guides.length} guides</span><span className="tips-topic-plus" aria-hidden="true">+</span></summary>
                 <div className="tips-topic-content">
+                  <figure className="tips-topic-hero"><img src={appImage(knowledgeSectionImages[section.id].src)} alt={knowledgeSectionImages[section.id].alt} loading="lazy"/></figure>
                   {section.guides.map((guide,index)=>(
                     <article className="tips-guide" key={guide.title}>
                       <p className="tips-guide-label">GUIDE {String(index+1).padStart(2,'0')}</p>
@@ -2426,6 +2449,7 @@ And there's a whole Laughs section, because onions make people cry enough alread
               <p className="book-kicker">KNOW-HOW {section.number}</p>
               <h2>{section.title}</h2>
               <p className="book-knowledge-subtitle">{section.subtitle}</p>
+              <img className="book-knowledge-image" src={appImage(knowledgeSectionImages[section.id].src)} alt={knowledgeSectionImages[section.id].alt} loading="lazy"/>
               {section.guides.map((guide,index)=>(
                 <article className="book-knowledge-guide" key={guide.title}>
                   <p className="book-kicker">GUIDE {section.number}.{String(index+1).padStart(2,'0')}</p>
