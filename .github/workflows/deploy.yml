@@ -168,7 +168,7 @@ jobs:
                 { type: 'image_url', image_url: { url: imageData } }
               ] }],
               temperature: 0,
-              max_tokens: 100,
+              max_tokens: 1400,
               stream: false
             })
           });
@@ -197,6 +197,6 @@ jobs:
               try { return JSON.parse(line.slice(5).trim())?.choices?.[0]?.delta?.content || ''; } catch { return ''; }
             }).join('').trim();
             if (vexa.ok && vexaAnswer) console.log('Vexa free vision returned a real image-aware reply:', vexaAnswer.slice(0, 180));
-            else console.warn('No free multimodal photo-analysis provider passed.');
+            else throw new Error('No free multimodal photo-analysis provider returned a usable image-aware reply.');
           }
           NODE
