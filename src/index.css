@@ -2459,3 +2459,8 @@ header .brand-mark{display:none!important}
 .red-letter-love h3{margin:12px 0 10px;color:#63382e;font:500 clamp(20px,3vw,29px)/1.2 'DM Serif Display',Georgia,serif;letter-spacing:.025em}
 .red-letter-love p{max-width:670px;margin:0 auto;color:#5b4337;font:15px/1.8 Georgia,'Times New Roman',serif}
 @media(max-width:620px){.red-letter-love{margin:20px 0 25px;padding:20px 16px}.red-letter-love p{font-size:14px}}
+
+
+.tips-guide-visual{margin:18px 0 22px;padding:10px;border:1px solid rgba(155,112,75,.2);border-radius:16px;background:#fffaf3;overflow:hidden}
+.tips-guide-visual img{display:block;width:100%;height:auto;max-height:440px;object-fit:contain;border-radius:10px}
+@media(max-width:600px){.tips-guide-visual{margin:14px -2px 18px;padding:5px;border-radius:12px}.tips-guide-visual img{max-height:none}}
