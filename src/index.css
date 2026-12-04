@@ -2452,3 +2452,10 @@ body{top:0!important}
 
 /* The cover artwork is reserved for the installed app icon; the header itself stays lettering-only. */
 header .brand-mark{display:none!important}
+
+
+.red-letter-love{max-width:790px;margin:26px auto 32px;padding:clamp(20px,3.5vw,34px);text-align:center;border:1px solid #c79b69;border-radius:18px;background:linear-gradient(135deg,#fff4e5,#f2dfc9 58%,#fff8ef);box-shadow:0 14px 38px rgba(87,48,31,.09)}
+.red-letter-love>span{display:block;color:#a44737;font-size:9px;font-weight:900;letter-spacing:.2em}
+.red-letter-love h3{margin:12px 0 10px;color:#63382e;font:500 clamp(20px,3vw,29px)/1.2 'DM Serif Display',Georgia,serif;letter-spacing:.025em}
+.red-letter-love p{max-width:670px;margin:0 auto;color:#5b4337;font:15px/1.8 Georgia,'Times New Roman',serif}
+@media(max-width:620px){.red-letter-love{margin:20px 0 25px;padding:20px 16px}.red-letter-love p{font-size:14px}}
