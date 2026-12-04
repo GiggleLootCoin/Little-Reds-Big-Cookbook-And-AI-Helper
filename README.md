@@ -7,6 +7,10 @@ A phone-first, installable cookbook and general-purpose AI helper. The cookbook 
 ## Included features
 
 - Responsive cookbook with recipe browsing, food photography, cuisine/region categories and ingredient search.
+- Dedicated Grow Your Own section with 12 practical guides: windowsill herbs, spring onions, salad leaves, tomatoes, potatoes, garlic, herb cuttings, composting, seed saving, seasonal growing and pollinator-friendly pest care.
+- Expanded knowledge library: Ingredient Encyclopedia, Seasonal Kitchen, Little Red’s Kitchen Almanac & Wisdom, Flavour Lab, budget know-how, storage, food safety, baking and troubleshooting.
+- A substantial original Laughs section with Daily Crumb jokes, The Roasting Tray, sketches and longer comedy pieces.
+- Dedicated Tips & How To’s library with practical step-by-step guides and Did You Know facts.
 - Ingredient matching across full ingredient lists, common regional names and alternatives (including aubergine/eggplant, courgette/zucchini and coriander/cilantro).
 - Liked and avoided ingredient preferences, saved locally on the device.
 - Detailed recipes with metric quantities, preparation and cooking times, numbered methods, chef’s notes and adjustable servings.
@@ -29,7 +33,7 @@ The inspiration library currently contains **222 distinct idea starters** across
 
 ## Access and free use
 
-The public cookbook can be browsed without creating an account and is not behind a payment wall. A free account is currently required to use Red’s AI Helper and its protected photo-analysis/search features. There is no charge to browse or create an account. Third-party AI providers may impose rate limits or become unavailable; the project does not promise unlimited AI capacity.
+The public cookbook can be browsed without creating an account and is not behind a payment wall. Red’s AI Helper and the cookbook’s main sections are designed to be accessible without requiring visitors to sign in. Hosted AI, photo analysis and search still depend on the configured service providers and their availability. There is no charge to browse or create an account. Third-party AI providers may impose rate limits or become unavailable; the project does not promise unlimited AI capacity.
 
 ## AI services and availability
 
