@@ -2449,3 +2449,6 @@ body{top:0!important}
 .local-data-actions button{min-height:44px;padding:11px 14px;border:1px solid rgba(219,172,120,.55);border-radius:999px;background:linear-gradient(135deg,#a9362b,#69251f);color:#fff;font-size:9px;font-weight:800;letter-spacing:.06em}
 .local-data-actions button:hover{filter:brightness(1.12);transform:translateY(-1px)}
 @media(max-width:620px){.local-data-actions{grid-template-columns:1fr}.local-data-actions button{min-height:46px}}
+
+/* The cover artwork is reserved for the installed app icon; the header itself stays lettering-only. */
+header .brand-mark{display:none!important}
