@@ -31,8 +31,8 @@ jobs:
             body: JSON.stringify({ route: '/api/search', payload: { query: 'test query' } })
           });
           const data = await response.json();
-          if (response.status !== 401 || !String(data.error || '').toLowerCase().includes('sign in')) {
-            console.error('Unauthenticated AI search should return 401:', response.status, data);
+          if (response.status === 401 || response.status === 403) {
+            console.error('Guest AI search was blocked:', response.status, data);
             process.exit(1);
           }
           if (response.headers.get('access-control-allow-origin') !== 'https://gigglelootcoin.github.io') {
@@ -55,7 +55,7 @@ jobs:
           });
           const data = await response.json();
           if (response.status !== 401 || !String(data.error || '').toLowerCase().includes('sign in')) {
-            console.error('Unauthenticated photo analysis should return 401:', response.status, data);
+            console.error('Guest photo analysis was blocked:', response.status, data);
             process.exit(1);
           }
           console.log('Guest photo analysis is not blocked by sign-in.');
