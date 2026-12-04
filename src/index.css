@@ -2182,7 +2182,7 @@ footer a{color:#f0b18d;font-size:11px}
 
 
 /* Final visual polish: Little Red's warm, lively kitchen identity */
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap');
+
 html{scroll-behavior:smooth}
 body{font-family:'DM Sans',Manrope,system-ui,sans-serif;background:#100d0e}
 header{min-height:78px!important;background:linear-gradient(105deg,rgba(17,12,14,.97),rgba(35,17,21,.96),rgba(15,13,15,.97))!important;border-bottom:1px solid rgba(211,166,112,.35)!important;box-shadow:0 10px 34px rgba(0,0,0,.38)!important;backdrop-filter:blur(18px)}
