@@ -294,7 +294,7 @@ async function askHostedAI(messages: Array<{ role: string; content: string }>, l
     providers.push(['Supabase Gemini', async () => withProviderTimeout(
       signal => askSupabaseGemini(workingMessages, language, signal, needsLiveSearch),
       controller.signal,
-      14000,
+      48000,
     )]);
     providers.push(
       ['Vexa AI', async () => ({
@@ -302,7 +302,7 @@ async function askHostedAI(messages: Array<{ role: string; content: string }>, l
         sources: [],
       })],
       ['Kilo free model router', async () => ({
-        answer: await withProviderTimeout(signal => askKiloAI(workingMessages, signal), controller.signal, 12000),
+        answer: await withProviderTimeout(signal => askKiloAI(workingMessages, signal), controller.signal, 24000),
         sources: [],
       })],
     );
