@@ -1470,6 +1470,42 @@ function App() {
   function removeMemory(value: string) {
     setMemories(current => current.filter(item => item !== value));
   }
+  function clearSavedFavourites() {
+    if (!window.confirm('Remove all cookbook favourites saved on this device? Your own recipes will not be deleted.')) return;
+    setSaved([]);
+  }
+  function clearPersonalRecipes() {
+    if (!window.confirm('Permanently delete all recipes you created in My Recipe Box on this device? This cannot be undone.')) return;
+    setMyRecipes([]);
+  }
+  function clearIngredientPreferences() {
+    if (!window.confirm('Clear all liked and avoided ingredient preferences on this device?')) return;
+    setLikedIngredients('');
+    setDislikedIngredients('');
+  }
+  function clearSavedMemories() {
+    if (!window.confirm('Delete all saved memories from this browser on this device?')) return;
+    setMemories([]);
+  }
+  async function clearGalleryImages() {
+    if (!window.confirm('Delete every image saved in My Gallery on this device? This cannot be undone.')) return;
+    try {
+      const db = await openGalleryDb();
+      await new Promise<void>((resolve, reject) => {
+        const tx = db.transaction('images', 'readwrite');
+        tx.objectStore('images').clear();
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+      db.close();
+      setGallery([]);
+    } catch { alert('The gallery could not be cleared. Please try again.'); }
+  }
+  function resetSavedVoice() {
+    if (!window.confirm('Reset the saved voice choice to Automatic phone voice?')) return;
+    setSelectedVoice('device');
+    try { localStorage.removeItem('little-red-cookbook-voice-v1'); } catch {}
+  }
   async function ask(text = input) {
     if (!authUser) { setPage('account'); return; }
     if (!text.trim() || askLockRef.current) return;
@@ -2320,7 +2356,15 @@ And there's a whole Laughs section, because onions make people cry enough alread
           <section><h2>A note from the creator</h2><p>I’m LittleRedBigSmile, and I created this cookbook myself to make a useful, welcoming space for food, curiosity, learning and creativity. Thank you for being here and supporting my work.</p></section>
           <section><h2>What the app does</h2><p>Use the cookbook to find recipes, discover dishes from ingredients, calculate quantities, ask Red’s AI Helper questions, analyse photos, create images and enjoy spoken conversations. Some features need an internet connection.</p></section>
           <section><h2>Translate & listen in your language</h2><p>Use the language drop-down near the top of every page to translate visible cookbook text from English into frequently chosen languages. Tap <b>Listen in this language</b> to hear the translated page read aloud using a matching voice already available on your phone. Red’s AI Helper and Live Voice also use the selected conversation language. Translation is provided by Google and needs an internet connection; your phone must have a text-to-speech voice for spoken playback. Some embedded content, images and third-party players may remain in their original language.</p></section>
-          <section><h2>Privacy controls</h2><p>You can remove individual saved conversations, memories, gallery images and your own recipe entries, and clear your liked/avoided ingredient preferences from the recipe filters. Recipe Box and chat data currently live in browser storage; there is no cross-device account sync in this release. Keep a separate copy of anything you cannot afford to lose.</p></section>
+          <section className="local-data-management"><h2>Manage what this device remembers</h2><p>These controls only remove the selected category from this browser on this device. Each action asks you to confirm first. Download a backup of anything important before deleting it.</p><div className="local-data-actions">
+            <button type="button" onClick={deleteAllChatHistory}>DELETE ALL CHAT HISTORY</button>
+            <button type="button" onClick={clearSavedFavourites}>CLEAR COOKBOOK FAVOURITES</button>
+            <button type="button" onClick={clearPersonalRecipes}>DELETE MY OWN RECIPES</button>
+            <button type="button" onClick={clearSavedMemories}>DELETE ALL SAVED MEMORIES</button>
+            <button type="button" onClick={clearGalleryImages}>CLEAR MY GALLERY</button>
+            <button type="button" onClick={clearIngredientPreferences}>CLEAR LIKED / AVOIDED INGREDIENTS</button>
+            <button type="button" onClick={resetSavedVoice}>RESET SAVED VOICE</button>
+          </div><small>These actions are separate so one clean-up never wipes everything by accident. Browser cache and files downloaded outside the app must be managed in your browser or Android settings.</small></section>
         </main>
       ) : page === 'laughs' ? (
         <main className="content laughs-page">
