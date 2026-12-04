@@ -2544,3 +2544,6 @@ header{background:rgba(18,13,15,.88);border-bottom:1px solid rgba(218,158,117,.2
 .photo-no-image{min-height:100%;display:grid;align-content:center;justify-items:center;gap:7px;background:radial-gradient(ellipse at center,rgba(192,69,56,.22),transparent 70%);color:#e9c7b0}
 @media(max-width:760px){header{height:auto;min-height:76px;flex-wrap:wrap;gap:10px;padding:10px 14px}.brand.brand-wordmark b{font-size:17px}.brand.brand-wordmark small{font-size:6px}header nav{order:3;width:100%;overflow-x:auto;justify-content:flex-start;margin:0;padding:2px 0 5px}header nav button{white-space:nowrap;padding:9px 11px;font-size:9px}.header-actions{margin-left:auto}}
 @media(prefers-reduced-motion:reduce){.app:before,.ambient-lights i{animation:none!important}}
+
+header .brand-wordmark{display:flex;flex-direction:column;gap:3px;min-width:max-content;color:#fff8ed}
+header .brand-mark img{display:block;width:100%;height:100%;object-fit:cover;border-radius:13px}
