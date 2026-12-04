@@ -105,7 +105,7 @@ async function downloadCuratedFoodPhotos() {
     titles: curatedFoodPhotos.map(photo => 'File:' + photo.title).join('|'),
     prop: 'imageinfo',
     iiprop: 'url|extmetadata',
-    iiurlwidth: '2400',
+    iiurlwidth: '3840',
     format: 'json',
     formatversion: '2'
   }).toString();
@@ -146,7 +146,7 @@ async function downloadCuratedFoodPhotos() {
           throw new Error('Image download failed after retries: ' + (lastImageError instanceof Error ? lastImageError.message : 'unknown error'));
         }
         const bytes = Buffer.from(await imageResponse.arrayBuffer());
-        if (bytes.length < 45000) throw new Error('Image response too small for a high-resolution food photograph (' + bytes.length + ' bytes)');
+        if (bytes.length < 90000) throw new Error('Image response too small for a high-resolution food photograph (' + bytes.length + ' bytes)');
         await writeFile(join(outputDirectory, photo.file), bytes);
         const meta = info.extmetadata || {};
         const pageUrl = 'https://commons.wikimedia.org/wiki/' + encodeURIComponent('File:' + photo.title).replace(/%3A/gi, ':');
