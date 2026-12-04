@@ -131,7 +131,7 @@ async function downloadCuratedFoodPhotos() {
         let lastImageError;
         for (let attempt = 1; attempt <= 5; attempt += 1) {
           try {
-            imageResponse = await fetch(info.thumburl || info.url, {
+            imageResponse = await fetch(info.url, {
               headers: { 'User-Agent': userAgent, Accept: 'image/avif,image/webp,image/apng,image/*,*/*;q=0.8' },
               signal: AbortSignal.timeout(50000)
             });
@@ -174,7 +174,7 @@ async function downloadCuratedFoodPhotos() {
     '<a href="' + escapeHtml(item.pageUrl) + '" rel="noreferrer">' + escapeHtml(item.title) + '</a><br>' +
     'Creator: ' + escapeHtml(item.author) + '<br>' +
     'Licence: <a href="' + escapeHtml(item.licenseUrl) + '" rel="noreferrer">' + escapeHtml(item.license) + '</a><br>' +
-    '<small>Image resized for display in this cookbook.</small></li>'
+    '<small>Original full-resolution photograph supplied by Wikimedia Commons.</small></li>'
   ).join('');
   const creditsPage =
     '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
