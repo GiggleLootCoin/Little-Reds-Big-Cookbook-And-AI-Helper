@@ -219,3 +219,36 @@ test('public product copy uses the approved title and does not compare the voice
   assert.ok(readme.toLowerCase().includes('browser speech recognition'));
   assert.doesNotMatch(readme, /device speech synthesis|KittenTTS/i);
 });
+
+
+test('all promised cookbook areas are reachable and have real content behind them', async () => {
+  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  for (const [id, label] of [
+    ["heart", "Heart of Red"], ["budget", "Budget Kitchen"],
+    ["community", "Community & Music"], ["grow", "Grow Your Own"],
+    ["laughs", "The Laughs"], ["tips", "Tips & How To’s"],
+    ["assistant", "AI Helper"], ["live", "Live Voice"],
+    ["saved", "My Recipe Box"], ["gallery", "Gallery"]
+  ]) {
+    assert.ok(app.includes("['" + id + "', '" + label + "']"), 'Missing navigation item: ' + label);
+    assert.ok(app.includes("page === '" + id + "'"), 'Missing page: ' + label);
+  }
+  const comedy = app.split('const kitchenLaughs = {')[1]?.split('\\n};')[0] || '';
+  assert.ok(comedy.includes('jokes: [') && (comedy.match(/title:/g) || []).length >= 20);
+  assert.ok(comedy.includes('roasts: ['));
+  assert.ok(comedy.includes('sketches: ['));
+  assert.ok(comedy.includes('monologues: ['));
+  assert.ok(app.includes("id: 'grow-more'"));
+  assert.ok(app.includes("id: 'ingredient-encyclopedia'"));
+  assert.ok(app.includes("id: 'seasonal-kitchen'"));
+  assert.ok(app.includes("id: 'little-red-almanac'"));
+});
+
+test('AI chat and main navigation do not require an account for guest use', () => {
+  const app = requireAppSource;
+  const askStart = app.indexOf('async function ask(text = input)');
+  const askEnd = app.indexOf('\\n  }', askStart);
+  assert.ok(askStart >= 0);
+  assert.doesNotMatch(app.slice(askStart, askEnd), /!authUser\\s*\\)\\s*\\{\\s*setPage\\(['"]account/);
+  assert.ok(app.includes('setPage(n[0]);'));
+});
