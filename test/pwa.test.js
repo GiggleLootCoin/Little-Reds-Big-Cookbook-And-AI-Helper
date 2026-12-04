@@ -18,7 +18,7 @@ test('installable manifest provides standard app icons and a relative scope', as
   assert.equal(manifest.scope, './');
   assert.equal(manifest.display, 'standalone');
   assert.match(manifest.description, /built-in AI companion/i);
-  assert.ok(manifest.icons.some(icon => icon.src === './images/cookbook-app-icon.svg' && icon.type === 'image/svg+xml' && icon.sizes === 'any' && icon.purpose.includes('maskable')));
+  assert.ok(manifest.icons.some(icon => icon.src === './images/cookbook-app-icon.svg' && icon.type === 'image/svg+xml' && icon.sizes === 'any' && icon.purpose === 'any') && manifest.icons.some(icon => icon.src === './images/cookbook-app-icon-maskable.svg' && icon.type === 'image/svg+xml' && icon.sizes === 'any' && icon.purpose === 'maskable'));
   assert.ok(manifest.icons.length > 0);
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
   assert.ok(html.includes('rel="manifest"'));
