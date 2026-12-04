@@ -2274,16 +2274,16 @@ And there's a whole Laughs section, because onions make people cry enough alread
         <main className="places-page">
           <section className="places-hero"><span className="places-kicker">A TASTE OF SOMETHING DIFFERENT</span><h1>So many flavours.<br/><em>So many good things to cook.</em></h1><p>Take a look at dishes, flavours and cooking traditions from different places. Choose a region and see what takes your fancy.</p><img src={appImage('images/food/recipe-chickpea-tagine.jpg')} alt="Moroccan chickpea tagine with vegetables" loading="lazy" decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/></section>
           <section className="places-grid">{[
-            {name:'Britain',region:'British',note:'Comfort food and much-loved British classics',img:'photo-1544025162-d76694265947'},
-            {name:'Ireland',region:'Irish',note:'Hearty Irish cooking, warming stews and homely favourites',img:'photo-1547592180-85f173990554'},
-            {name:'Italy',region:'Italy',note:'Pasta, sauces and simple pleasures',img:'photo-1551183053-bf91a1d81141'},
-            {name:'India',region:'India',note:'Fragrant spices and warming curries',img:'photo-1603894584373-5ac82b2ae398'},
-            {name:'East Asia',region:'China',note:'Wok dishes, rice and bright flavours',img:'photo-1603133872878-684f208fb84b'},
-            {name:'West Africa',region:'West Africa',note:'Bold tomato, pepper and rice dishes',img:'photo-1512058564366-18510be2db19'},
-            {name:'The Caribbean',region:'Jamaica',note:'Island-inspired coconut and rice',img:'photo-1516684732162-798a0062be99'},
-            {name:'North Africa',region:'North Africa',note:'Warm spices and shared plates',img:'photo-1590412200988-a436970781fa'},
-            {name:'Mexico',region:'Mexico',note:'Fresh, lively and colourful food',img:'photo-1722631864812-36f55a8dfcf2'}
-          ].map(place=><button className="place-card" key={place.region} onClick={()=>{setRegion(place.region);setPage('discover')}}><img src={appImage('images/food/'+place.img+'.webp')} alt={place.name} loading="lazy" decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/><span className="place-shade"/><span className="place-copy"><small>EXPLORE THE FLAVOURS</small><b>{place.name}</b><i>{place.note}</i><strong>VIEW RECIPES ↗</strong></span></button>)}</section>
+            {name:'Britain',region:'British',note:'Comfort food and much-loved British classics',img:'recipe-bangers-and-mash.jpg'},
+            {name:'Ireland',region:'Irish',note:'Hearty Irish cooking, warming stews and homely favourites',img:'recipe-irish-stew.jpg'},
+            {name:'Italy',region:'Italy',note:'Pasta, sauces and simple pleasures',img:'recipe-carbonara.jpg'},
+            {name:'India',region:'India',note:'Fragrant spices and warming curries',img:'recipe-red-lentil-dal.jpg'},
+            {name:'East Asia',region:'China',note:'Wok dishes, rice and bright flavours',img:'recipe-egg-fried-rice.jpg'},
+            {name:'West Africa',region:'West Africa',note:'Bold tomato, pepper and rice dishes',img:'recipe-jollof-rice.jpg'},
+            {name:'The Caribbean',region:'Jamaica',note:'Island-inspired coconut and rice',img:'recipe-rice-and-peas.jpg'},
+            {name:'North Africa',region:'North Africa',note:'Warm spices and shared plates',img:'recipe-chickpea-tagine.jpg'},
+            {name:'Mexico',region:'Mexico',note:'Fresh, lively and colourful food',img:'region-mexico.jpg'}
+          ].map(place=><button className="place-card" key={place.region} onClick={()=>{setRegion(place.region);setPage('discover')}}><img src={appImage('images/food/'+place.img)} alt={place.name} loading="lazy" decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/><span className="place-shade"/><span className="place-copy"><small>EXPLORE THE FLAVOURS</small><b>{place.name}</b><i>{place.note}</i><strong>VIEW RECIPES ↗</strong></span></button>)}</section>
           <p className="places-note">Ideas inspired by different food traditions, made approachable for everyday home cooking.</p>
         </main>
       ) : page === 'discover' ? (
