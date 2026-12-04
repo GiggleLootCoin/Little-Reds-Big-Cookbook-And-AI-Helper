@@ -89,3 +89,11 @@ npm run build
 ```
 
 GitHub Actions runs automated tests, TypeScript checks, production builds, provider smoke checks and the GitHub Pages deployment.
+
+
+## Guest AI, section photography and installation
+
+- The public cookbook, Red’s AI Helper, voice controls and device-local recipe tools are available without creating an account. Signing in is optional.
+- Online AI tries the configured Supabase/Gemini route and free provider fallbacks. Live web search is attempted separately; if it fails, the assistant must say that the answer is not live-verified. When all online providers are unavailable, only the clearly labelled limited offline kitchen helper remains.
+- Section photographs for growing, spices, cooking, pantry skills, baking and seasonal knowledge are bundled locally during the build. The build checks that referenced food photographs and the branded SVG app icon exist before publishing.
+- Photo credits are generated at `photo-credits.html`. The app can be installed as a browser-based Android app; online AI, web search and image services still require an internet connection.
