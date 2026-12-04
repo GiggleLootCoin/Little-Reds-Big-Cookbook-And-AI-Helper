@@ -40,7 +40,7 @@ This is a **free pilot** for the creator, channel members, and a small circle of
 - Keep private API credentials only in Supabase Edge Function secrets; never embed them in browser code or repository files.
 - Gemini is available only when `GEMINI_API_KEY` is configured and visible to the function. The secret is currently **not configured**.
 - The app therefore uses the available free/community AI providers. The latest automated smoke test received a real reply from Vexa.
-- The latest photo-analysis smoke test received a real answer through Supabase using Kilo free vision.
+- The latest build verified that protected photo-analysis routes reject unauthenticated requests. The latest direct free multimodal-provider smoke test did not receive a usable answer, so live photo-analysis availability is not currently confirmed; do not claim this feature is fully verified until a signed-in end-to-end test passes.
 - Live web search returned real results in the automated smoke test.
 - Image generation succeeded through the Pollinations fallback after another provider was unavailable.
 - Community inference, search, vision and image-generation services may be rate-limited, queued, changed or unavailable. Never promise unlimited service.
@@ -50,12 +50,16 @@ This is a **free pilot** for the creator, channel members, and a small circle of
 
 ## Pilot boundaries and known limitations
 
-- No customer accounts or sign-in are required for this free pilot.
+- Public cookbook browsing does not require an account. A free Supabase account/sign-in is required for Red’s AI Helper and protected AI search/photo-analysis routes. No payment or subscription is required.
 - Recipe Box, favourites, chat history, saved memory and gallery are stored locally in each browser. They do not sync between devices.
-- The app depends on third-party providers for online AI, search, photo analysis and image creation. Their free availability can change without notice.
+- The app depends on third-party providers for online AI, search, photo analysis and image creation. Their free availability can change without notice. The latest live photo-analysis fallback smoke test did not pass; this remains a known verification gap.
 - Gemini can be enabled later by adding the private key in Supabase Edge Function secrets; never ask the creator to paste a private key into chat or commit it to GitHub.
 - Browser speech recognition, available installed speech voices and hands-free turn-taking depend on the browser and Android device. The physical Galaxy A12 experience must be confirmed by an actual device test; automated checks cannot prove speaker playback or microphone behaviour.
 - The app should explain its limits clearly and keep working with available fallbacks wherever possible.
+
+## Food idea library
+
+The published source includes 222 distinct inspiration ideas: 57 meals and savoury dishes, 71 bakes and sweet treats, 32 chilled/frozen treats, and 65 no-bake ideas. These are not all fully written recipes; the complete illustrated recipes remain a smaller curated set. No-bake can include chilled preparation and, for some savoury ideas, a hob or kettle, but does not require an oven.
 
 ## Release validation
 
