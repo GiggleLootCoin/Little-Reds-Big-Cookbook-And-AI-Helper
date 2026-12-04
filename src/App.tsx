@@ -48,7 +48,7 @@ const recipeData = [
     time: 60,
     servings: 4,
     image:
-      appImage('images/food/recipe-pie.jpg'),
+      '',
     intro: 'Rich beef and vegetable filling under buttery golden mash.',
     chefTip: "For a crisp top, let the filling stop bubbling before you spread on the mash. Rough the surface with a fork so the ridges turn golden.",
     ingredients: [
@@ -79,7 +79,7 @@ const recipeData = [
     region: 'British',
     time: 60,
     servings: 4,
-    image: appImage('images/food/recipe-fish-and-chips.jpg'),
+    image: '',
     intro: 'Crisp battered white fish with chunky chips and lemon.',
     chefTip: "Keep the batter very cold and the fish dry. Fry in small batches so the oil temperature stays steady and the coating stays crisp.",
     ingredients: [
@@ -109,7 +109,7 @@ const recipeData = [
     time: 35,
     servings: 4,
     image:
-      appImage('images/food/recipe-bangers-and-mash.jpg'),
+      '',
     intro: 'Sausages, buttery mash and rich onion gravy.',
     chefTip: "Give the onions time to soften and turn golden before adding flour. That slow cooking is where the gravy gets its sweetness.",
     ingredients: [
@@ -138,7 +138,7 @@ const recipeData = [
     region: 'Irish',
     time: 110,
     servings: 4,
-    image: appImage('images/food/recipe-irish-stew.jpg'),
+    image: '',
     intro: 'A comforting one-pot stew with tender lamb, potatoes, carrots and herbs.',
     chefTip: 'Keep the stew at a gentle simmer rather than a hard boil. The lamb becomes tender and the broth stays clear.',
     ingredients: [
@@ -169,7 +169,7 @@ const recipeData = [
     time: 25,
     servings: 4,
     image:
-      appImage('images/food/recipe-carbonara.jpg'),
+      '',
     intro: 'Silky pasta with egg, cheese, pepper and crisp pancetta.',
     chefTip: "Take the pan off the heat before adding the egg mixture. A little hot pasta water at a time makes the sauce silky rather than scrambled.",
     ingredients: [
@@ -195,7 +195,7 @@ const recipeData = [
     time: 35,
     servings: 4,
     image:
-      appImage('images/food/recipe-red-lentil-dal.jpg'),
+      '',
     intro: 'Comforting red lentils simmered with warming spices.',
     chefTip: "Red lentils thicken as they stand. Keep a little hot water nearby and loosen the dal just before serving if it has become too thick.",
     ingredients: [
@@ -228,7 +228,7 @@ const recipeData = [
     time: 30,
     servings: 4,
     image:
-      appImage('images/food/recipe-chickpea-curry.jpg'),
+      '',
     intro: 'Chickpeas in a gently spiced coconut tomato sauce.',
     chefTip: "Keep the curry at a gentle simmer once the coconut milk is added. Finish by tasting for salt and a little acidity rather than adding more curry paste blindly.",
     ingredients: [
@@ -259,7 +259,7 @@ const recipeData = [
     time: 15,
     servings: 2,
     image:
-      appImage('images/food/recipe-egg-fried-rice.jpg'),
+      '',
     intro: 'A quick wok meal with chilled rice, egg and vegetables.',
     chefTip: "Cold, separated rice is the secret. Break up clumps before it hits the wok and cook in batches if your pan is small.",
     ingredients: [
@@ -287,7 +287,7 @@ const recipeData = [
     time: 45,
     servings: 4,
     image:
-      appImage('images/food/recipe-jollof-rice.jpg'),
+      '',
     intro: 'Rice cooked in a rich tomato and pepper base.',
     chefTip: "Let the tomato and pepper base reduce until concentrated before adding the rice. Once covered, keep the heat low and resist frequent stirring.",
     ingredients: [
@@ -318,7 +318,7 @@ const recipeData = [
     time: 35,
     servings: 4,
     image:
-      appImage('images/food/recipe-rice-and-peas.jpg'),
+      '',
     intro: 'Rice and kidney beans simmered with coconut and thyme.',
     chefTip: "Keep the Scotch bonnet whole and unpierced for gentle fragrance. Remove it before fluffing; breaking it can make the rice unexpectedly hot.",
     ingredients: [
@@ -350,7 +350,7 @@ const recipeData = [
     time: 25,
     servings: 2,
     image:
-      appImage('images/food/recipe-shakshuka.jpg'),
+      '',
     intro: 'Eggs gently cooked in spiced tomato and pepper sauce.',
     chefTip: "Reduce the tomato sauce until it can hold the eggs in place. That prevents the whites spreading thinly and overcooking before they set.",
     ingredients: [
@@ -379,7 +379,7 @@ const recipeData = [
     time: 60,
     servings: 4,
     image:
-      appImage('images/food/recipe-chicken-shawarma.jpg'),
+      '',
     intro: 'Spiced yoghurt-marinated chicken in warm flatbreads.',
     chefTip: "Marinate in the refrigerator, not on the counter. After roasting, rest the chicken before slicing so the juices stay in the meat.",
     ingredients: [
@@ -408,7 +408,7 @@ const recipeData = [
     time: 50,
     servings: 6,
     image:
-      appImage('images/food/recipe-apple-crumble.jpg'),
+      '',
     intro: 'Tender cinnamon apples beneath a buttery golden crumble.',
     chefTip: "Use cold butter and rub it in lightly. Stop when you have coarse crumbs; compacting the topping makes it heavy instead of crisp.",
     ingredients: [
@@ -436,7 +436,7 @@ const recipeData = [
     time: 30,
     servings: 4,
     image:
-      appImage('images/food/recipe-macaroni-cheese.jpg'),
+      '',
     intro: 'Cheddar sauce wrapped around tender macaroni.',
     chefTip: "Let the béchamel thicken before adding the cheese, then take it off the heat. Gentle melting helps keep the sauce smooth.",
     ingredients: [
@@ -464,7 +464,7 @@ const recipeData = [
     time: 55,
     servings: 4,
     image:
-      appImage('images/food/recipe-falafel.jpg'),
+      '',
     intro: 'Herby chickpea patties for wraps and salads.',
     chefTip: "Dry the chickpeas exceptionally well and keep some texture when pulsing. Fry one test patty first; add a little flour if it breaks apart.",
     ingredients: [
@@ -492,7 +492,7 @@ const recipeData = [
     time: 50,
     servings: 4,
     image:
-      appImage('images/food/recipe-ratatouille.jpg'),
+      '',
     intro: 'Rustic vegetable stew with tomato, aubergine and courgette.',
     chefTip: "Brown the aubergine and courgette in batches. Crowding the pan makes them steam, and the finished dish loses its depth of flavour.",
     ingredients: [
@@ -522,7 +522,7 @@ const recipeData = [
     time: 20,
     servings: 4,
     image:
-      appImage('images/food/recipe-pancakes.jpg'),
+      '',
     intro: 'Soft pancakes for fruit, syrup or savoury toppings.',
     chefTip: "A few small lumps are better than an overmixed batter. Turn the pancakes when bubbles appear and the edges begin to look set.",
     ingredients: [
@@ -550,7 +550,7 @@ const recipeData = [
     time: 60,
     servings: 4,
     image:
-      appImage('images/food/recipe-greek-lemon-potatoes.jpg'),
+      '',
     intro: 'Golden wedges roasted with lemon, garlic and oregano.',
     chefTip: "Cut the wedges evenly and turn them as they roast. They should be tender inside, with sticky lemony edges and golden corners.",
     ingredients: [
@@ -576,7 +576,7 @@ const recipeData = [
     region: 'Morocco',
     time: 40,
     servings: 4,
-    image: appImage('images/food/recipe-chickpea-tagine.jpg'),
+    image: '',
     intro: 'A gently spiced chickpea and vegetable stew with apricots.',
     chefTip: "Cut the carrots evenly so they soften together. Taste at the end: the apricots bring sweetness, so season carefully to keep the stew balanced.",
     ingredients: [
@@ -609,7 +609,7 @@ const recipeData = [
     region: 'British',
     time: 110,
     servings: 4,
-    image: appImage('images/food/recipe-roast-chicken.jpg'),
+    image: '',
     intro: 'Golden roast chicken with crisp-edged seasonal vegetables.',
     chefTip: "Dry the skin thoroughly before roasting and use a thermometer at the thickest part of the thigh. Resting is essential before carving.",
     ingredients: [
@@ -638,7 +638,7 @@ const recipeData = [
     region: 'Comfort Food',
     time: 35,
     servings: 4,
-    image: appImage('images/food/recipe-tomato-soup.jpg'),
+    image: '',
     intro: 'A velvety tomato soup with a crisp, cheesy toasted sandwich.',
     chefTip: "Cook the onion gently without browning it. For the smoothest soup, blend carefully in batches and keep the lid vented for hot steam.",
     ingredients: [
@@ -668,7 +668,7 @@ const recipeData = [
     region: 'Italy',
     time: 95,
     servings: 6,
-    image: appImage('images/food/recipe-lasagne.jpg'),
+    image: '',
     intro: 'Layers of slow-simmered beef ragù, creamy white sauce and pasta.',
     chefTip: "The ragù should be thick, not watery. Rest the baked lasagne for 10–15 minutes so the layers settle and each slice holds its shape.",
     ingredients: [
@@ -701,7 +701,7 @@ const recipeData = [
     region: 'Italy',
     time: 25,
     servings: 4,
-    image: appImage('images/food/recipe-prawn-pasta.jpg'),
+    image: '',
     intro: 'Juicy prawns tossed with spaghetti, garlic, lemon and parsley.',
     chefTip: "Prawns cook quickly and turn rubbery if left too long. Have the pasta ready and finish everything together with lemon and pasta water.",
     ingredients: [
@@ -723,7 +723,7 @@ const recipeData = [
     region: 'British',
     time: 150,
     servings: 6,
-    image: appImage('images/food/recipe-beef-stew.jpg'),
+    image: '',
     intro: 'Tender beef, carrots and potatoes in a rich, savoury gravy.',
     chefTip: "A gentle simmer is the secret. Keep the bubbles lazy, not fierce, and give the stew time for the beef to become properly tender.",
     ingredients: [
@@ -754,7 +754,7 @@ const recipeData = [
     region: 'Comfort Food',
     time: 45,
     servings: 4,
-    image: appImage('images/food/recipe-chicken-soup.jpg'),
+    image: '',
     intro: 'A comforting bowl of chicken, vegetables and fragrant broth.',
     chefTip: "Cut the vegetables to a similar size so they cook evenly. Keep the broth at a gentle simmer to leave the chicken tender.",
     ingredients: [
@@ -785,7 +785,7 @@ const recipeData = [
     region: 'Baking',
     time: 65,
     servings: 10,
-    image: appImage('images/food/recipe-banana-bread.jpg'),
+    image: '',
     intro: 'A soft, fragrant loaf that makes good use of ripe bananas.',
     chefTip: "Use very ripe, spotty bananas and stop mixing as soon as the flour disappears. Overmixing makes the loaf tough.",
     ingredients: [
@@ -815,7 +815,7 @@ const recipeData = [
     region: 'Everyday Cooking',
     time: 50,
     servings: 4,
-    image: appImage('images/food/recipe-roasted-vegetables.jpg'),
+    image: '',
     intro: 'Colourful seasonal vegetables with crisp edges and fragrant herbs.',
     chefTip: "Give the vegetables room on the tray. If they are crowded they steam instead of roasting and caramelising.",
     ingredients: [
@@ -1842,13 +1842,13 @@ function App() {
     <div className="app">
       <div className="ambient-lights" aria-hidden="true"><i/><i/><i/><i/></div>
       <header>
-        <div className="brand-mark" aria-label="Little Red’s Big Cookbook app icon">
-          <img src={appImage('images/cookbook-app-icon.jpg')} alt="Little Red’s Big Cookbook" width="58" height="58" />
+        <div className="brand-mark" aria-label="Little Red’s Big Cookbook">
+          <span>LR</span>
         </div>
         <div className="brand brand-wordmark" aria-label="Little Red’s Big Cookbook and AI Helper">
           <b>Little Red’s</b>
           <span>Big Cookbook</span>
-          <small>AND AI HELPER</small>
+          <small>BY LittleRedBigSmile · AND AI HELPER</small>
         </div>
         <nav>
           {nav.map(n => (
@@ -2007,10 +2007,10 @@ function App() {
             <div className="opening-slide-frame">
               {[
                 { image: appImage('images/cookbook-cover-original.png'), title: 'Little Red’s Big Cookbook', eyebrow: 'THE ORIGINAL EDITION', copy: 'A beautiful collection of food, ideas and inspiration by LittleRedBigSmile.', recipe: null, cover: true },
-                ...data.slice(0, 6).map((recipe: any) => ({ image: recipe.image, title: recipe.name, eyebrow: recipe.region.toUpperCase() + ' · ' + recipe.time + ' MINUTES', copy: recipe.intro, recipe, cover: false }))
+                ...data.filter((recipe: any) => recipe.image).slice(0, 6).map((recipe: any) => ({ image: recipe.image, title: recipe.name, eyebrow: recipe.region.toUpperCase() + ' · ' + recipe.time + ' MINUTES', copy: recipe.intro, recipe, cover: false }))
               ].map((slide, index) => (
                 <div key={index} className={'opening-slide ' + (heroSlide === index ? 'is-active' : '')} aria-hidden={heroSlide !== index}>
-                  <img src={slide.image} alt={slide.cover ? 'Original Little Red’s Big Cookbook cover by LittleRedBigSmile' : slide.title} className={slide.cover ? 'slide-cover-image' : ''} fetchPriority={index === 0 ? 'high' : 'auto'} decoding="async"/>
+                  <img src={slide.image} onError={showFoodFallback} alt={slide.cover ? 'Original Little Red’s Big Cookbook cover by LittleRedBigSmile' : slide.title} className={slide.cover ? 'slide-cover-image' : ''} fetchPriority={index === 0 ? 'high' : 'auto'} decoding="async"/>
                   <div className="opening-slide-shade"/>
                   <div className="opening-slide-caption">
                     <small>{slide.eyebrow}</small><h2>{slide.title}</h2><p>{slide.copy}</p>
@@ -2020,9 +2020,9 @@ function App() {
                 </div>
               ))}
               <div className="opening-slide-controls">
-                <button type="button" aria-label="Previous slide" onClick={() => setHeroSlide(current => (current + 6) % 7)}>‹</button>
-                <div className="opening-slide-dots">{Array.from({length:7}, (_, index) => <button key={index} type="button" aria-label={'Show slide ' + (index + 1)} className={heroSlide === index ? 'active' : ''} onClick={() => setHeroSlide(index)}/>)}</div>
-                <button type="button" aria-label="Next slide" onClick={() => setHeroSlide(current => (current + 1) % 7)}>›</button>
+                <button type="button" aria-label="Previous slide" onClick={() => setHeroSlide(current => (current + (1 + data.filter((recipe: any) => recipe.image).slice(0, 6).length) - 1) % (1 + data.filter((recipe: any) => recipe.image).slice(0, 6).length))}>‹</button>
+                <div className="opening-slide-dots">{Array.from({length:1 + data.filter((recipe: any) => recipe.image).slice(0, 6).length}, (_, index) => <button key={index} type="button" aria-label={'Show slide ' + (index + 1)} className={heroSlide === index ? 'active' : ''} onClick={() => setHeroSlide(index)}/>)}</div>
+                <button type="button" aria-label="Next slide" onClick={() => setHeroSlide(current => (current + 1) % (1 + data.filter((recipe: any) => recipe.image).slice(0, 6).length))}>›</button>
               </div>
             </div>
           </section>
@@ -2049,7 +2049,7 @@ function App() {
               <div className="signature-byline"><span>MADE WITH CARE</span><b>LittleRedBigSmile</b></div>
             </div>
             <div className="signature-image signature-book-art">
-              <img src={appImage('images/food/recipe-ratatouille.jpg')} alt="A colourful plate of French ratatouille made with vegetables" fetchPriority="high" decoding="async"/>
+              <img src={''} alt="A colourful plate of French ratatouille made with vegetables" fetchPriority="high" decoding="async"/>
               <div className="signature-image-shade"/>
               <div className="signature-image-caption">
                 <small>GOOD FOOD · GOOD MUSIC · GOOD POSSIBILITIES</small>
@@ -2137,7 +2137,7 @@ And there's a whole Laughs section, because onions make people cry enough alread
             </div>
           </section>
           <section className="ingredient-callout">
-            <div className="ingredient-art"><img src={appImage('images/food/photo-1540420773420-3366772f4999.webp')} alt="Fresh seasonal ingredients" loading="lazy" decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/><span className="ingredient-stamp">USE WHAT<br/>YOU’VE GOT</span></div>
+            <div className="ingredient-art"><img src={''} alt="Fresh seasonal ingredients" loading="lazy" decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/><span className="ingredient-stamp">USE WHAT<br/>YOU’VE GOT</span></div>
             <div className="ingredient-copy"><small>02 / MAKE THE MOST OF IT</small><h2>Your fridge.<br/><em>Your rules.</em></h2><p>Got half a bag of potatoes? A tin of chickpeas? A few bits and pieces that need using up? Start with what you have and see what you can make. Spend wisely, use things up and make a meal that suits you. No lectures — just useful ideas.</p><button onClick={() => setPage('ingredients')}>FIND SOMETHING TO MAKE <span>↗</span></button></div>
           </section>
 
@@ -2317,7 +2317,7 @@ And there's a whole Laughs section, because onions make people cry enough alread
         </main>
  ) : page === 'places' ? (
         <main className="places-page">
-          <section className="places-hero"><span className="places-kicker">A TASTE OF SOMETHING DIFFERENT</span><h1>So many flavours.<br/><em>So many good things to cook.</em></h1><p>Take a look at dishes, flavours and cooking traditions from different places. Choose a region and see what takes your fancy.</p><img src={appImage('images/food/recipe-chickpea-tagine.jpg')} alt="Moroccan chickpea tagine with vegetables" loading="lazy" decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/></section>
+          <section className="places-hero"><span className="places-kicker">A TASTE OF SOMETHING DIFFERENT</span><h1>So many flavours.<br/><em>So many good things to cook.</em></h1><p>Take a look at dishes, flavours and cooking traditions from different places. Choose a region and see what takes your fancy.</p><img src={''} alt="Moroccan chickpea tagine with vegetables" loading="lazy" decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/></section>
           <section className="places-grid">{[
             {name:'Britain',region:'British',note:'Comfort food and much-loved British classics',img:'recipe-bangers-and-mash.jpg'},
             {name:'Ireland',region:'Irish',note:'Hearty Irish cooking, warming stews and homely favourites',img:'recipe-irish-stew.jpg'},
