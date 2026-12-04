@@ -292,7 +292,7 @@ async function askHostedAI(messages: Array<{ role: string; content: string }>, l
     }
     const providers: Array<[string, () => Promise<{ answer: string; sources: Array<{ title: string; url: string }> }>]> = [];
     providers.push(['Supabase Gemini', async () => withProviderTimeout(
-      signal => askSupabaseGemini(workingMessages, language, signal, needsLiveSearch),
+      signal => askSupabaseGemini(workingMessages, language, signal, needsLiveSearch && !searchFailed),
       controller.signal,
       48000,
     )]);
