@@ -492,7 +492,7 @@ const recipeData = [
     time: 50,
     servings: 4,
     image:
-      appImage('images/food/recipe-ratatouille.jpg'),
+      appImage('images/roast-chicken.webp'),
     intro: 'Rustic vegetable stew with tomato, aubergine and courgette.',
     chefTip: "Brown the aubergine and courgette in batches. Crowding the pan makes them steam, and the finished dish loses its depth of flavour.",
     ingredients: [
