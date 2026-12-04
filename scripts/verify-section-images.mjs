@@ -27,7 +27,9 @@ for (const relative of required) {
 }
 try {
   const icon = await stat(join(root, 'public', 'images', 'cookbook-app-icon.svg'));
+  const maskableIcon = await stat(join(root, 'public', 'images', 'cookbook-app-icon-maskable.svg'));
   if (!icon.isFile() || icon.size < 500) failures.push('The cookbook SVG app icon is missing or invalid');
+  if (!maskableIcon.isFile() || maskableIcon.size < 300) failures.push('The Android maskable SVG app icon is missing or invalid');
 } catch {
   failures.push('The cookbook SVG app icon is missing');
 }
@@ -35,4 +37,4 @@ if (failures.length) {
   console.error('Cookbook image verification failed:\n' + failures.join('\n'));
   process.exit(1);
 }
-console.log('Verified ' + required.length + ' local food photographs and the branded app icon.');
+console.log('Verified ' + required.length + ' local food photographs and both Android app icons.');
