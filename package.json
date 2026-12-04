@@ -8,7 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "node --test",
-    "prebuild": "node scripts/fetch-food-images.mjs",
+    "prebuild": "node scripts/fetch-food-images.mjs && node scripts/verify-section-images.mjs",
     "predev": "node scripts/fetch-food-images.mjs"
   },
   "dependencies": {
