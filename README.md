@@ -23,6 +23,14 @@ A phone-first, installable cookbook and general-purpose AI helper. The cookbook 
 - Dish-specific recipe photography, regional food images and an in-app photo credits/licences page. Personal recipes do not borrow an unrelated stock photograph.
 - Installable Progressive Web App support on compatible browsers. The app shell and previously cached assets may be available offline; AI, search, translation and image services require an internet connection.
 
+## Expanded food idea library
+
+The inspiration library currently contains **222 distinct idea starters** across 57 meals and savoury dishes, 71 bakes and sweet treats, 32 chilled and frozen treats, and 65 no-bake ideas. Some no-bake options use a hob or kettle but do not need an oven. These are idea starters, not 222 fully written recipes; the illustrated starter recipes include complete ingredients and methods, and Red’s AI Helper can help turn other ideas into recipes when its online service is available.
+
+## Access and free use
+
+The public cookbook can be browsed without creating an account and is not behind a payment wall. A free account is currently required to use Red’s AI Helper and its protected photo-analysis/search features. There is no charge to browse or create an account. Third-party AI providers may impose rate limits or become unavailable; the project does not promise unlimited AI capacity.
+
 ## AI services and availability
 
 The app uses the private Supabase `cookbook-ai` Edge Function as its hosted AI gateway. The function uses Gemini when the private `GEMINI_API_KEY` secret is available in Supabase. If it is not configured or cannot answer, the app can use available community AI fallbacks.
