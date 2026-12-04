@@ -82,7 +82,7 @@ async function askVexaAI(messages: Array<{ role: string; content: string }>, sig
 }
 
 async function askKiloAI(messages: Array<{ role: string; content: string }>, signal: AbortSignal) {
-  const response = await fetch('https://ai-gateway.kilo.ai/api/v1/chat/completions', {
+  const response = await fetch('https://api.kilo.ai/api/gateway/chat/completions', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
     body: JSON.stringify({ model: 'kilo-auto/free', messages, temperature: 0.65, max_tokens: 1000, stream: false }),
