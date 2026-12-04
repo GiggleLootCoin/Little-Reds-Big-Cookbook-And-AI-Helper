@@ -2069,7 +2069,7 @@ function App() {
               <div className="signature-byline"><span>MADE WITH CARE</span><b>LittleRedBigSmile</b></div>
             </div>
             <div className="signature-image signature-book-art" style={{position:'relative',display:'block',minHeight:540,overflow:'hidden',background:'#171014'}}>
-              <img src="https://images.pexels.com/photos/5949921/pexels-photo-5949921.jpeg?auto=compress&cs=tinysrgb&w=1600" onError={(event)=>{event.currentTarget.onerror=null;event.currentTarget.src=appImage('images/lasagne.webp');}} alt="Real photograph of freshly baked homemade lasagne served with basil" fetchPriority="high" decoding="async" style={{display:'block',position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover',objectPosition:'center'}}/>
+              <img src={appImage('images/lasagne.webp?v=74d04d4')} onError={(event)=>{event.currentTarget.onerror=null;event.currentTarget.src=appImage('images/cookbook-cover-original.png?v=74d04d4');}} alt="Homemade lasagne photograph from the cookbook image collection" fetchPriority="high" decoding="async" style={{display:'block',position:'absolute',inset:0,zIndex:1,width:'100%',height:'100%',minHeight:540,objectFit:'cover',objectPosition:'center'}}/>
               <div className="signature-image-shade"/>
               <div className="signature-image-caption">
                 <small>GOOD FOOD · GOOD MUSIC · GOOD POSSIBILITIES</small>
