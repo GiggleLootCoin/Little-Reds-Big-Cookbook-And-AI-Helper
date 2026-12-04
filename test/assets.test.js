@@ -51,5 +51,5 @@ test('food photography build requests high-resolution, high-quality originals', 
   const downloader = await readFile(new URL('../scripts/fetch-food-images.mjs', import.meta.url), 'utf8');
   assert.match(downloader, /w=1920&q=85&fm=webp/, 'food photographs must be requested at up to 1920px WebP and quality 85');
   assert.match(downloader, /bytes\.length < 30000/, 'tiny or low-quality image responses must be rejected');
-  assert.match(downloader, /Bundled \$\{completed\}\/\$\{photoIds\.length\}/, 'the build must report the complete image bundle');
+  assert.ok(downloader.includes("console.log('Bundled ' + completed + '/' + (photoIds.length + curatedFoodPhotos.length)"), 'the build must report the complete image bundle');
 });
