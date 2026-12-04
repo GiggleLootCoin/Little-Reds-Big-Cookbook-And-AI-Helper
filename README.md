@@ -16,10 +16,11 @@ A phone-first, installable cookbook and general-purpose AI helper. The cookbook 
 - Photo analysis from a camera/gallery image selected by the visitor. The selected image is resized before it is sent for analysis; the camera is not continuously streamed to the AI.
 - AI image creation through community providers, with successful creations optionally saved to the local gallery. Provider availability and rate limits can change.
 - Local favourites, personal recipes, chat history, saved memories and an image gallery, with separate controls for clearing these categories.
-- Browser speech recognition and speech synthesis where supported by the browser and Android device. Available voices are supplied by the device/browser; the app does not require downloadable voice-model packs.
-- Hands-free turn-taking where the browser supports speech recognition and the visitor grants microphone permission.
-- A page translation control powered by Google’s website translation service, plus spoken page reading using a matching voice already available on the device.
+- Free Piper neural voice packs with dynamic voice discovery, one-time installation and local model storage. Spoken replies do not rely on Android’s built-in text-to-speech voices.
+- Hands-free turn-taking with Piper spoken replies where the browser supports speech recognition and the visitor grants microphone permission.
+- A page translation control powered by Google’s website translation service, plus spoken page reading with a matching installed Piper voice where one is available.
 - YouTube playlists in a movable player. Playback begins only when the visitor opens and plays the player.
+- Dish-specific recipe photography, regional food images and an in-app photo credits/licences page. Personal recipes do not borrow an unrelated stock photograph.
 - Installable Progressive Web App support on compatible browsers. The app shell and previously cached assets may be available offline; AI, search, translation and image services require an internet connection.
 
 ## AI services and availability
@@ -32,12 +33,13 @@ Photo analysis uses the Supabase function and an available community vision fall
 
 ## Voice and language
 
-The app uses browser/Android speech recognition and speech synthesis rather than downloading large speech models. The available voices and languages depend on the voices exposed by the visitor’s device or browser. A matching voice may need to be enabled in Android text-to-speech settings.
+Spoken replies use free Piper neural voice packs discovered by the app. Choose a voice and install it once; its model is stored locally in this browser on this device. The first medium-quality voice download is usually around 60–80 MB. Once installed, the model can be reused without downloading it again. The app filters out the restricted Alan model and Kathleen-named voices.
 
-The page translation control loads Google’s website translation service and offers commonly used languages. Translation requires an internet connection and is subject to the translation provider’s availability. The Listen in This Language control reads page text using a matching device/browser speech voice. Embedded third-party media, including YouTube audio, is not automatically translated or dubbed.
+Microphone input still depends on browser speech recognition and microphone permission. Android and browser support can vary, so hands-free turn-taking must be confirmed on the actual device.
 
-The AI request includes the selected conversation language. The AI provider must support that language for the response to be reliable; speech playback also depends on a matching device voice.
+The page translation control loads Google’s website translation service and offers commonly used languages. Translation requires an internet connection and is subject to the translation provider’s availability. The Listen in This Language control reads page text with a matching installed Piper voice where available. Some translated languages may not have a compatible Piper voice. Embedded third-party media, including YouTube audio, is not automatically translated or dubbed.
 
+The AI request includes the selected conversation language. The AI provider must support that language for the response to be reliable; spoken playback also requires a compatible Piper voice model.
 ## Privacy and local storage
 
 - Favourites, personal recipes, liked/avoided ingredient preferences, chat history, saved memories, voice choice and gallery copies are stored in the browser on the current device. They do not automatically synchronise between devices.
@@ -47,7 +49,7 @@ The AI request includes the selected conversation language. The AI provider must
 - Live search sends the search query to public search services.
 - Photo analysis sends the selected resized photo and question to the configured vision provider. The camera is not continuously streamed.
 - Image creation sends the written prompt to the selected image provider.
-- Speech recognition and speech synthesis depend on Android/browser services and their permissions.
+- Microphone speech recognition depends on Android/browser services and their permissions. Piper voice models are downloaded from the public model source and stored locally in this browser.
 - Third-party providers process information sent to them under their own terms. Do not submit passwords, payment details, confidential material or private photographs.
 - Account registration and sign-in are handled by Supabase Auth. Local cookbook content does not automatically synchronise across devices.
 
