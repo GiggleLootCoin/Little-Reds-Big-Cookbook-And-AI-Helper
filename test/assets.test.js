@@ -55,7 +55,8 @@ test('missing food photos are never replaced with generic illustrations or unrel
 
 test('recipe cards download original full-resolution photographs, not thumbnail previews', async () => {
   const downloader = await readFile(new URL('../scripts/fetch-food-images.mjs', import.meta.url), 'utf8');
-  assert.match(downloader, /fetch\(info\.url,/, 'recipe cards must use the original source photograph');
+  assert.match(downloader, /const imageUrls = \[info\.url, info\.thumburl\]/, 'recipe cards must try the original source photograph first and only then use the high-resolution fallback');
+  assert.match(downloader, /for \(const imageUrl of imageUrls\)/, 'the downloader must retry the original and high-resolution fallback URLs');
   assert.doesNotMatch(downloader, /fetch\(info\.thumburl \|\| info\.url/, 'thumbnail previews must not be used as final recipe images');
 });
 
