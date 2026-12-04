@@ -129,17 +129,24 @@ async function downloadCuratedFoodPhotos() {
         if (!info || page.missing) throw new Error('Commons file title could not be resolved');
         let imageResponse;
         let lastImageError;
-        for (let attempt = 1; attempt <= 5; attempt += 1) {
-          try {
-            imageResponse = await fetch(info.url, {
-              headers: { 'User-Agent': userAgent, Accept: 'image/avif,image/webp,image/apng,image/*,*/*;q=0.8' },
-              signal: AbortSignal.timeout(50000)
-            });
-            const type = (imageResponse.headers.get('content-type') || '').toLowerCase();
-            if (imageResponse.ok && type.startsWith('image/')) break;
-            lastImageError = new Error('HTTP ' + imageResponse.status + '; ' + (type || 'no content type'));
-          } catch (error) { lastImageError = error; }
-          if (attempt < 5) await new Promise(resolve => setTimeout(resolve, attempt * 1800));
+        // Wikimedia can rate-limit original-file URLs during parallel CI builds.
+        // Retry the original first, then use the API-provided 3840px thumbnail URL
+        // as a high-resolution fallback; never fall back to a tiny preview.
+        const imageUrls = [info.url, info.thumburl].filter((value, index, all) => value && all.indexOf(value) === index);
+        for (const imageUrl of imageUrls) {
+          for (let attempt = 1; attempt <= 5; attempt += 1) {
+            try {
+              imageResponse = await fetch(imageUrl, {
+                headers: { 'User-Agent': userAgent, Accept: 'image/avif,image/webp,image/apng,image/*,*/*;q=0.8' },
+                signal: AbortSignal.timeout(50000)
+              });
+              const type = (imageResponse.headers.get('content-type') || '').toLowerCase();
+              if (imageResponse.ok && type.startsWith('image/')) break;
+              lastImageError = new Error('HTTP ' + imageResponse.status + '; ' + (type || 'no content type'));
+            } catch (error) { lastImageError = error; }
+            if (attempt < 5) await new Promise(resolve => setTimeout(resolve, attempt * 3500));
+          }
+          if (imageResponse && imageResponse.ok && (imageResponse.headers.get('content-type') || '').toLowerCase().startsWith('image/')) break;
         }
         const contentType = (imageResponse && imageResponse.headers.get('content-type') || '').toLowerCase();
         if (!imageResponse || !imageResponse.ok || !contentType.startsWith('image/')) {
