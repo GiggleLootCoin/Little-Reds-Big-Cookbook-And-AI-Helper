@@ -971,6 +971,9 @@ const data = [...recipeData, ...sweetTreats].filter((recipe) => {
 });
 const nav = [
   ['home', 'Home'],
+  ['heart', 'Heart of Red'],
+  ['budget', 'Budget Kitchen'],
+  ['community', 'Community & Music'],
   ['tips', 'Tips & How To’s'],
   ['grow', 'Grow Your Own'],
   ['laughs', 'The Laughs'],
@@ -2234,6 +2237,47 @@ And there's a whole Laughs section, because onions make people cry enough alread
           </section>
           <section className="companion-strip"><div className="companion-mark">✳</div><div><small>06 / A HELPFUL EXTRA HAND</small><h2>A hand in the kitchen. Help with the rest of life, too.</h2><p>Get help with recipe steps, quantities, conversions and substitutions — or ask about anything beyond the kitchen.</p></div><button onClick={() => setPage('assistant')}>MEET YOUR AI COMPANION <span>↗</span></button></section>
           <p className="creator-signoff">MADE FOR CURIOUS COOKS · <b>LittleRedBigSmile</b> <span>♥</span></p>
+        </main>
+      ) : page === 'heart' ? (
+        <main className="content information-page">
+          <small>THE HEART OF LITTLE RED’S BIG COOKBOOK</small>
+          <h1>A little heart.<br/><em>A lot of love.</em></h1>
+          <section>
+            <h2>More than ingredients and instructions</h2>
+            <p>This cookbook is here to make everyday life a little easier, brighter and more delicious. It is a place to learn without feeling judged, experiment without needing expensive ingredients, and enjoy food without turning every meal into a test.</p>
+            <p>Start with what you have. Make substitutions. Ask questions. Try flavours from different kitchens and keep the discoveries that make you smile. A recipe is a guide, not a set of handcuffs.</p>
+            <h2>The Power of 1</h2>
+            <p>One ingredient can become a meal. One small skill can change the way you cook. One kind thought can change the tone of a difficult day. Small choices do not solve everything, but they can give us a useful place to begin.</p>
+            <p>Look after yourself and the people around your table. Be curious, be kind, waste less where you can, and give yourself permission to learn as you go.</p>
+            <p><strong>Cook well. Eat well. Rest well. Live well. Love and be loved well.</strong></p>
+            <p>With love, <strong>LittleRedBigSmile</strong> ♥</p>
+          </section>
+        </main>
+      ) : page === 'budget' ? (
+        <main className="content tips-library-page">
+          <small>THE LITTLE RED BUDGET KITCHEN</small>
+          <h1>Big flavour.<br/><em>Smaller spend.</em></h1>
+          <p className="about-intro">Practical ways to stretch ingredients, compare value, reduce waste and make satisfying meals without needing a perfect pantry or a rigid meal plan.</p>
+          <section className="tips-section-list">
+            {knowledgeSections.filter(section=>section.id==='budget-brilliance' || section.id==='smart-leftovers' || section.id==='store-smarter' || section.id==='seasonal-kitchen').map(section=>(
+              <details className="tips-topic" key={section.id} open={section.id==='budget-brilliance'}>
+                <summary><span className="tips-topic-number">{section.number}</span><span className="tips-topic-title"><b>{section.title}</b><small>{section.subtitle}</small></span><span className="tips-topic-count">{section.guides.length} guides</span><span className="tips-topic-plus" aria-hidden="true">+</span></summary>
+                <div className="tips-topic-content">{section.guides.map((guide,index)=>(
+                  <article className="tips-guide" key={guide.title}><p className="tips-guide-label">BUDGET KITCHEN GUIDE {String(index+1).padStart(2,'0')}</p><h3>{guide.title}</h3><p>{guide.intro}</p><ol>{guide.steps.map((step,stepIndex)=><li key={stepIndex}>{step}</li>)}</ol><p className="tips-did-you-know"><b>GOOD TO KNOW</b> {guide.fact}</p></article>
+                ))}</div>
+              </details>
+            ))}
+          </section>
+          <section className="tips-topic tips-special-topic"><h2>Five little money-saving habits</h2><ol><li>Check cupboards, fridge and freezer before shopping.</li><li>Compare unit prices, not just packet prices.</li><li>Choose ingredients that can work in several different dishes.</li><li>Use delicate ingredients first and plan a second use for leftovers.</li><li>Keep a short list of low-cost meals your household genuinely enjoys.</li></ol><p>There is no shame in repeating an affordable favourite. The aim is a kitchen that works in real life.</p></section>
+        </main>
+      ) : page === 'community' ? (
+        <main className="content information-page">
+          <small>THE LITTLE REDBIGSMILE COMMUNITY CORNER</small>
+          <h1>Good food.<br/><em>Good music. Good company.</em></h1>
+          <p className="about-intro">The cookbook is one part of a wider creative corner. Find the channel, listen to original music and playlists, join public livestreams when they are announced, or send an idea for the next update.</p>
+          <section><h2>Find LittleRedBigSmile</h2><p>Visit the YouTube channel for videos, community posts, livestream announcements and ways to leave feedback.</p><p><a href="https://youtube.com/@little-red-big-smile" target="_blank" rel="noopener noreferrer">VISIT THE YOUTUBE CHANNEL ↗</a></p></section>
+          <section><h2>Music to cook, create or unwind to</h2><ul><li><a href="https://youtube.com/playlist?list=PLJjpSU2JUfak" target="_blank" rel="noopener noreferrer">Music playlists ↗</a></li><li><a href="https://www.youtube.com/playlist?list=PLP6Bh2QOhlDM" target="_blank" rel="noopener noreferrer">Love Songs by LittleRedBigSmile ↗</a></li><li><a href="https://www.youtube.com/playlist?list=PLL6ycCI-V4bw" target="_blank" rel="noopener noreferrer">Puff On This! playlist ↗</a></li><li><a href="https://www.youtube.com/playlist?list=PLJFApLzOaNXQ" target="_blank" rel="noopener noreferrer">Instrumentals &amp; Beats ↗</a></li></ul></section>
+          <section><h2>Take part</h2><p>Share a recipe idea, tell me what needs fixing, suggest a growing guide or let me know what made you smile.</p><p><a href="https://www.youtube.com/@little-red-big-smile/about" target="_blank" rel="noopener noreferrer">CONTACT LITTLE REDBIGSMILE ↗</a></p><p><a href="https://littleredbigsmile-shop.fourthwall.com/" target="_blank" rel="noopener noreferrer">VISIT THE CREATOR’S SHOP ↗</a></p><p>Support is always optional. The cookbook remains free to browse and use.</p></section>
         </main>
       ) : page === 'grow' ? (
         <main className="content tips-library-page">
