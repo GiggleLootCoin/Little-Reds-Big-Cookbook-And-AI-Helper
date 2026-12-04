@@ -1951,6 +1951,7 @@ function App() {
           </section>
           <section className="signature-cover">
             <div className="signature-copy">
+              <div className="signature-food-atmosphere" aria-hidden="true"><img src={appImage('images/lasagne.webp')} alt="" fetchPriority="high" decoding="async"/></div>
               <div className="cookbook-welcome">
                 <p className="cookbook-welcome-slogan">Hey Good Lookin! Let’s Get To Cooking!</p>
                 <p className="cookbook-welcome-back">Welcome back, <strong>{welcomeName}</strong>! {welcomeBackLine}</p>
