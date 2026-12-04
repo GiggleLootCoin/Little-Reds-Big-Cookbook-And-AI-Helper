@@ -4,6 +4,15 @@ import { join } from 'node:path';
 // One verified ingredient photograph is retained for ingredient discovery.
 const photoIds = ["photo-1540420773420-3366772f4999"];
 
+// Full-size, real food photographs for the homepage feature carousel.
+// Unsplash photo pages identify the photographers and grant use under the Unsplash License.
+const heroFoodPhotos = [
+  { file: 'lasagne.jpg', photoId: '5r4vIPqb6GA', label: 'Homemade lasagne' },
+  { file: 'prawn-pasta.jpg', photoId: 'OdAPjRo1K1E', label: 'Prawn pasta' },
+  { file: 'roast-chicken.jpg', photoId: 'j2M7FShjOQw', label: 'Roast chicken' },
+  { file: 'tomato-soup.jpg', photoId: 'iVhVUfWvJHc', label: 'Tomato soup' }
+];
+
 // Exact recipe-to-photograph matches from Wikimedia Commons.
 // The build downloads each image and its licence metadata together.
 const curatedFoodPhotos = [
@@ -88,6 +97,49 @@ function escapeHtml(value) {
   return String(value || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
+async function downloadHeroFoodPhotos() {
+  let cursor = 0;
+  const failures = [];
+  async function worker() {
+    while (cursor < heroFoodPhotos.length) {
+      const photo = heroFoodPhotos[cursor++];
+      try {
+        const download = await fetch('https://unsplash.com/photos/' + photo.photoId + '/download?force=true', {
+          headers: { 'User-Agent': userAgent },
+          redirect: 'follow',
+          signal: AbortSignal.timeout(45000)
+        });
+        if (!download.ok || !download.url.includes('images.unsplash.com/')) {
+          throw new Error('Unsplash did not provide a direct image download (' + download.status + ')');
+        }
+        const imageUrl = new URL(download.url);
+        imageUrl.searchParams.set('auto', 'format');
+        imageUrl.searchParams.set('fit', 'max');
+        imageUrl.searchParams.set('w', '2400');
+        imageUrl.searchParams.set('q', '92');
+        imageUrl.searchParams.set('fm', 'jpg');
+        const response = await fetch(imageUrl, {
+          headers: { 'User-Agent': userAgent },
+          signal: AbortSignal.timeout(45000)
+        });
+        const type = (response.headers.get('content-type') || '').toLowerCase();
+        if (!response.ok || !type.startsWith('image/')) {
+          throw new Error('High-resolution image request failed: HTTP ' + response.status + '; ' + type);
+        }
+        const bytes = Buffer.from(await response.arrayBuffer());
+        if (bytes.length < 100000) throw new Error('Photo is too small (' + bytes.length + ' bytes); refusing to publish a thumbnail');
+        await writeFile(join(process.cwd(), 'public', 'images', photo.file), bytes);
+        completed += 1;
+        console.log('Bundled high-resolution ' + photo.label + ' photograph (' + Math.round(bytes.length / 1024) + ' KB)');
+      } catch (error) {
+        failures.push(photo.label + ': ' + (error instanceof Error ? error.message : String(error)));
+      }
+    }
+  }
+  await Promise.all(Array.from({ length: 2 }, () => worker()));
+  if (failures.length) throw new Error('High-resolution homepage food photographs missing: ' + failures.join('; '));
+}
+
 async function downloadCuratedFoodPhotos() {
   const api = new URL('https://commons.wikimedia.org/w/api.php');
   api.search = new URLSearchParams({
@@ -95,7 +147,7 @@ async function downloadCuratedFoodPhotos() {
     titles: curatedFoodPhotos.map(photo => 'File:' + photo.title).join('|'),
     prop: 'imageinfo',
     iiprop: 'url|extmetadata',
-    iiurlwidth: '1600',
+    iiurlwidth: '2400',
     format: 'json',
     formatversion: '2'
   }).toString();
@@ -126,7 +178,7 @@ async function downloadCuratedFoodPhotos() {
           throw new Error('Image download failed: HTTP ' + imageResponse.status + '; ' + (contentType || 'no content type'));
         }
         const bytes = Buffer.from(await imageResponse.arrayBuffer());
-        if (bytes.length < 12000) throw new Error('Image response too small to be a usable photograph (' + bytes.length + ' bytes)');
+        if (bytes.length < 45000) throw new Error('Image response too small for a high-resolution food photograph (' + bytes.length + ' bytes)');
         await writeFile(join(outputDirectory, photo.file), bytes);
         const meta = info.extmetadata || {};
         const pageUrl = 'https://commons.wikimedia.org/wiki/' + encodeURIComponent('File:' + photo.title).replace(/%3A/gi, ':');
