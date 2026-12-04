@@ -25,11 +25,12 @@ test('header displays the dedicated cookbook logo and the install uses the light
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const css = await readFile(new URL('../src/index.css', import.meta.url), 'utf8');
   const manifest = await readFile(new URL('../public/manifest.json', import.meta.url), 'utf8');
+  const icon = await readFile(new URL('../public/images/cookbook-app-icon.svg', import.meta.url), 'utf8');
   assert.match(app, /className="brand brand-wordmark" aria-label="Little Red’s Big Cookbook and AI Helper"/);
   assert.match(app, /<b>Little Red’s<\/b>[\s\S]*?<span>Big Cookbook<\/span>[\s\S]*?AND AI HELPER/);
-  assert.match(app, /className="brand-mark" aria-label="Little Red’s Big Cookbook app icon"[\s\S]*?cookbook-app-icon\.jpg/);
+  assert.match(app, /className="brand-mark" aria-label="Little Red’s Big Cookbook app icon"[\s\S]*?cookbook-app-icon\\.svg/);
   assert.match(css, /header \.brand-wordmark/);
-  assert.match(manifest, /cookbook-app-icon\.jpg/);
+  assert.match(manifest, /cookbook-app-icon\\.svg/);
   assert.doesNotMatch(manifest, /cookbook-cover-original\.png/);
   assert.match(app, /install-modal-backdrop/);
   assert.match(app, /installModalOpen/);
@@ -71,4 +72,16 @@ test('food photography build requests high-resolution, high-quality originals', 
   assert.match(downloader, /w=1920&q=85&fm=webp/, 'food photographs must be requested at up to 1920px WebP and quality 85');
   assert.match(downloader, /bytes\.length < 30000/, 'tiny or low-quality image responses must be rejected');
   assert.ok(downloader.includes("console.log('Bundled ' + completed + '/' + (photoIds.length + curatedFoodPhotos.length)"), 'the build must report the complete image bundle');
+});
+
+test('explanatory knowledge sections have subject-matched local photographs and build-time checks', async () => {
+  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  const downloader = await readFile(new URL('../scripts/fetch-food-images.mjs', import.meta.url), 'utf8');
+  const verifier = await readFile(new URL('../scripts/verify-section-images.mjs', import.meta.url), 'utf8');
+  assert.match(app, /const knowledgeSectionImages:/);
+  for (const photo of ['photo-1687592847050-65b620684c9f', 'photo-1701190884222-a2139c70ab84', 'photo-1556910636-c508da52e01c', 'photo-1768875845344-5663fa9acf15', 'photo-1765005249334-8194ce969b64', 'photo-1495107334309-fcf20504a5ab']) {
+    assert.ok(downloader.includes(photo), 'section photograph must be downloaded locally: ' + photo);
+    assert.ok(app.includes(photo), 'section photograph must be connected to the relevant knowledge section: ' + photo);
+  }
+  assert.ok(verifier.includes('Verified '), 'build must verify the local image bundle before publishing');
 });
