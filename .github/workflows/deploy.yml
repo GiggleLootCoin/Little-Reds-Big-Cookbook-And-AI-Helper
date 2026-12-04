@@ -54,7 +54,7 @@ jobs:
             body: JSON.stringify({ route: '/api/ask-image', payload: { image: 'dGVzdA==', mimeType: 'image/jpeg', question: 'test' } })
           });
           const data = await response.json();
-          if (response.status !== 401 || !String(data.error || '').toLowerCase().includes('sign in')) {
+          if (response.status === 401 || response.status === 403) {
             console.error('Guest photo analysis was blocked:', response.status, data);
             process.exit(1);
           }
