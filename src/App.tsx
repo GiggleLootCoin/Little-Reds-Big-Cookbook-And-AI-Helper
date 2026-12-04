@@ -1258,7 +1258,7 @@ function App() {
       {
         role: 'assistant',
         content:
-          'Hello! I’m Red, your AI Helper. Ask me about ingredients, recipes, quantities, cooking, everyday questions, ideas or anything you’re curious about.',
+          'Hello! I’m Red’s AI Helper. Ask me about ingredients, recipes, quantities, cooking, everyday questions, ideas or anything you’re curious about.',
       },
     ]; });
   const [chatSessions, setChatSessions] = useState<any[]>(() => {
