@@ -2512,3 +2512,11 @@ header .brand-wordmark small{margin-top:5px!important;color:#f1d8b1!important;fo
 @keyframes installRise{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:650px){header .brand-wordmark{font-size:clamp(16px,4.1vw,22px)!important}header{gap:10px!important}.install-modal{border-radius:16px}}
 @media(prefers-reduced-motion:reduce){.install-modal-backdrop,.install-modal{animation:none}}
+
+
+/* Personal recipes without a supplied photo stay honest: no unrelated stock image. */
+.photo-no-image,.book-recipe-no-image{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:9px;width:100%;height:100%;min-height:100%;padding:20px;text-align:center;background:radial-gradient(ellipse at 50% 25%,#42232b 0%,#21161b 48%,#141216 100%);color:#f2c66f}
+.photo-no-image strong,.book-recipe-no-image strong{font-family:Georgia,serif;font-size:clamp(16px,2vw,22px);letter-spacing:.12em;color:#f4d08b}
+.photo-no-image small,.book-recipe-no-image small{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#c8b7a6}
+.book-recipe-no-image{height:290px;min-height:220px;margin:20px 0 28px;border:1px solid #65414a;border-radius:10px}
+@media(max-width:650px){.book-recipe-no-image{height:220px}}
