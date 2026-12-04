@@ -1252,7 +1252,7 @@ function App() {
     [piperVoices, setPiperVoices] = useState<any[]>([]),
     [piperStored, setPiperStored] = useState<string[]>([]),
     [speechStatus, setSpeechStatus] = useState('Loading free neural voices…'),
-    [selectedVoice, setSelectedVoice] = useState(() => { try { return localStorage.getItem('little-red-cookbook-voice-v1') || 'en_GB-jenny_dioco-medium'; } catch { return 'en_GB-jenny_dioco-medium'; } }),
+    [selectedVoice, setSelectedVoice] = useState(() => { try { const saved = localStorage.getItem('little-red-cookbook-voice-v1') || ''; const legacy = saved === 'device' || saved.startsWith('device:') || saved.toLowerCase().includes('kathleen') || saved === 'en_GB-alan-medium'; const selected = legacy || !saved ? 'en_GB-jenny_dioco-medium' : saved; if (selected !== saved) localStorage.setItem('little-red-cookbook-voice-v1', selected); return selected; } catch { return 'en_GB-jenny_dioco-medium'; } }),
     [imagePrompt, setImagePrompt] = useState(''),
     [generatedImage, setGeneratedImage] = useState(''),
     [imageBusy, setImageBusy] = useState(false),
@@ -1341,7 +1341,14 @@ function App() {
       const message = event.data || {};
       if (message.type === 'voices') {
         const voices = Array.isArray(message.voices) ? message.voices : [];
-        setPiperVoices(voices.filter((item: any) => item?.key && item?.language?.code && ['medium', 'high'].includes(item.quality) && item.key !== 'en_GB-alan-medium' && !item.key.toLowerCase().includes('kathleen')));
+        const compatibleVoices = voices.filter((item: any) => item?.key && item?.language?.code && ['medium', 'high'].includes(item.quality) && item.key !== 'en_GB-alan-medium' && !item.key.toLowerCase().includes('kathleen'));
+        setPiperVoices(compatibleVoices);
+        setSelectedVoice(current => {
+          if (compatibleVoices.some((item: any) => item.key === current)) return current;
+          const fallback = compatibleVoices.find((item: any) => item.key === 'en_GB-jenny_dioco-medium')?.key || compatibleVoices.find((item: any) => String(item.language?.code || '').toLowerCase() === 'en_gb')?.key || compatibleVoices[0]?.key || 'en_GB-jenny_dioco-medium';
+          try { localStorage.setItem('little-red-cookbook-voice-v1', fallback); } catch {}
+          return fallback;
+        });
         setSpeechStatus('Free neural voices are ready. Install a voice once to keep it on this device.');
       } else if (message.type === 'stored') {
         setPiperStored(Array.isArray(message.voiceIds) ? message.voiceIds : []);
