@@ -30,7 +30,11 @@ const curatedFoodPhotos = [
   { recipe: 'Homemade Chicken and Vegetable Soup', file: 'recipe-chicken-soup.jpg', title: 'Chicken vegetable soup.jpg' },
   { recipe: 'Golden Homemade Banana Bread', file: 'recipe-banana-bread.jpg', title: 'Banana bread cut into slices.jpg' },
   { recipe: 'Caramelised Garlic and Herb Roast Vegetables', file: 'recipe-roasted-vegetables.jpg', title: 'Liat Portal for Foodie Disorder - Roasted Antipasti Vegetables.jpg' },
-  { recipe: 'Mexico regional showcase', file: 'region-mexico.jpg', title: 'Molinasmexcityplatter.jpg' }
+  { recipe: 'Mexico regional showcase', file: 'region-mexico.jpg', title: 'Molinasmexcityplatter.jpg' },
+  { recipe: 'Sunday Roast Chicken', file: 'recipe-roast-chicken.jpg', title: 'Roasted Whole Chicken.jpg' },
+  { recipe: 'Tomato Soup and Grilled Cheese', file: 'recipe-tomato-soup.jpg', title: 'Tomato soup and grilled cheese.JPG' },
+  { recipe: 'Homestyle Beef Lasagne', file: 'recipe-lasagne.jpg', title: 'Baked pasta with meat sauce and cheese.jpg' },
+  { recipe: 'Garlic Prawn Pasta', file: 'recipe-prawn-pasta.jpg', title: 'Shrimp Garlic Pasta.jpg' }
 ];
 
 const outputDirectory = join(process.cwd(), 'public', 'images', 'food');
