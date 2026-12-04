@@ -1170,6 +1170,7 @@ function App() {
   const [musicPosition, setMusicPosition] = useState<{ x: number; y: number } | null>(null);
   const [installPrompt, setInstallPrompt] = useState<any>(null);
   const [installStatus, setInstallStatus] = useState('');
+  const [installModalOpen, setInstallModalOpen] = useState(false);
   const [translationStatus, setTranslationStatus] = useState('Choose a language to translate this page.');
   const [pageAudioBusy, setPageAudioBusy] = useState(false);
   useEffect(() => {
@@ -1181,18 +1182,20 @@ function App() {
   }, []);
   const handleInstall = async () => {
     if (!installPrompt) {
-      setInstallStatus('To install: open your browser menu and choose “Install app” or “Add to Home screen”.');
-      setPage('about');
+      setInstallModalOpen(true);
       return;
     }
     try {
       installPrompt.prompt();
       const choice = await installPrompt.userChoice;
-      setInstallStatus(choice?.outcome === 'accepted' ? 'Installation started. Look for the cookbook on your home screen.' : 'Installation was not completed. You can try again whenever you like.');
+      setInstallStatus(choice?.outcome === 'accepted'
+        ? 'Installation started. Look for the cookbook on your home screen.'
+        : 'Installation was not completed. You can try again whenever you like.');
     } catch {
-      setInstallStatus('Use your browser menu and choose “Install app” or “Add to Home screen”.');
-      setPage('about');
-    } finally { setInstallPrompt(null); }
+      setInstallModalOpen(true);
+    } finally {
+      setInstallPrompt(null);
+    }
   };
   const musicDrag = useRef<{ pointerId: number; startX: number; startY: number; originX: number; originY: number } | null>(null);
   const musicPlaylists = {
@@ -1791,8 +1794,7 @@ function App() {
     <div className="app">
       <div className="ambient-lights" aria-hidden="true"><i/><i/><i/><i/></div>
       <header>
-        <div className="brand-mark" role="img" aria-label="Original Little Red’s Big Cookbook cover artwork"><img src={appImage('images/cookbook-cover-original.png')} alt="" /></div>
-        <div className="brand" aria-label="Little Red’s Big Cookbook and AI Helper">
+        <div className="brand brand-wordmark" aria-label="Little Red’s Big Cookbook and AI Helper">
           <b>Little Red’s</b>
           <span>Big Cookbook</span>
           <small>AND AI HELPER</small>
@@ -1814,10 +1816,34 @@ function App() {
           ))}
         </nav>
         <div className="header-actions">
-          <button type="button" className="install-app-button" onClick={handleInstall} aria-label="Install Little Red’s Big Cookbook">{installPrompt ? '↓ INSTALL APP' : '＋ SAVE APP'}</button>
+          <button type="button" className="install-app-button" onClick={handleInstall} aria-label="Install Little Red’s Big Cookbook">{installPrompt ? '↓ INSTALL APP' : '＋ INSTALL APP'}</button>
           <button type="button" className="account-link" onClick={() => setPage('account')}>{authUser ? 'MY ACCOUNT' : 'SIGN IN'}</button>
         </div>
       </header>
+      {installModalOpen && (
+        <div className="install-modal-backdrop" role="presentation" onClick={(event) => { if (event.target === event.currentTarget) setInstallModalOpen(false); }}>
+          <section className="install-modal" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
+            <button type="button" className="install-modal-close" onClick={() => setInstallModalOpen(false)} aria-label="Close install window">×</button>
+            <span className="install-modal-kicker">LITTLE RED’S BIG COOKBOOK</span>
+            <h2 id="install-modal-title">Make it yours. Add it to your phone.</h2>
+            <p>This is the installable cookbook app. Add it to your Android home screen for an app-style experience — no separate APK file or paid download is needed.</p>
+            {installPrompt ? (
+              <button type="button" className="install-modal-primary" onClick={() => { setInstallModalOpen(false); void handleInstall(); }}>INSTALL THE COOKBOOK</button>
+            ) : (
+              <div className="install-modal-steps">
+                <b>On Android</b>
+                <ol>
+                  <li>Open this page in Chrome or Brave.</li>
+                  <li>Tap the browser’s three-dot menu (⋮).</li>
+                  <li>Choose <b>Install app</b> or <b>Add to Home screen</b>, then confirm.</li>
+                </ol>
+                <p className="install-modal-note">If “Install app” is shown, that opens your phone’s real installation confirmation. The cookbook cover is used as its home-screen icon.</p>
+              </div>
+            )}
+            <button type="button" className="install-modal-secondary" onClick={() => setInstallModalOpen(false)}>CLOSE</button>
+          </section>
+        </div>
+      )}
       <section className="translate-toolbar" aria-label="Translate this page">
         <div className="translate-toolbar-label"><b>TRANSLATE THIS PAGE</b><span>Choose a language, then listen to the translated words.</span></div>
         <div id="google_translate_element" aria-label="Choose translation language" />
