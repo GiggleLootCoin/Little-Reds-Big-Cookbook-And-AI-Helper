@@ -233,7 +233,7 @@ test('all promised cookbook areas are reachable and have real content behind the
     assert.ok(app.includes("['" + id + "', '" + label + "']"), 'Missing navigation item: ' + label);
     assert.ok(app.includes("page === '" + id + "'"), 'Missing page: ' + label);
   }
-  const comedy = app.split('const kitchenLaughs = {')[1]?.split('\\n};')[0] || '';
+  const comedy = app.split('const kitchenLaughs = {')[1]?.split('\n};')[0] || '';
   assert.ok(comedy.includes('jokes: [') && (comedy.match(/title:/g) || []).length >= 20);
   assert.ok(comedy.includes('roasts: ['));
   assert.ok(comedy.includes('sketches: ['));
@@ -244,11 +244,11 @@ test('all promised cookbook areas are reachable and have real content behind the
   assert.ok(app.includes("id: 'little-red-almanac'"));
 });
 
-test('AI chat and main navigation do not require an account for guest use', () => {
-  const app = requireAppSource;
+test('AI chat and main navigation do not require an account for guest use', async () => {
+  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const askStart = app.indexOf('async function ask(text = input)');
-  const askEnd = app.indexOf('\\n  }', askStart);
+  const askEnd = app.indexOf('\n  }', askStart);
   assert.ok(askStart >= 0);
-  assert.doesNotMatch(app.slice(askStart, askEnd), /!authUser\\s*\\)\\s*\\{\\s*setPage\\(['"]account/);
+  assert.doesNotMatch(app.slice(askStart, askEnd), /!authUser\s*\)\s*\{\s*setPage\(['"]account/);
   assert.ok(app.includes('setPage(n[0]);'));
 });
