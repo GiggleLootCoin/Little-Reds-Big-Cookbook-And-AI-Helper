@@ -1166,6 +1166,8 @@ function App() {
   const [musicPosition, setMusicPosition] = useState<{ x: number; y: number } | null>(null);
   const [installPrompt, setInstallPrompt] = useState<any>(null);
   const [installStatus, setInstallStatus] = useState('');
+  const [translationStatus, setTranslationStatus] = useState('Choose a language to translate this page.');
+  const [pageAudioBusy, setPageAudioBusy] = useState(false);
   useEffect(() => {
     const captureInstall = (event: Event) => { event.preventDefault(); setInstallPrompt(event); };
     const installed = () => { setInstallPrompt(null); setInstallStatus('Cookbook installed successfully. Find it on your home screen.'); };
@@ -1332,6 +1334,38 @@ function App() {
     synth.addEventListener('voiceschanged', updateVoices);
     return () => synth.removeEventListener('voiceschanged', updateVoices);
   }, []);
+  useEffect(() => {
+    const attachLanguageChange = () => {
+      const select = document.querySelector<HTMLSelectElement>('.goog-te-combo');
+      if (!select || (select as any).__redBound) return;
+      (select as any).__redBound = true;
+      select.addEventListener('change', () => {
+        const code = select.value || 'en';
+        const locale = code === 'pt' ? 'pt-BR' : code === 'zh-CN' ? 'zh-CN' : code === 'en' ? 'en-GB' : code;
+        setLanguage(locale);
+        setTranslationStatus(code === 'en' ? 'Page language set to English.' : 'Page translated. Spoken reading will use this language if your phone has a matching voice.');
+      });
+    };
+    (window as any).googleTranslateElementInit = () => {
+      const google = (window as any).google;
+      if (google?.translate?.TranslateElement) {
+        new google.translate.TranslateElement({ pageLanguage:'en', includedLanguages:'es,fr,de,it,pt,nl,pl,ar,hi,zh-CN,ja,ko,ru,tr,sv,el,uk,vi,tl,sw,ur,bn,th,ro,fa', autoDisplay:false, layout:google.translate.TranslateElement.InlineLayout.SIMPLE }, 'google_translate_element');
+        attachLanguageChange();
+      }
+    };
+    if (!(window as any).google?.translate?.TranslateElement && !document.querySelector('script[data-red-google-translate]')) {
+      const script = document.createElement('script');
+      script.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+      script.async = true;
+      script.dataset.redGoogleTranslate = 'true';
+      script.onerror = () => setTranslationStatus('The translation service could not load. Check your connection and try again.');
+      document.head.appendChild(script);
+    } else if ((window as any).google?.translate?.TranslateElement) {
+      (window as any).googleTranslateElementInit();
+    }
+    const timer = window.setInterval(attachLanguageChange, 700);
+    return () => window.clearInterval(timer);
+  }, []);
   function previewDeviceVoice() { speakReply('Hello! This is a preview of your selected voice. You can change it at any time.', language, true); }
   async function speakReply(text: string, locale = language, preview = false) {
     if (!voice && !handsFreeRef.current && !preview) return;
@@ -1351,7 +1385,28 @@ function App() {
     utterance.onerror = event => { setVoiceSpeaking(false); setSpeechStatus('Phone voice playback error: ' + (event.error || 'Playback failed.')); if (handsFreeRef.current && !preview) window.setTimeout(() => mic(), 900); };
     setSpeechStatus('Preparing your phone voice…'); synth.speak(utterance);
   }
-  const preferenceFiltered = useMemo(
+  function readTranslatedPage() {
+    if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') { setTranslationStatus('Spoken page reading is not supported here. Try Chrome on Android.'); return; }
+    const textToRead = (document.querySelector('main')?.textContent || document.body.innerText || '').replace(/\\s+/g, ' ').trim().slice(0, 14000);
+    if (!textToRead) { setTranslationStatus('There is no page text to read yet.'); return; }
+    const code = document.querySelector<HTMLSelectElement>('.goog-te-combo')?.value || 'en';
+    const locale = code === 'pt' ? 'pt-BR' : code === 'zh-CN' ? 'zh-CN' : code === 'en' ? 'en-GB' : code;
+    setLanguage(locale); window.speechSynthesis.cancel();
+    const voiceMatch = availableVoices.find(item => item.lang.toLowerCase().startsWith(code.toLowerCase())) || null;
+    const chunks: string[] = []; let remaining = textToRead;
+    while (remaining.length > 1700) { let cut = remaining.lastIndexOf('. ', 1700); if (cut < 650) cut = remaining.lastIndexOf(' ', 1700); if (cut < 350) cut = 1700; chunks.push(remaining.slice(0, cut + 1)); remaining = remaining.slice(cut + 1).trim(); }
+    if (remaining) chunks.push(remaining);
+    setPageAudioBusy(true); setTranslationStatus('Reading this page aloud in the selected language. Your phone needs a matching speech voice.');
+    const speakNext = (index: number) => {
+      if (index >= chunks.length) { setPageAudioBusy(false); setTranslationStatus('Page reading finished.'); return; }
+      const utterance = new SpeechSynthesisUtterance(chunks[index]); utterance.lang = locale; utterance.rate = 0.94; if (voiceMatch) utterance.voice = voiceMatch;
+      utterance.onend = () => speakNext(index + 1);
+      utterance.onerror = () => { setPageAudioBusy(false); setTranslationStatus('Your phone has no working voice for this language. Enable or install a matching Android text-to-speech voice in phone settings.'); };
+      window.speechSynthesis.speak(utterance);
+    };
+    speakNext(0);
+  }
+    const preferenceFiltered = useMemo(
     () => filterRecipesByIngredientPreferences(data, likedIngredients, dislikedIngredients),
     [likedIngredients, dislikedIngredients]
   );
@@ -1721,6 +1776,15 @@ function App() {
           <button type="button" className="account-link" onClick={() => setPage('account')}>{authUser ? 'MY ACCOUNT' : 'SIGN IN'}</button>
         </div>
       </header>
+      <section className="translate-toolbar" aria-label="Translate this page">
+        <div className="translate-toolbar-label"><b>TRANSLATE THIS PAGE</b><span>Choose a language, then listen to the translated words.</span></div>
+        <div id="google_translate_element" aria-label="Choose translation language" />
+        <div className="translate-audio-actions">
+          <button type="button" onClick={readTranslatedPage} disabled={pageAudioBusy}>{pageAudioBusy ? 'READING PAGE…' : 'LISTEN IN THIS LANGUAGE'}</button>
+          <button type="button" onClick={() => { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); setPageAudioBusy(false); setTranslationStatus('Page reading stopped.'); }}>STOP</button>
+        </div>
+        <small role="status">{translationStatus}</small>
+      </section>
       {installStatus && <div className="install-status" role="status"><span>{installStatus}</span><button type="button" onClick={() => setInstallStatus('')} aria-label="Dismiss install message">×</button></div>}
       {musicReady && <div className={'global-music-player' + (musicOpen ? ' is-open' : ' is-minimized')} style={musicPosition ? { left: musicPosition.x, top: musicPosition.y, right: 'auto', bottom: 'auto' } : undefined} aria-label="Movable and resizable YouTube music player">
         <div className="global-music-heading" onPointerDown={e => { if ((e.target as HTMLElement).closest('button')) return; const rect = e.currentTarget.parentElement!.getBoundingClientRect(); musicDrag.current = { pointerId: e.pointerId, startX: e.clientX, startY: e.clientY, originX: rect.left, originY: rect.top }; e.currentTarget.setPointerCapture(e.pointerId); }} onPointerMove={e => { const drag = musicDrag.current; if (!drag || drag.pointerId !== e.pointerId) return; const x = Math.max(0, Math.min(window.innerWidth - 120, drag.originX + e.clientX - drag.startX)); const y = Math.max(0, Math.min(window.innerHeight - 90, drag.originY + e.clientY - drag.startY)); setMusicPosition({ x, y }); }} onPointerUp={e => { if (musicDrag.current?.pointerId === e.pointerId) musicDrag.current = null; }} onPointerCancel={() => { musicDrag.current = null; }}><span>⠿ &nbsp;♫ {activeMusicPlaylist.title} · DRAG TO MOVE</span><button type="button" onPointerDown={e => e.stopPropagation()} onClick={() => setMusicOpen(false)} aria-label="Minimise music player">MINIMISE −</button></div>
@@ -2255,6 +2319,7 @@ And there's a whole Laughs section, because onions make people cry enough alread
           <section><h2>06 · Privacy in plain English</h2><p>Your favourites, recipes, ingredient preferences, chats, saved memories and gallery images stay on this device. They won’t automatically appear on another phone. Keep a backup of anything important.</p><p>When you use AI, live search, photo analysis or image creation, the text, search, photo or prompt you submit is sent to the service needed to complete your request.</p><p>Do not submit passwords, payment details, confidential material or private photographs. AI can make mistakes; check important allergy and food-safety information carefully.</p></section>
           <section><h2>A note from the creator</h2><p>I’m LittleRedBigSmile, and I created this cookbook myself to make a useful, welcoming space for food, curiosity, learning and creativity. Thank you for being here and supporting my work.</p></section>
           <section><h2>What the app does</h2><p>Use the cookbook to find recipes, discover dishes from ingredients, calculate quantities, ask Red’s AI Helper questions, analyse photos, create images and enjoy spoken conversations. Some features need an internet connection.</p></section>
+          <section><h2>Translate & listen in your language</h2><p>Use the language drop-down near the top of every page to translate visible cookbook text from English into frequently chosen languages. Tap <b>Listen in this language</b> to hear the translated page read aloud using a matching voice already available on your phone. Red’s AI Helper and Live Voice also use the selected conversation language. Translation is provided by Google and needs an internet connection; your phone must have a text-to-speech voice for spoken playback. Some embedded content, images and third-party players may remain in their original language.</p></section>
           <section><h2>Privacy controls</h2><p>You can remove individual saved conversations, memories, gallery images and your own recipe entries, and clear your liked/avoided ingredient preferences from the recipe filters. Recipe Box and chat data currently live in browser storage; there is no cross-device account sync in this release. Keep a separate copy of anything you cannot afford to lose.</p></section>
         </main>
       ) : page === 'laughs' ? (
