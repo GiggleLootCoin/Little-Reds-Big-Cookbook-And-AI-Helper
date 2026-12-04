@@ -1,85 +1,169 @@
 import { mkdir, writeFile, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 
-const photoIds = [
-  "photo-1547592180-85f173990554",
-  "photo-1579208030886-b937da0925dc",
-  "photo-1544025162-d76694265947",
-  "photo-1551183053-bf91a1d81141",
-  "photo-1546833999-b9f581a1996d",
-  "photo-1603894584373-5ac82b2ae398",
-  "photo-1603133872878-684f208fb84b",
-  "photo-1512058564366-18510be2db19",
-  "photo-1516684732162-798a0062be99",
-  "photo-1590412200988-a436970781fa",
-  "photo-1529006557810-274b9b2fc783",
-  "photo-1501446529957-6226bd447c46",
-  "photo-1543339494-b4cd4f7ba686",
-  "photo-1593001874117-c99c800e3eb8",
-  "photo-1476124369491-e7addf5db371",
-  "photo-1528207776546-365bb710ee93",
-  "photo-1518977676601-b53f82aba655",
-  "photo-1565557623262-b51c2513a641",
-  "photo-1540420773420-3366772f4999",
-  "photo-1722631864812-36f55a8dfcf2",
-  "photo-1778449433152-17ebe1083b5b",
-  "photo-1708782342502-0ae2053682c2",
-  "photo-1620418029653-f708dd37096a",
-  "photo-1762631178604-3b79d4d0bff9",
-  "photo-1760390952710-b0e010ec4e50",
-  "photo-1767065584578-19a28c672512",
-  "photo-1519699788450-ad34386a3bfc",
-  "photo-1672667509988-baade9ade083",
-  "photo-1632931057788-645c49bc0db5",
-  "photo-1659603903007-28c60a54687d",
-  "photo-1512621776951-a57141f2eefd",
-  "photo-1509440159596-0249088772ff",
-  "photo-1473093295043-cdd812d0e601",
-  "photo-1490645935967-10de6ba17061"
+// One verified ingredient photograph is retained for ingredient discovery.
+const photoIds = ["photo-1540420773420-3366772f4999"];
+
+// Exact recipe-to-photograph matches from Wikimedia Commons.
+// The build downloads each image and its licence metadata together.
+const curatedFoodPhotos = [
+  { recipe: 'Proper Cottage Pie', file: 'recipe-pie.jpg', title: 'Cottage pie (beef) and shepherds pie (lamb).jpg' },
+  { recipe: 'Fish and Chips', file: 'recipe-fish-and-chips.jpg', title: 'A dish of fish and chips containing fried cod, pea puree, tartar sauce and chips.jpg' },
+  { recipe: 'Bangers and Mash', file: 'recipe-bangers-and-mash.jpg', title: 'Sausage, mashed potato, and gravy - London, UK.jpg' },
+  { recipe: 'Traditional Irish Lamb Stew', file: 'recipe-irish-stew.jpg', title: '-2022-01-06 Bowl of Irish Stew, Trimingham, Norfolk.JPG' },
+  { recipe: 'Spaghetti Carbonara', file: 'recipe-carbonara.jpg', title: 'Spaghetti carbonara at restaurant La Famiglia close up.jpg' },
+  { recipe: 'Indian Red Lentil Dal', file: 'recipe-red-lentil-dal.jpg', title: 'Golden Glow Dhal - Leon 2023-10-14.jpg' },
+  { recipe: 'Chickpea Coconut Curry', file: 'recipe-chickpea-curry.jpg', title: 'Kadle Kene Gassi (Chickpeas and Elephant Foot Yam Coconut Curry).jpg' },
+  { recipe: 'Egg Fried Rice', file: 'recipe-egg-fried-rice.jpg', title: 'Egg Fried rice.jpg' },
+  { recipe: 'West African-Inspired Jollof Rice', file: 'recipe-jollof-rice.jpg', title: 'Plate of jellof rice.jpg' },
+  { recipe: 'Jamaican Coconut Rice and Peas', file: 'recipe-rice-and-peas.jpg', title: 'Rice and Peas.jpg' },
+  { recipe: 'Shakshuka', file: 'recipe-shakshuka.jpg', title: 'Shakshuka eggs for breakfast.jpg' },
+  { recipe: 'Chicken Shawarma-Style Wraps', file: 'recipe-chicken-shawarma.jpg', title: 'Chicken Shawarma Wrap - Lavash 2024-09-11.jpg' },
+  { recipe: 'Classic Apple Crumble', file: 'recipe-apple-crumble.jpg', title: 'Apple Crumble & Custard.jpg' },
+  { recipe: 'Creamy Macaroni Cheese', file: 'recipe-macaroni-cheese.jpg', title: 'Baked macaroni and cheese close-up.jpg' },
+  { recipe: 'Chickpea Falafel', file: 'recipe-falafel.jpg', title: 'Falafel balls.jpg' },
+  { recipe: 'French Ratatouille', file: 'recipe-ratatouille.jpg', title: 'Ratatouille home cooked.jpg' },
+  { recipe: 'Fluffy American Pancakes', file: 'recipe-pancakes.jpg', title: 'Pancake Breakfast (Unsplash).jpg' },
+  { recipe: 'Greek Lemon Potatoes', file: 'recipe-greek-lemon-potatoes.jpg', title: 'Lemony roasted potatoes (29307744858).jpg' },
+  { recipe: 'Moroccan Chickpea Tagine', file: 'recipe-chickpea-tagine.jpg', title: 'Chermoula tagine.jpg' },
+  { recipe: 'Slow-Simmered Beef and Vegetable Stew', file: 'recipe-beef-stew.jpg', title: 'Beef stew at the office.jpg' },
+  { recipe: 'Homemade Chicken and Vegetable Soup', file: 'recipe-chicken-soup.jpg', title: 'Chicken vegetable soup.jpg' },
+  { recipe: 'Golden Homemade Banana Bread', file: 'recipe-banana-bread.jpg', title: 'Banana bread cut into slices.jpg' },
+  { recipe: 'Caramelised Garlic and Herb Roast Vegetables', file: 'recipe-roasted-vegetables.jpg', title: 'Liat Portal for Foodie Disorder - Roasted Antipasti Vegetables.jpg' }
 ];
+
 const outputDirectory = join(process.cwd(), 'public', 'images', 'food');
 await mkdir(outputDirectory, { recursive: true });
-
+const userAgent = 'LittleRedsBigCookbook/1.0 (https://gigglelootcoin.github.io/Little-Reds-Big-Cookbook-And-AI-Helper/; licensed food photo caching)';
 const failures = [];
 let completed = 0;
-async function downloadPhoto(id) {
-  const destination = join(outputDirectory, `${id}.webp`);
+
+async function downloadIngredientPhoto(id) {
+  const destination = join(outputDirectory, id + '.webp');
   try {
     const existing = await stat(destination);
-    if (existing.size >= 30000) { completed += 1; console.log(`Using bundled ${id} (${(existing.size / 1024).toFixed(0)} KB)`); return; }
-  } catch { /* Download only when the local image is absent. */ }
-  const url = `https://images.unsplash.com/${id}?fit=crop&w=1920&q=85&fm=webp`;
+    if (existing.size >= 30000) { completed += 1; return; }
+  } catch {}
+  const url = 'https://images.unsplash.com/' + id + '?fit=crop&w=1920&q=85&fm=webp';
   let lastError;
   for (let attempt = 1; attempt <= 3; attempt += 1) {
     try {
-      const response = await fetch(url, { signal: AbortSignal.timeout(25000) });
-      const contentType = response.headers.get('content-type') || '';
-      if (!response.ok || !contentType.toLowerCase().startsWith('image/webp')) {
-        throw new Error(`HTTP ${response.status}; content-type ${contentType || 'missing'}`);
-      }
+      const response = await fetch(url, { headers: { 'User-Agent': userAgent }, signal: AbortSignal.timeout(25000) });
+      const type = response.headers.get('content-type') || '';
+      if (!response.ok || !type.toLowerCase().startsWith('image/webp')) throw new Error('HTTP ' + response.status + '; content-type ' + (type || 'missing'));
       const bytes = Buffer.from(await response.arrayBuffer());
-      if (bytes.length < 30000) throw new Error(`Image response too small to be a high-quality WebP food photograph (${bytes.length} bytes)`);
+      if (bytes.length < 30000) throw new Error('Ingredient photograph response too small (' + bytes.length + ' bytes)');
       await writeFile(destination, bytes);
       completed += 1;
-      console.log(`Downloaded ${id} at up to 1920px WebP / quality 85 (${(bytes.length / 1024).toFixed(0)} KB)`);
       return;
     } catch (error) {
       lastError = error;
       if (attempt < 3) await new Promise(resolve => setTimeout(resolve, attempt * 1200));
     }
   }
-  failures.push(`${id}: ${lastError instanceof Error ? lastError.message : String(lastError)}`);
+  failures.push(id + ': ' + (lastError instanceof Error ? lastError.message : String(lastError)));
 }
-let cursor = 0;
-async function worker() {
-  while (cursor < photoIds.length) {
-    const id = photoIds[cursor++];
-    await downloadPhoto(id);
+
+function normaliseTitle(value) {
+  return String(value || '').replace(/^File:/i, '').replace(/_/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+}
+function cleanMetadata(value) {
+  return String(value || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
+}
+function escapeHtml(value) {
+  return String(value || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+async function downloadCuratedFoodPhotos() {
+  const api = new URL('https://commons.wikimedia.org/w/api.php');
+  api.search = new URLSearchParams({
+    action: 'query',
+    titles: curatedFoodPhotos.map(photo => 'File:' + photo.title).join('|'),
+    prop: 'imageinfo',
+    iiprop: 'url|extmetadata',
+    iiurlwidth: '1600',
+    format: 'json',
+    formatversion: '2'
+  }).toString();
+  const metadataResponse = await fetch(api, {
+    headers: { 'User-Agent': userAgent, Accept: 'application/json' },
+    signal: AbortSignal.timeout(35000)
+  });
+  if (!metadataResponse.ok) throw new Error('Wikimedia Commons metadata request failed: HTTP ' + metadataResponse.status);
+  const metadata = await metadataResponse.json();
+  const pages = metadata && metadata.query && Array.isArray(metadata.query.pages) ? metadata.query.pages : [];
+  const pageByTitle = new Map(pages.map(page => [normaliseTitle(page.title), page]));
+  const credits = [];
+  let cursor = 0;
+
+  async function worker() {
+    while (cursor < curatedFoodPhotos.length) {
+      const photo = curatedFoodPhotos[cursor++];
+      try {
+        const page = pageByTitle.get(normaliseTitle(photo.title));
+        const info = page && page.imageinfo && page.imageinfo[0];
+        if (!info || page.missing) throw new Error('Commons file title could not be resolved');
+        const imageResponse = await fetch(info.thumburl || info.url, {
+          headers: { 'User-Agent': userAgent },
+          signal: AbortSignal.timeout(35000)
+        });
+        const contentType = (imageResponse.headers.get('content-type') || '').toLowerCase();
+        if (!imageResponse.ok || !contentType.startsWith('image/jpeg')) {
+          throw new Error('Image download failed: HTTP ' + imageResponse.status + '; ' + (contentType || 'no content type'));
+        }
+        const bytes = Buffer.from(await imageResponse.arrayBuffer());
+        if (bytes.length < 12000) throw new Error('Image response too small to be a usable photograph (' + bytes.length + ' bytes)');
+        await writeFile(join(outputDirectory, photo.file), bytes);
+        const meta = info.extmetadata || {};
+        const pageUrl = 'https://commons.wikimedia.org/wiki/' + encodeURIComponent('File:' + photo.title).replace(/%3A/gi, ':');
+        credits.push({
+          recipe: photo.recipe,
+          title: photo.title,
+          pageUrl,
+          author: cleanMetadata(meta.Artist && meta.Artist.value || meta.Credit && meta.Credit.value || 'Creator not stated'),
+          license: cleanMetadata(meta.LicenseShortName && meta.LicenseShortName.value || 'See source page for licence'),
+          licenseUrl: meta.LicenseUrl && meta.LicenseUrl.value || 'https://commons.wikimedia.org/wiki/Commons:Licensing'
+        });
+        completed += 1;
+        console.log('Bundled matched photograph for ' + photo.recipe + ' (' + Math.round(bytes.length / 1024) + ' KB)');
+      } catch (error) {
+        failures.push(photo.recipe + ' (' + photo.title + '): ' + (error instanceof Error ? error.message : String(error)));
+      }
+    }
   }
+
+  await Promise.all(Array.from({ length: 4 }, () => worker()));
+  if (credits.length !== curatedFoodPhotos.length) throw new Error('Not every recipe photo received source and licence metadata.');
+
+  const rows = credits.map(item =>
+    '<li><strong>' + escapeHtml(item.recipe) + '</strong><br>' +
+    '<a href="' + escapeHtml(item.pageUrl) + '" rel="noreferrer">' + escapeHtml(item.title) + '</a><br>' +
+    'Creator: ' + escapeHtml(item.author) + '<br>' +
+    'Licence: <a href="' + escapeHtml(item.licenseUrl) + '" rel="noreferrer">' + escapeHtml(item.license) + '</a><br>' +
+    '<small>Image resized for display in this cookbook.</small></li>'
+  ).join('');
+  const creditsPage =
+    '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+    '<title>Food Photograph Credits · Little Red’s Big Cookbook</title>' +
+    '<style>*{box-sizing:border-box}body{margin:0;background:#100d0f;color:#f8f1e8;font:16px/1.6 system-ui,sans-serif}main{max-width:850px;margin:auto;padding:28px 20px 60px}a{color:#f3c56d}h1{font-size:clamp(2rem,7vw,3.5rem);line-height:1.05;color:#f3c56d}li{padding:16px 0;border-bottom:1px solid #483039}small{color:#cbbdc0}</style></head><body><main>' +
+    '<a href="./">← Back to the cookbook</a><h1>Food photograph credits</h1>' +
+    '<p>Recipe photographs are sourced from Wikimedia Commons. Each image remains under its original licence; use the source and licence links below for the full terms.</p>' +
+    '<ol>' + rows + '</ol></main></body></html>';
+  await writeFile(join(process.cwd(), 'public', 'photo-credits.html'), creditsPage, 'utf8');
 }
-await Promise.all(Array.from({ length: 4 }, () => worker()));
-console.log(`Bundled ${completed}/${photoIds.length} cookbook photographs.`);
+
+let cursor = 0;
+async function ingredientWorker() {
+  while (cursor < photoIds.length) await downloadIngredientPhoto(photoIds[cursor++]);
+}
+await Promise.all(Array.from({ length: 2 }, () => ingredientWorker()));
+try {
+  await downloadCuratedFoodPhotos();
+} catch (error) {
+  failures.push('Wikimedia Commons recipe photographs: ' + (error instanceof Error ? error.message : String(error)));
+}
+console.log('Bundled ' + completed + '/' + (photoIds.length + curatedFoodPhotos.length) + ' cookbook photographs.');
 if (failures.length) {
   console.error('Photographs that could not be bundled:\n' + failures.join('\n'));
-  throw new Error('Cookbook release blocked: one or more high-resolution dish photographs could not be downloaded. No generic or placeholder images will be substituted.');
+  throw new Error('Cookbook release blocked: one or more exact, licensed recipe photographs could not be downloaded. No generic or unrelated food images will be substituted.');
 }
