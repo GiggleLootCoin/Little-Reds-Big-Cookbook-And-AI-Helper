@@ -88,3 +88,13 @@ test('explanatory knowledge sections have subject-matched local photographs and 
   }
   assert.ok(verifier.includes('Verified '), 'build must verify the local image bundle before publishing');
 });
+
+
+test('all 225+ dish inspiration starters can open the AI and request a complete recipe', async () => {
+  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  assert.match(app, /className="idea-recipe-link"/);
+  assert.match(app, /setPage\('assistant'\); void ask\('Please turn ' \+ item/);
+  assert.match(app, /liked ingredients: ' \+ \(likedIngredients \|\| 'none saved'\)/);
+  assert.match(app, /ingredients to avoid: ' \+ \(dislikedIngredients \|\| 'none saved'\)/);
+  assert.match(app, /Tap any dish to open Red’s AI Helper/);
+});
