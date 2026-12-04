@@ -2,7 +2,15 @@ import { mkdir, writeFile, stat, copyFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 // One verified ingredient photograph is retained for ingredient discovery.
-const photoIds = ["photo-1540420773420-3366772f4999"];
+const photoIds = [
+  "photo-1540420773420-3366772f4999",
+  "photo-1687592847050-65b620684c9f",
+  "photo-1701190884222-a2139c70ab84",
+  "photo-1556910636-c508da52e01c",
+  "photo-1768875845344-5663fa9acf15",
+  "photo-1765005249334-8194ce969b64",
+  "photo-1495107334309-fcf20504a5ab"
+];
 
 // Full-size, real food photographs for the homepage feature carousel.
 // Unsplash photo pages identify the photographers and grant use under the Unsplash License.
