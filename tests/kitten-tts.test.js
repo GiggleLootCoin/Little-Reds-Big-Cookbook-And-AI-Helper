@@ -3,25 +3,22 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
 const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+const worker = await readFile(new URL('../src/piper-voice-worker.ts', import.meta.url), 'utf8');
 const packageJson = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
-const deploy = await readFile(new URL('../.github/workflows/github-pages.yml', import.meta.url), 'utf8');
 
-test('phone speech is the default and no large voice engine is downloaded by the cookbook', () => {
-  assert.equal(packageJson.dependencies['@realtimex/piper-tts-web'], undefined);
-  assert.doesNotMatch(app, /Piper|piper|downloadSelectedVoice|DOWNLOAD VOICE PACK/);
-  assert.ok(app.includes("saved?.startsWith('device:') ? saved : 'device'"));
-  assert.ok(app.includes("synth.getVoices()"));
-  assert.ok(app.includes("synth.addEventListener('voiceschanged', updateVoices)"));
-  assert.ok(app.includes("value={'device:' + item.name}"));
-  assert.ok(app.includes('<option value="device">Automatic phone voice</option>'));
-  assert.ok(app.includes('No voice packs are downloaded'));
-  assert.doesNotMatch(app, /https:\/\/translate\.google\.com\/translate_tts/);
-  assert.doesNotMatch(app, /KittenTTS|kittenTtsRef|createKittenAudioPlayer/);
-  assert.equal(packageJson.scripts['setup:tts'], undefined);
-  assert.doesNotMatch(deploy, /emscripten-core|setup:tts|KittenTTS/);
+test('the cookbook uses free Piper neural voices rather than Android phone voices', () => {
+  assert.match(packageJson.dependencies['@mintplex-labs/piper-tts-web'], /^\\^1\\./);
+  assert.match(app, /piper-voice-worker/);
+  assert.match(app, /INSTALL SELECTED NEURAL VOICE|INSTALL SELECTED VOICE/);
+  assert.match(app, /Free Piper neural voices run in the browser/);
+  assert.match(worker, /engine\\.voices\\(\\)/);
+  assert.match(worker, /engine\\.download\\(/);
+  assert.match(worker, /engine\\.predict\\(/);
+  assert.match(worker, /engine\\.stored\\(\\)/);
+  assert.doesNotMatch(app, /speechSynthesis|SpeechSynthesisUtterance|Automatic phone voice|availableVoices/);
 });
 
-test('page translation offers common languages and reads the translated page aloud', () => {
+test('page translation uses the selected neural voice rather than requiring a phone voice', () => {
   assert.ok(app.includes('googleTranslateElementInit'));
   assert.ok(app.includes("pageLanguage:'en'"));
   for (const language of ['es','fr','de','it','pt','ar','hi','zh-CN','ja','ko','ru','nl','pl','tr']) {
@@ -29,17 +26,18 @@ test('page translation offers common languages and reads the translated page alo
   }
   assert.ok(app.includes('LISTEN IN THIS LANGUAGE'));
   assert.ok(app.includes('readTranslatedPage'));
-  assert.ok(app.includes('new SpeechSynthesisUtterance(chunks[index])'));
+  assert.ok(app.includes('speakReply(textToRead, locale, true)'));
   assert.ok(app.includes('setLanguage(locale)'));
   assert.ok(app.includes("messages: [...memoryContext, ...msgs.slice(-24)], language"));
 });
 
-test('hands-free mode speaks replies and only resumes listening after playback', () => {
-  assert.ok(app.includes('if (!voice && !handsFreeRef.current && !preview) return;'));
-  assert.ok(app.includes('utterance.onend = () => { setVoiceSpeaking(false); setSpeechStatus(\'Spoken reply finished.\'); if (handsFreeRef.current && !preview) window.setTimeout(() => mic(), 500); };'));
-  assert.ok(app.includes('utterance.onerror'));
-  assert.ok(app.includes('utterance.lang = locale'));
-  assert.doesNotMatch(app, /downloadSelectedVoice|voiceDownloadBusy|downloadedVoices/);
+test('hands-free mode plays neural audio and resumes listening only after playback ends', () => {
+  assert.ok(app.includes('worker.postMessage({ type: \'speak\', text: String(text).slice(0, 12000), voiceId: chosen.key })'));
+  assert.ok(app.includes('audio.onended = () => {'));
+  assert.ok(app.includes('if (handsFreeRef.current) window.setTimeout(() => mic(), 500)'));
+  assert.ok(app.includes('audio.play().catch'));
+  assert.ok(app.includes('stopSpokenAudio'));
+  assert.doesNotMatch(app, /speechSynthesis|SpeechSynthesisUtterance/);
 });
 
 test('welcome letter puts love at the heart of the cooking experience', () => {
