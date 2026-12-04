@@ -197,7 +197,15 @@ async function downloadCuratedFoodPhotos() {
     '<style>*{box-sizing:border-box}body{margin:0;background:#100d0f;color:#f8f1e8;font:16px/1.6 system-ui,sans-serif}main{max-width:850px;margin:auto;padding:28px 20px 60px}a{color:#f3c56d}h1{font-size:clamp(2rem,7vw,3.5rem);line-height:1.05;color:#f3c56d}li{padding:16px 0;border-bottom:1px solid #483039}small{color:#cbbdc0}</style></head><body><main>' +
     '<a href="./">← Back to the cookbook</a><h1>Food photograph credits</h1>' +
     '<p>Recipe photographs are sourced from Wikimedia Commons. Each image remains under its original licence; use the source and licence links below for the full terms.</p>' +
-    '<ol>' + rows + '</ol></main></body></html>';
+    '<ol>' + rows + '</ol>' +
+    '<h2>Section photograph credits</h2><ul>' +
+    '<li>Garden and regrowing photograph: Seiya Maeda — <a href="https://unsplash.com/photos/a-close-up-of-a-plant-growing-in-a-pot-JRE0_SFiLuw" rel="noreferrer">Unsplash</a></li>' +
+    '<li>Spices and flavour photograph: Jaspreet Kalsi — <a href="https://unsplash.com/photos/a-close-up-of-a-bunch-of-different-types-of-spices-fsMkFcIC3Eo" rel="noreferrer">Unsplash</a></li>' +
+    '<li>Home kitchen photograph: Dane Deaner — <a href="https://unsplash.com/photos/two-woman-on-kitchen-cooking-TXHml4xX9A0" rel="noreferrer">Unsplash</a></li>' +
+    '<li>Pantry and food organisation photograph: Cabri Caldwell — <a href="https://unsplash.com/photos/woman-organizing-food-in-a-well-stocked-pantry-yLor6GEU2yw" rel="noreferrer">Unsplash</a></li>' +
+    '<li>Baking and dough photograph: Tatev Ayvazyan — <a href="https://unsplash.com/photos/hands-kneading-dough-next-to-a-white-bowl-nj-vKBHtFqY" rel="noreferrer">Unsplash</a></li>' +
+    '<li>Seasonal countryside photograph: Benjamin Davies — <a href="https://unsplash.com/photos/landscape-photography-of-field-Zm2n2O7Fph4" rel="noreferrer">Unsplash</a></li>' +
+    '</ul><p>Section photographs are bundled locally from Unsplash and used under the Unsplash License.</p></main></body></html>';
   await writeFile(join(process.cwd(), 'public', 'photo-credits.html'), creditsPage, 'utf8');
 }
 
