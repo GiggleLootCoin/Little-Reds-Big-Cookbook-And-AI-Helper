@@ -63,7 +63,9 @@ test('every cookbook recipe has unique data, a method and its own declared photo
     apple: 'food/recipe-apple-crumble.jpg', mac: 'food/recipe-macaroni-cheese.jpg', falafel: 'food/recipe-falafel.jpg',
     ratatouille: 'food/recipe-ratatouille.jpg', pancakes: 'food/recipe-pancakes.jpg', greekpotatoes: 'food/recipe-greek-lemon-potatoes.jpg',
     tagine: 'food/recipe-chickpea-tagine.jpg', 'beef-stew': 'food/recipe-beef-stew.jpg', 'chicken-soup': 'food/recipe-chicken-soup.jpg',
-    'banana-bread': 'food/recipe-banana-bread.jpg', 'roast-vegetables': 'food/recipe-roasted-vegetables.jpg'
+    'banana-bread': 'food/recipe-banana-bread.jpg', 'roast-vegetables': 'food/recipe-roasted-vegetables.jpg',
+    'roast-chicken': 'food/recipe-roast-chicken.jpg', 'tomato-soup': 'food/recipe-tomato-soup.jpg',
+    lasagne: 'food/recipe-lasagne.jpg', 'prawn-pasta': 'food/recipe-prawn-pasta.jpg'
   };
   for (const recipe of recipes) {
     if (expectedDishPhotos[recipe[1]]) {
