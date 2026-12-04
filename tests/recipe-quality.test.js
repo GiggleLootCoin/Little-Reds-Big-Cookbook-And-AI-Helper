@@ -47,15 +47,30 @@ test('every cookbook recipe has unique data, a method and its own declared photo
     assert.match(body, /chefTip:\s*["'][^"']+["']/, recipe[2] + ' must include a practical chef note');
     assert.match(body, /time:\s*\d+/, recipe[2] + ' must state an estimated time');
     assert.match(body, /servings:\s*\d+/, recipe[2] + ' must state its serving yield');
-    const image = body.match(/image:\s*appImage\('images\/(?:food\/)?([^']+)'\)/);
+    const image = body.match(/image:\s*appImage\('images\/([^']+)'\)/);
     assert.ok(image, recipe[2] + ' must have a local food photograph');
     imageNames.push(image[1]);
-    if (image[1].startsWith('photo-')) assert.ok(imageManifest.includes(image[1].replace(/\.webp$/, '')), recipe[2] + ' image must be listed in the photo asset manifest');
+    if (image[1].startsWith('food/recipe-')) assert.ok(imageManifest.includes("file: '" + image[1].slice(5) + "'"), recipe[2] + ' exact dish photo must be downloaded and credited');
+    else if (image[1].startsWith('food/photo-')) assert.ok(imageManifest.includes(image[1].replace(/\.webp$/, '')), recipe[2] + ' ingredient image must be listed in the photo asset manifest');
     else assert.ok(existsSync(new URL('../public/images/' + image[1], import.meta.url)), recipe[2] + ' semantic photo asset must exist');
   }
   assert.equal(new Set(imageNames).size, imageNames.length, 'every recipe must have its own photograph');
-  const verifiedDishPhotos = { 'roast-chicken': 'roast-chicken.webp', 'tomato-soup': 'tomato-soup.webp', lasagne: 'lasagne.webp', 'prawn-pasta': 'prawn-pasta.webp' };
-  for (const recipe of recipes) if (verifiedDishPhotos[recipe[1]]) assert.ok(recipe[3].includes("images/" + verifiedDishPhotos[recipe[1]]), recipe[1] + ' must use its matching named food photograph');
+  const expectedDishPhotos = {
+    pie: 'food/recipe-pie.jpg', fish: 'food/recipe-fish-and-chips.jpg', bangers: 'food/recipe-bangers-and-mash.jpg',
+    'irish-stew': 'food/recipe-irish-stew.jpg', carbonara: 'food/recipe-carbonara.jpg', dal: 'food/recipe-red-lentil-dal.jpg',
+    chickpea: 'food/recipe-chickpea-curry.jpg', friedrice: 'food/recipe-egg-fried-rice.jpg', jollof: 'food/recipe-jollof-rice.jpg',
+    ricepeas: 'food/recipe-rice-and-peas.jpg', shakshuka: 'food/recipe-shakshuka.jpg', shawarma: 'food/recipe-chicken-shawarma.jpg',
+    apple: 'food/recipe-apple-crumble.jpg', mac: 'food/recipe-macaroni-cheese.jpg', falafel: 'food/recipe-falafel.jpg',
+    ratatouille: 'food/recipe-ratatouille.jpg', pancakes: 'food/recipe-pancakes.jpg', greekpotatoes: 'food/recipe-greek-lemon-potatoes.jpg',
+    tagine: 'food/recipe-chickpea-tagine.jpg', 'beef-stew': 'food/recipe-beef-stew.jpg', 'chicken-soup': 'food/recipe-chicken-soup.jpg',
+    'banana-bread': 'food/recipe-banana-bread.jpg', 'roast-vegetables': 'food/recipe-roasted-vegetables.jpg'
+  };
+  for (const recipe of recipes) {
+    if (expectedDishPhotos[recipe[1]]) {
+      const image = recipe[3].match(/image:\s*appImage\('images\/([^']+)'\)/);
+      assert.equal(image?.[1], expectedDishPhotos[recipe[1]], recipe[2] + ' must use its verified dish-specific photograph');
+    }
+  }
 });
 
 
