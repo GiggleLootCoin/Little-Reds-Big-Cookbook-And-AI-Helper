@@ -1249,9 +1249,10 @@ function App() {
     [listening, setListening] = useState(false),
     [handsFree, setHandsFree] = useState(false),
     [language, setLanguage] = useState('en-GB'),
-    [availableVoices, setAvailableVoices] = useState<SpeechSynthesisVoice[]>([]),
-    [speechStatus, setSpeechStatus] = useState('Ready. Choose a voice to begin.'),
-    [selectedVoice, setSelectedVoice] = useState(() => { try { const saved = localStorage.getItem('little-red-cookbook-voice-v1'); return saved?.startsWith('device:') ? saved : 'device'; } catch { return 'device'; } }),
+    [piperVoices, setPiperVoices] = useState<any[]>([]),
+    [piperStored, setPiperStored] = useState<string[]>([]),
+    [speechStatus, setSpeechStatus] = useState('Loading free neural voices…'),
+    [selectedVoice, setSelectedVoice] = useState(() => { try { return localStorage.getItem('little-red-cookbook-voice-v1') || 'en_GB-jenny_dioco-medium'; } catch { return 'en_GB-jenny_dioco-medium'; } }),
     [imagePrompt, setImagePrompt] = useState(''),
     [generatedImage, setGeneratedImage] = useState(''),
     [imageBusy, setImageBusy] = useState(false),
@@ -1291,8 +1292,8 @@ function App() {
   const handsFreeRef = useRef(false);
   const askLockRef = useRef(false);
   const recognitionRef = useRef<any>(null);
-  const audioContextRef = useRef<AudioContext | null>(null);
-  const audioSourceRef = useRef<AudioBufferSourceNode | null>(null);
+  const piperWorkerRef = useRef<Worker | null>(null);
+  const piperAudioRef = useRef<HTMLAudioElement | null>(null);
   useEffect(() => {
     const timer = window.setInterval(() => setHeroSlide(current => (current + 1) % 7), 6500);
     return () => window.clearInterval(timer);
@@ -1334,12 +1335,61 @@ function App() {
     }
   }, [chatSessions]);
   useEffect(() => {
-    if (!('speechSynthesis' in window)) return;
-    const synth = window.speechSynthesis;
-    const updateVoices = () => setAvailableVoices(synth.getVoices().slice().sort((a, b) => a.lang.localeCompare(b.lang) || a.name.localeCompare(b.name)));
-    updateVoices();
-    synth.addEventListener('voiceschanged', updateVoices);
-    return () => synth.removeEventListener('voiceschanged', updateVoices);
+    const worker = new Worker(new URL('./piper-voice-worker.ts', import.meta.url), { type: 'module' });
+    piperWorkerRef.current = worker;
+    worker.onmessage = (event: MessageEvent<any>) => {
+      const message = event.data || {};
+      if (message.type === 'voices') {
+        const voices = Array.isArray(message.voices) ? message.voices : [];
+        setPiperVoices(voices.filter((item: any) => item?.key && item?.language?.code && ['medium', 'high'].includes(item.quality)));
+        setSpeechStatus('Free neural voices are ready. Install a voice once to keep it on this device.');
+      } else if (message.type === 'stored') {
+        setPiperStored(Array.isArray(message.voiceIds) ? message.voiceIds : []);
+      } else if (message.type === 'progress') {
+        const progress = message.progress || {};
+        const percent = progress.total > 0 ? Math.round(progress.loaded / progress.total * 100) : 0;
+        setSpeechStatus(message.task === 'download' ? `Installing neural voice… ${percent}%` : `Preparing spoken reply… ${percent}%`);
+      } else if (message.type === 'downloaded') {
+        setSpeechStatus('Neural voice installed and ready.');
+        worker.postMessage({ type: 'stored' });
+      } else if (message.type === 'audio') {
+        const audioUrl = URL.createObjectURL(new Blob([message.buffer], { type: 'audio/wav' }));
+        const audio = new Audio(audioUrl);
+        piperAudioRef.current = audio;
+        audio.onended = () => {
+          URL.revokeObjectURL(audioUrl);
+          if (piperAudioRef.current === audio) piperAudioRef.current = null;
+          setVoiceSpeaking(false);
+          setPageAudioBusy(false);
+          setSpeechStatus('Neural spoken reply finished.');
+          if (handsFreeRef.current) window.setTimeout(() => mic(), 500);
+        };
+        audio.onerror = () => {
+          URL.revokeObjectURL(audioUrl);
+          if (piperAudioRef.current === audio) piperAudioRef.current = null;
+          setVoiceSpeaking(false); setPageAudioBusy(false);
+          setSpeechStatus('Neural voice playback failed. Tap the voice test button and try again.');
+          if (handsFreeRef.current) window.setTimeout(() => mic(), 900);
+        };
+        void audio.play().catch(() => {
+          setVoiceSpeaking(false); setPageAudioBusy(false);
+          setSpeechStatus('The browser blocked audio playback. Tap TEST SELECTED VOICE once, then restart hands-free chat.');
+          if (handsFreeRef.current) { handsFreeRef.current = false; setHandsFree(false); }
+        });
+      } else if (message.type === 'error') {
+        setVoiceSpeaking(false); setPageAudioBusy(false);
+        setSpeechStatus(message.message || 'The neural voice could not load. Check your connection and try again.');
+        if (handsFreeRef.current) window.setTimeout(() => mic(), 900);
+      }
+    };
+    worker.onerror = () => setSpeechStatus('The neural voice engine could not start in this browser.');
+    worker.postMessage({ type: 'voices' });
+    worker.postMessage({ type: 'stored' });
+    return () => {
+      worker.terminate();
+      if (piperAudioRef.current) { piperAudioRef.current.pause(); piperAudioRef.current = null; }
+      piperWorkerRef.current = null;
+    };
   }, []);
   useEffect(() => {
     const attachLanguageChange = () => {
@@ -1373,47 +1423,42 @@ function App() {
     const timer = window.setInterval(attachLanguageChange, 700);
     return () => window.clearInterval(timer);
   }, []);
-  function previewDeviceVoice() { speakReply('Hello! This is a preview of your selected voice. You can change it at any time.', language, true); }
-  async function speakReply(text: string, locale = language, preview = false) {
+  function installSelectedVoice() {
+    if (!piperWorkerRef.current) { setSpeechStatus('The free neural voice engine is still starting. Try again in a moment.'); return; }
+    setSpeechStatus('Installing the selected free neural voice. The first download can be around 60–80 MB.');
+    piperWorkerRef.current.postMessage({ type: 'download', voiceId: selectedVoice });
+  }
+  function previewSelectedVoice() { speakReply('Hello! This is a preview of your selected neural voice. You can change it at any time.', language, true); }
+  function speakReply(text: string, locale = language, preview = false) {
     if (!voice && !handsFreeRef.current && !preview) return;
-    if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
-      setVoiceSpeaking(false); setSpeechStatus('Spoken replies are not supported by this browser. Try Chrome on Android and check its text-to-speech settings.');
-      if (handsFreeRef.current && !preview) window.setTimeout(() => mic(), 900); return;
+    const worker = piperWorkerRef.current;
+    if (!worker) { setSpeechStatus('The free neural voice engine is still starting.'); return; }
+    const normaliseLocale = (value: string) => String(value || '').replace(/_/g, '-').toLowerCase();
+    const localeKey = normaliseLocale(locale);
+    const selected = piperVoices.find((item: any) => item.key === selectedVoice);
+    const exactMatch = piperVoices.find((item: any) => normaliseLocale(item.language?.code) === localeKey);
+    const languageMatch = piperVoices.find((item: any) => normaliseLocale(item.language?.code).split('-')[0] === localeKey.split('-')[0]);
+    const chosen = selected && normaliseLocale(selected.language?.code) === localeKey ? selected : exactMatch || languageMatch || selected;
+    if (!chosen?.key) {
+      setVoiceSpeaking(false); setSpeechStatus('No installed Piper voice is listed for ' + locale + '. Choose a supported voice language in the voice selector.');
+      if (handsFreeRef.current) window.setTimeout(() => mic(), 900);
+      return;
     }
-    const synth = window.speechSynthesis; synth.cancel();
-    const utterance = new SpeechSynthesisUtterance(text); utterance.lang = locale; utterance.rate = 0.96; utterance.pitch = 1.04;
-    const prefix = locale.toLowerCase().split('-')[0];
-    const requestedName = selectedVoice.startsWith('device:') ? selectedVoice.slice(7) : '';
-    const chosen = requestedName ? availableVoices.find(item => item.name === requestedName && item.lang.toLowerCase().startsWith(prefix)) : null;
-    const matchingVoice = chosen || availableVoices.find(item => item.lang.toLowerCase().startsWith(prefix)) || availableVoices[0] || null;
-    if (matchingVoice) utterance.voice = matchingVoice;
-    utterance.onstart = () => { setVoiceSpeaking(true); setSpeechStatus('Speaking with ' + (matchingVoice?.name || 'a voice supplied by your phone') + '.'); };
-    utterance.onend = () => { setVoiceSpeaking(false); setSpeechStatus('Spoken reply finished.'); if (handsFreeRef.current && !preview) window.setTimeout(() => mic(), 500); };
-    utterance.onerror = event => { setVoiceSpeaking(false); setSpeechStatus('Phone voice playback error: ' + (event.error || 'Playback failed.')); if (handsFreeRef.current && !preview) window.setTimeout(() => mic(), 900); };
-    setSpeechStatus('Preparing your phone voice…'); synth.speak(utterance);
+    if (piperAudioRef.current) { piperAudioRef.current.pause(); piperAudioRef.current = null; }
+    setVoiceSpeaking(true);
+    setSpeechStatus('Preparing free neural voice: ' + chosen.name + '. First use downloads and stores its voice model on this device.');
+    worker.postMessage({ type: 'speak', text: String(text).slice(0, 12000), voiceId: chosen.key });
   }
   function readTranslatedPage() {
-    if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') { setTranslationStatus('Spoken page reading is not supported here. Try Chrome on Android.'); return; }
     const pageCopy = document.querySelector('.app')?.cloneNode(true) as HTMLElement | null;
     pageCopy?.querySelectorAll('input,textarea,button,select,iframe,script,style').forEach(node => node.remove());
-    const textToRead = (pageCopy?.textContent || document.body.innerText || '').replace(/\\s+/g, ' ').trim().slice(0, 18000);
+    const textToRead = (pageCopy?.textContent || document.body.innerText || '').replace(/\\s+/g, ' ').trim().slice(0, 12000);
     if (!textToRead) { setTranslationStatus('There is no page text to read yet.'); return; }
     const code = document.querySelector<HTMLSelectElement>('.goog-te-combo')?.value || 'en';
     const locale = code === 'pt' ? 'pt-BR' : code === 'zh-CN' ? 'zh-CN' : code === 'en' ? 'en-GB' : code;
-    setLanguage(locale); window.speechSynthesis.cancel();
-    const voiceMatch = availableVoices.find(item => item.lang.toLowerCase().startsWith(code.toLowerCase())) || null;
-    const chunks: string[] = []; let remaining = textToRead;
-    while (remaining.length > 1700) { let cut = remaining.lastIndexOf('. ', 1700); if (cut < 650) cut = remaining.lastIndexOf(' ', 1700); if (cut < 350) cut = 1700; chunks.push(remaining.slice(0, cut + 1)); remaining = remaining.slice(cut + 1).trim(); }
-    if (remaining) chunks.push(remaining);
-    setPageAudioBusy(true); setTranslationStatus('Reading this page aloud in the selected language. Your phone needs a matching speech voice.');
-    const speakNext = (index: number) => {
-      if (index >= chunks.length) { setPageAudioBusy(false); setTranslationStatus('Page reading finished.'); return; }
-      const utterance = new SpeechSynthesisUtterance(chunks[index]); utterance.lang = locale; utterance.rate = 0.94; if (voiceMatch) utterance.voice = voiceMatch;
-      utterance.onend = () => speakNext(index + 1);
-      utterance.onerror = () => { setPageAudioBusy(false); setTranslationStatus('Your phone has no working voice for this language. Enable or install a matching Android text-to-speech voice in phone settings.'); };
-      window.speechSynthesis.speak(utterance);
-    };
-    speakNext(0);
+    setLanguage(locale); setPageAudioBusy(true);
+    setTranslationStatus('Reading this page with the selected free neural voice.');
+    speakReply(textToRead, locale, true);
   }
     const preferenceFiltered = useMemo(
     () => filterRecipesByIngredientPreferences(data, likedIngredients, dislikedIngredients),
@@ -1723,21 +1768,11 @@ function App() {
     if (!enabled) {
       recognitionRef.current?.stop?.();
       recognitionRef.current = null;
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-      try { audioSourceRef.current?.stop(); } catch {}
-      audioSourceRef.current = null;
+      piperAudioRef.current?.pause();
+      piperAudioRef.current = null;
       setVoiceSpeaking(false);
       setListening(false);
     } else {
-      // Unlock Web Audio during this user tap so spoken replies can play after the AI response arrives.
-      try {
-        const AudioContextClass = window.AudioContext || (window as any).webkitAudioContext;
-        if (AudioContextClass) {
-          const context = audioContextRef.current || new AudioContextClass();
-          audioContextRef.current = context;
-          void context.resume();
-        }
-      } catch {}
       window.setTimeout(() => mic(), 250);
     }
   }
@@ -1849,7 +1884,7 @@ function App() {
         <div id="google_translate_element" aria-label="Choose translation language" />
         <div className="translate-audio-actions">
           <button type="button" onClick={readTranslatedPage} disabled={pageAudioBusy}>{pageAudioBusy ? 'READING PAGE…' : 'LISTEN IN THIS LANGUAGE'}</button>
-          <button type="button" onClick={() => { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); setPageAudioBusy(false); setTranslationStatus('Page reading stopped.'); }}>STOP</button>
+          <button type="button" onClick={() => { piperAudioRef.current?.pause(); piperAudioRef.current = null; setPageAudioBusy(false); setVoiceSpeaking(false); setTranslationStatus('Page reading stopped.'); }}>STOP</button>
         </div>
         <small role="status">{translationStatus}</small>
       </section>
@@ -2552,9 +2587,13 @@ And there's a whole Laughs section, because onions make people cry enough alread
                   <option value="en-GB">English (UK)</option><option value="en-US">English (US)</option><option value="es-ES">Español</option><option value="fr-FR">Français</option><option value="de-DE">Deutsch</option><option value="it-IT">Italiano</option><option value="pt-BR">Português (Brasil)</option><option value="nl-NL">Nederlands</option><option value="pl-PL">Polski</option><option value="ar-SA">العربية</option><option value="hi-IN">हिन्दी</option><option value="zh-CN">中文（普通话）</option><option value="ja-JP">日本語</option><option value="ko-KR">한국어</option><option value="ru-RU">Русский</option><option value="tr-TR">Türkçe</option><option value="sv-SE">Svenska</option><option value="el-GR">Ελληνικά</option>
                 </select>
                 <label htmlFor="assistant-voice">Voice selection</label>
-                <select id="assistant-voice" value={selectedVoice} onChange={e => { setSelectedVoice(e.target.value); try { localStorage.setItem('little-red-cookbook-voice-v1', e.target.value); } catch {} }}><option value="device">Automatic phone voice</option>{availableVoices.map(item => <option key={'device:' + item.name + ':' + item.lang} value={'device:' + item.name}>{item.name} · {item.lang} · {item.localService ? 'on this device' : 'system voice'}</option>)}</select>
-                <small className="voice-device-help">Use a voice already supplied by Android and your browser. No large voice packs are downloaded.</small>
-                <button type="button" className="voice-toggle-action" onClick={previewDeviceVoice}>TEST SELECTED VOICE</button>
+                <select id="assistant-voice" value={selectedVoice} onChange={e => { setSelectedVoice(e.target.value); try { localStorage.setItem('little-red-cookbook-voice-v1', e.target.value); } catch {} }}>
+                  {!piperVoices.some((item:any) => item.key === selectedVoice) && <option value={selectedVoice}>{selectedVoice} · loading voice list…</option>}
+                  {piperVoices.map((item:any) => <option key={item.key} value={item.key}>{({'en_GB-jenny_dioco-medium':'Jenny · British English · female','en_GB-alan-medium':'Alan · British English · male','en_GB-northern_english_male-medium':'Northern English · male','en_GB-southern_english_female-low':'Southern English · female','en_GB-alba-medium':'Alba · British English · female','en_GB-cori-medium':'Cori · British English · female','en_US-hfc_female-medium':'American English · female','en_US-hfc_male-medium':'American English · male'} as Record<string,string>)[item.key] || `${item.name} · ${item.language.name_english} · ${item.quality}`}</option>)}
+                </select>
+                <small className="voice-device-help">Free Piper neural voices run in your browser, not through your phone’s built-in voice. Install a voice once; it is stored on this device. The first medium-quality voice download is usually about 60–80 MB.</small>
+                <button type="button" className="voice-toggle-action" onClick={installSelectedVoice} disabled={piperStored.includes(selectedVoice)}>{piperStored.includes(selectedVoice) ? 'VOICE INSTALLED' : 'INSTALL SELECTED NEURAL VOICE'}</button>
+                <button type="button" className="voice-toggle-action" onClick={previewSelectedVoice}>TEST SELECTED VOICE</button>
                 <small role="status">{speechStatus}</small>
               </div>
             </aside>
