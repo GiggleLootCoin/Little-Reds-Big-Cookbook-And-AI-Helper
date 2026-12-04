@@ -2178,3 +2178,60 @@ footer a{color:#f0b18d;font-size:11px}
 .red-letter-cta:hover{transform:translateY(-2px);box-shadow:0 13px 30px rgba(128,48,39,.28)}
 @media(max-width:600px){.red-welcome-letter{padding:42px 20px}.red-welcome-letter:before{inset:8px}.red-letter-inner>p{font-size:15px;line-height:1.78}.red-letter-aside{margin:26px 0;padding:20px 17px}.red-letter-aside p{font-size:15px}.red-letter-mantra{gap:10px 12px;padding:21px 7px;font-size:9px;letter-spacing:.07em}.red-letter-cta{width:100%;padding:15px 12px;font-size:10px}}
 @media(prefers-reduced-motion:reduce){.red-letter-cta{transition:none}}
+
+
+
+/* Final visual polish: Little Red's warm, lively kitchen identity */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap');
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',Manrope,system-ui,sans-serif;background:#100d0e}
+header{min-height:78px!important;background:linear-gradient(105deg,rgba(17,12,14,.97),rgba(35,17,21,.96),rgba(15,13,15,.97))!important;border-bottom:1px solid rgba(211,166,112,.35)!important;box-shadow:0 10px 34px rgba(0,0,0,.38)!important;backdrop-filter:blur(18px)}
+.brand-mark{overflow:hidden;border:1px solid rgba(213,173,112,.7);border-radius:13px;box-shadow:0 0 0 3px rgba(177,57,53,.13),0 7px 20px #0005;transition:transform .3s ease,box-shadow .3s ease}
+.brand-mark:hover{transform:translateY(-2px) rotate(-2deg);box-shadow:0 0 0 4px rgba(177,57,53,.2),0 10px 26px #0007}
+.brand b,.brand span{font-family:'DM Serif Display',Georgia,serif!important;letter-spacing:.015em}
+.brand b{color:#fff3e7!important}
+.brand span{color:#e9bd86!important}
+.brand small{color:#d77c69!important;letter-spacing:.22em!important;font-weight:800}
+header nav{gap:6px!important}
+header nav button{position:relative;overflow:hidden;border:1px solid transparent!important;border-radius:999px!important;padding:11px 14px!important;color:#e5d5cb!important;font-family:'DM Sans',sans-serif!important;font-size:9px!important;font-weight:800!important;letter-spacing:.09em!important;transition:color .22s ease,background .22s ease,border-color .22s ease,transform .22s ease!important}
+header nav button:after{content:"";position:absolute;left:18%;right:18%;bottom:5px;height:1px;background:#e8bd85;transform:scaleX(0);transform-origin:center;transition:transform .22s ease}
+header nav button:hover{background:rgba(180,57,54,.18)!important;border-color:rgba(220,166,121,.25)!important;color:#fff!important;transform:translateY(-1px)}
+header nav button:hover:after{transform:scaleX(1)}
+header nav button.on{background:linear-gradient(135deg,#a9363b,#712331)!important;border:1px solid rgba(231,190,135,.62)!important;color:#fff8ef!important;box-shadow:0 5px 17px rgba(133,35,44,.28),inset 0 1px rgba(255,255,255,.12)!important}
+header nav button.on:after{transform:scaleX(1)}
+header .account-link{background:linear-gradient(135deg,#c04c43,#832536)!important;border:1px solid #d5ae79!important;border-radius:999px!important;padding:11px 17px!important;color:#fff8ee!important;font-family:'DM Sans',sans-serif!important;font-size:9px!important;letter-spacing:.1em!important;box-shadow:0 7px 19px rgba(133,35,44,.24)!important;transition:transform .2s ease,box-shadow .2s ease!important}
+header .account-link:hover{transform:translateY(-2px);box-shadow:0 11px 24px rgba(133,35,44,.36)!important}
+.signature-copy{background:linear-gradient(145deg,#130e11,#241318 58%,#120e11)!important}
+.signature-copy h1,.signature-copy h2,.feature-heading h2,.ingredient-copy h2{font-family:'DM Serif Display',Georgia,serif!important}
+.signature-primary,.red-letter-cta,.feature-heading>button,.ingredient-copy>button,.companion-strip>button,.slide-cta{border-radius:999px!important;box-shadow:0 9px 24px rgba(128,35,43,.25);transition:transform .22s ease,box-shadow .22s ease,filter .22s ease!important}
+.signature-primary:hover,.red-letter-cta:hover,.feature-heading>button:hover,.ingredient-copy>button:hover,.companion-strip>button:hover,.slide-cta:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(128,35,43,.32);filter:brightness(1.08)}
+.signature-link,.signature-save-link{transition:color .2s ease,transform .2s ease!important}
+.signature-link:hover,.signature-save-link:hover{color:#f0c38e!important;transform:translateX(3px)}
+.red-welcome-letter{background:radial-gradient(ellipse at 12% 12%,rgba(190,91,64,.15),transparent 36%),radial-gradient(ellipse at 88% 88%,rgba(203,163,104,.2),transparent 40%),linear-gradient(145deg,#fffaf2 0%,#f5e9dc 50%,#fff8ef 100%)}
+.red-letter-inner{animation:letterArrive .85s cubic-bezier(.2,.7,.2,1) both}
+.red-letter-ornament span{animation:ornamentPulse 4s ease-in-out infinite}
+.red-letter-ornament span:last-child{animation-delay:1.8s}
+.red-letter-aside{transition:transform .25s ease,box-shadow .25s ease}
+.red-letter-aside:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(77,43,26,.11)}
+.editorial-ribbon{background:linear-gradient(100deg,#6d1e30,#a52d39 45%,#742132)!important}
+.feature-main,.side-recipe,.collection-card,.ingredient-callout,.companion-strip{animation:softRise .7s ease both}
+.feature-main{animation-delay:.08s}.side-recipe:nth-child(2){animation-delay:.06s}.side-recipe:nth-child(3){animation-delay:.12s}.side-recipe:nth-child(4){animation-delay:.18s}
+.collection-card{transition:transform .25s ease,box-shadow .25s ease}
+.collection-card:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(35,19,13,.15)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #e8b77f!important;outline-offset:3px!important}
+@keyframes letterArrive{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes ornamentPulse{0%,100%{opacity:.65;transform:scale(.94)}50%{opacity:1;transform:scale(1.12)}}
+@media(max-width:650px){
+ header{background:linear-gradient(105deg,rgba(17,12,14,.99),rgba(35,17,21,.98))!important}
+ header nav{gap:4px!important}
+ header nav button{padding:9px 11px!important;font-size:8px!important}
+ header .account-link{padding:9px 12px!important;font-size:8px!important}
+ .brand b{font-size:17px}
+ .brand span{font-size:14px}
+ .red-letter-inner h2{font-size:clamp(40px,12vw,62px)}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .brand-mark,.brand-mark:hover,.red-letter-aside,.red-letter-aside:hover,.collection-card,.collection-card:hover{transform:none!important}
+ .red-letter-inner,.red-letter-ornament span,.feature-main,.side-recipe,.collection-card,.ingredient-callout,.companion-strip{animation:none!important}
+}
