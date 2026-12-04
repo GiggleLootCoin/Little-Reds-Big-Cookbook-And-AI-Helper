@@ -53,6 +53,12 @@ test('missing food photos are never replaced with generic illustrations or unrel
   assert.doesNotMatch(app, /image\.src = appImage\(localImage\)/, 'no unrelated dish may be substituted');
 });
 
+test('recipe photographs are fetched at 4K width and reject undersized files', async () => {
+  const downloader = await readFile(new URL('../scripts/fetch-food-images.mjs', import.meta.url), 'utf8');
+  assert.match(downloader, /iiurlwidth: '3840'/, 'recipe photographs must request 4K-width Wikimedia originals');
+  assert.match(downloader, /bytes\.length < 90000/, 'undersized recipe photographs must be rejected');
+});
+
 test('food photography build requests high-resolution, high-quality originals', async () => {
   const downloader = await readFile(new URL('../scripts/fetch-food-images.mjs', import.meta.url), 'utf8');
   assert.match(downloader, /w=1920&q=85&fm=webp/, 'food photographs must be requested at up to 1920px WebP and quality 85');
