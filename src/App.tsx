@@ -1243,9 +1243,6 @@ function App() {
     [availableVoices, setAvailableVoices] = useState<SpeechSynthesisVoice[]>([]),
     [speechStatus, setSpeechStatus] = useState('Ready. Choose a voice to begin.'),
     [selectedVoice, setSelectedVoice] = useState(() => { try { const saved = localStorage.getItem('little-red-cookbook-voice-v1'); return saved?.startsWith('device:') ? saved : 'device'; } catch { return 'device'; } }),
-    [downloadedVoices, setDownloadedVoices] = useState<string[]>([]),
-    [voiceDownloadStatus, setVoiceDownloadStatus] = useState('Voice packs download only when you choose them.'),
-    [voiceDownloadBusy, setVoiceDownloadBusy] = useState(false),
     [imagePrompt, setImagePrompt] = useState(''),
     [generatedImage, setGeneratedImage] = useState(''),
     [imageBusy, setImageBusy] = useState(false),
@@ -1335,171 +1332,24 @@ function App() {
     synth.addEventListener('voiceschanged', updateVoices);
     return () => synth.removeEventListener('voiceschanged', updateVoices);
   }, []);
-  useEffect(() => {
-    let active = true;
-    import('@realtimex/piper-tts-web').then(async piper => {
-      try { const stored = await piper.stored(); if (active) setDownloadedVoices(stored); }
-      catch (error) { if (active) setVoiceDownloadStatus('Voice storage unavailable: ' + (error instanceof Error ? error.message : String(error))); }
-    }).catch(error => { if (active) setVoiceDownloadStatus('Your voice could not be prepared: ' + (error instanceof Error ? error.message : String(error))); });
-    return () => { active = false; };
-  }, []);
-  const piperVoiceOptions = [
-    { id: 'en_GB-cori-high', label: 'Cori · British female · HIGH QUALITY', size: 'about 114 MB' },
-    { id: 'en_US-lessac-high', label: 'Lessac · American female · HIGH QUALITY', size: 'about 114 MB' },
-    { id: 'en_US-ljspeech-high', label: 'LJ Speech · American female · HIGH QUALITY', size: 'about 114 MB' },
-    { id: 'en_US-ryan-high', label: 'Ryan · American male · HIGH QUALITY', size: 'about 114 MB' },
-    { id: 'en_GB-alba-medium', label: 'Alba · British female', size: 'about 63 MB' },
-    { id: 'en_GB-cori-medium', label: 'Cori · British female', size: 'about 63 MB' },
-    { id: 'en_GB-jenny_dioco-medium', label: 'Jenny Dioco · British female', size: 'about 63 MB' },
-    { id: 'en_GB-alan-medium', label: 'Alan · British male', size: 'about 63 MB' },
-    { id: 'en_GB-northern_english_male-medium', label: 'Northern English · male', size: 'about 63 MB' },
-    { id: 'en_US-amy-medium', label: 'Amy · American female', size: 'about 63 MB' },
-    { id: 'en_US-bryce-medium', label: 'Bryce · American male', size: 'about 63 MB' },
-    { id: 'en_US-hfc_female-medium', label: 'HFC Female · American female', size: 'about 63 MB' },
-    { id: 'en_US-hfc_male-medium', label: 'HFC Male · American male', size: 'about 63 MB' },
-    { id: 'en_US-joe-medium', label: 'Joe · American male', size: 'about 63 MB' },
-    { id: 'en_US-john-medium', label: 'John · American male', size: 'about 63 MB' },
-    { id: 'en_US-kristin-medium', label: 'Kristin · American female', size: 'about 63 MB' },
-    { id: 'en_US-kusal-medium', label: 'Kusal · American male', size: 'about 63 MB' },
-    { id: 'en_US-norman-medium', label: 'Norman · American male', size: 'about 63 MB' },
-    { id: 'en_US-sam-medium', label: 'Sam · American male', size: 'about 63 MB' },
-    { id: 'es_AR-daniela-high', label: 'Daniela · Argentine Spanish · HIGH QUALITY', size: 'about 114 MB' },
-    { id: 'es_ES-sharvard-medium', label: 'Sharvard · Spanish (Spain)', size: 'about 63 MB' },
-    { id: 'es_MX-ald-medium', label: 'Ald · Mexican Spanish', size: 'about 63 MB' },
-    { id: 'es_MX-claude-high', label: 'Claude · Mexican Spanish · HIGH QUALITY', size: 'about 114 MB' },
-    { id: 'de_DE-thorsten-high', label: 'Thorsten · German male · HIGH QUALITY', size: 'about 114 MB' },
-    { id: 'fr_FR-siwis-medium', label: 'Siwis · French', size: 'about 63 MB' },
-    { id: 'it_IT-paola-medium', label: 'Paola · Italian female', size: 'about 63 MB' },
-    { id: 'nl_NL-ronnie-medium', label: 'Ronnie · Dutch male', size: 'about 63 MB' },
-    { id: 'hi_IN-priyamvada-medium', label: 'Priyamvada · Hindi female', size: 'about 63 MB' },
-    { id: 'ar_JO-kareem-medium', label: 'Kareem · Arabic male', size: 'about 63 MB' },
-    { id: 'pt_BR-cadu-medium', label: 'Cadu · Brazilian Portuguese male', size: 'about 63 MB' },
-    { id: 'ru_RU-irina-medium', label: 'Irina · Russian female', size: 'about 63 MB' },
-    { id: 'sv_SE-lisa-medium', label: 'Lisa · Swedish female', size: 'about 63 MB' }
-  ];
-  async function getPiperSession(voiceId: string, onProgress?: (progress: any) => void) {
-    const piper = await import('@realtimex/piper-tts-web');
-    if (piper.TtsSession._instance && piper.TtsSession._instance.voiceId !== voiceId) {
-      piper.TtsSession._instance = null;
-    }
-    try {
-      const session = await piper.TtsSession.create({
-        voiceId,
-        progress: onProgress,
-        fallbackStrategy: 'cdn'
-      });
-      return { piper, session };
-    } catch (error) {
-      piper.TtsSession._instance = null;
-      throw error;
-    }
-  }
-  async function downloadSelectedVoice() {
-    if (selectedVoice === 'device' || selectedVoice.startsWith('device:')) return;
-    setVoiceDownloadBusy(true); setVoiceDownloadStatus('Preparing voice download…');
-    try {
-      const { piper, session } = await getPiperSession(selectedVoice, (progress: any) => {
-        const loaded = Number(progress?.loaded || 0), total = Number(progress?.total || 0);
-        setVoiceDownloadStatus(total > 0 ? 'Downloading ' + (piperVoiceOptions.find(item => item.id === selectedVoice)?.label || selectedVoice) + ' · ' + Math.round(loaded * 100 / total) + '%' : 'Downloading your voice…');
-      });
-      await session.predict('Hello! Your selected voice is ready.');
-      const stored = await piper.stored().catch(() => []);
-      setDownloadedVoices(stored.includes(selectedVoice) ? stored : [...stored, selectedVoice]);
-      setVoiceDownloadStatus(stored.includes(selectedVoice)
-        ? 'Voice downloaded and saved on this device.'
-        : 'Voice loaded for this session. Browser storage is unavailable, so it may need loading again next time.');
-      setSpeechStatus('Your selected voice is ready.');
-    } catch (error) {
-      setVoiceDownloadStatus('Voice download failed: ' + (error instanceof Error ? error.message : String(error)) + '. Check connection and phone storage, then retry.');
-    } finally { setVoiceDownloadBusy(false); }
-  }
   function previewDeviceVoice() { speakReply('Hello! This is a preview of your selected voice. You can change it at any time.', language, true); }
   async function speakReply(text: string, locale = language, preview = false) {
-    // Hands-free conversations must speak replies even when the separate voice toggle is off.
     if (!voice && !handsFreeRef.current && !preview) return;
-    const usePhoneVoice = selectedVoice === 'device' || selectedVoice.startsWith('device:') || !downloadedVoices.includes(selectedVoice);
-    if (!usePhoneVoice) {
-      const chunks: string[] = []; let remaining = text.trim();
-      while (remaining.length > 700) { let cut = remaining.lastIndexOf(' ', 700); if (cut < 300) cut = 700; chunks.push(remaining.slice(0, cut)); remaining = remaining.slice(cut).trim(); }
-      if (remaining) chunks.push(remaining);
-      try {
-        try { audioSourceRef.current?.stop(); } catch {}
-        audioSourceRef.current = null;
-        setSpeechStatus('Loading your selected voice…');
-        const { piper, session } = await getPiperSession(selectedVoice, (progress: any) => {
-          const loaded = Number(progress?.loaded || 0), total = Number(progress?.total || 0);
-          if (total > 0) setSpeechStatus('Downloading voice · ' + Math.round(loaded * 100 / total) + '%');
-        });
-        const stored = await piper.stored().catch(() => []);
-        setDownloadedVoices(stored.includes(selectedVoice) ? stored : [...stored, selectedVoice]);
-        for (let index = 0; index < chunks.length; index++) {
-          setSpeechStatus(chunks.length > 1 ? 'Creating spoken reply · part ' + (index + 1) + ' of ' + chunks.length : 'Creating spoken reply…');
-          const wav = await session.predict(chunks[index]);
-          const AudioContextClass = window.AudioContext || (window as any).webkitAudioContext;
-          if (!AudioContextClass) throw new Error('This browser does not support neural audio playback. Please use Chrome.');
-          const context = audioContextRef.current || new AudioContextClass();
-          audioContextRef.current = context;
-          if (context.state === 'suspended') await context.resume();
-          const decoded = await context.decodeAudioData(await wav.arrayBuffer());
-          const source = context.createBufferSource();
-          source.buffer = decoded;
-          source.connect(context.destination);
-          audioSourceRef.current = source;
-          setVoiceSpeaking(true);
-          setSpeechStatus('Speaking with your selected voice.');
-          await new Promise<void>((resolve, reject) => {
-            source.onended = () => resolve();
-            try { source.start(0); } catch (error) { reject(error); }
-          });
-          if (audioSourceRef.current === source) audioSourceRef.current = null;
-        }
-        audioSourceRef.current = null; setVoiceSpeaking(false); setSpeechStatus('Voice playback finished.');
-        if (handsFreeRef.current && !preview) window.setTimeout(() => mic(), 500);
-        return;
-      } catch (error) {
-        // Keep hands-free replies audible if Piper fails on a mobile browser.
-        try { audioSourceRef.current?.stop(); } catch {}
-        audioSourceRef.current = null; setVoiceSpeaking(false);
-        const detail = error instanceof Error ? error.message : String(error);
-        if ('speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined') {
-          const synth = window.speechSynthesis;
-          synth.cancel();
-          const fallback = new SpeechSynthesisUtterance(text);
-          fallback.lang = locale;
-          fallback.rate = 0.96;
-          fallback.pitch = 1.04;
-          const languagePrefix = locale.toLowerCase().split('-')[0];
-          const matchingVoice = availableVoices.find(item => item.lang.toLowerCase().startsWith(languagePrefix)) || availableVoices[0] || null;
-          if (matchingVoice) fallback.voice = matchingVoice;
-          fallback.onstart = () => { setVoiceSpeaking(true); setSpeechStatus('Your selected voice could not play. Using your phone voice instead.'); };
-          fallback.onend = () => { setVoiceSpeaking(false); if (handsFreeRef.current && !preview) window.setTimeout(() => mic(), 500); };
-          fallback.onerror = event => { setVoiceSpeaking(false); setSpeechStatus('Your selected voice could not play this reply. Please try again.'); if (handsFreeRef.current && !preview) window.setTimeout(() => mic(), 900); };
-          synth.speak(fallback);
-          setSpeechStatus('Your selected voice is unavailable; trying your phone voice.');
-        } else {
-          setSpeechStatus('Spoken audio is unavailable in this browser. ' + detail);
-          if (handsFreeRef.current && !preview) window.setTimeout(() => mic(), 1000);
-        }
-        return;
-      }
-    }
     if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
-      setVoiceSpeaking(false);
-      setSpeechStatus('Spoken replies are not supported by this browser. Try opening the app in Chrome and enabling Android text-to-speech.');
-      if (handsFreeRef.current && !preview) window.setTimeout(() => mic(), 900);
-      return;
+      setVoiceSpeaking(false); setSpeechStatus('Spoken replies are not supported by this browser. Try Chrome on Android and check its text-to-speech settings.');
+      if (handsFreeRef.current && !preview) window.setTimeout(() => mic(), 900); return;
     }
     const synth = window.speechSynthesis; synth.cancel();
     const utterance = new SpeechSynthesisUtterance(text); utterance.lang = locale; utterance.rate = 0.96; utterance.pitch = 1.04;
-    const languagePrefix = locale.toLowerCase().split('-')[0];
-    const requestedDeviceName = selectedVoice.startsWith('device:') ? selectedVoice.slice(7) : '';
-    const chosen = requestedDeviceName ? availableVoices.find(item => item.name === requestedDeviceName) : null;
-    const matchingVoice = chosen || availableVoices.find(item => item.lang.toLowerCase().startsWith(languagePrefix)) || availableVoices.find(item => item.lang.toLowerCase().startsWith('en')) || availableVoices[0] || null;
+    const prefix = locale.toLowerCase().split('-')[0];
+    const requestedName = selectedVoice.startsWith('device:') ? selectedVoice.slice(7) : '';
+    const chosen = requestedName ? availableVoices.find(item => item.name === requestedName && item.lang.toLowerCase().startsWith(prefix)) : null;
+    const matchingVoice = chosen || availableVoices.find(item => item.lang.toLowerCase().startsWith(prefix)) || availableVoices[0] || null;
     if (matchingVoice) utterance.voice = matchingVoice;
-    utterance.onstart = () => { setVoiceSpeaking(true); setSpeechStatus('Speaking with ' + (matchingVoice?.name || 'your phone voice') + '.'); };
-    utterance.onend = () => { setVoiceSpeaking(false); if (handsFreeRef.current && !preview) window.setTimeout(() => mic(), 500); };
-    utterance.onerror = event => { setVoiceSpeaking(false); setSpeechStatus('Phone voice playback error: ' + (event.error || 'Playback failed.')); if (handsFreeRef.current && !preview) window.setTimeout(() => mic(), 800); };
-    setSpeechStatus('Starting phone voice…'); synth.speak(utterance);
+    utterance.onstart = () => { setVoiceSpeaking(true); setSpeechStatus('Speaking with ' + (matchingVoice?.name || 'a voice supplied by your phone') + '.'); };
+    utterance.onend = () => { setVoiceSpeaking(false); setSpeechStatus('Spoken reply finished.'); if (handsFreeRef.current && !preview) window.setTimeout(() => mic(), 500); };
+    utterance.onerror = event => { setVoiceSpeaking(false); setSpeechStatus('Phone voice playback error: ' + (event.error || 'Playback failed.')); if (handsFreeRef.current && !preview) window.setTimeout(() => mic(), 900); };
+    setSpeechStatus('Preparing your phone voice…'); synth.speak(utterance);
   }
   const preferenceFiltered = useMemo(
     () => filterRecipesByIngredientPreferences(data, likedIngredients, dislikedIngredients),
@@ -2399,7 +2249,7 @@ And there's a whole Laughs section, because onions make people cry enough alread
           </section>
           <section><h2>01 · The cookbook</h2><p><b>Browse Recipes:</b> explore the recipe collection, search by dish or ingredient, filter by region, and personalise results with ingredients you like or want to avoid. Open any recipe to read the ingredients, detailed method and chef’s notes. Adjust serving sizes and use the AI to calculate quantities.</p><p><b>Ingredients:</b> enter what you already have, separated by commas. The ingredient finder looks for matching recipes; if you want more ideas beyond the current collection, ask the AI Helper.</p><p><b>Explore:</b> discover regional food traditions and open recipes from different cuisines. <b>Cookbook:</b> browse the collection in a print-friendly layout and use your Android browser’s print menu to save a PDF.</p></section>
           <section><h2>02 · Red’s AI Helper</h2><p>Open <b>AI Helper</b> to ask general questions, learn something, explore ideas, work through problems, get cooking help, calculate or scale ingredients, suggest substitutions, and request explanations. It is not limited to food.</p><p>For current information, clearly ask it to <b>search the live web</b>. When search succeeds, the app displays the sources and clickable links. For photos, choose or take a picture, write what you want to know, then tap <b>Analyse Photo</b>. The AI Creative Studio lets you describe an image, request a creation and save successful results to My Gallery. These features need an internet connection and may occasionally be unavailable.</p></section>
-          <section className="about-live-guide"><h2>03 · Live hands-free voice</h2><p>Open <b>Live Voice</b>, choose a speech engine and conversation language, then tap <b>Start Hands-Free Chat</b>. Allow microphone access when Android asks. Speak after the status says Listening. Red’s AI Helper’s reply is spoken aloud; when it finishes, the microphone opens again for your next turn. Tap <b>Stop Speaking</b> to cancel the current spoken reply, or <b>End Voice Session</b> to stop listening and speaking.</p><p><b>Spoken replies:</b> choose a voice and tap Download Voice Pack if you want a new voice. You can also use a voice already installed on your phone. The first download needs internet and enough free storage.</p><p><b>Important:</b> the app listens while you speak, then pauses to speak its reply before listening again. Keep the page open and the screen awake for the most reliable session. Chrome on Android is the best first browser to try.</p><button type="button" className="about-open-live" onClick={() => setPage('live')}>OPEN LIVE VOICE ↗</button></section>
+          <section className="about-live-guide"><h2>03 · Live hands-free voice</h2><p>Open <b>Live Voice</b>, choose a speech engine and conversation language, then tap <b>Start Hands-Free Chat</b>. Allow microphone access when Android asks. Speak after the status says Listening. Red’s AI Helper’s reply is spoken aloud; when it finishes, the microphone opens again for your next turn. Tap <b>Stop Speaking</b> to cancel the current spoken reply, or <b>End Voice Session</b> to stop listening and speaking.</p><p><b>Spoken replies:</b> choose a voice already supplied by your phone. This cookbook does not download large voice packs, so it avoids filling your storage.</p><p><b>Important:</b> the app listens while you speak, then pauses to speak its reply before listening again. Keep the page open and the screen awake for the most reliable session. Chrome on Android is the best first browser to try.</p><button type="button" className="about-open-live" onClick={() => setPage('live')}>OPEN LIVE VOICE ↗</button></section>
           <section><h2>04 · Your personal spaces</h2><p><b>My Recipe Box:</b> save your own recipes with ingredients, steps, notes and collections. Edit or delete your entries and download a JSON backup. Favourites from the main cookbook appear here too.</p><p><b>My Gallery:</b> find images you have successfully created, download them or remove them. <b>Chat History:</b> search, reopen, rename and delete conversations. <b>Saved Memory:</b> manually add useful details, switch memory use on or off, and remove individual saved items.</p></section>
           <section><h2>05 · Voice, access and device tips</h2><p>Turn spoken replies on or off. Choose a voice from the list and test it before using it. If the microphone does not start, check the site’s microphone permission, close other apps using the microphone, or try Chrome.</p><p>The app is a responsive Progressive Web App. In a supported Android browser, open the browser menu and choose <b>Install app</b> or <b>Add to Home screen</b>. Some pages and recipes may remain available offline, but AI and media tools need an internet connection.</p></section>
           <section><h2>06 · Privacy in plain English</h2><p>Your favourites, recipes, ingredient preferences, chats, saved memories and gallery images stay on this device. They won’t automatically appear on another phone. Keep a backup of anything important.</p><p>When you use AI, live search, photo analysis or image creation, the text, search, photo or prompt you submit is sent to the service needed to complete your request.</p><p>Do not submit passwords, payment details, confidential material or private photographs. AI can make mistakes; check important allergy and food-safety information carefully.</p></section>
@@ -2467,13 +2317,13 @@ And there's a whole Laughs section, because onions make people cry enough alread
             <div className="live-voice-actions"><button type="button" className="live-voice-start" onClick={() => toggleHandsFree(!handsFree)}>{handsFree ? 'END VOICE SESSION' : 'START HANDS-FREE CHAT'}</button><button type="button" className="live-voice-secondary" onClick={() => { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); try { audioSourceRef.current?.stop(); } catch {} audioSourceRef.current = null; setVoiceSpeaking(false); if (handsFreeRef.current && !listening) window.setTimeout(() => mic(), 250); }}>STOP SPEAKING</button></div>
             <small className="live-voice-hint">Keep this screen open. The first start may ask for microphone permission. You can stop the session at any time.</small>
           </div>
-          <section className="live-voice-settings"><div><small>MAKE IT SOUND RIGHT</small><h2>Your voice & language</h2><p>Choose from downloadable neural voices or voices already installed on your phone. Voice selections are stored on this device and generated locally; phone voices are supplied by Android and your browser.</p></div>
+          <section className="live-voice-settings"><div><small>MAKE IT SOUND RIGHT</small><h2>Your voice & language</h2><p>Choose from voices already installed on your phone. Spoken replies use Android and browser text-to-speech; this cookbook does not download large voice packs.</p></div>
             <div className="live-voice-fields">
               <label htmlFor="live-language">Conversation language<select id="live-language" value={language} onChange={e => setLanguage(e.target.value)}><option value="en-GB">English · United Kingdom</option><option value="en-US">English · United States</option><option value="es-ES">Spanish</option><option value="fr-FR">French</option><option value="de-DE">German</option><option value="it-IT">Italian</option><option value="pt-BR">Portuguese · Brazil</option><option value="nl-NL">Dutch</option><option value="pl-PL">Polish</option><option value="ar-SA">Arabic</option><option value="hi-IN">Hindi</option><option value="zh-CN">Chinese · Mandarin</option><option value="ja-JP">Japanese</option><option value="ko-KR">Korean</option><option value="ru-RU">Russian</option><option value="tr-TR">Turkish</option><option value="sv-SE">Swedish</option><option value="el-GR">Greek</option></select></label>
-              <label htmlFor="live-voice">Voice selection<select id="live-voice" value={selectedVoice} onChange={e => { setSelectedVoice(e.target.value); try { localStorage.setItem('little-red-cookbook-voice-v1',e.target.value); } catch {} }}><optgroup label="Downloadable voices">{piperVoiceOptions.map(item => <option key={item.id} value={item.id}>{item.label} · {item.size}</option>)}</optgroup><optgroup label="Voices installed on this phone">{availableVoices.map(item => <option key={'device:' + item.name + ':' + item.lang} value={'device:' + item.name}>{item.name} · {item.lang} · {item.localService ? 'on-device' : 'system voice'}</option>)}</optgroup><option value="device">Automatic phone voice</option></select></label>
-              <small className="voice-device-help">Download a voice or choose one already installed on your phone.</small>
-              <div className="live-voice-buttons"><button type="button" disabled={voiceDownloadBusy || (selectedVoice === 'device' || selectedVoice.startsWith('device:')) || downloadedVoices.includes(selectedVoice)} onClick={downloadSelectedVoice}>{voiceDownloadBusy ? 'DOWNLOADING…' : downloadedVoices.includes(selectedVoice) ? 'VOICE DOWNLOADED ✓' : 'DOWNLOAD VOICE PACK'}</button><button type="button" onClick={previewDeviceVoice}>TEST VOICE NOW</button><button type="button" onClick={() => setVoice(current => !current)}>{voice ? 'SPOKEN REPLIES ON' : 'SPOKEN REPLIES OFF'}</button></div>
-              <small role="status">{voiceDownloadStatus} {speechStatus}</small>
+              <label htmlFor="live-voice">Voice selection<select id="live-voice" value={selectedVoice} onChange={e => { setSelectedVoice(e.target.value); try { localStorage.setItem('little-red-cookbook-voice-v1',e.target.value); } catch {} }}><option value="device">Automatic phone voice</option>{availableVoices.map(item => <option key={'device:' + item.name + ':' + item.lang} value={'device:' + item.name}>{item.name} · {item.lang} · {item.localService ? 'on this device' : 'system voice'}</option>)}</select></label>
+              <small className="voice-device-help">Uses voices already supplied by Android and your browser. No voice packs are downloaded or stored by this cookbook. Available voices depend on your phone’s language and text-to-speech settings.</small>
+              <div className="live-voice-buttons"><button type="button" onClick={previewDeviceVoice}>TEST VOICE NOW</button><button type="button" onClick={() => setVoice(current => !current)}>{voice ? 'SPOKEN REPLIES ON' : 'SPOKEN REPLIES OFF'}</button></div>
+              <small role="status">{speechStatus}</small>
             </div>
           </section>
           <section className="live-voice-transcript"><div><small>YOUR CONVERSATION</small><h2>Chat transcript</h2></div><button type="button" onClick={() => setPage('assistant')}>OPEN FULL AI CHAT →</button><div className="live-voice-last">{chat.slice(-4).map((message:any,index:number)=><p key={index}><b>{message.role === 'user' ? 'YOU' : 'RED'}</b>{message.content}</p>)}</div></section>
