@@ -2071,7 +2071,7 @@ function App() {
               <div className="signature-byline"><span>MADE WITH CARE</span><b>LittleRedBigSmile</b></div>
             </div>
             <div className="signature-image signature-book-art">
-              <img src="https://gigglelootcoin.github.io/Little-Reds-Big-Cookbook-And-AI-Helper/images/lasagne.jpg?rev=20261204b" alt="Homemade lasagne photograph" fetchPriority="high" decoding="async" />
+              <img src={appImage('images/food/recipe-lasagne.jpg')} alt="Homemade lasagne photograph" fetchPriority="high" decoding="async" onError={showFoodFallback} />
               <div className="signature-image-shade"/>
               <div className="signature-image-caption">
                 <small>GOOD FOOD · GOOD MUSIC · GOOD POSSIBILITIES</small>
