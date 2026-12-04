@@ -21,15 +21,15 @@ test('every cookbook photo reference is bundled by the prebuild downloader', asy
 });
 
 
-test('header uses the cover-inspired wordmark while the full cover remains the app icon', async () => {
+test('header displays the dedicated cookbook logo and the install uses the lightweight app icon', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const css = await readFile(new URL('../src/index.css', import.meta.url), 'utf8');
   const manifest = await readFile(new URL('../public/manifest.json', import.meta.url), 'utf8');
   assert.match(app, /className="brand brand-wordmark" aria-label="Little Red’s Big Cookbook and AI Helper"/);
   assert.match(app, /<b>Little Red’s<\/b>[\s\S]*?<span>Big Cookbook<\/span>[\s\S]*?AND AI HELPER/);
-  assert.doesNotMatch(app, /brand-mark[^>]*aria-label="Original Little Red’s Big Cookbook cover artwork"/);
+  assert.match(app, /className="brand-mark" aria-label="Little Red’s Big Cookbook app icon"[\s\S]*?cookbook-app-icon\.jpg/);
   assert.match(css, /header \.brand-wordmark/);
-  assert.match(manifest, /cookbook-cover-original\.png/);
+  assert.match(manifest, /cookbook-app-icon\.jpg/);\n  assert.doesNotMatch(manifest, /cookbook-cover-original\.png/);
   assert.match(app, /install-modal-backdrop/);
   assert.match(app, /installModalOpen/);
   assert.match(app, /installPrompt\.prompt\(\)/);
