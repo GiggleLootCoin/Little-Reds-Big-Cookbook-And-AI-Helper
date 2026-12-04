@@ -593,7 +593,7 @@ const recipeData = [
     region: 'British',
     time: 110,
     servings: 4,
-    image: appImage('images/food/recipe-roast-chicken.jpg'),
+    image: 'https://images.pexels.com/photos/31233881/pexels-photo-31233881.jpeg?auto=compress&cs=tinysrgb&w=2400&h=1350&fit=crop',
     intro: 'Golden roast chicken with crisp-edged seasonal vegetables.',
     chefTip: "Dry the skin thoroughly before roasting and use a thermometer at the thickest part of the thigh. Resting is essential before carving.",
     ingredients: [
@@ -622,7 +622,7 @@ const recipeData = [
     region: 'Comfort Food',
     time: 35,
     servings: 4,
-    image: appImage('images/food/recipe-tomato-soup.jpg'),
+    image: 'https://images.pexels.com/photos/27098511/pexels-photo-27098511.jpeg?auto=compress&cs=tinysrgb&w=2400&h=1350&fit=crop',
     intro: 'A velvety tomato soup with a crisp, cheesy toasted sandwich.',
     chefTip: "Cook the onion gently without browning it. For the smoothest soup, blend carefully in batches and keep the lid vented for hot steam.",
     ingredients: [
@@ -652,7 +652,7 @@ const recipeData = [
     region: 'Italy',
     time: 95,
     servings: 6,
-    image: appImage('images/food/recipe-lasagne.jpg'),
+    image: 'https://images.pexels.com/photos/5949897/pexels-photo-5949897.jpeg?auto=compress&cs=tinysrgb&w=2400&h=1350&fit=crop',
     intro: 'Layers of slow-simmered beef ragù, creamy white sauce and pasta.',
     chefTip: "The ragù should be thick, not watery. Rest the baked lasagne for 10–15 minutes so the layers settle and each slice holds its shape.",
     ingredients: [
@@ -685,7 +685,7 @@ const recipeData = [
     region: 'Italy',
     time: 25,
     servings: 4,
-    image: appImage('images/food/recipe-prawn-pasta.jpg'),
+    image: 'https://images.pexels.com/photos/33323283/pexels-photo-33323283.jpeg?auto=compress&cs=tinysrgb&w=2400&h=1350&fit=crop',
     intro: 'Juicy prawns tossed with spaghetti, garlic, lemon and parsley.',
     chefTip: "Prawns cook quickly and turn rubbery if left too long. Have the pasta ready and finish everything together with lemon and pasta water.",
     ingredients: [
