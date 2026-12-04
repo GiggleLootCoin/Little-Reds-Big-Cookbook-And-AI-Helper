@@ -68,6 +68,24 @@ jobs:
           }
           console.log('Guest cookbook AI returned a real answer:', data.answer.slice(0, 180));
           NODE
+      - name: Report live Gemini and free-fallback configuration
+        run: |
+          node --input-type=module <<'NODE'
+          const response = await fetch('https://pikjqncyiunmheyfgmll.supabase.co/functions/v1/cookbook-ai?health=1&probe=1', { signal: AbortSignal.timeout(50000) });
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok || data?.ok !== true) {
+            console.error('Cookbook AI health probe failed:', response.status, data);
+            process.exit(1);
+          }
+          console.log('Gemini configured in Edge Function:', Boolean(data.aiConfigured));
+          console.log('Gemini reachable:', Boolean(data.geminiReachable));
+          console.log('Free AI fallback reachable:', Boolean(data.fallbackReachable));
+          if (!data.aiConfigured) console.warn('Gemini secret is not visible to the active Edge Function runtime:', data.geminiError || 'GEMINI_API_KEY unavailable');
+          if (!data.fallbackReachable) {
+            console.error('No live free AI fallback is reachable:', data.fallbackError || 'No fallback response');
+            process.exit(1);
+          }
+          NODE
       - name: Verify guest photo analysis reaches validation
         run: |
           node --input-type=module <<'NODE'
