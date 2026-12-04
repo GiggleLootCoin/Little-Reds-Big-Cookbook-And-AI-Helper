@@ -13,6 +13,8 @@ test('the cookbook uses free Piper neural voices rather than Android phone voice
   assert.ok(app.includes('Free Piper neural voices run in the browser'));
   assert.ok(app.includes("item.key !== 'en_GB-alan-medium'"));
   assert.ok(app.includes("!item.key.toLowerCase().includes('kathleen')"));
+  assert.ok(app.includes("saved.startsWith('device:')"));
+  assert.ok(app.includes("compatibleVoices.find((item: any) => item.key === 'en_GB-jenny_dioco-medium')"));
   assert.ok(worker.includes('engine.voices()'));
   assert.ok(worker.includes('engine.download('));
   assert.ok(worker.includes('engine.predict('));
