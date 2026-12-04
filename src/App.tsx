@@ -1826,7 +1826,7 @@ function App() {
             </button>
           ))}
         </nav>
-        <button type="button" className="account-link" style={{background:'#9f3040',color:'#fff',border:'1px solid #d05c67',borderRadius:8,padding:'9px 12px',fontWeight:800}} onClick={() => setPage('account')}>{authUser ? 'MY ACCOUNT' : 'SIGN IN'}</button>
+        <button type="button" className="account-link" onClick={() => setPage('account')}>{authUser ? 'MY ACCOUNT' : 'SIGN IN'}</button>
       </header>
       {musicReady && <div className={'global-music-player' + (musicOpen ? ' is-open' : ' is-minimized')} style={musicPosition ? { left: musicPosition.x, top: musicPosition.y, right: 'auto', bottom: 'auto' } : undefined} aria-label="Movable and resizable YouTube music player">
         <div className="global-music-heading" onPointerDown={e => { if ((e.target as HTMLElement).closest('button')) return; const rect = e.currentTarget.parentElement!.getBoundingClientRect(); musicDrag.current = { pointerId: e.pointerId, startX: e.clientX, startY: e.clientY, originX: rect.left, originY: rect.top }; e.currentTarget.setPointerCapture(e.pointerId); }} onPointerMove={e => { const drag = musicDrag.current; if (!drag || drag.pointerId !== e.pointerId) return; const x = Math.max(0, Math.min(window.innerWidth - 120, drag.originX + e.clientX - drag.startX)); const y = Math.max(0, Math.min(window.innerHeight - 90, drag.originY + e.clientY - drag.startY)); setMusicPosition({ x, y }); }} onPointerUp={e => { if (musicDrag.current?.pointerId === e.pointerId) musicDrag.current = null; }} onPointerCancel={() => { musicDrag.current = null; }}><span>⠿ &nbsp;♫ {activeMusicPlaylist.title} · DRAG TO MOVE</span><button type="button" onPointerDown={e => e.stopPropagation()} onClick={() => setMusicOpen(false)} aria-label="Minimise music player">MINIMISE −</button></div>
@@ -1972,10 +1972,13 @@ function App() {
               <div className="signature-byline"><span>MADE WITH CARE</span><b>LittleRedBigSmile</b></div>
             </div>
             <div className="signature-image signature-book-art">
-              <img src={appImage('images/cookbook-cover-original.png')} alt="The original Little Red’s Big Cookbook cover by LittleRedBigSmile" fetchPriority="high" decoding="async"/>
-              
-              
-              
+              <img src={appImage('images/food/photo-1547592180-85f173990554.webp')} alt="A beautiful spread of colourful, freshly prepared food" fetchPriority="high" decoding="async"/>
+              <div className="signature-image-shade"/>
+              <div className="signature-image-caption">
+                <small>GOOD FOOD · GOOD MUSIC · GOOD POSSIBILITIES</small>
+                <b>There’s always something lovely to make.</b>
+                <span>Start with what you have. Let your appetite lead the way.</span>
+              </div>
             </div>
             <div className="signature-bottomline"><span>REAL FOOD · REAL KITCHENS · ENDLESS POSSIBILITIES</span><span>SCROLL TO EXPLORE ↓</span></div>
           </section>
