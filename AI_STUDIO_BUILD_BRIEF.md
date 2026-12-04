@@ -27,7 +27,7 @@ This is a **free pilot** for the creator, channel members, and a small circle of
 3. A varied, international recipe collection with matching food photography, metric quantities, adjustable servings, prep/cook times, chef notes and clear numbered methods.
 4. Red’s AI Helper, a general-purpose assistant for cooking, calculations, everyday questions, learning, creativity and problem-solving.
 5. Language selection that informs AI replies and available spoken output.
-6. Expanded downloadable Piper voice packs across supported languages, dynamic discovery and selection of compatible Android/browser-installed speech voices, browser speech input and hands-free turn-taking where supported. Be honest about browser/device limitations; do not compare the feature to another AI brand.
+6. Expanded downloadable Piper voice packs across supported languages, dynamic discovery and selection of compatible Piper neural voice models, browser speech input and hands-free turn-taking where supported. Be honest about browser/device limitations; do not compare the feature to another AI brand.
 7. Live web research with actual retrieved results and clickable source URLs.
 8. Photo understanding and AI image creation through available community services; report failures and provider limits honestly.
 9. Local favourites, personal Recipe Box, saved chat history, gallery and backups. Clearly explain that local data does not automatically sync across devices.
