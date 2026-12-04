@@ -224,6 +224,11 @@ async function ingredientWorker() {
 }
 await Promise.all(Array.from({ length: 2 }, () => ingredientWorker()));
 try {
+  await downloadHeroFoodPhotos();
+} catch (error) {
+  failures.push('High-resolution homepage food photographs: ' + (error instanceof Error ? error.message : String(error)));
+}
+try {
   await downloadCuratedFoodPhotos();
 } catch (error) {
   failures.push('Wikimedia Commons recipe photographs: ' + (error instanceof Error ? error.message : String(error)));
