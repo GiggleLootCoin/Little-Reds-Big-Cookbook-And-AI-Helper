@@ -2024,10 +2024,10 @@ function App() {
             <div className="opening-slide-frame">
               {[
                 { image: appImage('images/cookbook-cover-original.png'), title: 'Little Red’s Big Cookbook', eyebrow: 'THE ORIGINAL EDITION', copy: 'A beautiful collection of food, ideas and inspiration by LittleRedBigSmile.', recipe: null, cover: true },
-                { image: appImage('images/lasagne.webp'), title: 'Homemade Lasagne', eyebrow: 'COMFORT FOOD · ITALIAN-INSPIRED', copy: 'Layers of pasta, rich tomato sauce and a golden baked top.', recipe: null, cover: false },
-                { image: appImage('images/prawn-pasta.webp'), title: 'Prawn Pasta', eyebrow: 'FRESHLY PREPARED · SEAFOOD', copy: 'A colourful pasta dish with prawns, ready for a lovely meal.', recipe: null, cover: false },
-                { image: appImage('images/roast-chicken.webp'), title: 'Roast Chicken', eyebrow: 'A FAMILY FAVOURITE', copy: 'Golden roast chicken, photographed as a real finished dish.', recipe: null, cover: false },
-                { image: appImage('images/tomato-soup.webp'), title: 'Homemade Tomato Soup', eyebrow: 'SIMPLE · COMFORTING · BUDGET-FRIENDLY', copy: 'A warming bowl made for dipping, sharing and enjoying.', recipe: null, cover: false }
+                { image: appImage('images/lasagne.jpg'), title: 'Homemade Lasagne', eyebrow: 'COMFORT FOOD · ITALIAN-INSPIRED', copy: 'Layers of pasta, rich tomato sauce and a golden baked top.', recipe: null, cover: false },
+                { image: appImage('images/prawn-pasta.jpg'), title: 'Prawn Pasta', eyebrow: 'FRESHLY PREPARED · SEAFOOD', copy: 'A colourful pasta dish with prawns, ready for a lovely meal.', recipe: null, cover: false },
+                { image: appImage('images/roast-chicken.jpg'), title: 'Roast Chicken', eyebrow: 'A FAMILY FAVOURITE', copy: 'Golden roast chicken, photographed as a real finished dish.', recipe: null, cover: false },
+                { image: appImage('images/tomato-soup.jpg'), title: 'Homemade Tomato Soup', eyebrow: 'SIMPLE · COMFORTING · BUDGET-FRIENDLY', copy: 'A warming bowl made for dipping, sharing and enjoying.', recipe: null, cover: false }
               ].map((slide, index) => (
                 <div key={index} className={'opening-slide ' + (heroSlide === index ? 'is-active' : '')} aria-hidden={heroSlide !== index}>
                   <img src={slide.image} onError={showFoodFallback} alt={slide.cover ? 'Original Little Red’s Big Cookbook cover by LittleRedBigSmile' : ('creator' in slide && slide.creator) ? slide.title + ', photograph of cookbook creator LittleRedBigSmile' : slide.title} className={slide.cover ? 'slide-cover-image' : ''} fetchPriority={index === 0 ? 'high' : 'auto'} decoding="async"/>
@@ -2048,7 +2048,7 @@ function App() {
           </section>
           <section className="signature-cover">
             <div className="signature-copy">
-              <div className="signature-food-atmosphere" aria-hidden="true"><img src={appImage('images/lasagne.webp')} alt="" fetchPriority="high" decoding="async"/></div>
+              <div className="signature-food-atmosphere" aria-hidden="true"><img src={appImage('images/lasagne.jpg')} alt="" fetchPriority="high" decoding="async"/></div>
               <div className="cookbook-welcome">
                 <p className="cookbook-welcome-slogan">Hey Good Lookin! Let’s Get To Cooking!</p>
                 <p className="cookbook-welcome-back">Welcome back, <strong>{welcomeName}</strong>! {welcomeBackLine}</p>
@@ -2069,7 +2069,7 @@ function App() {
               <div className="signature-byline"><span>MADE WITH CARE</span><b>LittleRedBigSmile</b></div>
             </div>
             <div className="signature-image signature-book-art">
-              <img src="https://gigglelootcoin.github.io/Little-Reds-Big-Cookbook-And-AI-Helper/images/lasagne.webp?rev=20261204b" alt="Homemade lasagne photograph" fetchPriority="high" decoding="async" />
+              <img src="https://gigglelootcoin.github.io/Little-Reds-Big-Cookbook-And-AI-Helper/images/lasagne.jpg?rev=20261204b" alt="Homemade lasagne photograph" fetchPriority="high" decoding="async" />
               <div className="signature-image-shade"/>
               <div className="signature-image-caption">
                 <small>GOOD FOOD · GOOD MUSIC · GOOD POSSIBILITIES</small>
