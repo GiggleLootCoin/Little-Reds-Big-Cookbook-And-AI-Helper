@@ -751,7 +751,11 @@ body{
   background-image:repeating-linear-gradient(115deg,transparent 0 5px,rgba(255,255,255,.025) 6px,transparent 7px 13px);
   mask-image:linear-gradient(90deg,#000,transparent 85%);
 }
-.signature-copy{background:transparent}
+.signature-copy{background:transparent;position:relative;isolation:isolate;overflow:hidden}
+.signature-food-atmosphere{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.signature-food-atmosphere:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,10,12,.91),rgba(25,13,16,.78) 64%,rgba(25,13,16,.55)),linear-gradient(0deg,rgba(15,9,11,.55),transparent 70%)}
+.signature-food-atmosphere img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 48%;opacity:.55;filter:saturate(1.2) contrast(1.06);transform:scale(1.04);animation:foodAtmosphereDrift 32s ease-in-out infinite alternate}
+@keyframes foodAtmosphereDrift{from{transform:scale(1.04) translate3d(-.5%,0,0)}to{transform:scale(1.16) translate3d(.7%,-.4%,0)}}
 .signature-overline{border-bottom-color:rgba(198,163,106,.45)}
 .signature-overline b,.signature-kicker,.signature-byline span{color:#d0b17b}
 .signature-copy h1 em{color:#d9b77b}
