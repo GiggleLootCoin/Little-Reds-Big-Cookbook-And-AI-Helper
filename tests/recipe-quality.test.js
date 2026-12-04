@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { scaledIngredient, findIngredientMatches } from '../src/recipe-utils.js';
 
 test('scales whole-number ingredient quantities', () => {
@@ -53,6 +53,8 @@ test('every cookbook recipe has unique data, a method and its own declared photo
     assert.ok(imageManifest.includes(image[1].replace(/\.webp$/, '')), recipe[2] + ' image must be listed in the photo asset manifest');
   }
   assert.equal(new Set(imageNames).size, imageNames.length, 'every recipe must have its own photograph');
+  const verifiedDishPhotos = { 'roast-chicken': 'roast-chicken.webp', 'tomato-soup': 'tomato-soup.webp', lasagne: 'lasagne.webp', 'prawn-pasta': 'prawn-pasta.webp' };
+  for (const recipe of recipes) if (verifiedDishPhotos[recipe[1]]) assert.ok(recipe[3].includes("images/" + verifiedDishPhotos[recipe[1]]), recipe[1] + ' must use its matching named food photograph');
 });
 
 
