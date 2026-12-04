@@ -67,3 +67,11 @@ npm run build
 ```
 
 The GitHub Actions workflows run the automated tests, TypeScript check, production build, live search check, Supabase health check and GitHub Pages deployment.
+
+## Language access and on-device voice
+
+The page translation control uses Google's website translation service and offers commonly selected languages. The Listen in This Language control reads the translated page text using a matching text-to-speech voice already available in the visitor's browser or Android device. Translation requires an internet connection; spoken playback requires a matching device voice. Embedded third-party media, including YouTube audio, is not automatically dubbed.
+
+AI and Live Voice use the selected conversation language. Voice playback uses browser/Android speech synthesis only; the cookbook does not download large voice models.
+
+The Save & Help page includes separate, confirmation-protected controls for clearing chat history, cookbook favourites, personal recipes, saved memories, the image gallery, ingredient preferences and the saved voice choice. Each control affects only its own local category.
