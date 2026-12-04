@@ -5,11 +5,13 @@ import { readFile } from 'node:fs/promises';
 test('every cookbook photo reference is bundled by the prebuild downloader', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const downloader = await readFile(new URL('../scripts/fetch-food-images.mjs', import.meta.url), 'utf8');
-  const bundled = new Set([...downloader.matchAll(/"(photo-[a-zA-Z0-9-]+)"/g)].map(match => match[1] + '.webp'));
-  const photos = [...new Set([...app.matchAll(/images\/food\/(photo-[a-zA-Z0-9-]+\.webp)/g)].map(match => match[1]))];
+  const ingredientPhotos = new Set([...downloader.matchAll(/"(photo-[a-zA-Z0-9-]+)"/g)].map(match => match[1] + '.webp'));
+  const curatedPhotos = new Set([...downloader.matchAll(/file: '([^']+)'/g)].map(match => match[1]));
+  const photos = [...new Set([...app.matchAll(/images\/food\/([^'"\s]+\.(?:webp|jpg))/g)].map(match => match[1]))];
   assert.ok(photos.length > 0, 'expected cookbook photo references');
   for (const photo of photos) {
-    assert.ok(bundled.has(photo), 'photo is not downloaded during prebuild: ' + photo);
+    if (photo.startsWith('photo-')) assert.ok(ingredientPhotos.has(photo), 'ingredient photo is not downloaded during prebuild: ' + photo);
+    else assert.ok(curatedPhotos.has(photo), 'dish photograph is not downloaded and credited during prebuild: ' + photo);
   }
 });
 
