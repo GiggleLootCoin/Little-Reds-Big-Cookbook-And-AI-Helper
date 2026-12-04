@@ -29,7 +29,8 @@ const curatedFoodPhotos = [
   { recipe: 'Slow-Simmered Beef and Vegetable Stew', file: 'recipe-beef-stew.jpg', title: 'Beef stew at the office.jpg' },
   { recipe: 'Homemade Chicken and Vegetable Soup', file: 'recipe-chicken-soup.jpg', title: 'Chicken vegetable soup.jpg' },
   { recipe: 'Golden Homemade Banana Bread', file: 'recipe-banana-bread.jpg', title: 'Banana bread cut into slices.jpg' },
-  { recipe: 'Caramelised Garlic and Herb Roast Vegetables', file: 'recipe-roasted-vegetables.jpg', title: 'Liat Portal for Foodie Disorder - Roasted Antipasti Vegetables.jpg' }
+  { recipe: 'Caramelised Garlic and Herb Roast Vegetables', file: 'recipe-roasted-vegetables.jpg', title: 'Liat Portal for Foodie Disorder - Roasted Antipasti Vegetables.jpg' },
+  { recipe: 'Mexico regional showcase', file: 'region-mexico.jpg', title: 'Molinasmexcityplatter.jpg' }
 ];
 
 const outputDirectory = join(process.cwd(), 'public', 'images', 'food');
