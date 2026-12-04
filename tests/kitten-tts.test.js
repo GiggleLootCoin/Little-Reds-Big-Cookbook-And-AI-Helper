@@ -7,23 +7,21 @@ const worker = await readFile(new URL('../src/piper-voice-worker.ts', import.met
 const packageJson = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
 
 test('the cookbook uses free Piper neural voices rather than Android phone voices', () => {
-  assert.match(packageJson.dependencies['@mintplex-labs/piper-tts-web'], /^\\^1\\./);
-  assert.match(app, /piper-voice-worker/);
-  assert.match(app, /INSTALL SELECTED NEURAL VOICE|INSTALL SELECTED VOICE/);
-  assert.match(app, /Free Piper neural voices run in the browser/);
-  assert.match(worker, /engine\\.voices\\(\\)/);
-  assert.match(worker, /engine\\.download\\(/);
-  assert.match(worker, /engine\\.predict\\(/);
-  assert.match(worker, /engine\\.stored\\(\\)/);
+  assert.ok(packageJson.dependencies['@mintplex-labs/piper-tts-web']?.startsWith('^1.'));
+  assert.ok(app.includes('piper-voice-worker'));
+  assert.ok(app.includes('INSTALL SELECTED NEURAL VOICE'));
+  assert.ok(app.includes('Free Piper neural voices run in the browser'));
+  assert.ok(worker.includes('engine.voices()'));
+  assert.ok(worker.includes('engine.download('));
+  assert.ok(worker.includes('engine.predict('));
+  assert.ok(worker.includes('engine.stored()'));
   assert.doesNotMatch(app, /speechSynthesis|SpeechSynthesisUtterance|Automatic phone voice|availableVoices/);
 });
 
 test('page translation uses the selected neural voice rather than requiring a phone voice', () => {
   assert.ok(app.includes('googleTranslateElementInit'));
   assert.ok(app.includes("pageLanguage:'en'"));
-  for (const language of ['es','fr','de','it','pt','ar','hi','zh-CN','ja','ko','ru','nl','pl','tr']) {
-    assert.ok(app.includes(language), 'Missing translation language: ' + language);
-  }
+  for (const language of ['es','fr','de','it','pt','ar','hi','zh-CN','ja','ko','ru','nl','pl','tr']) assert.ok(app.includes(language), 'Missing translation language: ' + language);
   assert.ok(app.includes('LISTEN IN THIS LANGUAGE'));
   assert.ok(app.includes('readTranslatedPage'));
   assert.ok(app.includes('speakReply(textToRead, locale, true)'));
@@ -32,7 +30,7 @@ test('page translation uses the selected neural voice rather than requiring a ph
 });
 
 test('hands-free mode plays neural audio and resumes listening only after playback ends', () => {
-  assert.ok(app.includes('worker.postMessage({ type: \'speak\', text: String(text).slice(0, 12000), voiceId: chosen.key })'));
+  assert.ok(app.includes("worker.postMessage({ type: 'speak', text: String(text).slice(0, 12000), voiceId: chosen.key })"));
   assert.ok(app.includes('audio.onended = () => {'));
   assert.ok(app.includes('if (handsFreeRef.current) window.setTimeout(() => mic(), 500)'));
   assert.ok(app.includes('audio.play().catch'));
