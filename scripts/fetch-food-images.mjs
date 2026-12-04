@@ -1,4 +1,4 @@
-import { mkdir, writeFile, stat } from 'node:fs/promises';
+import { mkdir, writeFile, stat, copyFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 // One verified ingredient photograph is retained for ingredient discovery.
@@ -97,48 +97,6 @@ function escapeHtml(value) {
   return String(value || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
-async function downloadHeroFoodPhotos() {
-  let cursor = 0;
-  const failures = [];
-  async function worker() {
-    while (cursor < heroFoodPhotos.length) {
-      const photo = heroFoodPhotos[cursor++];
-      try {
-        const download = await fetch('https://unsplash.com/photos/' + photo.photoId + '/download?force=true', {
-          headers: { 'User-Agent': userAgent },
-          redirect: 'follow',
-          signal: AbortSignal.timeout(45000)
-        });
-        if (!download.ok || !download.url.includes('images.unsplash.com/')) {
-          throw new Error('Unsplash did not provide a direct image download (' + download.status + ')');
-        }
-        const imageUrl = new URL(download.url);
-        imageUrl.searchParams.set('auto', 'format');
-        imageUrl.searchParams.set('fit', 'max');
-        imageUrl.searchParams.set('w', '2400');
-        imageUrl.searchParams.set('q', '92');
-        imageUrl.searchParams.set('fm', 'jpg');
-        const response = await fetch(imageUrl, {
-          headers: { 'User-Agent': userAgent },
-          signal: AbortSignal.timeout(45000)
-        });
-        const type = (response.headers.get('content-type') || '').toLowerCase();
-        if (!response.ok || !type.startsWith('image/')) {
-          throw new Error('High-resolution image request failed: HTTP ' + response.status + '; ' + type);
-        }
-        const bytes = Buffer.from(await response.arrayBuffer());
-        if (bytes.length < 100000) throw new Error('Photo is too small (' + bytes.length + ' bytes); refusing to publish a thumbnail');
-        await writeFile(join(process.cwd(), 'public', 'images', photo.file), bytes);
-        completed += 1;
-        console.log('Bundled high-resolution ' + photo.label + ' photograph (' + Math.round(bytes.length / 1024) + ' KB)');
-      } catch (error) {
-        failures.push(photo.label + ': ' + (error instanceof Error ? error.message : String(error)));
-      }
-    }
-  }
-  await Promise.all(Array.from({ length: 2 }, () => worker()));
-  if (failures.length) throw new Error('High-resolution homepage food photographs missing: ' + failures.join('; '));
-}
 
 async function downloadCuratedFoodPhotos() {
   const api = new URL('https://commons.wikimedia.org/w/api.php');
@@ -169,13 +127,23 @@ async function downloadCuratedFoodPhotos() {
         const page = pageByTitle.get(normaliseTitle(photo.title));
         const info = page && page.imageinfo && page.imageinfo[0];
         if (!info || page.missing) throw new Error('Commons file title could not be resolved');
-        const imageResponse = await fetch(info.thumburl || info.url, {
-          headers: { 'User-Agent': userAgent },
-          signal: AbortSignal.timeout(35000)
-        });
-        const contentType = (imageResponse.headers.get('content-type') || '').toLowerCase();
-        if (!imageResponse.ok || !contentType.startsWith('image/jpeg')) {
-          throw new Error('Image download failed: HTTP ' + imageResponse.status + '; ' + (contentType || 'no content type'));
+        let imageResponse;
+        let lastImageError;
+        for (let attempt = 1; attempt <= 5; attempt += 1) {
+          try {
+            imageResponse = await fetch(info.thumburl || info.url, {
+              headers: { 'User-Agent': userAgent, Accept: 'image/avif,image/webp,image/apng,image/*,*/*;q=0.8' },
+              signal: AbortSignal.timeout(50000)
+            });
+            const type = (imageResponse.headers.get('content-type') || '').toLowerCase();
+            if (imageResponse.ok && type.startsWith('image/')) break;
+            lastImageError = new Error('HTTP ' + imageResponse.status + '; ' + (type || 'no content type'));
+          } catch (error) { lastImageError = error; }
+          if (attempt < 5) await new Promise(resolve => setTimeout(resolve, attempt * 1800));
+        }
+        const contentType = (imageResponse && imageResponse.headers.get('content-type') || '').toLowerCase();
+        if (!imageResponse || !imageResponse.ok || !contentType.startsWith('image/')) {
+          throw new Error('Image download failed after retries: ' + (lastImageError instanceof Error ? lastImageError.message : 'unknown error'));
         }
         const bytes = Buffer.from(await imageResponse.arrayBuffer());
         if (bytes.length < 45000) throw new Error('Image response too small for a high-resolution food photograph (' + bytes.length + ' bytes)');
@@ -224,14 +192,25 @@ async function ingredientWorker() {
 }
 await Promise.all(Array.from({ length: 2 }, () => ingredientWorker()));
 try {
-  await downloadHeroFoodPhotos();
-} catch (error) {
-  failures.push('High-resolution homepage food photographs: ' + (error instanceof Error ? error.message : String(error)));
-}
-try {
   await downloadCuratedFoodPhotos();
+  // Reuse the exact, high-resolution recipe photographs for the homepage feature slides.
+  // These are local bundled files, so the homepage never depends on blocked third-party hotlinks.
+  const homepageMatches = [
+    ['recipe-lasagne.jpg', 'lasagne.jpg'],
+    ['recipe-prawn-pasta.jpg', 'prawn-pasta.jpg'],
+    ['recipe-roast-chicken.jpg', 'roast-chicken.jpg'],
+    ['recipe-tomato-soup.jpg', 'tomato-soup.jpg']
+  ];
+  for (const [source, destination] of homepageMatches) {
+    const sourcePath = join(outputDirectory, source);
+    const targetPath = join(process.cwd(), 'public', 'images', destination);
+    const sourceStats = await stat(sourcePath);
+    if (sourceStats.size < 100000) throw new Error(source + ' is not a high-resolution photograph (' + sourceStats.size + ' bytes)');
+    await copyFile(sourcePath, targetPath);
+    console.log('Homepage photo ready: ' + destination + ' (' + Math.round(sourceStats.size / 1024) + ' KB)');
+  }
 } catch (error) {
-  failures.push('Wikimedia Commons recipe photographs: ' + (error instanceof Error ? error.message : String(error)));
+  failures.push('High-resolution food photographs: ' + (error instanceof Error ? error.message : String(error)));
 }
 console.log('Bundled ' + completed + '/' + (photoIds.length + curatedFoodPhotos.length) + ' cookbook photographs.');
 if (failures.length) {
