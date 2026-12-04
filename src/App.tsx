@@ -47,8 +47,7 @@ const recipeData = [
     region: 'British',
     time: 60,
     servings: 4,
-    image:
-      '',
+    image: appImage('images/food/recipe-pie.jpg'),
     intro: 'Rich beef and vegetable filling under buttery golden mash.',
     chefTip: "For a crisp top, let the filling stop bubbling before you spread on the mash. Rough the surface with a fork so the ridges turn golden.",
     ingredients: [
@@ -79,7 +78,7 @@ const recipeData = [
     region: 'British',
     time: 60,
     servings: 4,
-    image: '',
+    image: appImage('images/food/recipe-fish-and-chips.jpg'),
     intro: 'Crisp battered white fish with chunky chips and lemon.',
     chefTip: "Keep the batter very cold and the fish dry. Fry in small batches so the oil temperature stays steady and the coating stays crisp.",
     ingredients: [
@@ -108,8 +107,7 @@ const recipeData = [
     region: 'British',
     time: 35,
     servings: 4,
-    image:
-      '',
+    image: appImage('images/food/recipe-bangers-and-mash.jpg'),
     intro: 'Sausages, buttery mash and rich onion gravy.',
     chefTip: "Give the onions time to soften and turn golden before adding flour. That slow cooking is where the gravy gets its sweetness.",
     ingredients: [
@@ -138,7 +136,7 @@ const recipeData = [
     region: 'Irish',
     time: 110,
     servings: 4,
-    image: '',
+    image: appImage('images/food/recipe-irish-stew.jpg'),
     intro: 'A comforting one-pot stew with tender lamb, potatoes, carrots and herbs.',
     chefTip: 'Keep the stew at a gentle simmer rather than a hard boil. The lamb becomes tender and the broth stays clear.',
     ingredients: [
@@ -168,8 +166,7 @@ const recipeData = [
     region: 'Italy',
     time: 25,
     servings: 4,
-    image:
-      '',
+    image: appImage('images/food/recipe-carbonara.jpg'),
     intro: 'Silky pasta with egg, cheese, pepper and crisp pancetta.',
     chefTip: "Take the pan off the heat before adding the egg mixture. A little hot pasta water at a time makes the sauce silky rather than scrambled.",
     ingredients: [
@@ -194,8 +191,7 @@ const recipeData = [
     region: 'India',
     time: 35,
     servings: 4,
-    image:
-      '',
+    image: appImage('images/food/recipe-red-lentil-dal.jpg'),
     intro: 'Comforting red lentils simmered with warming spices.',
     chefTip: "Red lentils thicken as they stand. Keep a little hot water nearby and loosen the dal just before serving if it has become too thick.",
     ingredients: [
@@ -227,8 +223,7 @@ const recipeData = [
     region: 'India',
     time: 30,
     servings: 4,
-    image:
-      '',
+    image: appImage('images/food/recipe-chickpea-curry.jpg'),
     intro: 'Chickpeas in a gently spiced coconut tomato sauce.',
     chefTip: "Keep the curry at a gentle simmer once the coconut milk is added. Finish by tasting for salt and a little acidity rather than adding more curry paste blindly.",
     ingredients: [
@@ -258,8 +253,7 @@ const recipeData = [
     region: 'China',
     time: 15,
     servings: 2,
-    image:
-      '',
+    image: appImage('images/food/recipe-egg-fried-rice.jpg'),
     intro: 'A quick wok meal with chilled rice, egg and vegetables.',
     chefTip: "Cold, separated rice is the secret. Break up clumps before it hits the wok and cook in batches if your pan is small.",
     ingredients: [
@@ -286,8 +280,7 @@ const recipeData = [
     region: 'West Africa',
     time: 45,
     servings: 4,
-    image:
-      '',
+    image: appImage('images/food/recipe-jollof-rice.jpg'),
     intro: 'Rice cooked in a rich tomato and pepper base.',
     chefTip: "Let the tomato and pepper base reduce until concentrated before adding the rice. Once covered, keep the heat low and resist frequent stirring.",
     ingredients: [
@@ -317,8 +310,7 @@ const recipeData = [
     region: 'Jamaica',
     time: 35,
     servings: 4,
-    image:
-      '',
+    image: appImage('images/food/recipe-rice-and-peas.jpg'),
     intro: 'Rice and kidney beans simmered with coconut and thyme.',
     chefTip: "Keep the Scotch bonnet whole and unpierced for gentle fragrance. Remove it before fluffing; breaking it can make the rice unexpectedly hot.",
     ingredients: [
@@ -349,8 +341,7 @@ const recipeData = [
     region: 'North Africa',
     time: 25,
     servings: 2,
-    image:
-      '',
+    image: appImage('images/food/recipe-shakshuka.jpg'),
     intro: 'Eggs gently cooked in spiced tomato and pepper sauce.',
     chefTip: "Reduce the tomato sauce until it can hold the eggs in place. That prevents the whites spreading thinly and overcooking before they set.",
     ingredients: [
@@ -378,8 +369,7 @@ const recipeData = [
     region: 'Levant',
     time: 60,
     servings: 4,
-    image:
-      '',
+    image: appImage('images/food/recipe-chicken-shawarma.jpg'),
     intro: 'Spiced yoghurt-marinated chicken in warm flatbreads.',
     chefTip: "Marinate in the refrigerator, not on the counter. After roasting, rest the chicken before slicing so the juices stay in the meat.",
     ingredients: [
@@ -407,8 +397,7 @@ const recipeData = [
     region: 'British',
     time: 50,
     servings: 6,
-    image:
-      '',
+    image: appImage('images/food/recipe-apple-crumble.jpg'),
     intro: 'Tender cinnamon apples beneath a buttery golden crumble.',
     chefTip: "Use cold butter and rub it in lightly. Stop when you have coarse crumbs; compacting the topping makes it heavy instead of crisp.",
     ingredients: [
@@ -435,8 +424,7 @@ const recipeData = [
     region: 'United States',
     time: 30,
     servings: 4,
-    image:
-      '',
+    image: appImage('images/food/recipe-macaroni-cheese.jpg'),
     intro: 'Cheddar sauce wrapped around tender macaroni.',
     chefTip: "Let the béchamel thicken before adding the cheese, then take it off the heat. Gentle melting helps keep the sauce smooth.",
     ingredients: [
@@ -463,8 +451,7 @@ const recipeData = [
     region: 'Middle East',
     time: 55,
     servings: 4,
-    image:
-      '',
+    image: appImage('images/food/recipe-falafel.jpg'),
     intro: 'Herby chickpea patties for wraps and salads.',
     chefTip: "Dry the chickpeas exceptionally well and keep some texture when pulsing. Fry one test patty first; add a little flour if it breaks apart.",
     ingredients: [
@@ -491,8 +478,7 @@ const recipeData = [
     region: 'France',
     time: 50,
     servings: 4,
-    image:
-      '',
+    image: appImage('images/food/recipe-ratatouille.jpg'),
     intro: 'Rustic vegetable stew with tomato, aubergine and courgette.',
     chefTip: "Brown the aubergine and courgette in batches. Crowding the pan makes them steam, and the finished dish loses its depth of flavour.",
     ingredients: [
@@ -521,8 +507,7 @@ const recipeData = [
     region: 'United States',
     time: 20,
     servings: 4,
-    image:
-      '',
+    image: appImage('images/food/recipe-pancakes.jpg'),
     intro: 'Soft pancakes for fruit, syrup or savoury toppings.',
     chefTip: "A few small lumps are better than an overmixed batter. Turn the pancakes when bubbles appear and the edges begin to look set.",
     ingredients: [
@@ -549,8 +534,7 @@ const recipeData = [
     region: 'Greece',
     time: 60,
     servings: 4,
-    image:
-      '',
+    image: appImage('images/food/recipe-greek-lemon-potatoes.jpg'),
     intro: 'Golden wedges roasted with lemon, garlic and oregano.',
     chefTip: "Cut the wedges evenly and turn them as they roast. They should be tender inside, with sticky lemony edges and golden corners.",
     ingredients: [
@@ -576,7 +560,7 @@ const recipeData = [
     region: 'Morocco',
     time: 40,
     servings: 4,
-    image: '',
+    image: appImage('images/food/recipe-chickpea-tagine.jpg'),
     intro: 'A gently spiced chickpea and vegetable stew with apricots.',
     chefTip: "Cut the carrots evenly so they soften together. Taste at the end: the apricots bring sweetness, so season carefully to keep the stew balanced.",
     ingredients: [
@@ -723,7 +707,7 @@ const recipeData = [
     region: 'British',
     time: 150,
     servings: 6,
-    image: '',
+    image: appImage('images/food/recipe-beef-stew.jpg'),
     intro: 'Tender beef, carrots and potatoes in a rich, savoury gravy.',
     chefTip: "A gentle simmer is the secret. Keep the bubbles lazy, not fierce, and give the stew time for the beef to become properly tender.",
     ingredients: [
@@ -754,7 +738,7 @@ const recipeData = [
     region: 'Comfort Food',
     time: 45,
     servings: 4,
-    image: '',
+    image: appImage('images/food/recipe-chicken-soup.jpg'),
     intro: 'A comforting bowl of chicken, vegetables and fragrant broth.',
     chefTip: "Cut the vegetables to a similar size so they cook evenly. Keep the broth at a gentle simmer to leave the chicken tender.",
     ingredients: [
@@ -785,7 +769,7 @@ const recipeData = [
     region: 'Baking',
     time: 65,
     servings: 10,
-    image: '',
+    image: appImage('images/food/recipe-banana-bread.jpg'),
     intro: 'A soft, fragrant loaf that makes good use of ripe bananas.',
     chefTip: "Use very ripe, spotty bananas and stop mixing as soon as the flour disappears. Overmixing makes the loaf tough.",
     ingredients: [
@@ -815,7 +799,7 @@ const recipeData = [
     region: 'Everyday Cooking',
     time: 50,
     servings: 4,
-    image: '',
+    image: appImage('images/food/recipe-roasted-vegetables.jpg'),
     intro: 'Colourful seasonal vegetables with crisp edges and fragrant herbs.',
     chefTip: "Give the vegetables room on the tray. If they are crowded they steam instead of roasting and caramelising.",
     ingredients: [
