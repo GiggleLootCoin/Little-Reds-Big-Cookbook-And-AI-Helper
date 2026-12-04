@@ -1,4 +1,5 @@
 import { supabase } from './supabase';
+import { answerOffline } from './offline-assistant.js';
 
 const KITCHEN_SYSTEM = `You are Red’s AI Helper: the user's thoughtful, capable, general-purpose AI companion inside Little Red’s Big Cookbook. You are not a recipe-only bot. Your role is to help people think clearly, learn, create, solve problems, make good decisions and get practical things done.
 
@@ -347,7 +348,16 @@ export const api = {
         const reason = String(error?.message || 'The online AI services could not be reached.').slice(0, 260);
         if (requiresLiveWebSearch(workingMessages)) return { data: { answer: 'I couldn’t complete that search just now. Please try again in a moment.', mode: 'search-unavailable', sources: [] } };
         console.error('Red AI providers unavailable:', reason);
-        return { data: { answer: 'I’m having trouble connecting right now. Please try again in a moment.', mode: 'unavailable', sources: [] } };
+        // Keep the companion useful when every online provider is down.
+        // This is an explicitly limited local fallback, never presented as full AI.
+        const localAnswer = answerOffline(workingMessages);
+        return {
+          data: {
+            answer: 'ONLINE AI IS TEMPORARILY UNAVAILABLE — I’m switching to the built-in offline kitchen helper. It can still help with ingredient ideas, basic kitchen conversions, serving calculations and practical food-safety reminders. For broader questions, your message is preserved in this chat; reconnect and ask me to try again.\n\n' + localAnswer,
+            mode: 'offline-fallback',
+            sources: [],
+          },
+        };
       }
     }
     if (path === '/api/ask-image') {
