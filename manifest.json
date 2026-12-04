@@ -10,9 +10,9 @@
   "orientation": "any",
   "icons": [
     {
-      "src": "./images/cookbook-cover-original.png",
-      "sizes": "1254x1254",
-      "type": "image/png",
+      "src": "./images/cookbook-app-icon.jpg",
+      "sizes": "any",
+      "type": "image/jpeg",
       "purpose": "any"
     }
   ]
