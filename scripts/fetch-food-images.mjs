@@ -7,6 +7,11 @@ const photoIds = ["photo-1540420773420-3366772f4999"];
 // Exact recipe-to-photograph matches from Wikimedia Commons.
 // The build downloads each image and its licence metadata together.
 const curatedFoodPhotos = [
+  { recipe: 'French Crêpes', file: 'sweet-crepes.jpg', title: 'Crêpe, French dessert.jpg' },
+  { recipe: 'Turkish-Style Baklava', file: 'sweet-baklava.jpg', title: 'Baklava 1.jpg' },
+  { recipe: 'Cinnamon-Sugar Churros', file: 'sweet-churros.jpg', title: 'Mexican churro.jpg' },
+  { recipe: 'Sicilian Cannoli', file: 'sweet-cannoli.jpg', title: 'Cannoli siciliani.jpg' },
+
   { recipe: 'Proper Cottage Pie', file: 'recipe-pie.jpg', title: 'Cottage pie (beef) and shepherds pie (lamb).jpg' },
   { recipe: 'Fish and Chips', file: 'recipe-fish-and-chips.jpg', title: 'A dish of fish and chips containing fried cod, pea puree, tartar sauce and chips.jpg' },
   { recipe: 'Bangers and Mash', file: 'recipe-bangers-and-mash.jpg', title: 'Sausage, mashed potato, and gravy - London, UK.jpg' },
