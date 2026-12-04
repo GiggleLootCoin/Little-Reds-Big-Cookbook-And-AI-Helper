@@ -28,18 +28,19 @@ jobs:
               'apikey': 'sb_publishable_f-dgKx9zNF-GRg1kTsnnnA_34W8_4G5',
               'Origin': 'https://gigglelootcoin.github.io'
             },
-            body: JSON.stringify({ route: '/api/search', payload: { query: 'test query' } })
+            body: JSON.stringify({ route: '/api/search', payload: { query: 'UK Food Standards Agency rice safety' } }),
+            signal: AbortSignal.timeout(30000)
           });
-          const data = await response.json();
-          if (response.status === 401 || response.status === 403) {
-            console.error('Guest AI search was blocked:', response.status, data);
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok || !Array.isArray(data.results) || data.results.length === 0) {
+            console.error('Guest live web search returned no usable sources:', response.status, data);
             process.exit(1);
           }
           if (response.headers.get('access-control-allow-origin') !== 'https://gigglelootcoin.github.io') {
             console.error('AI endpoint CORS configuration is incorrect.');
             process.exit(1);
           }
-          console.log('Guest AI search is not blocked by sign-in.');
+          console.log('Guest live web search returned ' + data.results.length + ' real sources from ' + data.provider + '.');
           NODE
       - name: Verify a real guest AI conversation reply
         run: |
