@@ -1848,7 +1848,9 @@ function App() {
       </article>
     );
   }
-  const protectedPages = ['assistant', 'live', 'saved', 'gallery'];
+  // The AI assistant, hands-free voice, saved recipes and local gallery are guest-accessible.
+  // Signing in is only needed when someone deliberately opens the account page.
+  const protectedPages: string[] = [];
   if (authLoading && (protectedPages.includes(page) || page === 'account')) {
     return <main style={{minHeight:'100vh',display:'grid',placeItems:'center',background:'#08090b',color:'#f5f0e9'}}>Checking your secure session…</main>;
   }
