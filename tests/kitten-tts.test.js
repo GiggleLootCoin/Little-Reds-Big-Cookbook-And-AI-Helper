@@ -41,3 +41,18 @@ test('hands-free mode speaks replies and only resumes listening after playback',
   assert.ok(app.includes('utterance.lang = locale'));
   assert.doesNotMatch(app, /downloadSelectedVoice|voiceDownloadBusy|downloadedVoices/);
 });
+
+test('welcome letter puts love at the heart of the cooking experience', () => {
+  assert.ok(app.includes('THE MOST IMPORTANT INGREDIENT'));
+  assert.ok(app.includes('ROUND HERE, WE PREFER TO COOK WITH LOVE.'));
+  assert.ok(app.includes('The words you say to yourself matter'));
+});
+
+test('wellbeing collection includes gentle movement, box breathing and grounded rice-experiment context', () => {
+  assert.ok(app.includes('A few gentle stretches for everyday comfort'));
+  assert.ok(app.includes('Box breathing: a simple pause'));
+  assert.ok(app.includes('The words you live with: kinder self-talk'));
+  assert.ok(app.includes('Have you heard of the rice experiment?'));
+  assert.ok(app.includes('not settled scientific proof'));
+  assert.ok(app.includes('Stop if you feel pain, dizziness, numbness or unusual breathlessness'));
+});
