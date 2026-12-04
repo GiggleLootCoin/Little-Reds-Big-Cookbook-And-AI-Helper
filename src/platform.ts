@@ -167,8 +167,8 @@ async function askVexaImage(image: string, mimeType: string, question: string, s
   while (true) {
     const { done, value } = await reader.read();
     buffer += decoder.decode(value || new Uint8Array(), { stream: !done });
-    if (done) buffer += '\\n';
-    const lines = buffer.split(/\\r?\\n/);
+    if (done) buffer += '\n';
+    const lines = buffer.split(/\r?\n/);
     buffer = lines.pop() || '';
     for (const line of lines) {
       if (!line.startsWith('data:') || line.includes('[DONE]')) continue;
