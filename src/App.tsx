@@ -1278,7 +1278,7 @@ function App() {
     puff: { title: 'Puff On This! Playlist By LittleRedBigSmile', id: 'PLL6ycCI-V4bw', url: 'https://www.youtube.com/playlist?list=PLL6ycCI-V4bw' },
     beats: { title: 'Instrumentals & Beats By LittleRedBigSmile', id: 'PLJFApLzOaNXQ', url: 'https://www.youtube.com/playlist?list=PLJFApLzOaNXQ' },
     cooking: { title: 'Red’s Original Music', id: 'PLJjpSU2JUfak', url: 'https://www.youtube.com/playlist?list=PLJjpSU2JUfak' },
-    healing: { title: 'Red’s Frequencies', id: 'PLdsayy-nZWw8', url: 'https://www.youtube.com/playlist?list=PLdsayy-nZWw8' },
+    healing: { title: 'Healing Frequencies By LittleRedBigSmile', id: 'PLdsayy-nZWw8', url: 'https://www.youtube.com/playlist?list=PLdsayy-nZWw8' },
     christmas: { title: 'Red’s Original Christmas Songs', id: 'PLKPBHrxHnFNo', url: 'https://www.youtube.com/playlist?list=PLKPBHrxHnFNo' },
   };
   const activeMusicPlaylist = musicPlaylists[musicPlaylist as keyof typeof musicPlaylists];
@@ -2904,6 +2904,7 @@ And there's a whole Laughs section, because onions make people cry enough alread
         <a href="https://littleredbigsmile-shop.fourthwall.com/" target="_blank" rel="noopener noreferrer">LittleRedBigSmile's Shop</a>
         <a href="https://youtube.com/@little-red-big-smile?si=U1pBT09zB91GBrW3" target="_blank" rel="noopener noreferrer">❤️ Visit My YouTube Channel ↗</a>
         <a href="https://youtube.com/playlist?list=PLJjpSU2JUfak&si=8svXKNDe92XFA7__" target="_blank" rel="noopener noreferrer">🎶 Open The Music Playlists ↗</a>
+        <a href="https://www.youtube.com/playlist?list=PLdsayy-nZWw8" target="_blank" rel="noopener noreferrer">💗 Healing Frequencies By LittleRedBigSmile ↗</a>
         <a href="https://www.youtube.com/playlist?list=PLP6Bh2QOhlDM" target="_blank" rel="noopener noreferrer">Love Songs By LittleRedBigSmile ↗</a>
         <a href="https://www.youtube.com/playlist?list=PLL6ycCI-V4bw" target="_blank" rel="noopener noreferrer">Puff On This! 🌬🔥♡ Playlist ♡ By LittleRedBigSmile ↗</a>
         <a href="https://www.youtube.com/playlist?list=PLJFApLzOaNXQ" target="_blank" rel="noopener noreferrer">Instrumentals &amp; Beats By LittleRedBigSmile ↗</a>
