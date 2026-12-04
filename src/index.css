@@ -2149,3 +2149,32 @@ footer a{color:#f0b18d;font-size:11px}
 .cookbook-welcome-slogan{margin:0 0 7px;color:#9b3d2e;font:700 clamp(17px,2.5vw,23px)/1.2 'DM Serif Display',Georgia,serif;letter-spacing:.005em}
 .cookbook-welcome-back{margin:0;color:#675348;font-size:12px;line-height:1.65}
 .cookbook-welcome-back strong{color:#38221b;font-weight:800}
+
+
+/* Red's personal welcome letter — warm editorial, easy to read on a phone */
+.red-welcome-letter{position:relative;isolation:isolate;overflow:hidden;padding:clamp(42px,7vw,88px) clamp(18px,5vw,72px);background:radial-gradient(ellipse at 8% 8%,rgba(173,67,52,.12),transparent 38%),radial-gradient(ellipse at 92% 92%,rgba(191,151,91,.15),transparent 42%),linear-gradient(145deg,#fffaf2 0%,#f7eee2 52%,#fff9f0 100%);color:#38271f;border-top:1px solid #d7b98e66;border-bottom:1px solid #d7b98e66}
+.red-welcome-letter:before{content:"";position:absolute;inset:13px;z-index:-1;border:1px solid rgba(161,111,74,.22);border-radius:5px;pointer-events:none}
+.red-letter-inner{width:min(100%,850px);margin:0 auto}
+.red-letter-ornament{display:flex;align-items:center;justify-content:center;gap:18px;margin:0 auto 22px;color:#ad493a;font-size:20px}
+.red-letter-ornament i{display:block;width:min(30vw,150px);height:1px;background:linear-gradient(90deg,transparent,#c69a65,transparent)}
+.red-letter-kicker{margin:0 0 16px;text-align:center;color:#9b5848;font-size:10px;font-weight:800;letter-spacing:.19em}
+.red-letter-inner h2{margin:0 0 25px;text-align:center;color:#422a22;font-family:'DM Serif Display',Georgia,serif;font-size:clamp(42px,7vw,76px);font-weight:500;line-height:.99;letter-spacing:-.045em}
+.red-letter-inner h2 em{color:#a94335;font-weight:500}
+.red-letter-inner>p{max-width:740px;margin:0 auto 19px;color:#59483e;font-family:Georgia,'Times New Roman',serif;font-size:clamp(15px,1.5vw,18px);line-height:1.85}
+.red-letter-inner>p strong{color:#8f382e}
+.red-letter-inner .red-letter-opening{margin-bottom:25px;color:#754437;text-align:center;font-size:clamp(18px,2vw,22px);line-height:1.7}
+.red-letter-aside{margin:34px 0;padding:25px clamp(20px,4vw,38px);border-left:4px solid #b34c3c;border-radius:0 14px 14px 0;background:linear-gradient(115deg,#f1dfca,#fff8ee 75%);box-shadow:0 12px 34px rgba(77,43,26,.07)}
+.red-letter-aside>span{display:block;margin-bottom:10px;color:#a34134;font-size:10px;font-weight:900;letter-spacing:.16em}
+.red-letter-aside p{margin:0;color:#4f3a30;font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:1.8}
+.red-letter-inner .red-letter-personal{margin-top:27px;padding:22px 24px;border-top:1px solid #c99d7066;border-bottom:1px solid #c99d7066;color:#654236;font-size:clamp(16px,1.7vw,19px);font-style:italic}
+.red-letter-mantra{display:flex;flex-wrap:wrap;justify-content:center;gap:9px 17px;margin:36px 0 28px;padding:25px 16px;border-top:1px solid #c9a477;border-bottom:1px solid #c9a477;color:#80513e;font-size:clamp(10px,1.4vw,13px);font-weight:800;letter-spacing:.11em;text-align:center}
+.red-letter-mantra strong{flex-basis:100%;margin-top:7px;color:#a23e32;font-family:'DM Serif Display',Georgia,serif;font-size:clamp(21px,3vw,29px);font-weight:600;letter-spacing:.015em}
+.red-letter-inner .red-letter-signoff{text-align:center;color:#67493c;font-style:italic}
+.red-letter-signature{margin:28px auto 8px!important;text-align:center;color:#795347!important;font-size:16px!important;line-height:1.6!important}
+.red-letter-signature strong{display:inline-block;margin-top:4px;color:#a43e32!important;font-family:'DM Serif Display',Georgia,serif;font-size:clamp(25px,4vw,34px);font-style:normal}
+.red-letter-signature span{color:#b34c3c}
+.red-letter-inner .red-letter-last{margin:22px auto 28px;text-align:center;color:#805b4b;font-family:'DM Serif Display',Georgia,serif;font-size:clamp(18px,2vw,22px);font-style:italic}
+.red-letter-cta{display:flex;align-items:center;justify-content:center;gap:13px;margin:0 auto;padding:15px 24px;border:1px solid #a94335;border-radius:999px;background:linear-gradient(135deg,#b84e3d,#8e2f32);box-shadow:0 9px 24px rgba(128,48,39,.2);color:#fff8ef;font-size:11px;font-weight:900;letter-spacing:.09em;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.red-letter-cta:hover{transform:translateY(-2px);box-shadow:0 13px 30px rgba(128,48,39,.28)}
+@media(max-width:600px){.red-welcome-letter{padding:42px 20px}.red-welcome-letter:before{inset:8px}.red-letter-inner>p{font-size:15px;line-height:1.78}.red-letter-aside{margin:26px 0;padding:20px 17px}.red-letter-aside p{font-size:15px}.red-letter-mantra{gap:10px 12px;padding:21px 7px;font-size:9px;letter-spacing:.07em}.red-letter-cta{width:100%;padding:15px 12px;font-size:10px}}
+@media(prefers-reduced-motion:reduce){.red-letter-cta{transition:none}}
