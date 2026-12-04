@@ -1164,6 +1164,30 @@ function App() {
   const [musicReady, setMusicReady] = useState(false);
   const [musicPlaylist, setMusicPlaylist] = useState('cooking');
   const [musicPosition, setMusicPosition] = useState<{ x: number; y: number } | null>(null);
+  const [installPrompt, setInstallPrompt] = useState<any>(null);
+  const [installStatus, setInstallStatus] = useState('');
+  useEffect(() => {
+    const captureInstall = (event: Event) => { event.preventDefault(); setInstallPrompt(event); };
+    const installed = () => { setInstallPrompt(null); setInstallStatus('Cookbook installed successfully. Find it on your home screen.'); };
+    window.addEventListener('beforeinstallprompt', captureInstall);
+    window.addEventListener('appinstalled', installed);
+    return () => { window.removeEventListener('beforeinstallprompt', captureInstall); window.removeEventListener('appinstalled', installed); };
+  }, []);
+  const handleInstall = async () => {
+    if (!installPrompt) {
+      setInstallStatus('To install: open your browser menu and choose “Install app” or “Add to Home screen”.');
+      setPage('about');
+      return;
+    }
+    try {
+      installPrompt.prompt();
+      const choice = await installPrompt.userChoice;
+      setInstallStatus(choice?.outcome === 'accepted' ? 'Installation started. Look for the cookbook on your home screen.' : 'Installation was not completed. You can try again whenever you like.');
+    } catch {
+      setInstallStatus('Use your browser menu and choose “Install app” or “Add to Home screen”.');
+      setPage('about');
+    } finally { setInstallPrompt(null); }
+  };
   const musicDrag = useRef<{ pointerId: number; startX: number; startY: number; originX: number; originY: number } | null>(null);
   const musicPlaylists = {
     love: { title: 'Love Songs By LittleRedBigSmile', id: 'PLP6Bh2QOhlDM', url: 'https://www.youtube.com/playlist?list=PLP6Bh2QOhlDM' },
@@ -1826,8 +1850,12 @@ function App() {
             </button>
           ))}
         </nav>
-        <button type="button" className="account-link" onClick={() => setPage('account')}>{authUser ? 'MY ACCOUNT' : 'SIGN IN'}</button>
+        <div className="header-actions">
+          <button type="button" className="install-app-button" onClick={handleInstall} aria-label="Install Little Red’s Big Cookbook">{installPrompt ? '↓ INSTALL APP' : '＋ SAVE APP'}</button>
+          <button type="button" className="account-link" onClick={() => setPage('account')}>{authUser ? 'MY ACCOUNT' : 'SIGN IN'}</button>
+        </div>
       </header>
+      {installStatus && <div className="install-status" role="status"><span>{installStatus}</span><button type="button" onClick={() => setInstallStatus('')} aria-label="Dismiss install message">×</button></div>}
       {musicReady && <div className={'global-music-player' + (musicOpen ? ' is-open' : ' is-minimized')} style={musicPosition ? { left: musicPosition.x, top: musicPosition.y, right: 'auto', bottom: 'auto' } : undefined} aria-label="Movable and resizable YouTube music player">
         <div className="global-music-heading" onPointerDown={e => { if ((e.target as HTMLElement).closest('button')) return; const rect = e.currentTarget.parentElement!.getBoundingClientRect(); musicDrag.current = { pointerId: e.pointerId, startX: e.clientX, startY: e.clientY, originX: rect.left, originY: rect.top }; e.currentTarget.setPointerCapture(e.pointerId); }} onPointerMove={e => { const drag = musicDrag.current; if (!drag || drag.pointerId !== e.pointerId) return; const x = Math.max(0, Math.min(window.innerWidth - 120, drag.originX + e.clientX - drag.startX)); const y = Math.max(0, Math.min(window.innerHeight - 90, drag.originY + e.clientY - drag.startY)); setMusicPosition({ x, y }); }} onPointerUp={e => { if (musicDrag.current?.pointerId === e.pointerId) musicDrag.current = null; }} onPointerCancel={() => { musicDrag.current = null; }}><span>⠿ &nbsp;♫ {activeMusicPlaylist.title} · DRAG TO MOVE</span><button type="button" onPointerDown={e => e.stopPropagation()} onClick={() => setMusicOpen(false)} aria-label="Minimise music player">MINIMISE −</button></div>
         <iframe title={activeMusicPlaylist.title + ' playlist'} src={'https://www.youtube-nocookie.com/embed/videoseries?list=' + activeMusicPlaylist.id} allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
@@ -2341,6 +2369,8 @@ And there's a whole Laughs section, because onions make people cry enough alread
             <div className="install-guide-copy">
               <small>KEEP IT CLOSE</small><h2 id="install-guide-title">Save the cookbook to your home screen.</h2>
               <p>Add it once and it will sit on your phone like an app. The red-and-gold cookbook cover is the artwork used for its home-screen icon.</p>
+              <button type="button" className="install-guide-action" onClick={handleInstall}>{installPrompt ? 'INSTALL THE COOKBOOK NOW ↓' : 'SHOW ME HOW TO INSTALL ↓'}</button>
+              {installStatus && <p className="install-guide-note" role="status">{installStatus}</p>}
               <ol>
                 <li><b>Open this page in your browser.</b> Chrome or Brave on Android works best.</li>
                 <li><b>Tap the three dots ⋮</b> in the top-right corner of the browser.</li>
