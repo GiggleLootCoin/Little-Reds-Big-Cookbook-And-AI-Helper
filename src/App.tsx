@@ -2068,8 +2068,8 @@ function App() {
               </button>
               <div className="signature-byline"><span>MADE WITH CARE</span><b>LittleRedBigSmile</b></div>
             </div>
-            <div className="signature-image signature-book-art">
-              <img src={appImage('images/lasagne.webp')} alt="Homemade lasagne with layered pasta and a golden baked top" fetchPriority="high" decoding="async"/>
+            <div className="signature-image signature-book-art" style={{position:'relative',display:'block',minHeight:540,overflow:'hidden',background:'#171014'}}>
+              <img src="https://images.pexels.com/photos/5949921/pexels-photo-5949921.jpeg?auto=compress&cs=tinysrgb&w=1600" onError={(event)=>{event.currentTarget.onerror=null;event.currentTarget.src=appImage('images/lasagne.webp');}} alt="Real photograph of freshly baked homemade lasagne served with basil" fetchPriority="high" decoding="async" style={{display:'block',position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover',objectPosition:'center'}}/>
               <div className="signature-image-shade"/>
               <div className="signature-image-caption">
                 <small>GOOD FOOD · GOOD MUSIC · GOOD POSSIBILITIES</small>
