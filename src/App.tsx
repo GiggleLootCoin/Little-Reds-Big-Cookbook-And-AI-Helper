@@ -1720,7 +1720,7 @@ function App() {
       setVoiceSpeaking(false);
       setListening(false);
     } else {
-      // Unlock Web Audio during this user tap so Piper replies can play after the AI response arrives.
+      // Unlock Web Audio during this user tap so spoken replies can play after the AI response arrives.
       try {
         const AudioContextClass = window.AudioContext || (window as any).webkitAudioContext;
         if (AudioContextClass) {
@@ -2516,11 +2516,10 @@ And there's a whole Laughs section, because onions make people cry enough alread
                   <option value="en-GB">English (UK)</option><option value="en-US">English (US)</option><option value="es-ES">Español</option><option value="fr-FR">Français</option><option value="de-DE">Deutsch</option><option value="it-IT">Italiano</option><option value="pt-BR">Português (Brasil)</option><option value="nl-NL">Nederlands</option><option value="pl-PL">Polski</option><option value="ar-SA">العربية</option><option value="hi-IN">हिन्दी</option><option value="zh-CN">中文（普通话）</option><option value="ja-JP">日本語</option><option value="ko-KR">한국어</option><option value="ru-RU">Русский</option><option value="tr-TR">Türkçe</option><option value="sv-SE">Svenska</option><option value="el-GR">Ελληνικά</option>
                 </select>
                 <label htmlFor="assistant-voice">Voice selection</label>
-                <select id="assistant-voice" value={selectedVoice} onChange={e => { setSelectedVoice(e.target.value); try { localStorage.setItem('little-red-cookbook-voice-v1', e.target.value); } catch {} }}><optgroup label="Downloadable voices">{piperVoiceOptions.map(item => <option key={item.id} value={item.id}>{item.label} · {item.size}</option>)}</optgroup><optgroup label="Voices installed on this phone">{availableVoices.map(item => <option key={'device:' + item.name + ':' + item.lang} value={'device:' + item.name}>{item.name} · {item.lang} · {item.localService ? 'on-device' : 'system voice'}</option>)}</optgroup><option value="device">Automatic phone voice</option></select>
-                <small className="voice-device-help">Choose a downloadable voice or use a voice already installed on your phone.</small>
-                <button type="button" className="voice-toggle-action" disabled={voiceDownloadBusy || (selectedVoice === 'device' || selectedVoice.startsWith('device:')) || downloadedVoices.includes(selectedVoice)} onClick={downloadSelectedVoice}>{voiceDownloadBusy ? 'DOWNLOADING…' : downloadedVoices.includes(selectedVoice) ? 'VOICE DOWNLOADED ✓' : 'DOWNLOAD VOICE PACK'}</button>
+                <select id="assistant-voice" value={selectedVoice} onChange={e => { setSelectedVoice(e.target.value); try { localStorage.setItem('little-red-cookbook-voice-v1', e.target.value); } catch {} }}><option value="device">Automatic phone voice</option>{availableVoices.map(item => <option key={'device:' + item.name + ':' + item.lang} value={'device:' + item.name}>{item.name} · {item.lang} · {item.localService ? 'on this device' : 'system voice'}</option>)}</select>
+                <small className="voice-device-help">Use a voice already supplied by Android and your browser. No large voice packs are downloaded.</small>
                 <button type="button" className="voice-toggle-action" onClick={previewDeviceVoice}>TEST SELECTED VOICE</button>
-                <small role="status">{voiceDownloadStatus} {speechStatus}</small>
+                <small role="status">{speechStatus}</small>
               </div>
             </aside>
             <section className="chat">
