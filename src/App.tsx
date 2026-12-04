@@ -2359,8 +2359,9 @@ And there's a whole Laughs section, because onions make people cry enough alread
             ))}
           </section>
             <details className="tips-topic tips-special-topic">
-              <summary><span className="tips-topic-number">♥</span><span className="tips-topic-title"><b>The Healthier, Happier You Collection</b><small>A supportive, flexible guide to weight management, satisfying meals and everyday wellbeing.</small></span><span className="tips-topic-count">{weightSupportSection.guides.length} guides</span><span className="tips-topic-plus" aria-hidden="true">+</span></summary>
+              <summary><span className="tips-topic-number">♥</span><img className="tips-topic-thumb" src={appImage('images/food/recipe-roasted-vegetables.jpg')} alt="A colourful tray of roasted vegetables" loading="lazy"/><span className="tips-topic-title"><b>The Healthier, Happier You Collection</b><small>A supportive, flexible guide to weight management, satisfying meals and everyday wellbeing.</small></span><span className="tips-topic-count">{weightSupportSection.guides.length} guides</span><span className="tips-topic-plus" aria-hidden="true">+</span></summary>
               <div className="tips-topic-content">
+                <figure className="tips-topic-hero"><img src={appImage('images/food/recipe-roasted-vegetables.jpg')} alt="A colourful tray of roasted vegetables, prepared as a satisfying meal" loading="lazy"/></figure>
                 {weightSupportSection.guides.map((guide,index)=>(
                   <article className="tips-guide" key={guide.title}>
                     <p className="tips-guide-label">HEALTH &amp; WELLBEING GUIDE {String(index+1).padStart(2,'0')}</p>
