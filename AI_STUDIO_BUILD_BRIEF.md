@@ -6,7 +6,7 @@ Published app: https://gigglelootcoin.github.io/Little-Reds-Big-Cookbook-And-AI-
 
 ## Current release decision
 
-This is a **free pilot** for the creator, channel members, and a small circle of invited friends.
+This is a **free, public, phone-first cookbook pilot**. Browsing, the AI helper and main feature pages are designed for guest access; creating an account is optional.
 
 - Keep the complete current product experience available. Free does not mean a cut-down edition.
 - Do not add a paywall, checkout, subscriptions, purchase entitlements, advertising, or paid-only features.
@@ -50,14 +50,14 @@ This is a **free pilot** for the creator, channel members, and a small circle of
 
 ## Pilot boundaries and known limitations
 
-- Public cookbook browsing does not require an account. A free Supabase account/sign-in is required for Red’s AI Helper and protected AI search/photo-analysis routes. No payment or subscription is required.
+- Public cookbook browsing, guest AI chat and the main cookbook pages do not require an account. Sign-in is optional; local personal data remains on the current device. No payment or subscription is required.
 - Recipe Box, favourites, chat history, saved memory and gallery are stored locally in each browser. They do not sync between devices.
 - The app depends on third-party providers for online AI, search, photo analysis and image creation. Their free availability can change without notice. The latest live photo-analysis fallback smoke test did not pass; this remains a known verification gap.
 - Gemini can be enabled later by adding the private key in Supabase Edge Function secrets; never ask the creator to paste a private key into chat or commit it to GitHub.
 - Browser speech recognition, available installed speech voices and hands-free turn-taking depend on the browser and Android device. The physical Galaxy A12 experience must be confirmed by an actual device test; automated checks cannot prove speaker playback or microphone behaviour.
 - The app should explain its limits clearly and keep working with available fallbacks wherever possible.
 
-## Food idea library
+## Cookbook sections restored\n\nThe current source includes the ingredient-led recipe finder, 15 knowledge sections, a dedicated Grow Your Own page with 12 practical guides, Ingredient Encyclopedia, Seasonal Kitchen, Little Red’s Kitchen Almanac & Wisdom, a dedicated Budget Kitchen, Heart of Red, Community & Music, Tips & How To’s, and an original Laughs area with quick jokes (Daily Crumb), roasts, sketches and longer monologues. These are part of the app source and navigation.\n\n## Food idea library
 
 The published source includes 222 distinct inspiration ideas: 57 meals and savoury dishes, 71 bakes and sweet treats, 32 chilled/frozen treats, and 65 no-bake ideas. These are not all fully written recipes; the complete illustrated recipes remain a smaller curated set. No-bake can include chilled preparation and, for some savoury ideas, a hob or kettle, but does not require an oven.
 
