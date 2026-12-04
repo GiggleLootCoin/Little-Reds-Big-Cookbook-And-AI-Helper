@@ -2000,10 +2000,12 @@ function App() {
             <div className="opening-slide-frame">
               {[
                 { image: appImage('images/cookbook-cover-original.png'), title: 'Little Red’s Big Cookbook', eyebrow: 'THE ORIGINAL EDITION', copy: 'A beautiful collection of food, ideas and inspiration by LittleRedBigSmile.', recipe: null, cover: true },
+                { image: appImage('20260814_232525.jpg'), title: 'Meet Red', eyebrow: 'YOUR HOST · LITTLE RED BIG SMILE', copy: 'A warm welcome from me to you. I made this cookbook to share good food, useful ideas and a little more joy in everyday life.', recipe: null, cover: false, creator: true },
+                { image: appImage('20260814_232602.jpg'), title: 'A Little More About Your Host', eyebrow: 'MADE WITH HEART', copy: 'Come on in, make yourself at home, and let’s discover something delicious together.', recipe: null, cover: false, creator: true },
                 ...data.filter((recipe: any) => recipe.image).slice(0, 6).map((recipe: any) => ({ image: recipe.image, title: recipe.name, eyebrow: recipe.region.toUpperCase() + ' · ' + recipe.time + ' MINUTES', copy: recipe.intro, recipe, cover: false }))
               ].map((slide, index) => (
                 <div key={index} className={'opening-slide ' + (heroSlide === index ? 'is-active' : '')} aria-hidden={heroSlide !== index}>
-                  <img src={slide.image} onError={showFoodFallback} alt={slide.cover ? 'Original Little Red’s Big Cookbook cover by LittleRedBigSmile' : slide.title} className={slide.cover ? 'slide-cover-image' : ''} fetchPriority={index === 0 ? 'high' : 'auto'} decoding="async"/>
+                  <img src={slide.image} onError={showFoodFallback} alt={slide.cover ? 'Original Little Red’s Big Cookbook cover by LittleRedBigSmile' : slide.creator ? slide.title + ', photograph of cookbook creator LittleRedBigSmile' : slide.title} className={slide.cover ? 'slide-cover-image' : ''} fetchPriority={index === 0 ? 'high' : 'auto'} decoding="async"/>
                   <div className="opening-slide-shade"/>
                   <div className="opening-slide-caption">
                     <small>{slide.eyebrow}</small><h2>{slide.title}</h2><p>{slide.copy}</p>
@@ -2013,9 +2015,9 @@ function App() {
                 </div>
               ))}
               <div className="opening-slide-controls">
-                <button type="button" aria-label="Previous slide" onClick={() => setHeroSlide(current => (current + (4 + data.filter((recipe: any) => recipe.image).slice(0, 6).length) - 1) % (1 + data.filter((recipe: any) => recipe.image).slice(0, 6).length))}>‹</button>
-                <div className="opening-slide-dots">{Array.from({length:1 + data.filter((recipe: any) => recipe.image).slice(0, 6).length}, (_, index) => <button key={index} type="button" aria-label={'Show slide ' + (index + 1)} className={heroSlide === index ? 'active' : ''} onClick={() => setHeroSlide(index)}/>)}</div>
-                <button type="button" aria-label="Next slide" onClick={() => setHeroSlide(current => (current + 1) % (4 + data.filter((recipe: any) => recipe.image).slice(0, 6).length))}>›</button>
+                <button type="button" aria-label="Previous slide" onClick={() => setHeroSlide(current => (current + (2 + data.filter((recipe: any) => recipe.image).slice(0, 6).length)) % (3 + data.filter((recipe: any) => recipe.image).slice(0, 6).length))}>‹</button>
+                <div className="opening-slide-dots">{Array.from({length:3 + data.filter((recipe: any) => recipe.image).slice(0, 6).length}, (_, index) => <button key={index} type="button" aria-label={'Show slide ' + (index + 1)} className={heroSlide === index ? 'active' : ''} onClick={() => setHeroSlide(index)}/>)}</div>
+                <button type="button" aria-label="Next slide" onClick={() => setHeroSlide(current => (current + 1) % (3 + data.filter((recipe: any) => recipe.image).slice(0, 6).length))}>›</button>
               </div>
             </div>
           </section>
@@ -2328,7 +2330,7 @@ And there's a whole Laughs section, because onions make people cry enough alread
          <main className="content sweets-page">
            <small>THE INTERNATIONAL SWEET TABLE</small>
            <h1>Bakes, treats &amp; little delights.</h1>
-          <p>Of course, this is a cookbook! BUT I have NOT forgotten those of you who, like myself, DO love baked and sweet things. That’s why I’ve also created this Baking section, which I hope you’ll enjoy.</p>
+          <p>Of course, this is a cookbook! BUT I have NOT forgotten those of you who, like myself, DO love baked goods and sweet treats. That’s why I’ve also created this Baking section, which I hope you will enjoy.</p>
            <div className="sweets-intro-strip"><b>FROM CRÊPES TO CANNOLI</b><span>Four easy-to-follow recipes · More treats can be added over time</span></div>
            <section className="grid">{sweetTreats.map(card)}</section>
            <section className="sweet-facts"><small>THE LITTLE-KNOWN BITS</small><h2>Sweet facts worth sharing.</h2>{sweetTreats.map(treat => <article key={treat.id}><b>{treat.name}</b><p>{treat.fact}</p></article>)}</section>
