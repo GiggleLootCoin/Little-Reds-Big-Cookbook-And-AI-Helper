@@ -2520,3 +2520,43 @@ header .brand-wordmark small{margin-top:5px!important;color:#f1d8b1!important;fo
 .photo-no-image small,.book-recipe-no-image small{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#c8b7a6}
 .book-recipe-no-image{height:290px;min-height:220px;margin:20px 0 28px;border:1px solid #65414a;border-radius:10px}
 @media(max-width:650px){.book-recipe-no-image{height:220px}}
+
+
+/* Little Red's atmospheric live-wallpaper layer */
+.app{position:relative;isolation:isolate;background:#100d0e;color:#f8eee3}
+body,html{background:#100d0e;color:#f8eee3}
+.app:before{content:"";position:fixed;inset:-18%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 14% 18%,rgba(190,48,49,.24),transparent 36%),radial-gradient(ellipse at 83% 34%,rgba(177,119,73,.15),transparent 33%),radial-gradient(ellipse at 48% 92%,rgba(104,25,44,.24),transparent 40%);background-size:150% 150%;animation:redWallpaperFlow 34s ease-in-out infinite alternate;will-change:background-position,filter}
+@keyframes redWallpaperFlow{0%{background-position:0% 0%;filter:hue-rotate(-7deg)}50%{background-position:100% 45%;filter:hue-rotate(5deg)}100%{background-position:28% 100%;filter:hue-rotate(-3deg)}}
+.app>.ambient-lights{opacity:.9}
+.brand-mark{width:52px;height:52px;flex:0 0 52px;display:grid;place-items:center;border:1px solid rgba(231,174,119,.8);border-radius:15px;background:linear-gradient(145deg,#a72d2b 0%,#401a20 55%,#171014 100%);box-shadow:0 0 0 4px rgba(179,57,48,.12),0 10px 28px rgba(0,0,0,.4);transform:none}
+.brand-mark span{font:italic 25px/1 'DM Serif Display',Georgia,serif;color:#fff0d9;letter-spacing:-.08em}
+.brand.brand-wordmark{gap:3px;color:#fff8ed;letter-spacing:1.5px}
+.brand.brand-wordmark b{font:400 19px/1.05 'DM Serif Display',Georgia,serif;letter-spacing:.01em;color:#fff4e8}
+.brand.brand-wordmark span{font:400 13px/1.1 'DM Serif Display',Georgia,serif;color:#f18a6c;letter-spacing:.08em}
+.brand.brand-wordmark small{font-size:7px;letter-spacing:.11em;color:#d7bda9}
+header{background:rgba(18,13,15,.88);border-bottom:1px solid rgba(218,158,117,.24);box-shadow:0 8px 32px rgba(0,0,0,.2)}
+.signature-food-art-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;padding:clamp(25px,5vw,60px);background:radial-gradient(ellipse at 70% 30%,rgba(188,82,52,.42),transparent 44%),linear-gradient(145deg,#251517,#100d0e 70%);color:#fff1e4}
+.signature-food-art-placeholder span,.ingredient-art-placeholder span{font-size:9px;font-weight:900;letter-spacing:.22em;color:#f3a17b}
+.signature-food-art-placeholder b{font:400 clamp(32px,4vw,52px)/1.05 'DM Serif Display',Georgia,serif}
+.ingredient-art-placeholder{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 55% 40%,rgba(205,102,66,.5),transparent 42%),linear-gradient(135deg,#251719,#110e10);color:#fff}
+.ingredient-art-placeholder span{padding:18px 24px;border:1px solid rgba(244,189,142,.65);border-radius:99px;background:rgba(22,13,14,.45)}
+.image-unavailable{background:linear-gradient(145deg,#211719,#100d0e)!important}
+.photo-no-image{min-height:100%;display:grid;align-content:center;justify-items:center;gap:7px;background:radial-gradient(ellipse at center,rgba(192,69,56,.22),transparent 70%);color:#e9c7b0}
+@media(max-width:760px){header{height:auto;min-height:76px;flex-wrap:wrap;gap:10px;padding:10px 14px}.brand.brand-wordmark b{font-size:17px}.brand.brand-wordmark small{font-size:6px}header nav{order:3;width:100%;overflow-x:auto;justify-content:flex-start;margin:0;padding:2px 0 5px}header nav button{white-space:nowrap;padding:9px 11px;font-size:9px}.header-actions{margin-left:auto}}
+@media(prefers-reduced-motion:reduce){.app:before,.ambient-lights i{animation:none!important}}
+
+header .brand-wordmark{display:flex;flex-direction:column;gap:3px;min-width:max-content;color:#fff8ed}
+header .brand-mark img{display:block;width:100%;height:100%;object-fit:cover;border-radius:13px}
+
+/* International baked goods and sweet treats */
+.sweets-page{padding-bottom:70px}
+.sweets-intro-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:24px 0;padding:17px 20px;border:1px solid rgba(222,163,117,.32);border-radius:14px;background:linear-gradient(110deg,rgba(116,35,42,.42),rgba(35,20,24,.72));color:#f8e8d8}
+.sweets-intro-strip b,.sweet-facts>small{font-size:10px;letter-spacing:.18em;color:#f2bb84}
+.sweets-intro-strip span{font-size:12px;color:#d9c7bd}
+.sweet-facts{margin:42px 0 20px;padding:28px;border:1px solid rgba(222,163,117,.25);border-radius:18px;background:rgba(25,17,19,.72)}
+.sweet-facts h2{font:400 clamp(25px,4vw,38px)/1.1 'DM Serif Display',Georgia,serif;color:#fff0df;margin:10px 0 20px}
+.sweet-facts article{padding:14px 0;border-top:1px solid rgba(222,163,117,.18)}
+.sweet-facts article b{color:#f2c18d}
+.sweet-facts article p{margin:6px 0 0;color:#d9cbc3;line-height:1.65}
+.sweets-note{font-size:12px;color:#c9b8b0;line-height:1.7}
+@media(max-width:650px){.sweets-intro-strip{align-items:flex-start;flex-direction:column}.sweet-facts{padding:20px}}

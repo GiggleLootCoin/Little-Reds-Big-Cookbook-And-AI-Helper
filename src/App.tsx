@@ -47,8 +47,7 @@ const recipeData = [
     region: 'British',
     time: 60,
     servings: 4,
-    image:
-      appImage('images/food/recipe-pie.jpg'),
+    image: appImage('images/food/recipe-pie.jpg'),
     intro: 'Rich beef and vegetable filling under buttery golden mash.',
     chefTip: "For a crisp top, let the filling stop bubbling before you spread on the mash. Rough the surface with a fork so the ridges turn golden.",
     ingredients: [
@@ -108,8 +107,7 @@ const recipeData = [
     region: 'British',
     time: 35,
     servings: 4,
-    image:
-      appImage('images/food/recipe-bangers-and-mash.jpg'),
+    image: appImage('images/food/recipe-bangers-and-mash.jpg'),
     intro: 'Sausages, buttery mash and rich onion gravy.',
     chefTip: "Give the onions time to soften and turn golden before adding flour. That slow cooking is where the gravy gets its sweetness.",
     ingredients: [
@@ -168,8 +166,7 @@ const recipeData = [
     region: 'Italy',
     time: 25,
     servings: 4,
-    image:
-      appImage('images/food/recipe-carbonara.jpg'),
+    image: appImage('images/food/recipe-carbonara.jpg'),
     intro: 'Silky pasta with egg, cheese, pepper and crisp pancetta.',
     chefTip: "Take the pan off the heat before adding the egg mixture. A little hot pasta water at a time makes the sauce silky rather than scrambled.",
     ingredients: [
@@ -194,8 +191,7 @@ const recipeData = [
     region: 'India',
     time: 35,
     servings: 4,
-    image:
-      appImage('images/food/recipe-red-lentil-dal.jpg'),
+    image: appImage('images/food/recipe-red-lentil-dal.jpg'),
     intro: 'Comforting red lentils simmered with warming spices.',
     chefTip: "Red lentils thicken as they stand. Keep a little hot water nearby and loosen the dal just before serving if it has become too thick.",
     ingredients: [
@@ -227,8 +223,7 @@ const recipeData = [
     region: 'India',
     time: 30,
     servings: 4,
-    image:
-      appImage('images/food/recipe-chickpea-curry.jpg'),
+    image: appImage('images/food/recipe-chickpea-curry.jpg'),
     intro: 'Chickpeas in a gently spiced coconut tomato sauce.',
     chefTip: "Keep the curry at a gentle simmer once the coconut milk is added. Finish by tasting for salt and a little acidity rather than adding more curry paste blindly.",
     ingredients: [
@@ -258,8 +253,7 @@ const recipeData = [
     region: 'China',
     time: 15,
     servings: 2,
-    image:
-      appImage('images/food/recipe-egg-fried-rice.jpg'),
+    image: appImage('images/food/recipe-egg-fried-rice.jpg'),
     intro: 'A quick wok meal with chilled rice, egg and vegetables.',
     chefTip: "Cold, separated rice is the secret. Break up clumps before it hits the wok and cook in batches if your pan is small.",
     ingredients: [
@@ -286,8 +280,7 @@ const recipeData = [
     region: 'West Africa',
     time: 45,
     servings: 4,
-    image:
-      appImage('images/food/recipe-jollof-rice.jpg'),
+    image: appImage('images/food/recipe-jollof-rice.jpg'),
     intro: 'Rice cooked in a rich tomato and pepper base.',
     chefTip: "Let the tomato and pepper base reduce until concentrated before adding the rice. Once covered, keep the heat low and resist frequent stirring.",
     ingredients: [
@@ -317,8 +310,7 @@ const recipeData = [
     region: 'Jamaica',
     time: 35,
     servings: 4,
-    image:
-      appImage('images/food/recipe-rice-and-peas.jpg'),
+    image: appImage('images/food/recipe-rice-and-peas.jpg'),
     intro: 'Rice and kidney beans simmered with coconut and thyme.',
     chefTip: "Keep the Scotch bonnet whole and unpierced for gentle fragrance. Remove it before fluffing; breaking it can make the rice unexpectedly hot.",
     ingredients: [
@@ -349,8 +341,7 @@ const recipeData = [
     region: 'North Africa',
     time: 25,
     servings: 2,
-    image:
-      appImage('images/food/recipe-shakshuka.jpg'),
+    image: appImage('images/food/recipe-shakshuka.jpg'),
     intro: 'Eggs gently cooked in spiced tomato and pepper sauce.',
     chefTip: "Reduce the tomato sauce until it can hold the eggs in place. That prevents the whites spreading thinly and overcooking before they set.",
     ingredients: [
@@ -378,8 +369,7 @@ const recipeData = [
     region: 'Levant',
     time: 60,
     servings: 4,
-    image:
-      appImage('images/food/recipe-chicken-shawarma.jpg'),
+    image: appImage('images/food/recipe-chicken-shawarma.jpg'),
     intro: 'Spiced yoghurt-marinated chicken in warm flatbreads.',
     chefTip: "Marinate in the refrigerator, not on the counter. After roasting, rest the chicken before slicing so the juices stay in the meat.",
     ingredients: [
@@ -407,8 +397,7 @@ const recipeData = [
     region: 'British',
     time: 50,
     servings: 6,
-    image:
-      appImage('images/food/recipe-apple-crumble.jpg'),
+    image: appImage('images/food/recipe-apple-crumble.jpg'),
     intro: 'Tender cinnamon apples beneath a buttery golden crumble.',
     chefTip: "Use cold butter and rub it in lightly. Stop when you have coarse crumbs; compacting the topping makes it heavy instead of crisp.",
     ingredients: [
@@ -435,8 +424,7 @@ const recipeData = [
     region: 'United States',
     time: 30,
     servings: 4,
-    image:
-      appImage('images/food/recipe-macaroni-cheese.jpg'),
+    image: appImage('images/food/recipe-macaroni-cheese.jpg'),
     intro: 'Cheddar sauce wrapped around tender macaroni.',
     chefTip: "Let the béchamel thicken before adding the cheese, then take it off the heat. Gentle melting helps keep the sauce smooth.",
     ingredients: [
@@ -463,8 +451,7 @@ const recipeData = [
     region: 'Middle East',
     time: 55,
     servings: 4,
-    image:
-      appImage('images/food/recipe-falafel.jpg'),
+    image: appImage('images/food/recipe-falafel.jpg'),
     intro: 'Herby chickpea patties for wraps and salads.',
     chefTip: "Dry the chickpeas exceptionally well and keep some texture when pulsing. Fry one test patty first; add a little flour if it breaks apart.",
     ingredients: [
@@ -491,8 +478,7 @@ const recipeData = [
     region: 'France',
     time: 50,
     servings: 4,
-    image:
-      appImage('images/food/recipe-ratatouille.jpg'),
+    image: appImage('images/food/recipe-ratatouille.jpg'),
     intro: 'Rustic vegetable stew with tomato, aubergine and courgette.',
     chefTip: "Brown the aubergine and courgette in batches. Crowding the pan makes them steam, and the finished dish loses its depth of flavour.",
     ingredients: [
@@ -521,8 +507,7 @@ const recipeData = [
     region: 'United States',
     time: 20,
     servings: 4,
-    image:
-      appImage('images/food/recipe-pancakes.jpg'),
+    image: appImage('images/food/recipe-pancakes.jpg'),
     intro: 'Soft pancakes for fruit, syrup or savoury toppings.',
     chefTip: "A few small lumps are better than an overmixed batter. Turn the pancakes when bubbles appear and the edges begin to look set.",
     ingredients: [
@@ -549,8 +534,7 @@ const recipeData = [
     region: 'Greece',
     time: 60,
     servings: 4,
-    image:
-      appImage('images/food/recipe-greek-lemon-potatoes.jpg'),
+    image: appImage('images/food/recipe-greek-lemon-potatoes.jpg'),
     intro: 'Golden wedges roasted with lemon, garlic and oregano.',
     chefTip: "Cut the wedges evenly and turn them as they roast. They should be tender inside, with sticky lemony edges and golden corners.",
     ingredients: [
@@ -943,9 +927,17 @@ const kitchenLaughs = {
   ]
 };
 
+
+const sweetTreats = [
+{id:'sweet-crepes',name:'French Crêpes',region:'France',time:25,servings:4,image:appImage('images/food/sweet-crepes.jpg'),intro:'Thin, tender French pancakes for lemon and sugar, fruit or chocolate.',chefTip:'Rest the batter for 15 minutes if possible. Use a well-heated non-stick pan and a thin layer of batter.',ingredients:['125 g plain flour','2 eggs','300 ml milk','1 tbsp melted butter, plus a little for the pan','1 tsp sugar (optional)','Pinch of salt','Lemon wedges and sugar, or your favourite filling'],steps:['Put the flour and salt in a bowl. Make a well and add the eggs.','Whisk while gradually pouring in the milk until smooth and about the thickness of single cream. Stir in the melted butter. Rest for 15 minutes if possible.','Warm a lightly buttered non-stick frying pan over medium heat. Pour in a small ladle of batter and swirl into a thin layer.','Cook for 60–90 seconds until the edges lift and the underside is lightly golden. Loosen, turn carefully and cook the other side for 30–45 seconds.','Repeat with the remaining batter. Serve with lemon and sugar, fresh fruit or a filling you enjoy.'],tags:['flour','egg','milk','butter','lemon'],fact:'Crêpes are especially associated with Brittany in north-western France. La Chandeleur is a French celebration traditionally linked with making and eating crêpes.'},
+{id:'sweet-baklava',name:'Easy Turkish-Style Baklava',region:'Türkiye',time:55,servings:8,image:appImage('images/food/sweet-baklava.jpg'),intro:'Crisp filo layers with chopped nuts and a fragrant lemon syrup.',chefTip:'Keep unused filo covered with a clean, slightly damp tea towel. Pour cooled syrup over hot baklava, or hot syrup over cooled pastry.',ingredients:['200 g filo pastry, thawed if frozen','150 g chopped pistachios or walnuts','100 g melted butter','100 g sugar','100 ml water','1 tbsp lemon juice','1 tsp honey (optional)'],steps:['Heat the oven to 180°C conventional / 160°C fan. Lightly butter a small baking tin, about 20 cm square.','Unroll the filo. Cut sheets to fit and keep the stack covered. Brush the tin with butter, add a sheet of filo and brush lightly with butter. Repeat with about half the sheets.','Scatter the chopped nuts evenly over the pastry. Layer the remaining filo on top, brushing each sheet with butter.','With a sharp knife, cut into small diamonds or squares before baking. Bake for 30–35 minutes until deeply golden and crisp.','Simmer the sugar and water for 5 minutes. Remove from the heat and stir in the lemon juice and honey.','Pour the syrup evenly over the hot pastry. Leave to cool completely so the syrup can soak in, then separate the pieces and serve.'],tags:['filo','pistachio','walnut','butter','lemon','honey'],fact:'Baklava has a long history across the former Ottoman culinary world. Recipes vary by region, nut, shape and syrup.'},
+{id:'sweet-churros',name:'Cinnamon-Sugar Churros',region:'Spain / Mexico',time:35,servings:4,image:appImage('images/food/sweet-churros.jpg'),intro:'Golden ridged dough sticks rolled in cinnamon sugar, lovely with chocolate dip.',chefTip:'Use a sturdy piping bag and star nozzle. Never pipe directly over hot oil.',ingredients:['150 ml water','40 g butter','1 tbsp sugar','Pinch of salt','125 g plain flour','1 egg','Oil for frying','3 tbsp caster sugar','1 tsp ground cinnamon','100 g chocolate and 100 ml milk for an optional dip'],steps:['Stir the water, butter, 1 tbsp sugar and salt in a saucepan. Bring just to a boil, then remove from the heat.','Add the flour all at once and stir firmly until a smooth dough forms and pulls away from the sides. Cool for 5 minutes, then beat in the egg until combined.','Spoon into a sturdy piping bag fitted with a large star nozzle. Mix the caster sugar and cinnamon in a shallow bowl.','Heat frying oil in a deep, heavy pan, never more than one-third full, to 170–175°C. Use a thermometer and never leave it unattended.','Pipe short lengths onto a clean tray, then lower carefully into the oil in small batches. Fry for 3–4 minutes, turning, until golden and cooked through. Drain on a rack or kitchen paper.','While warm, roll in cinnamon sugar. For a dip, gently warm the chocolate with the milk, stirring until smooth. Serve straight away.'],tags:['flour','butter','egg','cinnamon','chocolate'],fact:'Churros are enjoyed in Spain and across Latin America, but their shape, thickness and favourite accompaniments differ from place to place.'},
+{id:'sweet-cannoli',name:'Traditional Sicilian Cannoli',region:'Sicily, Italy',time:60,servings:8,image:appImage('images/food/sweet-cannoli.jpg'),intro:'Crisp fried pastry tubes filled with sweet ricotta, chocolate chips and pistachio.',chefTip:'Drain the ricotta until thick and dry. Wrap the pastry firmly around metal cannoli tubes and seal the edge with a little beaten egg.',ingredients:['250 g plain flour','25 g caster sugar','25 g cold butter, cubed','1 egg yolk','75 ml Marsala wine or dry white wine, added gradually','1 tsp white wine vinegar','Pinch of salt','1 egg white, lightly beaten, to seal','Neutral oil for deep-frying','300 g ricotta, well drained','75 g icing sugar','40 g mini chocolate chips','25 g chopped pistachios','½ tsp vanilla extract','Icing sugar, to dust'],steps:['Mix the flour, caster sugar and salt in a bowl. Rub in the cold butter until the mixture resembles fine breadcrumbs.','Add the egg yolk, vinegar and most of the Marsala. Mix to a firm dough, adding the remaining wine a little at a time only if needed. Knead briefly until smooth, wrap and chill for 30 minutes.','Roll the dough very thinly on a lightly floured surface. Cut circles about 10 cm wide, then wrap each around a lightly oiled metal cannoli tube. Brush one edge with egg white and press firmly to seal.','Heat oil in a deep, heavy pan, never more than one-third full, to 170–175°C. Fry the shells in small batches for about 1–2 minutes until blistered and golden. Use metal tongs, keep the tubes away from the pan sides and never leave hot oil unattended. Drain on a rack and allow to cool before carefully sliding off the tubes.','Beat the drained ricotta with the icing sugar and vanilla until smooth. Fold in the chocolate chips. Keep the filling chilled until needed.','Pipe the ricotta filling into both ends of each completely cooled shell. Dip the ends in chopped pistachios, dust with icing sugar and serve soon after filling so the shells stay crisp.'],tags:['flour','ricotta','icing sugar','chocolate','pistachio','Marsala'],fact:'Traditional Sicilian cannoli are fried pastry tubes filled with sweetened ricotta. The word cannoli is the plural of cannolo, meaning a little tube.'}
+];
+
 const seenRecipeIds = new Set<string>();
 const seenRecipeNames = new Set<string>();
-const data = recipeData.filter((recipe) => {
+const data = [...recipeData, ...sweetTreats].filter((recipe) => {
   const id = String(recipe.id || '').trim().toLowerCase();
   const name = String(recipe.name || '').trim().toLowerCase().replace(/[^a-z0-9]+/g, ' ');
   if (!id || !name || seenRecipeIds.has(id) || seenRecipeNames.has(name)) return false;
@@ -958,6 +950,7 @@ const nav = [
   ['tips', 'Tips & How To’s'],
   ['laughs', 'The Laughs'],
   ['discover', 'Recipes'],
+  ['sweets', 'Bakes & Sweets'],
   ['ingredients', 'Ingredients'],
   ['places', 'Explore'],
   ['book', 'Cookbook'],
@@ -1848,7 +1841,7 @@ function App() {
         <div className="brand brand-wordmark" aria-label="Little Red’s Big Cookbook and AI Helper">
           <b>Little Red’s</b>
           <span>Big Cookbook</span>
-          <small>AND AI HELPER</small>
+          <small>BY LittleRedBigSmile · AND AI HELPER</small>
         </div>
         <nav>
           {nav.map(n => (
@@ -2007,10 +2000,10 @@ function App() {
             <div className="opening-slide-frame">
               {[
                 { image: appImage('images/cookbook-cover-original.png'), title: 'Little Red’s Big Cookbook', eyebrow: 'THE ORIGINAL EDITION', copy: 'A beautiful collection of food, ideas and inspiration by LittleRedBigSmile.', recipe: null, cover: true },
-                ...data.slice(0, 6).map((recipe: any) => ({ image: recipe.image, title: recipe.name, eyebrow: recipe.region.toUpperCase() + ' · ' + recipe.time + ' MINUTES', copy: recipe.intro, recipe, cover: false }))
+                ...data.filter((recipe: any) => recipe.image).slice(0, 6).map((recipe: any) => ({ image: recipe.image, title: recipe.name, eyebrow: recipe.region.toUpperCase() + ' · ' + recipe.time + ' MINUTES', copy: recipe.intro, recipe, cover: false }))
               ].map((slide, index) => (
                 <div key={index} className={'opening-slide ' + (heroSlide === index ? 'is-active' : '')} aria-hidden={heroSlide !== index}>
-                  <img src={slide.image} alt={slide.cover ? 'Original Little Red’s Big Cookbook cover by LittleRedBigSmile' : slide.title} className={slide.cover ? 'slide-cover-image' : ''} fetchPriority={index === 0 ? 'high' : 'auto'} decoding="async"/>
+                  <img src={slide.image} onError={showFoodFallback} alt={slide.cover ? 'Original Little Red’s Big Cookbook cover by LittleRedBigSmile' : slide.title} className={slide.cover ? 'slide-cover-image' : ''} fetchPriority={index === 0 ? 'high' : 'auto'} decoding="async"/>
                   <div className="opening-slide-shade"/>
                   <div className="opening-slide-caption">
                     <small>{slide.eyebrow}</small><h2>{slide.title}</h2><p>{slide.copy}</p>
@@ -2020,9 +2013,9 @@ function App() {
                 </div>
               ))}
               <div className="opening-slide-controls">
-                <button type="button" aria-label="Previous slide" onClick={() => setHeroSlide(current => (current + 6) % 7)}>‹</button>
-                <div className="opening-slide-dots">{Array.from({length:7}, (_, index) => <button key={index} type="button" aria-label={'Show slide ' + (index + 1)} className={heroSlide === index ? 'active' : ''} onClick={() => setHeroSlide(index)}/>)}</div>
-                <button type="button" aria-label="Next slide" onClick={() => setHeroSlide(current => (current + 1) % 7)}>›</button>
+                <button type="button" aria-label="Previous slide" onClick={() => setHeroSlide(current => (current + (4 + data.filter((recipe: any) => recipe.image).slice(0, 6).length) - 1) % (1 + data.filter((recipe: any) => recipe.image).slice(0, 6).length))}>‹</button>
+                <div className="opening-slide-dots">{Array.from({length:1 + data.filter((recipe: any) => recipe.image).slice(0, 6).length}, (_, index) => <button key={index} type="button" aria-label={'Show slide ' + (index + 1)} className={heroSlide === index ? 'active' : ''} onClick={() => setHeroSlide(index)}/>)}</div>
+                <button type="button" aria-label="Next slide" onClick={() => setHeroSlide(current => (current + 1) % (4 + data.filter((recipe: any) => recipe.image).slice(0, 6).length))}>›</button>
               </div>
             </div>
           </section>
@@ -2049,7 +2042,7 @@ function App() {
               <div className="signature-byline"><span>MADE WITH CARE</span><b>LittleRedBigSmile</b></div>
             </div>
             <div className="signature-image signature-book-art">
-              <img src={appImage('images/food/recipe-ratatouille.jpg')} alt="A colourful plate of French ratatouille made with vegetables" fetchPriority="high" decoding="async"/>
+              <img src={''} alt="A colourful plate of French ratatouille made with vegetables" fetchPriority="high" decoding="async"/>
               <div className="signature-image-shade"/>
               <div className="signature-image-caption">
                 <small>GOOD FOOD · GOOD MUSIC · GOOD POSSIBILITIES</small>
@@ -2137,7 +2130,7 @@ And there's a whole Laughs section, because onions make people cry enough alread
             </div>
           </section>
           <section className="ingredient-callout">
-            <div className="ingredient-art"><img src={appImage('images/food/photo-1540420773420-3366772f4999.webp')} alt="Fresh seasonal ingredients" loading="lazy" decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/><span className="ingredient-stamp">USE WHAT<br/>YOU’VE GOT</span></div>
+            <div className="ingredient-art"><img src={''} alt="Fresh seasonal ingredients" loading="lazy" decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/><span className="ingredient-stamp">USE WHAT<br/>YOU’VE GOT</span></div>
             <div className="ingredient-copy"><small>02 / MAKE THE MOST OF IT</small><h2>Your fridge.<br/><em>Your rules.</em></h2><p>Got half a bag of potatoes? A tin of chickpeas? A few bits and pieces that need using up? Start with what you have and see what you can make. Spend wisely, use things up and make a meal that suits you. No lectures — just useful ideas.</p><button onClick={() => setPage('ingredients')}>FIND SOMETHING TO MAKE <span>↗</span></button></div>
           </section>
 
@@ -2317,7 +2310,7 @@ And there's a whole Laughs section, because onions make people cry enough alread
         </main>
  ) : page === 'places' ? (
         <main className="places-page">
-          <section className="places-hero"><span className="places-kicker">A TASTE OF SOMETHING DIFFERENT</span><h1>So many flavours.<br/><em>So many good things to cook.</em></h1><p>Take a look at dishes, flavours and cooking traditions from different places. Choose a region and see what takes your fancy.</p><img src={appImage('images/food/recipe-chickpea-tagine.jpg')} alt="Moroccan chickpea tagine with vegetables" loading="lazy" decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/></section>
+          <section className="places-hero"><span className="places-kicker">A TASTE OF SOMETHING DIFFERENT</span><h1>So many flavours.<br/><em>So many good things to cook.</em></h1><p>Take a look at dishes, flavours and cooking traditions from different places. Choose a region and see what takes your fancy.</p><img src={''} alt="Moroccan chickpea tagine with vegetables" loading="lazy" decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/></section>
           <section className="places-grid">{[
             {name:'Britain',region:'British',note:'Comfort food and much-loved British classics',img:'recipe-bangers-and-mash.jpg'},
             {name:'Ireland',region:'Irish',note:'Hearty Irish cooking, warming stews and homely favourites',img:'recipe-irish-stew.jpg'},
@@ -2331,7 +2324,17 @@ And there's a whole Laughs section, because onions make people cry enough alread
           ].map(place=><button className="place-card" key={place.region} onClick={()=>{setRegion(place.region);setPage('discover')}}><img src={appImage('images/food/'+place.img)} alt={place.name} loading="lazy" decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/><span className="place-shade"/><span className="place-copy"><small>EXPLORE THE FLAVOURS</small><b>{place.name}</b><i>{place.note}</i><strong>VIEW RECIPES ↗</strong></span></button>)}</section>
           <p className="places-note">Ideas inspired by different food traditions, made approachable for everyday home cooking.</p>
         </main>
-      ) : page === 'discover' ? (
+      ) : page === 'sweets' ? (
+         <main className="content sweets-page">
+           <small>THE INTERNATIONAL SWEET TABLE</small>
+           <h1>Bakes, treats &amp; little delights.</h1>
+          <p>Of course, this is a cookbook! BUT I have NOT forgotten those of you who, like myself, DO love baked and sweet things. That’s why I’ve also created this Baking section, which I hope you’ll enjoy.</p>
+           <div className="sweets-intro-strip"><b>FROM CRÊPES TO CANNOLI</b><span>Four easy-to-follow recipes · More treats can be added over time</span></div>
+           <section className="grid">{sweetTreats.map(card)}</section>
+           <section className="sweet-facts"><small>THE LITTLE-KNOWN BITS</small><h2>Sweet facts worth sharing.</h2>{sweetTreats.map(treat => <article key={treat.id}><b>{treat.name}</b><p>{treat.fact}</p></article>)}</section>
+           <p className="sweets-note">Kitchen safety: take extra care with hot oil and hot syrup. Keep children and pets away from the hob, never leave hot oil unattended, and allow baked treats to cool before serving.</p>
+         </main>
+       ) : page === 'discover' ? (
         <main className="content">
           <small>THE RECIPE COLLECTION</small>
           <h1>Explore the cookbook.</h1>
