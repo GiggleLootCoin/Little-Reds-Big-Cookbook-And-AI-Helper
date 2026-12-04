@@ -48,7 +48,7 @@ const recipeData = [
     time: 60,
     servings: 4,
     image:
-      appImage('images/food/photo-1547592180-85f173990554.webp'),
+      appImage('images/food/recipe-pie.jpg'),
     intro: 'Rich beef and vegetable filling under buttery golden mash.',
     chefTip: "For a crisp top, let the filling stop bubbling before you spread on the mash. Rough the surface with a fork so the ridges turn golden.",
     ingredients: [
@@ -79,7 +79,7 @@ const recipeData = [
     region: 'British',
     time: 60,
     servings: 4,
-    image: appImage('images/food/photo-1778449433152-17ebe1083b5b.webp'),
+    image: appImage('images/food/recipe-fish-and-chips.jpg'),
     intro: 'Crisp battered white fish with chunky chips and lemon.',
     chefTip: "Keep the batter very cold and the fish dry. Fry in small batches so the oil temperature stays steady and the coating stays crisp.",
     ingredients: [
@@ -109,7 +109,7 @@ const recipeData = [
     time: 35,
     servings: 4,
     image:
-      appImage('images/food/photo-1544025162-d76694265947.webp'),
+      appImage('images/food/recipe-bangers-and-mash.jpg'),
     intro: 'Sausages, buttery mash and rich onion gravy.',
     chefTip: "Give the onions time to soften and turn golden before adding flour. That slow cooking is where the gravy gets its sweetness.",
     ingredients: [
@@ -138,7 +138,7 @@ const recipeData = [
     region: 'Irish',
     time: 110,
     servings: 4,
-    image: appImage('images/food/photo-1579208030886-b937da0925dc.webp'),
+    image: appImage('images/food/recipe-irish-stew.jpg'),
     intro: 'A comforting one-pot stew with tender lamb, potatoes, carrots and herbs.',
     chefTip: 'Keep the stew at a gentle simmer rather than a hard boil. The lamb becomes tender and the broth stays clear.',
     ingredients: [
@@ -169,7 +169,7 @@ const recipeData = [
     time: 25,
     servings: 4,
     image:
-      appImage('images/food/photo-1551183053-bf91a1d81141.webp'),
+      appImage('images/food/recipe-carbonara.jpg'),
     intro: 'Silky pasta with egg, cheese, pepper and crisp pancetta.',
     chefTip: "Take the pan off the heat before adding the egg mixture. A little hot pasta water at a time makes the sauce silky rather than scrambled.",
     ingredients: [
@@ -195,7 +195,7 @@ const recipeData = [
     time: 35,
     servings: 4,
     image:
-      appImage('images/food/photo-1546833999-b9f581a1996d.webp'),
+      appImage('images/food/recipe-red-lentil-dal.jpg'),
     intro: 'Comforting red lentils simmered with warming spices.',
     chefTip: "Red lentils thicken as they stand. Keep a little hot water nearby and loosen the dal just before serving if it has become too thick.",
     ingredients: [
@@ -228,7 +228,7 @@ const recipeData = [
     time: 30,
     servings: 4,
     image:
-      appImage('images/food/photo-1603894584373-5ac82b2ae398.webp'),
+      appImage('images/food/recipe-chickpea-curry.jpg'),
     intro: 'Chickpeas in a gently spiced coconut tomato sauce.',
     chefTip: "Keep the curry at a gentle simmer once the coconut milk is added. Finish by tasting for salt and a little acidity rather than adding more curry paste blindly.",
     ingredients: [
@@ -259,7 +259,7 @@ const recipeData = [
     time: 15,
     servings: 2,
     image:
-      appImage('images/food/photo-1603133872878-684f208fb84b.webp'),
+      appImage('images/food/recipe-egg-fried-rice.jpg'),
     intro: 'A quick wok meal with chilled rice, egg and vegetables.',
     chefTip: "Cold, separated rice is the secret. Break up clumps before it hits the wok and cook in batches if your pan is small.",
     ingredients: [
@@ -287,7 +287,7 @@ const recipeData = [
     time: 45,
     servings: 4,
     image:
-      appImage('images/food/photo-1512058564366-18510be2db19.webp'),
+      appImage('images/food/recipe-jollof-rice.jpg'),
     intro: 'Rice cooked in a rich tomato and pepper base.',
     chefTip: "Let the tomato and pepper base reduce until concentrated before adding the rice. Once covered, keep the heat low and resist frequent stirring.",
     ingredients: [
@@ -318,7 +318,7 @@ const recipeData = [
     time: 35,
     servings: 4,
     image:
-      appImage('images/food/photo-1516684732162-798a0062be99.webp'),
+      appImage('images/food/recipe-rice-and-peas.jpg'),
     intro: 'Rice and kidney beans simmered with coconut and thyme.',
     chefTip: "Keep the Scotch bonnet whole and unpierced for gentle fragrance. Remove it before fluffing; breaking it can make the rice unexpectedly hot.",
     ingredients: [
@@ -350,7 +350,7 @@ const recipeData = [
     time: 25,
     servings: 2,
     image:
-      appImage('images/food/photo-1590412200988-a436970781fa.webp'),
+      appImage('images/food/recipe-shakshuka.jpg'),
     intro: 'Eggs gently cooked in spiced tomato and pepper sauce.',
     chefTip: "Reduce the tomato sauce until it can hold the eggs in place. That prevents the whites spreading thinly and overcooking before they set.",
     ingredients: [
@@ -379,7 +379,7 @@ const recipeData = [
     time: 60,
     servings: 4,
     image:
-      appImage('images/food/photo-1529006557810-274b9b2fc783.webp'),
+      appImage('images/food/recipe-chicken-shawarma.jpg'),
     intro: 'Spiced yoghurt-marinated chicken in warm flatbreads.',
     chefTip: "Marinate in the refrigerator, not on the counter. After roasting, rest the chicken before slicing so the juices stay in the meat.",
     ingredients: [
@@ -408,7 +408,7 @@ const recipeData = [
     time: 50,
     servings: 6,
     image:
-      appImage('images/food/photo-1767065584578-19a28c672512.webp'),
+      appImage('images/food/recipe-apple-crumble.jpg'),
     intro: 'Tender cinnamon apples beneath a buttery golden crumble.',
     chefTip: "Use cold butter and rub it in lightly. Stop when you have coarse crumbs; compacting the topping makes it heavy instead of crisp.",
     ingredients: [
@@ -436,7 +436,7 @@ const recipeData = [
     time: 30,
     servings: 4,
     image:
-      appImage('images/food/photo-1543339494-b4cd4f7ba686.webp'),
+      appImage('images/food/recipe-macaroni-cheese.jpg'),
     intro: 'Cheddar sauce wrapped around tender macaroni.',
     chefTip: "Let the béchamel thicken before adding the cheese, then take it off the heat. Gentle melting helps keep the sauce smooth.",
     ingredients: [
@@ -464,7 +464,7 @@ const recipeData = [
     time: 55,
     servings: 4,
     image:
-      appImage('images/food/photo-1593001874117-c99c800e3eb8.webp'),
+      appImage('images/food/recipe-falafel.jpg'),
     intro: 'Herby chickpea patties for wraps and salads.',
     chefTip: "Dry the chickpeas exceptionally well and keep some texture when pulsing. Fry one test patty first; add a little flour if it breaks apart.",
     ingredients: [
@@ -492,7 +492,7 @@ const recipeData = [
     time: 50,
     servings: 4,
     image:
-      appImage('images/food/photo-1476124369491-e7addf5db371.webp'),
+      appImage('images/food/recipe-ratatouille.jpg'),
     intro: 'Rustic vegetable stew with tomato, aubergine and courgette.',
     chefTip: "Brown the aubergine and courgette in batches. Crowding the pan makes them steam, and the finished dish loses its depth of flavour.",
     ingredients: [
@@ -522,7 +522,7 @@ const recipeData = [
     time: 20,
     servings: 4,
     image:
-      appImage('images/food/photo-1528207776546-365bb710ee93.webp'),
+      appImage('images/food/recipe-pancakes.jpg'),
     intro: 'Soft pancakes for fruit, syrup or savoury toppings.',
     chefTip: "A few small lumps are better than an overmixed batter. Turn the pancakes when bubbles appear and the edges begin to look set.",
     ingredients: [
@@ -550,7 +550,7 @@ const recipeData = [
     time: 60,
     servings: 4,
     image:
-      appImage('images/food/photo-1518977676601-b53f82aba655.webp'),
+      appImage('images/food/recipe-greek-lemon-potatoes.jpg'),
     intro: 'Golden wedges roasted with lemon, garlic and oregano.',
     chefTip: "Cut the wedges evenly and turn them as they roast. They should be tender inside, with sticky lemony edges and golden corners.",
     ingredients: [
@@ -576,7 +576,7 @@ const recipeData = [
     region: 'Morocco',
     time: 40,
     servings: 4,
-    image: appImage('images/food/photo-1565557623262-b51c2513a641.webp'),
+    image: appImage('images/food/recipe-chickpea-tagine.jpg'),
     intro: 'A gently spiced chickpea and vegetable stew with apricots.',
     chefTip: "Cut the carrots evenly so they soften together. Taste at the end: the apricots bring sweetness, so season carefully to keep the stew balanced.",
     ingredients: [
@@ -723,7 +723,7 @@ const recipeData = [
     region: 'British',
     time: 150,
     servings: 6,
-    image: appImage('images/food/photo-1519699788450-ad34386a3bfc.webp'),
+    image: appImage('images/food/recipe-beef-stew.jpg'),
     intro: 'Tender beef, carrots and potatoes in a rich, savoury gravy.',
     chefTip: "A gentle simmer is the secret. Keep the bubbles lazy, not fierce, and give the stew time for the beef to become properly tender.",
     ingredients: [
@@ -754,7 +754,7 @@ const recipeData = [
     region: 'Comfort Food',
     time: 45,
     servings: 4,
-    image: appImage('images/food/photo-1672667509988-baade9ade083.webp'),
+    image: appImage('images/food/recipe-chicken-soup.jpg'),
     intro: 'A comforting bowl of chicken, vegetables and fragrant broth.',
     chefTip: "Cut the vegetables to a similar size so they cook evenly. Keep the broth at a gentle simmer to leave the chicken tender.",
     ingredients: [
@@ -785,7 +785,7 @@ const recipeData = [
     region: 'Baking',
     time: 65,
     servings: 10,
-    image: appImage('images/food/photo-1632931057788-645c49bc0db5.webp'),
+    image: appImage('images/food/recipe-banana-bread.jpg'),
     intro: 'A soft, fragrant loaf that makes good use of ripe bananas.',
     chefTip: "Use very ripe, spotty bananas and stop mixing as soon as the flour disappears. Overmixing makes the loaf tough.",
     ingredients: [
@@ -815,7 +815,7 @@ const recipeData = [
     region: 'Everyday Cooking',
     time: 50,
     servings: 4,
-    image: appImage('images/food/photo-1659603903007-28c60a54687d.webp'),
+    image: appImage('images/food/recipe-roasted-vegetables.jpg'),
     intro: 'Colourful seasonal vegetables with crisp edges and fragrant herbs.',
     chefTip: "Give the vegetables room on the tray. If they are crowded they steam instead of roasting and caramelising.",
     ingredients: [
@@ -2039,7 +2039,7 @@ function App() {
               <div className="signature-byline"><span>MADE WITH CARE</span><b>LittleRedBigSmile</b></div>
             </div>
             <div className="signature-image signature-book-art">
-              <img src={appImage('images/food/photo-1547592180-85f173990554.webp')} alt="A beautiful spread of colourful, freshly prepared food" fetchPriority="high" decoding="async"/>
+              <img src={appImage('images/food/recipe-ratatouille.jpg')} alt="A colourful plate of French ratatouille made with vegetables" fetchPriority="high" decoding="async"/>
               <div className="signature-image-shade"/>
               <div className="signature-image-caption">
                 <small>GOOD FOOD · GOOD MUSIC · GOOD POSSIBILITIES</small>
@@ -2272,7 +2272,7 @@ And there's a whole Laughs section, because onions make people cry enough alread
         </main>
  ) : page === 'places' ? (
         <main className="places-page">
-          <section className="places-hero"><span className="places-kicker">A TASTE OF SOMETHING DIFFERENT</span><h1>So many flavours.<br/><em>So many good things to cook.</em></h1><p>Take a look at dishes, flavours and cooking traditions from different places. Choose a region and see what takes your fancy.</p><img src={appImage('images/food/photo-1547592180-85f173990554.webp')} alt="A colourful table of food" loading="lazy" decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/></section>
+          <section className="places-hero"><span className="places-kicker">A TASTE OF SOMETHING DIFFERENT</span><h1>So many flavours.<br/><em>So many good things to cook.</em></h1><p>Take a look at dishes, flavours and cooking traditions from different places. Choose a region and see what takes your fancy.</p><img src={appImage('images/food/recipe-chickpea-tagine.jpg')} alt="Moroccan chickpea tagine with vegetables" loading="lazy" decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/></section>
           <section className="places-grid">{[
             {name:'Britain',region:'British',note:'Comfort food and much-loved British classics',img:'photo-1544025162-d76694265947'},
             {name:'Ireland',region:'Irish',note:'Hearty Irish cooking, warming stews and homely favourites',img:'photo-1547592180-85f173990554'},
@@ -2383,7 +2383,7 @@ And there's a whole Laughs section, because onions make people cry enough alread
           <div className="recipe-box-tools"><span>{myRecipes.length + saved.length} recipes kept in this browser</span><button type="button" onClick={() => { const blob = new Blob([JSON.stringify({ version: 1, exportedAt: new Date().toISOString(), savedRecipeIds: saved, personalRecipes: myRecipes }, null, 2)], { type: 'application/json' }); const url = URL.createObjectURL(blob); const link = document.createElement('a'); link.href = url; link.download = 'little-reds-recipe-box-backup.json'; link.click(); URL.revokeObjectURL(url); }}><Download size={15}/> BACK UP MY RECIPE BOX</button></div>
           <section className="recipe-box-add">
             <div><span>{editingRecipeId ? 'UPDATE YOUR OWN CREATION' : 'ADD SOMETHING OF YOUR OWN'}</span><h2>{editingRecipeId ? 'Give your recipe a refresh.' : 'Put your recipe in the book.'}</h2><p>Save your own dishes with ingredients, clear steps, notes and a collection name.</p></div>
-            <form onSubmit={event => { event.preventDefault(); if (!recipeDraftName.trim() || !recipeDraftIngredients.trim() || !recipeDraftSteps.trim()) return; const recipe = { id: 'my-recipe-' + Date.now(), name: recipeDraftName.trim(), region: recipeDraftRegion.trim() || 'My kitchen', time: Math.max(1, Number(recipeDraftTime) || 30), servings: Math.max(1, Number(recipeDraftServings) || 4), image: appImage('images/food/photo-1547592180-85f173990554.webp'), intro: recipeDraftNotes.trim() || 'A recipe from your own kitchen.', chefTip: recipeDraftNotes.trim(), ingredients: recipeDraftIngredients.split('\n').map((x:string)=>x.trim()).filter(Boolean), steps: recipeDraftSteps.split('\n').map((x:string)=>x.trim()).filter(Boolean), tags: recipeDraftIngredients.toLowerCase().split(/[^a-z]+/).filter(Boolean), collection: recipeDraftCollection.trim() || 'My favourites', personalNotes: recipeDraftNotes.trim(), createdAt: Date.now(), custom: true }; if (editingRecipeId) { setMyRecipes(items => items.map(item => item.id === editingRecipeId ? { ...recipe, id: editingRecipeId, createdAt: item.createdAt || Date.now() } : item)); setEditingRecipeId(''); } else { setMyRecipes(items => [recipe, ...items]); } setRecipeDraftName(''); setRecipeDraftIngredients(''); setRecipeDraftSteps(''); setRecipeDraftNotes(''); }}>
+            <form onSubmit={event => { event.preventDefault(); if (!recipeDraftName.trim() || !recipeDraftIngredients.trim() || !recipeDraftSteps.trim()) return; const recipe = { id: 'my-recipe-' + Date.now(), name: recipeDraftName.trim(), region: recipeDraftRegion.trim() || 'My kitchen', time: Math.max(1, Number(recipeDraftTime) || 30), servings: Math.max(1, Number(recipeDraftServings) || 4), image: appImage('images/food/recipe-roasted-vegetables.jpg'), intro: recipeDraftNotes.trim() || 'A recipe from your own kitchen.', chefTip: recipeDraftNotes.trim(), ingredients: recipeDraftIngredients.split('\n').map((x:string)=>x.trim()).filter(Boolean), steps: recipeDraftSteps.split('\n').map((x:string)=>x.trim()).filter(Boolean), tags: recipeDraftIngredients.toLowerCase().split(/[^a-z]+/).filter(Boolean), collection: recipeDraftCollection.trim() || 'My favourites', personalNotes: recipeDraftNotes.trim(), createdAt: Date.now(), custom: true }; if (editingRecipeId) { setMyRecipes(items => items.map(item => item.id === editingRecipeId ? { ...recipe, id: editingRecipeId, createdAt: item.createdAt || Date.now() } : item)); setEditingRecipeId(''); } else { setMyRecipes(items => [recipe, ...items]); } setRecipeDraftName(''); setRecipeDraftIngredients(''); setRecipeDraftSteps(''); setRecipeDraftNotes(''); }}>
               <label>Recipe name<input required value={recipeDraftName} onChange={e=>setRecipeDraftName(e.target.value)} placeholder="e.g. Mum’s Sunday stew"/></label>
               <div className="recipe-box-form-row"><label>Collection<input value={recipeDraftCollection} onChange={e=>setRecipeDraftCollection(e.target.value)} placeholder="My favourites"/></label><label>Category / origin<input value={recipeDraftRegion} onChange={e=>setRecipeDraftRegion(e.target.value)} placeholder="My kitchen"/></label></div>
               <div className="recipe-box-form-row"><label>Prep and cook time (minutes)<input type="number" min="1" value={recipeDraftTime} onChange={e=>setRecipeDraftTime(e.target.value)}/></label><label>Servings<input type="number" min="1" value={recipeDraftServings} onChange={e=>setRecipeDraftServings(e.target.value)}/></label></div>
@@ -2406,7 +2406,7 @@ And there's a whole Laughs section, because onions make people cry enough alread
       ) : page === 'about' ? (
         <main className="content information-page about-complete">
           <small>A QUICK GUIDE</small><h1>Everything you can do.<br/><em>And how to do it.</em></h1>
-          <p className="about-intro">The cookbook, kitchen tools and AI Helper are all together here. This guide shows you what’s included, where to find it and how to use it.</p>
+          <p className="about-intro">The cookbook, kitchen tools and AI Helper are all together here. This guide shows you what’s included, where to find it and how to use it. <a href={appImage('photo-credits.html')} target="_blank" rel="noreferrer">View food photograph credits and licences.</a></p>
           <section className="install-guide" aria-labelledby="install-guide-title">
             <div className="install-guide-art"><img src={appImage('images/cookbook-cover-original.png')} alt="The cookbook cover used as the app icon" decoding="async"/></div>
             <div className="install-guide-copy">
@@ -2432,7 +2432,7 @@ And there's a whole Laughs section, because onions make people cry enough alread
           <section><h2>06 · Privacy in plain English</h2><p>Your favourites, recipes, ingredient preferences, chats, saved memories and gallery images stay on this device. They won’t automatically appear on another phone. Keep a backup of anything important.</p><p>When you use AI, live search, photo analysis or image creation, the text, search, photo or prompt you submit is sent to the service needed to complete your request.</p><p>Do not submit passwords, payment details, confidential material or private photographs. AI can make mistakes; check important allergy and food-safety information carefully.</p></section>
           <section><h2>A note from the creator</h2><p>I’m LittleRedBigSmile, and I created this cookbook myself to make a useful, welcoming space for food, curiosity, learning and creativity. Thank you for being here and supporting my work.</p></section>
           <section><h2>What the app does</h2><p>Use the cookbook to find recipes, discover dishes from ingredients, calculate quantities, ask Red’s AI Helper questions, analyse photos, create images and enjoy spoken conversations. Some features need an internet connection.</p></section>
-          <section><h2>Translate & listen in your language</h2><p>Use the language drop-down near the top of every page to translate visible cookbook text from English into frequently chosen languages. Tap <b>Listen in this language</b> to hear the translated page read aloud using a matching voice already available on your phone. Red’s AI Helper and Live Voice also use the selected conversation language. Translation is provided by Google and needs an internet connection; your phone must have a text-to-speech voice for spoken playback. Some embedded content, images and third-party players may remain in their original language.</p></section>
+          <section><h2>Translate & listen in your language</h2><p>Use the language drop-down near the top of every page to translate visible cookbook text from English into frequently chosen languages. Tap <b>Listen in this language</b> to hear the translated page read aloud using a compatible free Piper neural voice. Install a voice once and it is saved on this device. Red’s AI Helper and Live Voice also use the selected conversation language. Translation is provided by Google and needs an internet connection; a matching Piper voice must be available for spoken playback in that language. Some embedded content, images and third-party players may remain in their original language.</p></section>
           <section className="local-data-management"><h2>Manage what this device remembers</h2><p>These controls only remove the selected category from this browser on this device. Each action asks you to confirm first. Download a backup of anything important before deleting it.</p><div className="local-data-actions">
             <button type="button" onClick={deleteAllChatHistory}>DELETE ALL CHAT HISTORY</button>
             <button type="button" onClick={clearSavedFavourites}>CLEAR COOKBOOK FAVOURITES</button>
