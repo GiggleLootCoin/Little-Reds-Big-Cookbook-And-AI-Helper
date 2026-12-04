@@ -132,6 +132,7 @@ test('ingredient discovery sends selected ingredients straight to the AI for mor
 });
 
 test('personal recipes never borrow an unrelated stock dish photograph', () => {
+  const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
   assert.ok(app.includes("image: '', intro: recipeDraftNotes.trim()"));
   assert.ok(app.includes('className="photo-no-image"'));
   assert.ok(app.includes('className="book-recipe-no-image"'));
