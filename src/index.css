@@ -1353,14 +1353,20 @@ main,section,article,aside,nav,header,footer{
   .book-toolbar *, .signature-cover *, .signature-copy * {
     color:#f5f0e9!important;
   }
-  input[type="checkbox"],input[type="radio"] {
-    appearance:none!important;-webkit-appearance:none!important;
-    width:0!important;height:0!important;min-width:0!important;
-    margin:0!important;padding:0!important;border:0!important;
-    opacity:0!important;pointer-events:none!important;
-  }
+
 }
 
+
+/* Keep real settings controls visible and usable on touch screens. */
+@media screen {
+  input[type="checkbox"],input[type="radio"] {
+    appearance:auto!important;-webkit-appearance:auto!important;
+    width:18px!important;height:18px!important;min-width:18px!important;
+    margin:0 8px 0 0!important;padding:0!important;
+    opacity:1!important;pointer-events:auto!important;
+    accent-color:#e64b3e!important;vertical-align:middle;cursor:pointer;
+  }
+}
 
 /* RELEASE FIX: remove the remaining light editorial panels on every screen */
 @media screen {
@@ -1399,10 +1405,7 @@ main,section,article,aside,nav,header,footer{
   .collection-image {background:#151619!important}
   .ingredient-copy>button,
   .feature-heading>button {color:#ff9878!important;border-color:#805044!important}
-  input[type="checkbox"],input[type="radio"] {
-    appearance:none!important;-webkit-appearance:none!important;
-    display:none!important;width:0!important;height:0!important;
-  }
+
 }
 
 
