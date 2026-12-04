@@ -52,7 +52,7 @@ export default function AuthScreen({ user, onContinue }: Props) {
         <button type="button" onClick={onContinue} style={primary}>CONTINUE TO THE COOKBOOK</button>
         <button type="button" disabled={busy} onClick={signOut} style={secondary}>{busy?'PLEASE WAIT…':'SIGN OUT'}</button>
       </> : <>
-        <p style={{color:'#c9b9b6',lineHeight:1.6}}>Sign in to use Red’s AI Helper and access your private areas. The public cookbook remains open to everyone.</p>
+        <p style={{color:'#c9b9b6',lineHeight:1.6}}>Signing in is optional. The cookbook, Red’s AI Helper, hands-free voice and device-local recipe saves are available to guests without an account. Create an account only if you want to sign in; your locally saved items stay on this device.</p>
         <div style={{display:'flex',gap:8,margin:'18px 0'}}>
           <button type="button" onClick={()=>{setMode('signin');setError('');setMessage('');}} style={mode==='signin'?tabOn:tabOff}>SIGN IN</button>
           <button type="button" onClick={()=>{setMode('signup');setError('');setMessage('');}} style={mode==='signup'?tabOn:tabOff}>CREATE ACCOUNT</button>
