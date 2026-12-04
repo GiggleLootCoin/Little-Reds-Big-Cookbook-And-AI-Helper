@@ -2572,3 +2572,36 @@ header .brand-mark img{display:block;width:100%;height:100%;object-fit:cover;bor
 .idea-library li{padding:3px 0;color:#eee0d7;font-size:13px;line-height:1.45}
 .no-bake-library{border-color:rgba(237,166,113,.48);background:radial-gradient(ellipse at 90% 0%,rgba(156,61,54,.24),transparent 42%),linear-gradient(145deg,rgba(50,25,30,.97),rgba(20,15,17,.97))}
 .kindness-note{border-color:rgba(230,177,132,.4);background:linear-gradient(120deg,rgba(74,34,37,.82),rgba(25,18,20,.94))}
+
+
+/* FINAL REPAIR: render the cookbook food photograph in normal document flow.
+   This avoids absolute-position sizing and old cover-art overrides hiding it. */
+.signature-book-art{
+  position:relative!important;
+  display:block!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  width:100%!important;
+  height:clamp(340px,58vw,560px)!important;
+  min-height:340px!important;
+  background:#171014 url("https://gigglelootcoin.github.io/Little-Reds-Big-Cookbook-And-AI-Helper/images/lasagne.webp?rev=20261204b") center/cover no-repeat!important;
+}
+.signature-book-art>img{
+  position:relative!important;
+  inset:auto!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:340px!important;
+  max-width:none!important;
+  object-fit:cover!important;
+  object-position:center!important;
+  padding:0!important;
+  margin:0!important;
+  background:transparent!important;
+  filter:none!important;
+  animation:none!important;
+  z-index:0!important;
+}
+.signature-book-art .signature-image-shade{z-index:1!important}
+.signature-book-art .signature-image-caption{z-index:2!important}
