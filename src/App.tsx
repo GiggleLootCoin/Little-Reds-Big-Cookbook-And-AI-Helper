@@ -2157,7 +2157,7 @@ And there's a whole Laughs section, because onions make people cry enough alread
             </div>
           </section>
           <section className="ingredient-callout">
-            <div className="ingredient-art"><img src={appImage('images/tomato-soup.webp')} alt="A real photograph of homemade tomato soup, an example of a meal made from everyday ingredients" loading="lazy" decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/><span className="ingredient-stamp">USE WHAT<br/>YOU’VE GOT</span></div>
+            <div className="ingredient-art"><img src={appImage('images/food/photo-1540420773420-3366772f4999.webp')} alt="Fresh colourful ingredients ready to be turned into an affordable homemade meal" loading="lazy" decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/><span className="ingredient-stamp">USE WHAT<br/>YOU’VE GOT</span></div>
             <div className="ingredient-copy"><small>02 / MAKE THE MOST OF IT</small><h2>Your fridge.<br/><em>Your rules.</em></h2><p>Got half a bag of potatoes? A tin of chickpeas? A few bits and pieces that need using up? Start with what you have and see what you can make. Spend wisely, use things up and make a meal that suits you. No lectures — just useful ideas.</p><button onClick={() => setPage('ingredients')}>FIND SOMETHING TO MAKE <span>↗</span></button></div>
           </section>
 
