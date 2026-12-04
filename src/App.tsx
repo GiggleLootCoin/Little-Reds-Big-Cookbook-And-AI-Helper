@@ -2331,7 +2331,7 @@ And there's a whole Laughs section, because onions make people cry enough alread
          <main className="content sweets-page">
            <small>THE INTERNATIONAL SWEET TABLE</small>
            <h1>Bakes, treats &amp; little delights.</h1>
-           <p>Take a sweet little trip through different baking traditions. Each recipe has clear steps, familiar measurements and a photograph of the actual treat. Start with what you have and make it your own.</p>
+          <p>Of course, this is a cookbook! BUT I have NOT forgotten those of you who, like myself, DO love baked and sweet things. That’s why I’ve also created this Baking section, which I hope you’ll enjoy.</p>
            <div className="sweets-intro-strip"><b>FROM CRÊPES TO CANNOLI</b><span>Four easy-to-follow recipes · More treats can be added over time</span></div>
            <section className="grid">{sweetTreats.map(card)}</section>
            <section className="sweet-facts"><small>THE LITTLE-KNOWN BITS</small><h2>Sweet facts worth sharing.</h2>{sweetTreats.map(treat => <article key={treat.id}><b>{treat.name}</b><p>{treat.fact}</p></article>)}</section>
