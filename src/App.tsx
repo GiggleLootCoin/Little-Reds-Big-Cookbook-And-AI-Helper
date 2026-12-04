@@ -927,9 +927,17 @@ const kitchenLaughs = {
   ]
 };
 
+
+const sweetTreats = [
+{id:'sweet-crepes',name:'French Crêpes',region:'France',time:25,servings:4,image:appImage('images/food/sweet-crepes.jpg'),intro:'Thin, tender French pancakes for lemon and sugar, fruit or chocolate.',chefTip:'Rest the batter for 15 minutes if possible. Use a well-heated non-stick pan and a thin layer of batter.',ingredients:['125 g plain flour','2 eggs','300 ml milk','1 tbsp melted butter, plus a little for the pan','1 tsp sugar (optional)','Pinch of salt','Lemon wedges and sugar, or your favourite filling'],steps:['Put the flour and salt in a bowl. Make a well and add the eggs.','Whisk while gradually pouring in the milk until smooth and about the thickness of single cream. Stir in the melted butter. Rest for 15 minutes if possible.','Warm a lightly buttered non-stick frying pan over medium heat. Pour in a small ladle of batter and swirl into a thin layer.','Cook for 60–90 seconds until the edges lift and the underside is lightly golden. Loosen, turn carefully and cook the other side for 30–45 seconds.','Repeat with the remaining batter. Serve with lemon and sugar, fresh fruit or a filling you enjoy.'],tags:['flour','egg','milk','butter','lemon'],fact:'Crêpes are especially associated with Brittany in north-western France. La Chandeleur is a French celebration traditionally linked with making and eating crêpes.'},
+{id:'sweet-baklava',name:'Easy Turkish-Style Baklava',region:'Türkiye',time:55,servings:8,image:appImage('images/food/sweet-baklava.jpg'),intro:'Crisp filo layers with chopped nuts and a fragrant lemon syrup.',chefTip:'Keep unused filo covered with a clean, slightly damp tea towel. Pour cooled syrup over hot baklava, or hot syrup over cooled pastry.',ingredients:['200 g filo pastry, thawed if frozen','150 g chopped pistachios or walnuts','100 g melted butter','100 g sugar','100 ml water','1 tbsp lemon juice','1 tsp honey (optional)'],steps:['Heat the oven to 180°C conventional / 160°C fan. Lightly butter a small baking tin, about 20 cm square.','Unroll the filo. Cut sheets to fit and keep the stack covered. Brush the tin with butter, add a sheet of filo and brush lightly with butter. Repeat with about half the sheets.','Scatter the chopped nuts evenly over the pastry. Layer the remaining filo on top, brushing each sheet with butter.','With a sharp knife, cut into small diamonds or squares before baking. Bake for 30–35 minutes until deeply golden and crisp.','Simmer the sugar and water for 5 minutes. Remove from the heat and stir in the lemon juice and honey.','Pour the syrup evenly over the hot pastry. Leave to cool completely so the syrup can soak in, then separate the pieces and serve.'],tags:['filo','pistachio','walnut','butter','lemon','honey'],fact:'Baklava has a long history across the former Ottoman culinary world. Recipes vary by region, nut, shape and syrup.'},
+{id:'sweet-churros',name:'Cinnamon-Sugar Churros',region:'Spain / Mexico',time:35,servings:4,image:appImage('images/food/sweet-churros.jpg'),intro:'Golden ridged dough sticks rolled in cinnamon sugar, lovely with chocolate dip.',chefTip:'Use a sturdy piping bag and star nozzle. Never pipe directly over hot oil.',ingredients:['150 ml water','40 g butter','1 tbsp sugar','Pinch of salt','125 g plain flour','1 egg','Oil for frying','3 tbsp caster sugar','1 tsp ground cinnamon','100 g chocolate and 100 ml milk for an optional dip'],steps:['Stir the water, butter, 1 tbsp sugar and salt in a saucepan. Bring just to a boil, then remove from the heat.','Add the flour all at once and stir firmly until a smooth dough forms and pulls away from the sides. Cool for 5 minutes, then beat in the egg until combined.','Spoon into a sturdy piping bag fitted with a large star nozzle. Mix the caster sugar and cinnamon in a shallow bowl.','Heat frying oil in a deep, heavy pan, never more than one-third full, to 170–175°C. Use a thermometer and never leave it unattended.','Pipe short lengths onto a clean tray, then lower carefully into the oil in small batches. Fry for 3–4 minutes, turning, until golden and cooked through. Drain on a rack or kitchen paper.','While warm, roll in cinnamon sugar. For a dip, gently warm the chocolate with the milk, stirring until smooth. Serve straight away.'],tags:['flour','butter','egg','cinnamon','chocolate'],fact:'Churros are enjoyed in Spain and across Latin America, but their shape, thickness and favourite accompaniments differ from place to place.'},
+{id:'sweet-cannoli',name:'Sicilian-Style Cannoli Cups',region:'Italy',time:20,servings:6,image:appImage('images/food/sweet-cannoli.jpg'),intro:'A simple no-fry version inspired by Sicilian cannoli, with crisp pastry cups and sweet ricotta filling.',chefTip:'Drain ricotta in a sieve in the fridge if it looks wet. Fill the pastry just before serving so it stays crisp.',ingredients:['6 small ready-made sweet pastry cases or crisp cannoli shells','250 g ricotta','40 g icing sugar, plus extra to dust','½ tsp vanilla extract','25 g mini chocolate chips','1 tbsp finely chopped pistachios or orange zest'],steps:['If the ricotta is watery, place it in a fine sieve over a bowl and chill for 30 minutes to drain.','Beat the ricotta, icing sugar and vanilla until smooth and creamy. Taste and add a little more icing sugar if you prefer.','Fold in the chocolate chips and either the pistachios or orange zest.','Spoon or pipe the filling into the pastry cases just before serving.','Dust lightly with icing sugar and serve. Keep unused filling covered in the fridge.'],tags:['ricotta','icing sugar','vanilla','chocolate','pistachio','orange'],fact:'Traditional Sicilian cannoli are crisp fried pastry tubes filled with sweetened ricotta. These cups are a quicker shortcut, not the traditional shell.'}
+];
+
 const seenRecipeIds = new Set<string>();
 const seenRecipeNames = new Set<string>();
-const data = recipeData.filter((recipe) => {
+const data = [...recipeData, ...sweetTreats].filter((recipe) => {
   const id = String(recipe.id || '').trim().toLowerCase();
   const name = String(recipe.name || '').trim().toLowerCase().replace(/[^a-z0-9]+/g, ' ');
   if (!id || !name || seenRecipeIds.has(id) || seenRecipeNames.has(name)) return false;
@@ -942,6 +950,7 @@ const nav = [
   ['tips', 'Tips & How To’s'],
   ['laughs', 'The Laughs'],
   ['discover', 'Recipes'],
+  ['sweets', 'Bakes & Sweets'],
   ['ingredients', 'Ingredients'],
   ['places', 'Explore'],
   ['book', 'Cookbook'],
@@ -2318,7 +2327,17 @@ And there's a whole Laughs section, because onions make people cry enough alread
           ].map(place=><button className="place-card" key={place.region} onClick={()=>{setRegion(place.region);setPage('discover')}}><img src={appImage('images/food/'+place.img)} alt={place.name} loading="lazy" decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/><span className="place-shade"/><span className="place-copy"><small>EXPLORE THE FLAVOURS</small><b>{place.name}</b><i>{place.note}</i><strong>VIEW RECIPES ↗</strong></span></button>)}</section>
           <p className="places-note">Ideas inspired by different food traditions, made approachable for everyday home cooking.</p>
         </main>
-      ) : page === 'discover' ? (
+      ) : page === 'sweets' ? (
+         <main className="content sweets-page">
+           <small>THE INTERNATIONAL SWEET TABLE</small>
+           <h1>Bakes, treats &amp; little delights.</h1>
+           <p>Take a sweet little trip through different baking traditions. Each recipe has clear steps, familiar measurements and a photograph of the actual treat. Start with what you have and make it your own.</p>
+           <div className="sweets-intro-strip"><b>FROM CRÊPES TO CANNOLI</b><span>Four easy-to-follow recipes · More treats can be added over time</span></div>
+           <section className="grid">{sweetTreats.map(card)}</section>
+           <section className="sweet-facts"><small>THE LITTLE-KNOWN BITS</small><h2>Sweet facts worth sharing.</h2>{sweetTreats.map(treat => <article key={treat.id}><b>{treat.name}</b><p>{treat.fact}</p></article>)}</section>
+           <p className="sweets-note">Kitchen safety: take extra care with hot oil and hot syrup. Keep children and pets away from the hob, never leave hot oil unattended, and allow baked treats to cool before serving.</p>
+         </main>
+       ) : page === 'discover' ? (
         <main className="content">
           <small>THE RECIPE COLLECTION</small>
           <h1>Explore the cookbook.</h1>
