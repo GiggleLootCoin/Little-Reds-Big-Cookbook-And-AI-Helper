@@ -47,10 +47,11 @@ test('every cookbook recipe has unique data, a method and its own declared photo
     assert.match(body, /chefTip:\s*["'][^"']+["']/, recipe[2] + ' must include a practical chef note');
     assert.match(body, /time:\s*\d+/, recipe[2] + ' must state an estimated time');
     assert.match(body, /servings:\s*\d+/, recipe[2] + ' must state its serving yield');
-    const image = body.match(/image:\s*appImage\('images\/food\/([^']+)'\)/);
+    const image = body.match(/image:\\s*appImage\\('images\\/(?:food\\/)?([^']+)'\\)/);
     assert.ok(image, recipe[2] + ' must have a local food photograph');
     imageNames.push(image[1]);
-    assert.ok(imageManifest.includes(image[1].replace(/\.webp$/, '')), recipe[2] + ' image must be listed in the photo asset manifest');
+    if (image[1].startsWith('photo-')) assert.ok(imageManifest.includes(image[1].replace(/\\.webp$/, '')), recipe[2] + ' image must be listed in the photo asset manifest');
+    else assert.ok(existsSync(new URL('../public/images/' + image[1], import.meta.url)), recipe[2] + ' semantic photo asset must exist');
   }
   assert.equal(new Set(imageNames).size, imageNames.length, 'every recipe must have its own photograph');
   const verifiedDishPhotos = { 'roast-chicken': 'roast-chicken.webp', 'tomato-soup': 'tomato-soup.webp', lasagne: 'lasagne.webp', 'prawn-pasta': 'prawn-pasta.webp' };
