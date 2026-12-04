@@ -593,7 +593,7 @@ const recipeData = [
     region: 'British',
     time: 110,
     servings: 4,
-    image: appImage('images/food/recipe-roast-chicken.jpg'),
+    image: 'https://images.unsplash.com/photo-1630564510846-09d14907db47?auto=format&fit=crop&fm=jpg&q=92&w=2400',
     intro: 'Golden roast chicken with crisp-edged seasonal vegetables.',
     chefTip: "Dry the skin thoroughly before roasting and use a thermometer at the thickest part of the thigh. Resting is essential before carving.",
     ingredients: [
@@ -622,7 +622,7 @@ const recipeData = [
     region: 'Comfort Food',
     time: 35,
     servings: 4,
-    image: appImage('images/food/recipe-tomato-soup.jpg'),
+    image: 'https://images.unsplash.com/photo-1776429054130-480a95531159?auto=format&fit=crop&fm=jpg&q=92&w=2400',
     intro: 'A velvety tomato soup with a crisp, cheesy toasted sandwich.',
     chefTip: "Cook the onion gently without browning it. For the smoothest soup, blend carefully in batches and keep the lid vented for hot steam.",
     ingredients: [
@@ -652,7 +652,7 @@ const recipeData = [
     region: 'Italy',
     time: 95,
     servings: 6,
-    image: appImage('images/food/recipe-lasagne.jpg'),
+    image: 'https://images.unsplash.com/photo-1759409117421-1a64af35f118?auto=format&fit=crop&fm=jpg&q=92&w=2400',
     intro: 'Layers of slow-simmered beef ragù, creamy white sauce and pasta.',
     chefTip: "The ragù should be thick, not watery. Rest the baked lasagne for 10–15 minutes so the layers settle and each slice holds its shape.",
     ingredients: [
@@ -685,7 +685,7 @@ const recipeData = [
     region: 'Italy',
     time: 25,
     servings: 4,
-    image: appImage('images/food/recipe-prawn-pasta.jpg'),
+    image: 'https://images.unsplash.com/photo-1759283100861-b967347ea7ae?auto=format&fit=crop&fm=jpg&q=92&w=2400',
     intro: 'Juicy prawns tossed with spaghetti, garlic, lemon and parsley.',
     chefTip: "Prawns cook quickly and turn rubbery if left too long. Have the pasta ready and finish everything together with lemon and pasta water.",
     ingredients: [
@@ -2024,10 +2024,10 @@ function App() {
             <div className="opening-slide-frame">
               {[
                 { image: appImage('images/cookbook-cover-original.png'), title: 'Little Red’s Big Cookbook', eyebrow: 'THE ORIGINAL EDITION', copy: 'A beautiful collection of food, ideas and inspiration by LittleRedBigSmile.', recipe: null, cover: true },
-                { image: appImage('images/lasagne.jpg'), title: 'Homemade Lasagne', eyebrow: 'COMFORT FOOD · ITALIAN-INSPIRED', copy: 'Layers of pasta, rich tomato sauce and a golden baked top.', recipe: null, cover: false },
-                { image: appImage('images/prawn-pasta.jpg'), title: 'Prawn Pasta', eyebrow: 'FRESHLY PREPARED · SEAFOOD', copy: 'A colourful pasta dish with prawns, ready for a lovely meal.', recipe: null, cover: false },
-                { image: appImage('images/roast-chicken.jpg'), title: 'Roast Chicken', eyebrow: 'A FAMILY FAVOURITE', copy: 'Golden roast chicken, photographed as a real finished dish.', recipe: null, cover: false },
-                { image: appImage('images/tomato-soup.jpg'), title: 'Homemade Tomato Soup', eyebrow: 'SIMPLE · COMFORTING · BUDGET-FRIENDLY', copy: 'A warming bowl made for dipping, sharing and enjoying.', recipe: null, cover: false }
+                { image: 'https://images.unsplash.com/photo-1759409117421-1a64af35f118?auto=format&fit=crop&fm=jpg&q=92&w=2400', title: 'Homemade Lasagne', eyebrow: 'COMFORT FOOD · ITALIAN-INSPIRED', copy: 'Layers of pasta, rich tomato sauce and a golden baked top.', recipe: null, cover: false },
+                { image: 'https://images.unsplash.com/photo-1759283100861-b967347ea7ae?auto=format&fit=crop&fm=jpg&q=92&w=2400', title: 'Prawn Pasta', eyebrow: 'FRESHLY PREPARED · SEAFOOD', copy: 'A colourful pasta dish with prawns, ready for a lovely meal.', recipe: null, cover: false },
+                { image: 'https://images.unsplash.com/photo-1630564510846-09d14907db47?auto=format&fit=crop&fm=jpg&q=92&w=2400', title: 'Roast Chicken', eyebrow: 'A FAMILY FAVOURITE', copy: 'Golden roast chicken, photographed as a real finished dish.', recipe: null, cover: false },
+                { image: 'https://images.unsplash.com/photo-1776429054130-480a95531159?auto=format&fit=crop&fm=jpg&q=92&w=2400', title: 'Homemade Tomato Soup', eyebrow: 'SIMPLE · COMFORTING · BUDGET-FRIENDLY', copy: 'A warming bowl made for dipping, sharing and enjoying.', recipe: null, cover: false }
               ].map((slide, index) => (
                 <div key={index} className={'opening-slide ' + (heroSlide === index ? 'is-active' : '')} aria-hidden={heroSlide !== index}>
                   <img src={slide.image} onError={showFoodFallback} alt={slide.cover ? 'Original Little Red’s Big Cookbook cover by LittleRedBigSmile' : ('creator' in slide && slide.creator) ? slide.title + ', photograph of cookbook creator LittleRedBigSmile' : slide.title} className={slide.cover ? 'slide-cover-image' : ''} fetchPriority={index === 0 ? 'high' : 'auto'} decoding="async"/>
@@ -2048,7 +2048,7 @@ function App() {
           </section>
           <section className="signature-cover">
             <div className="signature-copy">
-              <div className="signature-food-atmosphere" aria-hidden="true"><img src={appImage('images/lasagne.jpg')} alt="" fetchPriority="high" decoding="async"/></div>
+              <div className="signature-food-atmosphere" aria-hidden="true"><img src={'https://images.unsplash.com/photo-1759409117421-1a64af35f118?auto=format&fit=crop&fm=jpg&q=92&w=2400'} alt="" fetchPriority="high" decoding="async"/></div>
               <div className="cookbook-welcome">
                 <p className="cookbook-welcome-slogan">Hey Good Lookin! Let’s Get To Cooking!</p>
                 <p className="cookbook-welcome-back">Welcome back, <strong>{welcomeName}</strong>! {welcomeBackLine}</p>
