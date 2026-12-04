@@ -609,7 +609,7 @@ const recipeData = [
     region: 'British',
     time: 110,
     servings: 4,
-    image: appImage('images/food/photo-1708782342502-0ae2053682c2.webp'),
+    image: appImage('images/roast-chicken.webp'),
     intro: 'Golden roast chicken with crisp-edged seasonal vegetables.',
     chefTip: "Dry the skin thoroughly before roasting and use a thermometer at the thickest part of the thigh. Resting is essential before carving.",
     ingredients: [
@@ -638,7 +638,7 @@ const recipeData = [
     region: 'Comfort Food',
     time: 35,
     servings: 4,
-    image: appImage('images/food/photo-1620418029653-f708dd37096a.webp'),
+    image: appImage('images/tomato-soup.webp'),
     intro: 'A velvety tomato soup with a crisp, cheesy toasted sandwich.',
     chefTip: "Cook the onion gently without browning it. For the smoothest soup, blend carefully in batches and keep the lid vented for hot steam.",
     ingredients: [
@@ -668,7 +668,7 @@ const recipeData = [
     region: 'Italy',
     time: 95,
     servings: 6,
-    image: appImage('images/food/photo-1760390952710-b0e010ec4e50.webp'),
+    image: appImage('images/lasagne.webp'),
     intro: 'Layers of slow-simmered beef ragù, creamy white sauce and pasta.',
     chefTip: "The ragù should be thick, not watery. Rest the baked lasagne for 10–15 minutes so the layers settle and each slice holds its shape.",
     ingredients: [
@@ -701,7 +701,7 @@ const recipeData = [
     region: 'Italy',
     time: 25,
     servings: 4,
-    image: appImage('images/food/photo-1762631178604-3b79d4d0bff9.webp'),
+    image: appImage('images/prawn-pasta.webp'),
     intro: 'Juicy prawns tossed with spaghetti, garlic, lemon and parsley.',
     chefTip: "Prawns cook quickly and turn rubbery if left too long. Have the pasta ready and finish everything together with lemon and pasta water.",
     ingredients: [
@@ -1428,6 +1428,12 @@ function App() {
     setSpeechStatus('Installing the selected free neural voice. The first download can be around 60–80 MB.');
     piperWorkerRef.current.postMessage({ type: 'download', voiceId: selectedVoice });
   }
+  function stopSpokenAudio() {
+    piperAudioRef.current?.pause();
+    piperAudioRef.current = null;
+    setVoiceSpeaking(false); setPageAudioBusy(false);
+    if (handsFreeRef.current && !listening) window.setTimeout(() => mic(), 250);
+  }
   function previewSelectedVoice() { speakReply('Hello! This is a preview of your selected neural voice. You can change it at any time.', language, true); }
   function speakReply(text: string, locale = language, preview = false) {
     if (!voice && !handsFreeRef.current && !preview) return;
@@ -1556,9 +1562,9 @@ function App() {
     } catch { alert('The gallery could not be cleared. Please try again.'); }
   }
   function resetSavedVoice() {
-    if (!window.confirm('Reset the saved voice choice to Automatic phone voice?')) return;
-    setSelectedVoice('device');
-    try { localStorage.removeItem('little-red-cookbook-voice-v1'); } catch {}
+    if (!window.confirm('Reset the saved neural voice choice to Jenny, British English?')) return;
+    setSelectedVoice('en_GB-jenny_dioco-medium');
+    try { localStorage.setItem('little-red-cookbook-voice-v1', 'en_GB-jenny_dioco-medium'); } catch {}
   }
   async function ask(text = input) {
     if (!authUser) { setPage('account'); return; }
@@ -2420,7 +2426,7 @@ And there's a whole Laughs section, because onions make people cry enough alread
           </section>
           <section><h2>01 · The cookbook</h2><p><b>Browse Recipes:</b> explore the recipe collection, search by dish or ingredient, filter by region, and personalise results with ingredients you like or want to avoid. Open any recipe to read the ingredients, detailed method and chef’s notes. Adjust serving sizes and use the AI to calculate quantities.</p><p><b>Ingredients:</b> enter what you already have, separated by commas. The ingredient finder looks for matching recipes; if you want more ideas beyond the current collection, ask the AI Helper.</p><p><b>Explore:</b> discover regional food traditions and open recipes from different cuisines. <b>Cookbook:</b> browse the collection in a print-friendly layout and use your Android browser’s print menu to save a PDF.</p></section>
           <section><h2>02 · Red’s AI Helper</h2><p>Open <b>AI Helper</b> to ask general questions, learn something, explore ideas, work through problems, get cooking help, calculate or scale ingredients, suggest substitutions, and request explanations. It is not limited to food.</p><p>For current information, clearly ask it to <b>search the live web</b>. When search succeeds, the app displays the sources and clickable links. For photos, choose or take a picture, write what you want to know, then tap <b>Analyse Photo</b>. The AI Creative Studio lets you describe an image, request a creation and save successful results to My Gallery. These features need an internet connection and may occasionally be unavailable.</p></section>
-          <section className="about-live-guide"><h2>03 · Live hands-free voice</h2><p>Open <b>Live Voice</b>, choose a phone voice and conversation language, then tap <b>Start Hands-Free Chat</b>. Allow microphone access when Android asks. Speak after the status says Listening. Red’s AI Helper’s reply is spoken aloud; when it finishes, the microphone opens again for your next turn. Tap <b>Stop Speaking</b> to cancel the current spoken reply, or <b>End Voice Session</b> to stop listening and speaking.</p><p><b>Spoken replies:</b> choose a voice already supplied by your phone. This cookbook does not download large voice packs, so it avoids filling your storage.</p><p><b>Important:</b> the app listens while you speak, then pauses to speak its reply before listening again. Keep the page open and the screen awake for the most reliable session. Chrome on Android is the best first browser to try.</p><button type="button" className="about-open-live" onClick={() => setPage('live')}>OPEN LIVE VOICE ↗</button></section>
+          <section className="about-live-guide"><h2>03 · Live hands-free voice</h2><p>Open <b>Live Voice</b>, choose a free Piper neural voice and conversation language, then tap <b>Start Hands-Free Chat</b>. Allow microphone access when Android asks. Speak after the status says Listening. Red’s AI Helper’s reply is spoken aloud; when it finishes, the microphone opens again for your next turn. Tap <b>Stop Speaking</b> to cancel the current spoken reply, or <b>End Voice Session</b> to stop listening and speaking.</p><p><b>Spoken replies:</b> Piper voice models are free and run in the browser. Install a voice once and it is saved locally on this device. The first medium voice download is around 60–80 MB; after that, the voice can work without downloading it again.</p><p><b>Important:</b> the app listens while you speak, then pauses to speak its reply before listening again. Keep the page open and the screen awake for the most reliable session. Chrome on Android is the best first browser to try.</p><button type="button" className="about-open-live" onClick={() => setPage('live')}>OPEN LIVE VOICE ↗</button></section>
           <section><h2>04 · Your personal spaces</h2><p><b>My Recipe Box:</b> save your own recipes with ingredients, steps, notes and collections. Edit or delete your entries and download a JSON backup. Favourites from the main cookbook appear here too.</p><p><b>My Gallery:</b> find images you have successfully created, download them or remove them. <b>Chat History:</b> search, reopen, rename and delete conversations. <b>Saved Memory:</b> manually add useful details, switch memory use on or off, and remove individual saved items.</p></section>
           <section><h2>05 · Voice, access and device tips</h2><p>Turn spoken replies on or off. Choose a voice from the list and test it before using it. If the microphone does not start, check the site’s microphone permission, close other apps using the microphone, or try Chrome.</p><p>The app is a responsive Progressive Web App. In a supported Android browser, open the browser menu and choose <b>Install app</b> or <b>Add to Home screen</b>. Some pages and recipes may remain available offline, but AI and media tools need an internet connection.</p></section>
           <section><h2>06 · Privacy in plain English</h2><p>Your favourites, recipes, ingredient preferences, chats, saved memories and gallery images stay on this device. They won’t automatically appear on another phone. Keep a backup of anything important.</p><p>When you use AI, live search, photo analysis or image creation, the text, search, photo or prompt you submit is sent to the service needed to complete your request.</p><p>Do not submit passwords, payment details, confidential material or private photographs. AI can make mistakes; check important allergy and food-safety information carefully.</p></section>
@@ -2494,15 +2500,15 @@ And there's a whole Laughs section, because onions make people cry enough alread
             <h1>Let’s have a proper <em>conversation.</em></h1>
             <p>Talk naturally about cooking, ideas, everyday questions, learning and creative projects. Start hands-free, listen to spoken replies, and keep the conversation going without typing each turn.</p>
             <div className={'live-voice-status ' + (handsFree ? (listening ? 'is-listening' : voiceSpeaking || busy ? 'is-speaking' : 'is-active') : '')}><i/>{!handsFree ? 'VOICE SESSION OFF' : listening ? 'LISTENING — SPEAK WHEN READY' : voiceSpeaking ? 'RED’S AI HELPER IS SPEAKING' : busy ? 'THINKING' : 'VOICE SESSION ACTIVE'}</div>
-            <div className="live-voice-actions"><button type="button" className="live-voice-start" onClick={() => toggleHandsFree(!handsFree)}>{handsFree ? 'END VOICE SESSION' : 'START HANDS-FREE CHAT'}</button><button type="button" className="live-voice-secondary" onClick={() => { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); try { audioSourceRef.current?.stop(); } catch {} audioSourceRef.current = null; setVoiceSpeaking(false); if (handsFreeRef.current && !listening) window.setTimeout(() => mic(), 250); }}>STOP SPEAKING</button></div>
+            <div className="live-voice-actions"><button type="button" className="live-voice-start" onClick={() => toggleHandsFree(!handsFree)}>{handsFree ? 'END VOICE SESSION' : 'START HANDS-FREE CHAT'}</button><button type="button" className="live-voice-secondary" onClick={stopSpokenAudio}>STOP SPEAKING</button></div>
             <small className="live-voice-hint">Keep this screen open. The first start may ask for microphone permission. You can stop the session at any time.</small>
           </div>
-          <section className="live-voice-settings"><div><small>MAKE IT SOUND RIGHT</small><h2>Your voice & language</h2><p>Choose from voices already installed on your phone. Spoken replies use Android and browser text-to-speech; this cookbook does not download large voice packs.</p></div>
+          <section className="live-voice-settings"><div><small>MAKE IT SOUND RIGHT</small><h2>Your voice & language</h2><p>Choose a free Piper neural voice. Voice models download once, are stored on this device, and do not use Android’s built-in voices.</p></div>
             <div className="live-voice-fields">
               <label htmlFor="live-language">Conversation language<select id="live-language" value={language} onChange={e => setLanguage(e.target.value)}><option value="en-GB">English · United Kingdom</option><option value="en-US">English · United States</option><option value="es-ES">Spanish</option><option value="fr-FR">French</option><option value="de-DE">German</option><option value="it-IT">Italian</option><option value="pt-BR">Portuguese · Brazil</option><option value="nl-NL">Dutch</option><option value="pl-PL">Polish</option><option value="ar-SA">Arabic</option><option value="hi-IN">Hindi</option><option value="zh-CN">Chinese · Mandarin</option><option value="ja-JP">Japanese</option><option value="ko-KR">Korean</option><option value="ru-RU">Russian</option><option value="tr-TR">Turkish</option><option value="sv-SE">Swedish</option><option value="el-GR">Greek</option></select></label>
-              <label htmlFor="live-voice">Voice selection<select id="live-voice" value={selectedVoice} onChange={e => { setSelectedVoice(e.target.value); try { localStorage.setItem('little-red-cookbook-voice-v1',e.target.value); } catch {} }}><option value="device">Automatic phone voice</option>{availableVoices.map(item => <option key={'device:' + item.name + ':' + item.lang} value={'device:' + item.name}>{item.name} · {item.lang} · {item.localService ? 'on this device' : 'system voice'}</option>)}</select></label>
-              <small className="voice-device-help">Uses voices already supplied by Android and your browser. No voice packs are downloaded or stored by this cookbook. Available voices depend on your phone’s language and text-to-speech settings.</small>
-              <div className="live-voice-buttons"><button type="button" onClick={previewDeviceVoice}>TEST VOICE NOW</button><button type="button" onClick={() => setVoice(current => !current)}>{voice ? 'SPOKEN REPLIES ON' : 'SPOKEN REPLIES OFF'}</button></div>
+              <label htmlFor="live-voice">Voice selection<select id="live-voice" value={selectedVoice} onChange={e => { setSelectedVoice(e.target.value); try { localStorage.setItem('little-red-cookbook-voice-v1',e.target.value); } catch {} }}>{!piperVoices.some((item:any) => item.key === selectedVoice) && <option value={selectedVoice}>{selectedVoice} · loading…</option>}{piperVoices.map((item:any) => <option key={item.key} value={item.key}>{({'en_GB-jenny_dioco-medium':'Jenny · British English · female','en_GB-alan-medium':'Alan · British English · male','en_GB-northern_english_male-medium':'Northern English · male','en_GB-southern_english_female-low':'Southern English · female','en_GB-alba-medium':'Alba · British English · female','en_GB-cori-medium':'Cori · British English · female','en_US-hfc_female-medium':'American English · female','en_US-hfc_male-medium':'American English · male'} as Record<string,string>)[item.key] || `${item.name} · ${item.language.name_english} · ${item.quality}`}</option>)}</select></label>
+              <small className="voice-device-help">Free Piper neural voices run in the browser, not through your phone’s built-in voice. Install a voice once; it stays on this device. A medium voice is usually around 60–80 MB. The first spoken reply can download it automatically.</small>
+              <div className="live-voice-buttons"><button type="button" onClick={installSelectedVoice} disabled={piperStored.includes(selectedVoice)}>{piperStored.includes(selectedVoice) ? 'VOICE INSTALLED' : 'INSTALL SELECTED VOICE'}</button><button type="button" onClick={previewSelectedVoice}>TEST VOICE NOW</button><button type="button" onClick={() => setVoice(current => !current)}>{voice ? 'SPOKEN REPLIES ON' : 'SPOKEN REPLIES OFF'}</button></div>
               <small role="status">{speechStatus}</small>
             </div>
           </section>
@@ -2567,7 +2573,7 @@ And there's a whole Laughs section, because onions make people cry enough alread
                 'Keep saved recipes and chat history privately on this device',
                 'Ask naturally for recipes, calculations, image ideas and everyday help—no separate AI installation is required',
                 'Speak hands-free and read answers aloud',
-                'Use the voices already installed on your phone',
+                'Use free Piper neural voices that can be installed on this device',
                 'Chat in English and a growing range of other languages',
                 'Use browser speech input and spoken replies where your phone supports them',
                 'Keep saved recipes and chat history on this device',
