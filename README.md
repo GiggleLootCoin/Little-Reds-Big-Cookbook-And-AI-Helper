@@ -1,4 +1,4 @@
-# Little Red’s Big Cookbook With AI Helper
+# Little Red’s Big Cookbook And AI Helper
 
 **Created by LittleRedBigSmile**
 
