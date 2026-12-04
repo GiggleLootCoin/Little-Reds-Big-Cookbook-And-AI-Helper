@@ -26,12 +26,14 @@ test('header displays the dedicated cookbook logo and the install uses the light
   const css = await readFile(new URL('../src/index.css', import.meta.url), 'utf8');
   const manifest = await readFile(new URL('../public/manifest.json', import.meta.url), 'utf8');
   const icon = await readFile(new URL('../public/images/cookbook-app-icon.svg', import.meta.url), 'utf8');
+  const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
   assert.match(app, /className="brand brand-wordmark" aria-label="Little Red’s Big Cookbook and AI Helper"/);
   assert.match(app, /<b>Little Red’s<\/b>[\s\S]*?<span>Big Cookbook<\/span>[\s\S]*?AND AI HELPER/);
   assert.match(app, /className="brand-mark" aria-label="Little Red’s Big Cookbook app icon"[\s\S]*?cookbook-app-icon\.svg/);
   assert.match(css, /header \.brand-wordmark/);
   assert.match(manifest, /cookbook-app-icon\.svg/);
   assert.match(icon, /<svg[\s\S]*viewBox="0 0 512 512"/);
+  assert.match(html, /rel="icon" type="image\\/svg\\+xml"/);
   assert.doesNotMatch(manifest, /cookbook-cover-original\.png/);
   assert.match(app, /install-modal-backdrop/);
   assert.match(app, /installModalOpen/);
