@@ -1991,6 +1991,9 @@ function App() {
             <div className="opening-slide-frame">
               {[
                 { image: appImage('images/cookbook-cover-original.png'), title: 'Little Red’s Big Cookbook', eyebrow: 'THE ORIGINAL EDITION', copy: 'A beautiful collection of food, ideas and inspiration by LittleRedBigSmile.', recipe: null, cover: true },
+                { image: appImage('20260814_232525.jpg'), title: 'A little hello from Red', eyebrow: 'THE PERSON BEHIND THE COOKBOOK', copy: 'Made with care, a big smile and the hope of making everyday cooking feel easier.', recipe: null, cover: false, creator: true },
+                { image: appImage('20260814_232602.jpg'), title: 'A kitchen full of possibilities', eyebrow: 'LITTLE RED’S BIG COOKBOOK', copy: 'Use what you have, try something new and make it your own.', recipe: null, cover: false, creator: true },
+                { image: appImage('Screenshot_20261007-230336_Photos.jpg'), title: 'Created by LittleRedBigSmile', eyebrow: 'A REAL FACE BEHIND THE PROJECT', copy: 'A free-to-use cookbook and AI helper, created to enrich lives rather than put a price on access.', recipe: null, cover: false, creator: true },
                 ...data.filter((recipe: any) => recipe.image).slice(0, 6).map((recipe: any) => ({ image: recipe.image, title: recipe.name, eyebrow: recipe.region.toUpperCase() + ' · ' + recipe.time + ' MINUTES', copy: recipe.intro, recipe, cover: false }))
               ].map((slide, index) => (
                 <div key={index} className={'opening-slide ' + (heroSlide === index ? 'is-active' : '')} aria-hidden={heroSlide !== index}>
@@ -2004,9 +2007,9 @@ function App() {
                 </div>
               ))}
               <div className="opening-slide-controls">
-                <button type="button" aria-label="Previous slide" onClick={() => setHeroSlide(current => (current + (1 + data.filter((recipe: any) => recipe.image).slice(0, 6).length) - 1) % (1 + data.filter((recipe: any) => recipe.image).slice(0, 6).length))}>‹</button>
+                <button type="button" aria-label="Previous slide" onClick={() => setHeroSlide(current => (current + (4 + data.filter((recipe: any) => recipe.image).slice(0, 6).length) - 1) % (1 + data.filter((recipe: any) => recipe.image).slice(0, 6).length))}>‹</button>
                 <div className="opening-slide-dots">{Array.from({length:1 + data.filter((recipe: any) => recipe.image).slice(0, 6).length}, (_, index) => <button key={index} type="button" aria-label={'Show slide ' + (index + 1)} className={heroSlide === index ? 'active' : ''} onClick={() => setHeroSlide(index)}/>)}</div>
-                <button type="button" aria-label="Next slide" onClick={() => setHeroSlide(current => (current + 1) % (1 + data.filter((recipe: any) => recipe.image).slice(0, 6).length))}>›</button>
+                <button type="button" aria-label="Next slide" onClick={() => setHeroSlide(current => (current + 1) % (4 + data.filter((recipe: any) => recipe.image).slice(0, 6).length))}>›</button>
               </div>
             </div>
           </section>
