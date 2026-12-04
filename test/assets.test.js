@@ -53,6 +53,12 @@ test('missing food photos are never replaced with generic illustrations or unrel
   assert.doesNotMatch(app, /image\.src = appImage\(localImage\)/, 'no unrelated dish may be substituted');
 });
 
+test('recipe cards download original full-resolution photographs, not thumbnail previews', async () => {
+  const downloader = await readFile(new URL('../scripts/fetch-food-images.mjs', import.meta.url), 'utf8');
+  assert.match(downloader, /fetch\(info\.url,/, 'recipe cards must use the original source photograph');
+  assert.doesNotMatch(downloader, /fetch\(info\.thumburl \|\| info\.url/, 'thumbnail previews must not be used as final recipe images');
+});
+
 test('recipe photographs are fetched at 4K width and reject undersized files', async () => {
   const downloader = await readFile(new URL('../scripts/fetch-food-images.mjs', import.meta.url), 'utf8');
   assert.match(downloader, /iiurlwidth: '3840'/, 'recipe photographs must request 4K-width Wikimedia originals');
