@@ -1387,7 +1387,9 @@ function App() {
   }
   function readTranslatedPage() {
     if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') { setTranslationStatus('Spoken page reading is not supported here. Try Chrome on Android.'); return; }
-    const textToRead = (document.querySelector('main')?.textContent || document.body.innerText || '').replace(/\\s+/g, ' ').trim().slice(0, 14000);
+    const pageCopy = document.querySelector('.app')?.cloneNode(true) as HTMLElement | null;
+    pageCopy?.querySelectorAll('input,textarea,button,select,iframe,script,style').forEach(node => node.remove());
+    const textToRead = (pageCopy?.textContent || document.body.innerText || '').replace(/\\s+/g, ' ').trim().slice(0, 18000);
     if (!textToRead) { setTranslationStatus('There is no page text to read yet.'); return; }
     const code = document.querySelector<HTMLSelectElement>('.goog-te-combo')?.value || 'en';
     const locale = code === 'pt' ? 'pt-BR' : code === 'zh-CN' ? 'zh-CN' : code === 'en' ? 'en-GB' : code;
