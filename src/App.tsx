@@ -1591,7 +1591,7 @@ function App() {
     try { localStorage.setItem('little-red-cookbook-voice-v1', 'en_GB-jenny_dioco-medium'); } catch {}
   }
   async function ask(text = input) {
-    if (!authUser) { setPage('account'); return; }
+    // AI is available to guests; signing in is optional and never blocks a conversation.
     if (!text.trim() || askLockRef.current) return;
     askLockRef.current = true;
     const msgs = [...chat, { role: 'user', content: text.trim() }];
@@ -1877,7 +1877,7 @@ function App() {
               aria-current={page === n[0] ? 'page' : undefined}
               className={page === n[0] ? 'on' : ''}
               onClick={() => {
-                setPage((['assistant', 'live', 'saved', 'gallery'].includes(n[0]) && !authUser) ? 'account' : n[0]);
+                setPage(n[0]);
                 setActive(null);
               }}
             >
