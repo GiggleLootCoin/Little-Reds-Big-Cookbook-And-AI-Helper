@@ -77,6 +77,19 @@ function makeContents(messages: any[]) {
 }
 
 const rateBuckets = new Map<string, { startedAt: number; count: number }>();
+async function consumeFreeSearchRequest(): Promise<boolean> {
+  const url = Deno.env.get('SUPABASE_URL');
+  const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
+  if (!url || !serviceKey) throw new Error('Free search quota guard is not configured; no Google Search request was sent.');
+  const response = await fetch(url.replace(/\\/$/, '') + '/rest/v1/rpc/consume_free_search_request', {
+    method: 'POST',
+    headers: { apikey: serviceKey, Authorization: 'Bearer ' + serviceKey, 'Content-Type': 'application/json' },
+    body: '{}',
+    signal: AbortSignal.timeout(8000),
+  });
+  if (!response.ok) throw new Error('Free search quota guard returned HTTP ' + response.status + '; no Google Search request was sent.');
+  return (await response.json()) === true;
+}
 function rateLimitExceeded(req: Request) {
   const ip = req.headers.get("cf-connecting-ip") ||
     req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
@@ -202,6 +215,8 @@ Deno.serve(async (req: Request) => {
     if (route === "/api/search") {
       const query = cleanText(payload.query, 1200).trim();
       if (!query) return reply({ error: "Enter a search question first." }, 400);
+      const quotaAvailable = await consumeFreeSearchRequest();
+      if (!quotaAvailable) return reply({ error: "The shared free live-search allowance has been reached for today. No paid search request was sent; please try again tomorrow." }, 429);
       const result = await gemini([{ role: "user", parts: [{ text: query }] }], { webSearch: true, model: "gemini-2.5-flash", system: "Research the user question using Google Search. Return a concise factual summary. Prefer primary and authoritative sources, include dates where relevant, and never invent citations." });
       if (!result.sources.length) return reply({ error: "Google Search returned no citable web sources. Try a more specific query." }, 502);
       return reply({ results: result.sources, answer: result.answer, mode: "gemini-2.5-flash-google-search" });
