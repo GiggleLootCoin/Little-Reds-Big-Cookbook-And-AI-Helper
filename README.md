@@ -18,7 +18,7 @@ A phone-first, installable cookbook and general-purpose AI helper. The cookbook 
 - Red’s AI Helper for cooking, calculations, everyday questions, learning, creativity and problem-solving.
 - Live web search uses free, keyless DuckDuckGo, Wiby and Search My Site providers. The app tries all available providers; upstream provider limits and availability still apply. If every provider blocks or fails, the assistant marks the answer as not live-verified.
 - Photo analysis from a camera/gallery image selected by the visitor. The selected image is resized before it is sent for analysis; the camera is not continuously streamed to the AI.
-- AI image creation uses Vexa AI’s free no-key image endpoint. It requires no API key or payment for its anonymous allowance. The free tier is limited, outputs are 1K and watermarked, and a shared daily IP allowance applies. If that allowance is used, visitors can open Veida directly and use its free sign-in option.
+- AI image creation uses Vexa AI’s free no-key image endpoint. It requires no API key or payment for its anonymous allowance. The free tier is limited, outputs are 1K and watermarked, and a shared daily IP allowance applies. If that allowance is used, visitors can open Vexa directly and use its free sign-in option.
 - Local favourites, personal recipes, chat history, saved memories and an image gallery, with separate controls for clearing these categories.
 - Cloud neural voice playback powered by Gemini TTS. Voices are generated online and work across supported devices without downloading or storing voice packs.
 - Hands-free turn-taking with cloud-generated spoken replies where the browser supports speech recognition and the visitor grants microphone permission.
