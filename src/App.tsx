@@ -1863,7 +1863,7 @@ function App() {
     setBusy(true);
     try {
       if (isImageGenerationCapabilityQuestion(text)) {
-        const capabilityReply = 'Yes. The AI Creative Studio creates images through AI Horde's free volunteer network. Anonymous requests need no account, API key or payment, but may take a little while in the shared queue.';
+        const capabilityReply = "Yes. The AI Creative Studio creates images through AI Horde's free volunteer network. Anonymous requests need no account, API key or payment, but may take a little while in the shared queue.";
         setChat(current => [...current, { role: 'assistant', content: capabilityReply }]);
         speakReply(capabilityReply);
         return;
