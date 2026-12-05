@@ -33,11 +33,8 @@ function extractSources(data: any) {
     const web = chunk?.web;
     if (!web?.uri || !web?.title || seen.has(web.uri)) return [];
     seen.add(web.uri);
-    const snippets = supports
-      .filter((support: any) => Array.isArray(support?.groundingChunkIndices) && support.groundingChunkIndices.includes(index))
-      .map((support: any) => String(support?.segment?.text || "").trim())
-      .filter(Boolean);
-    return [{ title: String(web.title).slice(0, 240), url: String(web.uri), snippet: snippets.join(" ").slice(0, 500) }];
+    const snippets = supports.filter((support: any) => Array.isArray(support?.groundingChunkIndices) && support.groundingChunkIndices.includes(index)).map((support: any) => String(support?.segment?.text || '').trim()).filter(Boolean);
+    return [{ title: String(web.title).slice(0, 240), url: String(web.uri), snippet: snippets.join(' ').slice(0, 500) }];
   }).slice(0, 8);
 }
 
@@ -193,15 +190,23 @@ Deno.serve(async (req: Request) => {
       return reply({ audioBase64: btoa(binary), mimeType: "audio/wav", voice, language, mode: "gemini-cloud-tts" });
     }
 
+    if (route === "/api/check-password") {
+      const prefix = cleanText(payload.prefix, 5).toUpperCase();
+      const suffix = cleanText(payload.suffix, 35).toUpperCase();
+      if (!/^[A-F0-9]{5}$/.test(prefix) || !/^[A-F0-9]{35}$/.test(suffix)) return reply({ error: "Invalid password-check hash." }, 400);
+      const breachResponse = await fetch("https://api.pwnedpasswords.com/range/" + prefix, { headers: { "Add-Padding": "true", "User-Agent": "Little-Reds-Big-Cookbook-Password-Check" }, signal: AbortSignal.timeout(12000) });
+      if (!breachResponse.ok) return reply({ error: "The password safety check is temporarily unavailable. Please try again." }, 503);
+      const rows = (await breachResponse.text()).split("\n");
+      const match = rows.find((row) => row.split(":")[0]?.trim().toUpperCase() === suffix);
+      const count = match ? Number(match.split(":")[1]) || 0 : 0;
+      return reply({ ok: true, compromised: count > 0, count });
+    }
+
     if (route === "/api/search") {
       const query = cleanText(payload.query, 1200).trim();
       if (!query) return reply({ error: "Enter a search question first." }, 400);
-      const result = await gemini([{ role: "user", parts: [{ text: query }] }], {
-        webSearch: true,
-        model: "gemini-2.5-flash",
-        system: "Research the user's question using Google Search. Return a concise, factual research summary. Prioritise primary and authoritative sources, include dates where relevant, and clearly distinguish confirmed information from uncertainty. Never invent citations.",
-      });
-      if (!result.sources.length) return reply({ error: "Google Search returned no citable web sources. Please try a more specific query." }, 502);
+      const result = await gemini([{ role: "user", parts: [{ text: query }] }], { webSearch: true, model: "gemini-2.5-flash", system: "Research the user question using Google Search. Return a concise factual summary. Prefer primary and authoritative sources, include dates where relevant, and never invent citations." });
+      if (!result.sources.length) return reply({ error: "Google Search returned no citable web sources. Try a more specific query." }, 502);
       return reply({ results: result.sources, answer: result.answer, mode: "gemini-2.5-flash-google-search" });
     }
 
@@ -223,11 +228,27 @@ Deno.serve(async (req: Request) => {
     }
 
     if (route === "/api/generate-image") {
-      // The current Pollinations API uses a spending key. Do not consume the creator's balance.
-      // The browser will try the free Vexa community image providers instead.
-      return reply({
-        error: "Paid Pollinations image generation is disabled in this free-only build. Trying the free community image providers instead."
-      }, 503);
+      const prompt = cleanText(payload.prompt, 1000).trim();
+      if (!prompt) return reply({ error: "Please describe the image you want to create." }, 400);
+      const attempts = [{ model: "hd", preference: "speed" }, { model: "flux" }];
+      const failures: string[] = [];
+      for (const option of attempts) {
+        try {
+          const generated = await fetch("https://vexa-ai.pages.dev/image", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ prompt, ...option }), signal: AbortSignal.timeout(95000) });
+          const data: any = await generated.json().catch(() => ({}));
+          if (!generated.ok || data?.success !== true || typeof data?.proxy_url !== "string") throw new Error(String(data?.error || "Free image provider returned HTTP " + generated.status).slice(0, 180));
+          const imageResponse = await fetch(data.proxy_url, { signal: AbortSignal.timeout(20000) });
+          if (!imageResponse.ok) throw new Error("Generated image download returned HTTP " + imageResponse.status);
+          const mimeType = (imageResponse.headers.get("content-type") || "").split(";")[0].toLowerCase();
+          if (!["image/png", "image/jpeg", "image/webp"].includes(mimeType)) throw new Error("Image provider returned an unsupported image format.");
+          const bytes = new Uint8Array(await imageResponse.arrayBuffer());
+          if (!bytes.length || bytes.length > 9000000) throw new Error("Generated image is empty or exceeds the 9 MB limit.");
+          let binary = "";
+          for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, Math.min(i + 0x8000, bytes.length)));
+          return reply({ image: btoa(binary), mimeType, mode: "vexa-free-" + option.model });
+        } catch (error) { failures.push(error instanceof Error ? error.message : "Provider unavailable"); }
+      }
+      return reply({ error: "Free image generation is temporarily unavailable. " + failures.join(" | ") }, 502);
     }
 
     return reply({ error: "Unknown AI route: " + route }, 404);
