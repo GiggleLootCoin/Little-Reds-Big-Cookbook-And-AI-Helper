@@ -137,6 +137,8 @@ Deno.serve(async (req: Request) => {
   } catch (error) {
     const message = error instanceof Error ? error.message : "The AI service is temporarily unavailable.";
     console.error("cookbook-ai:", message);
-    return reply({ error: message }, 502);
+    const upstreamStatus = Number(message.match(/Gemini returned HTTP (\\d{3})/)?.[1] || 0);
+    // Preserve quota/rate-limit status so the browser can cool down and use a free fallback.
+    return reply({ error: message }, upstreamStatus === 429 ? 429 : 502);
   }
 });
