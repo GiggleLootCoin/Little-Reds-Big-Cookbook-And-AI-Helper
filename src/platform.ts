@@ -116,7 +116,7 @@ async function withProviderTimeout<T>(
 
 const SUPABASE_URL = 'https://rdwatjuozsvykkzpoqdw.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_QSgJJB_LAF_gvJT-caLPXA_tqnMBt-H';
-const LIVE_WEB_SEARCH_ENABLED = false;
+const LIVE_WEB_SEARCH_ENABLED = true;
 
 let geminiCooldownUntil = 0;
 function geminiCoolingDown() {
@@ -269,7 +269,7 @@ async function askSupabaseGemini(messages: Array<{ role: string; content: string
 
 
 async function askSupabaseSearch(query: string, signal: AbortSignal) {
-  if (!LIVE_WEB_SEARCH_ENABLED) throw new Error('Live in-app web search is not available in this free-only build.');
+  if (!LIVE_WEB_SEARCH_ENABLED) throw new Error('Live web search is temporarily unavailable.');
   if (geminiCoolingDown()) throw new Error('Gemini is temporarily rate-limited. The app will use its community AI fallback for now.');
   const response = await fetch(SUPABASE_URL + '/functions/v1/cookbook-ai', {
     method: 'POST',
@@ -330,7 +330,7 @@ async function askHostedAI(messages: Array<{ role: string; content: string }>, l
         failures.push('Live web search: ' + String(error?.message || 'temporarily unavailable').slice(0, 180));
         workingMessages = [
           ...messages,
-          { role: 'system', content: 'Live in-app web search is not available in this free-only build. Do not claim to have searched or verified current facts, and do not invent sources or links. If you can still give useful general background, clearly say it is not live-verified.' },
+          { role: 'system', content: 'Live web search is temporarily unavailable. Do not claim to have searched or verified current facts, and do not invent sources or links. If you can still give useful general background, clearly say it is not live-verified.' },
         ];
       }
     }
@@ -434,7 +434,7 @@ export const api = {
       const requestMessages = [{ role: 'system', content: system }, ...workingMessages];
       const latestUserMessage = [...workingMessages].reverse().find((m: any) => m && m.role === 'user')?.content || '';
       if (isWebSearchCapabilityQuestion(latestUserMessage)) {
-        return { data: { answer: 'Not yet. Live in-app web search is not enabled in this free-only build. The available Gemini 3.x free tier does not include Google Search grounding, and I will not make paid search calls. I can still help with general knowledge, but I will clearly tell you when something has not been checked against current sources.', mode: 'web-search-capability', sources: [] } };
+        return { data: { answer: 'Yes. I can search the live web using Gemini 2.5 Flash with Google Search grounding, subject to Google's free-tier daily limits.', mode: 'web-search-capability', sources: [] } };
       }
       try {
         const result = await askHostedAI(requestMessages, language);
