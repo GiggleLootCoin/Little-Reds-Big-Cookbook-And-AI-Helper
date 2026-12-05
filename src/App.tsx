@@ -2222,8 +2222,9 @@ function App() {
         }}
         onPointerCancel={() => { favoriteMusicDrag.current = null; favoriteMusicResize.current = null; }}
       >
-        <div className="red-favourite-music-heading"
+        <div className="red-favourite-music-heading" tabIndex={0} aria-label="Move the favourite music player. Use arrow keys when focused."
           onPointerDown={e => { if ((e.target as HTMLElement).closest('button')) return; const rect = e.currentTarget.parentElement!.getBoundingClientRect(); favoriteMusicDrag.current = { pointerId: e.pointerId, startX: e.clientX, startY: e.clientY, originX: rect.left, originY: rect.top }; e.currentTarget.parentElement!.setPointerCapture(e.pointerId); e.preventDefault(); }}
+          onKeyDown={e => { if ((e.target as HTMLElement).closest('button')) return; const rect = e.currentTarget.parentElement!.getBoundingClientRect(); const step = e.shiftKey ? 40 : 16; let x = rect.left; let y = rect.top; if (e.key === 'ArrowLeft') x -= step; else if (e.key === 'ArrowRight') x += step; else if (e.key === 'ArrowUp') y -= step; else if (e.key === 'ArrowDown') y += step; else return; e.preventDefault(); setFavoriteMusicPosition({ x: Math.max(0, Math.min(window.innerWidth - rect.width, x)), y: Math.max(0, Math.min(window.innerHeight - rect.height, y)) }); }}
         >
           <span><b>A FEW INSTRUMENTAL FAVOURITES</b><small>PRESS PLAY WHEN YOU FANCY IT · DRAG TO MOVE</small></span>
           <div className="red-favourite-music-actions">
@@ -2244,7 +2245,7 @@ function App() {
           allowFullScreen
         />
         <small className="red-favourite-music-note">Just a small handful of my favourite instrumental background videos. Nothing plays automatically — press play if you fancy listening, or close the player if you would rather not. I have plenty more favourites, with and without lyrics, for anyone who enjoys a bit of music while they cook.</small>
-        <div className="red-favourite-music-resize" role="button" aria-label="Drag to resize the music window" onPointerDown={e => { e.stopPropagation(); const rect = e.currentTarget.parentElement!.getBoundingClientRect(); favoriteMusicResize.current = { pointerId: e.pointerId, startX: e.clientX, startY: e.clientY, width: rect.width, height: rect.height }; e.currentTarget.parentElement!.setPointerCapture(e.pointerId); e.preventDefault(); }} />
+        <div className="red-favourite-music-resize" role="button" tabIndex={0} aria-label="Resize the music window. Use arrow keys when focused." onKeyDown={e => { const step = e.shiftKey ? 40 : 16; if (e.key === 'ArrowRight') setFavoriteMusicWidth(w => Math.min(window.innerWidth - 16, w + step)); else if (e.key === 'ArrowLeft') setFavoriteMusicWidth(w => Math.max(150, w - step)); else if (e.key === 'ArrowDown') setFavoriteMusicHeight(h => Math.min(window.innerHeight - 16, h + step)); else if (e.key === 'ArrowUp') setFavoriteMusicHeight(h => Math.max(120, h - step)); else return; e.preventDefault(); }} onPointerDown={e => { e.stopPropagation(); const rect = e.currentTarget.parentElement!.getBoundingClientRect(); favoriteMusicResize.current = { pointerId: e.pointerId, startX: e.clientX, startY: e.clientY, width: rect.width, height: rect.height }; e.currentTarget.parentElement!.setPointerCapture(e.pointerId); e.preventDefault(); }} />
       </section>
       {!favoriteMusicOpen && <button type="button" className="red-favourite-music-toggle" onClick={() => setFavoriteMusicOpen(true)}>♥ MUSIC</button>}
       {musicReady && <div className={'global-music-player' + (musicOpen ? ' is-open' : ' is-minimized')} style={musicPosition ? { left: musicPosition.x, top: musicPosition.y, right: 'auto', bottom: 'auto' } : undefined} aria-label="Movable and resizable YouTube music player">
