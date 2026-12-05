@@ -223,7 +223,7 @@ test('public product copy uses the approved title and does not compare the voice
   assert.ok(app.includes('CREATED WITH LOVE BY <b>LittleRedBigSmile</b>'));
   assert.ok(app.includes('There’s no day-by-day meal plan here.'));
   assert.doesNotMatch(app, /ChatGPT Live/i);
-  assert.ok(readme.includes('cloud neural voice service'));
+  assert.ok(readme.includes('Cloud neural voice playback'));
   assert.ok(readme.toLowerCase().includes('browser speech recognition'));
   assert.doesNotMatch(readme, /device speech synthesis|KittenTTS/i);
 });
