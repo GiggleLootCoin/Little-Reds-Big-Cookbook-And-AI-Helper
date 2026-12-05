@@ -37,12 +37,15 @@ test('photo MIME validation accepts only supported image formats', () => {
   assert.ok(platform.includes(String.raw`/^image\/(jpeg|png|webp)$/i`));
 });
 
-test('explicit live web searches retrieve current web results before AI synthesis', () => {
+test('live search is clearly disabled on the free-only build instead of making paid grounding calls', async () => {
+  const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
   assert.ok(platform.includes('function requiresLiveWebSearch'));
   assert.ok(platform.includes("route: '/api/search'"));
   assert.ok(platform.includes('askSupabaseSearch(query, signal)'));
-  assert.ok(platform.includes('LIVE WEB SEARCH RESULTS RETRIEVED JUST NOW'));
-  assert.ok(platform.includes("mode: 'search-unavailable'"));
+  assert.ok(edge.includes('Live web search is not enabled in this free-only build'));
+  assert.ok(edge.includes('Google Search grounding for Gemini 3.x requires a billing-enabled tier'));
+  assert.ok(edge.includes('}, 503);'));
+  assert.ok(platform.includes('not checked against current sources'));
 });
 
 test('live search source titles and URLs are preserved as clickable citations', () => {
@@ -52,8 +55,8 @@ test('live search source titles and URLs are preserved as clickable citations', 
 });
 
 test('companion explains live research honestly and does not rely on Gemini secret', () => {
-  assert.ok(platform.includes('LIVE WEB RESEARCH IS A REAL CAPABILITY'));
-  assert.ok(platform.includes('Never tell the user that web results are limited because of your source data'));
+  assert.ok(platform.includes('LIVE WEB RESEARCH STATUS'));
+  assert.ok(platform.includes('Live in-app web search is not currently available in this free-only deployment'));
   assert.ok(platform.includes('function askSupabaseSearch'));
 });
 
@@ -73,7 +76,7 @@ test('assistant shows a clear, friendly message when a request cannot connect', 
 test('web-search capability questions are answered directly without searching generic terms', () => {
   assert.ok(platform.includes('function isWebSearchCapabilityQuestion'));
   assert.ok(platform.includes("mode: 'web-search-capability'"));
-  assert.ok(platform.includes('The app retrieves current search results and passes them to me to analyse'));
+  assert.ok(platform.includes('Live in-app web search is not enabled in this free-only build'));
   assert.ok(platform.includes('if (isWebSearchCapabilityQuestion(latest)) return false'));
   assert.ok(platform.includes('function getLiveSearchQuery'));
   assert.ok(platform.includes('const query = getLiveSearchQuery(latestUserMessage)'));
@@ -84,7 +87,7 @@ test('natural web-access capability questions do not trigger a bogus search quer
   assert.ok(platform.includes('function isWebSearchCapabilityQuestion'));
   assert.ok(platform.includes('if (isWebSearchCapabilityQuestion(latest)) return false'));
   assert.ok(platform.includes("mode: 'web-search-capability'"));
-  assert.ok(platform.includes('The app retrieves current search results and passes them to me to analyse'));
+  assert.ok(platform.includes('Live in-app web search is not enabled in this free-only build'));
 });
 
 test('capability questions do not swallow actual live research requests', () => {
@@ -108,7 +111,7 @@ test('ordinary research wording is recognised by the actual client search matche
   assert.equal(matcher.test('Can you find me a source about this?'), true);
   assert.equal(matcher.test('What is the latest guidance today?'), true);
   assert.equal(matcher.test('Explain how yeast works in bread'), false);
-  assert.ok(platform.includes('live web search results retrieved by the app'));
+  assert.ok(platform.includes('Live in-app web search is not available in this free-only build'));
 });
 
 test('the service worker shipped by Vite uses the same fresh cache version as its source copy', async () => {
@@ -172,7 +175,7 @@ test('personal Recipe Box stores user-created recipes locally and supports backu
 test('privacy wording does not falsely promise developer-inaccessible cloud storage', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   assert.ok(app.includes('Your favourites, recipes, ingredient preferences, chats, saved memories and gallery images stay on this device.'));
-  assert.ok(app.includes('When you use AI, live search, photo analysis or image creation'));
+  assert.ok(app.includes('When you use AI, photo analysis or image creation'));
   assert.ok(app.includes('Do not submit passwords, payment details, confidential material or private photographs.'));
   assert.ok(app.includes('They won’t automatically appear on another phone.'));
 });
@@ -251,4 +254,37 @@ test('AI chat and main navigation do not require an account for guest use', asyn
   assert.ok(askStart >= 0);
   assert.doesNotMatch(app.slice(askStart, askEnd), /!authUser\s*\)\s*\{\s*setPage\(['"]account/);
   assert.ok(app.includes('setPage(n[0]);'));
+});
+
+
+test('Gemini gateway preserves the cookbook system prompt and uses the current text model without paid search', async () => {
+  const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
+  assert.ok(edge.includes('gemini-3.5-flash-lite'));
+  assert.ok(edge.includes('const systemMessage = incomingMessages.find'));
+  assert.ok(edge.includes('cleanText(systemMessage?.content, 12000)'));
+  assert.ok(edge.includes('webSearch: false'));
+  assert.ok(edge.includes('liveSearchAvailable: false'));
+});
+
+test('AI providers are tried sequentially and Gemini quota errors trigger a cooldown', () => {
+  assert.ok(platform.includes('for (const [name, run] of providers)'));
+  assert.doesNotMatch(platform, /Promise\.any\(/);
+  assert.ok(platform.includes('function markGeminiCooldown'));
+  assert.ok(platform.includes('retryDelay'));
+  assert.ok(platform.includes('if (!geminiCoolingDown()) providers.push'));
+});
+
+test('cookbook section and inspiration counts agree with the actual content', async () => {
+  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8');
+  const ideaBlock = app.split('const ideaCollections = [')[1]?.split('const sweetTreats')[0] || '';
+  const ideaItems = [...ideaBlock.matchAll(/items:\[([\\s\\S]*?)\]/g)]
+    .flatMap(group => [...group[1].matchAll(/'([^']*)'/g)].map(match => match[1]));
+  assert.equal(ideaItems.length, 225);
+  assert.equal(new Set(ideaItems).size, 225);
+  assert.equal((app.match(/id: '[^']+', number: '/g) || []).length, 16);
+  const grow = app.slice(app.indexOf("id: 'grow-more'"), app.indexOf("id: 'ingredient-encyclopedia'"));
+  assert.equal((grow.match(/\\{ title:/g) || []).length - 1, 16);
+  assert.ok(readme.includes('225 distinct idea starters'));
+  assert.ok(readme.includes('16 practical guides'));
 });
