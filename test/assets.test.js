@@ -92,6 +92,28 @@ test('homepage slideshow has four unique photographs separate from recipe cards 
   assert.doesNotMatch(slideshow[0], /images\/lasagne\.webp|images\/prawn-pasta\.webp|images\/roast-chicken\.webp|images\/tomato-soup\.webp/, 'slideshow must not reuse the recipe-card image copies');
 });
 
+test('recipe cards use matching replacement photos and remove inaccurate old dishes', async () => {
+  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  const downloader = await readFile(new URL('../scripts/fetch-food-images.mjs', import.meta.url), 'utf8');
+  const curated = downloader.match(/const curatedFoodPhotos = \[([\s\S]*?)\n\];/);
+  assert.ok(curated, 'curated recipe photo list must exist');
+  const replacements = [
+    ['photo-1572015124294-488267231e35', 'Garlic prawn pasta'],
+    ['photo-1519699788450-ad34386a3bfc', 'Beef stew'],
+    ['photo-1687020835955-59528e8c91dd', 'Egg fried rice'],
+    ['photo-1764397557799-258db31fe6a4', 'Fish and chips']
+  ];
+  for (const [id, label] of replacements) {
+    assert.ok(app.includes(id), label + ' must use its matching image');
+    assert.ok(downloader.includes(id), label + ' image must be bundled locally');
+  }
+  for (const old of ['recipe-fish-and-chips.jpg', 'recipe-egg-fried-rice.jpg', 'recipe-beef-stew.jpg', 'recipe-prawn-pasta.jpg']) {
+    assert.ok(!app.includes(old), 'old inaccurate recipe image must not be used: ' + old);
+    assert.ok(!curated[1].includes(old), 'old inaccurate recipe image must not be downloaded: ' + old);
+  }
+  assert.ok(curated[1].includes("title: 'Cottage pie pot.jpg'"), 'cottage pie must use a real cottage pie photograph, not supermarket packaging');
+});
+
 test('churros recipe uses a still-life photo without the old hand-held image', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const downloader = await readFile(new URL('../scripts/fetch-food-images.mjs', import.meta.url), 'utf8');
