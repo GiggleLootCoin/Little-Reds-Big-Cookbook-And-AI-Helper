@@ -2844,3 +2844,36 @@ header.cookbook-cover-header{width:100%;max-width:100%;overflow:hidden}
 @media(min-width:1400px){
   .cookbook-cover-masthead{height:380px}
 }
+
+
+/* FINAL COVER HEADER FIT — use the complete original cover as the masthead on every screen. */
+header.cookbook-cover-header{
+  width:100%!important;max-width:100%!important;overflow:hidden!important;
+}
+.cookbook-cover-masthead{
+  position:relative!important;display:grid!important;place-items:center!important;
+  width:100%!important;height:min(78vw,560px)!important;min-height:220px!important;
+  max-height:560px!important;aspect-ratio:auto!important;overflow:hidden!important;
+  background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important;
+}
+.cookbook-cover-masthead:before{
+  inset:-22px!important;background-position:center!important;background-size:cover!important;
+  filter:blur(22px) brightness(.38) saturate(.9)!important;transform:scale(1.08)!important;
+}
+.cookbook-cover-masthead:after{
+  background:linear-gradient(90deg,rgba(8,10,15,.12),transparent 18%,transparent 82%,rgba(8,10,15,.12)),
+    linear-gradient(0deg,rgba(9,11,16,.20),transparent 24%,transparent 80%,rgba(9,11,16,.12))!important;
+}
+.cookbook-cover-masthead>img{
+  display:block!important;width:100%!important;height:100%!important;
+  max-width:100%!important;max-height:100%!important;min-width:0!important;min-height:0!important;
+  object-fit:contain!important;object-position:center center!important;padding:0!important;
+  margin:0!important;border:0!important;border-radius:0!important;
+}
+@media(max-width:760px){
+  .cookbook-cover-masthead{height:min(94vw,480px)!important;min-height:220px!important;max-height:480px!important}
+  .cookbook-cover-masthead>img{object-fit:contain!important;padding:0!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .cookbook-cover-masthead,.cookbook-cover-masthead:before{animation:none!important;transition:none!important}
+}
