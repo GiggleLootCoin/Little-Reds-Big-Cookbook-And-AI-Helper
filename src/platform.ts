@@ -238,7 +238,6 @@ async function askSupabaseImage(image: string, mimeType: string, question: strin
     signal,
   });
   const result = await response.json().catch(() => ({}));
-  if (response.status === 429) markGeminiCooldown(String(result?.error || ''));
   if (!response.ok || typeof result?.answer !== 'string' || !result.answer.trim()) {
     throw new Error(result?.error || 'Supabase photo analysis returned HTTP ' + response.status + '.');
   }
@@ -270,7 +269,6 @@ async function askSupabaseGemini(messages: Array<{ role: string; content: string
 
 async function askSupabaseSearch(query: string, signal: AbortSignal) {
   if (!LIVE_WEB_SEARCH_ENABLED) throw new Error('Live web search is temporarily unavailable.');
-  if (geminiCoolingDown()) throw new Error('Gemini is temporarily rate-limited. The app will use its community AI fallback for now.');
   const response = await fetch(SUPABASE_URL + '/functions/v1/cookbook-ai', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...(await authHeaders()) },
