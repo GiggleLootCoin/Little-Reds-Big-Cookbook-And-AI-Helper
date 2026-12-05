@@ -66,6 +66,10 @@ test('Red’s two favourite background tracks play in sequence and loop', async 
   assert.ok(appSource.includes("setFavoriteMusicSize('large')"));
   assert.ok(appSource.includes('favoriteMusicPosition'));
   assert.ok(appSource.includes('favoriteMusicDrag.current'));
+  assert.ok(appSource.includes('setPointerCapture(e.pointerId)'));
+  assert.ok(appSource.includes('setFavoriteMusicHeight(h => Math.max(60, h - 40))'));
+  assert.ok(appSource.includes('setFavoriteMusicHeight(h => Math.min(360, h + 40))'));
+  assert.ok(appSource.includes('A COUPLE OF MY FAVOURITE ONES'));
   assert.ok(appSource.includes('DRAG TO MOVE'));
   assert.ok(appSource.includes('2L-8AEAJ1FY'));
   assert.ok(appSource.includes('Both favourites take turns, then repeat'));
