@@ -345,7 +345,7 @@ test('live Google Search uses a database-backed daily cap and fails closed befor
   assert.ok(edge.includes('async function consumeFreeSearchRequest()'));
   assert.ok(edge.includes('SUPABASE_SERVICE_ROLE_KEY'));
   assert.ok(edge.includes('/rest/v1/rpc/consume_free_search_request'));
-  assert.ok(edge.includes('no paid search request was sent'));
+  assert.ok(edge.includes('no Google Search request was sent'));
   assert.ok(edge.includes('The shared free live-search allowance has been reached for today'));
   assert.ok(migration.includes('requests < 50'));
   assert.ok(migration.includes('GRANT EXECUTE ON FUNCTION public.consume_free_search_request() TO service_role'));
