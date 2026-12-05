@@ -30,6 +30,7 @@ test('header uses the original cover while the installed app uses the latest upl
   const manifest = await readFile(new URL('../public/manifest.json', import.meta.url), 'utf8');
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
   const cover = await readFile(new URL('../public/images/cookbook-cover-original.png', import.meta.url));
+  const latestLogo = await readFile(new URL('../public/IMG_b8cfd2e4-ade5-4b7f-ba9d-c5e8f5f345d4.png', import.meta.url));
   assert.ok(app.includes('className="cookbook-cover-masthead"'));
   assert.ok(app.includes("appImage('images/cookbook-cover-original.png')"));
   assert.ok(app.includes('alt="Little Red’s Big Cookbook — original cover artwork by LittleRedBigSmile"'));
@@ -40,6 +41,7 @@ test('header uses the original cover while the installed app uses the latest upl
   assert.ok(manifest.includes('./IMG_b8cfd2e4-ade5-4b7f-ba9d-c5e8f5f345d4.png'));
   assert.ok(html.includes('rel="icon" type="image/png" href="./IMG_b8cfd2e4-ade5-4b7f-ba9d-c5e8f5f345d4.png"'));
   assert.ok(cover.length > 1000);
+  assert.ok(latestLogo.length > 1000000, 'the latest creator-uploaded logo must be bundled in the public app assets');
   assert.ok(app.includes('install-modal-backdrop'));
   assert.ok(app.includes('installModalOpen'));
   assert.ok(app.includes('installPrompt.prompt()'));
