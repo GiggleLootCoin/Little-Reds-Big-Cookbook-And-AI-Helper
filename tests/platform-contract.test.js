@@ -39,14 +39,17 @@ test('photo MIME validation accepts only supported image formats', () => {
   assert.ok(platform.includes(String.raw`/^image\/(jpeg|png|webp)$/i`));
 });
 
-test('live search uses Gemini 2.5 Flash Google Search grounding', async () => {
+test('live search uses keyless providers and preserves source URLs', async () => {
   const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
   assert.ok(platform.includes('function requiresLiveWebSearch'));
   assert.ok(platform.includes("route: '/api/search'"));
   assert.ok(platform.includes('askSupabaseSearch(query, signal)'));
-  assert.ok(edge.includes('model: "gemini-2.5-flash"'));
-  assert.ok(edge.includes('webSearch: true'));
-  assert.ok(edge.includes('gemini-2.5-flash-google-search'));
+  assert.ok(edge.includes('searchKeylessWeb(query)'));
+  assert.ok(edge.includes('html.duckduckgo.com/html/'));
+  assert.ok(edge.includes('https://wiby.me/'));
+  assert.ok(edge.includes('https://searchmysite.net/search/'));
+  assert.ok(edge.includes('mode: "keyless-web-search"'));
+  assert.ok(!edge.includes('google_search'));
   assert.ok(platform.includes('not checked against current sources'));
 });
 
@@ -65,13 +68,13 @@ test('AI helper sidebar explains local storage and online provider sharing accur
 
 test('project documentation accurately describes free live search and image generation', async () => {
   const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8');
-  assert.ok(readme.includes('Live web search uses Gemini 2.5 Flash with Google Search grounding'));
+  assert.ok(readme.includes('Live web search uses keyless DuckDuckGo, Wiby and Search My Site providers'));
   assert.ok(readme.includes('free image generation uses the Vexa community image API'));
   assert.ok(readme.includes('paid generation is disabled'));
   assert.ok(!readme.includes('Live search sends the search query to public search services.'));
 });
 
-test('companion explains live research honestly and uses the free Gemini search model', () => {
+test('companion explains live research honestly and uses free keyless providers', () => {
   assert.ok(platform.includes('LIVE WEB RESEARCH STATUS'));
   assert.ok(platform.includes('Live web search uses three keyless providers and a shared cap of 50 searches per day'));
   assert.ok(platform.includes('function askSupabaseSearch'));
@@ -339,7 +342,7 @@ test('image creation proxies free Vexa HD and Flux providers without a paid key'
 });
 
 
-test('live Google Search uses a database-backed daily cap and fails closed before any paid call', async () => {
+test('live web search uses a database-backed daily cap and fails closed when quota is unavailable', async () => {
   const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
   const migration = await readFile(new URL('../supabase/migrations/20261205131100_free_google_search_daily_cap.sql', import.meta.url), 'utf8');
   assert.ok(edge.includes('async function consumeFreeSearchRequest()'));
