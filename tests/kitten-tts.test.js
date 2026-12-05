@@ -56,7 +56,7 @@ test('the cloud voice endpoint validates input and returns playable WAV audio', 
   assert.ok(edge.includes('playableAudio = audioBytes'));
   assert.ok(edge.includes('unsupported audio format'));
   assert.ok(edge.includes('mimeType: "audio/wav"'));
-  assert.ok(edge.includes('Deno.env.get("GEMINI_API_KEY")'));\n  assert.ok(edge.includes('gemini-2.5-flash'));\n  assert.ok(edge.includes('google_search'));\n  assert.ok(edge.includes('groundingSupports'));\n  assert.ok(edge.includes('route === "/api/search"'));\n  assert.ok(edge.includes('route === "/api/check-password"'));\n  assert.ok(edge.includes('api.pwnedpasswords.com/range/'));\n  assert.ok(edge.includes('route === "/api/generate-image"'));\n  assert.ok(edge.includes('vexa-ai.pages.dev/image'));\n  assert.ok(platform.includes('const LIVE_WEB_SEARCH_ENABLED = true;'));
+  assert.ok(edge.includes('Deno.env.get("GEMINI_API_KEY")'));\n  assert.ok(edge.includes('gemini-2.5-flash'));\n  assert.ok(edge.includes('google_search'));\n  assert.ok(edge.includes('groundingSupports'));\n  assert.ok(edge.includes('route === "/api/search"'));\n  assert.ok(edge.includes('route === "/api/check-password"'));\n  assert.ok(edge.includes('api.pwnedpasswords.com/range/'));\n  assert.ok(edge.includes('route === "/api/generate-image"'));\n  assert.ok(edge.includes('vexa-ai.pages.dev/image'));\n  assert.ok(platform.includes('const LIVE_WEB_SEARCH_ENABLED = true;'));\n  assert.ok(edge.includes('gemini-2.5-flash'));\n  assert.ok(edge.includes('google_search'));\n  assert.ok(edge.includes('groundingSupports'));\n  assert.ok(edge.includes('route === "/api/search"'));\n  assert.ok(edge.includes('route === "/api/check-password"'));\n  assert.ok(edge.includes('api.pwnedpasswords.com/range/'));\n  assert.ok(edge.includes('route === "/api/generate-image"'));\n  assert.ok(edge.includes('vexa-ai.pages.dev/image'));\n  assert.ok(platform.includes('const LIVE_WEB_SEARCH_ENABLED = true;'));
 });
 
 
@@ -118,8 +118,8 @@ test('creator voice stays singular and AI replies are clearly attributed', async
   assert.ok(!appSource.includes('possible effects we may not immediately see'));
   assert.ok(appSource.includes('I\'ve <em>been there too.</em>'));
   assert.ok(!appSource.includes('We\'ve all <em>been there.</em>'));
-  assert.ok(appSource.includes('paid generation is switched off so nothing can spend money'));
-  assert.ok(!appSource.includes('I can create original images from your description'));
+  assert.ok(appSource.includes('free community image providers'));
+  assert.ok(!appSource.includes('Image generation is currently unavailable in the free-only build'));
   assert.ok(appSource.includes("setSelectedVoice('Aoede')"));
   assert.ok(!appSource.includes('en_GB-jenny_dioco-medium'));
   assert.ok(!appSource.includes('Search the web for the latest guidance on storing cooked rice'));
