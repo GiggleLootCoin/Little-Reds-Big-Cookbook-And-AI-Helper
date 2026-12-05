@@ -33,15 +33,15 @@ jobs:
             signal: AbortSignal.timeout(30000)
           });
           const data = await response.json().catch(() => ({}));
-          if (!response.ok || !Array.isArray(data.results) || data.results.length === 0) {
-            console.error('Guest live web search returned no usable sources:', response.status, data);
+          if (response.status !== 503 || !String(data.error || '').includes('not enabled in this free-only build')) {
+            console.error('Search route did not safely report the free-only limitation:', response.status, data);
             process.exit(1);
           }
           if (response.headers.get('access-control-allow-origin') !== '*') {
             console.error('AI endpoint CORS configuration is incorrect.');
             process.exit(1);
           }
-          console.log('Guest live web search returned ' + data.results.length + ' real sources.');
+          console.log('Guest search route correctly avoids paid Gemini Search grounding.');
           NODE
       - name: Verify a real guest AI conversation reply
         if: github.event_name == 'workflow_dispatch'
