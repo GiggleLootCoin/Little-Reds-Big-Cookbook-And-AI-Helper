@@ -122,15 +122,15 @@ function geminiCoolingDown() {
   return Date.now() < geminiCooldownUntil;
 }
 function markGeminiCooldown(detail: string) {
-  const retry = detail.match(/"retryDelay"\\s*:\\s*"([0-9.]+)s"/i);
+  const retry = detail.match(/"retryDelay"\s*:\s*"([0-9.]+)s"/i);
   const delayMs = retry ? Number(retry[1]) * 1000 : 10 * 60 * 1000;
   geminiCooldownUntil = Math.max(geminiCooldownUntil, Date.now() + Math.min(delayMs, 24 * 60 * 60 * 1000));
 }
 
 async function authHeaders() {
   // Guest access is intentional: signing in is optional, never required for AI.
-  // Supabase's publishable key identifies the public app; the Edge Function
-  // keeps provider API keys server-side and applies its own rate limiting.
+  // Supabase's publishable key identifies the public app; provider API keys
+  // remain server-side. Provider quotas can still apply to guest requests.
   return { apikey: SUPABASE_ANON_KEY };
 }
 
