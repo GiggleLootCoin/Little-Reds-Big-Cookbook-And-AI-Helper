@@ -24,7 +24,7 @@ test('every cookbook photo reference is bundled by the prebuild downloader', asy
 });
 
 
-test('header and installed app use the creator-supplied original cookbook cover', async () => {
+test('header uses the original cover while the installed app uses the latest uploaded logo', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const css = await readFile(new URL('../src/index.css', import.meta.url), 'utf8');
   const manifest = await readFile(new URL('../public/manifest.json', import.meta.url), 'utf8');
@@ -37,8 +37,8 @@ test('header and installed app use the creator-supplied original cookbook cover'
   assert.ok(css.includes('height:clamp(220px,30vw,360px)'));
   assert.ok(css.includes('height:clamp(210px,62vw,280px)'));
   assert.ok(css.includes('winterBackdropDrift'));
-  assert.ok(manifest.includes('./images/cookbook-cover-original.png'));
-  assert.ok(html.includes('rel="icon" type="image/png" href="./images/cookbook-cover-original.png"'));
+  assert.ok(manifest.includes('./IMG_b8cfd2e4-ade5-4b7f-ba9d-c5e8f5f345d4.png'));
+  assert.ok(html.includes('rel="icon" type="image/png" href="./IMG_b8cfd2e4-ade5-4b7f-ba9d-c5e8f5f345d4.png"'));
   assert.ok(cover.length > 1000);
   assert.ok(app.includes('install-modal-backdrop'));
   assert.ok(app.includes('installModalOpen'));
