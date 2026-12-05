@@ -833,7 +833,12 @@ const kitchenLaughs = {
     {title:"THE ONION SITUATION",text:"Chopping an onion and trying to look unbothered is a full performance. Eyes streaming, nose running, pretending everything's calm. Meanwhile the onion is sat there in little pieces like it hasn't just ruined the afternoon. Hella rude, honestly."},
     {title:"LEFTOVERS: THE MYSTERY EDITION",text:"There's a container in the fridge with no label and no clear history. Could be yesterday's dinner. Could be Sunday's good intentions. Nobody wants to claim it. We need a detective and someone brave enough to lift the lid."},
     {title:"THE HOB HAS ITS OWN AGENDA",text:"One ring is barely awake, another is auditioning for the surface of the sun, and the pan in the middle has decided to take the day off. You're not cooking dinner, you're negotiating a peace treaty. Keep an eye on that pan, mate."},
-    {title:"THE WASHING-UP AFTERMATH",text:"I made one meal. How have I used every bowl, three spoons, two pans and a utensil I don't remember owning? The food was lovely. The kitchen looks like a cooking show where the contestants have been eliminated."}
+    {title:"THE WASHING-UP AFTERMATH",text:"I made one meal. How have I used every bowl, three spoons, two pans and a utensil I don't remember owning? The food was lovely. The kitchen looks like a cooking show where the contestants have been eliminated."},
+    {title:"THE SHOPPING LIST THAT LIED",text:"I went in for milk, bread and eggs. That's the whole mission. Somehow I came out with three things for a dinner I haven't planned, a bunch of fruit I need to eat before it turns, and no eggs. Not one egg. The list is getting a talking-to."},
+    {title:"THE RECIPE SERVES FOUR",text:"THE RECIPE SERVES FOUR. Lovely. Four what? Four people with tiny appetites and no plans after dinner? I like a generous plate. If I'm cooking, we're eating properly. I'll do the maths and make enough."},
+    {title:"THE FIRST BITE TEST",text:"You know that first bite when you stop talking for a second because it's actually that good? That's the moment. No fancy speech, no big production. Just a plate that came together nicely and somebody asking if there's more."},
+    {title:"THE LAST LITTLE BIT",text:"There's always one spoonful left in the pot. Not enough for a full serving, too much to throw away. Everyone looks at everyone else. Suddenly it's a negotiation worthy of a peace summit. Just split it and keep it moving."},
+    {title:"THE 'I'LL JUST TASTE IT' TASTE",text:"I said I'd taste the sauce. Then I tasted it again. Then one more time to check the seasoning. At this point I've eaten the equivalent of a small starter and dinner hasn't even made it to the table. Quality control is hard work."}
   ],
   roasts: [
     {title:"THE 'I KNOW WHAT I'M DOING' CHEF",text:"You skipped three steps, changed four ingredients and doubled the seasoning because you were feeling bold. Now you're staring into the pan like it owes you an explanation. Confidence is brilliant. A quick read of the recipe wouldn't hurt either."},
@@ -1972,7 +1977,7 @@ function App() {
         <div
           className="cookbook-cover-masthead"
           aria-label="Little Red’s Big Cookbook cover artwork"
-          style={{ backgroundImage: `url("${appImage('images/cookbook-cover-original.png')}")` }}
+          style={{ backgroundImage: `url("${appImage('IMG_b8cfd2e4-ade5-4b7f-ba9d-c5e8f5f345d4.png')}")` }}
         >
           <img
             src={appImage('images/cookbook-cover-original.png')}
