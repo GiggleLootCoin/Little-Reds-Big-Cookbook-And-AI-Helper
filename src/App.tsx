@@ -1484,7 +1484,7 @@ function App() {
     love: { title: 'Love Songs By LittleRedBigSmile', id: 'PLP6Bh2QOhlDM', url: 'https://www.youtube.com/playlist?list=PLP6Bh2QOhlDM' },
     puff: { title: 'Puff On This! Playlist By LittleRedBigSmile', id: 'PLL6ycCI-V4bw', url: 'https://www.youtube.com/playlist?list=PLL6ycCI-V4bw' },
     beats: { title: 'Instrumentals & Beats By LittleRedBigSmile', id: 'PLJFApLzOaNXQ', url: 'https://www.youtube.com/playlist?list=PLJFApLzOaNXQ' },
-    cooking: { title: 'Red’s Original Music', id: 'PLJjpSU2JUfak', url: 'https://www.youtube.com/playlist?list=PLJjpSU2JUfak' },
+    cooking: { title: 'Red’s Original Music', id: 'PLcbzv8SnAXwg', url: 'https://www.youtube.com/playlist?list=PLcbzv8SnAXwg' },
     healing: { title: 'Healing Frequencies By LittleRedBigSmile', id: 'PLdsayy-nZWw8', url: 'https://www.youtube.com/playlist?list=PLdsayy-nZWw8' },
     christmas: { title: 'Red’s Original Christmas Songs', id: 'PLKPBHrxHnFNo', url: 'https://www.youtube.com/playlist?list=PLKPBHrxHnFNo' },
   };
@@ -2188,7 +2188,7 @@ function App() {
         <iframe
           ref={favoriteMusicFrame}
           title="Red’s Original Music playlist"
-          src={'https://www.youtube-nocookie.com/embed/videoseries?list=PLJjpSU2JUfak&autoplay=1&mute=0&controls=1&playsinline=1&rel=0&enablejsapi=1&origin=' + encodeURIComponent(window.location.origin)}
+          src={'https://www.youtube-nocookie.com/embed/videoseries?list=PLcbzv8SnAXwg&autoplay=1&mute=0&controls=1&playsinline=1&rel=0&enablejsapi=1&origin=' + encodeURIComponent(window.location.origin)}
           allow="autoplay; encrypted-media; picture-in-picture; web-share"
           referrerPolicy="strict-origin-when-cross-origin"
           allowFullScreen
