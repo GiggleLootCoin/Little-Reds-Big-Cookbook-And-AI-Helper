@@ -54,9 +54,9 @@ The AI request includes the selected conversation language. Cloud speech generat
 - The gallery keeps a limited number of recent generated images to avoid unlimited storage growth.
 - Back up personal recipes before clearing browser data or changing devices.
 - When hosted AI is used, recent chat messages may be sent to the active AI provider for context.
-- Live in-app web search is currently disabled in the free-only build; this feature does not send search queries to an external search service.
+- Live web search uses Gemini 2.5 Flash with Google Search grounding, subject to free-tier limits; this feature does not send search queries to an external search service.
 - Photo analysis sends the selected resized photo and question to the configured vision provider. The camera is not continuously streamed.
-- Image creation sends the written prompt to the free Vexa community image service when available. The free image-generation service is currently returning errors, and paid generation is disabled.
+- Image creation sends the written prompt to the free Vexa community image service when available. The free image generation uses the Vexa community image API and may be subject to availability and fair-use limits, and paid generation is disabled.
 - Browser speech recognition depends on the Android/browser speech-recognition service and microphone permissions. Spoken replies are generated remotely and require an internet connection; no voice model is downloaded to the device.
 - Third-party providers process information sent to them under their own terms. Do not submit passwords, payment details, confidential material or private photographs.
 - Account registration and sign-in are handled by Supabase Auth. Local cookbook content does not automatically synchronise across devices.
