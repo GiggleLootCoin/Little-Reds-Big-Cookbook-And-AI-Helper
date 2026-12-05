@@ -122,7 +122,7 @@ test('creator voice stays singular and AI replies are clearly attributed', async
   assert.ok(assistantSource.includes('Red’s AI Helper and your Happy Helper'));
   assert.ok(appSource.includes('50+ Baking & Sweets Ideas'));
   assert.ok(!appSource.includes('50+ Bakes'));
-  assert.ok(appSource.includes('I\'m not here for a memoir. I\'m here because I need to know'));
+  assert.ok(appSource.includes('I went in for milk, bread and eggs.'));
   assert.ok(!appSource.includes('We are not here for a memoir'));
   assert.ok(appSource.includes('possible effects that may not be immediately obvious'));
   assert.ok(!appSource.includes('possible effects we may not immediately see'));
@@ -141,10 +141,10 @@ test('creator voice stays singular and AI replies are clearly attributed', async
 
 test('cookbook copy stays focused and the comedy section uses the new original material', async () => {
   const appSource = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
-  assert.ok(appSource.includes('THE TEN-MINUTE RECIPE'));
-  assert.ok(appSource.includes('THE EMPTY MILK CARTON'));
-  assert.ok(appSource.includes('THE FRIDGE INTERROGATION'));
-  assert.ok(appSource.includes('THE INTERNET RECIPE INTRODUCTION'));
+  assert.ok(appSource.includes('THE RECIPE SERVES FOUR'));
+  assert.ok(appSource.includes('A CLOVE OF GARLIC'));
+  assert.ok(appSource.includes('THE DINNER COMMITTEE HAS COLLAPSED'));
+  assert.ok(appSource.includes('BAKING: A RELATIONSHIP BUILT ON FALSE PROMISES'));
   assert.ok(!appSource.includes('THE ONION HAS A LAWYER'));
   assert.ok(!appSource.includes('THE BANANA RIPENING COMMITTEE'));
   assert.ok(!appSource.includes('A little laughter, a little truth'));
