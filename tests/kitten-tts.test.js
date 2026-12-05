@@ -50,3 +50,16 @@ test('the cloud voice endpoint validates input and returns playable WAV audio', 
   assert.ok(edge.includes('mimeType: "audio/wav"'));
   assert.ok(edge.includes('Deno.env.get("GEMINI_API_KEY")'));
 });
+
+
+test('Red’s personal favourite is the only background track configured to autoplay', async () => {
+  const appSource = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  assert.ok(appSource.includes('nxWqswMOoDE'));
+  assert.ok(appSource.includes('autoplay=1&mute=1&controls=1&playsinline=1'));
+  assert.ok(appSource.includes('RED’S PERSONAL FAVOURITE'));
+  assert.ok(appSource.includes('Use the YouTube controls to unmute, pause or resume'));
+  assert.ok(appSource.includes('setFavoriteMusicOpen(false)'));
+  assert.ok(appSource.includes('setFavoriteMusicOpen(true)'));
+  assert.ok(appSource.includes('Only Red’s personal favourite starts automatically'));
+  assert.doesNotMatch(appSource, /videoseries\?list=.*autoplay=1/i);
+});
