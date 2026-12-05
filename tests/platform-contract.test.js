@@ -278,13 +278,13 @@ test('cookbook section and inspiration counts agree with the actual content', as
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8');
   const ideaBlock = app.split('const ideaCollections = [')[1]?.split('const sweetTreats')[0] || '';
-  const ideaItems = [...ideaBlock.matchAll(/items:\[([\\s\\S]*?)\]/g)]
+  const ideaItems = [...ideaBlock.matchAll(/items:\[([\s\S]*?)\]/g)]
     .flatMap(group => [...group[1].matchAll(/'([^']*)'/g)].map(match => match[1]));
   assert.equal(ideaItems.length, 225);
   assert.equal(new Set(ideaItems).size, 225);
   assert.equal((app.match(/id: '[^']+', number: '/g) || []).length, 16);
   const grow = app.slice(app.indexOf("id: 'grow-more'"), app.indexOf("id: 'ingredient-encyclopedia'"));
-  assert.equal((grow.match(/\\{ title:/g) || []).length - 1, 16);
+  assert.equal((grow.match(/\{ title:/g) || []).length - 1, 16);
   assert.ok(readme.includes('225 distinct idea starters'));
   assert.ok(readme.includes('16 practical guides'));
 });
