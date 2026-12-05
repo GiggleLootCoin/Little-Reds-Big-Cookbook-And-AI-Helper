@@ -32,7 +32,7 @@ This is a **free, public, phone-first cookbook pilot**. Browsing, the AI helper 
 8. Photo understanding and AI image creation through available community services; report failures and provider limits honestly.
 9. Local favourites, personal Recipe Box, saved chat history, gallery and backups. Clearly explain that local data does not automatically sync across devices.
 10. Responsive Android-first layout, accessibility, and installable PWA behaviour on supported browsers.
-11. Cover subtitle: “30 Days of Ingredients, Dishes & Easy Directions. A Healthier, Happier You — All on a Budget.” Dedication: “Created with love by LittleRedBigSmile.” The introduction must still make clear this is not a day-by-day meal plan.
+11. Cover subtitle: “30 Days of Ingredients, Dishes, Easy Directions and a Healthier, Happier You — All on a Budget.” Dedication: “Created with love by LittleRedBigSmile.” The introduction must still make clear this is not a day-by-day meal plan.
 12. Creator, support, feedback, About and privacy information using the exact creator name LittleRedBigSmile.
 
 ## AI architecture and current availability
