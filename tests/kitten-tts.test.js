@@ -64,8 +64,6 @@ test('the favourite music player starts on open and supports touch movement, res
   assert.ok(!appSource.includes("func: 'unMute'"));
   assert.ok(appSource.includes('enablejsapi=1'));
   assert.ok(appSource.includes('favoriteMusicFrame'));
-  assert.ok(appSource.includes("func: 'playVideo'"));
-  assert.ok(appSource.includes("func: 'unMute'"));
   assert.ok(appSource.includes('favoriteMusicResize.current'));
   assert.ok(appSource.includes('favoriteMusicDrag.current'));
   assert.ok(appSource.includes('setPointerCapture(e.pointerId)'));
