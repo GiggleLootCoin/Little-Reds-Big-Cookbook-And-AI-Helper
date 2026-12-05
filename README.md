@@ -57,7 +57,7 @@ The AI request includes the selected conversation language. Cloud speech generat
 - Live search sends the search query to public search services.
 - Photo analysis sends the selected resized photo and question to the configured vision provider. The camera is not continuously streamed.
 - Image creation sends the written prompt to the selected image provider.
-- Microphone speech recognition depends on browser services and permissions. Spoken replies are generated remotely and require an internet connection; no voice model is downloaded to the device.
+- Browser speech recognition depends on the Android/browser speech-recognition service and microphone permissions. Spoken replies are generated remotely and require an internet connection; no voice model is downloaded to the device.
 - Third-party providers process information sent to them under their own terms. Do not submit passwords, payment details, confidential material or private photographs.
 - Account registration and sign-in are handled by Supabase Auth. Local cookbook content does not automatically synchronise across devices.
 
