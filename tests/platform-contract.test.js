@@ -30,9 +30,9 @@ test('image-generation capability questions describe the real provider and exter
   assert.equal(matcher.test('Does this app generate images?'), true);
   assert.equal(matcher.test('Generate an image of a red rose'), false);
   assert.ok(app.includes('if (isImageGenerationCapabilityQuestion(text))'));
-  assert.ok(app.includes("Yes. The AI Creative Studio uses AI Horde's free volunteer network first."));
-  assert.ok(app.includes('as a separate external option.'));
-  assert.ok(app.includes('That external site is not an automatic in-app fallback'));
+  assert.ok(app.includes('Yes. The AI Creative Studio sends image prompts to Veida’s free anonymous image service.'));
+  assert.ok(app.includes('free sign-in option'));
+  assert.ok(app.includes('FreeWebImage as another free external generator'));
   assert.ok(!app.includes('Yes. I can create original images from your description and save successful creations to My Gallery.'));
 });
 
@@ -70,7 +70,7 @@ test('AI helper sidebar explains local storage and online provider sharing accur
 test('project documentation accurately describes free live search and image generation', async () => {
   const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8');
   assert.ok(readme.includes('Live web search uses keyless DuckDuckGo, Wiby and Search My Site providers'));
-  assert.ok(readme.includes('AI image creation uses AI Horde\'s anonymous volunteer network.'));
+  assert.ok(readme.includes('AI image creation uses Veida AI’s anonymous free image endpoint.'));
   assert.ok(readme.includes('No paid image service is configured.'));
   assert.ok(!readme.includes('Live search sends the search query to public search services.'));
 });
@@ -398,10 +398,10 @@ test('cloud voice automatically falls back to the device speech engine', async (
 });
 
 
-test('anonymous image generation retries through the Horde default scheduler if a selected model rejects a job', async () => {
+test('anonymous image generation reports Veida quota exhaustion without charging', async () => {
   const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
-  assert.ok(edge.includes('const fallbackBody = { ...requestBody }'));
-  assert.ok(edge.includes('delete fallbackBody.models'));
-  assert.ok(edge.includes('selectedModel = undefined'));
-  assert.ok(edge.includes('another compatible volunteer worker'));
+  assert.ok(edge.includes('data?.wall === true'));
+  assert.ok(edge.includes('No payment was made'));
+  assert.ok(edge.includes('externalUrl: "https://veida.ai/"'));
+  assert.ok(edge.includes('daily quota applies'));
 });
