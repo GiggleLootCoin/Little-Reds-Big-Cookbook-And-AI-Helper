@@ -17,7 +17,7 @@ test('browser client calls the existing private Supabase AI function', () => {
   assert.doesNotMatch(platform, /GEMINI_API_KEY\s*[:=]/);
 });
 
-test('image-generation capability questions are answered instead of triggering a generation request', async () => {
+test('image-generation capability questions are answered honestly instead of claiming the unavailable feature works', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const source = app.split('function isImageGenerationCapabilityQuestion(message: string) {')[1]?.split('\n}')[0] || '';
   const literal = source.match(/return (\/.+\/i)\.test\(message\.trim\(\)\)/)?.[1];
@@ -30,7 +30,9 @@ test('image-generation capability questions are answered instead of triggering a
   assert.equal(matcher.test('Does this app generate images?'), true);
   assert.equal(matcher.test('Generate an image of a red rose'), false);
   assert.ok(app.includes('if (isImageGenerationCapabilityQuestion(text))'));
-  assert.ok(app.includes('Yes. I can create original images from your description and save successful creations to My Gallery.'));
+  assert.ok(app.includes('Not at the moment. The free image-generation services are currently unavailable, and paid generation is switched off so nothing can spend money.'));
+  assert.ok(!app.includes('Yes. I can create original images from your description and save successful creations to My Gallery.'));
+  assert.ok(app.includes('Image creation is temporarily unavailable because the free services are not responding.'));
 });
 
 test('photo MIME validation accepts only supported image formats', () => {
