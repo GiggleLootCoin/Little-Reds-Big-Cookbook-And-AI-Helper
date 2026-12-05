@@ -61,7 +61,7 @@ The AI request includes the selected conversation language. Cloud speech generat
 - Third-party providers process information sent to them under their own terms. Do not submit passwords, payment details, confidential material or private photographs.
 - Account registration and sign-in are handled by Supabase Auth. Local cookbook content does not automatically synchronise across devices.
 
-AI answers can be incomplete. Check ingredient labels for allergens and follow clear cooking, cooling and storage instructions. Live in-app web search is not currently available; if a reply includes source links, open the original pages to check their context.
+AI answers can be incomplete. Check ingredient labels for allergens and follow clear cooking, cooling and storage instructions. Live search can reach current web sources when the Google grounding provider is available; open cited pages to check their context. If a search fails or reaches its free limit, the assistant will say that current information could not be verified.
 
 ## Creator and contact
 
