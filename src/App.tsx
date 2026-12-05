@@ -2146,6 +2146,7 @@ function App() {
     handsFreeRef.current = enabled;
     setHandsFree(enabled);
     if (!enabled) {
+      speechRequestRef.current += 1;
       recognitionRef.current?.stop?.();
       recognitionRef.current = null;
       voiceAudioRef.current?.pause();
