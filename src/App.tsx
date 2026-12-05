@@ -825,266 +825,96 @@ const recipeData = [
 ];
 
 const kitchenLaughs = {
-  "jokes": [
-    {
-      "title": "THE TEN-MINUTE RECIPE",
-      "text": "The recipe says “ready in 10 minutes”. It has clearly been written by someone who has three sous-chefs, a dishwasher called Nigel and a vegetable drawer that organises itself. Ten minutes is how long it takes me to find the chopping board. The actual dinner is apparently arriving by carrier pigeon."
-    },
-    {
-      "title": "JUST ONE MORE THING",
-      "text": "I was making a simple pasta dish. Then the recipe said “while that cooks, prepare the sauce”. Fair enough. Then “toast the pine nuts”, “chop the herbs”, “make a quick dressing” and “finish with a delicate drizzle”. I started with pasta. Somehow I've opened a small restaurant with no staff and a disciplinary problem."
-    },
-    {
-      "title": "THE OPEN-FRIDGE QUESTION",
-      "text": "Someone will stand in front of an open fridge for a full minute, staring directly at the food, then announce: “There's nothing to eat.” There's cheese. There's eggs. There's yesterday's dinner. There's enough food to start a village. What they mean is: “I can't be bothered to assemble a thought.” Close the door, Gordon Ramsay. The fridge isn't Netflix."
-    },
-    {
-      "title": "THE SHOPPING LIST BETRAYAL",
-      "text": "I went to the shop for three things and came home with eleven. None of the three things. I've got a candle, a novelty sponge, a bag of salad with the lifespan of a mayfly and something called “artisan drizzle”. The shopping list is still at home, enjoying a peaceful life without me."
-    },
-    {
-      "title": "THE WASHING-UP MATHS",
-      "text": "I used one spoon. One. Somehow the sink now contains a saucepan, two bowls, a whisk, three knives and a baking tray that looks as though it has been through a police investigation. Cooking for one: one hungry person, seventeen witnesses."
-    },
-    {
-      "title": "THE FOOD PHOTOGRAPHER",
-      "text": "Some people take a quick photo of dinner. I know someone who moves the plate three millimetres, turns the fork, adds a herb, removes the herb, wipes a fingerprint and waits for the sun to come out. By the time the photo is ready, the meal has entered the witness protection programme. Eat it, Picasso."
-    },
-    {
-      "title": "THE RECIPE REVIEW",
-      "text": "“Five stars! Lovely recipe. I changed the chicken to potatoes, removed the sauce, used a different oven, cooked it for half the time and served it cold. My husband didn't like it.” That's not a review, darling. That's a confession. The recipe has asked for legal representation."
-    },
-    {
-      "title": "THE FREEZER TIME CAPSULE",
-      "text": "The freezer is where good intentions go to become unrecognisable. You put something in there thinking, “I'll use that next week.” Six months later you're holding a frosty parcel with no label, no shape and the energy of a sealed government document. If it starts humming, I'm calling an archaeologist."
-    },
-    {
-      "title": "THE EXPIRY-DATE NEGOTIATION",
-      "text": "I opened the fridge and found yoghurt that expired yesterday. I stared at it. It stared back. I knew this was now a legal matter. I don't make the rules, but I do know that sniffing something while leaning away from it is not a recognised food-safety test."
-    },
-    {
-      "title": "THE MEAL-PREP FANTASY",
-      "text": "Sunday night me buys containers and imagines a week of perfectly portioned meals. Monday me is impressed. Tuesday me is committed. Wednesday me is eating grated cheese over the sink because the containers are stacked behind a bag of spinach that has entered its final form. The ambition was beautiful. The execution has left the group chat."
-    },
-    {
-      "title": "THE EMPTY MILK CARTON",
-      "text": "There is a special place in the afterlife for the person who puts an empty milk carton back in the fridge. Not the recycling. Not the bin. Back in the fridge. I hope their pillow is always warm on both sides and every charger only works at one very specific angle."
-    },
-    {
-      "title": "THE 'QUICK WASH' PAN",
-      "text": "“I'll just soak this pan.” Famous last words. Three days later it's become a permanent feature of the kitchen, like the kettle or the electricity bill. At this point I'm not washing it. I'm negotiating its departure."
-    }
+  jokes: [
+    { title: "THE RECIPE SERVES FOUR", text: "The recipe says it serves four. Lovely. Four what? Four sparrows? Four people who have just eaten? I made it exactly as written and one person ate the lot while the other three watched me with the quiet horror of a nature documentary." },
+    { title: "A CLOVE OF GARLIC", text: "The recipe says one clove of garlic. I used one bulb. The neighbours have cancelled their evening plans, the vampires have put the house up for sale and my breath could strip paint. But the pasta? Absolutely banging." },
+    { title: "THE AIR FRYER ANNOUNCEMENT", text: "Somebody buys an air fryer and within 48 hours they're telling you it can do everything. 'You can cook toast in it.' Yes, and I can boil a shoe. Doesn't mean I should. Please sit down and let the potatoes finish." },
+    { title: "THE SHOPPING LIST", text: "I wrote MILK, EGGS, BREAD in enormous letters. Came home with olives, a plant, two sauces, a candle called Midnight Fig and a packet of biscuits I don't even like. No milk. The list is now in charge of the investigation." },
+    { title: "THE PINCH OF SALT", text: "A recipe says 'add a pinch of salt'. My pinch apparently has the hand span of a Victorian dock worker. I tipped it in and the soup made a noise like it had just seen its tax bill. Start small, Red. We are seasoning dinner, not preserving a ship." },
+    { title: "THE ONION HAS WON", text: "I chopped one onion and cried like I'd been dumped by a man with a boat. The onion sat there looking smug. I was the one who bought it, peeled it and invited it into my home. That's how you know the relationship was toxic." },
+    { title: "THE CUP MEASUREMENT", text: "An American recipe says one cup of flour. Which cup? The tiny one for espresso? The mug with a chip? The novelty mug shaped like a cat? Give me grams. I'm baking, not conducting a pottery audition." },
+    { title: "THE LEFTOVER LABEL", text: "I labelled a container 'MONDAY'. It's Thursday. Nobody knows what is inside, including the person who cooked it. We are no longer having leftovers. We are opening a cold case." },
+    { title: "THE MEDIUM HEAT LIE", text: "Every hob has one setting called medium. Mine has volcanic, barely awake, and a mysterious setting where the pan gets hot but the food refuses to participate. I turn the knob like I'm cracking a safe. Dinner shouldn't require a security clearance." },
+    { title: "THE QUICK WASH-UP", text: "I cooked one meal and used every utensil in the drawer. The wooden spoon is in the sink, the whisk is wearing sauce, and a baking tray has somehow become involved. I wanted dinner, not a forensic clean-up." },
+    { title: "THE HEALTHY SNACK", text: "I bought celery because I was going to become the sort of person who snacks on celery. It has been in the fridge for nine days. Every time I open the drawer it looks at me like a disappointed PE teacher. I ate crisps beside it. We both know who won." },
+    { title: "THE CAKE INSTRUCTIONS", text: "The recipe says 'fold gently'. I folded so gently the flour is still in its original postcode. Then it says 'do not overmix'. I've mixed it twice, apologised to it and now I'm afraid to look directly at the bowl. It's a cake, not a hostage." }
   ],
-  "roasts": [
-    {
-      "title": "THE RECIPE AUTHOR",
-      "text": "You called this “easy”. It requires a blowtorch, three kinds of vinegar and the patience of a Victorian lighthouse keeper. Your idea of a quick supper is a six-part documentary. Put the shallot down and apologise."
-    },
-    {
-      "title": "THE OPEN-FRIDGE PHILOSOPHER",
-      "text": "You have opened the fridge four times in two minutes, as if a new meal might have spawned behind the mustard. It hasn't. The cheese is still cheese. The eggs are still eggs. Close the door and use the brain you brought into the room."
-    },
-    {
-      "title": "THE EMPTY CARTON ARTIST",
-      "text": "You finished the milk, put the empty carton back and walked away like a tiny domestic supervillain. That's not forgetfulness. That's a sequel nobody ordered."
-    },
-    {
-      "title": "THE MICROWAVE BUTTON MASHER",
-      "text": "You pressed “add 30 seconds” eleven times instead of entering three minutes. The microwave now thinks you're trying to send it Morse code. Use the numbers. They're right there."
-    },
-    {
-      "title": "THE SALT-ON-A-WOUND COOK",
-      "text": "You tasted the sauce, decided it needed “a little something”, then added every spice in the cupboard. The dish now has more plot twists than a crime drama. Put the paprika down. Dinner doesn't need a backstory."
-    },
-    {
-      "title": "THE PAN THAT 'JUST NEEDS A SOAK'",
-      "text": "You've been soaking that pan since Tuesday. It has developed a social life and started receiving post. Either wash it or give it a tenancy agreement."
-    },
-    {
-      "title": "THE GARNISH EXECUTIVE",
-      "text": "You put one microscopic leaf on a plate the size of a satellite dish and charged restaurant money. That's not fine dining. That's a salad trying to escape."
-    },
-    {
-      "title": "THE 'I DON'T NEED THE RECIPE' CONFIDENT",
-      "text": "You glanced at the ingredients, ignored the method and started improvising like a jazz musician with no instrument. Now the cake is dense enough to stop a door. Sit down, Delia. The measuring jug was trying to help."
-    }
+  roasts: [
+    { title: "THE RECIPE SKIPPER", text: "You read the ingredients, ignored the method and started cooking from vibes. The smoke alarm is now sous-chef, the sauce has separated from the family and the pasta is asking for a solicitor. Next time, read the instructions before you freestyle a Tuesday." },
+    { title: "THE EMPTY CARTON", text: "You put the empty milk carton back in the fridge. Bold move. A breathtaking commitment to making the next person's morning worse. May every biscuit you dunk break off and sink straight to the bottom." },
+    { title: "THE 'I'LL JUST TASTE IT' THIEF", text: "You said you'd only taste the chips. You've eaten half the tray, left six lonely ones and are standing there chewing with the confidence of a person who thinks nobody can count. I can count. Put the fork down, you crisp-handed bandit." },
+    { title: "THE PAN SOAKER", text: "That pan has been soaking so long it's started paying council tax. Stop calling it 'a little soak'. It's got a postcode, a favourite mug and better job security than the rest of us. Wash the thing." },
+    { title: "THE MICROWAVE MATHEMATICIAN", text: "You pressed thirty seconds twelve times instead of typing six minutes. The microwave thinks you're sending a distress signal. The number pad is not decorative, Professor." },
+    { title: "THE MEASUREMENT REBEL", text: "You used a tablespoon where the recipe said teaspoon because 'it's basically the same'. That's not cooking. That's a hostile takeover of the seasoning cupboard. The paprika has filed a complaint." },
+    { title: "THE DINNER COMMITTEE", text: "You rejected pasta, potatoes, rice, soup and sandwiches, then announced there was nothing to eat. You've got the menu flexibility of a parking bollard. Pick something before the cook starts charging consultation fees." },
+    { title: "THE OVEN DOOR INSPECTOR", text: "You opened the oven every two minutes to check the cake. Congratulations: you've invented a very expensive way to bake a brick. The cake needs heat, not constant supervision from a nervous pigeon." }
   ],
-  "sketches": [
+  sketches: [
     {
-      "title": "THE FRIDGE INTERROGATION",
-      "cast": "HUMAN · FRIDGE · LEFTOVER CONTAINER · CHEESE",
-      "lines": [
-        [
-          "HUMAN",
-          "There's nothing to eat."
-        ],
-        [
-          "FRIDGE",
-          "I'm sorry, what? I'm literally full."
-        ],
-        [
-          "HUMAN",
-          "There's nothing I fancy."
-        ],
-        [
-          "CHEESE",
-          "I've been here since Thursday. We used to be close."
-        ],
-        [
-          "LEFTOVER CONTAINER",
-          "I contain yesterday's dinner. A perfectly good dinner."
-        ],
-        [
-          "HUMAN",
-          "I don't know what that is."
-        ],
-        [
-          "LEFTOVER CONTAINER",
-          "You made me."
-        ],
-        [
-          "FRIDGE",
-          "And labelled you “Tuesday”. It is Friday."
-        ],
-        [
-          "HUMAN",
-          "I need inspiration."
-        ],
-        [
-          "CHEESE",
-          "You need a plate."
-        ],
-        [
-          "FRIDGE",
-          "And to stop holding my door open. I'm not a cinema."
-        ]
+      title: "THE DINNER COMMITTEE HAS COLLAPSED",
+      cast: "COOK · PICKY EATER · HUNGRY PERSON · POTATO",
+      lines: [
+        ["COOK", "What do you want for dinner?"],
+        ["PICKY EATER", "Anything."],
+        ["COOK", "Lovely. Curry?"],
+        ["PICKY EATER", "Not that."],
+        ["COOK", "Pasta?"],
+        ["PICKY EATER", "Had it yesterday."],
+        ["COOK", "Soup?"],
+        ["PICKY EATER", "It's too wet."],
+        ["POTATO", "I have never been more embarrassed to be a vegetable."],
+        ["HUNGRY PERSON", "Can we eat before I start chewing the placemats?"],
+        ["COOK", "Fine. Dinner is toast. Complaints can be submitted in writing."],
+        ["POTATO", "I'm leaving. This family has no vision."]
       ]
     },
     {
-      "title": "THE FAMILY MEAL COMMITTEE",
-      "cast": "COOK · PICKY EATER · HUNGRY PERSON · POTATO",
-      "lines": [
-        [
-          "COOK",
-          "What would everyone like for dinner?"
-        ],
-        [
-          "PICKY EATER",
-          "Anything."
-        ],
-        [
-          "COOK",
-          "Lovely. Curry?"
-        ],
-        [
-          "PICKY EATER",
-          "Not curry."
-        ],
-        [
-          "COOK",
-          "Pasta?"
-        ],
-        [
-          "PICKY EATER",
-          "Had that yesterday."
-        ],
-        [
-          "COOK",
-          "Jacket potatoes?"
-        ],
-        [
-          "PICKY EATER",
-          "Too potato-y."
-        ],
-        [
-          "POTATO",
-          "I beg your pardon?"
-        ],
-        [
-          "HUNGRY PERSON",
-          "Can we eat before the next general election?"
-        ],
-        [
-          "COOK",
-          "Fine. Everyone gets a spoon and a tin of beans."
-        ],
-        [
-          "POTATO",
-          "I resign. This committee is beneath me."
-        ]
+      title: "THE GREAT BRITISH KETTLE INCIDENT",
+      cast: "PERSON · KETTLE · TEA BAG · MUG",
+      lines: [
+        ["PERSON", "I'll just make a quick cup of tea."],
+        ["KETTLE", "You said that 40 minutes ago."],
+        ["PERSON", "I got distracted."],
+        ["MUG", "I've been sitting here with a tea bag in me like a tiny brown swimming pool."],
+        ["TEA BAG", "I'm exhausted. I've given everything."],
+        ["PERSON", "Where's the milk?"],
+        ["KETTLE", "You put it in the cupboard."],
+        ["PERSON", "Why would I do that?"],
+        ["MUG", "Because apparently we're all living with a raccoon."],
+        ["TEA BAG", "Can somebody please put me out of my misery?"]
       ]
     },
     {
-      "title": "THE GREAT RECIPE COMMENT SECTION",
-      "cast": "COOK · COMMENTER · MODERATOR",
-      "lines": [
-        [
-          "COOK",
-          "Here's my simple recipe for tomato soup."
-        ],
-        [
-          "COMMENTER",
-          "I made this without tomatoes."
-        ],
-        [
-          "COOK",
-          "What did you use?"
-        ],
-        [
-          "COMMENTER",
-          "Chocolate milk."
-        ],
-        [
-          "MODERATOR",
-          "That is not tomato soup."
-        ],
-        [
-          "COMMENTER",
-          "I also cooked it in a kettle."
-        ],
-        [
-          "COOK",
-          "Why?"
-        ],
-        [
-          "COMMENTER",
-          "The oven was too far away."
-        ],
-        [
-          "MODERATOR",
-          "How did it taste?"
-        ],
-        [
-          "COMMENTER",
-          "One star. Too chocolatey."
-        ],
-        [
-          "COOK",
-          "You've reviewed a different planet."
-        ],
-        [
-          "MODERATOR",
-          "Comment locked. Kettle placed on gardening duty."
-        ]
+      title: "THE CAKE SUPPORT GROUP",
+      cast: "BAKER · CAKE · OVEN · SMOKE ALARM",
+      lines: [
+        ["BAKER", "The recipe said this was foolproof."],
+        ["CAKE", "Then why am I shaped like a collapsed shed?"],
+        ["BAKER", "I followed most of the instructions."],
+        ["OVEN", "You set me to grill."],
+        ["BAKER", "Only for a minute."],
+        ["SMOKE ALARM", "I HAVE BEEN SCREAMING FOR TWELVE MINUTES."],
+        ["CAKE", "I was promised a rise. I got a sinkhole."],
+        ["BAKER", "We can cover it with icing."],
+        ["CAKE", "Don't put a hat on a disaster and call it a birthday."]
       ]
     }
   ],
-  "monologues": [
+  monologues: [
     {
-      "title": "THE SUPERMARKET: A QUEST WITH NO HERO",
-      "text": "I went in for bread. Bread. Not a new identity, not a lifestyle change, not a second mortgage. Just bread.\n\nFive minutes later I'm in the middle aisle holding a pasta machine. I've never made pasta. I barely make decisions. But apparently this is the day I become an Italian grandmother with a small production line.\n\nThen the loyalty card machine asks whether I'd like to save 12p on something I didn't want. I press yes because I'm not made of money. It prints a receipt long enough to qualify as a historical document. Somewhere, a tree is looking at me with disappointment.\n\nI get home. No bread. I've got a candle shaped like a pear, three bags of snacks, a plant I don't recognise and a pasta machine that will be used once, photographed twice and eventually donated to a more ambitious household.\n\nThe bread? Still at the shop. Probably telling the other loaves what happened."
+      title: "THE SUPERMARKET: THREE ITEMS AND A NEW PERSONALITY",
+      text: "I went in for milk, bread and eggs. Three things. A simple mission. A little shopping trip. Nothing dramatic.\n\nAt the entrance there's a display of storage boxes. I don't need storage boxes. I have cupboards full of storage boxes that are currently storing other storage boxes. But they're 40% off, so now I'm emotionally invested.\n\nI walk past the bakery and smell fresh bread. I remember the bread I'm supposed to buy. Excellent. Progress. Then I see a reduced sticker on a cheese I've never heard of. It's £1.20. I don't know what it is, but at that price I'm prepared to learn.\n\nAt the till I have cheese, storage boxes, biscuits, a kitchen gadget with no obvious purpose and a plant that looks like it needs a better home. The cashier asks if I found everything. I say yes, because I don't want to explain the missing milk.\n\nI get home. No milk. No bread. No eggs. But I can now store 14 things I don't own in boxes I didn't need. A flawless operation."
     },
     {
-      "title": "THE INTERNET RECIPE INTRODUCTION",
-      "text": "I searched for a quick way to cook an egg. The page opened with a photograph of a farmhouse in Tuscany, a paragraph about the author's grandmother, a story about a summer that changed their relationship with breakfast and a sponsored link to a ceramic spoon.\n\nI'm happy for your grandmother. I'm delighted Tuscany exists. But the egg is in my hand and the pan is getting hot. I'm not here for a memoir. I'm here because I need to know whether the yolk is meant to wobble.\n\nThen comes the recipe. “Simply separate the whites.” Simply? I've got two bowls, one shell, a wet tea towel and an egg white on the floor. If this is simple, I'd hate to see the advanced course.\n\nGive me the temperature, the timing and the actual ingredients. I promise I'll read your life story after breakfast. Possibly."
+      title: "THE ADULT DINNER DECISION",
+      text: "Being an adult is deciding what to eat while being too tired to cook the thing you decided to eat.\n\nYou open the fridge. Close it. Open the cupboard. Stare at a tin of beans as if it might offer career advice. You search for 'easy dinner' and the internet suggests a 14-step recipe involving a sauce that needs to rest overnight. Overnight? I'm hungry now.\n\nThen you remember you have potatoes. Potatoes are dependable. Potatoes don't ask how your day went. Potatoes don't send you a link to a six-part documentary about their feelings. You can roast them, mash them, fry them or put cheese on them.\n\nAnd just when you think you've cracked it, somebody asks, 'What's for dinner?' You have to resist the urge to hand them a raw potato and say, 'There's your starter. Use your imagination.'"
     },
     {
-      "title": "THE ADULT WHO HAS TO DECIDE WHAT'S FOR DINNER",
-      "text": "Being an adult is mostly deciding what to eat while being too tired to make the thing you decided to eat.\n\nYou open the fridge. Close it. Open the cupboard. Close it. Look at a potato like it owes you money. Then you search online for “easy dinner” and the internet suggests a 14-step recipe involving an ingredient only grown on a mountain in Peru.\n\nYou don't need a culinary journey. You need something warm, affordable and ready before your personality leaves the building.\n\nAnd the worst part? Tomorrow you'll have to do it all again. Nobody tells you that adulthood is just an endless subscription to feeding yourself. No free trial. No unsubscribe button. Just you, a saucepan and the eternal question: “What have we got in?”"
+      title: "BAKING: A RELATIONSHIP BUILT ON FALSE PROMISES",
+      text: "Baking starts with optimism. You put on an apron. You line up the ingredients. You tell yourself this time you'll measure everything properly. You're practically a professional.\n\nThen the butter is too hard, the eggs are too cold, the flour goes everywhere and the recipe says 'cream until pale and fluffy'. I've been whisking for ten minutes. It's not pale. It's not fluffy. It's beginning to resent me.\n\nThe cake goes in the oven. You set the timer and walk away like a calm, balanced adult. Three minutes later you're staring through the glass, checking whether it has risen. You open the door. The cake sinks. The oven sighs.\n\nBut you cut a slice, add a ridiculous amount of icing and announce that it's rustic. That's not failure. That's branding. If anyone asks, it was meant to look like that."
     }
   ]
 };
-
 const ideaCollections = [
 {title:'50+ Meals & Savoury Dishes',intro:'Everyday budget-friendly ideas, from quick lunches to filling family dinners.',items:[
 'Vegetable fried rice','Egg fried rice','Tomato and lentil soup','Carrot and coriander soup','Potato and leek soup','Lentil dhal with rice','Chickpea and spinach curry','Potato and pea curry','Bean chilli','Vegetable fajitas','Cheese and bean quesadillas','Homemade pizza','Flatbread pizzas','Vegetable pasta bake','Macaroni cheese','Tomato and basil pasta','Garlic mushroom pasta','Tuna pasta bake','Creamy vegetable pasta','Baked potatoes with beans','Loaded jacket potatoes','Cottage pie','Shepherd’s pie','Vegetable shepherd’s pie','Sausage and mash','Toad in the hole','Chicken traybake','Lemon garlic chicken','Chicken and vegetable stir-fry','Sweet and sour vegetables','Egg fried noodles','Peanut noodles','Homemade fishcakes','Tuna patties','Vegetable fritters','Cheese and potato omelette','Spanish tortilla','Shakshuka','Bean and vegetable stew','Minestrone soup','Pea and mint soup','Homemade burgers','Lentil burgers','Falafel wraps','Greek-style chickpea bowls','Mexican rice bowls','Stuffed peppers','Roasted vegetable couscous','Savoury pancakes','Cheese scones with soup','Homemade coleslaw and wraps','Simple vegetable biryani','Mild coconut vegetable curry','Baked barbecue chicken','Pasta primavera','One-pot tomato rice','Crispy roast potatoes']
@@ -1106,7 +936,7 @@ const ideaCollections = [
 
 const sweetTreats = [
 {id:'sweet-crepes',name:'French Crêpes',region:'France',time:25,servings:4,image:appImage('images/food/sweet-crepes.jpg'),intro:'Thin, tender French pancakes for lemon and sugar, fruit or chocolate.',chefTip:'Rest the batter for 15 minutes if possible. Use a well-heated non-stick pan and a thin layer of batter.',ingredients:['125 g plain flour','2 eggs','300 ml milk','1 tbsp melted butter, plus a little for the pan','1 tsp sugar (optional)','Pinch of salt','Lemon wedges and sugar, or your favourite filling'],steps:['Put the flour and salt in a bowl. Make a well and add the eggs.','Whisk while gradually pouring in the milk until smooth and about the thickness of single cream. Stir in the melted butter. Rest for 15 minutes if possible.','Warm a lightly buttered non-stick frying pan over medium heat. Pour in a small ladle of batter and swirl into a thin layer.','Cook for 60–90 seconds until the edges lift and the underside is lightly golden. Loosen, turn carefully and cook the other side for 30–45 seconds.','Repeat with the remaining batter. Serve with lemon and sugar, fresh fruit or a filling you enjoy.'],tags:['flour','egg','milk','butter','lemon'],fact:'Crêpes are especially associated with Brittany in north-western France. La Chandeleur is a French celebration traditionally linked with making and eating crêpes.'},
-{id:'sweet-baklava',name:'Easy Turkish-Style Baklava',region:'Türkiye',time:55,servings:8,image:appImage('images/food/sweet-baklava.jpg'),intro:'Crisp filo layers with chopped nuts and a fragrant lemon syrup.',chefTip:'Keep unused filo covered with a clean, slightly damp tea towel. Pour cooled syrup over hot baklava, or hot syrup over cooled pastry.',ingredients:['200 g filo pastry, thawed if frozen','150 g chopped pistachios or walnuts','100 g melted butter','100 g sugar','100 ml water','1 tbsp lemon juice','1 tsp honey (optional)'],steps:['Heat the oven to 180°C conventional / 160°C fan. Lightly butter a small baking tin, about 20 cm square.','Unroll the filo. Cut sheets to fit and keep the stack covered. Brush the tin with butter, add a sheet of filo and brush lightly with butter. Repeat with about half the sheets.','Scatter the chopped nuts evenly over the pastry. Layer the remaining filo on top, brushing each sheet with butter.','With a sharp knife, cut into small diamonds or squares before baking. Bake for 30–35 minutes until deeply golden and crisp.','Simmer the sugar and water for 5 minutes. Remove from the heat and stir in the lemon juice and honey.','Pour the syrup evenly over the hot pastry. Leave to cool completely so the syrup can soak in, then separate the pieces and serve.'],tags:['filo','pistachio','walnut','butter','lemon','honey'],fact:'Baklava has a long history across the former Ottoman culinary world. Recipes vary by region, nut, shape and syrup.'},
+{id:'sweet-baklava',name:'Easy Turkish-Style Baklava',region:'Türkiye',time:55,servings:8,image:appImage('images/food/sweet-baklava.jpg'),intro:'Crisp filo layers with chopped nuts and a fragrant lemon syrup.',chefTip:'Keep unused filo covered with a clean, slightly damp tea towel. Pour cooled syrup over hot baklava, or hot syrup over cooled pastry.',ingredients:['200 g filo pastry, thawed if frozen','150 g chopped pistachios or walnuts','100 g melted butter','100 g sugar','100 ml water','1 tbsp lemon juice','1 tsp honey (optional)'],steps:['Heat the oven to 180°C conventional / 160°C fan. Lightly butter a small baking tin, about 20 cm square.','Unroll the filo. Cut sheets to fit and keep the stack covered. Brush the tin with butter, add a sheet of filo and brush lightly with butter. Repeat with about half the sheets.','Scatter the chopped nuts evenly over the pastry. Layer the remaining filo on top, brushing each sheet with butter.','With a sharp knife, cut into small diamonds or squares before baking. Bake for 30–35 minutes until deeply golden and crisp.','Simmer the sugar and water for 5 minutes. Remove from the heat and stir in the lemon juice and honey.','Pour the syrup evenly over the hot pastry. Leave to cool completely so the syrup can soak in, then separate the pieces and serve.'],tags:['filo','pistachio','walnut','butter','lemon','honey'],fact:'Baklava has a long history across the former Ottoman Empire. Recipes vary by region, nut, shape and syrup.'},
 {id:'sweet-churros',name:'Cinnamon-Sugar Churros',region:'Spain / Mexico',time:35,servings:4,image:appImage('images/food/photo-1702896287488-0a83b9baaab9.webp'),intro:'Golden ridged dough sticks rolled in cinnamon sugar, lovely with chocolate dip.',chefTip:'Use a sturdy piping bag and star nozzle. Never pipe directly over hot oil.',ingredients:['150 ml water','40 g butter','1 tbsp sugar','Pinch of salt','125 g plain flour','1 egg','Oil for frying','3 tbsp caster sugar','1 tsp ground cinnamon','100 g chocolate and 100 ml milk for an optional dip'],steps:['Stir the water, butter, 1 tbsp sugar and salt in a saucepan. Bring just to a boil, then remove from the heat.','Add the flour all at once and stir firmly until a smooth dough forms and pulls away from the sides. Cool for 5 minutes, then beat in the egg until combined.','Spoon into a sturdy piping bag fitted with a large star nozzle. Mix the caster sugar and cinnamon in a shallow bowl.','Heat frying oil in a deep, heavy pan, never more than one-third full, to 170–175°C. Use a thermometer and never leave it unattended.','Pipe short lengths onto a clean tray, then lower carefully into the oil in small batches. Fry for 3–4 minutes, turning, until golden and cooked through. Drain on a rack or kitchen paper.','While warm, roll in cinnamon sugar. For a dip, gently warm the chocolate with the milk, stirring until smooth. Serve straight away.'],tags:['flour','butter','egg','cinnamon','chocolate'],fact:'Churros are enjoyed in Spain and across Latin America, but their shape, thickness and favourite accompaniments differ from place to place.'},
 {id:'sweet-cannoli',name:'Traditional Sicilian Cannoli',region:'Sicily, Italy',time:60,servings:8,image:appImage('images/food/sweet-cannoli.jpg'),intro:'Crisp fried pastry tubes filled with sweet ricotta, chocolate chips and pistachio.',chefTip:'Drain the ricotta until thick and dry. Wrap the pastry firmly around metal cannoli tubes and seal the edge with a little beaten egg.',ingredients:['250 g plain flour','25 g caster sugar','25 g cold butter, cubed','1 egg yolk','75 ml water, added gradually','1 tsp vinegar','Pinch of salt','1 egg white, lightly beaten, to seal','Neutral oil for deep-frying','300 g ricotta, well drained','75 g icing sugar','40 g mini chocolate chips','25 g chopped pistachios','½ tsp vanilla extract','Icing sugar, to dust'],steps:['Mix the flour, caster sugar and salt in a bowl. Rub in the cold butter until the mixture resembles fine breadcrumbs.','Add the egg yolk, vinegar and most of the water. Mix to a firm dough, adding the remaining water a little at a time only if needed. Knead briefly until smooth, wrap and chill for 30 minutes.','Roll the dough very thinly on a lightly floured surface. Cut circles about 10 cm wide, then wrap each around a lightly oiled metal cannoli tube. Brush one edge with egg white and press firmly to seal.','Heat oil in a deep, heavy pan, never more than one-third full, to 170–175°C. Fry the shells in small batches for about 1–2 minutes until blistered and golden. Use metal tongs, keep the tubes away from the pan sides and never leave hot oil unattended. Drain on a rack and allow to cool before carefully sliding off the tubes.','Beat the drained ricotta with the icing sugar and vanilla until smooth. Fold in the chocolate chips. Keep the filling chilled until needed.','Pipe the ricotta filling into both ends of each completely cooled shell. Dip the ends in chopped pistachios, dust with icing sugar and serve soon after filling so the shells stay crisp.'],tags:['flour','ricotta','icing sugar','chocolate','pistachio'],fact:'Traditional Sicilian cannoli are fried pastry tubes filled with sweetened ricotta. The word cannoli is the plural of cannolo, meaning a little tube.'}
 ,{id:'sweet-welsh-cakes',name:'Welsh Cakes',region:'Wales',time:25,servings:8,image:appImage('images/food/sweet-welsh-cakes.jpg'),intro:'Soft little griddle cakes with sultanas and a light sugar finish. No oven needed.',chefTip:'Keep the heat medium-low so the centres cook before the outside gets too dark. They are lovely warm, with no filling needed.',ingredients:['225 g self-raising flour','½ tsp mixed spice (optional)','75 g cold butter or baking spread','50 g caster sugar, plus a little to dust','50 g sultanas','1 egg','1–2 tbsp milk, only if needed'],steps:['Tip the flour and mixed spice into a bowl. Rub in the butter until the mixture looks like fine crumbs.','Stir in the sugar and sultanas. Add the egg and mix to a soft dough, adding a splash of milk only if it feels dry.','Roll out on a lightly floured surface to about 1 cm thick. Cut into rounds with a glass or cutter.','Warm a lightly greased heavy frying pan or flat griddle over medium-low heat. Cook in batches for about 3–4 minutes on each side until golden and cooked through.','Dust lightly with sugar and serve warm or cooled.'],tags:['flour','butter','sugar','sultanas','egg'],fact:'Welsh cakes are traditionally cooked on a bakestone or griddle rather than baked in an oven. A heavy frying pan works well at home.'}
@@ -2454,7 +2284,7 @@ function App() {
               <p className="red-letter-opening">Welcome to Little Red’s Big Cookbook And AI Helper! Whether you’re watching the pennies, feeding a family, cooking for one, trying something new or simply having a nose around, I’m delighted you’ve found my little corner of the kitchen. Have a look around and see what takes your fancy.</p>
               <div className="red-letter-love"><span>♥ THE MOST IMPORTANT INGREDIENT ♥</span><h3>ROUND HERE, I PREFER TO COOK WITH LOVE.</h3><p>Because food is more than a list of ingredients. The care you put into preparing it matters. The words you say to yourself matter, too, and kindness around the table can make a meal feel even more special. You choose your own beliefs and your own kitchen rituals; I’m not here to tell you what to think. But if there’s one ingredient I hope you’ll never leave out, it’s love.</p></div>
               <p>Now, let's get one thing straight: <strong>having less money does not mean you should have to live on instant noodles and call it a day.</strong> Top Ramen has its place, bless its little salty heart, but it doesn't need to become your entire food group. You deserve proper, satisfying, delicious meals too. A tight budget calls for imagination, not a lifetime sentence to the same packet dinner.</p>
-              <p>That's what I want this cookbook to help with. Start with what you've got. Discover what those everyday ingredients can become. Find affordable ideas, explore flavours from different corners of the world, try something healthier, or make a little treat just because Tuesday needs cheering up. No rigid meal plan, no food snobbery and absolutely no judgement if your first attempt looks like it took a wrong turn on the way to the plate. I’ve certainly made meals that looked better in my imagination. Some of mine may yet testify.</p>
+              <p>That's what I want this cookbook to help with. Start with what you've got. Discover what those everyday ingredients can become. Find affordable ideas, explore flavours from a wide range of cuisines and food traditions, try something healthier, or make a little treat just because Tuesday needs cheering up. No rigid meal plan, no food snobbery and absolutely no judgement if your first attempt looks like it took a wrong turn on the way to the plate. I’ve certainly made meals that looked better in my imagination. Some of mine may yet testify.</p>
               <div className="red-letter-aside"><span>AND YOU DON'T HAVE TO FIGURE IT ALL OUT ALONE.</span><p>I know you might have your hands full while cooking, so I've installed a hands-free chat option with your AI Helper that I truly hope you find to be actually helpful. Ask it about ingredients, recipes, quantities, substitutions, cooking steps or the little kitchen mystery currently staring back at you. I wanted a helpful voice close by while your hands are busy doing the good stuff.</p></div>
               <p>One little thought to carry into the kitchen: the words you say to yourself matter. Try speaking to yourself as you would to someone you love. A gentle “I am learning”, “I am worthy of care”, or “I can take this one step at a time” is a kinder place to begin than criticism. These words are not magic spells or a substitute for practical care; they're a reminder that you deserve respect, especially from yourself.</p>
               <p>There's room here for healthier choices and weight-loss goals, too — approached with kindness, sensible information and no shame. Maybe you're learning to cook, feeding a family, cooking for one, stretching every penny, or simply trying to feel a bit better in yourself. Wherever you're starting from, I hope you find ideas that fit your real life, your tastes and your budget. You don't need a perfect kitchen or a perfect plan. You just need somewhere to begin.</p>
@@ -2465,14 +2295,14 @@ function App() {
                 <p style={{letterSpacing:'.16em',fontSize:11,fontWeight:800,color:'#f0a6ad'}}>A THOUGHT FROM RED · MINDFULNESS OVER MINDLESSNESS</p>
                 <h3 id="power-one-title" style={{fontFamily:'Georgia,serif',fontSize:'clamp(30px,5vw,48px)',lineHeight:1.05,margin:'10px 0 8px'}}>The Power of 1</h3>
                 <p style={{fontSize:15,color:'#f0b6bd',letterSpacing:'.08em'}}>One thought. One feeling. One choice. One action. One life at a time.</p>
-                <p>I read somewhere something along these lines: if you want the world outside of you to change, you should start by changing the world inside of you first. That's my way of putting the idea into words, rather than claiming those are somebody else's exact words. The thought is often associated with the wider idea that lasting change begins with the person looking back in the mirror. The Hermetic phrase “All is Mind” is also explored in <em>The Kybalion</em>, published in 1908 by the Three Initiates; I find that idea particularly meaningful. I'm giving the book its credit here, rather than pretending I can verify it as a direct quotation from the historical Hermes or Thoth.</p>
+                <p>I read somewhere something along these lines: if you want life around you to change, start by changing what you can within yourself first. That's my way of putting the idea into words, rather than claiming those are somebody else's exact words. The thought is often associated with the wider idea that lasting change begins with the person looking back in the mirror. The Hermetic phrase “All is Mind” is also explored in <em>The Kybalion</em>, published in 1908 by the Three Initiates; I find that idea particularly meaningful. I'm giving the book its credit here, rather than pretending I can verify it as a direct quotation from the historical Hermes or Thoth.</p>
                 <p>Now, back to what I was saying. I am under the firm belief that if you want anything to be better outside of yourself, you must start within yourself first. Inside your own mind is where so much of it starts. What you think matters. What you repeatedly tell yourself matters. What you say about yourself to yourself and to other people matters.</p>
-                <p>And I'm not just talking about what you cook or eat. I'm talking about everything you consume: what you watch, what you listen to, what you read, the conversations you have, the thoughts you entertain and the words you put out into the world around you. Mindfulness over mindlessness, with every thought and choice. In my own humble little opinion, a better You starts with You.</p>
+                <p>And I'm not just talking about what you cook or eat. I'm talking about everything you consume: what you watch, what you listen to, what you read, the conversations you have, the thoughts you entertain and the words you put out into the people around you. Mindfulness over mindlessness, with every thought and choice. In my own humble little opinion, a better You starts with You.</p>
                 <p>That better You isn't attained in one grand moment and then kept forever without effort. It's attained and maintained one thought, one choice, one decision and one action at a time, time after time, to the very best of your own known abilities. You don't need to become somebody else, and you don't need somebody outside of you to give you permission to begin. Give yourself a fair chance to become the very best version of You that you can be.</p>
                 <p>It's the thought that counts. So make sure every one counts. Positive thoughts can encourage more constructive choices; those choices can lead to actions, and those actions can influence the results a person experiences. Nothing is guaranteed, and life can throw all sorts your way, but the way you choose to meet it can make a difference. The alternative is worth thinking about too: if you constantly feed yourself harsh, hopeless thoughts, how might that affect the way you feel, decide and act?</p>
                 <h4 style={{fontFamily:'Georgia,serif',fontSize:25,margin:'26px 0 8px',color:'#f0b6bd'}}>The ripple effect</h4>
                 <p>Think about a little pebble tossed into a pond. The ripple doesn't affect only the one spot where the pebble first landed. It travels outwards. Much like that, one kind word, one helpful action or one positive choice can reach further than the moment in which it began. You may never see all the places those ripples go.</p>
-                <p>I also find the rice experiment an interesting conversation starter about thoughts, words and possible effects that may not be immediately obvious. I am sharing it as something to think about, not presenting it as proof. What I do believe is that your thoughts and actions can affect other people and the world you help shape, sometimes in ways you cannot see with your own eyes.</p>
+                <p>I also find the rice experiment an interesting conversation starter about thoughts, words and possible effects that may not be immediately obvious. I am sharing it as something to think about, not presenting it as proof. What I do believe is that your thoughts and actions can affect other people and the life you help shape, sometimes in ways you cannot see with your own eyes.</p>
                 <p>I do hope you find this encouraging. Whatever you're doing, thinking, feeling or creating, remember that it most likely has an effect beyond just you and your own day. You make a difference whether you believe it or not. So be the change you want to see in your own life. It starts with 1. One thought, one choice, one life at a time. All life can change, one ripple at a time.</p>
                 <h4 style={{fontFamily:'Georgia,serif',fontSize:25,margin:'26px 0 8px',color:'#f0b6bd'}}>A few reasons to smile</h4>
                 <p>And because I believe a little laughter belongs in every kitchen, here’s a reminder: it takes fewer muscles to smile than to frown is a popular saying, although the exact muscle-count comparison isn't settled. The lovely part doesn't need a calculator: a smile can brighten an interaction, and laughter can make a tough moment feel a little lighter. So here's your occasional reminder to give those smile muscles a turn. No gym membership required.</p>
