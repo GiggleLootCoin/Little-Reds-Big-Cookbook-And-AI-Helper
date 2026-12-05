@@ -72,9 +72,13 @@ test('the favourite music player starts on open and supports touch movement, res
   assert.ok(appSource.includes('favoriteMusicResize.current'));
   assert.ok(appSource.includes('favoriteMusicDrag.current'));
   assert.ok(appSource.includes('setPointerCapture(e.pointerId)'));
-  assert.ok(appSource.includes('little-red-favourite-music-v1'));
+  assert.ok(appSource.includes('little-red-favourite-music-v2'));
   assert.ok(appSource.includes('setFavoriteMusicWidth'));
   assert.ok(appSource.includes('setFavoriteMusicHeight'));
+  assert.ok(appSource.includes('function resizeFavoriteMusic(size:'));
+  assert.ok(appSource.includes("window.addEventListener('resize', keepPlayerVisible)"));
+  assert.ok(appSource.includes('window.innerWidth - width, current.x'));
+  assert.ok(cssSource.includes('top:8px;right:8px;left:auto;bottom:auto'));
   assert.ok(cssSource.includes('.red-favourite-music-resize'));
   assert.ok(cssSource.includes('z-index:9999'));
   assert.ok(cssSource.includes('min-width:150px'));
