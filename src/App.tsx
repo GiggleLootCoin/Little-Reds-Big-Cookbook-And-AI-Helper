@@ -2278,19 +2278,19 @@ function App() {
         <small role="status">{translationStatus}</small>
       </section>
       {installStatus && <div className="install-status" role="status"><span>{installStatus}</span><button type="button" onClick={() => setInstallStatus('')} aria-label="Dismiss install message">×</button></div>}
-      <section className={'red-favourite-music' + (favoriteMusicOpen ? ' is-open' : ' is-minimized')} aria-label="one of Red’s personal favourite tracks">
+      <section className={'red-favourite-music' + (favoriteMusicOpen ? ' is-open' : ' is-minimized')} aria-label="Red’s favourite background music">
         <div className="red-favourite-music-heading">
-          <span><b>♥ ONE OF RED’S PERSONAL FAVOURITES</b><small>One of my favourites to have on in the background</small></span>
+          <span><b>♥ A COUPLE OF MY FAVOURITE ONES</b><small>Two favourites, playing one after the other on repeat</small></span>
           <button type="button" onClick={() => setFavoriteMusicOpen(false)} aria-label="Minimise Red’s favourite music player">MINIMISE −</button>
         </div>
         <iframe
-          title="one of Red’s personal favourite tracks"
-          src="https://www.youtube-nocookie.com/embed/nxWqswMOoDE?autoplay=1&mute=1&controls=1&playsinline=1&rel=0"
+          title="Red’s two favourite background tracks"
+          src="https://www.youtube-nocookie.com/embed/nxWqswMOoDE?playlist=nxWqswMOoDE%2C2L-8AEAJ1FY&loop=1&autoplay=1&mute=1&controls=1&playsinline=1&rel=0"
           allow="autoplay; encrypted-media; picture-in-picture; web-share"
           referrerPolicy="strict-origin-when-cross-origin"
           allowFullScreen
         />
-        <small className="red-favourite-music-note">Starts automatically on mute. Use the YouTube controls to unmute, pause or resume whenever you like.</small>
+        <small className="red-favourite-music-note">Both favourites take turns, then repeat. Starts muted; use the YouTube controls to unmute, pause or resume.</small>
       </section>
       {!favoriteMusicOpen && <button type="button" className="red-favourite-music-toggle" onClick={() => setFavoriteMusicOpen(true)}>♥ RED’S FAVOURITE MUSIC</button>}
       {musicReady && <div className={'global-music-player' + (musicOpen ? ' is-open' : ' is-minimized')} style={musicPosition ? { left: musicPosition.x, top: musicPosition.y, right: 'auto', bottom: 'auto' } : undefined} aria-label="Movable and resizable YouTube music player">
