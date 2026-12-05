@@ -2473,7 +2473,7 @@ And there's a whole Laughs section, because onions make people cry enough alread
             {name:'Ireland',region:'Irish',note:'Hearty Irish cooking, warming stews and homely favourites',img:'recipe-irish-stew.jpg'},
             {name:'Italy',region:'Italy',note:'Pasta, sauces and simple pleasures',img:'recipe-carbonara.jpg'},
             {name:'India',region:'India',note:'Fragrant spices and warming curries',img:'recipe-red-lentil-dal.jpg'},
-            {name:'East Asia',region:'China',note:'Wok dishes, rice and bright flavours',img:'recipe-egg-fried-rice.jpg'},
+            {name:'East Asia',region:'China',note:'Wok dishes, rice and bright flavours',img:'photo-1687020835955-59528e8c91dd.webp'},
             {name:'West Africa',region:'West Africa',note:'Bold tomato, pepper and rice dishes',img:'recipe-jollof-rice.jpg'},
             {name:'The Caribbean',region:'Jamaica',note:'Island-inspired coconut and rice',img:'recipe-rice-and-peas.jpg'},
             {name:'North Africa',region:'North Africa',note:'Warm spices and shared plates',img:'recipe-chickpea-tagine.jpg'},
