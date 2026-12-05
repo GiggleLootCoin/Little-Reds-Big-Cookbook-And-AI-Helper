@@ -13,6 +13,19 @@ function reply(data: unknown, status = 200) {
   });
 }
 
+function languageCode(value: string): string {
+  const normalized = value.trim().toLowerCase();
+  const known: Record<string, string> = {
+    "english (uk)": "en-GB", "english (us)": "en-US",
+    "spanish": "es-ES", "french": "fr-FR", "german": "de-DE",
+    "italian": "it-IT", "portuguese (brazil)": "pt-BR", "dutch": "nl-NL",
+    "polish": "pl-PL", "arabic": "ar-SA", "hindi": "hi-IN",
+    "mandarin chinese": "zh-CN", "japanese": "ja-JP", "korean": "ko-KR",
+    "russian": "ru-RU", "turkish": "tr-TR", "swedish": "sv-SE", "greek": "el-GR",
+  };
+  return known[normalized] || (value.includes("-") ? value : "en-GB");
+}
+
 function cleanText(value: unknown, max = 12000): string {
   return typeof value === "string" ? value.slice(0, max) : "";
 }
@@ -414,10 +427,10 @@ Deno.serve(async (req: Request) => {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            contents: [{ parts: [{ text: "Speak naturally and clearly in " + language + ". Use a warm, conversational delivery and the requested voice character. Read only the words that follow, without adding an introduction or commentary:\n\n" + text }] }],
+            contents: [{ parts: [{ text, speechMetadata: { style: "Warm, natural, conversational delivery. Read this transcript verbatim without adding an introduction or commentary." } }] }],
             generationConfig: {
               responseModalities: ["AUDIO"],
-              speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voice } } },
+              speechConfig: { languageCode: languageCode(language), voiceConfig: { prebuiltVoiceConfig: { voiceName: voice } } },
             },
           }),
           signal: AbortSignal.timeout(55000),
