@@ -61,7 +61,7 @@ test('Red’s two favourite background tracks play in sequence and loop', async 
   assert.ok(appSource.includes('A little music from the moment the cookbook opens'));
   const cssSource = await readFile(new URL('../src/index.css', import.meta.url), 'utf8');
   assert.match(cssSource, /\\.red-favourite-music\\{[^}]*top:12px;right:12px/);
-  assert.match(cssSource, /\\.red-favourite-music-toggle\\{[^}]*top:12px;right:12px/);
+  assert.match(cssSource, /\\.red-favourite-music-toggle\\{[^}]*top:12px;right:12px/);\n  assert.match(cssSource, /min-width:216px;min-height:250px/);\n  assert.match(cssSource, /min-height:200px/);
   assert.ok(appSource.includes('setFavoriteMusicOpen(false)'));
   assert.ok(appSource.includes('setFavoriteMusicOpen(true)'));
   assert.ok(appSource.includes("useState<'tiny' | 'small' | 'large'>('tiny')"));
@@ -71,8 +71,8 @@ test('Red’s two favourite background tracks play in sequence and loop', async 
   assert.ok(appSource.includes('favoriteMusicPosition'));
   assert.ok(appSource.includes('favoriteMusicDrag.current'));
   assert.ok(appSource.includes('setPointerCapture(e.pointerId)'));
-  assert.ok(appSource.includes('setFavoriteMusicHeight(h => Math.max(60, h - 40))'));
-  assert.ok(appSource.includes('setFavoriteMusicHeight(h => Math.min(360, h + 40))'));
+  assert.ok(appSource.includes('setFavoriteMusicHeight(h => Math.max(250, h - 40))'));
+  assert.ok(appSource.includes('setFavoriteMusicHeight(h => Math.min(460, h + 40))'));
   assert.ok(appSource.includes('A COUPLE OF MY FAVOURITE ONES'));
   assert.ok(appSource.includes('DRAG TO MOVE'));
   assert.ok(appSource.includes('2L-8AEAJ1FY'));
