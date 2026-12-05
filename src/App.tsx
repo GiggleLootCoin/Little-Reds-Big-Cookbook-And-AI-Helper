@@ -2385,7 +2385,7 @@ And there's a whole Laughs section, because onions make people cry enough alread
             <p className="book-kicker">A COOKBOOK FOR THE WAY WE REALLY EAT</p>
             <h1>Little Red’s<br/><em>Big Cookbook</em></h1>
             <p className="book-subtitle">And AI Helper</p>
-            <p className="book-promise">30 Days of Ingredients, Dishes & Easy Directions. A Healthier, Happier You — All on a Budget.</p>
+            <p className="book-promise">30 Days of Ingredients, Dishes, Easy Directions and a Healthier, Happier You — All on a Budget.</p>
             <div className="book-cover-image"><img src={appImage('images/cookbook-cover-original.png')} alt="Original Little Red’s Big Cookbook And AI Helper cover by LittleRedBigSmile" decoding="async" fetchPriority="high"/></div>
             <p className="book-credit">CREATED WITH LOVE BY <b>LittleRedBigSmile</b></p>
           </section>
