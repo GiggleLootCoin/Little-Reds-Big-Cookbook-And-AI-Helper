@@ -23,7 +23,8 @@ const photoIds = [
   "photo-1739790397103-f1736c44235a",
   "photo-1696177004990-d565c634f935",
   "photo-1630564510761-a560db92a09b",
-  "photo-1673021889619-0677506b56ac"
+  "photo-1673021889619-0677506b56ac",
+  "photo-1702896287488-0a83b9baaab9"
 ];
 
 // Exact recipe-to-photograph matches from Wikimedia Commons.
@@ -31,7 +32,6 @@ const photoIds = [
 const curatedFoodPhotos = [
   { recipe: 'French Crêpes', file: 'sweet-crepes.jpg', title: 'Crêpe, French dessert.jpg' },
   { recipe: 'Turkish-Style Baklava', file: 'sweet-baklava.jpg', title: 'Baklava 1.jpg' },
-  { recipe: 'Cinnamon-Sugar Churros', file: 'sweet-churros.jpg', title: 'Mexican churro.jpg' },
   { recipe: 'Sicilian Cannoli', file: 'sweet-cannoli.jpg', title: 'Cannoli siciliani.jpg' },
   { recipe: 'Welsh Cakes', file: 'sweet-welsh-cakes.jpg', title: 'Welsh Cakes at Senedd Cymru.jpg' },
   { recipe: 'Scottish Shortbread', file: 'sweet-shortbread.jpg', title: 'Scottish Shortbread Biscuits.jpg' },
@@ -226,6 +226,7 @@ async function downloadCuratedFoodPhotos() {
     '<li>Baking ingredients on a floured surface: Christy Araica — <a href="https://unsplash.com/photos/baking-ingredients-are-prepared-on-a-floured-surface-ybGuWU_jMkE" rel="noreferrer">Unsplash</a></li>' +
     '<li>Measuring tools and baking ingredients: Sixteen Miles Out — <a href="https://unsplash.com/photos/baking-ingredients-and-tools-arranged-on-a-white-surface-KH9iqmoE374" rel="noreferrer">Unsplash</a></li>' +
     '<li>Pantry baking staples: Christian Bowen — <a href="https://unsplash.com/photos/assorted-baking-ingredients-on-table-nyiBwAZu4DE" rel="noreferrer">Unsplash</a></li>' +
+    '<li>Cinnamon-sugar churros: J Torres — <a href="https://unsplash.com/photos/a-plate-of-churros-next-to-a-cup-of-coffee-ZO606MdzJi0" rel="noreferrer">Unsplash</a></li>' +
     '<li>Cake and baking tools: Wil Carranza — <a href="https://unsplash.com/photos/a-swiss-roll-cake-with-eggs-and-baking-tools-x25M7vNXQQg" rel="noreferrer">Unsplash</a></li>' +
     '</ul><p>Section photographs are bundled locally from Unsplash and used under the Unsplash License. The section image set uses distinct still-life subjects and contains no stock portraits or cooking models.</p></main></body></html>';
   await writeFile(join(process.cwd(), 'public', 'photo-credits.html'), creditsPage, 'utf8');
