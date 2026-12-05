@@ -17,7 +17,7 @@ test('browser client calls the existing private Supabase AI function', () => {
   assert.doesNotMatch(platform, /GEMINI_API_KEY\s*[:=]/);
 });
 
-test('image-generation capability questions describe the free provider and its availability limits', async () => {
+test('image-generation capability questions describe the real provider and external fallback accurately', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const source = app.split('function isImageGenerationCapabilityQuestion(message: string) {')[1]?.split('\n}')[0] || '';
   const literal = source.match(/return (\/.+\/i)\.test\(message\.trim\(\)\)/)?.[1];
@@ -33,7 +33,6 @@ test('image-generation capability questions describe the free provider and its a
   assert.ok(app.includes("Yes. The AI Creative Studio uses AI Horde's free volunteer network first."));
   assert.ok(app.includes('as a separate external option.'));
   assert.ok(app.includes('That external site is not an automatic in-app fallback'));
-  assert.ok(app.includes('Neither requires a payment card.'));
   assert.ok(!app.includes('Yes. I can create original images from your description and save successful creations to My Gallery.'));
 });
 
