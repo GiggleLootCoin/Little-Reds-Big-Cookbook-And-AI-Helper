@@ -1,15 +1,25 @@
 import { mkdir, writeFile, stat, copyFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-// One verified ingredient photograph is retained for ingredient discovery.
+// Distinct, people-free still-life photographs for the ingredient finder and knowledge library.
 const photoIds = [
   "photo-1540420773420-3366772f4999",
-  "photo-1687592847050-65b620684c9f",
+  "photo-1503810473512-f64b56827964",
   "photo-1701190884222-a2139c70ab84",
-  "photo-1556910636-c508da52e01c",
-  "photo-1768875845344-5663fa9acf15",
-  "photo-1765005249334-8194ce969b64",
-  "photo-1495107334309-fcf20504a5ab"
+  "photo-1677223080469-871e10af7632",
+  "photo-1766596737206-214abffe65bf",
+  "photo-1762926627752-37e9b6b42a26",
+  "photo-1690983323310-3f8e55c9272f",
+  "photo-1525027684690-6de2d445842b",
+  "photo-1687592847050-65b620684c9f",
+  "photo-1495107334309-fcf20504a5ab",
+  "photo-1773869910064-b3bf8f0f0d97",
+  "photo-1769424052115-1631279ce8e7",
+  "photo-1571211931381-7078b4203efc",
+  "photo-1748675993526-d252e5d3baec",
+  "photo-1759965670306-f055ff093752",
+  "photo-1577048982768-5cb3e7ddfa23",
+  "photo-1760136874880-7747be5b8d17"
 ];
 
 // Full-size, real food photographs for the homepage feature carousel.
@@ -199,13 +209,24 @@ async function downloadCuratedFoodPhotos() {
     '<p>Recipe photographs are sourced from Wikimedia Commons. Each image remains under its original licence; use the source and licence links below for the full terms.</p>' +
     '<ol>' + rows + '</ol>' +
     '<h2>Section photograph credits</h2><ul>' +
-    '<li>Garden and regrowing photograph: Seiya Maeda — <a href="https://unsplash.com/photos/a-close-up-of-a-plant-growing-in-a-pot-JRE0_SFiLuw" rel="noreferrer">Unsplash</a></li>' +
-    '<li>Spices and flavour photograph: Jaspreet Kalsi — <a href="https://unsplash.com/photos/a-close-up-of-a-bunch-of-different-types-of-spices-fsMkFcIC3Eo" rel="noreferrer">Unsplash</a></li>' +
-    '<li>Home kitchen photograph: Dane Deaner — <a href="https://unsplash.com/photos/two-woman-on-kitchen-cooking-TXHml4xX9A0" rel="noreferrer">Unsplash</a></li>' +
-    '<li>Pantry and food organisation photograph: Cabri Caldwell — <a href="https://unsplash.com/photos/woman-organizing-food-in-a-well-stocked-pantry-yLor6GEU2yw" rel="noreferrer">Unsplash</a></li>' +
-    '<li>Baking and dough photograph: Tatev Ayvazyan — <a href="https://unsplash.com/photos/hands-kneading-dough-next-to-a-white-bowl-nj-vKBHtFqY" rel="noreferrer">Unsplash</a></li>' +
-    '<li>Seasonal countryside photograph: Benjamin Davies — <a href="https://unsplash.com/photos/landscape-photography-of-field-Zm2n2O7Fph4" rel="noreferrer">Unsplash</a></li>' +
-    '</ul><p>Section photographs are bundled locally from Unsplash and used under the Unsplash License.</p></main></body></html>';
+    '<li>Ingredient discovery greens: Unsplash — <a href="https://images.unsplash.com/photo-1540420773420-3366772f4999" rel="noreferrer">source photograph</a></li>' +
+    '<li>Fruit, seeds and spice bowls: Joanie Simon — <a href="https://unsplash.com/photos/an-overhead-shot-of-fruits-seeds-and-spices-in-bowls-2r8BzVYZIeo" rel="noreferrer">Unsplash</a></li>' +
+    '<li>Spices and flavour: Jaspreet Kalsi — <a href="https://unsplash.com/photos/a-close-up-of-a-bunch-of-different-types-of-spices-fsMkFcIC3Eo" rel="noreferrer">Unsplash</a></li>' +
+    '<li>Knife and chopping board: Sehajpal Singh — <a href="https://unsplash.com/photos/a-cutting-board-with-a-knife-and-chopped-food-on-it-B0noIxDEi-0" rel="noreferrer">Unsplash</a></li>' +
+    '<li>Kitchen counter ingredients: Clay Banks — <a href="https://unsplash.com/photos/fresh-ingredients-for-cooking-on-a-kitchen-counter-gpcx-mOXC8Y" rel="noreferrer">Unsplash</a></li>' +
+    '<li>Pantry shelves: shawn kim — <a href="https://unsplash.com/photos/shelves-stocked-with-packaged-food-items-and-jars-tuj7KHG2l_0" rel="noreferrer">Unsplash</a></li>' +
+    '<li>Food bowls and table: Sergey Kotenev — <a href="https://unsplash.com/photos/a-table-topped-with-bowls-filled-with-different-types-of-food-PiizAdrUf8Y" rel="noreferrer">Unsplash</a></li>' +
+    '<li>Pickled vegetables in jars: Monika Grabkowska — <a href="https://unsplash.com/photos/three-pickled-vegetables-in-glass-mason-jars-selective-focus-photography-S3g2H4Acw4g" rel="noreferrer">Unsplash</a></li>' +
+    '<li>Garden and regrowing: Seiya Maeda — <a href="https://unsplash.com/photos/a-close-up-of-a-plant-growing-in-a-pot-JRE0_SFiLuw" rel="noreferrer">Unsplash</a></li>' +
+    '<li>Seasonal countryside: Benjamin Davies — <a href="https://unsplash.com/photos/landscape-photography-of-field-Zm2n2O7Fph4" rel="noreferrer">Unsplash</a></li>' +
+    '<li>Fresh herbs and spices: Markus McKay — <a href="https://unsplash.com/photos/fresh-herbs-and-spices-arranged-for-cooking-0hr7hCq_vqQ" rel="noreferrer">Unsplash</a></li>' +
+    '<li>Herbs and red chillies: Mila — <a href="https://unsplash.com/photos/bowl-of-fresh-herbs-and-red-chili-peppers-meALIOhWhJs" rel="noreferrer">Unsplash</a></li>' +
+    '<li>Fresh green leaves: micheile henderson — <a href="https://unsplash.com/photos/a-bowl-filled-with-green-leaves-on-top-of-a-table-XDXqlmTl2kY" rel="noreferrer">Unsplash</a></li>' +
+    '<li>Baking ingredients on a floured surface: Christy Araica — <a href="https://unsplash.com/photos/baking-ingredients-are-prepared-on-a-floured-surface-ybGuWU_jMkE" rel="noreferrer">Unsplash</a></li>' +
+    '<li>Measuring tools and baking ingredients: Sixteen Miles Out — <a href="https://unsplash.com/photos/baking-ingredients-and-tools-arranged-on-a-white-surface-KH9iqmoE374" rel="noreferrer">Unsplash</a></li>' +
+    '<li>Pantry baking staples: Christian Bowen — <a href="https://unsplash.com/photos/assorted-baking-ingredients-on-table-nyiBwAZu4DE" rel="noreferrer">Unsplash</a></li>' +
+    '<li>Cake and baking tools: Wil Carranza — <a href="https://unsplash.com/photos/a-swiss-roll-cake-with-eggs-and-baking-tools-x25M7vNXQQg" rel="noreferrer">Unsplash</a></li>' +
+    '</ul><p>Section photographs are bundled locally from Unsplash and used under the Unsplash License. The section image set uses distinct still-life subjects and contains no stock portraits or cooking models.</p></main></body></html>';
   await writeFile(join(process.cwd(), 'public', 'photo-credits.html'), creditsPage, 'utf8');
 }
 
