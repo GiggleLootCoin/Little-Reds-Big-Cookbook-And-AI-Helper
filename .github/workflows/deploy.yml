@@ -211,7 +211,7 @@ jobs:
           let image = null;
           let errors = 0;
           while (Date.now() < deadline) {
-            await new Promise(resolve => setTimeout(resolve, 8000));
+            await new Promise(resolve => setTimeout(resolve, 10000));
             const response = await fetch(endpoint, {
               method: 'POST', headers,
               body: JSON.stringify({ route: '/api/generate-image-status', payload: { jobId: job.jobId } }),
