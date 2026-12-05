@@ -63,6 +63,8 @@ test('the favourite music player starts on open and supports touch movement, res
   assert.ok(appSource.includes('PLcbzv8SnAXwg'));
   assert.ok(appSource.includes('autoplay=0&mute=0&controls=1'));
   assert.ok(appSource.includes('A FEW INSTRUMENTAL FAVOURITES'));
+  assert.ok(appSource.includes("title: 'A Few Instrumental Favourites', id: 'PLcbzv8SnAXwg'"));
+  assert.ok(!appSource.includes("title: 'Red’s Original Music', id: 'PLcbzv8SnAXwg'"));
   assert.ok(appSource.includes('Nothing plays automatically'));
   assert.ok(appSource.includes('with and without lyrics'));
   assert.ok(!appSource.includes("func: 'playVideo'"));
