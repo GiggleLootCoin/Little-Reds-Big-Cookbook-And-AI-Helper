@@ -18,7 +18,7 @@ A phone-first, installable cookbook and general-purpose AI helper. The cookbook 
 - Red’s AI Helper for cooking, calculations, everyday questions, learning, creativity and problem-solving.
 - Live in-app web search is currently unavailable in the free-only deployment. The assistant must mark current answers as not live-verified; no paid Google Search grounding calls are made.
 - Photo analysis from a camera/gallery image selected by the visitor. The selected image is resized before it is sent for analysis; the camera is not continuously streamed to the AI.
-- AI image creation through community providers, with successful creations optionally saved to the local gallery. Provider availability and rate limits can change.
+- AI image creation is currently unavailable: Vexa’s image endpoint is returning errors, and paid Pollinations generation is deliberately disabled to avoid spending. No paid image requests are made. The app reports this rather than showing a broken image.
 - Local favourites, personal recipes, chat history, saved memories and an image gallery, with separate controls for clearing these categories.
 - Free Piper neural voice packs with dynamic voice discovery, one-time installation and local model storage. Spoken replies do not rely on Android’s built-in text-to-speech voices.
 - Hands-free turn-taking with Piper spoken replies where the browser supports speech recognition and the visitor grants microphone permission.
