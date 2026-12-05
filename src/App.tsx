@@ -1864,7 +1864,7 @@ function App() {
     setBusy(true);
     try {
       if (isImageGenerationCapabilityQuestion(text)) {
-        const capabilityReply = "Yes. The AI Creative Studio creates images through AI Horde's free volunteer network. Anonymous requests need no account, API key or payment, but may take a little while in the shared queue.";
+        const capabilityReply = "Yes. The AI Creative Studio creates images through AI Horde's free volunteer network. Anonymous requests need no account, API key or payment, but may take several minutes in the shared queue.";
         setChat(current => [...current, { role: 'assistant', content: capabilityReply }]);
         speakReply(capabilityReply);
         return;
@@ -3085,7 +3085,7 @@ function App() {
           <section className="image-studio">
             <div className="image-studio-heading">
               <div><small>AI CREATIVE STUDIO</small><h2>Bring your ideas to life.</h2>
-                <p>Describe the picture you have in mind. Image creation uses AI Horde's free volunteer workers. Anonymous requests may take a few minutes while waiting in the shared queue; no account, API key or payment is required.</p>
+                <p>Describe the picture you have in mind. Image creation uses AI Horde's free volunteer workers. Anonymous requests may take several minutes while waiting in the shared queue; progress is shown while they wait, and no account, API key or payment is required.</p>
               </div>
               <Sparkles size={30}/>
             </div>
