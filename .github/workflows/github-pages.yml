@@ -61,6 +61,6 @@ jobs:
     steps:
       - name: Deploy permanent site
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
         with:
           artifact_name: cookbook-site-${{ github.run_id }}-${{ github.run_attempt }}
