@@ -1546,6 +1546,7 @@ function App() {
     [imagePrompt, setImagePrompt] = useState(''),
     [generatedImage, setGeneratedImage] = useState(''),
     [imageBusy, setImageBusy] = useState(false),
+    [imageProgress, setImageProgress] = useState(''),
     [imageError, setImageError] = useState(''),
     [cameraFile, setCameraFile] = useState<File | null>(null),
     [cameraPreview, setCameraPreview] = useState(''),
@@ -1874,7 +1875,8 @@ function App() {
       const wantsImage = ((imageAction && imageSubject) || directImageRequest || /\b(can|could|would)\s+you\s+(generate|create|draw|make|render)\s+(images?|pictures?|photos?|artwork|visuals?)\b/i.test(text));
       if (wantsImage) {
         setImageBusy(true);
-        const imageResult = await api.post('/api/generate-image', { prompt: text.trim() });
+        setImageProgress('Submitting to the free volunteer image queue…');
+        const imageResult = await api.post('/api/generate-image', { prompt: text.trim(), onProgress: setImageProgress });
         const imageData = imageResult.data?.image;
         const imageUrl = imageResult.data?.imageUrl || (typeof imageData === 'string' && imageData.startsWith('data:') ? imageData : imageData ? 'data:' + (imageResult.data?.mimeType || 'image/png') + ';base64,' + imageData : '');
         if (!imageUrl) throw new Error(imageResult.data?.error || 'The image service returned no image.');
@@ -1910,6 +1912,7 @@ function App() {
       askLockRef.current = false;
       setBusy(false);
       setImageBusy(false);
+      setImageProgress('');
       // The speech playback completion handler restarts the microphone after the reply is spoken.
     }
   }
@@ -1974,8 +1977,9 @@ function App() {
     if (!imagePrompt.trim() || imageBusy) return;
     setImageBusy(true);
     setImageError('');
+    setImageProgress('Submitting to the free volunteer image queue…');
     try {
-      const r = await api.post('/api/generate-image', { prompt: imagePrompt.trim() });
+      const r = await api.post('/api/generate-image', { prompt: imagePrompt.trim(), onProgress: setImageProgress });
       const data = r.data?.image;
       const mime = r.data?.mimeType || 'image/png';
       const dataUrl = r.data?.imageUrl || (typeof data === 'string' && data.startsWith('data:') ? data : data ? 'data:' + mime + ';base64,' + data : '');
@@ -1992,6 +1996,7 @@ function App() {
       setImageError(e?.response?.data?.error || e?.message || 'Image generation could not complete. Please try again.');
     } finally {
       setImageBusy(false);
+      setImageProgress('');
     }
   }
   function mic() {
@@ -3091,6 +3096,7 @@ function App() {
                 <WandSparkles size={17}/>{imageBusy ? 'CREATING YOUR IMAGE…' : 'CREATE IMAGE'}
               </button>
             </form>
+            {imageBusy && imageProgress && <p role="status" aria-live="polite" style={{color:'#e6c4cb',fontSize:13,marginTop:4}}>{imageProgress}</p>}
             {imageError && <p role="alert" style={{color:'#ff9aa8',marginTop:12}}>{imageError}</p>}
             {generatedImage && <div className="generated-image-preview" style={{marginTop:18}}>
               <img src={generatedImage} alt="Your AI-generated creation" style={{display:'block',width:'100%',maxWidth:640,height:'auto',borderRadius:14}}/>
