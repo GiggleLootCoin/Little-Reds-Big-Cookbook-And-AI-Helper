@@ -2278,13 +2278,13 @@ function App() {
         <small role="status">{translationStatus}</small>
       </section>
       {installStatus && <div className="install-status" role="status"><span>{installStatus}</span><button type="button" onClick={() => setInstallStatus('')} aria-label="Dismiss install message">×</button></div>}
-      <section className={'red-favourite-music' + (favoriteMusicOpen ? ' is-open' : ' is-minimized')} aria-label="Red’s personal favourite background music">
+      <section className={'red-favourite-music' + (favoriteMusicOpen ? ' is-open' : ' is-minimized')} aria-label="one of Red’s personal favourite tracks">
         <div className="red-favourite-music-heading">
-          <span><b>♥ RED’S PERSONAL FAVOURITE</b><small>My pick to have on in the background</small></span>
+          <span><b>♥ ONE OF RED’S PERSONAL FAVOURITES</b><small>One of my favourites to have on in the background</small></span>
           <button type="button" onClick={() => setFavoriteMusicOpen(false)} aria-label="Minimise Red’s favourite music player">MINIMISE −</button>
         </div>
         <iframe
-          title="Red’s personal favourite background music"
+          title="one of Red’s personal favourite tracks"
           src="https://www.youtube-nocookie.com/embed/nxWqswMOoDE?autoplay=1&mute=1&controls=1&playsinline=1&rel=0"
           allow="autoplay; encrypted-media; picture-in-picture; web-share"
           referrerPolicy="strict-origin-when-cross-origin"
@@ -2568,7 +2568,7 @@ And there's a whole Laughs section, because onions make people cry enough alread
               </div>
               <a className="creator-playlist-browse" href={activeMusicPlaylist.url} target="_blank" rel="noopener noreferrer">VIEW SONGS & CHOOSE A TRACK ↗</a>
               <button type="button" className="creator-player-open" onClick={() => { setMusicReady(true); setMusicOpen(true); }}>OPEN PLAYER <span>♫</span></button>
-              <small className="creator-player-note">Only Red’s personal favourite starts automatically. These playlists stay paused until you choose to play one.</small>
+              <small className="creator-player-note">Only this selected favourite track starts automatically. These playlists stay paused until you choose to play one.</small>
             </div>
           </section>
           <section className="companion-strip"><div className="companion-mark">✳</div><div><small>06 / A HELPFUL EXTRA HAND</small><h2>A hand in the kitchen. Help with the rest of life, too.</h2><p>Get help with recipe steps, quantities, conversions and substitutions — or ask about anything beyond the kitchen.</p></div><button onClick={() => setPage('assistant')}>MEET YOUR AI COMPANION <span>↗</span></button></section>
