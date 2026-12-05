@@ -1,4 +1,4 @@
-import { mkdir, writeFile, stat } from 'node:fs/promises';
+import { mkdir, writeFile, stat, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 
 // Distinct, people-free still-life photographs for the ingredient finder and knowledge library.
@@ -70,6 +70,7 @@ const curatedFoodPhotos = [
 
 const outputDirectory = join(process.cwd(), 'public', 'images', 'food');
 await mkdir(outputDirectory, { recursive: true });
+// Remove the retired churros photograph that included a person's hand.\nawait rm(join(outputDirectory, 'sweet-churros.jpg'), { force: true });
 const userAgent = 'LittleRedsBigCookbook/1.0 (https://gigglelootcoin.github.io/Little-Reds-Big-Cookbook-And-AI-Helper/; licensed food photo caching)';
 const failures = [];
 let completed = 0;
