@@ -78,7 +78,7 @@ const recipeData = [
     region: 'British',
     time: 60,
     servings: 4,
-    image: appImage('images/food/recipe-fish-and-chips.jpg'),
+    image: appImage('images/food/photo-1764397557799-258db31fe6a4.webp'),
     intro: 'Crisp battered white fish with chunky chips and lemon.',
     chefTip: "Keep the batter very cold and the fish dry. Fry in small batches so the oil temperature stays steady and the coating stays crisp.",
     ingredients: [
@@ -253,7 +253,7 @@ const recipeData = [
     region: 'China',
     time: 15,
     servings: 2,
-    image: appImage('images/food/recipe-egg-fried-rice.jpg'),
+    image: appImage('images/food/photo-1687020835955-59528e8c91dd.webp'),
     intro: 'A quick wok meal with chilled rice, egg and vegetables.',
     chefTip: "Cold, separated rice is the secret. Break up clumps before it hits the wok and cook in batches if your pan is small.",
     ingredients: [
@@ -685,7 +685,7 @@ const recipeData = [
     region: 'Italy',
     time: 25,
     servings: 4,
-    image: appImage('images/food/recipe-prawn-pasta.jpg'),
+    image: appImage('images/food/photo-1572015124294-488267231e35.webp'),
     intro: 'Juicy prawns tossed with spaghetti, garlic, lemon and parsley.',
     chefTip: "Prawns cook quickly and turn rubbery if left too long. Have the pasta ready and finish everything together with lemon and pasta water.",
     ingredients: [
@@ -707,7 +707,7 @@ const recipeData = [
     region: 'British',
     time: 150,
     servings: 6,
-    image: appImage('images/food/recipe-beef-stew.jpg'),
+    image: appImage('images/food/photo-1519699788450-ad34386a3bfc.webp'),
     intro: 'Tender beef, carrots and potatoes in a rich, savoury gravy.',
     chefTip: "A gentle simmer is the secret. Keep the bubbles lazy, not fierce, and give the stew time for the beef to become properly tender.",
     ingredients: [
