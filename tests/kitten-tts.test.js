@@ -53,6 +53,6 @@ test('wellbeing collection includes gentle movement, box breathing and grounded 
   assert.ok(app.includes('Box breathing: a simple pause'));
   assert.ok(app.includes('The words you live with: kinder self-talk'));
   assert.ok(app.includes('Have you heard of the rice experiment?'));
-  assert.ok(app.includes('not settled scientific proof'));
+  assert.ok(app.includes('For a fair comparison, the rice, jars, preparation, handling, storage and temperature would need to be kept consistent while one condition changes at a time.'));\n  assert.ok(app.includes('Visible changes can also be shaped by ordinary conditions'));\n  assert.ok(!app.includes('not settled scientific proof'));
   assert.ok(app.includes('Stop if you feel pain, dizziness, numbness or unusual breathlessness'));
 });
