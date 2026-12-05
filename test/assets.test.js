@@ -13,9 +13,12 @@ test('every cookbook photo reference is bundled by the prebuild downloader', asy
     if (photo.startsWith('photo-')) assert.ok(ingredientPhotos.has(photo), 'ingredient photo is not downloaded during prebuild: ' + photo);
     else assert.ok(curatedPhotos.has(photo), 'dish photograph is not downloaded and credited during prebuild: ' + photo);
   }
-  const regionalPhotos = [...new Set([...app.matchAll(/img:'([^']+\.jpg)'/g)].map(match => match[1]))];
+  const regionalPhotos = [...new Set([...app.matchAll(/img:'([^']+\.(?:webp|jpg))'/g)].map(match => match[1]))];
   assert.ok(regionalPhotos.length >= 9, 'all regional food cards must have a dish-specific photograph');
-  for (const photo of regionalPhotos) assert.ok(curatedPhotos.has(photo), 'regional photograph is not bundled: ' + photo);
+  for (const photo of regionalPhotos) {
+    if (photo.startsWith('photo-')) assert.ok(ingredientPhotos.has(photo), 'regional photograph is not downloaded: ' + photo);
+    else assert.ok(curatedPhotos.has(photo), 'regional photograph is not bundled: ' + photo);
+  }
   assert.ok(downloader.includes('photo-credits.html') && downloader.includes('LicenseShortName'), 'the build must publish photo sources and licence credits');
   assert.ok(app.includes('photo-credits.html'), 'the cookbook must link to the photo credits page');
 });
