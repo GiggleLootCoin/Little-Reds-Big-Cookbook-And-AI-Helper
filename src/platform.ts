@@ -518,7 +518,7 @@ export const api = {
       try {
         return { data: await generateSupabaseImage(prompt, controller.signal, payload?.onProgress) };
       } catch (error: any) {
-        if (controller.signal.aborted) throw new Error('Veida’s free image service took too long. Please try again later.');
+        if (controller.signal.aborted) throw new Error('Vexa’s free image service took too long. Please try again later.');
         throw error;
       } finally {
         window.clearTimeout(timer);
