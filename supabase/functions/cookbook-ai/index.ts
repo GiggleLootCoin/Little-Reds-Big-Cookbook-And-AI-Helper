@@ -32,18 +32,18 @@ function decodeSearchHtml(input: string): string {
     .replace(/&lt;/gi, '<').replace(/&gt;/gi, '>').replace(/&nbsp;/gi, ' ');
 }
 function cleanSearchHtml(input: string): string {
-  return decodeSearchHtml(input.replace(/<script\\b[\\s\\S]*?<\\/script>/gi, ' ').replace(/<style\\b[\\s\\S]*?<\\/style>/gi, ' ').replace(/<[^>]*>/g, ' ')).replace(/\\s+/g, ' ').trim();
+  return decodeSearchHtml(input.replace(/<script\b[\s\S]*?<\/script>/gi, ' ').replace(/<style\b[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();
 }
 function htmlAttr(attrs: string, name: string): string {
-  const match = attrs.match(new RegExp('\\\\b' + name + '\\\\s*=\\\\s*(?:"([^"]*)"|\\'([^\\']*)\\'|([^\\\\s>]+))', 'i'));
+  const match = attrs.match(new RegExp("\\b" + name + "\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|([^\\s>]+))", 'i'));
   return decodeSearchHtml(match?.[1] ?? match?.[2] ?? match?.[3] ?? '');
 }
 function htmlClassList(attrs: string): string[] {
-  return htmlAttr(attrs, 'class').split(/\\s+/).filter(Boolean);
+  return htmlAttr(attrs, 'class').split(/\s+/).filter(Boolean);
 }
 function getSearchAnchors(block: string, requiredClass: string): Array<{ attrs: string; inner: string }> {
   const found: Array<{ attrs: string; inner: string }> = [];
-  for (const match of block.matchAll(/<a\\b([^>]*)>([\\s\\S]*?)<\\/a\\s*>/gi)) {
+  for (const match of block.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a\s*>/gi)) {
     if (htmlClassList(match[1]).includes(requiredClass)) found.push({ attrs: match[1], inner: match[2] });
   }
   return found;
@@ -64,10 +64,10 @@ function normalizeSearchUrl(raw: string, duckDuckGoRedirect = false): string | n
 function parseKeylessSearchHtml(html: string, engine: 'duckduckgo' | 'wiby' | 'searchmysite', limit: number) {
   const blocks: string[] = [];
   if (engine === 'wiby') {
-    for (const match of html.matchAll(/<blockquote\\b[^>]*>([\\s\\S]*?)<\\/blockquote\\s*>/gi)) blocks.push(match[1]);
+    for (const match of html.matchAll(/<blockquote\b[^>]*>([\s\S]*?)<\/blockquote\s*>/gi)) blocks.push(match[1]);
   } else {
     const starts: number[] = [];
-    const opening = /<div\\b([^>]*)>/gi;
+    const opening = /<div\b([^>]*)>/gi;
     for (const match of html.matchAll(opening)) {
       const classes = htmlClassList(match[1]);
       if (classes.includes(engine === 'duckduckgo' ? 'result' : 'search-result')) starts.push(match.index ?? 0);
@@ -86,14 +86,14 @@ function parseKeylessSearchHtml(html: string, engine: 'duckduckgo' | 'wiby' | 's
     seen.add(url);
     let snippet = '';
     if (engine === 'duckduckgo') {
-      const m = block.match(/<(?:a|div|span)[^>]*class=["'][^"']*result__snippet[^"']*["'][^>]*>([\\s\\S]*?)<\\/(?:a|div|span)>/i);
+      const m = block.match(/<(?:a|div|span)[^>]*class=["'][^"']*result__snippet[^"']*["'][^>]*>([\s\S]*?)<\/(?:a|div|span)>/i);
       if (m) snippet = cleanSearchHtml(m[1]);
     } else if (engine === 'wiby') {
-      const ps = [...block.matchAll(/<p\\b([^>]*)>([\\s\\S]*?)<\\/p\\s*>/gi)];
+      const ps = [...block.matchAll(/<p\b([^>]*)>([\s\S]*?)<\/p\s*>/gi)];
       const p = ps.find(x => !htmlClassList(x[1]).includes('url'));
       if (p) snippet = cleanSearchHtml(p[2]);
     } else {
-      const m = block.match(/<p\\b[^>]*id=["']result-hightlight["'][^>]*>([\\s\\S]*?)<\\/p\\s*>/i);
+      const m = block.match(/<p\b[^>]*id=["']result-hightlight["'][^>]*>([\s\S]*?)<\/p\s*>/i);
       if (m) snippet = cleanSearchHtml(m[1]);
     }
     results.push({ title, url, snippet, engine });
@@ -132,6 +132,7 @@ async function searchKeylessWeb(query: string) {
   }
   return { results: merged, providersSucceeded };
 }
+
 function extractSources(data: any) {
   const metadata = data?.candidates?.[0]?.groundingMetadata || {};
   const chunks = metadata.groundingChunks || [];
