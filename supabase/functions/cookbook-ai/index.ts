@@ -219,109 +219,68 @@ function rateLimitExceeded(req: Request) {
   return bucket.count > 20;
 }
 
-const HORDE_API = "https://aihorde.net/api";
-const HORDE_HEADERS = {
-  apikey: "0000000000",
-  "Client-Agent": "LittleRedsBigCookbook:1.0:https://github.com/GiggleLootCoin/Little-Reds-Big-Cookbook-And-AI-Helper/issues",
-  "Content-Type": "application/json",
-};
-function validHordeJobId(value: string): boolean {
-  return /^[a-zA-Z0-9-]{8,64}$/.test(value);
+const VEIDA_API = "https://veida.ai/api/ai";
+function validVeidaTaskId(value: string): boolean {
+  return /^[a-zA-Z0-9_-]{8,128}$/.test(value);
 }
-async function submitHordeImage(prompt: string): Promise<Response> {
+async function submitVeidaImage(prompt: string): Promise<Response> {
   try {
-    let selectedModel: string | undefined;
-    try {
-      const modelsResponse = await fetch(HORDE_API + "/v2/status/models?type=image", {
-        headers: { apikey: HORDE_HEADERS.apikey, "Client-Agent": HORDE_HEADERS["Client-Agent"] },
-        signal: AbortSignal.timeout(8000),
-      });
-      if (modelsResponse.ok) {
-        const models: any = await modelsResponse.json();
-        if (Array.isArray(models)) {
-          const available = models.filter((model: any) =>
-            typeof model?.name === "string" &&
-            Number(model?.count || 0) > 0 &&
-            !/(nsfw|porn|erotic|hentai)/i.test(model.name)
-          );
-          available.sort((a: any, b: any) => {
-            const eta = (model: any) => Number.isFinite(Number(model?.eta)) ? Number(model.eta) : Number.MAX_SAFE_INTEGER;
-            const preferred = (name: string) => /(flux|sdxl|stable diffusion|dreamshaper|deliberate|realistic|albedo)/i.test(name) ? 1 : 0;
-            return eta(a) - eta(b) || preferred(b.name) - preferred(a.name) || Number(b.count || 0) - Number(a.count || 0);
-          });
-          selectedModel = available[0]?.name;
-        }
-      }
-    } catch {
-      // The Horde can still choose a compatible default worker if model discovery is unavailable.
-    }
-    const requestBody: any = {
-      prompt: prompt + ", high-quality detailed photography, natural lighting",
-      params: { width: 512, height: 512, steps: 16, cfg_scale: 6.5, n: 1 },
-      nsfw: false,
-      censor_nsfw: true,
-      trusted_workers: false,
-      slow_workers: true,
-      r2: true,
-    };
-    if (selectedModel) requestBody.models = [selectedModel];
-    let submission = await fetch(HORDE_API + "/v2/generate/async", {
+    const anonId = "little-reds-cookbook-" + crypto.randomUUID();
+    const response = await fetch(VEIDA_API + "/generate", {
       method: "POST",
-      headers: HORDE_HEADERS,
-      body: JSON.stringify(requestBody),
-      signal: AbortSignal.timeout(15000),
+      headers: { "Content-Type": "application/json", "x-anon-id": anonId },
+      body: JSON.stringify({
+        provider: "kie",
+        mediaType: "image",
+        model: "veida-image-v1",
+        scene: "text-to-image",
+        prompt: prompt + ", high-quality detailed photography, natural lighting",
+        options: { aspect_ratio: "1:1" },
+      }),
+      signal: AbortSignal.timeout(20000),
     });
-    let submitted: any = await submission.json().catch(() => ({}));
-    // If a model disappeared or rejected this job after discovery, silently
-    // retry once without pinning a model so the Horde scheduler can choose
-    // another compatible volunteer worker.
-    if ((!submission.ok || typeof submitted?.id !== "string" || !validHordeJobId(submitted.id)) && selectedModel) {
-      const fallbackBody = { ...requestBody };
-      delete fallbackBody.models;
-      submission = await fetch(HORDE_API + "/v2/generate/async", {
-        method: "POST",
-        headers: HORDE_HEADERS,
-        body: JSON.stringify(fallbackBody),
-        signal: AbortSignal.timeout(15000),
-      });
-      submitted = await submission.json().catch(() => ({}));
-      selectedModel = undefined;
+    const result: any = await response.json().catch(() => ({}));
+    const data = result?.data || {};
+    if (data?.wall === true) {
+      return reply({
+        error: "The free anonymous image allowance is temporarily used up for this connection. No payment was made. Try again after the allowance resets, or open Veida directly to use its free sign-in option.",
+        externalUrl: "https://veida.ai/",
+      }, 429);
     }
-    if (!submission.ok || typeof submitted?.id !== "string" || !validHordeJobId(submitted.id)) {
-      return reply({ error: String(submitted?.message || submitted?.error || "The free volunteer image service did not accept the request.").slice(0, 260) }, 502);
+    if (!response.ok || typeof data?.id !== "string" || !validVeidaTaskId(data.id)) {
+      return reply({ error: String(data?.reason || result?.message || result?.error || "Veida could not accept this image request. Please try again shortly.").slice(0, 260) }, 502);
     }
     return reply({
-      jobId: submitted.id,
-      mode: "ai-horde-anonymous",
-      model: selectedModel || "community-default",
-      eta: Number(submitted.wait_time || 0) || null,
-      waiting: Number(submitted.waiting || 0) || null,
+      jobId: data.id,
+      mode: "veida-anonymous-free",
+      model: "veida-image-v1",
+      eta: Number(data?.eta || 0) || null,
     });
   } catch (error) {
-    return reply({ error: error instanceof Error ? error.message : "Free community image generation is temporarily unavailable." }, 502);
+    return reply({ error: error instanceof Error ? error.message : "The free image service is temporarily unavailable." }, 502);
   }
 }
-async function checkHordeImage(jobId: string): Promise<Response> {
-  if (!validHordeJobId(jobId)) return reply({ error: "Invalid image job reference." }, 400);
+async function checkVeidaImage(jobId: string): Promise<Response> {
+  if (!validVeidaTaskId(jobId)) return reply({ error: "Invalid image job reference." }, 400);
   try {
-    const checkResponse = await fetch(HORDE_API + "/v2/generate/check/" + encodeURIComponent(jobId), {
-      headers: { apikey: HORDE_HEADERS.apikey, "Client-Agent": HORDE_HEADERS["Client-Agent"] },
-      signal: AbortSignal.timeout(10000),
-    });
-    const check: any = await checkResponse.json().catch(() => ({}));
-    if (!checkResponse.ok) return reply({ error: "The free image queue could not be checked (HTTP " + checkResponse.status + ")." }, 502);
-    if (Number(check?.finished || 0) >= 1) {
-      const statusResponse = await fetch(HORDE_API + "/v2/generate/status/" + encodeURIComponent(jobId), {
-        headers: { apikey: HORDE_HEADERS.apikey, "Client-Agent": HORDE_HEADERS["Client-Agent"] },
-        signal: AbortSignal.timeout(12000),
-      });
-      const status: any = await statusResponse.json().catch(() => ({}));
-      if (!statusResponse.ok) return reply({ error: "The free image result could not be retrieved (HTTP " + statusResponse.status + ")." }, 502);
-      const generation = status?.generations?.[0];
-      const imageUrl = generation?.img;
-      if (typeof imageUrl !== "string") return reply({ error: "The volunteer service completed without returning an image." }, 502);
+    const url = new URL(VEIDA_API + "/anon-query");
+    url.searchParams.set("taskId", jobId);
+    url.searchParams.set("provider", "kie");
+    url.searchParams.set("mediaType", "image");
+    const statusResponse = await fetch(url, { signal: AbortSignal.timeout(15000) });
+    const status: any = await statusResponse.json().catch(() => ({}));
+    const data = status?.data || {};
+    if (!statusResponse.ok) return reply({ error: String(data?.reason || status?.message || "The image generation status could not be checked.").slice(0, 260) }, 502);
+    if (data?.status === "failed") {
+      return reply({ done: true, error: String(data?.reason || "The image service could not complete this prompt. Try changing the description.") }, 502);
+    }
+    if (data?.status === "success") {
+      const imageUrl = Array.isArray(data?.images) ? data.images[0] : "";
+      if (typeof imageUrl !== "string") return reply({ error: "Veida completed the request without returning an image." }, 502);
       const safeUrl = new URL(imageUrl);
-      if (safeUrl.protocol !== "https:" || safeUrl.username || safeUrl.password) return reply({ error: "The image service returned an unsafe image URL." }, 502);
+      if (safeUrl.protocol !== "https:" || safeUrl.username || safeUrl.password || !["cdn.veida.ai", "veida.ai"].includes(safeUrl.hostname.toLowerCase())) {
+        return reply({ error: "The image service returned an untrusted image address." }, 502);
+      }
       const imageResponse = await fetch(safeUrl, { signal: AbortSignal.timeout(20000) });
       if (!imageResponse.ok) return reply({ error: "The generated image download returned HTTP " + imageResponse.status + "." }, 502);
       const bytes = new Uint8Array(await imageResponse.arrayBuffer());
@@ -332,61 +291,40 @@ async function checkHordeImage(jobId: string): Promise<Response> {
       else if (bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) mimeType = "image/jpeg";
       else if (bytes.length >= 12 && bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[8] === 0x57 && bytes[9] === 0x45 && bytes[10] === 0x42 && bytes[11] === 0x50) mimeType = "image/webp";
       else if (["image/png", "image/jpeg", "image/webp"].includes(headerMime)) mimeType = headerMime;
-      if (!mimeType) return reply({ error: "The volunteer service did not return a supported image file." }, 502);
+      if (!mimeType) return reply({ error: "Veida did not return a supported image file." }, 502);
       let binary = "";
       for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, Math.min(i + 0x8000, bytes.length)));
-      return reply({ done: true, image: btoa(binary), mimeType, mode: "ai-horde-anonymous", model: generation?.model || "community-worker" });
-    }
-    if (Number(check?.faulted || 0) > 0 && Number(check?.waiting || 0) === 0 && Number(check?.processing || 0) === 0) {
-      return reply({ done: true, error: "The volunteer workers could not complete this image. Please try a different description." }, 502);
+      return reply({ done: true, image: btoa(binary), mimeType, mode: "veida-anonymous-free", model: "veida-image-v1" });
     }
     return reply({
       done: false,
-      waiting: Number(check?.waiting || 0),
-      processing: Number(check?.processing || 0),
-      queuePosition: Number(check?.queue_position || 0) || null,
-      eta: Number(check?.wait_time || check?.eta || 0) || null,
-      mode: "ai-horde-anonymous",
+      waiting: data?.status === "pending" || data?.status === "processing" ? 1 : 0,
+      processing: data?.status === "processing" ? 1 : 0,
+      eta: Number(data?.eta || 0) || null,
+      mode: "veida-anonymous-free",
     });
   } catch (error) {
-    return reply({ error: error instanceof Error ? error.message : "The free image queue could not be checked." }, 502);
+    return reply({ error: error instanceof Error ? error.message : "The free image generation status could not be checked." }, 502);
   }
 }
-async function cancelHordeImage(jobId: string): Promise<Response> {
-  if (!validHordeJobId(jobId)) return reply({ error: "Invalid image job reference." }, 400);
-  try {
-    const response = await fetch(HORDE_API + "/v2/generate/status/" + encodeURIComponent(jobId), {
-      method: "DELETE",
-      headers: { apikey: HORDE_HEADERS.apikey, "Client-Agent": HORDE_HEADERS["Client-Agent"] },
-      signal: AbortSignal.timeout(7000),
-    });
-    return reply({ cancelled: response.ok });
-  } catch {
-    return reply({ cancelled: false });
-  }
+async function cancelVeidaImage(jobId: string): Promise<Response> {
+  if (!validVeidaTaskId(jobId)) return reply({ error: "Invalid image job reference." }, 400);
+  // Veida's anonymous API does not document job cancellation. The browser stops
+  // polling immediately; the upstream job may finish in the provider's queue.
+  return reply({ cancelled: false, mode: "veida-anonymous-free" });
 }
 
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method === "GET") {
-    let hordeAnonymousAvailable = false;
-    try {
-      const hordeProbe = await fetch(HORDE_API + "/v2/find_user", {
-        headers: { apikey: HORDE_HEADERS.apikey, "Client-Agent": HORDE_HEADERS["Client-Agent"] },
-        signal: AbortSignal.timeout(5000),
-      });
-      hordeAnonymousAvailable = hordeProbe.ok;
-    } catch {
-      hordeAnonymousAvailable = false;
-    }
     return reply({
       ok: true,
       service: "Little Red's Big Cookbook AI",
       aiConfigured: Boolean(Deno.env.get("GEMINI_API_KEY")),
       liveSearchAvailable: true,
       searchProvider: "DuckDuckGo/Wiby/Search My Site",
-      imageGenerationAvailable: hordeAnonymousAvailable,
-      imageProvider: "AI Horde anonymous volunteer workers",
+      imageGenerationAvailable: true,
+      imageProvider: "Veida AI anonymous free image generation (daily quota applies)",
       imageFallbackAvailable: false,
       imageFallbackProvider: null,
       externalImageAlternative: "https://freewebimage.com/",
@@ -532,13 +470,13 @@ Deno.serve(async (req: Request) => {
     if (route === "/api/generate-image") {
       const prompt = cleanText(payload.prompt, 1000).trim();
       if (!prompt) return reply({ error: "Please describe the image you want to create." }, 400);
-      return await submitHordeImage(prompt);
+      return await submitVeidaImage(prompt);
     }
     if (route === "/api/generate-image-status") {
-      return await checkHordeImage(cleanText(payload.jobId, 64).trim());
+      return await checkVeidaImage(cleanText(payload.jobId, 64).trim());
     }
     if (route === "/api/generate-image-cancel") {
-      return await cancelHordeImage(cleanText(payload.jobId, 64).trim());
+      return await cancelVeidaImage(cleanText(payload.jobId, 64).trim());
     }
 
     return reply({ error: "Unknown AI route: " + route }, 404);
