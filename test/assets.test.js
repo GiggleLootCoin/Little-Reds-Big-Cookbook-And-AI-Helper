@@ -24,24 +24,24 @@ test('every cookbook photo reference is bundled by the prebuild downloader', asy
 });
 
 
-test('header displays the dedicated cookbook logo and the install uses the lightweight app icon', async () => {
+test('header and installed app use the creator-supplied original cookbook cover', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const css = await readFile(new URL('../src/index.css', import.meta.url), 'utf8');
   const manifest = await readFile(new URL('../public/manifest.json', import.meta.url), 'utf8');
-  const icon = await readFile(new URL('../public/images/cookbook-app-icon.svg', import.meta.url), 'utf8');
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
-  assert.match(app, /className="brand brand-wordmark" aria-label="Little Red’s Big Cookbook and AI Helper"/);
-  assert.match(app, /<b>Little Red’s<\/b>[\s\S]*?<span>Big Cookbook<\/span>[\s\S]*?AND AI HELPER/);
-  assert.match(app, /className="brand-mark" aria-label="Little Red’s Big Cookbook app icon"[\s\S]*?cookbook-app-icon\.svg/);
-  assert.match(css, /header \.brand-wordmark/);
-  assert.match(manifest, /IMG_b8cfd2e4-ade5-4b7f-ba9d-c5e8f5f345d4\.png/);
-  assert.match(icon, /<svg[\s\S]*viewBox="0 0 1024 1024"/);
-  assert.ok(html.includes('rel="icon" type="image/png"'));
-  assert.doesNotMatch(manifest, /cookbook-cover-original\.png/);
+  const cover = await readFile(new URL('../public/images/cookbook-cover-original.png', import.meta.url));
+  assert.match(app, /className="cookbook-cover-masthead"/);
+  assert.match(app, /appImage\('images\\/cookbook-cover-original\\.png'\)/);
+  assert.match(app, /alt="Little Red’s Big Cookbook — original cover artwork by LittleRedBigSmile"/);
+  assert.match(css, /cookbook-cover-header/);
+  assert.match(css, /winterBackdropDrift/);
+  assert.match(manifest, /images\\/cookbook-cover-original\\.png/);
+  assert.ok(html.includes('rel="icon" type="image/png" href="./images/cookbook-cover-original.png"'));
+  assert.ok(cover.length > 1000);
   assert.match(app, /install-modal-backdrop/);
   assert.match(app, /installModalOpen/);
   assert.match(app, /installPrompt\.prompt\(\)/);
-  assert.doesNotMatch(app, /setPage\('about'\);\s*return;/);
+  assert.doesNotMatch(app, /setPage\('about'\);\\s*return;/);
 });
 test('homepage uses the creator-supplied cookbook cover, never a food photo as the book cover', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
