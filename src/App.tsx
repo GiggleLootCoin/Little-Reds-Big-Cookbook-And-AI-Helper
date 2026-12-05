@@ -2942,7 +2942,7 @@ function App() {
                 <Sparkles />
               </div>
               <h3>Red’s AI Helper</h3>
-              <p>Everyday help · general AI · kitchen know-how</p><p style={{fontSize:11,lineHeight:1.55,color:'#c6b9b0',marginTop:6}}>Your chats and saved memories stay in this browser on this device. Don’t include passwords or private account details.</p>
+              <p>Everyday help · general AI · kitchen know-how</p><p style={{fontSize:11,lineHeight:1.55,color:'#c6b9b0',marginTop:6}}>Saved chat history and memories are stored in this browser on this device. Online replies send your message and relevant recent context to an AI provider; if one fails, another may be tried. Don’t include passwords or private account details.</p>
               <section className="memory-history-panel" style={{margin:'18px 0',padding:14,border:'1px solid #59383c',borderRadius:12,background:'#111114'}}>
                 <h4 style={{marginTop:0}}>CHAT HISTORY</h4>
                 <button type="button" className="voice-toggle-action" onClick={startNewChat}><Plus size={15}/> START A NEW CHAT</button>
