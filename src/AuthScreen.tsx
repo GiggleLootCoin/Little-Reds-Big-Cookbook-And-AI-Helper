@@ -28,6 +28,8 @@ export default function AuthScreen({ user, onContinue }: Props) {
     setBusy(true); setMessage(''); setError('');
     try {
       if (mode === 'signup') {
+        if (password.length < 12) throw new Error('Please use a password with at least 12 characters.');
+        await checkPasswordAgainstBreaches(password);
         const { data, error } = await supabase.auth.signUp({
           email: email.trim(),
           password,
