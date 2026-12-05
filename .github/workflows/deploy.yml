@@ -60,16 +60,16 @@ jobs:
             },
             body: JSON.stringify({
               route: '/api/check-password',
-              payload: { prefix: '5BAA6', suffix: '1E4C9B93F3F0682250B6CF8331B7EE68FD8' }
+              payload: { prefix: '5BAA6' }
             }),
             signal: AbortSignal.timeout(15000)
           });
           const data = await response.json().catch(() => ({}));
-          if (!response.ok || data.ok !== true || data.compromised !== true) {
+          const knownCompromisedSuffix = '1E4C9B93F3F0682250B6CF8331B7EE68FD8';\n          const rejected = Array.isArray(data.rows) && data.rows.some(row => { const [suffix, count] = String(row).split(':'); return suffix?.toUpperCase() === knownCompromisedSuffix && Number(count) > 0; });\n          if (!response.ok || data.ok !== true || !rejected) {
             console.error('Known breached-password check failed:', response.status, data);
             process.exit(1);
           }
-          console.log('Breach check correctly rejected a known compromised password hash; plaintext was never sent.');
+          console.log('Breach check returned the k-anonymity suffix set; the client can reject the known compromised hash without sending its suffix.');
           NODE
       - name: Verify a real guest AI conversation reply
         if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[live-smoke]')
