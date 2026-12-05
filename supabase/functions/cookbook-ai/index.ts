@@ -24,6 +24,114 @@ function extractText(data: any): string {
     .trim();
 }
 
+function decodeSearchHtml(input: string): string {
+  return input
+    .replace(/&#x([0-9a-f]+);?/gi, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
+    .replace(/&#([0-9]+);?/g, (_, num) => String.fromCodePoint(parseInt(num, 10)))
+    .replace(/&amp;/gi, '&').replace(/&quot;/gi, '"').replace(/&#39;|&apos;/gi, "'")
+    .replace(/&lt;/gi, '<').replace(/&gt;/gi, '>').replace(/&nbsp;/gi, ' ');
+}
+function cleanSearchHtml(input: string): string {
+  return decodeSearchHtml(input.replace(/<script\\b[\\s\\S]*?<\\/script>/gi, ' ').replace(/<style\\b[\\s\\S]*?<\\/style>/gi, ' ').replace(/<[^>]*>/g, ' ')).replace(/\\s+/g, ' ').trim();
+}
+function htmlAttr(attrs: string, name: string): string {
+  const match = attrs.match(new RegExp('\\\\b' + name + '\\\\s*=\\\\s*(?:"([^"]*)"|\\'([^\\']*)\\'|([^\\\\s>]+))', 'i'));
+  return decodeSearchHtml(match?.[1] ?? match?.[2] ?? match?.[3] ?? '');
+}
+function htmlClassList(attrs: string): string[] {
+  return htmlAttr(attrs, 'class').split(/\\s+/).filter(Boolean);
+}
+function getSearchAnchors(block: string, requiredClass: string): Array<{ attrs: string; inner: string }> {
+  const found: Array<{ attrs: string; inner: string }> = [];
+  for (const match of block.matchAll(/<a\\b([^>]*)>([\\s\\S]*?)<\\/a\\s*>/gi)) {
+    if (htmlClassList(match[1]).includes(requiredClass)) found.push({ attrs: match[1], inner: match[2] });
+  }
+  return found;
+}
+function normalizeSearchUrl(raw: string, duckDuckGoRedirect = false): string | null {
+  try {
+    const url = new URL(raw.startsWith('//') ? 'https:' + raw : raw);
+    if (duckDuckGoRedirect && ['duckduckgo.com', 'www.duckduckgo.com', 'html.duckduckgo.com'].includes(url.hostname.toLowerCase()) && url.pathname === '/l/') {
+      const target = url.searchParams.get('uddg');
+      if (!target) return null;
+      return normalizeSearchUrl(target, false);
+    }
+    if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;
+    url.hash = '';
+    return url.toString();
+  } catch { return null; }
+}
+function parseKeylessSearchHtml(html: string, engine: 'duckduckgo' | 'wiby' | 'searchmysite', limit: number) {
+  const blocks: string[] = [];
+  if (engine === 'wiby') {
+    for (const match of html.matchAll(/<blockquote\\b[^>]*>([\\s\\S]*?)<\\/blockquote\\s*>/gi)) blocks.push(match[1]);
+  } else {
+    const starts: number[] = [];
+    const opening = /<div\\b([^>]*)>/gi;
+    for (const match of html.matchAll(opening)) {
+      const classes = htmlClassList(match[1]);
+      if (classes.includes(engine === 'duckduckgo' ? 'result' : 'search-result')) starts.push(match.index ?? 0);
+    }
+    for (let i = 0; i < starts.length; i++) blocks.push(html.slice(starts[i], starts[i + 1] ?? html.length));
+  }
+  const results: Array<{ title: string; url: string; snippet: string; engine: string }> = [];
+  const seen = new Set<string>();
+  for (const block of blocks) {
+    const required = engine === 'duckduckgo' ? 'result__a' : engine === 'wiby' ? 'tlink' : 'result-title';
+    const anchor = getSearchAnchors(block, required)[0];
+    if (!anchor) continue;
+    const url = normalizeSearchUrl(htmlAttr(anchor.attrs, 'href'), engine === 'duckduckgo');
+    const title = cleanSearchHtml(anchor.inner);
+    if (!url || !title || seen.has(url)) continue;
+    seen.add(url);
+    let snippet = '';
+    if (engine === 'duckduckgo') {
+      const m = block.match(/<(?:a|div|span)[^>]*class=["'][^"']*result__snippet[^"']*["'][^>]*>([\\s\\S]*?)<\\/(?:a|div|span)>/i);
+      if (m) snippet = cleanSearchHtml(m[1]);
+    } else if (engine === 'wiby') {
+      const ps = [...block.matchAll(/<p\\b([^>]*)>([\\s\\S]*?)<\\/p\\s*>/gi)];
+      const p = ps.find(x => !htmlClassList(x[1]).includes('url'));
+      if (p) snippet = cleanSearchHtml(p[2]);
+    } else {
+      const m = block.match(/<p\\b[^>]*id=["']result-hightlight["'][^>]*>([\\s\\S]*?)<\\/p\\s*>/i);
+      if (m) snippet = cleanSearchHtml(m[1]);
+    }
+    results.push({ title, url, snippet, engine });
+    if (results.length >= limit) break;
+  }
+  return results;
+}
+async function searchKeylessWeb(query: string) {
+  const providers = [
+    { name: 'duckduckgo' as const, url: 'https://html.duckduckgo.com/html/' },
+    { name: 'wiby' as const, url: 'https://wiby.me/' },
+    { name: 'searchmysite' as const, url: 'https://searchmysite.net/search/' },
+  ];
+  const attempts = await Promise.allSettled(providers.map(async provider => {
+    const url = new URL(provider.url);
+    url.searchParams.set('q', query);
+    if (provider.name === 'duckduckgo') url.searchParams.set('kl', 'wt-wt');
+    const response = await fetch(url, { headers: { 'Accept': 'text/html,application/xhtml+xml', 'User-Agent': 'Mozilla/5.0 (compatible; LittleRedsBigCookbook/1.0)' }, signal: AbortSignal.timeout(9000) });
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    const html = await response.text();
+    if (html.length > 2000000) throw new Error('Search response too large');
+    const results = parseKeylessSearchHtml(html, provider.name, 8);
+    if (!results.length) throw new Error('No parseable web results');
+    return { provider: provider.name, results };
+  }));
+  const merged: Array<{ title: string; url: string; snippet: string; engine: string }> = [];
+  const seen = new Set<string>();
+  const providersSucceeded: string[] = [];
+  for (const attempt of attempts) {
+    if (attempt.status !== 'fulfilled') continue;
+    providersSucceeded.push(attempt.value.provider);
+    for (const result of attempt.value.results) {
+      if (!seen.has(result.url)) { seen.add(result.url); merged.push(result); }
+      if (merged.length >= 12) break;
+    }
+  }
+  return { results: merged, providersSucceeded };
+}
 function extractSources(data: any) {
   const metadata = data?.candidates?.[0]?.groundingMetadata || {};
   const chunks = metadata.groundingChunks || [];
@@ -114,7 +222,7 @@ function rateLimitExceeded(req: Request) {
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method === "GET") {
-    return reply({ ok: true, service: "Little Red's Big Cookbook AI", aiConfigured: Boolean(Deno.env.get("GEMINI_API_KEY")), liveSearchAvailable: Boolean(Deno.env.get("GEMINI_API_KEY")), searchModel: "gemini-2.5-flash", imageGenerationAvailable: true, imageProvider: "Vexa community HD/Flux", model: "gemini-3.5-flash-lite" });
+    return reply({ ok: true, service: "Little Red's Big Cookbook AI", aiConfigured: Boolean(Deno.env.get("GEMINI_API_KEY")), liveSearchAvailable: true, searchProvider: "DuckDuckGo/Wiby/Search My Site", searchDailyCap: 50, imageGenerationAvailable: true, imageProvider: "Vexa community HD/Flux", model: "gemini-3.5-flash-lite" });
   }
   if (req.method !== "POST") return reply({ error: "Use POST for this endpoint." }, 405);
   if (rateLimitExceeded(req)) return reply({ error: "Too many requests from this connection. Please wait a minute and try again." }, 429);
@@ -217,9 +325,9 @@ Deno.serve(async (req: Request) => {
       if (!query) return reply({ error: "Enter a search question first." }, 400);
       const quotaAvailable = await consumeFreeSearchRequest();
       if (!quotaAvailable) return reply({ error: "The shared free live-search allowance has been reached for today. No paid search request was sent; please try again tomorrow." }, 429);
-      const result = await gemini([{ role: "user", parts: [{ text: query }] }], { webSearch: true, model: "gemini-2.5-flash", system: "Research the user question using Google Search. Return a concise factual summary. Prefer primary and authoritative sources, include dates where relevant, and never invent citations." });
-      if (!result.sources.length) return reply({ error: "Google Search returned no citable web sources. Try a more specific query." }, 502);
-      return reply({ results: result.sources, answer: result.answer, mode: "gemini-2.5-flash-google-search" });
+      const search = await searchKeylessWeb(query);
+      if (!search.results.length) return reply({ error: "All free web-search providers are temporarily unavailable or blocked this request. No paid search request was sent.", providers: search.providersSucceeded }, 502);
+      return reply({ results: search.results, mode: "keyless-web-search", providers: search.providersSucceeded });
     }
 
     if (route === "/api/ask-image") {
