@@ -137,11 +137,12 @@ test('assistant source citations display their titles as clickable links', async
   assert.ok(app.includes('{match[1]}</a>'));
 });
 
-test('assistant gives a simple, accurate privacy note without provider jargon', async () => {
+test('assistant explains local storage and third-party AI processing accurately', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
-  assert.ok(app.includes('Your chats and saved memories stay in this browser on this device.'));
-  assert.ok(app.includes('Don’t include passwords or private account details.'));
-  assert.ok(!app.includes('a free community provider may process them under its own terms'));
+  assert.ok(app.includes('Your favourites, recipes, ingredient preferences, chat history, saved memories and gallery images are stored locally'));
+  assert.ok(app.includes('your message and relevant recent conversation context are sent to the AI provider'));
+  assert.ok(app.includes('Their own terms, privacy policies, retention and data-use practices apply'));
+  assert.ok(app.includes('Do not submit passwords, payment details, confidential material or private photographs'));
 });
 
 test('offline fallback is specific to the latest question rather than repeating generic filler', async () => {
@@ -174,10 +175,10 @@ test('personal Recipe Box stores user-created recipes locally and supports backu
 
 test('privacy wording does not falsely promise developer-inaccessible cloud storage', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
-  assert.ok(app.includes('Your favourites, recipes, ingredient preferences, chats, saved memories and gallery images stay on this device.'));
-  assert.ok(app.includes('When you use AI, photo analysis or image creation'));
-  assert.ok(app.includes('Do not submit passwords, payment details, confidential material or private photographs.'));
-  assert.ok(app.includes('They won’t automatically appear on another phone.'));
+  assert.ok(app.includes('Your favourites, recipes, ingredient preferences, chat history, saved memories and gallery images are stored locally'));
+  assert.ok(app.includes('Photo analysis sends the photo and your question to the vision provider'));
+  assert.ok(app.includes('Their own terms, privacy policies, retention and data-use practices apply'));
+  assert.ok(app.includes('They are not automatically synced to a cloud account or another phone.'));
 });
 
 test('new page and card animations respect reduced-motion preferences', async () => {
