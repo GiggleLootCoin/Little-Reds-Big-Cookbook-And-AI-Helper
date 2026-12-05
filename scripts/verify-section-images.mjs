@@ -25,11 +25,26 @@ if (slidePhotos.length !== 4) failures.push('Expected four distinct slideshow ph
 if (new Set(slidePhotos).size !== slidePhotos.length) failures.push('The homepage slideshow repeats one or more photographs');
 if (slidePhotos.some(photo => sectionPhotos.includes(photo))) failures.push('A slideshow photograph is repeated in the knowledge section image set');
 
-try {
-  await stat(join(root, 'public', 'images', 'food', 'sweet-churros.jpg'));
-  failures.push('The retired hand-held churros photograph is still present in the build');
-} catch {
-  // The retired photograph must not be part of the generated site.
+for (const retired of [
+  'sweet-churros.jpg',
+  'photo-1556910636-c508da52e01c.webp',
+  'photo-1768875845344-5663fa9acf15.webp',
+  'photo-1765005249334-8194ce969b64.webp'
+]) {
+  try {
+    await stat(join(root, 'public', 'images', 'food', retired));
+    failures.push('A retired people-containing photograph is still present: ' + retired);
+  } catch {
+    // Retired photographs must not be part of the generated site.
+  }
+}
+for (const retired of ['lasagne.webp', 'prawn-pasta.webp', 'roast-chicken.webp', 'tomato-soup.webp']) {
+  try {
+    await stat(join(root, 'public', 'images', retired));
+    failures.push('A duplicate homepage copy is still present: ' + retired);
+  } catch {
+    // Old duplicate homepage copies must not be part of the generated site.
+  }
 }
 
 const peoplePhotos = [
