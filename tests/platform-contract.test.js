@@ -76,7 +76,7 @@ test('project documentation accurately describes free live search and image gene
 
 test('companion explains live research honestly and uses free keyless providers', () => {
   assert.ok(platform.includes('LIVE WEB RESEARCH STATUS'));
-  assert.ok(platform.includes('Live web search uses three keyless providers and a shared cap of 50 searches per day'));
+  assert.ok(platform.includes('Live web search uses three keyless providers — DuckDuckGo, Wiby and Search My Site — with a shared cap of 50 searches per day'));
   assert.ok(platform.includes('function askSupabaseSearch'));
 });
 
@@ -296,13 +296,13 @@ test('AI chat and main navigation do not require an account for guest use', asyn
 });
 
 
-test('Gemini gateway preserves the cookbook system prompt and exposes free search grounding', async () => {
+test('Gemini gateway preserves the cookbook system prompt and reports keyless search health', async () => {
   const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
   assert.ok(edge.includes('gemini-3.5-flash-lite'));
   assert.ok(edge.includes('const systemMessage = incomingMessages.find'));
   assert.ok(edge.includes('cleanText(systemMessage?.content, 12000)'));
-  assert.ok(edge.includes('webSearch: false'));
-  assert.ok(edge.includes('liveSearchAvailable: Boolean(Deno.env.get("GEMINI_API_KEY"))'));
+  assert.ok(!edge.includes('google_search'));
+  assert.ok(edge.includes('liveSearchAvailable: true'));\n  assert.ok(edge.includes('searchProvider: "DuckDuckGo/Wiby/Search My Site"'));
 });
 
 test('AI providers are tried sequentially and Gemini quota errors trigger a cooldown', () => {
