@@ -1577,8 +1577,10 @@ function App() {
   }, []);
   const [favoriteMusicOpen, setFavoriteMusicOpen] = useState(true);
   const [favoriteMusicSize, setFavoriteMusicSize] = useState<'tiny' | 'small' | 'large'>('tiny');
+  const [favoriteMusicWidth, setFavoriteMusicWidth] = useState(216);
   const [favoriteMusicHeight, setFavoriteMusicHeight] = useState(270);
   const [favoriteMusicPosition, setFavoriteMusicPosition] = useState<{ x: number; y: number } | null>(null);
+  const [favoriteMusicPrefsReady, setFavoriteMusicPrefsReady] = useState(false);
   const [musicOpen, setMusicOpen] = useState(false);
   const [musicReady, setMusicReady] = useState(false);
   const [musicPlaylist, setMusicPlaylist] = useState('cooking');
@@ -1614,6 +1616,50 @@ function App() {
   };
   const musicDrag = useRef<{ pointerId: number; startX: number; startY: number; originX: number; originY: number } | null>(null);
   const favoriteMusicDrag = useRef<{ pointerId: number; startX: number; startY: number; originX: number; originY: number } | null>(null);
+  const favoriteMusicResize = useRef<{ pointerId: number; startX: number; startY: number; width: number; height: number } | null>(null);
+  const favoriteMusicFrame = useRef<HTMLIFrameElement | null>(null);
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem('little-red-favourite-music-v1') || 'null');
+      if (saved && typeof saved === 'object') {
+        if (Number.isFinite(saved.width)) setFavoriteMusicWidth(Math.max(150, Math.min(window.innerWidth - 16, saved.width)));
+        if (Number.isFinite(saved.height)) setFavoriteMusicHeight(Math.max(120, Math.min(window.innerHeight - 16, saved.height)));
+        if (Number.isFinite(saved.x) && Number.isFinite(saved.y)) setFavoriteMusicPosition({
+          x: Math.max(0, Math.min(window.innerWidth - 150, saved.x)),
+          y: Math.max(0, Math.min(window.innerHeight - 120, saved.y))
+        });
+        if (saved.open === false) setFavoriteMusicOpen(false);
+      }
+    } catch {}
+    setFavoriteMusicPrefsReady(true);
+  }, []);
+  useEffect(() => {
+    if (!favoriteMusicPrefsReady) return;
+    try {
+      localStorage.setItem('little-red-favourite-music-v1', JSON.stringify({
+        width: favoriteMusicWidth, height: favoriteMusicHeight,
+        x: favoriteMusicPosition?.x ?? null, y: favoriteMusicPosition?.y ?? null,
+        open: favoriteMusicOpen
+      }));
+    } catch {}
+  }, [favoriteMusicPrefsReady, favoriteMusicWidth, favoriteMusicHeight, favoriteMusicPosition, favoriteMusicOpen]);
+  useEffect(() => {
+    const tryStartWithSound = () => {
+      const target = favoriteMusicFrame.current?.contentWindow;
+      if (!target) return;
+      target.postMessage(JSON.stringify({ event: 'command', func: 'unMute', args: [] }), '*');
+      target.postMessage(JSON.stringify({ event: 'command', func: 'playVideo', args: [] }), '*');
+    };
+    const unlockOnFirstInteraction = () => tryStartWithSound();
+    const retry = window.setTimeout(tryStartWithSound, 1200);
+    window.addEventListener('pointerdown', unlockOnFirstInteraction, { once: true, capture: true });
+    window.addEventListener('keydown', unlockOnFirstInteraction, { once: true, capture: true });
+    return () => {
+      window.clearTimeout(retry);
+      window.removeEventListener('pointerdown', unlockOnFirstInteraction, true);
+      window.removeEventListener('keydown', unlockOnFirstInteraction, true);
+    };
+  }, []);
   const musicPlaylists = {
     love: { title: 'Love Songs By LittleRedBigSmile', id: 'PLP6Bh2QOhlDM', url: 'https://www.youtube.com/playlist?list=PLP6Bh2QOhlDM' },
     puff: { title: 'Puff On This! Playlist By LittleRedBigSmile', id: 'PLL6ycCI-V4bw', url: 'https://www.youtube.com/playlist?list=PLL6ycCI-V4bw' },
@@ -2284,33 +2330,58 @@ function App() {
       {installStatus && <div className="install-status" role="status"><span>{installStatus}</span><button type="button" onClick={() => setInstallStatus('')} aria-label="Dismiss install message">×</button></div>}
       <section
         className={'red-favourite-music size-' + favoriteMusicSize + (favoriteMusicOpen ? ' is-open' : ' is-minimized')}
-        style={{ height: favoriteMusicHeight + 'px', ...(favoriteMusicPosition ? { left: favoriteMusicPosition.x, top: favoriteMusicPosition.y, right: 'auto', bottom: 'auto' } : {}) }}
-        aria-label="Movable and resizable favourite background music player"
-        onPointerMove={e => { const drag = favoriteMusicDrag.current; if (!drag || drag.pointerId !== e.pointerId) return; const rect = e.currentTarget.getBoundingClientRect(); const x = Math.max(0, Math.min(window.innerWidth - rect.width, drag.originX + e.clientX - drag.startX)); const y = Math.max(0, Math.min(window.innerHeight - Math.min(rect.height, 60), drag.originY + e.clientY - drag.startY)); setFavoriteMusicPosition({ x, y }); }}
-        onPointerUp={e => { if (favoriteMusicDrag.current?.pointerId === e.pointerId) favoriteMusicDrag.current = null; }}
-        onPointerCancel={() => { favoriteMusicDrag.current = null; }}
+        style={{ width: favoriteMusicWidth + 'px', height: favoriteMusicHeight + 'px', ...(favoriteMusicPosition ? { left: favoriteMusicPosition.x, top: favoriteMusicPosition.y, right: 'auto', bottom: 'auto' } : {}) }}
+        aria-label="Movable and touch-resizable favourite background music player"
+        onPointerMove={e => {
+          const resize = favoriteMusicResize.current;
+          if (resize && resize.pointerId === e.pointerId) {
+            setFavoriteMusicWidth(Math.max(150, Math.min(window.innerWidth - 16, resize.width + e.clientX - resize.startX)));
+            setFavoriteMusicHeight(Math.max(120, Math.min(window.innerHeight - 16, resize.height + e.clientY - resize.startY)));
+            return;
+          }
+          const drag = favoriteMusicDrag.current;
+          if (!drag || drag.pointerId !== e.pointerId) return;
+          const rect = e.currentTarget.getBoundingClientRect();
+          const x = Math.max(0, Math.min(window.innerWidth - rect.width, drag.originX + e.clientX - drag.startX));
+          const y = Math.max(0, Math.min(window.innerHeight - Math.min(rect.height, 60), drag.originY + e.clientY - drag.startY));
+          setFavoriteMusicPosition({ x, y });
+        }}
+        onPointerUp={e => {
+          if (favoriteMusicDrag.current?.pointerId === e.pointerId) favoriteMusicDrag.current = null;
+          if (favoriteMusicResize.current?.pointerId === e.pointerId) favoriteMusicResize.current = null;
+        }}
+        onPointerCancel={() => { favoriteMusicDrag.current = null; favoriteMusicResize.current = null; }}
       >
         <div className="red-favourite-music-heading"
           onPointerDown={e => { if ((e.target as HTMLElement).closest('button')) return; const rect = e.currentTarget.parentElement!.getBoundingClientRect(); favoriteMusicDrag.current = { pointerId: e.pointerId, startX: e.clientX, startY: e.clientY, originX: rect.left, originY: rect.top }; e.currentTarget.parentElement!.setPointerCapture(e.pointerId); e.preventDefault(); }}
         >
           <span><b>A COUPLE OF MY FAVOURITE ONES</b><small>DRAG TO MOVE</small></span>
           <div className="red-favourite-music-actions">
-            <button type="button" onPointerDown={e => e.stopPropagation()} onClick={() => setFavoriteMusicSize('tiny')} aria-label="Make music player tiny">S</button>
-            <button type="button" onPointerDown={e => e.stopPropagation()} onClick={() => setFavoriteMusicSize('small')} aria-label="Make music player small">M</button>
-            <button type="button" onPointerDown={e => e.stopPropagation()} onClick={() => setFavoriteMusicSize('large')} aria-label="Make music player large">L</button>
-            <button type="button" onPointerDown={e => e.stopPropagation()} onClick={() => setFavoriteMusicHeight(h => Math.max(250, h - 40))} aria-label="Make video window shorter">↕−</button>
-            <button type="button" onPointerDown={e => e.stopPropagation()} onClick={() => setFavoriteMusicHeight(h => Math.min(460, h + 40))} aria-label="Make video window taller">↕+</button>
+            <button type="button" onPointerDown={e => e.stopPropagation()} onClick={() => { setFavoriteMusicSize('tiny'); setFavoriteMusicWidth(180); setFavoriteMusicHeight(150); }} aria-label="Make music player tiny">S</button>
+            <button type="button" onPointerDown={e => e.stopPropagation()} onClick={() => { setFavoriteMusicSize('small'); setFavoriteMusicWidth(240); setFavoriteMusicHeight(210); }} aria-label="Make music player small">M</button>
+            <button type="button" onPointerDown={e => e.stopPropagation()} onClick={() => { setFavoriteMusicSize('large'); setFavoriteMusicWidth(Math.min(340, window.innerWidth - 16)); setFavoriteMusicHeight(300); }} aria-label="Make music player large">L</button>
+            <button type="button" onPointerDown={e => e.stopPropagation()} onClick={() => setFavoriteMusicHeight(h => Math.max(120, h - 40))} aria-label="Make video window shorter">↕−</button>
+            <button type="button" onPointerDown={e => e.stopPropagation()} onClick={() => setFavoriteMusicHeight(h => Math.min(window.innerHeight - 16, h + 40))} aria-label="Make video window taller">↕+</button>
             <button type="button" onPointerDown={e => e.stopPropagation()} onClick={() => setFavoriteMusicOpen(false)} aria-label="Minimise Red’s favourite music player">−</button>
           </div>
         </div>
         <iframe
+          ref={favoriteMusicFrame}
           title="Red’s two favourite background tracks"
-          src="https://www.youtube-nocookie.com/embed/nxWqswMOoDE?playlist=nxWqswMOoDE%2C2L-8AEAJ1FY&loop=1&autoplay=1&mute=0&controls=1&playsinline=1&rel=0"
+          src={'https://www.youtube-nocookie.com/embed/nxWqswMOoDE?playlist=nxWqswMOoDE%2C2L-8AEAJ1FY&loop=1&autoplay=1&mute=0&controls=1&playsinline=1&rel=0&enablejsapi=1&origin=' + encodeURIComponent(window.location.origin)}
           allow="autoplay; encrypted-media; picture-in-picture; web-share"
           referrerPolicy="strict-origin-when-cross-origin"
           allowFullScreen
+          onLoad={() => {
+            const target = favoriteMusicFrame.current?.contentWindow;
+            if (target) {
+              target.postMessage(JSON.stringify({ event: 'command', func: 'unMute', args: [] }), '*');
+              target.postMessage(JSON.stringify({ event: 'command', func: 'playVideo', args: [] }), '*');
+            }
+          }}
         />
-        <small className="red-favourite-music-note">A little music from the moment the cookbook opens. Both favourites take turns and repeat; use YouTube controls to mute, pause or resume.</small>
+        <small className="red-favourite-music-note">Music tries to start with sound as soon as the cookbook opens. If your browser blocks sound, tap anywhere on the page once; you can mute or pause it with the YouTube controls.</small>
+        <div className="red-favourite-music-resize" role="button" aria-label="Drag to resize the music window" onPointerDown={e => { e.stopPropagation(); const rect = e.currentTarget.parentElement!.getBoundingClientRect(); favoriteMusicResize.current = { pointerId: e.pointerId, startX: e.clientX, startY: e.clientY, width: rect.width, height: rect.height }; e.currentTarget.parentElement!.setPointerCapture(e.pointerId); e.preventDefault(); }} />
       </section>
       {!favoriteMusicOpen && <button type="button" className="red-favourite-music-toggle" onClick={() => setFavoriteMusicOpen(true)}>♥ MUSIC</button>}
       {musicReady && <div className={'global-music-player' + (musicOpen ? ' is-open' : ' is-minimized')} style={musicPosition ? { left: musicPosition.x, top: musicPosition.y, right: 'auto', bottom: 'auto' } : undefined} aria-label="Movable and resizable YouTube music player">
