@@ -14,6 +14,7 @@ export default function AuthScreen({ user, onContinue }: Props) {
   const [displayName, setDisplayName] = useState('');
   const [username, setUsername] = useState('');
   const [avatarUrl, setAvatarUrl] = useState('');
+  const [avatarPath, setAvatarPath] = useState('');
   const [avatarPreview, setAvatarPreview] = useState('');
   const [selectedAvatar, setSelectedAvatar] = useState<File | null>(null);
   const [avatarRemoved, setAvatarRemoved] = useState(false);
@@ -231,7 +232,7 @@ export default function AuthScreen({ user, onContinue }: Props) {
           <div style={{display:'grid',justifyItems:'center',gap:10,margin:'4px 0 12px'}}>
             {visibleAvatar ? <img src={visibleAvatar} alt="Your profile" style={{width:112,height:112,borderRadius:'50%',objectFit:'cover',border:'3px solid #b94b5a',background:'#09090c'}}/> : <div aria-label="No profile picture selected" style={{width:112,height:112,borderRadius:'50%',display:'grid',placeItems:'center',border:'2px dashed #85505a',background:'#09090c',color:'#f18a91',fontSize:42}}>＋</div>}
             <label style={uploadLabel}>CHOOSE PROFILE PICTURE<input type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>chooseAvatar(e.target.files?.[0])} style={{display:'none'}}/></label>
-            {(avatarUrl || selectedAvatar) && <button type="button" onClick={()=>{setSelectedAvatar(null);setAvatarPreview('');setAvatarRemoved(true);}} style={textButton}>REMOVE PICTURE</button>}
+            {(avatarPath || avatarUrl || selectedAvatar) && <button type="button" onClick={()=>{setSelectedAvatar(null);setAvatarPreview('');setAvatarRemoved(true);}} style={textButton}>REMOVE PICTURE</button>}
             <small style={{color:'#a99598'}}>JPG, PNG or WebP · up to 2 MB · visible only to you</small>
           </div>
           <label style={fieldLabel}>Display name<input value={displayName} onChange={e=>setDisplayName(e.target.value)} maxLength={50} autoComplete="name" style={field}/></label>
