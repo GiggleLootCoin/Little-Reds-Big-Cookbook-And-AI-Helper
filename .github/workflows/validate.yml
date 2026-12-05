@@ -1,7 +1,7 @@
 name: Validate cookbook
 on:
   push:
-    branches: [supabase-github-pages, red-cookbook-current-local-ai]
+    branches: [main, supabase-github-pages, red-cookbook-current-local-ai]
   pull_request:
     branches: [main]
   workflow_dispatch:
