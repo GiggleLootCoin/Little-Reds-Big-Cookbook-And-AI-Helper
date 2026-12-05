@@ -1,4 +1,4 @@
-import { mkdir, writeFile, stat, copyFile } from 'node:fs/promises';
+import { mkdir, writeFile, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 
 // Distinct, people-free still-life photographs for the ingredient finder and knowledge library.
@@ -19,16 +19,11 @@ const photoIds = [
   "photo-1748675993526-d252e5d3baec",
   "photo-1759965670306-f055ff093752",
   "photo-1577048982768-5cb3e7ddfa23",
-  "photo-1760136874880-7747be5b8d17"
-];
-
-// Full-size, real food photographs for the homepage feature carousel.
-// Unsplash photo pages identify the photographers and grant use under the Unsplash License.
-const heroFoodPhotos = [
-  { file: 'lasagne.jpg', photoId: '5r4vIPqb6GA', label: 'Homemade lasagne' },
-  { file: 'prawn-pasta.jpg', photoId: 'OdAPjRo1K1E', label: 'Prawn pasta' },
-  { file: 'roast-chicken.jpg', photoId: 'j2M7FShjOQw', label: 'Roast chicken' },
-  { file: 'tomato-soup.jpg', photoId: 'iVhVUfWvJHc', label: 'Tomato soup' }
+  "photo-1760136874880-7747be5b8d17",
+  "photo-1739790397103-f1736c44235a",
+  "photo-1696177004990-d565c634f935",
+  "photo-1630564510761-a560db92a09b",
+  "photo-1673021889619-0677506b56ac"
 ];
 
 // Exact recipe-to-photograph matches from Wikimedia Commons.
@@ -208,6 +203,12 @@ async function downloadCuratedFoodPhotos() {
     '<a href="./">← Back to the cookbook</a><h1>Food photograph credits</h1>' +
     '<p>Recipe photographs are sourced from Wikimedia Commons. Each image remains under its original licence; use the source and licence links below for the full terms.</p>' +
     '<ol>' + rows + '</ol>' +
+    '<h2>Homepage slideshow photographs</h2><ul>' +
+    '<li>Lasagne: Elena Leya — <a href="https://unsplash.com/photos/a-piece-of-lasagna-on-a-white-plate-MZLVQdTCUgQ" rel="noreferrer">Unsplash</a></li>' +
+    '<li>Prawn pasta: Eduardo Gonzalez — <a href="https://unsplash.com/photos/a-bowl-of-pasta-with-shrimp-and-tomato-sauce-rqnK9xwDg5c" rel="noreferrer">Unsplash</a></li>' +
+    '<li>Roasted chicken: Amanda Lim — <a href="https://unsplash.com/photos/roasted-chicken-on-black-metal-grill-e_A-SFvqV08" rel="noreferrer">Unsplash</a></li>' +
+    '<li>Tomato soup: Kaptured by Kasia — <a href="https://unsplash.com/photos/a-bowl-of-tomato-soup-with-croutons-and-spinach-8q13bAl89uQ" rel="noreferrer">Unsplash</a></li>' +
+    '</ul>' +
     '<h2>Section photograph credits</h2><ul>' +
     '<li>Ingredient discovery greens: Unsplash — <a href="https://images.unsplash.com/photo-1540420773420-3366772f4999" rel="noreferrer">source photograph</a></li>' +
     '<li>Fruit, seeds and spice bowls: Joanie Simon — <a href="https://unsplash.com/photos/an-overhead-shot-of-fruits-seeds-and-spices-in-bowls-2r8BzVYZIeo" rel="noreferrer">Unsplash</a></li>' +
@@ -237,22 +238,7 @@ async function ingredientWorker() {
 await Promise.all(Array.from({ length: 2 }, () => ingredientWorker()));
 try {
   await downloadCuratedFoodPhotos();
-  // Reuse the exact, high-resolution recipe photographs for the homepage feature slides.
-  // These are local bundled files, so the homepage never depends on blocked third-party hotlinks.
-  const homepageMatches = [
-    ['recipe-lasagne.jpg', 'lasagne.jpg'],
-    ['recipe-prawn-pasta.jpg', 'prawn-pasta.jpg'],
-    ['recipe-roast-chicken.jpg', 'roast-chicken.jpg'],
-    ['recipe-tomato-soup.jpg', 'tomato-soup.jpg']
-  ];
-  for (const [source, destination] of homepageMatches) {
-    const sourcePath = join(outputDirectory, source);
-    const targetPath = join(process.cwd(), 'public', 'images', destination);
-    const sourceStats = await stat(sourcePath);
-    if (sourceStats.size < 100000) throw new Error(source + ' is not a high-resolution photograph (' + sourceStats.size + ' bytes)');
-    await copyFile(sourcePath, targetPath);
-    console.log('Homepage photo ready: ' + destination + ' (' + Math.round(sourceStats.size / 1024) + ' KB)');
-  }
+
 } catch (error) {
   failures.push('High-resolution food photographs: ' + (error instanceof Error ? error.message : String(error)));
 }
