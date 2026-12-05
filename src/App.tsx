@@ -860,7 +860,7 @@ const kitchenLaughs = {
     },
     {
       "title": "THE EXPIRY-DATE NEGOTIATION",
-      "text": "I opened the fridge and found yoghurt that expired yesterday. I stared at it. It stared back. We both knew this was now a legal matter. I don't make the rules, but I do know that sniffing something while leaning away from it is not a recognised food-safety test."
+      "text": "I opened the fridge and found yoghurt that expired yesterday. I stared at it. It stared back. I knew this was now a legal matter. I don't make the rules, but I do know that sniffing something while leaning away from it is not a recognised food-safety test."
     },
     {
       "title": "THE MEAL-PREP FANTASY",
@@ -1076,7 +1076,7 @@ const kitchenLaughs = {
     },
     {
       "title": "THE INTERNET RECIPE INTRODUCTION",
-      "text": "I searched for a quick way to cook an egg. The page opened with a photograph of a farmhouse in Tuscany, a paragraph about the author's grandmother, a story about a summer that changed their relationship with breakfast and a sponsored link to a ceramic spoon.\n\nI'm happy for your grandmother. I'm delighted Tuscany exists. But the egg is in my hand and the pan is getting hot. We are not here for a memoir. We are here because I need to know whether the yolk is meant to wobble.\n\nThen comes the recipe. “Simply separate the whites.” Simply? I've got two bowls, one shell, a wet tea towel and an egg white on the floor. If this is simple, I'd hate to see the advanced course.\n\nGive me the temperature, the timing and the actual ingredients. I promise I'll read your life story after breakfast. Possibly."
+      "text": "I searched for a quick way to cook an egg. The page opened with a photograph of a farmhouse in Tuscany, a paragraph about the author's grandmother, a story about a summer that changed their relationship with breakfast and a sponsored link to a ceramic spoon.\n\nI'm happy for your grandmother. I'm delighted Tuscany exists. But the egg is in my hand and the pan is getting hot. I'm not here for a memoir. I'm here because I need to know whether the yolk is meant to wobble.\n\nThen comes the recipe. “Simply separate the whites.” Simply? I've got two bowls, one shell, a wet tea towel and an egg white on the floor. If this is simple, I'd hate to see the advanced course.\n\nGive me the temperature, the timing and the actual ingredients. I promise I'll read your life story after breakfast. Possibly."
     },
     {
       "title": "THE ADULT WHO HAS TO DECIDE WHAT'S FOR DINNER",
@@ -1089,7 +1089,7 @@ const ideaCollections = [
 {title:'50+ Meals & Savoury Dishes',intro:'Everyday budget-friendly ideas, from quick lunches to filling family dinners.',items:[
 'Vegetable fried rice','Egg fried rice','Tomato and lentil soup','Carrot and coriander soup','Potato and leek soup','Lentil dhal with rice','Chickpea and spinach curry','Potato and pea curry','Bean chilli','Vegetable fajitas','Cheese and bean quesadillas','Homemade pizza','Flatbread pizzas','Vegetable pasta bake','Macaroni cheese','Tomato and basil pasta','Garlic mushroom pasta','Tuna pasta bake','Creamy vegetable pasta','Baked potatoes with beans','Loaded jacket potatoes','Cottage pie','Shepherd’s pie','Vegetable shepherd’s pie','Sausage and mash','Toad in the hole','Chicken traybake','Lemon garlic chicken','Chicken and vegetable stir-fry','Sweet and sour vegetables','Egg fried noodles','Peanut noodles','Homemade fishcakes','Tuna patties','Vegetable fritters','Cheese and potato omelette','Spanish tortilla','Shakshuka','Bean and vegetable stew','Minestrone soup','Pea and mint soup','Homemade burgers','Lentil burgers','Falafel wraps','Greek-style chickpea bowls','Mexican rice bowls','Stuffed peppers','Roasted vegetable couscous','Savoury pancakes','Cheese scones with soup','Homemade coleslaw and wraps','Simple vegetable biryani','Mild coconut vegetable curry','Baked barbecue chicken','Pasta primavera','One-pot tomato rice','Crispy roast potatoes']
 },
-{title:'50+ Bakes, Breads & Sweet Treats',intro:'Affordable oven bakes, griddle treats, biscuits and celebration favourites.',items:[
+{title:'50+ Baking & Sweets Ideas',intro:'Affordable oven bakes, griddle treats, biscuits and celebration favourites.',items:[
 'Banana bread','Apple crumble','Rhubarb crumble','Bread and butter pudding','Rice pudding','Jam sponge pudding','Sticky toffee pudding','Chocolate self-saucing pudding','Lemon drizzle cake','Victoria sponge','Chocolate traybake','Vanilla cupcakes','Fairy cakes','Carrot cake','Apple cake','Yoghurt cake','Orange drizzle cake','Cinnamon rolls','Chelsea buns','Hot cross buns','Soda bread','Irish potato farls','Homemade flatbreads','Focaccia','No-knead bread','Cheese scones','Fruit scones','Welsh cakes','Scottish shortbread','Oat biscuits','Flapjacks','Jam tarts','Treacle tart','Bakewell tart','Apple pie','Cherry pie','Custard tart','Portuguese-style custard tarts','Mini fruit galettes','Pancakes','American-style pancakes','Crêpes','Dutch baby pancake','Churros','Doughnuts','Baked doughnuts','Coconut macaroons','Chocolate brownies','Blondies','Rocky road','Peanut butter cookies','Chocolate chip cookies','Ginger biscuits','Anzac biscuits','Muffins','Blueberry muffins','Cornbread','Savoury cheese muffins','Spinach and feta pie','Vegetable pasties','Cheese and onion pasties','Homemade sausage rolls','Mini quiches','Baked samosas','Pita bread','Garlic naan','Pretzels','Baked potato wedges','Granola bars','Oat and raisin cookies','Pineapple upside-down cake']
 },
 {title:'20+ Chilled, Creamy & Frozen Treats',intro:'Not everything delicious needs an oven. Ask Red’s AI Helper for a version that fits your ingredients and budget.',items:[
@@ -1555,8 +1555,33 @@ function App() {
   const handsFreeRef = useRef(false);
   const askLockRef = useRef(false);
   const recognitionRef = useRef<any>(null);
-  const voiceAudioRef = useRef<HTMLAudioElement | null>(null);
+  const voiceAudioContextRef = useRef<AudioContext | null>(null);
+  const voiceAudioSourceRef = useRef<AudioBufferSourceNode | null>(null);
   const speechRequestRef = useRef(0);
+  function stopVoicePlayback() {
+    const source = voiceAudioSourceRef.current;
+    voiceAudioSourceRef.current = null;
+    if (source) { source.onended = null; try { source.stop(); } catch {} }
+  }
+  function unlockVoicePlayback() {
+    const AudioContextClass = window.AudioContext || (window as any).webkitAudioContext;
+    if (!AudioContextClass) return false;
+    try {
+      const context = voiceAudioContextRef.current || new AudioContextClass();
+      voiceAudioContextRef.current = context;
+      if (context.state === 'suspended') void context.resume();
+      const silentBuffer = context.createBuffer(1, 1, context.sampleRate);
+      const source = context.createBufferSource();
+      const gain = context.createGain();
+      gain.gain.value = 0;
+      source.buffer = silentBuffer;
+      source.connect(gain);
+      gain.connect(context.destination);
+      source.start(0);
+      source.stop(context.currentTime + 0.01);
+      return true;
+    } catch { return false; }
+  }
   useEffect(() => {
     const timer = window.setInterval(() => setHeroSlide(current => (current + 1) % 7), 6500);
     return () => window.clearInterval(timer);
@@ -1601,7 +1626,10 @@ function App() {
     setSpeechStatus('Cloud neural voices are ready. Speech is generated online; no voice packs are downloaded or stored on this device.');
     return () => {
       speechRequestRef.current += 1;
-      if (voiceAudioRef.current) { voiceAudioRef.current.pause(); voiceAudioRef.current = null; }
+      stopVoicePlayback();
+      const audioContext = voiceAudioContextRef.current;
+      voiceAudioContextRef.current = null;
+      if (audioContext && audioContext.state !== 'closed') void audioContext.close().catch(() => {});
     };
   }, []);
   useEffect(() => {
@@ -1638,11 +1666,12 @@ function App() {
   }, []);
   function stopSpokenAudio() {
     speechRequestRef.current += 1;
-    voiceAudioRef.current?.pause(); voiceAudioRef.current = null;
+    stopVoicePlayback();
     setVoiceSpeaking(false); setPageAudioBusy(false); setSpeechStatus('Speech stopped.');
     if (handsFreeRef.current && !listening) window.setTimeout(() => mic(), 250);
   }
   function previewSelectedVoice() {
+    unlockVoicePlayback();
     void speakReply('Hello! This is a preview of your selected cloud neural voice. You can change the voice at any time.', language, true);
   }
   async function speakReply(text: string, locale = language, preview = false) {
@@ -1650,7 +1679,7 @@ function App() {
     const clean = String(text || '').trim().slice(0, 4200);
     if (!clean) return;
     const requestId = ++speechRequestRef.current;
-    voiceAudioRef.current?.pause(); voiceAudioRef.current = null;
+    stopVoicePlayback();
     setVoiceSpeaking(true); setSpeechStatus('Creating your spoken reply with the online neural voice service…');
     try {
       const response = await api.post('/api/tts', { text: clean, voice: selectedVoice, language: locale || 'en-GB' });
@@ -1660,22 +1689,23 @@ function App() {
       const binary = atob(encoded);
       const bytes = new Uint8Array(binary.length);
       for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
-      const audioUrl = URL.createObjectURL(new Blob([bytes], { type: response?.data?.mimeType || 'audio/wav' }));
-      const audio = new Audio(audioUrl); voiceAudioRef.current = audio;
-      audio.onended = () => {
-        URL.revokeObjectURL(audioUrl);
-        if (voiceAudioRef.current === audio) voiceAudioRef.current = null;
+      const AudioContextClass = window.AudioContext || (window as any).webkitAudioContext;
+      if (!AudioContextClass) throw new Error('This browser cannot play the online neural audio. Try an up-to-date version of Chrome or Samsung Internet.');
+      const context = voiceAudioContextRef.current || new AudioContextClass();
+      voiceAudioContextRef.current = context;
+      if (context.state === 'suspended') await context.resume();
+      const audioBuffer = await context.decodeAudioData(bytes.buffer.slice(0));
+      if (requestId !== speechRequestRef.current) return;
+      const source = context.createBufferSource();
+      source.buffer = audioBuffer;
+      source.connect(context.destination);
+      voiceAudioSourceRef.current = source;
+      source.onended = () => {
+        if (voiceAudioSourceRef.current === source) voiceAudioSourceRef.current = null;
         setVoiceSpeaking(false); setPageAudioBusy(false); setSpeechStatus('Spoken reply finished.');
         if (handsFreeRef.current) window.setTimeout(() => mic(), 500);
       };
-      audio.onerror = () => {
-        URL.revokeObjectURL(audioUrl);
-        if (voiceAudioRef.current === audio) voiceAudioRef.current = null;
-        setVoiceSpeaking(false); setPageAudioBusy(false);
-        setSpeechStatus('The online voice could not play. Check your connection and try again.');
-        if (handsFreeRef.current) window.setTimeout(() => mic(), 900);
-      };
-      await audio.play();
+      source.start(0);
     } catch (error: any) {
       if (requestId !== speechRequestRef.current) return;
       setVoiceSpeaking(false); setPageAudioBusy(false);
@@ -1690,6 +1720,7 @@ function App() {
     if (!textToRead) { setTranslationStatus('There is no page text to read yet.'); return; }
     const code = document.querySelector<HTMLSelectElement>('.goog-te-combo')?.value || 'en';
     const locale = code === 'pt' ? 'pt-BR' : code === 'zh-CN' ? 'zh-CN' : code === 'en' ? 'en-GB' : code;
+    unlockVoicePlayback();
     setLanguage(locale); setPageAudioBusy(true);
     setTranslationStatus('Reading this page with the selected online neural voice.');
     speakReply(textToRead, locale, true);
@@ -1790,13 +1821,14 @@ function App() {
     } catch { alert('The gallery could not be cleared. Please try again.'); }
   }
   function resetSavedVoice() {
-    if (!window.confirm('Reset the saved neural voice choice to Jenny, British English?')) return;
-    setSelectedVoice('en_GB-jenny_dioco-medium');
-    try { localStorage.setItem('little-red-cookbook-voice-v1', 'en_GB-jenny_dioco-medium'); } catch {}
+    if (!window.confirm('Reset the saved neural voice choice to Aoede, warm feminine style?')) return;
+    setSelectedVoice('Aoede');
+    try { localStorage.setItem('little-red-cookbook-voice-v1', 'Aoede'); } catch {}
   }
   async function ask(text = input) {
     // AI is available to guests; signing in is optional and never blocks a conversation.
     if (!text.trim() || askLockRef.current) return;
+    if (voice || handsFreeRef.current) unlockVoicePlayback();
     askLockRef.current = true;
     const msgs = [...chat, { role: 'user', content: text.trim() }];
     setChat(msgs);
@@ -1804,7 +1836,7 @@ function App() {
     setBusy(true);
     try {
       if (isImageGenerationCapabilityQuestion(text)) {
-        const capabilityReply = 'Yes. I can create original images from your description and save successful creations to My Gallery. Tell me what you would like to see.';
+        const capabilityReply = 'Not at the moment. The free image-generation services are currently unavailable, and paid generation is switched off so nothing can spend money. I can still help you shape a detailed image prompt, and any images already saved in My Gallery remain available on this device.';
         setChat(current => [...current, { role: 'assistant', content: capabilityReply }]);
         speakReply(capabilityReply);
         return;
@@ -1941,6 +1973,7 @@ function App() {
       alert('Voice input is not available in this browser. Try Chrome or use the keyboard.');
       return;
     }
+    if (voice || handsFreeRef.current) unlockVoicePlayback();
     if (listening || busy) return;
     const rec = new SR();
     recognitionRef.current = rec;
@@ -1997,14 +2030,14 @@ function App() {
   function toggleHandsFree(enabled: boolean) {
     const SR = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
     if (enabled && !SR) { alert('Live voice input is not supported by this browser. Try Chrome on Android, allow microphone access, or use typed chat.'); return; }
+    if (enabled) unlockVoicePlayback();
     handsFreeRef.current = enabled;
     setHandsFree(enabled);
     if (!enabled) {
       speechRequestRef.current += 1;
       recognitionRef.current?.stop?.();
       recognitionRef.current = null;
-      voiceAudioRef.current?.pause();
-      voiceAudioRef.current = null;
+      stopVoicePlayback();
       setVoiceSpeaking(false);
       setListening(false);
     } else {
@@ -2126,7 +2159,7 @@ function App() {
         <div id="google_translate_element" aria-label="Choose translation language" />
         <div className="translate-audio-actions">
           <button type="button" onClick={readTranslatedPage} disabled={pageAudioBusy}>{pageAudioBusy ? 'READING PAGE…' : 'LISTEN IN THIS LANGUAGE'}</button>
-          <button type="button" onClick={() => { voiceAudioRef.current?.pause(); voiceAudioRef.current = null; setPageAudioBusy(false); setVoiceSpeaking(false); setTranslationStatus('Page reading stopped.'); }}>STOP</button>
+          <button type="button" onClick={() => { speechRequestRef.current += 1; stopVoicePlayback(); setPageAudioBusy(false); setVoiceSpeaking(false); setTranslationStatus('Page reading stopped.'); }}>STOP</button>
         </div>
         <small role="status">{translationStatus}</small>
       </section>
@@ -2795,7 +2828,7 @@ function App() {
             <div className="laughs-stamp">ORIGINAL MATERIAL<br/>NO REHEATED JOKES<br/>HANDLE WITH TEA</div>
           </section>
           <section className="laughs-section">
-            <div className="laughs-heading"><small>01 / EVERYDAY KITCHEN CHAOS</small><h2>We've all <em>been there.</em></h2><p>For anyone who has ever opened the fridge and expected a miracle.</p></div>
+            <div className="laughs-heading"><small>01 / EVERYDAY KITCHEN CHAOS</small><h2>I've <em>been there too.</em></h2><p>For anyone who has ever opened the fridge and expected a miracle.</p></div>
             <div className="laughs-joke-grid">{kitchenLaughs.jokes.map((joke,i)=><article className="laughs-joke-card" key={joke.title}><span>FRESHLY ROASTED #{String(i+1).padStart(2,'0')}</span><h3>{joke.title}</h3><p>{joke.text}</p></article>)}</div>
           </section>
           <section className="laughs-section laughs-roasts">
@@ -2967,7 +3000,7 @@ function App() {
                 {[
                   'What can I make with eggs and potatoes?',
                   'Scale a recipe to 6 people',
-                  'Search the web for the latest guidance on storing cooked rice, with sources',
+                  'Explain safe ways to store and reheat cooked rice.',
                 ].map(x => (
                   <button onClick={() => ask(x)}>{x}</button>
                 ))}
@@ -3012,7 +3045,7 @@ function App() {
           <section className="image-studio">
             <div className="image-studio-heading">
               <div><small>AI CREATIVE STUDIO</small><h2>Bring your ideas to life.</h2>
-                <p>Describe the picture you want. The free Vexa image service is currently returning errors, so image creation is temporarily unavailable. Paid Pollinations generation is disabled to avoid spending; no paid image requests are made.</p>
+                <p>Describe the picture you have in mind. Image creation is temporarily unavailable because the free services are not responding. Paid generation is switched off, so nothing will spend money. I can still help you refine a prompt, and previously saved images remain in My Gallery.</p>
               </div>
               <Sparkles size={30}/>
             </div>
