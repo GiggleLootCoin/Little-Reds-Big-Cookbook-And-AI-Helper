@@ -64,7 +64,8 @@ test('the cloud voice endpoint validates input and returns playable WAV audio', 
   assert.ok(edge.includes('route === "/api/check-password"'));
   assert.ok(edge.includes('api.pwnedpasswords.com/range/'));
   assert.ok(edge.includes('route === "/api/generate-image"'));
-  assert.ok(edge.includes('https://aihorde.net/api'));\n  assert.ok(edge.includes('mode: "ai-horde-anonymous"'));
+  assert.ok(edge.includes('https://aihorde.net/api'));
+  assert.ok(edge.includes('mode: "ai-horde-anonymous"'));
   assert.ok(platform.includes('const LIVE_WEB_SEARCH_ENABLED = true;'));
 });
 
