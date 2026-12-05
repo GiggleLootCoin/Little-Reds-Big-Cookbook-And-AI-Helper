@@ -354,7 +354,29 @@ async function cancelHordeImage(jobId: string): Promise<Response> {
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method === "GET") {
-    return reply({ ok: true, service: "Little Red's Big Cookbook AI", aiConfigured: Boolean(Deno.env.get("GEMINI_API_KEY")), liveSearchAvailable: true, searchProvider: "DuckDuckGo/Wiby/Search My Site", searchDailyCap: 50, imageGenerationAvailable: true, imageProvider: "AI Horde anonymous volunteer workers", model: "gemini-3.5-flash-lite" });
+    let hordeAnonymousAvailable = false;
+    try {
+      const hordeProbe = await fetch(HORDE_API + "/v2/find_user", {
+        headers: { apikey: HORDE_HEADERS.apikey, "Client-Agent": HORDE_HEADERS["Client-Agent"] },
+        signal: AbortSignal.timeout(5000),
+      });
+      hordeAnonymousAvailable = hordeProbe.ok;
+    } catch {
+      hordeAnonymousAvailable = false;
+    }
+    return reply({
+      ok: true,
+      service: "Little Red's Big Cookbook AI",
+      aiConfigured: Boolean(Deno.env.get("GEMINI_API_KEY")),
+      liveSearchAvailable: true,
+      searchProvider: "DuckDuckGo/Wiby/Search My Site",
+      searchDailyCap: 50,
+      imageGenerationAvailable: hordeAnonymousAvailable,
+      imageProvider: "AI Horde anonymous volunteer workers",
+      imageFallbackAvailable: true,
+      imageFallbackProvider: "FreeWebImage",
+      model: "gemini-3.5-flash-lite",
+    });
   }
   if (req.method !== "POST") return reply({ error: "Use POST for this endpoint." }, 405);
   if (rateLimitExceeded(req)) return reply({ error: "Too many requests from this connection. Please wait a minute and try again." }, 429);
