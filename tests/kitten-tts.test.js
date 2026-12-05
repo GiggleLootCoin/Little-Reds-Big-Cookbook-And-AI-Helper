@@ -80,3 +80,15 @@ test('Red’s two favourite background tracks play in sequence and loop', async 
   assert.doesNotMatch(appSource, /autoplay=1&mute=1/);
   assert.doesNotMatch(appSource, /videoseries\?list=.*autoplay=1/i);
 });
+
+
+test('creator voice stays singular and AI replies are clearly attributed', async () => {
+  const appSource = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  const assistantSource = await readFile(new URL('../src/offline-assistant.js', import.meta.url), 'utf8');
+  const edgeSource = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
+  assert.ok(appSource.includes('Just a little bit of food for thought from Red’s AI and your Happy Helper'));
+  assert.ok(appSource.includes('A COOKBOOK FROM MY KITCHEN TO YOURS'));
+  assert.ok(!appSource.includes('ROUND HERE, WE PREFER TO COOK WITH LOVE.'));
+  assert.ok(assistantSource.includes('Red’s AI Companion and Happy Helper'));
+  assert.ok(edgeSource.includes('You are the AI voice, not the cookbook’s human creator, Red.'));
+});
