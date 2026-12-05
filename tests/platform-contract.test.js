@@ -63,7 +63,7 @@ test('AI helper sidebar explains local storage and online provider sharing accur
   assert.ok(!app.includes('Your chats and saved memories stay in this browser on this device.'));
 });
 
-test('project documentation accurately describes unavailable live search and image generation', async () => {
+test('project documentation accurately describes free live search and image generation', async () => {
   const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8');
   assert.ok(readme.includes('Live web search uses Gemini 2.5 Flash with Google Search grounding'));
   assert.ok(readme.includes('free image generation uses the Vexa community image API'));
@@ -71,9 +71,9 @@ test('project documentation accurately describes unavailable live search and ima
   assert.ok(!readme.includes('Live search sends the search query to public search services.'));
 });
 
-test('companion explains live research honestly and does not rely on Gemini secret', () => {
+test('companion explains live research honestly and uses the free Gemini search model', () => {
   assert.ok(platform.includes('LIVE WEB RESEARCH STATUS'));
-  assert.ok(platform.includes('Live in-app web search is not currently available in this free-only deployment'));
+  assert.ok(platform.includes('Live web search is available through Gemini 2.5 Flash with Google Search grounding'));
   assert.ok(platform.includes('function askSupabaseSearch'));
 });
 
@@ -104,7 +104,7 @@ test('natural web-access capability questions do not trigger a bogus search quer
   assert.ok(platform.includes('function isWebSearchCapabilityQuestion'));
   assert.ok(platform.includes('if (isWebSearchCapabilityQuestion(latest)) return false'));
   assert.ok(platform.includes("mode: 'web-search-capability'"));
-  assert.ok(platform.includes('Live in-app web search is not enabled in this free-only build'));
+  assert.ok(platform.includes('Yes. I can search the live web using Gemini 2.5 Flash with Google Search grounding'));
 });
 
 test('capability questions do not swallow actual live research requests', () => {
