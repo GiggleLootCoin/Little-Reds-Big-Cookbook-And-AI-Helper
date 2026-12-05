@@ -1577,6 +1577,7 @@ function App() {
   }, []);
   const [favoriteMusicOpen, setFavoriteMusicOpen] = useState(true);
   const [favoriteMusicSize, setFavoriteMusicSize] = useState<'tiny' | 'small' | 'large'>('tiny');
+  const [favoriteMusicHeight, setFavoriteMusicHeight] = useState(90);
   const [favoriteMusicPosition, setFavoriteMusicPosition] = useState<{ x: number; y: number } | null>(null);
   const [musicOpen, setMusicOpen] = useState(false);
   const [musicReady, setMusicReady] = useState(false);
@@ -2283,20 +2284,22 @@ function App() {
       {installStatus && <div className="install-status" role="status"><span>{installStatus}</span><button type="button" onClick={() => setInstallStatus('')} aria-label="Dismiss install message">×</button></div>}
       <section
         className={'red-favourite-music size-' + favoriteMusicSize + (favoriteMusicOpen ? ' is-open' : ' is-minimized')}
-        style={favoriteMusicPosition ? { left: favoriteMusicPosition.x, top: favoriteMusicPosition.y, right: 'auto', bottom: 'auto' } : undefined}
-        aria-label="Movable, resizable favourite background music player"
+        style={{ height: favoriteMusicHeight + 'px', ...(favoriteMusicPosition ? { left: favoriteMusicPosition.x, top: favoriteMusicPosition.y, right: 'auto', bottom: 'auto' } : {}) }}
+        aria-label="Movable and resizable favourite background music player"
+        onPointerMove={e => { const drag = favoriteMusicDrag.current; if (!drag || drag.pointerId !== e.pointerId) return; const rect = e.currentTarget.getBoundingClientRect(); const x = Math.max(0, Math.min(window.innerWidth - rect.width, drag.originX + e.clientX - drag.startX)); const y = Math.max(0, Math.min(window.innerHeight - Math.min(rect.height, 60), drag.originY + e.clientY - drag.startY)); setFavoriteMusicPosition({ x, y }); }}
+        onPointerUp={e => { if (favoriteMusicDrag.current?.pointerId === e.pointerId) favoriteMusicDrag.current = null; }}
+        onPointerCancel={() => { favoriteMusicDrag.current = null; }}
       >
         <div className="red-favourite-music-heading"
-          onPointerDown={e => { if ((e.target as HTMLElement).closest('button')) return; const rect = e.currentTarget.parentElement!.getBoundingClientRect(); favoriteMusicDrag.current = { pointerId: e.pointerId, startX: e.clientX, startY: e.clientY, originX: rect.left, originY: rect.top }; e.currentTarget.setPointerCapture(e.pointerId); }}
-          onPointerMove={e => { const drag = favoriteMusicDrag.current; if (!drag || drag.pointerId !== e.pointerId) return; const width = e.currentTarget.parentElement!.getBoundingClientRect().width; const x = Math.max(0, Math.min(window.innerWidth - Math.min(width, 120), drag.originX + e.clientX - drag.startX)); const y = Math.max(0, Math.min(window.innerHeight - 52, drag.originY + e.clientY - drag.startY)); setFavoriteMusicPosition({ x, y }); }}
-          onPointerUp={e => { if (favoriteMusicDrag.current?.pointerId === e.pointerId) favoriteMusicDrag.current = null; }}
-          onPointerCancel={() => { favoriteMusicDrag.current = null; }}
+          onPointerDown={e => { if ((e.target as HTMLElement).closest('button')) return; const rect = e.currentTarget.parentElement!.getBoundingClientRect(); favoriteMusicDrag.current = { pointerId: e.pointerId, startX: e.clientX, startY: e.clientY, originX: rect.left, originY: rect.top }; e.currentTarget.parentElement!.setPointerCapture(e.pointerId); e.preventDefault(); }}
         >
-          <span><b>♥ MY FAVOURITE ONES</b><small>DRAG TO MOVE</small></span>
+          <span><b>A COUPLE OF MY FAVOURITE ONES</b><small>DRAG TO MOVE</small></span>
           <div className="red-favourite-music-actions">
             <button type="button" onPointerDown={e => e.stopPropagation()} onClick={() => setFavoriteMusicSize('tiny')} aria-label="Make music player tiny">S</button>
             <button type="button" onPointerDown={e => e.stopPropagation()} onClick={() => setFavoriteMusicSize('small')} aria-label="Make music player small">M</button>
             <button type="button" onPointerDown={e => e.stopPropagation()} onClick={() => setFavoriteMusicSize('large')} aria-label="Make music player large">L</button>
+            <button type="button" onPointerDown={e => e.stopPropagation()} onClick={() => setFavoriteMusicHeight(h => Math.max(60, h - 40))} aria-label="Make video window shorter">↕−</button>
+            <button type="button" onPointerDown={e => e.stopPropagation()} onClick={() => setFavoriteMusicHeight(h => Math.min(360, h + 40))} aria-label="Make video window taller">↕+</button>
             <button type="button" onPointerDown={e => e.stopPropagation()} onClick={() => setFavoriteMusicOpen(false)} aria-label="Minimise Red’s favourite music player">−</button>
           </div>
         </div>
