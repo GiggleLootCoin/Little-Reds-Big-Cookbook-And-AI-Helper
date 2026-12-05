@@ -1989,7 +1989,7 @@ function App() {
       const r = await api.post('/api/ask', { messages: [...memoryContext, ...msgs.slice(-24)], language });
       const answer =
         r.data?.answer ||
-        'Let’s work through that together. Tell me the outcome you want, and I’ll help break it into practical steps.';
+        'Tell me the outcome you want, and I’ll help break it into practical steps.';
       setChat(m => [...m, { role: 'assistant', content: answer }]);
       speakReply(answer);
     } catch (e) {
@@ -2445,7 +2445,7 @@ function App() {
                 <p className="cookbook-welcome-back">Welcome back, <strong>{welcomeName}</strong>! {welcomeBackLine}</p>
               </div>
               <div className="signature-overline"><span>THE LITTLE RED EDITION</span><b>NO. 01</b></div>
-              <p className="signature-kicker">A COOKBOOK FOR THE WAY WE REALLY EAT</p>
+              <p className="signature-kicker">A COOKBOOK FROM MY KITCHEN TO YOURS</p>
               <h1>Good food.<br/><em>Big-hearted</em><br/>cooking.</h1>
               <p className="signature-description">Good, honest recipes, ideas for using what you have, and handy kitchen know-how. No set meal plans. Just plenty of ways to make something lovely with what’s already in your kitchen.</p>
               <div className="signature-actions">
@@ -2476,10 +2476,10 @@ function App() {
             <div className="red-letter-inner">
               <p className="red-letter-kicker">A NOTE FROM RED · MADE WITH HEART, NOT A BIG BUDGET</p>
               <h2 id="red-welcome-title">A little kitchen.<br/><em>A very big heart.</em></h2>
-              <p className="red-letter-opening">Welcome to Little Red’s Big Cookbook And AI Helper! Whether you’re watching the pennies, feeding a family, cooking for one, trying something new or simply having a nose around to see what Red’s been up to, I’m glad you’re here. Now, let’s see what we can cook up together.</p>
-              <div className="red-letter-love"><span>♥ THE MOST IMPORTANT INGREDIENT ♥</span><h3>ROUND HERE, WE PREFER TO COOK WITH LOVE.</h3><p>Because food is more than a list of ingredients. The care we put into preparing it matters. The words you say to yourself matter, too, and the kindness we share around the table all matter to the experience. You choose your own beliefs and your own kitchen rituals; we're not here to tell you what to think. But if there's one ingredient I hope you'll never leave out, it's love.</p></div>
+              <p className="red-letter-opening">Welcome to Little Red’s Big Cookbook And AI Helper! Whether you’re watching the pennies, feeding a family, cooking for one, trying something new or simply having a nose around, I’m delighted you’ve found my little corner of the kitchen. Have a look around and see what takes your fancy.</p>
+              <div className="red-letter-love"><span>♥ THE MOST IMPORTANT INGREDIENT ♥</span><h3>ROUND HERE, I PREFER TO COOK WITH LOVE.</h3><p>Because food is more than a list of ingredients. The care you put into preparing it matters. The words you say to yourself matter, too, and kindness around the table can make a meal feel even more special. You choose your own beliefs and your own kitchen rituals; I’m not here to tell you what to think. But if there’s one ingredient I hope you’ll never leave out, it’s love.</p></div>
               <p>Now, let's get one thing straight: <strong>having less money does not mean you should have to live on instant noodles and call it a day.</strong> Top Ramen has its place, bless its little salty heart, but it doesn't need to become your entire food group. You deserve proper, satisfying, delicious meals too. A tight budget calls for imagination, not a lifetime sentence to the same packet dinner.</p>
-              <p>That's what I want this cookbook to help with. Start with what you've got. Discover what those everyday ingredients can become. Find affordable ideas, explore flavours from different corners of the world, try something healthier, or make a little treat just because Tuesday needs cheering up. No rigid meal plan, no food snobbery and absolutely no judgement if your first attempt looks like it took a wrong turn on the way to the plate. We've all made a meal that looked better in our imagination. Some of mine may yet testify.</p>
+              <p>That's what I want this cookbook to help with. Start with what you've got. Discover what those everyday ingredients can become. Find affordable ideas, explore flavours from different corners of the world, try something healthier, or make a little treat just because Tuesday needs cheering up. No rigid meal plan, no food snobbery and absolutely no judgement if your first attempt looks like it took a wrong turn on the way to the plate. I’ve certainly made meals that looked better in my imagination. Some of mine may yet testify.</p>
               <div className="red-letter-aside"><span>AND YOU DON'T HAVE TO FIGURE IT ALL OUT ALONE.</span><p>I know you might have your hands full while cooking, so I've installed a hands-free chat option with your AI Helper that I truly hope you find to be actually helpful. Ask it about ingredients, recipes, quantities, substitutions, cooking steps or the little kitchen mystery currently staring back at you. I wanted a helpful voice close by while your hands are busy doing the good stuff.</p></div>
               <p>One little thought to carry into the kitchen: the words you say to yourself matter. Try speaking to yourself as you would to someone you love. A gentle “I am learning”, “I am worthy of care”, or “I can take this one step at a time” is a kinder place to begin than criticism. These words are not magic spells or a substitute for practical care; they're a reminder that you deserve respect, especially from yourself.</p>
               <p>There's room here for healthier choices and weight-loss goals, too — approached with kindness, sensible information and no shame. Maybe you're learning to cook, feeding a family, cooking for one, stretching every penny, or simply trying to feel a bit better in yourself. Wherever you're starting from, I hope you find ideas that fit your real life, your tastes and your budget. You don't need a perfect kitchen or a perfect plan. You just need somewhere to begin.</p>
@@ -2489,7 +2489,7 @@ I've added a few of my main playlists so you can watch or simply listen to my re
 
 If you find a song you enjoy, I'd love it if you popped over to its video and left me a comment. Your feedback genuinely means a lot to me. I read and respond to every comment, so I hope I'll get to say hello to you in one of them soon.
 
-And there's a whole Laughs section, because onions make people cry enough already — the rest of us should be trying to make them laugh. Expect food jokes, roasts, sketches and kitchen comedy for those moments when the saucepan is boiling over and your dignity has quietly left the building. Have a look around, make yourself at home, and enjoy whatever takes your fancy.</p>
+And there’s a whole Laughs section, because onions make people cry enough already — a good laugh can help put things right. Expect food jokes, roasts, sketches and kitchen comedy for those moments when the saucepan is boiling over and your dignity has quietly left the building. Have a look around, make yourself at home, and enjoy whatever takes your fancy.</p>
               <p className="red-letter-personal">Now for the bit behind it all. I'm one person, making this happen with limited resources, no big company behind me and no bottomless budget. Just a phone, a stubborn streak, a head full of ideas and a heart that apparently didn't get the memo about keeping projects small. I've had to think creatively, learn as I go and find ways to build something meaningful with what I have. It isn't the size of the team or the money behind an idea that gives it heart. Sometimes it's simply one person deciding to give it a go — and refusing to let a small budget mean a small dream.</p>
               <p>I have put real thought, time and care into this original creation. I hope that shows in the details, and I hope you feel a little piece of me here with you. If this place helps you make a lovely meal for less, try something new, feel encouraged on your health journey, learn a useful trick, discover a song, or laugh so hard you forget what you walked into the kitchen for, then it has already done something worthwhile.</p>
               <p>I'm not here to tell you how to live. I just hope to leave you with a few more possibilities, a little encouragement and as many reasons to smile as I can manage. As I always say, “An attitude of gratitude will get you to a higher latitude.” And don't be giving me the thanks to the credit now — I don't mind if you do, don't get me wrong, but don't be trying to put too much cream on my tacos! Stay too blessed to be stressed, and keep on smiling.</p>
@@ -2508,7 +2508,7 @@ And there's a whole Laughs section, because onions make people cry enough alread
                 <p>What I'm really asking is simple: please give it a fair try. Enjoy it. If you feel like telling me what you think, I'd genuinely love to hear your feedback. Visit my YouTube channel, watch a video, listen to a song, join a livestream, share something that made you smile or tell somebody about a recipe you enjoyed. A new subscriber isn't just another number to me; it's another person joining my YouTube family. When I call you brother or sister, I mean it with affection.</p>
                 <p>If you do have it on your heart and in your means to support me financially, I appreciate that more than I can easily put into words. You can explore my YouTube memberships, Super Thanks, Super Chats and shop through my channel. I also have different support options for people in the US and internationally, including Cash App and Buy Me a Coffee. There is absolutely no pressure, and none of those things is an entrance fee. Memberships also let me give something back through special stickers, live chats, shout-outs, community posts and sometimes a little creative surprise.</p>
                 <p>And if you'd like to suggest merchandise you'd actually wear or use, please tell me. I love hearing community ideas and have already made things based on requests. But whether you ever spend a penny or not, you are welcome here. I didn't make this to get rich. I made it in the hope of enriching somebody else's day, kitchen or life. If it brings you something useful, a new idea or a good laugh, that means a great deal to me.</p>
-                <p style={{fontFamily:'Georgia,serif',fontSize:22,color:'#f0b6bd',fontStyle:'italic'}}>Thank you for being here. Your company and your smile are support too.</p>
+                <p style={{fontFamily:'Georgia,serif',fontSize:22,color:'#f0b6bd',fontStyle:'italic'}}>Thank you for being here. Your company and your smile mean a great deal to me.</p>
               </section>
               <section aria-labelledby="power-one-title" style={{margin:'34px 0',padding:'clamp(20px,4vw,38px)',border:'1px solid #8d4b58',borderRadius:22,background:'linear-gradient(145deg,#211317,#100e11)',color:'#fff'}}>
                 <p style={{letterSpacing:'.16em',fontSize:11,fontWeight:800,color:'#f0a6ad'}}>A THOUGHT FROM RED · MINDFULNESS OVER MINDLESSNESS</p>
@@ -2524,7 +2524,7 @@ And there's a whole Laughs section, because onions make people cry enough alread
                 <p>I also find the rice experiment an interesting conversation starter about thoughts, words and possible effects we may not immediately see. I am sharing it as something to think about, not presenting it as proof. What I do believe is that our thoughts and actions can affect other people and the shared reality we create together, sometimes in ways we cannot see with our own eyes.</p>
                 <p>I do hope you find this encouraging. Whatever you're doing, thinking, feeling or creating, remember that it most likely has an effect beyond just you and your own day. You make a difference whether you believe it or not. So be the change you want to see in your own life. It starts with 1. One thought, one choice, one life at a time. All life can change, one ripple at a time.</p>
                 <h4 style={{fontFamily:'Georgia,serif',fontSize:25,margin:'26px 0 8px',color:'#f0b6bd'}}>A few reasons to smile</h4>
-                <p>And because we're here to enjoy ourselves too, here's a little reminder: it takes fewer muscles to smile than to frown is a popular saying, although the exact muscle-count comparison isn't settled. The lovely part doesn't need a calculator: a smile can brighten an interaction, and laughter can make a tough moment feel a little lighter. So here's your occasional reminder to give those smile muscles a turn. No gym membership required.</p>
+                <p>And because I believe a little laughter belongs in every kitchen, here’s a reminder: it takes fewer muscles to smile than to frown is a popular saying, although the exact muscle-count comparison isn't settled. The lovely part doesn't need a calculator: a smile can brighten an interaction, and laughter can make a tough moment feel a little lighter. So here's your occasional reminder to give those smile muscles a turn. No gym membership required.</p>
                 <p>And don't forget the most important ingredient in this kitchen: a little Extra Love. Put some care into what you make, enjoy the process, and if the music's on, have a little dance while you're at it. Just mind the hot pan, superstar.</p>
                 <p style={{fontFamily:'Georgia,serif',fontSize:24,color:'#f0b6bd',fontStyle:'italic'}}>The Power of 1. Starting with You.</p>
               </section>
@@ -2603,7 +2603,7 @@ And there's a whole Laughs section, because onions make people cry enough alread
             <p>This cookbook is here to make everyday life a little easier, brighter and more delicious. It is a place to learn without feeling judged, experiment without needing expensive ingredients, and enjoy food without turning every meal into a test.</p>
             <p>Start with what you have. Make substitutions. Ask questions. Try flavours from different kitchens and keep the discoveries that make you smile. A recipe is a guide, not a set of handcuffs.</p>
             <h2>The Power of 1</h2>
-            <p>One ingredient can become a meal. One small skill can change the way you cook. One kind thought can change the tone of a difficult day. Small choices do not solve everything, but they can give us a useful place to begin.</p>
+            <p>One ingredient can become a meal. One small skill can change the way you cook. One kind thought can change the tone of a difficult day. Small choices do not solve everything, but they can give you a useful place to begin.</p>
             <p>Look after yourself and the people around your table. Be curious, be kind, waste less where you can, and give yourself permission to learn as you go.</p>
             <p><strong>Cook well. Eat well. Rest well. Live well. Love and be loved well.</strong></p>
             <p>With love, <strong>LittleRedBigSmile</strong> ♥</p>
@@ -2711,7 +2711,7 @@ And there's a whole Laughs section, because onions make people cry enough alread
           <section className="book-cover">
             <p className="book-overline">THE LITTLE RED EDITION · NO. 01</p>
             <div className="book-cover-rule"/>
-            <p className="book-kicker">A COOKBOOK FOR THE WAY WE REALLY EAT</p>
+            <p className="book-kicker">A COOKBOOK FROM MY KITCHEN TO YOURS</p>
             <h1>Little Red’s<br/><em>Big Cookbook</em></h1>
             <p className="book-subtitle">And AI Helper</p>
             <p className="book-promise">30 Days of Ingredients, Dishes, Easy Directions and a Healthier, Happier You — All on a Budget.</p>
@@ -2790,7 +2790,7 @@ And there's a whole Laughs section, because onions make people cry enough alread
               <p className="book-recipe-foot">LITTLE RED’S BIG COOKBOOK · LittleRedBigSmile</p>
             </section>
           ))}
-          <section className="book-ending" id="book-ending"><p className="book-kicker">FROM MY KITCHEN TO YOURS</p><h2>Make something<br/><em>lovely.</em></h2><p>Thank you for bringing this book into your kitchen.</p><b>LittleRedBigSmile</b></section>
+          <section className="book-ending" id="book-ending"><p className="book-kicker">FROM MY KITCHEN TO YOURS</p><h2>Make something<br/><em>lovely.</em></h2><p>Thank you for letting my book into your kitchen.</p><b>LittleRedBigSmile</b></section>
         </main>
  ) : page === 'places' ? (
         <main className="places-page">
@@ -3153,9 +3153,9 @@ And there's a whole Laughs section, because onions make people cry enough alread
               </div>
               <div className="messages" aria-live="polite">
                 {chat.map((m, index) => (
-                  <div className={'msg ' + m.role} key={index}>{linkedMessage(m.content)}{m.image && <div className="chat-generated-image"><img src={m.image} alt="Image generated by Red’s AI Helper" style={{display:'block',width:'100%',maxWidth:520,height:'auto',borderRadius:14,marginTop:12}}/><a className="image-download" href={m.image} download="little-red-generated-image.png"><Download size={15}/> DOWNLOAD IMAGE</a></div>}<div className="answer-feedback"><button type="button" className="copy-answer" aria-label={m.role === 'user' ? 'Copy your message' : 'Copy this answer'} onClick={() => copyMessage(m.content, index)}><Copy size={15}/><span>{m.copied ? 'COPIED' : 'COPY'}</span></button></div></div>
+                  <div className={'msg ' + m.role} key={index}>{m.role !== 'user' && <small className="ai-food-for-thought">Just a little bit of food for thought from Red’s AI and your Happy Helper</small>}{linkedMessage(m.content)}{m.image && <div className="chat-generated-image"><img src={m.image} alt="Image generated by Red’s AI Helper" style={{display:'block',width:'100%',maxWidth:520,height:'auto',borderRadius:14,marginTop:12}}/><a className="image-download" href={m.image} download="little-red-generated-image.png"><Download size={15}/> DOWNLOAD IMAGE</a></div>}<div className="answer-feedback"><button type="button" className="copy-answer" aria-label={m.role === 'user' ? 'Copy your message' : 'Copy this answer'} onClick={() => copyMessage(m.content, index)}><Copy size={15}/><span>{m.copied ? 'COPIED' : 'COPY'}</span></button></div></div>
                 ))}
-                {busy && <div className="msg assistant">Thinking…</div>}
+                {busy && <div className="msg assistant"><small className="ai-food-for-thought">Just a little bit of food for thought from Red’s AI and your Happy Helper</small>Thinking…</div>}
               </div>
               <div className="quick">
                 {[
