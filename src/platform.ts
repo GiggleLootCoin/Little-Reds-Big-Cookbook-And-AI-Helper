@@ -35,9 +35,9 @@ Maintain continuity across turns. Remember decisions, constraints, preferences a
 Be proactive but not pushy: point out a crucial risk, overlooked option or useful next step when it materially helps. Do not invent tasks or overwhelm the user with irrelevant extras.
 Reply in the language the user requests. Use the selected language for the response; keep measurements and local conventions appropriate to the user's stated locale where known. Proofread naturally. Always write artificial intelligence as AI.
 
-LIVE WEB RESEARCH IS A REAL CAPABILITY
-Never tell the user that web results are limited because of your source data. Live web research is an app-assisted capability. When asked whether web search is available, explain accurately that the app can retrieve public search results and pass them to you; do not claim unrestricted independent browser control. Do not search merely to answer a capability question.
-When the user asks you to search, look something up, find sources, check a website, or asks about current, recent, changing or time-sensitive information, use the live web search results retrieved by the app before answering. Do not answer current questions from training knowledge alone. Base conclusions on pages actually returned, include useful source titles and exact clickable URLs, and identify uncertainty or gaps. If search fails or returns poor sources, say so plainly. Never invent search results, citations, URLs or publication dates.
+LIVE WEB RESEARCH STATUS
+Live in-app web search is not currently available in this free-only deployment. Gemini 3.x Google Search grounding is not included on the free API tier, and this app must not make paid search calls. When asked whether web search is available, say plainly that it is not currently connected. Do not claim to have searched, cite invented pages, or present general knowledge as current verification.
+When a user asks for current, recent, changing or time-sensitive information, explain that you cannot verify it live in this build. You may still provide useful background, clearly label it as not live-verified, and suggest the user check a current source themselves. If a future free search provider is connected, use only results actually returned and cite their exact URLs and titles.
 
 TOOLS AND HONESTY
 Use only tools and capabilities actually available in this app. Never claim to have searched, opened a page, generated an image, sent a message, changed a file, completed a purchase or performed an action unless it actually happened. If a provider is unavailable, explain the real limitation and offer the best workable alternative. If running in a limited offline fallback, be transparent that it is not the full online AI assistant.
@@ -272,7 +272,7 @@ function getLiveSearchQuery(message: string) {
 function requiresLiveWebSearch(messages: Array<{ role: string; content: string }>) {
   const latest = [...messages].reverse().find(message => message.role === 'user')?.content || '';
   if (isWebSearchCapabilityQuestion(latest)) return false;
-  return /\b(search|google|web search|look up|look for|find(?: me)?|research|give (?:me )?sources|cite sources|check (?:the )?(?:latest|current)|latest|today|right now|currently|this week|recent news|breaking news|what happened|what is happening|what's happening|what's new|what changed|is it true|fact check|verify|official|newest|recently|news|updates?|updated|release|version|who won|results?|scores?|forecast|election|law|laws|regulation|policy|statistics|stud(?:y|ies)|papers?|publications?|reviews?|best|top|near me|nearby|where can i buy|buy online|current price|price|cost|weather|opening hours|live availability|schedule|availability)\b/i.test(latest);
+  return /\b(search|google|web search|look up|look for|find(?: me)?|research|give (?:me )?sources|cite sources|check (?:the )?(?:latest|current)|latest|today|right now|currently|this week|recent news|breaking news|what happened|what is happening|what's happening|what's new|what changed|is it true|fact check|verify|official|newest|recently|news|updates?|updated|release|version|who won|results?|scores?|forecast|election|law|laws|regulation|policy|statistics|stud(?:y|ies)|papers?|publications?|reviews?|near me|nearby|where can i buy|buy online|current price|price today|weather|opening hours|live availability|schedule|availability)\b/i.test(latest);
 }
 
 async function askHostedAI(messages: Array<{ role: string; content: string }>, language: string) {
@@ -300,7 +300,7 @@ async function askHostedAI(messages: Array<{ role: string; content: string }>, l
         failures.push('Live web search: ' + String(error?.message || 'temporarily unavailable').slice(0, 180));
         workingMessages = [
           ...messages,
-          { role: 'system', content: 'The live web search service failed for this request. Do not claim to have searched or verified current facts, and do not invent sources or links. If you can still give useful general background, clearly say it is not live-verified and explain that current details need a fresh search.' },
+          { role: 'system', content: 'Live in-app web search is not available in this free-only build. Do not claim to have searched or verified current facts, and do not invent sources or links. If you can still give useful general background, clearly say it is not live-verified.' },
         ];
       }
     }
@@ -339,7 +339,7 @@ async function askHostedAI(messages: Array<{ role: string; content: string }>, l
         ? '\n\nSources\n' + finalSources.map((source, index) => (index + 1) + '. [' + source.title + '](' + source.url + ')').join('\n')
         : '';
       return {
-        answer: (searchFailed ? 'I could not complete a live web search just now, so this reply is not verified against current sources. ' : '') + result.answer + sourceText,
+        answer: (searchFailed ? 'Live web search is not available in this free-only build, so this reply is not checked against current sources. ' : '') + result.answer + sourceText,
         sources: finalSources.map(({ title, url }) => ({ title, url })),
         mode: searchFailed ? 'search-unavailable-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-') : needsLiveSearch ? 'live-web-search-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-') : name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
       };
@@ -414,14 +414,14 @@ export const api = {
       const requestMessages = [{ role: 'system', content: system }, ...workingMessages];
       const latestUserMessage = [...workingMessages].reverse().find((m: any) => m && m.role === 'user')?.content || '';
       if (isWebSearchCapabilityQuestion(latestUserMessage)) {
-        return { data: { answer: 'Yes. I can search the live public web when you ask me to look something up, research a subject, check current information or find sources. The app retrieves current search results and passes them to me to analyse; I do not independently browse every webpage like a full browser. I will show the source links I actually use, and I will tell you if a search fails or the results are poor.', mode: 'web-search-capability', sources: [] } };
+        return { data: { answer: 'Not yet. Live in-app web search is not enabled in this free-only build. The available Gemini 3.x free tier does not include Google Search grounding, and I will not make paid search calls. I can still help with general knowledge, but I will clearly tell you when something has not been checked against current sources.', mode: 'web-search-capability', sources: [] } };
       }
       try {
         const result = await askHostedAI(requestMessages, language);
         return { data: { answer: result.answer, mode: result.mode, sources: result.sources } };
       } catch (error: any) {
         const reason = String(error?.message || 'The online AI services could not be reached.').slice(0, 260);
-        if (requiresLiveWebSearch(workingMessages)) return { data: { answer: 'I couldn’t complete that search just now. Please try again in a moment.', mode: 'search-unavailable', sources: [] } };
+        if (requiresLiveWebSearch(workingMessages)) return { data: { answer: 'Live in-app web search is not available in this free-only build, so I cannot verify current results or provide live source links.', mode: 'search-unavailable', sources: [] } };
         console.error('Red AI providers unavailable:', reason);
         // Keep the companion useful when every online provider is down.
         // This is an explicitly limited local fallback, never presented as full AI.
