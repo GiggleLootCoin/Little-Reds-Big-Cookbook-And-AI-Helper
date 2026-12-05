@@ -56,16 +56,16 @@ test('every cookbook recipe has unique data, a method and its own declared photo
   }
   assert.equal(new Set(imageNames).size, imageNames.length, 'every recipe must have its own photograph');
   const expectedDishPhotos = {
-    pie: 'food/recipe-pie.jpg', fish: 'food/recipe-fish-and-chips.jpg', bangers: 'food/recipe-bangers-and-mash.jpg',
+    pie: 'food/recipe-pie.jpg', fish: 'food/photo-1764397557799-258db31fe6a4.webp', bangers: 'food/recipe-bangers-and-mash.jpg',
     'irish-stew': 'food/recipe-irish-stew.jpg', carbonara: 'food/recipe-carbonara.jpg', dal: 'food/recipe-red-lentil-dal.jpg',
-    chickpea: 'food/recipe-chickpea-curry.jpg', friedrice: 'food/recipe-egg-fried-rice.jpg', jollof: 'food/recipe-jollof-rice.jpg',
+    chickpea: 'food/recipe-chickpea-curry.jpg', friedrice: 'food/photo-1687020835955-59528e8c91dd.webp', jollof: 'food/recipe-jollof-rice.jpg',
     ricepeas: 'food/recipe-rice-and-peas.jpg', shakshuka: 'food/recipe-shakshuka.jpg', shawarma: 'food/recipe-chicken-shawarma.jpg',
     apple: 'food/recipe-apple-crumble.jpg', mac: 'food/recipe-macaroni-cheese.jpg', falafel: 'food/recipe-falafel.jpg',
     ratatouille: 'food/recipe-ratatouille.jpg', pancakes: 'food/recipe-pancakes.jpg', greekpotatoes: 'food/recipe-greek-lemon-potatoes.jpg',
-    tagine: 'food/recipe-chickpea-tagine.jpg', 'beef-stew': 'food/recipe-beef-stew.jpg', 'chicken-soup': 'food/recipe-chicken-soup.jpg',
+    tagine: 'food/recipe-chickpea-tagine.jpg', 'beef-stew': 'food/photo-1519699788450-ad34386a3bfc.webp', 'chicken-soup': 'food/recipe-chicken-soup.jpg',
     'banana-bread': 'food/recipe-banana-bread.jpg', 'roast-vegetables': 'food/recipe-roasted-vegetables.jpg',
     'roast-chicken': 'food/recipe-roast-chicken.jpg', 'tomato-soup': 'food/recipe-tomato-soup.jpg',
-    lasagne: 'food/recipe-lasagne.jpg', 'prawn-pasta': 'food/recipe-prawn-pasta.jpg'
+    lasagne: 'food/recipe-lasagne.jpg', 'prawn-pasta': 'food/photo-1572015124294-488267231e35.webp'
   };
   for (const recipe of recipes) {
     if (expectedDishPhotos[recipe[1]]) {
