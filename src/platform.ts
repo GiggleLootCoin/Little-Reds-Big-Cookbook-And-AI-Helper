@@ -441,7 +441,7 @@ export const api = {
         return { data: { answer: result.answer, mode: result.mode, sources: result.sources } };
       } catch (error: any) {
         const reason = String(error?.message || 'The online AI services could not be reached.').slice(0, 260);
-        if (requiresLiveWebSearch(workingMessages)) return { data: { answer: 'Live in-app web search is not available in this free-only build, so I cannot verify current results or provide live source links.', mode: 'search-unavailable', sources: [] } };
+        if (requiresLiveWebSearch(workingMessages)) return { data: { answer: 'Live web search could not be completed just now, so I cannot verify current results or provide live source links.', mode: 'search-unavailable', sources: [] } };
         console.error('Red AI providers unavailable:', reason);
         // Keep the companion useful when every online provider is down.
         // This is an explicitly limited local fallback, never presented as full AI.
@@ -526,7 +526,7 @@ export const api = {
           const generated = await fetch('https://vexa-ai.pages.dev/image', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ prompt, model: 'flux' }),
+            body: JSON.stringify({ prompt, model: 'hd', preference: 'speed' }),
             signal: controller.signal,
           });
           const result = await generated.json().catch(() => ({}));
@@ -547,7 +547,7 @@ export const api = {
           const generated = await fetch('https://vexa-ai.pages.dev/image', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ prompt, model: 'hd', preference: 'quality' }),
+            body: JSON.stringify({ prompt, model: 'flux' }),
             signal: controller.signal,
           });
           const result = await generated.json().catch(() => ({}));
