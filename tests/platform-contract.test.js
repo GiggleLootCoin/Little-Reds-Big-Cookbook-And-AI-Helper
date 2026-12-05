@@ -70,7 +70,7 @@ test('project documentation accurately describes free live search and image gene
   const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8');
   assert.ok(readme.includes('Live web search uses keyless DuckDuckGo, Wiby and Search My Site providers'));
   assert.ok(readme.includes('AI image creation uses AI Horde\'s anonymous volunteer network.'));
-  assert.ok(readme.includes('paid generation is disabled'));
+  assert.ok(readme.includes('No paid image service is configured.'));
   assert.ok(!readme.includes('Live search sends the search query to public search services.'));
 });
 
