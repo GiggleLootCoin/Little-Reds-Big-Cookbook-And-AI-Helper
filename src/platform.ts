@@ -417,7 +417,7 @@ async function generateSupabaseImage(prompt: string, signal: AbortSignal, onProg
       await cancel(jobId);
       throw new Error('Image generation was cancelled.');
     }
-    await new Promise(resolve => setTimeout(resolve, 8000));
+    await new Promise(resolve => setTimeout(resolve, 10000));
     if (signal.aborted) {
       await cancel(jobId);
       throw new Error('Image generation was cancelled.');
