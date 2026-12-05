@@ -101,7 +101,7 @@ function rateLimitExceeded(req: Request) {
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method === "GET") {
-    return reply({ ok: true, service: "Little Red's Big Cookbook AI", aiConfigured: Boolean(Deno.env.get("GEMINI_API_KEY")), liveSearchAvailable: false, model: "gemini-3.5-flash-lite" });
+    return reply({ ok: true, service: "Little Red's Big Cookbook AI", aiConfigured: Boolean(Deno.env.get("GEMINI_API_KEY")), liveSearchAvailable: Boolean(Deno.env.get("GEMINI_API_KEY")), searchModel: "gemini-2.5-flash", imageGenerationAvailable: true, imageProvider: "Vexa community HD/Flux", model: "gemini-3.5-flash-lite" });
   }
   if (req.method !== "POST") return reply({ error: "Use POST for this endpoint." }, 405);
   if (rateLimitExceeded(req)) return reply({ error: "Too many requests from this connection. Please wait a minute and try again." }, 429);
