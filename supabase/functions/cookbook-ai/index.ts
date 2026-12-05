@@ -136,7 +136,7 @@ Deno.serve(async (req: Request) => {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            contents: [{ parts: [{ text: "Speak naturally and clearly in " + language + ". Use a warm, conversational delivery and the requested voice character. Read only the words that follow, without adding an introduction or commentary:\\n\\n" + text }] }],
+            contents: [{ parts: [{ text: "Speak naturally and clearly in " + language + ". Use a warm, conversational delivery and the requested voice character. Read only the words that follow, without adding an introduction or commentary:\n\n" + text }] }],
             generationConfig: {
               responseModalities: ["AUDIO"],
               speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voice } } },
@@ -154,7 +154,7 @@ Deno.serve(async (req: Request) => {
       const pcmBinary = atob(String(audioPart.inlineData.data));
       const pcm = new Uint8Array(pcmBinary.length);
       for (let i = 0; i < pcm.length; i += 1) pcm[i] = pcmBinary.charCodeAt(i);
-      const rateMatch = String(audioPart.inlineData.mimeType || "").match(/rate=(\\d+)/i);
+      const rateMatch = String(audioPart.inlineData.mimeType || "").match(/rate=(\d+)/i);
       const sampleRate = rateMatch ? Number(rateMatch[1]) : 24000;
       const wav = new Uint8Array(44 + pcm.length);
       const view = new DataView(wav.buffer);
