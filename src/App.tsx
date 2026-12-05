@@ -2146,6 +2146,7 @@ function App() {
               onClick={() => {
                 setPage(n[0]);
                 setActive(null);
+                window.scrollTo(0, 0);
               }}
             >
               {n[1]}
