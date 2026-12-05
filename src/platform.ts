@@ -199,6 +199,34 @@ async function askVexaImage(image: string, mimeType: string, question: string, s
   return answer.trim();
 }
 
+async function askKiloImage(image: string, mimeType: string, question: string, signal: AbortSignal) {
+  const response = await fetch('https://api.kilo.ai/api/gateway/chat/completions', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({
+      model: 'nvidia/nemotron-3.5-super-vl:free',
+      messages: [{ role: 'user', content: [
+        { type: 'text', text: question },
+        { type: 'image_url', image_url: { url: 'data:' + mimeType + ';base64,' + image } },
+      ] }],
+      temperature: 0,
+      max_tokens: 1400,
+      stream: false,
+    }),
+    signal,
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data?.error?.message || 'Kilo vision returned HTTP ' + response.status + '.');
+  const raw = data?.choices?.[0]?.message?.content;
+  const answer = typeof raw === 'string'
+    ? raw
+    : Array.isArray(raw)
+      ? raw.map((part: any) => typeof part?.text === 'string' ? part.text : '').join('')
+      : String(data?.answer || data?.output_text || '');
+  if (!answer.trim()) throw new Error('Kilo vision returned no image-aware reply.');
+  return answer.trim();
+}
+
 async function askSupabaseImage(image: string, mimeType: string, question: string, signal: AbortSignal) {
   const response = await fetch(SUPABASE_URL + '/functions/v1/cookbook-ai', {
     method: 'POST',
@@ -427,16 +455,43 @@ export const api = {
       const controller = new AbortController();
       const timer = window.setTimeout(() => controller.abort(), 90000);
       try {
+        const failures: string[] = [];
         if (!geminiCoolingDown()) {
           try {
-            const result = await askSupabaseImage(imageBase64, mimeType, question, controller.signal);
+            const result = await withProviderTimeout(
+              signal => askSupabaseImage(imageBase64, mimeType, question, signal),
+              controller.signal,
+              24000,
+            );
             return { data: { answer: result.answer, mode: result.mode || result.provider || 'supabase-photo-analysis', sources: result.sources || [] } };
-          } catch (primaryError: any) {
-            if (controller.signal.aborted) throw primaryError;
+          } catch (error: any) {
+            if (controller.signal.aborted) throw error;
+            failures.push(error?.message || 'Gemini photo analysis was unavailable.');
           }
         }
-        const answer = await askVexaImage(imageBase64, mimeType, question, controller.signal);
-        return { data: { answer, mode: 'vexa-photo-analysis', sources: [] } };
+        try {
+          const answer = await withProviderTimeout(
+            signal => askKiloImage(imageBase64, mimeType, question, signal),
+            controller.signal,
+            20000,
+          );
+          return { data: { answer, mode: 'kilo-free-vision', sources: [] } };
+        } catch (error: any) {
+          if (controller.signal.aborted) throw error;
+          failures.push(error?.message || 'Kilo photo analysis was unavailable.');
+        }
+        try {
+          const answer = await withProviderTimeout(
+            signal => askVexaImage(imageBase64, mimeType, question, signal),
+            controller.signal,
+            20000,
+          );
+          return { data: { answer, mode: 'vexa-photo-analysis', sources: [] } };
+        } catch (error: any) {
+          if (controller.signal.aborted) throw error;
+          failures.push(error?.message || 'Vexa photo analysis was unavailable.');
+          throw new Error('Photo analysis is temporarily unavailable. ' + failures.join(' | '));
+        }
       } finally {
         window.clearTimeout(timer);
       }
