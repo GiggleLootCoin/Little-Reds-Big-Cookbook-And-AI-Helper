@@ -107,6 +107,8 @@ test('creator voice stays singular and AI replies are clearly attributed', async
   assert.ok(!appSource.includes('50+ Bakes'));
   assert.ok(appSource.includes('I\'m not here for a memoir. I\'m here because I need to know'));
   assert.ok(!appSource.includes('We are not here for a memoir'));
+  assert.ok(appSource.includes('possible effects that may not be immediately obvious'));
+  assert.ok(!appSource.includes('possible effects we may not immediately see'));
   assert.ok(appSource.includes('I\'ve <em>been there too.</em>'));
   assert.ok(!appSource.includes('We\'ve all <em>been there.</em>'));
   assert.ok(appSource.includes('paid generation is switched off so nothing can spend money'));
