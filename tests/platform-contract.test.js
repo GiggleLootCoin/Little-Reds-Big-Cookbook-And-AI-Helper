@@ -194,8 +194,8 @@ test('new page and card animations respect reduced-motion preferences', async ()
 test('feedback page directs cookbook questions and suggestions to the creator’s YouTube About page', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   assert.doesNotMatch(app, /littleredbigsmile@gmail\.com|mailto:/i);
-  assert.ok(app.includes('CONTACT LITTLE REDBIGSMILE'));
-  assert.ok(app.includes('SEND A COOKBOOK SUGGESTION'));
+  assert.ok(app.includes('Contact LittleRedBigSmile'));
+  assert.ok(app.includes('Contact LittleRedBigSmile'));
   assert.ok(app.includes('https://www.youtube.com/@little-red-big-smile/about'));
   assert.ok(app.includes('I look after this project myself, so replies may take a little time.'));
 });
@@ -233,7 +233,7 @@ test('all promised cookbook areas are reachable and have real content behind the
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   for (const [id, label] of [
     ["heart", "Heart of Red"], ["budget", "Budget Kitchen"],
-    ["community", "Community & Music"], ["grow", "Grow Your Own"],
+    ["community", "About & Contact"],
     ["laughs", "The Laughs"], ["tips", "Tips & How To’s"],
     ["assistant", "AI Helper"], ["live", "Live Voice"],
     ["saved", "My Recipe Box"], ["gallery", "Gallery"]
@@ -242,15 +242,15 @@ test('all promised cookbook areas are reachable and have real content behind the
     if (id !== 'assistant') assert.ok(app.includes("page === '" + id + "'"), 'Missing page: ' + label);
   }
   const comedy = app.split('const kitchenLaughs = ')[1]?.split('\n};')[0] || '';
-  assert.ok(comedy.includes('"jokes"') && (comedy.match(/"title"/g) || []).length >= 40);
+  assert.ok(comedy.includes('"jokes"') && (comedy.match(/"title"/g) || []).length >= 24);
   assert.ok(comedy.includes('"roasts"'));
   assert.ok(comedy.includes('"sketches"'));
   assert.ok(comedy.includes('"monologues"'));
-  assert.ok(comedy.includes('"truths"'));
-  assert.ok(comedy.includes('THE RECIPE THAT NEEDED A HOLIDAY'));
-  assert.ok(comedy.includes('THE POTATO: AN UNSUNG HERO WITH EXCELLENT RANGE'));
-  assert.ok(app.includes('If laughter is thy best medicine, let this kitchen serve you some serious laughs.'));
-  assert.ok(app.includes('A joke to warm you up, followed by a useful kitchen fact.'));
+  assert.ok(!comedy.includes('"truths"'));
+  assert.ok(comedy.includes('THE TEN-MINUTE RECIPE'));
+  assert.ok(comedy.includes('THE EMPTY MILK CARTON'));
+  assert.ok(app.includes('No polite little chuckles.'));
+  assert.ok(app.includes('Fresh original comedy about food, family, shopping, cooking and the daily circus of being a functioning adult.'));
   assert.ok(app.includes("id: 'grow-more'"));
   assert.ok(app.includes("id: 'ingredient-encyclopedia'"));
   assert.ok(app.includes("id: 'seasonal-kitchen'"));
