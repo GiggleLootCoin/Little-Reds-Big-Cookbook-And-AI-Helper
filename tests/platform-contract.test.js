@@ -77,7 +77,7 @@ test('project documentation accurately describes free live search and image gene
 
 test('companion explains live research honestly and uses free keyless providers', () => {
   assert.ok(platform.includes('LIVE WEB RESEARCH STATUS'));
-  assert.ok(platform.includes('Live web search uses three keyless providers — DuckDuckGo, Wiby and Search My Site — with a shared cap of 50 searches per day'));
+  assert.ok(platform.includes('Live web search tries three keyless providers — DuckDuckGo, Wiby and Search My Site — automatically.'));
   assert.ok(platform.includes('function askSupabaseSearch'));
 });
 
@@ -97,7 +97,7 @@ test('assistant shows a clear, friendly message when a request cannot connect', 
 test('web-search capability questions are answered directly without searching generic terms', () => {
   assert.ok(platform.includes('function isWebSearchCapabilityQuestion'));
   assert.ok(platform.includes("mode: 'web-search-capability'"));
-  assert.ok(platform.includes('Yes. I can search the live web through DuckDuckGo, Wiby and Search My Site, with a shared 50-search daily cap'));
+  assert.ok(platform.includes('Yes. I can search the live web through DuckDuckGo, Wiby and Search My Site, automatically trying the available providers.'));
   assert.ok(platform.includes('if (isWebSearchCapabilityQuestion(latest)) return false'));
   assert.ok(platform.includes('function getLiveSearchQuery'));
   assert.ok(platform.includes('const query = getLiveSearchQuery(latestUserMessage)'));
@@ -353,17 +353,18 @@ test('image creation uses anonymous AI Horde volunteers without a paid key', asy
 });
 
 
-test('live web search uses a database-backed daily cap and fails closed when quota is unavailable', async () => {
+test('live web search attempts keyless providers without an app-imposed daily cap', async () => {
   const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
-  const migration = await readFile(new URL('../supabase/migrations/20261205131100_free_google_search_daily_cap.sql', import.meta.url), 'utf8');
-  assert.ok(edge.includes('async function consumeFreeSearchRequest()'));
-  assert.ok(edge.includes('SUPABASE_SERVICE_ROLE_KEY'));
-  assert.ok(edge.includes('/rest/v1/rpc/consume_free_search_request'));
-  assert.ok(edge.includes('no paid search request was sent'));
-  assert.ok(edge.includes('The shared free live-search allowance has been reached for today'));
-  assert.ok(migration.includes('requests < 50'));
-  assert.ok(migration.includes('GRANT EXECUTE ON FUNCTION public.consume_free_search_request() TO service_role'));
+  assert.ok(edge.includes('async function searchKeylessWeb(query: string)'));
+  assert.ok(edge.includes('duckduckgo'));
+  assert.ok(edge.includes('wiby'));
+  assert.ok(edge.includes('searchmysite'));
+  assert.ok(edge.includes('Promise.allSettled(providers.map'));
+  assert.ok(!edge.includes('consumeFreeSearchRequest'));
+  assert.ok(!edge.includes('searchDailyCap'));
+  assert.ok(!edge.includes('The shared free live-search allowance has been reached'));
 });
+
 test('new account passwords use privacy-preserving breached-password screening', async () => {
   const auth = await readFile(new URL('../src/AuthScreen.tsx', import.meta.url), 'utf8');
   const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
