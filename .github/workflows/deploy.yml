@@ -110,7 +110,7 @@ jobs:
             process.exit(1);
           }
           console.log('Gemini API key configured in the active Edge Function:', Boolean(data.aiConfigured));
-          if (!data.aiConfigured || data.liveSearchAvailable !== true || data.searchProvider !== 'DuckDuckGo/Wiby/Search My Site' || Object.hasOwn(data, 'searchDailyCap') || data.imageGenerationAvailable !== true || data.imageProvider !== 'Veida AI anonymous free image generation (daily quota applies)' || data.imageFallbackAvailable !== false || data.externalImageAlternative !== 'https://freewebimage.com/') {
+          if (!data.aiConfigured || data.liveSearchAvailable !== true || data.searchProvider !== 'DuckDuckGo/Wiby/Search My Site' || Object.hasOwn(data, 'searchDailyCap') || data.imageGenerationAvailable !== true || data.imageProvider !== 'Vexa free no-key image generation (per-IP limits)' || data.imageFallbackAvailable !== false || data.externalImageAlternative !== 'https://freewebimage.com/') {
             console.error('The Gemini AI or keyless live-search capability is not configured in this Supabase project.');
             process.exit(1);
           }
@@ -183,64 +183,35 @@ jobs:
           console.error('No free AI reply provider passed:', failures);
           process.exit(1);
           NODE
-      - name: Smoke-test asynchronous anonymous Veida image generation
+      - name: Smoke-test free Vexa image generation
         if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[live-smoke]')
         run: |
           node --input-type=module <<'NODE'
           const endpoint = 'https://rdwatjuozsvykkzpoqdw.supabase.co/functions/v1/cookbook-ai';
-          const headers = {
-            'Content-Type': 'application/json',
-            'apikey': 'sb_publishable_QSgJJ_LAF_gvJT-caLPXA_tqnMBt-H',
-            'Origin': 'https://gigglelootcoin.github.io'
-          };
-          const submit = await fetch(endpoint, {
-            method: 'POST', headers,
+          const response = await fetch(endpoint, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'apikey': 'sb_publishable_QSgJJB_LAF_gvJT-caLPXA_tqnMBt-H',
+              'Origin': 'https://gigglelootcoin.github.io'
+            },
             body: JSON.stringify({
               route: '/api/generate-image',
               payload: { prompt: 'A single red apple on a plain cream plate, realistic studio food photograph' }
             }),
-            signal: AbortSignal.timeout(30000)
+            signal: AbortSignal.timeout(125000)
           });
-          const job = await submit.json().catch(() => ({}));
-          if (!submit.ok || typeof job.jobId !== 'string' || job.mode !== 'veida-anonymous-free') {
-            console.error('Anonymous Veida did not accept the image job:', submit.status, job);
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok || data.done !== true || typeof data.image !== 'string' || data.image.length < 1000 || !String(data.mimeType || '').startsWith('image/') || data.mode !== 'vexa-free-image') {
+            console.error('Vexa free image generation did not return a usable image:', response.status, data);
             process.exit(1);
           }
-          console.log('Submitted free anonymous image job using model:', job.model, 'initial wait:', job.eta);
-          const deadline = Date.now() + 15 * 60 * 1000;
-          let image = null;
-          let errors = 0;
-          while (Date.now() < deadline) {
-            await new Promise(resolve => setTimeout(resolve, 10000));
-            const response = await fetch(endpoint, {
-              method: 'POST', headers,
-              body: JSON.stringify({ route: '/api/generate-image-status', payload: { jobId: job.jobId } }),
-              signal: AbortSignal.timeout(20000)
-            });
-            const data = await response.json().catch(() => ({}));
-            if (!response.ok) {
-              if (!data.done && response.status >= 500 && errors < 5) { errors += 1; continue; }
-              console.error('Veida image status failed:', response.status, data);
-              process.exit(1);
-            }
-            errors = 0;
-            if (data.error) { console.error('Veida image generation failed:', data.error); process.exit(1); }
-            if (data.done === true && typeof data.image === 'string' && data.image.length > 1000 && String(data.mimeType || '').startsWith('image/')) {
-              image = data;
-              break;
-            }
-            console.log('Veida image status:', { waiting: data.waiting, processing: data.processing, eta: data.eta });
-          }
-          if (!image) {
-            await fetch(endpoint, {
-              method: 'POST', headers,
-              body: JSON.stringify({ route: '/api/generate-image-cancel', payload: { jobId: job.jobId } }),
-              signal: AbortSignal.timeout(8000)
-            }).catch(() => {});
-            console.error('Veida anonymous image job did not finish within 15 minutes.');
+          const bytes = Buffer.from(data.image, 'base64');
+          if (bytes.length < 1000) {
+            console.error('Vexa returned an image payload that is too small to be valid.');
             process.exit(1);
           }
-          console.log('Veida anonymous image generation returned a real image:', image.mimeType, image.image.length, 'base64 characters; model:', image.model);
+          console.log('Vexa free image generation returned a real image:', data.mimeType, bytes.length, 'bytes; model:', data.model, 'source:', data.source);
           NODE
       - name: Check free multimodal photo-analysis provider
         if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[live-smoke]')
