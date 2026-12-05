@@ -107,7 +107,7 @@ test('natural web-access capability questions do not trigger a bogus search quer
   assert.ok(platform.includes('function isWebSearchCapabilityQuestion'));
   assert.ok(platform.includes('if (isWebSearchCapabilityQuestion(latest)) return false'));
   assert.ok(platform.includes("mode: 'web-search-capability'"));
-  assert.ok(platform.includes('Yes. I can search the live web using Gemini 2.5 Flash with Google Search grounding'));
+  assert.ok(platform.includes('Yes. I can search the live web through DuckDuckGo, Wiby and Search My Site'));
 });
 
 test('capability questions do not swallow actual live research requests', () => {
