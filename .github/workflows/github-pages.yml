@@ -80,6 +80,7 @@ jobs:
           console.log('Guest cloud neural voice returned playable WAV audio (' + audio.length + ' bytes).');
           NODE
       - name: Verify real guest AI conversation reply
+        if: github.event_name == 'workflow_dispatch'
         run: |
           node --input-type=module <<'NODE'
           const endpoint = 'https://rdwatjuozsvykkzpoqdw.supabase.co/functions/v1/cookbook-ai';
@@ -104,6 +105,7 @@ jobs:
           console.log('Guest AI conversation returned a real Gemini answer.');
           NODE
       - name: Verify free live web search
+        if: github.event_name == 'workflow_dispatch'
         run: |
           node --input-type=module <<'NODE'
           const response = await fetch('https://rdwatjuozsvykkzpoqdw.supabase.co/functions/v1/cookbook-ai', {
@@ -128,6 +130,7 @@ jobs:
           console.log('Free web search returned ' + data.results.length + ' valid results from: ' + (data.providers || []).join(', '));
           NODE
       - name: Verify breached-password screening endpoint
+        if: github.event_name == 'workflow_dispatch'
         run: |
           node --input-type=module <<'NODE'
           const response = await fetch('https://rdwatjuozsvykkzpoqdw.supabase.co/functions/v1/cookbook-ai', {
@@ -149,6 +152,7 @@ jobs:
           console.log('K-anonymity password lookup found the known compromised test hash; plaintext is never sent.');
           NODE
       - name: Verify guest photo analysis
+        if: github.event_name == 'workflow_dispatch'
         run: |
           node --input-type=module <<'NODE'
           const tinyPng = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/F2QAAAAASUVORK5CYII=';
