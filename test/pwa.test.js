@@ -6,9 +6,9 @@ test('PWA cache updates do not clear caches belonging to other apps on the same 
   const worker = await readFile(new URL('../public/service-worker.js', import.meta.url), 'utf8');
   const sourceWorker = await readFile(new URL('../service-worker.js', import.meta.url), 'utf8');
   assert.equal(worker, sourceWorker, 'root and deployed service workers must stay identical');
-  assert.match(worker, /const CACHE = 'little-red-cookbook-v\\d+'/);
-  assert.match(worker, /key\\.startsWith\\(CACHE_PREFIX\\) && key !== CACHE/);
-  assert.doesNotMatch(worker, /filter\\(key => key !== CACHE\\)/);
+  assert.ok(worker.includes("const CACHE = 'little-red-cookbook-v127'"));
+  assert.ok(worker.includes('key.startsWith(CACHE_PREFIX) && key !== CACHE'));
+  assert.ok(!worker.includes('filter(key => key !== CACHE'));
 });
 
 test('installable manifest uses the original cookbook cover for its app icon', async () => {
