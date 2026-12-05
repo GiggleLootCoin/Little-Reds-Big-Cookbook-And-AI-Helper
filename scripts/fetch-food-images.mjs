@@ -24,7 +24,11 @@ const photoIds = [
   "photo-1696177004990-d565c634f935",
   "photo-1630564510761-a560db92a09b",
   "photo-1673021889619-0677506b56ac",
-  "photo-1702896287488-0a83b9baaab9"
+  "photo-1702896287488-0a83b9baaab9",
+  "photo-1572015124294-488267231e35",
+  "photo-1519699788450-ad34386a3bfc",
+  "photo-1687020835955-59528e8c91dd",
+  "photo-1764397557799-258db31fe6a4"
 ];
 
 // Exact recipe-to-photograph matches from Wikimedia Commons.
@@ -38,14 +42,12 @@ const curatedFoodPhotos = [
   { recipe: 'Brazilian Chocolate Brigadeiros', file: 'sweet-brigadeiros.jpg', title: 'BrigadeiroBrazil.jpg' },
   { recipe: 'Indian Coconut Ladoo', file: 'sweet-coconut-ladoo.jpg', title: 'Coconut Ladoo Indian Sweets.jpg' },
 
-  { recipe: 'Proper Cottage Pie', file: 'recipe-pie.jpg', title: 'Cottage pie (beef) and shepherds pie (lamb).jpg' },
-  { recipe: 'Fish and Chips', file: 'recipe-fish-and-chips.jpg', title: 'A dish of fish and chips containing fried cod, pea puree, tartar sauce and chips.jpg' },
+  { recipe: 'Proper Cottage Pie', file: 'recipe-pie.jpg', title: 'Cottage pie pot.jpg' },
   { recipe: 'Bangers and Mash', file: 'recipe-bangers-and-mash.jpg', title: 'Sausage, mashed potato, and gravy - London, UK.jpg' },
   { recipe: 'Traditional Irish Lamb Stew', file: 'recipe-irish-stew.jpg', title: '-2022-01-06 Bowl of Irish Stew, Trimingham, Norfolk.JPG' },
   { recipe: 'Spaghetti Carbonara', file: 'recipe-carbonara.jpg', title: 'Spaghetti carbonara at restaurant La Famiglia close up.jpg' },
   { recipe: 'Indian Red Lentil Dal', file: 'recipe-red-lentil-dal.jpg', title: 'Golden Glow Dhal - Leon 2023-10-14.jpg' },
   { recipe: 'Chickpea Coconut Curry', file: 'recipe-chickpea-curry.jpg', title: 'Kadle Kene Gassi (Chickpeas and Elephant Foot Yam Coconut Curry).jpg' },
-  { recipe: 'Egg Fried Rice', file: 'recipe-egg-fried-rice.jpg', title: 'Egg Fried rice.jpg' },
   { recipe: 'West African-Inspired Jollof Rice', file: 'recipe-jollof-rice.jpg', title: 'Plate of jellof rice.jpg' },
   { recipe: 'Jamaican Coconut Rice and Peas', file: 'recipe-rice-and-peas.jpg', title: 'Rice and Peas.jpg' },
   { recipe: 'Shakshuka', file: 'recipe-shakshuka.jpg', title: 'Shakshuka eggs for breakfast.jpg' },
@@ -57,7 +59,6 @@ const curatedFoodPhotos = [
   { recipe: 'Fluffy American Pancakes', file: 'recipe-pancakes.jpg', title: 'Pancake Breakfast (Unsplash).jpg' },
   { recipe: 'Greek Lemon Potatoes', file: 'recipe-greek-lemon-potatoes.jpg', title: 'Lemony roasted potatoes (29307744858).jpg' },
   { recipe: 'Moroccan Chickpea Tagine', file: 'recipe-chickpea-tagine.jpg', title: 'Chermoula tagine.jpg' },
-  { recipe: 'Slow-Simmered Beef and Vegetable Stew', file: 'recipe-beef-stew.jpg', title: 'Beef stew at the office.jpg' },
   { recipe: 'Homemade Chicken and Vegetable Soup', file: 'recipe-chicken-soup.jpg', title: 'Chicken vegetable soup.jpg' },
   { recipe: 'Golden Homemade Banana Bread', file: 'recipe-banana-bread.jpg', title: 'Banana bread cut into slices.jpg' },
   { recipe: 'Caramelised Garlic and Herb Roast Vegetables', file: 'recipe-roasted-vegetables.jpg', title: 'Liat Portal for Foodie Disorder - Roasted Antipasti Vegetables.jpg' },
@@ -65,7 +66,6 @@ const curatedFoodPhotos = [
   { recipe: 'Sunday Roast Chicken', file: 'recipe-roast-chicken.jpg', title: 'Roasted Whole Chicken.jpg' },
   { recipe: 'Tomato Soup and Grilled Cheese', file: 'recipe-tomato-soup.jpg', title: 'Tomato soup and grilled cheese.JPG' },
   { recipe: 'Homestyle Beef Lasagne', file: 'recipe-lasagne.jpg', title: 'Baked pasta with meat sauce and cheese.jpg' },
-  { recipe: 'Garlic Prawn Pasta', file: 'recipe-prawn-pasta.jpg', title: 'Shrimp Garlic Pasta.jpg' }
 ];
 
 const outputDirectory = join(process.cwd(), 'public', 'images', 'food');
@@ -75,7 +75,11 @@ await Promise.all([
   'sweet-churros.jpg',
   'photo-1556910636-c508da52e01c.webp',
   'photo-1768875845344-5663fa9acf15.webp',
-  'photo-1765005249334-8194ce969b64.webp'
+  'photo-1765005249334-8194ce969b64.webp',
+  'recipe-fish-and-chips.jpg',
+  'recipe-egg-fried-rice.jpg',
+  'recipe-beef-stew.jpg',
+  'recipe-prawn-pasta.jpg'
 ].map(file => rm(join(outputDirectory, file), { force: true })));
 await Promise.all([
   'lasagne.webp',
@@ -221,6 +225,12 @@ async function downloadCuratedFoodPhotos() {
     '<li>Prawn pasta: Eduardo Gonzalez — <a href="https://unsplash.com/photos/a-bowl-of-pasta-with-shrimp-and-tomato-sauce-rqnK9xwDg5c" rel="noreferrer">Unsplash</a></li>' +
     '<li>Roasted chicken: Amanda Lim — <a href="https://unsplash.com/photos/roasted-chicken-on-black-metal-grill-e_A-SFvqV08" rel="noreferrer">Unsplash</a></li>' +
     '<li>Tomato soup: Kaptured by Kasia — <a href="https://unsplash.com/photos/a-bowl-of-tomato-soup-with-croutons-and-spinach-8q13bAl89uQ" rel="noreferrer">Unsplash</a></li>' +
+    '</ul>' +
+    '<h2>Recipe photograph replacements</h2><ul>' +
+    '<li>Garlic prawn pasta: UY VO — <a href="https://unsplash.com/photos/pasta-with-shrimps-lH2kooyMxb8" rel="noreferrer">Unsplash</a></li>' +
+    '<li>Beef and vegetable stew: Eric Zhu — <a href="https://unsplash.com/photos/beef-stew-served-on-dish-a-gPTenlS0U" rel="noreferrer">Unsplash</a></li>' +
+    '<li>Egg fried rice: Uday Agastya — <a href="https://unsplash.com/photos/a-close-up-of-a-plate-of-food-on-a-table-XiPhmoXDCQ8" rel="noreferrer">Unsplash</a></li>' +
+    '<li>Fish and chips: Tomi Saputra — <a href="https://unsplash.com/photos/fish-and-chips-with-lemon-and-sauce-on-a-plate-faHiAEp7YvA" rel="noreferrer">Unsplash</a></li>' +
     '</ul>' +
     '<h2>Section photograph credits</h2><ul>' +
     '<li>Ingredient discovery greens: Unsplash — <a href="https://images.unsplash.com/photo-1540420773420-3366772f4999" rel="noreferrer">source photograph</a></li>' +
