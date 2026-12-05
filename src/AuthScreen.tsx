@@ -35,8 +35,10 @@ export default function AuthScreen({ user, onContinue }: Props) {
     setUsername(String(user.user_metadata?.username || ''));
     setAvatarUrl('');
     setAvatarPath('');
-    supabase.from('profiles').select('username, avatar_url').eq('id', user.id).maybeSingle()
-      .then(async ({ data, error: loadError }) => {
+    void (async () => {
+      try {
+        const { data, error: loadError } = await supabase.from('profiles')
+          .select('username, avatar_url').eq('id', user.id).maybeSingle();
         if (!active) return;
         if (loadError) {
           setError('I could not load your member profile. Please try again.');
@@ -51,8 +53,12 @@ export default function AuthScreen({ user, onContinue }: Props) {
             if (active) setAvatarUrl(signed?.signedUrl || '');
           }
         }
-      })
-      .finally(() => { if (active) setProfileLoading(false); });
+      } catch {
+        if (active) setError('I could not load your member profile. Please try again.');
+      } finally {
+        if (active) setProfileLoading(false);
+      }
+    })();
     return () => { active = false; };
   }, [user?.id]);
 
