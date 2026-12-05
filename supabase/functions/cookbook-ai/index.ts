@@ -25,17 +25,23 @@ function extractText(data: any): string {
 }
 
 function extractSources(data: any) {
-  const chunks = data?.candidates?.[0]?.groundingMetadata?.groundingChunks || [];
+  const metadata = data?.candidates?.[0]?.groundingMetadata || {};
+  const chunks = metadata.groundingChunks || [];
+  const supports = metadata.groundingSupports || [];
   const seen = new Set<string>();
-  return chunks.flatMap((chunk: any) => {
+  return chunks.flatMap((chunk: any, index: number) => {
     const web = chunk?.web;
     if (!web?.uri || !web?.title || seen.has(web.uri)) return [];
     seen.add(web.uri);
-    return [{ title: String(web.title).slice(0, 240), url: String(web.uri) }];
+    const snippets = supports
+      .filter((support: any) => Array.isArray(support?.groundingChunkIndices) && support.groundingChunkIndices.includes(index))
+      .map((support: any) => String(support?.segment?.text || "").trim())
+      .filter(Boolean);
+    return [{ title: String(web.title).slice(0, 240), url: String(web.uri), snippet: snippets.join(" ").slice(0, 500) }];
   }).slice(0, 8);
 }
 
-async function gemini(contents: any[], opts: { webSearch?: boolean; system?: string } = {}) {
+async function gemini(contents: any[], opts: { webSearch?: boolean; system?: string; model?: string } = {}) {
   const key = Deno.env.get("GEMINI_API_KEY");
   if (!key) throw new Error("The Gemini API key is not configured for this project’s Edge Function.");
   const body: any = {
@@ -45,7 +51,7 @@ async function gemini(contents: any[], opts: { webSearch?: boolean; system?: str
   if (opts.system) body.systemInstruction = { parts: [{ text: opts.system }] };
   if (opts.webSearch) body.tools = [{ google_search: {} }];
   const response = await fetch(
-    "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=" + encodeURIComponent(key),
+    "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(opts.model || "gemini-3.5-flash-lite") + ":generateContent?key=" + encodeURIComponent(key),
     {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -188,11 +194,15 @@ Deno.serve(async (req: Request) => {
     }
 
     if (route === "/api/search") {
-      // Gemini 3.x Google Search grounding is unavailable on the free API tier.
-      // Do not make a paid search request or pretend live results were retrieved.
-      return reply({
-        error: "Live web search is not enabled in this free-only build. Google Search grounding for Gemini 3.x requires a billing-enabled tier, so no paid search request was made."
-      }, 503);
+      const query = cleanText(payload.query, 1200).trim();
+      if (!query) return reply({ error: "Enter a search question first." }, 400);
+      const result = await gemini([{ role: "user", parts: [{ text: query }] }], {
+        webSearch: true,
+        model: "gemini-2.5-flash",
+        system: "Research the user's question using Google Search. Return a concise, factual research summary. Prioritise primary and authoritative sources, include dates where relevant, and clearly distinguish confirmed information from uncertainty. Never invent citations.",
+      });
+      if (!result.sources.length) return reply({ error: "Google Search returned no citable web sources. Please try a more specific query." }, 502);
+      return reply({ results: result.sources, answer: result.answer, mode: "gemini-2.5-flash-google-search" });
     }
 
     if (route === "/api/ask-image") {
