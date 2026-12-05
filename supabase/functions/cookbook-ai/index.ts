@@ -219,19 +219,21 @@ function rateLimitExceeded(req: Request) {
   return bucket.count > 20;
 }
 
-async function generateHordeImage(prompt: string): Promise<Response> {
-  const api = "https://aihorde.net/api";
-  const headers = {
-    apikey: "0000000000",
-    "Client-Agent": "LittleRedsBigCookbook:1.0:https://github.com/GiggleLootCoin/Little-Reds-Big-Cookbook-And-AI-Helper/issues",
-    "Content-Type": "application/json",
-  };
-  let requestId = "";
+const HORDE_API = "https://aihorde.net/api";
+const HORDE_HEADERS = {
+  apikey: "0000000000",
+  "Client-Agent": "LittleRedsBigCookbook:1.0:https://github.com/GiggleLootCoin/Little-Reds-Big-Cookbook-And-AI-Helper/issues",
+  "Content-Type": "application/json",
+};
+function validHordeJobId(value: string): boolean {
+  return /^[a-zA-Z0-9-]{8,64}$/.test(value);
+}
+async function submitHordeImage(prompt: string): Promise<Response> {
   try {
     let selectedModel: string | undefined;
     try {
-      const modelsResponse = await fetch(api + "/v2/status/models?type=image", {
-        headers: { apikey: headers.apikey, "Client-Agent": headers["Client-Agent"] },
+      const modelsResponse = await fetch(HORDE_API + "/v2/status/models?type=image", {
+        headers: { apikey: HORDE_HEADERS.apikey, "Client-Agent": HORDE_HEADERS["Client-Agent"] },
         signal: AbortSignal.timeout(8000),
       });
       if (modelsResponse.ok) {
@@ -263,66 +265,89 @@ async function generateHordeImage(prompt: string): Promise<Response> {
       r2: true,
     };
     if (selectedModel) requestBody.models = [selectedModel];
-    const submission = await fetch(api + "/v2/generate/async", {
+    const submission = await fetch(HORDE_API + "/v2/generate/async", {
       method: "POST",
-      headers,
+      headers: HORDE_HEADERS,
       body: JSON.stringify(requestBody),
       signal: AbortSignal.timeout(15000),
     });
     const submitted: any = await submission.json().catch(() => ({}));
-    if (!submission.ok || typeof submitted?.id !== "string") {
-      throw new Error(String(submitted?.message || submitted?.error || "The free volunteer image service did not accept the request.").slice(0, 260));
+    if (!submission.ok || typeof submitted?.id !== "string" || !validHordeJobId(submitted.id)) {
+      return reply({ error: String(submitted?.message || submitted?.error || "The free volunteer image service did not accept the request.").slice(0, 260) }, 502);
     }
-    requestId = submitted.id;
-    const deadline = Date.now() + 108000;
-    while (Date.now() < deadline) {
-      await new Promise((resolve) => setTimeout(resolve, 2000));
-      const checkResponse = await fetch(api + "/v2/generate/check/" + encodeURIComponent(requestId), {
-        headers: { apikey: headers.apikey, "Client-Agent": headers["Client-Agent"] },
-        signal: AbortSignal.timeout(10000),
-      });
-      const check: any = await checkResponse.json().catch(() => ({}));
-      if (!checkResponse.ok) throw new Error("The free image queue could not be checked (HTTP " + checkResponse.status + ").");
-      if (Number(check?.finished || 0) >= 1) {
-        const statusResponse = await fetch(api + "/v2/generate/status/" + encodeURIComponent(requestId), {
-          headers: { apikey: headers.apikey, "Client-Agent": headers["Client-Agent"] },
-          signal: AbortSignal.timeout(12000),
-        });
-        const status: any = await statusResponse.json().catch(() => ({}));
-        if (!statusResponse.ok) throw new Error("The free image result could not be retrieved (HTTP " + statusResponse.status + ").");
-        const imageUrl = status?.generations?.[0]?.img;
-        if (typeof imageUrl !== "string") throw new Error("The volunteer service completed without returning an image.");
-        const safeUrl = new URL(imageUrl);
-        if (safeUrl.protocol !== "https:" || safeUrl.username || safeUrl.password) throw new Error("The image service returned an unsafe image URL.");
-        const imageResponse = await fetch(safeUrl, { signal: AbortSignal.timeout(20000) });
-        if (!imageResponse.ok) throw new Error("The generated image download returned HTTP " + imageResponse.status + ".");
-        const bytes = new Uint8Array(await imageResponse.arrayBuffer());
-        if (!bytes.length || bytes.length > 9000000) throw new Error("The generated image is empty or exceeds the 9 MB limit.");
-        const headerMime = (imageResponse.headers.get("content-type") || "").split(";")[0].toLowerCase();
-        let mimeType = "";
-        if (bytes.length >= 8 && bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47) mimeType = "image/png";
-        else if (bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) mimeType = "image/jpeg";
-        else if (bytes.length >= 12 && bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[8] === 0x57 && bytes[9] === 0x45 && bytes[10] === 0x42 && bytes[11] === 0x50) mimeType = "image/webp";
-        else if (["image/png", "image/jpeg", "image/webp"].includes(headerMime)) mimeType = headerMime;
-        if (!mimeType) throw new Error("The volunteer service did not return a supported image file.");
-        let binary = "";
-        for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, Math.min(i + 0x8000, bytes.length)));
-        return reply({ image: btoa(binary), mimeType, mode: "ai-horde-anonymous", model: selectedModel || "community-default" });
-      }
-      if (Number(check?.faulted || 0) > 0 && Number(check?.waiting || 0) === 0 && Number(check?.processing || 0) === 0) {
-        throw new Error("The volunteer workers could not complete this image. Please try a different description.");
-      }
-    }
-    throw new Error("The free volunteer image queue is busy. Please try again later; no payment or API credits are required.");
+    return reply({
+      jobId: submitted.id,
+      mode: "ai-horde-anonymous",
+      model: selectedModel || "community-default",
+      eta: Number(submitted.wait_time || 0) || null,
+      waiting: Number(submitted.waiting || 0) || null,
+    });
   } catch (error) {
-    if (requestId) {
-      fetch(api + "/v2/generate/status/" + encodeURIComponent(requestId), {
-        method: "DELETE",
-        headers: { apikey: headers.apikey, "Client-Agent": headers["Client-Agent"] },
-        signal: AbortSignal.timeout(5000),
-      }).catch(() => {});
-    }
     return reply({ error: error instanceof Error ? error.message : "Free community image generation is temporarily unavailable." }, 502);
+  }
+}
+async function checkHordeImage(jobId: string): Promise<Response> {
+  if (!validHordeJobId(jobId)) return reply({ error: "Invalid image job reference." }, 400);
+  try {
+    const checkResponse = await fetch(HORDE_API + "/v2/generate/check/" + encodeURIComponent(jobId), {
+      headers: { apikey: HORDE_HEADERS.apikey, "Client-Agent": HORDE_HEADERS["Client-Agent"] },
+      signal: AbortSignal.timeout(10000),
+    });
+    const check: any = await checkResponse.json().catch(() => ({}));
+    if (!checkResponse.ok) return reply({ error: "The free image queue could not be checked (HTTP " + checkResponse.status + ")." }, 502);
+    if (Number(check?.finished || 0) >= 1) {
+      const statusResponse = await fetch(HORDE_API + "/v2/generate/status/" + encodeURIComponent(jobId), {
+        headers: { apikey: HORDE_HEADERS.apikey, "Client-Agent": HORDE_HEADERS["Client-Agent"] },
+        signal: AbortSignal.timeout(12000),
+      });
+      const status: any = await statusResponse.json().catch(() => ({}));
+      if (!statusResponse.ok) return reply({ error: "The free image result could not be retrieved (HTTP " + statusResponse.status + ")." }, 502);
+      const generation = status?.generations?.[0];
+      const imageUrl = generation?.img;
+      if (typeof imageUrl !== "string") return reply({ error: "The volunteer service completed without returning an image." }, 502);
+      const safeUrl = new URL(imageUrl);
+      if (safeUrl.protocol !== "https:" || safeUrl.username || safeUrl.password) return reply({ error: "The image service returned an unsafe image URL." }, 502);
+      const imageResponse = await fetch(safeUrl, { signal: AbortSignal.timeout(20000) });
+      if (!imageResponse.ok) return reply({ error: "The generated image download returned HTTP " + imageResponse.status + "." }, 502);
+      const bytes = new Uint8Array(await imageResponse.arrayBuffer());
+      if (!bytes.length || bytes.length > 9000000) return reply({ error: "The generated image is empty or exceeds the 9 MB limit." }, 502);
+      const headerMime = (imageResponse.headers.get("content-type") || "").split(";")[0].toLowerCase();
+      let mimeType = "";
+      if (bytes.length >= 8 && bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47) mimeType = "image/png";
+      else if (bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) mimeType = "image/jpeg";
+      else if (bytes.length >= 12 && bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[8] === 0x57 && bytes[9] === 0x45 && bytes[10] === 0x42 && bytes[11] === 0x50) mimeType = "image/webp";
+      else if (["image/png", "image/jpeg", "image/webp"].includes(headerMime)) mimeType = headerMime;
+      if (!mimeType) return reply({ error: "The volunteer service did not return a supported image file." }, 502);
+      let binary = "";
+      for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, Math.min(i + 0x8000, bytes.length)));
+      return reply({ done: true, image: btoa(binary), mimeType, mode: "ai-horde-anonymous", model: generation?.model || "community-worker" });
+    }
+    if (Number(check?.faulted || 0) > 0 && Number(check?.waiting || 0) === 0 && Number(check?.processing || 0) === 0) {
+      return reply({ done: true, error: "The volunteer workers could not complete this image. Please try a different description." }, 502);
+    }
+    return reply({
+      done: false,
+      waiting: Number(check?.waiting || 0),
+      processing: Number(check?.processing || 0),
+      queuePosition: Number(check?.queue_position || 0) || null,
+      eta: Number(check?.wait_time || check?.eta || 0) || null,
+      mode: "ai-horde-anonymous",
+    });
+  } catch (error) {
+    return reply({ error: error instanceof Error ? error.message : "The free image queue could not be checked." }, 502);
+  }
+}
+async function cancelHordeImage(jobId: string): Promise<Response> {
+  if (!validHordeJobId(jobId)) return reply({ error: "Invalid image job reference." }, 400);
+  try {
+    const response = await fetch(HORDE_API + "/v2/generate/status/" + encodeURIComponent(jobId), {
+      method: "DELETE",
+      headers: { apikey: HORDE_HEADERS.apikey, "Client-Agent": HORDE_HEADERS["Client-Agent"] },
+      signal: AbortSignal.timeout(7000),
+    });
+    return reply({ cancelled: response.ok });
+  } catch {
+    return reply({ cancelled: false });
   }
 }
 
@@ -457,7 +482,13 @@ Deno.serve(async (req: Request) => {
     if (route === "/api/generate-image") {
       const prompt = cleanText(payload.prompt, 1000).trim();
       if (!prompt) return reply({ error: "Please describe the image you want to create." }, 400);
-      return await generateHordeImage(prompt);
+      return await submitHordeImage(prompt);
+    }
+    if (route === "/api/generate-image-status") {
+      return await checkHordeImage(cleanText(payload.jobId, 64).trim());
+    }
+    if (route === "/api/generate-image-cancel") {
+      return await cancelHordeImage(cleanText(payload.jobId, 64).trim());
     }
 
     return reply({ error: "Unknown AI route: " + route }, 404);
