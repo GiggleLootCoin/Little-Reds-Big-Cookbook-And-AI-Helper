@@ -67,9 +67,9 @@ test('the cloud voice endpoint validates input and returns playable WAV audio', 
   assert.ok(edge.includes('route === "/api/check-password"'));
   assert.ok(edge.includes('api.pwnedpasswords.com/range/'));
   assert.ok(edge.includes('route === "/api/generate-image"'));
-  assert.ok(edge.includes('https://veida.ai/api/ai'));
-  assert.ok(edge.includes('mode: "veida-anonymous-free"'));
-  assert.ok(edge.includes('x-anon-id'));
+  assert.ok(edge.includes('https://vexa-ai.pages.dev/image'));
+  assert.ok(edge.includes('mode: "vexa-free-image"'));
+  assert.ok(edge.includes('proxy_url'));
   assert.ok(edge.includes('x-forwarded-for'));
   assert.ok(platform.includes('const LIVE_WEB_SEARCH_ENABLED = true;'));
 });
