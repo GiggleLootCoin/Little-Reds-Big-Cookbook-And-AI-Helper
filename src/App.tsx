@@ -2175,7 +2175,7 @@ function App() {
         <div className="red-favourite-music-heading"
           onPointerDown={e => { if ((e.target as HTMLElement).closest('button')) return; const rect = e.currentTarget.parentElement!.getBoundingClientRect(); favoriteMusicDrag.current = { pointerId: e.pointerId, startX: e.clientX, startY: e.clientY, originX: rect.left, originY: rect.top }; e.currentTarget.parentElement!.setPointerCapture(e.pointerId); e.preventDefault(); }}
         >
-          <span><b>A COUPLE OF MY FAVOURITE ONES</b><small>DRAG TO MOVE</small></span>
+          <span><b>A FEW INSTRUMENTAL FAVOURITES</b><small>PRESS PLAY WHEN YOU FANCY IT · DRAG TO MOVE</small></span>
           <div className="red-favourite-music-actions">
             <button type="button" onPointerDown={e => e.stopPropagation()} onClick={() => { setFavoriteMusicSize('tiny'); setFavoriteMusicWidth(180); setFavoriteMusicHeight(150); }} aria-label="Make music player tiny">S</button>
             <button type="button" onPointerDown={e => e.stopPropagation()} onClick={() => { setFavoriteMusicSize('small'); setFavoriteMusicWidth(240); setFavoriteMusicHeight(210); }} aria-label="Make music player small">M</button>
@@ -2187,20 +2187,13 @@ function App() {
         </div>
         <iframe
           ref={favoriteMusicFrame}
-          title="Red’s Original Music playlist"
-          src={'https://www.youtube-nocookie.com/embed/videoseries?list=PLcbzv8SnAXwg&autoplay=1&mute=0&controls=1&playsinline=1&rel=0&enablejsapi=1&origin=' + encodeURIComponent(window.location.origin)}
+          title="Red’s favourite instrumental background music playlist"
+          src={'https://www.youtube-nocookie.com/embed/videoseries?list=PLcbzv8SnAXwg&autoplay=0&mute=0&controls=1&playsinline=1&rel=0&enablejsapi=1&origin=' + encodeURIComponent(window.location.origin)}
           allow="autoplay; encrypted-media; picture-in-picture; web-share"
           referrerPolicy="strict-origin-when-cross-origin"
           allowFullScreen
-          onLoad={() => {
-            const target = favoriteMusicFrame.current?.contentWindow;
-            if (target) {
-              target.postMessage(JSON.stringify({ event: 'command', func: 'unMute', args: [] }), '*');
-              target.postMessage(JSON.stringify({ event: 'command', func: 'playVideo', args: [] }), '*');
-            }
-          }}
         />
-        <small className="red-favourite-music-note">Music tries to start with sound as soon as the cookbook opens. If your browser blocks sound, tap anywhere on the page once; you can mute or pause it with the YouTube controls.</small>
+        <small className="red-favourite-music-note">Just a small handful of my favourite instrumental background videos. Nothing plays automatically — press play if you fancy listening, or close the player if you would rather not. I have plenty more favourites, with and without lyrics, for anyone who enjoys a bit of music while they cook.</small>
         <div className="red-favourite-music-resize" role="button" aria-label="Drag to resize the music window" onPointerDown={e => { e.stopPropagation(); const rect = e.currentTarget.parentElement!.getBoundingClientRect(); favoriteMusicResize.current = { pointerId: e.pointerId, startX: e.clientX, startY: e.clientY, width: rect.width, height: rect.height }; e.currentTarget.parentElement!.setPointerCapture(e.pointerId); e.preventDefault(); }} />
       </section>
       {!favoriteMusicOpen && <button type="button" className="red-favourite-music-toggle" onClick={() => setFavoriteMusicOpen(true)}>♥ MUSIC</button>}
