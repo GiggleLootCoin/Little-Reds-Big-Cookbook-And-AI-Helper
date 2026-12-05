@@ -156,7 +156,7 @@ jobs:
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
-              'apikey': 'sb_publishable_QSgJJ_LAF_gvJT-caLPXA_tqnMBt-H',
+              'apikey': 'sb_publishable_QSgJJB_LAF_gvJT-caLPXA_tqnMBt-H',
               'Origin': 'https://gigglelootcoin.github.io'
             },
             body: JSON.stringify({
