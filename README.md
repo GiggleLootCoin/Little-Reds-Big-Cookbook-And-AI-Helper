@@ -16,7 +16,7 @@ A phone-first, installable cookbook and general-purpose AI helper. The cookbook 
 - Detailed recipes with metric quantities, preparation and cooking times, numbered methods, chef’s notes and adjustable servings.
 - Kitchen measurement conversions and a personal Recipe Box for creating, editing, saving and backing up recipes.
 - Red’s AI Helper for cooking, calculations, everyday questions, learning, creativity and problem-solving.
-- Live in-app web search is currently unavailable in the free-only deployment. The assistant must mark current answers as not live-verified; no paid Google Search grounding calls are made.
+- Live web search uses free, keyless DuckDuckGo, Wiby and Search My Site providers, with a shared 50-search daily cap. If every provider blocks or fails, the assistant marks the answer as not live-verified.
 - Photo analysis from a camera/gallery image selected by the visitor. The selected image is resized before it is sent for analysis; the camera is not continuously streamed to the AI.
 - AI image creation is currently unavailable: Vexa’s image endpoint is returning errors, and paid Pollinations generation is deliberately disabled to avoid spending. No paid image requests are made. The app reports this rather than showing a broken image.
 - Local favourites, personal recipes, chat history, saved memories and an image gallery, with separate controls for clearing these categories.
@@ -39,7 +39,7 @@ The public cookbook can be browsed without creating an account and is not behind
 
 The app uses the private Supabase `cookbook-ai` Edge Function as its hosted AI gateway. The function uses Gemini when the private `GEMINI_API_KEY` secret is available in Supabase. If it is not configured or cannot answer, the app can use available community AI fallbacks.
 
-Live web search is not currently connected. Google Search grounding for Gemini 3.x is not included on the free API tier, so the app deliberately does not make paid search requests. The assistant explains this limitation and must not invent sources.
+Live web search uses keyless DuckDuckGo, Wiby and Search My Site providers. A shared database-backed cap of 50 searches per day protects the free service allowance. If providers are blocked or unavailable, the assistant says so and never invents sources.
 
 Photo analysis uses the Supabase function and an available community vision fallback. Image creation uses community image providers. Their availability, limits and terms are controlled by those providers. Uninterrupted or unlimited AI access is not promised.
 
