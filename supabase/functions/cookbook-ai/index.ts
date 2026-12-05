@@ -198,19 +198,6 @@ function makeContents(messages: any[]) {
 }
 
 const rateBuckets = new Map<string, { startedAt: number; count: number }>();
-async function consumeFreeSearchRequest(): Promise<boolean> {
-  const url = Deno.env.get('SUPABASE_URL');
-  const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
-  if (!url || !serviceKey) throw new Error('Free search quota guard is not configured; no paid search request was sent.');
-  const response = await fetch((url.endsWith('/') ? url.slice(0, -1) : url) + '/rest/v1/rpc/consume_free_search_request', {
-    method: 'POST',
-    headers: { apikey: serviceKey, Authorization: 'Bearer ' + serviceKey, 'Content-Type': 'application/json' },
-    body: '{}',
-    signal: AbortSignal.timeout(8000),
-  });
-  if (!response.ok) throw new Error('Free search quota guard returned HTTP ' + response.status + '; no paid search request was sent.');
-  return (await response.json()) === true;
-}
 function rateLimitExceeded(req: Request) {
   const ip = req.headers.get("cf-connecting-ip") ||
     req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
@@ -383,7 +370,6 @@ Deno.serve(async (req: Request) => {
       aiConfigured: Boolean(Deno.env.get("GEMINI_API_KEY")),
       liveSearchAvailable: true,
       searchProvider: "DuckDuckGo/Wiby/Search My Site",
-      searchDailyCap: 50,
       imageGenerationAvailable: hordeAnonymousAvailable,
       imageProvider: "AI Horde anonymous volunteer workers",
       imageFallbackAvailable: true,
@@ -505,8 +491,6 @@ Deno.serve(async (req: Request) => {
     if (route === "/api/search") {
       const query = cleanText(payload.query, 1200).trim();
       if (!query) return reply({ error: "Enter a search question first." }, 400);
-      const quotaAvailable = await consumeFreeSearchRequest();
-      if (!quotaAvailable) return reply({ error: "The shared free live-search allowance has been reached for today. No paid search request was sent; please try again tomorrow." }, 429);
       const search = await searchKeylessWeb(query);
       if (!search.results.length) return reply({ error: "All free web-search providers are temporarily unavailable or blocked this request. No paid search request was sent.", providers: search.providersSucceeded }, 502);
       return reply({ results: search.results, mode: "keyless-web-search", providers: search.providersSucceeded });
