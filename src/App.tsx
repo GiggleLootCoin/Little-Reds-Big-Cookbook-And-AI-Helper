@@ -1731,7 +1731,7 @@ function App() {
     let imagePromptForFallback = '';
     try {
       if (isImageGenerationCapabilityQuestion(text)) {
-        const capabilityReply = "Yes. The AI Creative Studio uses AI Horde's free volunteer network first. If it cannot complete a request, it can offer a link to FreeWebImage as a separate external option. That external site is not an automatic in-app fallback, and its own availability and terms apply.";
+        const capabilityReply = "Yes. The AI Creative Studio sends image prompts to Veida’s free anonymous image service. Its first-use allowance and daily shared limits can apply. If that allowance is used up, you can open Veida directly and use its free sign-in option, or visit FreeWebImage as another free external generator.";
         setChat(current => [...current, { role: 'assistant', content: capabilityReply }]);
         speakReply(capabilityReply);
         return;
@@ -1742,7 +1742,7 @@ function App() {
       const wantsImage = ((imageAction && imageSubject) || directImageRequest || /\b(can|could|would)\s+you\s+(generate|create|draw|make|render)\s+(images?|pictures?|photos?|artwork|visuals?)\b/i.test(text));
       if (wantsImage) {
         setImageBusy(true);
-        setImageProgress('Submitting to the free volunteer image queue…');
+        setImageProgress('Submitting to Veida’s free image service…');
         const imageResult = await api.post('/api/generate-image', { prompt: text.trim(), onProgress: setImageProgress });
         const imageData = imageResult.data?.image;
         const imageUrl = imageResult.data?.imageUrl || (typeof imageData === 'string' && imageData.startsWith('data:') ? imageData : imageData ? 'data:' + (imageResult.data?.mimeType || 'image/png') + ';base64,' + imageData : '');
@@ -1845,7 +1845,7 @@ function App() {
     setImageBusy(true);
     setImageError('');
     setImageFallbackUrl('');
-    setImageProgress('Submitting to the free volunteer image queue…');
+    setImageProgress('Submitting to Veida’s free image service…');
     try {
       const r = await api.post('/api/generate-image', { prompt: imagePrompt.trim(), onProgress: setImageProgress });
       const data = r.data?.image;
@@ -2992,7 +2992,7 @@ function App() {
           <section className="image-studio">
             <div className="image-studio-heading">
               <div><small>AI CREATIVE STUDIO</small><h2>Bring your ideas to life.</h2>
-                <p>Describe the picture you have in mind. Image creation uses AI Horde's free volunteer workers. Anonymous requests may take several minutes while waiting in the shared queue; progress is shown while they wait, and no account, API key or payment is required.</p>
+                <p>Describe the picture you have in mind. Image creation uses Veida’s free anonymous image service. Its free tier is limited and may include a watermark; no API key or payment is required for the anonymous first-use allowance.</p>
               </div>
               <Sparkles size={30}/>
             </div>
