@@ -370,7 +370,7 @@ async function generateSupabaseImage(prompt: string, signal: AbortSignal) {
   const result = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(result?.error || 'Image creation is temporarily unavailable.');
   if (typeof result?.image === 'string' && result.image) {
-    return { image: result.image, mimeType: result.mimeType || 'image/png', mode: 'pollinations-image' };
+    return { image: result.image, mimeType: result.mimeType || 'image/png', mode: 'supabase-image-gateway' };
   }
   if (typeof result?.imageUrl === 'string' && /^https:\/\//i.test(result.imageUrl)) {
     const imageResponse = await fetch(result.imageUrl, { signal, cache: 'no-store' });
