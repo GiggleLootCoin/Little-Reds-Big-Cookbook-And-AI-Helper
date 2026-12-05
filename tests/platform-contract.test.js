@@ -30,8 +30,9 @@ test('image-generation capability questions describe the free provider and its a
   assert.equal(matcher.test('Does this app generate images?'), true);
   assert.equal(matcher.test('Generate an image of a red rose'), false);
   assert.ok(app.includes('if (isImageGenerationCapabilityQuestion(text))'));
-  assert.ok(app.includes("Yes. The AI Creative Studio tries AI Horde's free volunteer network first."));
-  assert.ok(app.includes('it offers FreeWebImage as an external no-login fallback.'));
+  assert.ok(app.includes("Yes. The AI Creative Studio uses AI Horde's free volunteer network first."));
+  assert.ok(app.includes('as a separate external option.'));
+  assert.ok(app.includes('That external site is not an automatic in-app fallback'));
   assert.ok(app.includes('Neither requires a payment card.'));
   assert.ok(!app.includes('Yes. I can create original images from your description and save successful creations to My Gallery.'));
 });
