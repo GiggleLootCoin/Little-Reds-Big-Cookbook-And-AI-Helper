@@ -90,6 +90,10 @@ test('creator voice stays singular and AI replies are clearly attributed', async
   const assistantSource = await readFile(new URL('../src/offline-assistant.js', import.meta.url), 'utf8');
   const edgeSource = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
   assert.ok(appSource.includes('Just a little bit of food for thought from Red’s AI and your Happy Helper'));
+  assert.ok(appSource.includes("split(/\\s+/)[0]"));
+  assert.ok(appSource.includes("replace(/\\s+/g, ' ')"));
+  assert.ok(appSource.includes("The user can review or delete these memories in the Memory panel.\\n'"));
+  assert.ok(appSource.includes(".join('\\n')"));
   assert.ok(appSource.includes('A COOKBOOK FROM MY KITCHEN TO YOURS'));
   assert.ok(!appSource.includes('ROUND HERE, WE PREFER TO COOK WITH LOVE.'));
   assert.ok(assistantSource.includes('Red’s AI Helper and your Happy Helper'));
