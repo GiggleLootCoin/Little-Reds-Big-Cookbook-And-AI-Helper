@@ -135,7 +135,7 @@ export default function AuthScreen({ user, onContinue }: Props) {
       const { error: metadataError } = await supabase.auth.updateUser({
         data: { username: cleanUsername, display_name: displayName.trim(), avatar_url: nextAvatarUrl },
       });
-      if (metadataError) throw metadataError;
+      if (metadataError) console.warn('Profile saved, but auth display metadata did not refresh:', metadataError.message);
 
       if ((avatarRemoved || selectedAvatar) && avatarUrl) {
         const marker = `/object/public/${AVATAR_BUCKET}/`;
@@ -231,7 +231,7 @@ export default function AuthScreen({ user, onContinue }: Props) {
           <label style={fieldLabel}>Display name<input value={displayName} onChange={e=>setDisplayName(e.target.value)} maxLength={50} autoComplete="name" style={field}/></label>
           <label style={fieldLabel}>Username<input value={username} onChange={e=>setUsername(e.target.value)} minLength={3} maxLength={20} pattern="[A-Za-z0-9_]{3,20}" autoCapitalize="none" autoCorrect="off" required style={field}/><small style={{color:'#a99598',fontWeight:400}}>3–20 letters, numbers or underscores. Each username is unique.</small></label>
           <label style={fieldLabel}>Email address<input value={user.email || ''} readOnly style={{...field,opacity:.7}}/></label>
-          <button type="submit" disabled={profileBusy} style={{...primary,opacity:profileBusy?.65:1}}>{profileBusy?'SAVING…':'SAVE MY PROFILE'}</button>
+          <button type="submit" disabled={profileBusy} style={{...primary,opacity:profileBusy ? 0.65 : 1}}>{profileBusy?'SAVING…':'SAVE MY PROFILE'}</button>
         </form>}
         <button type="button" onClick={onContinue} style={primary}>CONTINUE TO THE COOKBOOK</button>
         <button type="button" disabled={busy} onClick={signOut} style={secondary}>{busy?'PLEASE WAIT…':'SIGN OUT'}</button>
