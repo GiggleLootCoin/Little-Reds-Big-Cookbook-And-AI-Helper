@@ -1482,7 +1482,7 @@ function App() {
     "Back in the kitchen, where the good stuff happens!"
   ];
   const [welcomeBackLine] = useState(() => welcomeBackLines[Math.floor(Math.random() * welcomeBackLines.length)]);
-  const welcomeName = String(authUser?.user_metadata?.full_name || authUser?.user_metadata?.name || authUser?.user_metadata?.display_name || "there").trim().split(/\\s+/)[0] || "there";
+  const welcomeName = String(authUser?.user_metadata?.full_name || authUser?.user_metadata?.name || authUser?.user_metadata?.display_name || "there").trim().split(/\s+/)[0] || "there";
   const [heroSlide, setHeroSlide] = useState(0);
   const [page, setPage] = useState('home'),
     [gallery, setGallery] = useState<GalleryImage[]>([]),
@@ -1716,7 +1716,7 @@ function App() {
   function readTranslatedPage() {
     const pageCopy = document.querySelector('.app')?.cloneNode(true) as HTMLElement | null;
     pageCopy?.querySelectorAll('input,textarea,button,select,iframe,script,style').forEach(node => node.remove());
-    const textToRead = (pageCopy?.textContent || document.body.innerText || '').replace(/\\s+/g, ' ').trim().slice(0, 12000);
+    const textToRead = (pageCopy?.textContent || document.body.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 12000);
     if (!textToRead) { setTranslationStatus('There is no page text to read yet.'); return; }
     const code = document.querySelector<HTMLSelectElement>('.goog-te-combo')?.value || 'en';
     const locale = code === 'pt' ? 'pt-BR' : code === 'zh-CN' ? 'zh-CN' : code === 'en' ? 'en-GB' : code;
@@ -1865,7 +1865,7 @@ function App() {
         return;
       }
       const memoryContext = memoryEnabled && memories.length
-        ? [{ role: 'system', content: 'USER-APPROVED SAVED MEMORIES. Use these details only when relevant. Do not claim to remember anything beyond this list and the current conversation. The user can review or delete these memories in the Memory panel.\\n' + memories.map(item => '• ' + item).join('\\n') }]
+        ? [{ role: 'system', content: 'USER-APPROVED SAVED MEMORIES. Use these details only when relevant. Do not claim to remember anything beyond this list and the current conversation. The user can review or delete these memories in the Memory panel.\n' + memories.map(item => '• ' + item).join('\n') }]
         : [];
       const r = await api.post('/api/ask', { messages: [...memoryContext, ...msgs.slice(-24)], language });
       const answer =
