@@ -75,7 +75,11 @@ test('project documentation accurately describes free live search and image gene
   assert.ok(!readme.includes('Live search sends the search query to public search services.'));
 });
 
-test('companion explains live research honestly and uses free keyless providers', () => {
+test('companion explains live research honestly and uses free keyless providers', async () => {
+  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  assert.ok(app.includes('no app-imposed daily cap'));
+  assert.ok(!app.includes('50-search daily cap'));
+  assert.ok(app.includes('free search providers may apply their own rate limits'));
   assert.ok(platform.includes('LIVE WEB RESEARCH STATUS'));
   assert.ok(platform.includes('Live web search tries three keyless providers — DuckDuckGo, Wiby and Search My Site — automatically.'));
   assert.ok(platform.includes('function askSupabaseSearch'));
