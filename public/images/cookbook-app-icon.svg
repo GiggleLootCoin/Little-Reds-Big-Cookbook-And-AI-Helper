@@ -1,4 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
-  <title>Little Red’s Big Cookbook And AI Helper — official app icon</title>
-  <image href="./cookbook-cover-original.png" width="1024" height="1024" preserveAspectRatio="xMidYMid meet"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="title description">
+  <title id="title">Little Red’s Big Cookbook And AI Helper</title>
+  <desc id="description">The original black, red and gold cookbook cover artwork, preserved without alteration as the app icon.</desc>
+  <rect x="0" y="0" width="1024" height="1024" rx="112" fill="#08090b"/>
+  <image href="./cookbook-cover-original.png" xlink:href="./cookbook-cover-original.png" x="0" y="0" width="1024" height="1024" preserveAspectRatio="xMidYMid meet"/>
+  <metadata>Official cookbook app icon. Original creator-supplied cover asset is used unchanged.</metadata>
 </svg>
