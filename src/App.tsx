@@ -1494,7 +1494,7 @@ function App() {
     love: { title: 'Love Songs By LittleRedBigSmile', id: 'PLP6Bh2QOhlDM', url: 'https://www.youtube.com/playlist?list=PLP6Bh2QOhlDM' },
     puff: { title: 'Puff On This! Playlist By LittleRedBigSmile', id: 'PLL6ycCI-V4bw', url: 'https://www.youtube.com/playlist?list=PLL6ycCI-V4bw' },
     beats: { title: 'Instrumentals & Beats By LittleRedBigSmile', id: 'PLJFApLzOaNXQ', url: 'https://www.youtube.com/playlist?list=PLJFApLzOaNXQ' },
-    cooking: { title: 'Red’s Original Music', id: 'PLcbzv8SnAXwg', url: 'https://www.youtube.com/playlist?list=PLcbzv8SnAXwg' },
+    cooking: { title: 'A Few Instrumental Favourites', id: 'PLcbzv8SnAXwg', url: 'https://www.youtube.com/playlist?list=PLcbzv8SnAXwg' },
     healing: { title: 'Healing Frequencies By LittleRedBigSmile', id: 'PLdsayy-nZWw8', url: 'https://www.youtube.com/playlist?list=PLdsayy-nZWw8' },
     christmas: { title: 'Red’s Original Christmas Songs', id: 'PLKPBHrxHnFNo', url: 'https://www.youtube.com/playlist?list=PLKPBHrxHnFNo' },
   };
