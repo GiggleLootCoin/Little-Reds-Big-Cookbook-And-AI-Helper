@@ -20,7 +20,7 @@ test('installable manifest provides standard app icons and a relative scope', as
   assert.equal(manifest.scope, './');
   assert.equal(manifest.display, 'standalone');
   assert.match(manifest.description, /built-in AI companion/i);
-  assert.ok(manifest.icons.some(icon => icon.src === './images/cookbook-app-icon.svg' && icon.type === 'image/svg+xml' && icon.sizes === 'any' && icon.purpose === 'any') && manifest.icons.some(icon => icon.src === './images/cookbook-app-icon-maskable.svg' && icon.type === 'image/svg+xml' && icon.sizes === 'any' && icon.purpose === 'maskable'));
+  assert.ok(manifest.icons.some(icon => icon.src === './IMG_b8cfd2e4-ade5-4b7f-ba9d-c5e8f5f345d4.png' && icon.type === 'image/png' && icon.sizes === '1024x1024' && icon.purpose === 'any') && manifest.icons.some(icon => icon.src === './IMG_b8cfd2e4-ade5-4b7f-ba9d-c5e8f5f345d4.png' && icon.type === 'image/png' && icon.sizes === '1024x1024' && icon.purpose === 'maskable'));
   assert.ok(manifest.icons.length >= 2);
   const cookbookCover = await readFile(new URL('../public/images/cookbook-cover-original.png', import.meta.url));
   assert.ok(cookbookCover.length > 1000, 'the original cookbook cover artwork must be bundled');
