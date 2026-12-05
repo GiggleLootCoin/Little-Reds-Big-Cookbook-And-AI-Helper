@@ -18,7 +18,7 @@ A phone-first, installable cookbook and general-purpose AI helper. The cookbook 
 - Red’s AI Helper for cooking, calculations, everyday questions, learning, creativity and problem-solving.
 - Live web search uses free, keyless DuckDuckGo, Wiby and Search My Site providers. The app tries all available providers; upstream provider limits and availability still apply. If every provider blocks or fails, the assistant marks the answer as not live-verified.
 - Photo analysis from a camera/gallery image selected by the visitor. The selected image is resized before it is sent for analysis; the camera is not continuously streamed to the AI.
-- AI image creation uses AI Horde's anonymous volunteer network. It requires no account, API key, paid credits or payment card. Anonymous requests have the lowest queue priority, so generation may take several minutes or longer, and can be unavailable during high demand.
+- AI image creation uses Veida AI’s anonymous free image endpoint. It requires no API key or payment for its anonymous allowance. The free tier is limited, outputs are 1K and watermarked, and a shared daily IP allowance applies. If that allowance is used, visitors can open Veida directly and use its free sign-in option.
 - Local favourites, personal recipes, chat history, saved memories and an image gallery, with separate controls for clearing these categories.
 - Cloud neural voice playback powered by Gemini TTS. Voices are generated online and work across supported devices without downloading or storing voice packs.
 - Hands-free turn-taking with cloud-generated spoken replies where the browser supports speech recognition and the visitor grants microphone permission.
@@ -41,7 +41,7 @@ The app uses the private Supabase `cookbook-ai` Edge Function as its hosted AI g
 
 Live web search uses keyless DuckDuckGo, Wiby and Search My Site providers. If providers are blocked or unavailable, the assistant says so and never invents sources.
 
-Photo analysis uses the Supabase function and available community vision fallbacks. Image creation uses AI Horde's volunteer network; prompts are sent to volunteer workers, anonymous requests may queue, and the service's availability and terms are controlled by AI Horde.
+Photo analysis uses the Supabase function and available community vision fallbacks. Image creation sends prompts to Veida AI; the anonymous free allowance, queue, watermark and terms are controlled by Veida.
 
 ## Voice and language
 
@@ -56,7 +56,7 @@ The AI request includes the selected conversation language. Cloud speech generat
 - When hosted AI is used, recent chat messages may be sent to the active AI provider for context.
 - Live web search uses keyless DuckDuckGo, Wiby and Search My Site providers. Search results are returned only when a provider supplies real source links.
 - Photo analysis sends the selected resized photo and question to the configured vision provider. The camera is not continuously streamed.
-- Image creation sends the written prompt to AI Horde's volunteer network. Anonymous use requires no account or key, but has the lowest queue priority and may be slower. No paid image service is configured.
+- Image creation sends the written prompt to Veida AI's anonymous free image service. No API key or payment is required for the anonymous allowance; the provider applies daily limits and adds a watermark to free output. No paid image service is configured.
 - Browser speech recognition depends on the Android/browser speech-recognition service and microphone permissions. Spoken replies are generated remotely and require an internet connection; no voice model is downloaded to the device.
 - Third-party providers process information sent to them under their own terms. Do not submit passwords, payment details, confidential material or private photographs.
 - Account registration and sign-in are handled by Supabase Auth. Local cookbook content does not automatically synchronise across devices.
