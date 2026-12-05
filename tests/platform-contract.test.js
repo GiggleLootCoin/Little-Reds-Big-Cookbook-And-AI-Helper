@@ -56,6 +56,14 @@ test('live search source titles and URLs are preserved as clickable citations', 
   assert.ok(platform.includes("'](' + source.url + ')'"));
 });
 
+test('project documentation accurately describes unavailable live search and image generation', async () => {
+  const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8');
+  assert.ok(readme.includes('Live in-app web search is currently disabled in the free-only build'));
+  assert.ok(readme.includes('free image-generation service is currently returning errors'));
+  assert.ok(readme.includes('paid generation is disabled'));
+  assert.ok(!readme.includes('Live search sends the search query to public search services.'));
+});
+
 test('companion explains live research honestly and does not rely on Gemini secret', () => {
   assert.ok(platform.includes('LIVE WEB RESEARCH STATUS'));
   assert.ok(platform.includes('Live in-app web search is not currently available in this free-only deployment'));
