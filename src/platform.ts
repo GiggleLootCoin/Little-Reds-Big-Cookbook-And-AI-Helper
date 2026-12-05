@@ -386,26 +386,96 @@ function blobToDataUrl(blob: Blob): Promise<string> {
   });
 }
 
-async function generateSupabaseImage(prompt: string, signal: AbortSignal) {
-  const response = await fetch(SUPABASE_URL + '/functions/v1/cookbook-ai', {
+async function generateSupabaseImage(prompt: string, signal: AbortSignal, onProgress?: (message: string) => void) {
+  const headers = { 'Content-Type': 'application/json', ...(await authHeaders()) };
+  const endpoint = SUPABASE_URL + '/functions/v1/cookbook-ai';
+  const cancel = async (jobId: string) => {
+    await fetch(endpoint, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({ route: '/api/generate-image-cancel', payload: { jobId } }),
+      signal: AbortSignal.timeout(7000),
+    }).catch(() => {});
+  };
+  const submission = await fetch(endpoint, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...(await authHeaders()) },
+    headers,
     body: JSON.stringify({ route: '/api/generate-image', payload: { prompt } }),
     signal,
   });
-  const result = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(result?.error || 'Image creation is temporarily unavailable.');
-  if (typeof result?.image === 'string' && result.image) {
-    return { image: result.image, mimeType: result.mimeType || 'image/png', mode: 'supabase-image-gateway' };
+  const submitted = await submission.json().catch(() => ({}));
+  if (!submission.ok || typeof submitted?.jobId !== 'string') {
+    throw new Error(submitted?.error || 'The free image service could not accept the request.');
   }
-  if (typeof result?.imageUrl === 'string' && /^https:\/\//i.test(result.imageUrl)) {
-    const imageResponse = await fetch(result.imageUrl, { signal, cache: 'no-store' });
-    if (!imageResponse.ok) throw new Error('The image provider returned HTTP ' + imageResponse.status + '.');
-    const blob = await imageResponse.blob();
-    if (!blob.type.startsWith('image/')) throw new Error('The image provider did not return a valid image file.');
-    return { imageUrl: await blobToDataUrl(blob), mimeType: blob.type, mode: 'supabase-image-gateway' };
+  const jobId = submitted.jobId;
+  onProgress?.('Your request is in the free volunteer image queue. This can take several minutes.');
+  const deadline = Date.now() + 15 * 60 * 1000;
+  let consecutiveErrors = 0;
+  let lastProgress = '';
+  while (Date.now() < deadline) {
+    if (signal.aborted) {
+      await cancel(jobId);
+      throw new Error('Image generation was cancelled.');
+    }
+    await new Promise(resolve => setTimeout(resolve, 8000));
+    if (signal.aborted) {
+      await cancel(jobId);
+      throw new Error('Image generation was cancelled.');
+    }
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ route: '/api/generate-image-status', payload: { jobId } }),
+        signal,
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        if (!result?.done && response.status >= 500 && consecutiveErrors < 5) {
+          consecutiveErrors += 1;
+          onProgress?.('The volunteer queue is taking a moment to respond. Checking again…');
+          continue;
+        }
+        await cancel(jobId);
+        throw new Error(result?.error || 'The free image queue could not be checked.');
+      }
+      consecutiveErrors = 0;
+      if (result?.error) {
+        await cancel(jobId);
+        throw new Error(result.error);
+      }
+      if (result?.done === true && typeof result?.image === 'string' && result.image.length > 1000) {
+        return { image: result.image, mimeType: result.mimeType || 'image/png', mode: result.mode || 'ai-horde-anonymous' };
+      }
+      const waiting = Number(result?.waiting || 0);
+      const processing = Number(result?.processing || 0);
+      const eta = Number(result?.eta || 0);
+      let message = processing > 0
+        ? 'A volunteer worker is creating your image…'
+        : waiting > 0
+          ? 'Waiting in the free volunteer queue (' + waiting + ' jobs waiting)…'
+          : 'Waiting for a free volunteer worker…';
+      if (eta > 0) message += ' Estimated wait: about ' + Math.max(1, Math.ceil(eta / 60)) + ' min.';
+      if (message !== lastProgress) {
+        lastProgress = message;
+        onProgress?.(message);
+      }
+    } catch (error: any) {
+      if (signal.aborted) {
+        await cancel(jobId);
+        throw new Error('Image generation was cancelled.');
+      }
+      if (error instanceof Error && !/fetch|network|timeout/i.test(error.message)) throw error;
+      consecutiveErrors += 1;
+      if (consecutiveErrors > 5) {
+        await cancel(jobId);
+        throw new Error('The free volunteer queue could not be reached. Please try again later.');
+      }
+      onProgress?.('Reconnecting to the free volunteer queue…');
+    }
   }
-  throw new Error('The image service returned no usable image.');
+  await cancel(jobId);
+  throw new Error('The free volunteer queue is still busy after 15 minutes. Please try again later; no payment or API credits are required.');
 }
 
 export const api = {
@@ -509,9 +579,9 @@ export const api = {
       if (!prompt) throw new Error('Please describe the image you want to create.');
       if (prompt.length > 1000) throw new Error('Please keep the image description under 1,000 characters.');
       const controller = new AbortController();
-      const timer = window.setTimeout(() => controller.abort(), 130000);
+      const timer = window.setTimeout(() => controller.abort(), 15 * 60 * 1000);
       try {
-        return { data: await generateSupabaseImage(prompt, controller.signal) };
+        return { data: await generateSupabaseImage(prompt, controller.signal, payload?.onProgress) };
       } catch (error: any) {
         if (controller.signal.aborted) throw new Error('The free volunteer image queue took too long. Please try again later.');
         throw error;
