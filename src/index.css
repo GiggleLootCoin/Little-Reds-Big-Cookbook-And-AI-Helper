@@ -2679,7 +2679,7 @@ header .brand-mark img{display:block;width:100%;height:100%;object-fit:cover;bor
 .book-section-tabs a:hover,.book-section-tabs a:focus-visible{background:#6b2633;border-color:#f08a83;color:#fff;outline:2px solid #f08a83;outline-offset:2px}
 .book-contents li a{flex:1;color:inherit;text-decoration:none;border-bottom:1px dotted #a44a4a;cursor:pointer}
 .book-contents li a:hover,.book-contents li a:focus-visible{color:#ff9c88;text-decoration:underline;outline-offset:3px}
-.book-recipe[id],.book-knowledge-section[id],.book-introduction[id],.book-contents[id],.book-ending[id]{scroll-margin-top:18px}
+.book-recipe[id],.book-knowledge-section[id],.book-introduction[id],.book-contents[id],.book-ending[id]{scroll-margin-top:150px}
 @media(max-width:650px){.book-section-tabs{padding:12px 14px}.book-section-tabs a{min-height:42px}.book-contents li{gap:8px}.book-contents li a{min-width:0}}
 
 
