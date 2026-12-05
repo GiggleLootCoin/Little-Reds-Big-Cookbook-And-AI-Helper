@@ -9,11 +9,11 @@ const referencedFoodImages = [...app.matchAll(/appImage\(['"]((?:images\/food\/|
 const sectionBlock = app.match(/const knowledgeSectionImages:[\s\S]*?\n};/);
 const failures = [];
 if (!sectionBlock) failures.push('The knowledge section image map is missing');
-const sectionPhotos = sectionBlock
+const slidePhotos = slideshowBlock\n  ? [...slideshowBlock[0].matchAll(/images\\/food\\/(photo-[^'\"]+)\\.webp/g)].map(match => match[1])\n  : [];\nif (slidePhotos.length !== 4) failures.push('Expected four distinct slideshow photographs; found ' + slidePhotos.length);\nif (new Set(slidePhotos).size !== slidePhotos.length) failures.push('The homepage slideshow repeats one or more photographs');\nconst sectionPhotos = sectionBlock
   ? [...sectionBlock[0].matchAll(/src: 'images\/food\/(photo-[^']+\.webp)'/g)].map(match => match[1])
   : [];
 if (sectionPhotos.length !== 16) failures.push('Expected 16 section photographs; found ' + sectionPhotos.length);
-if (new Set(sectionPhotos).size !== sectionPhotos.length) failures.push('Knowledge sections reuse one or more photographs');
+if (new Set(sectionPhotos).size !== sectionPhotos.length) failures.push('Knowledge sections reuse one or more photographs');\nif (slidePhotos.some(photo => sectionPhotos.includes(photo))) failures.push('A slideshow photograph is repeated in the knowledge section image set');
 const peoplePhotos = [
   'photo-1556910636-c508da52e01c',
   'photo-1768875845344-5663fa9acf15',
@@ -24,7 +24,7 @@ for (const id of peoplePhotos) {
   if (app.includes(id) || downloader.includes(id)) failures.push('A previously identified people photograph is still referenced: ' + id);
 }
 if (app.includes('images.unsplash.com/photo-')) failures.push('Homepage or app content still hotlinks an unverified Unsplash image instead of a bundled local asset');
-const required = [...new Set([...referencedFoodImages, ...sectionPhotos.map(name => 'images/food/' + name)])];
+const required = [...new Set([...referencedFoodImages, ...sectionPhotos.map(name => 'images/food/' + name), ...slidePhotos.map(name => 'images/food/' + name)])];
 for (const relative of required) {
   try {
     const info = await stat(join(root, 'public', relative));
@@ -45,4 +45,4 @@ if (failures.length) {
   console.error('Cookbook image verification failed:\n' + failures.join('\n'));
   process.exit(1);
 }
-console.log('Verified ' + required.length + ' local food photographs, 16 unique knowledge-section photographs, no known people-photo references, and both Android app icons.');
+console.log('Verified ' + required.length + ' local food photographs, 16 unique knowledge-section photographs, four separate slideshow photographs, no known people-photo references, and both Android app icons.');
