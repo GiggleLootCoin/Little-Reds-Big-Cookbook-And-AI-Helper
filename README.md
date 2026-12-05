@@ -24,7 +24,7 @@ A phone-first, installable cookbook and general-purpose AI helper. The cookbook 
 - Hands-free turn-taking with Piper spoken replies where the browser supports speech recognition and the visitor grants microphone permission.
 - A page translation control powered by Google’s website translation service, plus spoken page reading with a matching installed Piper voice where one is available.
 - YouTube playlists in a movable player. Playback begins only when the visitor opens and plays the player.
-- Dish-specific recipe photography, regional food images and an in-app photo credits/licences page. Personal recipes do not borrow an unrelated stock photograph.
+- Dish-specific recipe photography, regional food images and an in-app photo credits/licences page and a public reference shelf linking to WHO, NHS, Food Standards Agency and RHS guidance. Personal recipes do not borrow an unrelated stock photograph.
 - Installable Progressive Web App support on compatible browsers. The app shell and previously cached assets may be available offline; AI, search, translation and image services require an internet connection.
 
 ## Expanded food idea library
