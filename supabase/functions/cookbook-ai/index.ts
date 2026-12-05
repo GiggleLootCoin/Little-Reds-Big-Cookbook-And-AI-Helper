@@ -151,23 +151,39 @@ Deno.serve(async (req: Request) => {
       try { result = JSON.parse(raw); } catch { return reply({ error: "The voice service returned an unreadable response." }, 502); }
       const audioPart = (result?.candidates?.[0]?.content?.parts || []).find((part: any) => part?.inlineData?.data);
       if (!audioPart?.inlineData?.data) return reply({ error: "The voice service returned no playable audio." }, 502);
-      const pcmBinary = atob(String(audioPart.inlineData.data));
-      const pcm = new Uint8Array(pcmBinary.length);
-      for (let i = 0; i < pcm.length; i += 1) pcm[i] = pcmBinary.charCodeAt(i);
-      const rateMatch = String(audioPart.inlineData.mimeType || "").match(/rate=(\d+)/i);
-      const sampleRate = rateMatch ? Number(rateMatch[1]) : 24000;
-      const wav = new Uint8Array(44 + pcm.length);
-      const view = new DataView(wav.buffer);
-      const write = (offset: number, value: string) => { for (let i = 0; i < value.length; i += 1) wav[offset + i] = value.charCodeAt(i); };
-      write(0, "RIFF"); view.setUint32(4, 36 + pcm.length, true); write(8, "WAVE");
-      write(12, "fmt "); view.setUint32(16, 16, true); view.setUint16(20, 1, true);
-      view.setUint16(22, 1, true); view.setUint32(24, sampleRate, true);
-      view.setUint32(28, sampleRate * 2, true); view.setUint16(32, 2, true);
-      view.setUint16(34, 16, true); write(36, "data"); view.setUint32(40, pcm.length, true);
-      wav.set(pcm, 44);
+      const audioBinary = atob(String(audioPart.inlineData.data));
+      const audioBytes = new Uint8Array(audioBinary.length);
+      for (let i = 0; i < audioBytes.length; i += 1) audioBytes[i] = audioBinary.charCodeAt(i);
+      const returnedMimeType = String(audioPart.inlineData.mimeType || "").toLowerCase();
+      // Gemini 3.8 TTS returns a complete WAV file by default. Preserve its
+      // existing RIFF header; wrapping it again creates an invalid nested WAV.
+      const isWav = audioBytes.length >= 12 &&
+        audioBytes[0] === 0x52 && audioBytes[1] === 0x49 &&
+        audioBytes[2] === 0x46 && audioBytes[3] === 0x46 &&
+        audioBytes[8] === 0x57 && audioBytes[9] === 0x41 &&
+        audioBytes[10] === 0x56 && audioBytes[11] === 0x45;
+      let playableAudio = audioBytes;
+      if (!isWav) {
+        // Only raw linear PCM can safely be wrapped in a basic WAV container.
+        if (!/^audio\\/(?:l16|pcm)(?:;|$)/i.test(returnedMimeType)) {
+          return reply({ error: "The voice service returned an unsupported audio format: " + (returnedMimeType || "unknown") }, 502);
+        }
+        const rateMatch = returnedMimeType.match(/rate=(\\d+)/i);
+        const sampleRate = rateMatch ? Number(rateMatch[1]) : 24000;
+        const wav = new Uint8Array(44 + audioBytes.length);
+        const view = new DataView(wav.buffer);
+        const write = (offset: number, value: string) => { for (let i = 0; i < value.length; i += 1) wav[offset + i] = value.charCodeAt(i); };
+        write(0, "RIFF"); view.setUint32(4, 36 + audioBytes.length, true); write(8, "WAVE");
+        write(12, "fmt "); view.setUint32(16, 16, true); view.setUint16(20, 1, true);
+        view.setUint16(22, 1, true); view.setUint32(24, sampleRate, true);
+        view.setUint32(28, sampleRate * 2, true); view.setUint16(32, 2, true);
+        view.setUint16(34, 16, true); write(36, "data"); view.setUint32(40, audioBytes.length, true);
+        wav.set(audioBytes, 44);
+        playableAudio = wav;
+      }
       let binary = "";
       const chunkSize = 0x8000;
-      for (let i = 0; i < wav.length; i += chunkSize) binary += String.fromCharCode(...wav.subarray(i, Math.min(i + chunkSize, wav.length)));
+      for (let i = 0; i < playableAudio.length; i += chunkSize) binary += String.fromCharCode(...playableAudio.subarray(i, Math.min(i + chunkSize, playableAudio.length)));
       return reply({ audioBase64: btoa(binary), mimeType: "audio/wav", voice, language, mode: "gemini-cloud-tts" });
     }
 
