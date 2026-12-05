@@ -76,7 +76,7 @@ function makeContents(messages: any[]) {
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method === "GET") {
-    return reply({ ok: true, service: "Little Red's Big Cookbook AI", aiConfigured: Boolean(Deno.env.get("GEMINI_API_KEY")) });
+    return reply({ ok: true, service: "Little Red's Big Cookbook AI", aiConfigured: Boolean(Deno.env.get("GEMINI_API_KEY")), liveSearchAvailable: false, model: "gemini-3.5-flash-lite" });
   }
   if (req.method !== "POST") return reply({ error: "Use POST for this endpoint." }, 405);
 
@@ -94,18 +94,16 @@ Deno.serve(async (req: Request) => {
       if (!messages.length) return reply({ error: "Please enter a message first." }, 400);
       const system = cleanText(systemMessage?.content, 12000) ||
         "You are Red’s AI Helper inside Little Red’s Big Cookbook. Be accurate, warm, practical and concise. For cooking, use metric measurements by default, give realistic timings and safe food handling guidance. Do not invent facts or sources. Distinguish verified facts from uncertainty.";
-      const result = await gemini(messages, { system, webSearch: payload.webSearch === true });
+      const result = await gemini(messages, { system, webSearch: false });
       return reply({ answer: result.answer, sources: result.sources, mode: payload.webSearch ? "gemini-live-search" : "gemini" });
     }
 
     if (route === "/api/search") {
-      const query = cleanText(payload.query, 1200).trim();
-      if (!query) return reply({ error: "Enter something to search for." }, 400);
-      const result = await gemini([{ role: "user", parts: [{ text: "Search the live public web for this query. Return a useful concise summary and cite the actual pages found. Query: " + query }] }], {
-        system: "You are a live web research assistant. Search the web now. Do not invent URLs or pretend a search succeeded if it did not.",
-        webSearch: true,
-      });
-      return reply({ results: result.sources.map((s: any) => ({ ...s, snippet: result.answer })), summary: result.answer });
+      // Gemini 3.x Google Search grounding is unavailable on the free API tier.
+      // Do not make a paid search request or pretend live results were retrieved.
+      return reply({
+        error: "Live web search is not enabled in this free-only build. Google Search grounding for Gemini 3.x requires a billing-enabled tier, so no paid search request was made."
+      }, 503);
     }
 
     if (route === "/api/ask-image") {
@@ -137,7 +135,7 @@ Deno.serve(async (req: Request) => {
   } catch (error) {
     const message = error instanceof Error ? error.message : "The AI service is temporarily unavailable.";
     console.error("cookbook-ai:", message);
-    const upstreamStatus = Number(message.match(/Gemini returned HTTP (\\d{3})/)?.[1] || 0);
+    const upstreamStatus = Number(message.split("Gemini returned HTTP ")[1]?.slice(0, 3) || 0);
     // Preserve quota/rate-limit status so the browser can cool down and use a free fallback.
     return reply({ error: message }, upstreamStatus === 429 ? 429 : 502);
   }
