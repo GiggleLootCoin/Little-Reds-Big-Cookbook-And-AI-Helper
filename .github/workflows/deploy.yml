@@ -38,7 +38,7 @@ jobs:
             signal: AbortSignal.timeout(30000)
           });
           const data = await response.json().catch(() => ({}));
-          if (!response.ok || !Array.isArray(data.results) || data.results.length === 0 || !data.results[0]?.url) {
+          if (!response.ok || !Array.isArray(data.results) || data.results.length === 0 || !data.results[0]?.url || data.mode !== 'gemini-2.5-flash-google-search') {
             console.error('Live Google Search did not return citable sources:', response.status, data);
             process.exit(1);
           }
@@ -113,8 +113,8 @@ jobs:
             process.exit(1);
           }
           console.log('Gemini API key configured in the active Edge Function:', Boolean(data.aiConfigured));
-          if (!data.aiConfigured) {
-            console.error('GEMINI_API_KEY is not configured in this Supabase project.');
+          if (!data.aiConfigured || data.liveSearchAvailable !== true || data.searchModel !== 'gemini-2.5-flash') {
+            console.error('Gemini or free Google Search grounding is not configured in this Supabase project.');
             process.exit(1);
           }
           NODE
