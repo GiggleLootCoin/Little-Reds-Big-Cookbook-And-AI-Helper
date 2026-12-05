@@ -1,13 +1,22 @@
-/* Optional seasonal snowfall: gentle, touch-safe and accessible. */
-.snow-toggle{min-height:34px;padding:0 10px;border:1px solid rgba(211,185,151,.5);border-radius:999px;background:linear-gradient(135deg,#34212a,#17151a);color:#f8e9e5;font-size:9px;font-weight:900;letter-spacing:.05em;white-space:nowrap;touch-action:manipulation;cursor:pointer}
-.snow-toggle[aria-pressed="true"]{border-color:#e7d8c6;background:linear-gradient(135deg,#76515e,#29232b);box-shadow:0 0 14px rgba(225,205,190,.18)}
-.snow-toggle:focus-visible{outline:2px solid #f5d9c8;outline-offset:3px}
+/* Layered, natural snowfall: a light canvas simulation with a touch-friendly toggle. */
+.snow-toggle{
+  min-height:36px;padding:0 12px;border:1px solid rgba(214,232,246,.48);
+  border-radius:999px;background:linear-gradient(135deg,#263849,#17212d 58%,#40202b);
+  color:#f5f8fc;font-size:9px;font-weight:900;letter-spacing:.06em;
+  white-space:nowrap;touch-action:manipulation;cursor:pointer;
+  box-shadow:0 5px 18px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.12);
+}
+.snow-toggle[aria-pressed="true"]{
+  border-color:rgba(224,241,255,.82);
+  background:linear-gradient(135deg,#52728c,#283e51 55%,#55303d);
+  box-shadow:0 0 20px rgba(183,216,241,.22),0 5px 18px rgba(0,0,0,.22);
+}
+.snow-toggle:focus-visible{outline:2px solid #e8f5ff;outline-offset:3px}
 .snow-toggle:disabled{opacity:.55;cursor:not-allowed}
-.snowfall-layer{position:fixed;inset:0;z-index:70;overflow:hidden;pointer-events:none;contain:strict;opacity:0;visibility:hidden;transition:opacity .35s ease}
-.snowfall-layer.is-visible{opacity:1;visibility:visible}
-.snowfall-layer span{position:absolute;top:-12px;width:5px;height:5px;border-radius:50%;background:rgba(255,250,245,.78);box-shadow:0 0 7px rgba(255,255,255,.45);animation-name:red-gentle-snow;animation-timing-function:linear;animation-iteration-count:infinite;will-change:transform}
-.snowfall-layer span:nth-child(3n){width:3px;height:3px;opacity:.55}
-.snowfall-layer span:nth-child(4n){width:7px;height:7px;opacity:.45;filter:blur(.4px)}
-@keyframes red-gentle-snow{0%{transform:translate3d(0,-3vh,0) rotate(0deg)}35%{transform:translate3d(18px,34vh,0) rotate(90deg)}70%{transform:translate3d(-13px,70vh,0) rotate(210deg)}100%{transform:translate3d(9px,112vh,0) rotate(360deg)}}
-@media(max-width:650px){.snow-toggle{min-height:38px;padding:0 8px;font-size:8px}.snowfall-layer span{box-shadow:0 0 4px rgba(255,255,255,.3)}}
-@media(prefers-reduced-motion:reduce){.snowfall-layer{display:none!important}.snow-toggle{transition:none}}
+.snowfall-canvas{
+  position:fixed;inset:0;z-index:70;display:block;pointer-events:none;
+  opacity:0;visibility:hidden;transition:opacity .5s ease;
+}
+.snowfall-canvas.is-visible{opacity:1;visibility:visible}
+@media(max-width:650px){.snow-toggle{min-height:38px;padding:0 10px;font-size:8px}}
+@media(prefers-reduced-motion:reduce){.snowfall-canvas{display:none!important}.snow-toggle{transition:none}}
