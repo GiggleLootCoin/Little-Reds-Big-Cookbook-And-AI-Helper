@@ -114,8 +114,8 @@ async function withProviderTimeout<T>(
   }
 }
 
-const SUPABASE_URL = 'https://pikjqncyiunmheyfgmll.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_f-dgKx9zNF-GRg1kTsnnnA_34W8_4G5';
+const SUPABASE_URL = 'https://rdwatjuozsvykkzpoqdw.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_QSgJJB_LAF_gvJT-caLPXA_tqnMBt-H';
 
 async function authHeaders() {
   // Guest access is intentional: signing in is optional, never required for AI.
