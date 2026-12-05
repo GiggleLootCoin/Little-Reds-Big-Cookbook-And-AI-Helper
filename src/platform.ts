@@ -116,6 +116,7 @@ async function withProviderTimeout<T>(
 
 const SUPABASE_URL = 'https://rdwatjuozsvykkzpoqdw.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_QSgJJB_LAF_gvJT-caLPXA_tqnMBt-H';
+const LIVE_WEB_SEARCH_ENABLED = false;
 
 let geminiCooldownUntil = 0;
 function geminiCoolingDown() {
@@ -240,6 +241,7 @@ async function askSupabaseGemini(messages: Array<{ role: string; content: string
 
 
 async function askSupabaseSearch(query: string, signal: AbortSignal) {
+  if (!LIVE_WEB_SEARCH_ENABLED) throw new Error('Live in-app web search is not available in this free-only build.');
   if (geminiCoolingDown()) throw new Error('Gemini is temporarily rate-limited. The app will use its community AI fallback for now.');
   const response = await fetch(SUPABASE_URL + '/functions/v1/cookbook-ai', {
     method: 'POST',
