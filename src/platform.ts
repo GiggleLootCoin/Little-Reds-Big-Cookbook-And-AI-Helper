@@ -117,6 +117,16 @@ async function withProviderTimeout<T>(
 const SUPABASE_URL = 'https://rdwatjuozsvykkzpoqdw.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_QSgJJB_LAF_gvJT-caLPXA_tqnMBt-H';
 
+let geminiCooldownUntil = 0;
+function geminiCoolingDown() {
+  return Date.now() < geminiCooldownUntil;
+}
+function markGeminiCooldown(detail: string) {
+  const retry = detail.match(/"retryDelay"\\s*:\\s*"([0-9.]+)s"/i);
+  const delayMs = retry ? Number(retry[1]) * 1000 : 10 * 60 * 1000;
+  geminiCooldownUntil = Math.max(geminiCooldownUntil, Date.now() + Math.min(delayMs, 24 * 60 * 60 * 1000));
+}
+
 async function authHeaders() {
   // Guest access is intentional: signing in is optional, never required for AI.
   // Supabase's publishable key identifies the public app; the Edge Function
@@ -199,6 +209,7 @@ async function askSupabaseImage(image: string, mimeType: string, question: strin
     signal,
   });
   const result = await response.json().catch(() => ({}));
+  if (response.status === 429) markGeminiCooldown(String(result?.error || ''));
   if (!response.ok || typeof result?.answer !== 'string' || !result.answer.trim()) {
     throw new Error(result?.error || 'Supabase photo analysis returned HTTP ' + response.status + '.');
   }
@@ -219,6 +230,7 @@ async function askSupabaseGemini(messages: Array<{ role: string; content: string
     signal,
   });
   const result = await response.json().catch(() => ({}));
+  if (response.status === 429) markGeminiCooldown(String(result?.error || result?.detail || ''));
   if (!response.ok || typeof result?.answer !== 'string' || !result.answer.trim()) {
     const detail = result?.detail ? ' ' + String(result.detail).slice(0, 180) : '';
     throw new Error((result?.error || 'Supabase Gemini returned HTTP ' + response.status + '.') + detail);
@@ -228,6 +240,7 @@ async function askSupabaseGemini(messages: Array<{ role: string; content: string
 
 
 async function askSupabaseSearch(query: string, signal: AbortSignal) {
+  if (geminiCoolingDown()) throw new Error('Gemini is temporarily rate-limited. The app will use its community AI fallback for now.');
   const response = await fetch(SUPABASE_URL + '/functions/v1/cookbook-ai', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...(await authHeaders()) },
@@ -235,6 +248,7 @@ async function askSupabaseSearch(query: string, signal: AbortSignal) {
     signal,
   });
   const result = await response.json().catch(() => ({}));
+  if (response.status === 429) markGeminiCooldown(String(result?.error || ''));
   if (!response.ok || !Array.isArray(result?.results) || !result.results.length) {
     throw new Error(result?.error || 'Live web search returned no usable results.');
   }
@@ -291,7 +305,7 @@ async function askHostedAI(messages: Array<{ role: string; content: string }>, l
       }
     }
     const providers: Array<[string, () => Promise<{ answer: string; sources: Array<{ title: string; url: string }> }>]> = [];
-    providers.push(['Supabase Gemini', async () => withProviderTimeout(
+    if (!geminiCoolingDown()) providers.push(['Supabase Gemini', async () => withProviderTimeout(
       // Search results were already retrieved above; do not run a second Gemini web search.
       signal => askSupabaseGemini(workingMessages, language, signal, false),
       controller.signal,
@@ -431,14 +445,16 @@ export const api = {
       const controller = new AbortController();
       const timer = window.setTimeout(() => controller.abort(), 90000);
       try {
-        try {
-          const result = await askSupabaseImage(imageBase64, mimeType, question, controller.signal);
-          return { data: { answer: result.answer, mode: result.mode || result.provider || 'supabase-photo-analysis', sources: result.sources || [] } };
-        } catch (primaryError: any) {
-          if (controller.signal.aborted) throw primaryError;
-          const answer = await askVexaImage(imageBase64, mimeType, question, controller.signal);
-          return { data: { answer, mode: 'vexa-photo-analysis', sources: [] } };
+        if (!geminiCoolingDown()) {
+          try {
+            const result = await askSupabaseImage(imageBase64, mimeType, question, controller.signal);
+            return { data: { answer: result.answer, mode: result.mode || result.provider || 'supabase-photo-analysis', sources: result.sources || [] } };
+          } catch (primaryError: any) {
+            if (controller.signal.aborted) throw primaryError;
+          }
         }
+        const answer = await askVexaImage(imageBase64, mimeType, question, controller.signal);
+        return { data: { answer, mode: 'vexa-photo-analysis', sources: [] } };
       } finally {
         window.clearTimeout(timer);
       }
