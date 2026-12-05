@@ -57,9 +57,9 @@ test('the cloud voice endpoint validates input and returns playable WAV audio', 
   assert.ok(edge.includes('unsupported audio format'));
   assert.ok(edge.includes('mimeType: "audio/wav"'));
   assert.ok(edge.includes('Deno.env.get("GEMINI_API_KEY")'));
-  assert.ok(edge.includes('gemini-2.5-flash'));
-  assert.ok(edge.includes('google_search'));
-  assert.ok(edge.includes('groundingSupports'));
+  assert.ok(edge.includes('searchKeylessWeb(query)'));
+  assert.ok(!edge.includes('google_search'));
+  assert.ok(edge.includes('https://wiby.me/'));
   assert.ok(edge.includes('route === "/api/search"'));
   assert.ok(edge.includes('route === "/api/check-password"'));
   assert.ok(edge.includes('api.pwnedpasswords.com/range/'));
