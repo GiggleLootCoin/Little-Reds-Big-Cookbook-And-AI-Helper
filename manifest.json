@@ -11,8 +11,8 @@
   "orientation": "any",
   "icons": [
     {
-      "src": "./images/cookbook-cover-original.png",
-      "sizes": "4096x4096",
+      "src": "./IMG_b8cfd2e4-ade5-4b7f-ba9d-c5e8f5f345d4.png",
+      "sizes": "1024x1024",
       "type": "image/png",
       "purpose": "any"
     },
