@@ -45,7 +45,7 @@ This is a **free, public, phone-first cookbook pilot**. Browsing, the AI helper 
 - Gemini 3.x Google Search grounding is not available on the free API tier. The `/api/search` route now returns a clear unavailable response and does not make paid search requests. Live in-app web search is therefore a known missing feature, not a verified capability.
 - The app marks current-information replies as not live-verified when search is unavailable. It must never invent sources or imply it has searched.
 - Photo analysis uses the Supabase Gemini route with a Vexa fallback in the browser. A fresh end-to-end guest photo-analysis test is still required.
-- Image generation uses the Pollinations image endpoint; a fresh end-to-end image check is still required after the current backend changes.
+- Image generation now tries Vexa community Flux and Vexa HD quality endpoints. The old keyless Pollinations endpoints were retired; the current Pollinations API uses spending keys, so this free-only build deliberately does not use the creator’s Pollinations balance. A fresh end-to-end Vexa image check is still required.
 - Community inference, vision and image-generation services may be rate-limited, queued, changed or unavailable. Never promise unlimited service.
 - An offline kitchen helper is only a limited fallback, not full general AI.
 - No local GGUF model or model-upload workflow is part of this cookbook.
@@ -54,7 +54,7 @@ This is a **free, public, phone-first cookbook pilot**. Browsing, the AI helper 
 
 - Public cookbook browsing, guest AI chat and the main cookbook pages do not require an account. Sign-in is optional; local personal data remains on the current device. No payment or subscription is required.
 - Recipe Box, favourites, chat history, saved memory and gallery are stored locally in each browser. They do not sync between devices.
-- The app depends on third-party providers for online AI, photo analysis and image creation. Their free availability can change without notice. Live in-app web search is deliberately disabled until a no-cost search provider can be connected; do not enable paid Google Search grounding without explicit approval.
+- The app depends on third-party providers for online AI, photo analysis and image creation. Their free availability can change without notice. Vexa image generation may be queued or temporarily unavailable; the app must show a clear failure instead of a broken image. Live in-app web search is deliberately disabled until a no-cost search provider can be connected; do not enable paid Google Search grounding without explicit approval.
 - The Gemini key remains in Supabase Edge Function secrets. Never ask the creator to paste a private key into chat or commit it to GitHub.
 - The public AI endpoint is intentionally accessible without sign-in. It has a best-effort in-memory limit of 20 POST requests per IP per warm function instance per minute. This is not a globally shared or abuse-proof limit; provider quotas still apply.
 - Browser speech recognition, available installed speech voices and hands-free turn-taking depend on the browser and Android device. The physical Galaxy A12 experience must be confirmed by an actual device test; automated checks cannot prove speaker playback or microphone behaviour.
