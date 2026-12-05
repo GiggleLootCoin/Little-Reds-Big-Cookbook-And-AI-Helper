@@ -1568,6 +1568,39 @@ function App() {
       source.start(0);
     } catch (error: any) {
       if (requestId !== speechRequestRef.current) return;
+      // Silent local fallback: Android/Chrome device voices keep spoken replies
+      // available when the cloud neural voice is throttled or temporarily offline.
+      const localSpeech = window.speechSynthesis;
+      if (localSpeech && typeof SpeechSynthesisUtterance !== 'undefined') {
+        try {
+          localSpeech.cancel();
+          const utterance = new SpeechSynthesisUtterance(clean);
+          utterance.lang = locale || 'en-GB';
+          utterance.rate = 1;
+          utterance.pitch = 1;
+          const availableVoices = localSpeech.getVoices();
+          const languagePrefix = utterance.lang.toLowerCase().split('-')[0];
+          const matchingVoice = availableVoices.find(item => item.lang.toLowerCase() === utterance.lang.toLowerCase())
+            || availableVoices.find(item => item.lang.toLowerCase().startsWith(languagePrefix));
+          if (matchingVoice) utterance.voice = matchingVoice;
+          utterance.onend = () => {
+            if (requestId !== speechRequestRef.current) return;
+            setVoiceSpeaking(false); setPageAudioBusy(false); setSpeechStatus('Spoken reply finished.');
+            if (handsFreeRef.current) window.setTimeout(() => mic(), 500);
+          };
+          utterance.onerror = () => {
+            if (requestId !== speechRequestRef.current) return;
+            setVoiceSpeaking(false); setPageAudioBusy(false);
+            setSpeechStatus('Spoken playback is unavailable on this device.');
+            if (handsFreeRef.current) window.setTimeout(() => mic(), 900);
+          };
+          setVoiceSpeaking(true); setPageAudioBusy(true); setSpeechStatus('Speaking…');
+          localSpeech.speak(utterance);
+          return;
+        } catch {
+          // Fall through to the normal recovery state if the device engine fails.
+        }
+      }
       setVoiceSpeaking(false); setPageAudioBusy(false);
       setSpeechStatus(String(error?.message || 'The online voice service is temporarily unavailable.'));
       if (handsFreeRef.current) window.setTimeout(() => mic(), 900);
