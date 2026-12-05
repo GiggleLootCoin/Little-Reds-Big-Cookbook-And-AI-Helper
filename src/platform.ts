@@ -263,7 +263,7 @@ function requiresLiveWebSearch(messages: Array<{ role: string; content: string }
 
 async function askHostedAI(messages: Array<{ role: string; content: string }>, language: string) {
   const controller = new AbortController();
-  const timer = window.setTimeout(() => controller.abort(), 78000);
+  const timer = window.setTimeout(() => controller.abort(), 95000);
   const failures: string[] = [];
   const needsLiveSearch = requiresLiveWebSearch(messages);
   try {
@@ -298,21 +298,24 @@ async function askHostedAI(messages: Array<{ role: string; content: string }>, l
     )]);
     providers.push(
       ['Vexa AI', async () => ({
-        answer: await withProviderTimeout(signal => askVexaAI(workingMessages, signal), controller.signal, 22000),
+        answer: await withProviderTimeout(signal => askVexaAI(workingMessages, signal), controller.signal, 16000),
         sources: [],
       })],
       ['Kilo free model router', async () => ({
-        answer: await withProviderTimeout(signal => askKiloAI(workingMessages, signal), controller.signal, 24000),
+        answer: await withProviderTimeout(signal => askKiloAI(workingMessages, signal), controller.signal, 16000),
         sources: [],
       })],
     );
-    const attempts = providers.map(async ([name, run]) => ({ name, result: await run() }));
+    // Try providers one at a time. Promise.any would send every conversation to
+    // every provider at once, waste requests and share private chat context more widely.
     let winner: { name: string; result: { answer: string; sources: Array<{ title: string; url: string }> } } | null = null;
-    try {
-      winner = await Promise.any(attempts);
-    } catch (error: any) {
-      const reasons = Array.isArray(error?.errors) ? error.errors : [];
-      failures.push(...reasons.map((reason: any, index: number) => providers[index]?.[0] + ': ' + (reason?.message || 'unavailable')));
+    for (const [name, run] of providers) {
+      try {
+        winner = { name, result: await run() };
+        break;
+      } catch (error: any) {
+        failures.push(name + ': ' + String(error?.message || 'unavailable').slice(0, 180));
+      }
     }
     if (winner) {
       const { name, result } = winner;
