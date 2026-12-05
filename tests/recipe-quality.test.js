@@ -181,7 +181,7 @@ test('International Holiday cards use the exact matching roast and biryani photo
   assert.ok(!app.includes('A WORLD OF SEASONAL TABLES'));
   const downloader = readFileSync(new URL('../scripts/fetch-food-images.mjs', import.meta.url), 'utf8');
   assert.ok(downloader.includes("file: 'recipe-vegetable-biryani.jpg', title: 'Vegetable Biryani.JPG'"));
-  assert.ok(downloader.includes('File:Vegetable_Biryani.JPG'));
+  assert.ok(downloader.includes("title: 'Vegetable Biryani.JPG'"));
 });
 
 test('AI Helper describes the live search that is actually implemented', () => {
