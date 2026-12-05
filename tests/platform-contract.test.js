@@ -396,3 +396,12 @@ test('cloud voice automatically falls back to the device speech engine', async (
   assert.ok(voice.includes('utterance.onend'));
   assert.ok(voice.includes('if (handsFreeRef.current) window.setTimeout(() => mic(), 500)'));
 });
+
+
+test('anonymous image generation retries through the Horde default scheduler if a selected model rejects a job', async () => {
+  const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
+  assert.ok(edge.includes('const fallbackBody = { ...requestBody }'));
+  assert.ok(edge.includes('delete fallbackBody.models'));
+  assert.ok(edge.includes('selectedModel = undefined'));
+  assert.ok(edge.includes('another compatible volunteer worker'));
+});
