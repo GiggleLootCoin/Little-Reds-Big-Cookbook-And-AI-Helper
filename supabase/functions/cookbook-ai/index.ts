@@ -147,11 +147,11 @@ Deno.serve(async (req: Request) => {
     }
 
     if (route === "/api/generate-image") {
-      const prompt = cleanText(payload.prompt, 1000).trim();
-      if (!prompt) return reply({ error: "Describe the image you want to create." }, 400);
-      const imageUrl = "https://image.pollinations.ai/prompt/" + encodeURIComponent(prompt) +
-        "?width=1024&height=1024&model=flux&nologo=true&safe=true";
-      return reply({ imageUrl, mimeType: "image/jpeg", mode: "pollinations-image" });
+      // The current Pollinations API uses a spending key. Do not consume the creator's balance.
+      // The browser will try the free Vexa community image providers instead.
+      return reply({
+        error: "Paid Pollinations image generation is disabled in this free-only build. Trying the free community image providers instead."
+      }, 503);
     }
 
     return reply({ error: "Unknown AI route: " + route }, 404);
