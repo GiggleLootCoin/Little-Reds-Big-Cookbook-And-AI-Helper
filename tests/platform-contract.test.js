@@ -17,7 +17,7 @@ test('browser client calls the existing private Supabase AI function', () => {
   assert.doesNotMatch(platform, /GEMINI_API_KEY\s*[:=]/);
 });
 
-test('image-generation capability questions are answered honestly instead of claiming the unavailable feature works', async () => {
+test('image-generation capability questions describe the free provider and its availability limits', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const source = app.split('function isImageGenerationCapabilityQuestion(message: string) {')[1]?.split('\n}')[0] || '';
   const literal = source.match(/return (\/.+\/i)\.test\(message\.trim\(\)\)/)?.[1];
@@ -30,23 +30,23 @@ test('image-generation capability questions are answered honestly instead of cla
   assert.equal(matcher.test('Does this app generate images?'), true);
   assert.equal(matcher.test('Generate an image of a red rose'), false);
   assert.ok(app.includes('if (isImageGenerationCapabilityQuestion(text))'));
-  assert.ok(app.includes('Not at the moment. The free image-generation services are currently unavailable, and paid generation is switched off so nothing can spend money.'));
+  assert.ok(app.includes('Yes. The AI Creative Studio can create original images using free community image providers.'));
   assert.ok(!app.includes('Yes. I can create original images from your description and save successful creations to My Gallery.'));
-  assert.ok(app.includes('Image creation is temporarily unavailable because the free services are not responding.'));
+  assert.ok(app.includes('Image creation uses free community providers; availability depends on their capacity and fair-use limits.'));
 });
 
 test('photo MIME validation accepts only supported image formats', () => {
   assert.ok(platform.includes(String.raw`/^image\/(jpeg|png|webp)$/i`));
 });
 
-test('live search is clearly disabled on the free-only build instead of making paid grounding calls', async () => {
+test('live search uses Gemini 2.5 Flash Google Search grounding', async () => {
   const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
   assert.ok(platform.includes('function requiresLiveWebSearch'));
   assert.ok(platform.includes("route: '/api/search'"));
   assert.ok(platform.includes('askSupabaseSearch(query, signal)'));
-  assert.ok(edge.includes('Live web search is not enabled in this free-only build'));
-  assert.ok(edge.includes('Google Search grounding for Gemini 3.x requires a billing-enabled tier'));
-  assert.ok(edge.includes('}, 503);'));
+  assert.ok(edge.includes('model: "gemini-2.5-flash"'));
+  assert.ok(edge.includes('webSearch: true'));
+  assert.ok(edge.includes('gemini-2.5-flash-google-search'));
   assert.ok(platform.includes('not checked against current sources'));
 });
 
@@ -65,8 +65,8 @@ test('AI helper sidebar explains local storage and online provider sharing accur
 
 test('project documentation accurately describes unavailable live search and image generation', async () => {
   const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8');
-  assert.ok(readme.includes('Live in-app web search is currently disabled in the free-only build'));
-  assert.ok(readme.includes('free image-generation service is currently returning errors'));
+  assert.ok(readme.includes('Live web search uses Gemini 2.5 Flash with Google Search grounding'));
+  assert.ok(readme.includes('free image generation uses the Vexa community image API'));
   assert.ok(readme.includes('paid generation is disabled'));
   assert.ok(!readme.includes('Live search sends the search query to public search services.'));
 });
@@ -93,7 +93,7 @@ test('assistant shows a clear, friendly message when a request cannot connect', 
 test('web-search capability questions are answered directly without searching generic terms', () => {
   assert.ok(platform.includes('function isWebSearchCapabilityQuestion'));
   assert.ok(platform.includes("mode: 'web-search-capability'"));
-  assert.ok(platform.includes('Live in-app web search is not enabled in this free-only build'));
+  assert.ok(platform.includes('Yes. I can search the live web using Gemini 2.5 Flash with Google Search grounding'));
   assert.ok(platform.includes('if (isWebSearchCapabilityQuestion(latest)) return false'));
   assert.ok(platform.includes('function getLiveSearchQuery'));
   assert.ok(platform.includes('const query = getLiveSearchQuery(latestUserMessage)'));
@@ -128,7 +128,7 @@ test('ordinary research wording is recognised by the actual client search matche
   assert.equal(matcher.test('Can you find me a source about this?'), true);
   assert.equal(matcher.test('What is the latest guidance today?'), true);
   assert.equal(matcher.test('Explain how yeast works in bread'), false);
-  assert.ok(platform.includes('Live in-app web search is not available in this free-only build'));
+  assert.ok(platform.includes('Live web search could not be completed'));
 });
 
 test('the service worker shipped by Vite uses the same fresh cache version as its source copy', async () => {
@@ -293,13 +293,13 @@ test('AI chat and main navigation do not require an account for guest use', asyn
 });
 
 
-test('Gemini gateway preserves the cookbook system prompt and uses the current text model without paid search', async () => {
+test('Gemini gateway preserves the cookbook system prompt and exposes free search grounding', async () => {
   const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
   assert.ok(edge.includes('gemini-3.5-flash-lite'));
   assert.ok(edge.includes('const systemMessage = incomingMessages.find'));
   assert.ok(edge.includes('cleanText(systemMessage?.content, 12000)'));
   assert.ok(edge.includes('webSearch: false'));
-  assert.ok(edge.includes('liveSearchAvailable: false'));
+  assert.ok(edge.includes('liveSearchAvailable: Boolean(Deno.env.get("GEMINI_API_KEY"))'));
 });
 
 test('AI providers are tried sequentially and Gemini quota errors trigger a cooldown', () => {
@@ -328,14 +328,14 @@ test('cookbook section and inspiration counts agree with the actual content', as
 });
 
 
-test('image creation uses free Vexa community providers and never spends a Pollinations balance', async () => {
+test('image creation proxies free Vexa HD and Flux providers without a paid key', async () => {
   const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
   assert.ok(platform.includes("https://vexa-ai.pages.dev/image"));
   assert.ok(platform.includes("model: 'flux'"));
   assert.ok(platform.includes("model: 'hd'"));
   assert.doesNotMatch(platform, /image\.pollinations\.ai|text\.pollinations\.ai/);
-  assert.ok(edge.includes('Paid Pollinations image generation is disabled in this free-only build'));
-  assert.ok(edge.includes('}, 503);'));
+  assert.ok(edge.includes('Vexa community HD/Flux'));
+  assert.ok(edge.includes('mode: "vexa-free-" + option.model'));
 });
 
 
