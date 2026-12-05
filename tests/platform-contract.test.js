@@ -342,7 +342,7 @@ test('image creation proxies free Vexa HD and Flux providers without a paid key'
 test('live Google Search uses a database-backed daily cap and fails closed before any paid call', async () => {
   const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
   const migration = await readFile(new URL('../supabase/migrations/20261205131100_free_google_search_daily_cap.sql', import.meta.url), 'utf8');
-  assert.ok(edge.includes('async function consumeFreeSearchRequest()')));
+  assert.ok(edge.includes('async function consumeFreeSearchRequest()'));
   assert.ok(edge.includes('SUPABASE_SERVICE_ROLE_KEY'));
   assert.ok(edge.includes('/rest/v1/rpc/consume_free_search_request'));
   assert.ok(edge.includes('no paid search request was sent'));
