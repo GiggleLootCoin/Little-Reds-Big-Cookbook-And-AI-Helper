@@ -26,6 +26,6 @@ test('installable manifest provides standard app icons and a relative scope', as
   assert.ok(cookbookCover.length > 1000, 'the original cookbook cover artwork must be bundled');
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
   assert.ok(html.includes('rel="manifest"'));
-  assert.ok(html.includes('rel="apple-touch-icon" href="./images/cookbook-cover-original.png"'));
+  assert.ok(html.includes('rel="apple-touch-icon" href="./IMG_b8cfd2e4-ade5-4b7f-ba9d-c5e8f5f345d4.png'));
 
 });
