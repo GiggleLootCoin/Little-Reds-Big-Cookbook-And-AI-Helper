@@ -30,17 +30,15 @@ jobs:
       - name: Check Supabase Gemini secret configuration
         run: |
           node --input-type=module <<'NODE'
-          const response = await fetch('https://pikjqncyiunmheyfgmll.supabase.co/functions/v1/cookbook-ai?health=1&probe=1', {
+          const response = await fetch('https://rdwatjuozsvykkzpoqdw.supabase.co/functions/v1/cookbook-ai?health=1&probe=1', {
             headers: { 'Origin': 'https://gigglelootcoin.github.io' }
           });
           const result = await response.json();
-          if (!response.ok || result.ok !== true) throw new Error('Supabase health endpoint returned HTTP ' + response.status + '.');
+          if (!response.ok || result.ok !== true) throw new Error('Supabase AI gateway health check returned HTTP ' + response.status + '.');
+          console.log('Supabase AI gateway is responding.');
+          console.log('Gemini API key configured:', result.aiConfigured === true);
           if (result.aiConfigured !== true) {
-            console.warn('The main AI connection is not configured yet; available fallback replies remain in place.');
-          } else if (result.geminiReachable !== true) {
-            console.warn('The main AI key is present, but its configured model could not be reached: ' + (result.geminiError || 'no further detail'));
-          } else {
-            console.log('Main AI connection and configured model are reachable: ' + result.model);
+            console.warn('GEMINI_API_KEY is not visible to this Edge Function. The cookbook may use its community fallback providers instead.');
           }
           NODE
       - name: Configure GitHub Pages
