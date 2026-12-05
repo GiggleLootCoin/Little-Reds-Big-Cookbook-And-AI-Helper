@@ -434,7 +434,7 @@ export const api = {
       const requestMessages = [{ role: 'system', content: system }, ...workingMessages];
       const latestUserMessage = [...workingMessages].reverse().find((m: any) => m && m.role === 'user')?.content || '';
       if (isWebSearchCapabilityQuestion(latestUserMessage)) {
-        return { data: { answer: 'Yes. I can search the live web using Gemini 2.5 Flash with Google Search grounding, subject to Google's free-tier daily limits.', mode: 'web-search-capability', sources: [] } };
+        return { data: { answer: "Yes. I can search the live web using Gemini 2.5 Flash with Google Search grounding, subject to Google's free-tier daily limits.", mode: 'web-search-capability', sources: [] } };
       }
       try {
         const result = await askHostedAI(requestMessages, language);
