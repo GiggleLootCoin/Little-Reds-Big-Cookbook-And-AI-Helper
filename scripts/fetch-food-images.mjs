@@ -226,12 +226,6 @@ async function downloadCuratedFoodPhotos() {
     '<li>Roasted chicken: Amanda Lim — <a href="https://unsplash.com/photos/roasted-chicken-on-black-metal-grill-e_A-SFvqV08" rel="noreferrer">Unsplash</a></li>' +
     '<li>Tomato soup: Kaptured by Kasia — <a href="https://unsplash.com/photos/a-bowl-of-tomato-soup-with-croutons-and-spinach-8q13bAl89uQ" rel="noreferrer">Unsplash</a></li>' +
     '</ul>' +
-    '<h2>Recipe photograph replacements</h2><ul>' +
-    '<li>Garlic prawn pasta: UY VO — <a href="https://unsplash.com/photos/pasta-with-shrimps-lH2kooyMxb8" rel="noreferrer">Unsplash</a></li>' +
-    '<li>Beef and vegetable stew: Eric Zhu — <a href="https://unsplash.com/photos/beef-stew-served-on-dish-a-gPTenlS0U" rel="noreferrer">Unsplash</a></li>' +
-    '<li>Egg fried rice: Uday Agastya — <a href="https://unsplash.com/photos/a-close-up-of-a-plate-of-food-on-a-table-XiPhmoXDCQ8" rel="noreferrer">Unsplash</a></li>' +
-    '<li>Fish and chips: Tomi Saputra — <a href="https://unsplash.com/photos/fish-and-chips-with-lemon-and-sauce-on-a-plate-faHiAEp7YvA" rel="noreferrer">Unsplash</a></li>' +
-    '</ul>' +
     '<h2>Section photograph credits</h2><ul>' +
     '<li>Ingredient discovery greens: Unsplash — <a href="https://images.unsplash.com/photo-1540420773420-3366772f4999" rel="noreferrer">source photograph</a></li>' +
     '<li>Fruit, seeds and spice bowls: Joanie Simon — <a href="https://unsplash.com/photos/an-overhead-shot-of-fruits-seeds-and-spices-in-bowls-2r8BzVYZIeo" rel="noreferrer">Unsplash</a></li>' +
