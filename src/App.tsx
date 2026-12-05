@@ -1731,7 +1731,7 @@ function App() {
     let imagePromptForFallback = '';
     try {
       if (isImageGenerationCapabilityQuestion(text)) {
-        const capabilityReply = "Yes. The AI Creative Studio tries AI Horde's free volunteer network first. If anonymous access is restricted, it offers FreeWebImage as an external no-login fallback. Neither requires a payment card.";
+        const capabilityReply = "Yes. The AI Creative Studio uses AI Horde's free volunteer network first. If it cannot complete a request, it can offer a link to FreeWebImage as a separate external option. That external site is not an automatic in-app fallback, and its own availability and terms apply.";
         setChat(current => [...current, { role: 'assistant', content: capabilityReply }]);
         speakReply(capabilityReply);
         return;
