@@ -52,6 +52,9 @@ test('the cloud voice endpoint validates input and returns playable WAV audio', 
   assert.ok(edge.includes('cleanText(payload.text, 4200)'));
   assert.ok(edge.includes('write(0, "RIFF")'));
   assert.ok(edge.includes('write(8, "WAVE")'));
+  assert.ok(edge.includes('const isWav = audioBytes.length >= 12'));
+  assert.ok(edge.includes('playableAudio = audioBytes'));
+  assert.ok(edge.includes('unsupported audio format'));
   assert.ok(edge.includes('mimeType: "audio/wav"'));
   assert.ok(edge.includes('Deno.env.get("GEMINI_API_KEY")'));
 });
