@@ -77,17 +77,27 @@ test('food photography build requests high-resolution, high-quality originals', 
   assert.ok(downloader.includes("console.log('Bundled ' + completed + '/' + (photoIds.length + curatedFoodPhotos.length)"), 'the build must report the complete image bundle');
 });
 
-test('explanatory knowledge sections have subject-matched local photographs and build-time checks', async () => {
+test('knowledge sections use distinct local still-life photographs without stock people', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const downloader = await readFile(new URL('../scripts/fetch-food-images.mjs', import.meta.url), 'utf8');
   const verifier = await readFile(new URL('../scripts/verify-section-images.mjs', import.meta.url), 'utf8');
-  assert.match(app, /const knowledgeSectionImages:/);
-  for (const photo of ['photo-1687592847050-65b620684c9f', 'photo-1701190884222-a2139c70ab84', 'photo-1556910636-c508da52e01c', 'photo-1768875845344-5663fa9acf15', 'photo-1765005249334-8194ce969b64', 'photo-1495107334309-fcf20504a5ab']) {
-    assert.ok(downloader.includes(photo), 'section photograph must be downloaded locally: ' + photo);
-    assert.ok(app.includes(photo), 'section photograph must be connected to the relevant knowledge section: ' + photo);
+  const map = app.match(/const knowledgeSectionImages:[\\s\\S]*?\\n};/);
+  assert.ok(map, 'knowledge section photo map must exist');
+  const ids = [...map[0].matchAll(/src: 'images\\/food\\/(photo-[^']+)\\.webp'/g)].map(match => match[1]);
+  assert.equal(ids.length, 16, 'all 16 knowledge sections must have a photograph');
+  assert.equal(new Set(ids).size, 16, 'each knowledge section must have a different photograph');
+  for (const id of ids) {
+    assert.ok(downloader.includes(id), 'section photograph must be bundled locally: ' + id);
   }
-  assert.ok(verifier.includes('Verified '), 'build must verify the local image bundle before publishing');
+  for (const id of ['photo-1556910636-c508da52e01c', 'photo-1768875845344-5663fa9acf15', 'photo-1765005249334-8194ce969b64', 'photo-1759409117421-1a64af35f118']) {
+    assert.ok(!app.includes(id) && !downloader.includes(id), 'unrelated people photograph must not return: ' + id);
+  }
+  assert.ok(verifier.includes('Knowledge sections reuse one or more photographs'));
+  assert.ok(verifier.includes('no known people-photo references'));
+  assert.match(app, /className="tips-topic-thumb"/, 'topic summaries must show their own relevant photographs');
+  assert.doesNotMatch(app, /className="tips-topic-hero"/, 'the same topic photograph must not be repeated again when expanded');
 });
+
 
 
 test('all 225+ dish inspiration starters can open the AI and request a complete recipe', async () => {
