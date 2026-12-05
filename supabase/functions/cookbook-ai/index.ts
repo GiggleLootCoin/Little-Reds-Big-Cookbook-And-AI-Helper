@@ -219,102 +219,79 @@ function rateLimitExceeded(req: Request) {
   return bucket.count > 20;
 }
 
-const VEIDA_API = "https://veida.ai/api/ai";
-function validVeidaTaskId(value: string): boolean {
-  return /^[a-zA-Z0-9_-]{8,128}$/.test(value);
-}
-async function submitVeidaImage(prompt: string, req: Request): Promise<Response> {
-  try {
-    const anonId = "little-reds-cookbook-" + crypto.randomUUID();
-    const forwardedIp = req.headers.get("cf-connecting-ip") || req.headers.get("x-real-ip") || req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "";
-    const requestHeaders: Record<string, string> = { "Content-Type": "application/json", "x-anon-id": anonId };
-    if (/^[0-9a-fA-F:.]{3,64}$/.test(forwardedIp)) requestHeaders["x-forwarded-for"] = forwardedIp;
-    const response = await fetch(VEIDA_API + "/generate", {
-      method: "POST",
-      headers: requestHeaders,
-      body: JSON.stringify({
-        provider: "kie",
-        mediaType: "image",
-        model: "veida-image-v1",
-        scene: "text-to-image",
-        prompt: prompt + ", high-quality detailed photography, natural lighting",
-        options: { aspect_ratio: "1:1" },
-      }),
-      signal: AbortSignal.timeout(20000),
-    });
-    const result: any = await response.json().catch(() => ({}));
-    const data = result?.data || {};
-    if (data?.wall === true) {
-      return reply({
-        error: "The free anonymous image allowance is temporarily used up for this connection. No payment was made. Try again after the allowance resets, or open Veida directly to use its free sign-in option.",
-        externalUrl: "https://veida.ai/",
-      }, 429);
-    }
-    if (!response.ok || typeof data?.id !== "string" || !validVeidaTaskId(data.id)) {
-      return reply({ error: String(data?.reason || result?.message || result?.error || "Veida could not accept this image request. Please try again shortly.").slice(0, 260) }, 502);
-    }
-    return reply({
-      jobId: data.id,
-      mode: "veida-anonymous-free",
-      model: "veida-image-v1",
-      eta: Number(data?.eta || 0) || null,
-    });
-  } catch (error) {
-    return reply({ error: error instanceof Error ? error.message : "The free image service is temporarily unavailable." }, 502);
-  }
-}
-async function checkVeidaImage(jobId: string): Promise<Response> {
-  if (!validVeidaTaskId(jobId)) return reply({ error: "Invalid image job reference." }, 400);
-  try {
-    const url = new URL(VEIDA_API + "/anon-query");
-    url.searchParams.set("taskId", jobId);
-    url.searchParams.set("provider", "kie");
-    url.searchParams.set("mediaType", "image");
-    const statusResponse = await fetch(url, { signal: AbortSignal.timeout(15000) });
-    const status: any = await statusResponse.json().catch(() => ({}));
-    const data = status?.data || {};
-    if (!statusResponse.ok) return reply({ error: String(data?.reason || status?.message || "The image generation status could not be checked.").slice(0, 260) }, 502);
-    if (data?.status === "failed") {
-      return reply({ done: true, error: String(data?.reason || "The image service could not complete this prompt. Try changing the description.") }, 502);
-    }
-    if (data?.status === "success") {
-      const imageUrl = Array.isArray(data?.images) ? data.images[0] : "";
-      if (typeof imageUrl !== "string") return reply({ error: "Veida completed the request without returning an image." }, 502);
-      const safeUrl = new URL(imageUrl);
-      if (safeUrl.protocol !== "https:" || safeUrl.username || safeUrl.password || !["cdn.veida.ai", "veida.ai"].includes(safeUrl.hostname.toLowerCase())) {
-        return reply({ error: "The image service returned an untrusted image address." }, 502);
+const VEXA_IMAGE_API = "https://vexa-ai.pages.dev/image";
+async function generateVexaImage(prompt: string, req: Request): Promise<Response> {
+  const forwardedIp = req.headers.get("cf-connecting-ip") || req.headers.get("x-real-ip") || req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "";
+  const headers: Record<string, string> = { "Content-Type": "application/json", Accept: "application/json" };
+  if (/^[0-9a-fA-F:.]{3,64}$/.test(forwardedIp)) headers["x-forwarded-for"] = forwardedIp;
+  const failures: string[] = [];
+  for (const model of ["flux", "hd"]) {
+    try {
+      const response = await fetch(VEXA_IMAGE_API, {
+        method: "POST",
+        headers,
+        body: JSON.stringify({
+          prompt: prompt + ", high-quality detailed image, natural lighting, carefully composed",
+          model,
+          ...(model === "hd" ? { preference: "quality" } : {}),
+        }),
+        signal: AbortSignal.timeout(105000),
+      });
+      const result: any = await response.json().catch(() => ({}));
+      if (response.status === 429) {
+        return reply({
+          error: "Vexa’s free image service has temporarily rate-limited this connection. No payment was made. Please wait before trying again, or use one of the free alternatives below.",
+          externalUrl: "https://vexa-ai.pages.dev/",
+        }, 429);
       }
-      const imageResponse = await fetch(safeUrl, { signal: AbortSignal.timeout(20000) });
-      if (!imageResponse.ok) return reply({ error: "The generated image download returned HTTP " + imageResponse.status + "." }, 502);
+      if (!response.ok || result?.success !== true || typeof result?.proxy_url !== "string") {
+        failures.push(String(result?.error || result?.detail || "Vexa model " + model + " returned HTTP " + response.status).slice(0, 180));
+        continue;
+      }
+      const imageUrl = new URL(result.proxy_url);
+      if (imageUrl.protocol !== "https:" || imageUrl.hostname.toLowerCase() !== "vexa-ai.pages.dev" || !imageUrl.pathname.startsWith("/image/proxy/")) {
+        failures.push("Vexa returned an untrusted image address.");
+        continue;
+      }
+      const imageResponse = await fetch(imageUrl, { signal: AbortSignal.timeout(25000) });
+      if (!imageResponse.ok) {
+        failures.push("Vexa image download returned HTTP " + imageResponse.status + ".");
+        continue;
+      }
       const bytes = new Uint8Array(await imageResponse.arrayBuffer());
-      if (!bytes.length || bytes.length > 9000000) return reply({ error: "The generated image is empty or exceeds the 9 MB limit." }, 502);
+      if (!bytes.length || bytes.length > 9000000) {
+        failures.push("Vexa returned an empty image or an image larger than 9 MB.");
+        continue;
+      }
       const headerMime = (imageResponse.headers.get("content-type") || "").split(";")[0].toLowerCase();
       let mimeType = "";
       if (bytes.length >= 8 && bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47) mimeType = "image/png";
       else if (bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) mimeType = "image/jpeg";
       else if (bytes.length >= 12 && bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[8] === 0x57 && bytes[9] === 0x45 && bytes[10] === 0x42 && bytes[11] === 0x50) mimeType = "image/webp";
       else if (["image/png", "image/jpeg", "image/webp"].includes(headerMime)) mimeType = headerMime;
-      if (!mimeType) return reply({ error: "Veida did not return a supported image file." }, 502);
+      if (!mimeType) {
+        failures.push("Vexa returned an unsupported image format.");
+        continue;
+      }
       let binary = "";
       for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, Math.min(i + 0x8000, bytes.length)));
-      return reply({ done: true, image: btoa(binary), mimeType, mode: "veida-anonymous-free", model: "veida-image-v1" });
+      return reply({
+        done: true,
+        image: btoa(binary),
+        mimeType,
+        mode: "vexa-free-image",
+        model: String(result?.model || model),
+        source: String(result?.source || "Vexa"),
+      });
+    } catch (error) {
+      failures.push(error instanceof Error ? error.message.slice(0, 180) : "Vexa image provider request failed.");
     }
-    return reply({
-      done: false,
-      waiting: data?.status === "pending" || data?.status === "processing" ? 1 : 0,
-      processing: data?.status === "processing" ? 1 : 0,
-      eta: Number(data?.eta || 0) || null,
-      mode: "veida-anonymous-free",
-    });
-  } catch (error) {
-    return reply({ error: error instanceof Error ? error.message : "The free image generation status could not be checked." }, 502);
   }
-}
-async function cancelVeidaImage(jobId: string): Promise<Response> {
-  if (!validVeidaTaskId(jobId)) return reply({ error: "Invalid image job reference." }, 400);
-  // Veida's anonymous API does not document job cancellation. The browser stops
-  // polling immediately; the upstream job may finish in the provider's queue.
-  return reply({ cancelled: false, mode: "veida-anonymous-free" });
+  return reply({
+    error: "The free Vexa image service could not complete this request. It may be temporarily busy or its upstream image models may be unavailable. Try again later, or open Vexa or FreeWebImage directly.",
+    externalUrl: "https://vexa-ai.pages.dev/",
+    details: failures.slice(0, 2),
+  }, 502);
 }
 
 Deno.serve(async (req: Request) => {
@@ -327,7 +304,7 @@ Deno.serve(async (req: Request) => {
       liveSearchAvailable: true,
       searchProvider: "DuckDuckGo/Wiby/Search My Site",
       imageGenerationAvailable: true,
-      imageProvider: "Veida AI anonymous free image generation (daily quota applies)",
+      imageProvider: "Vexa free no-key image generation (per-IP limits)",
       imageFallbackAvailable: false,
       imageFallbackProvider: null,
       externalImageAlternative: "https://freewebimage.com/",
@@ -473,13 +450,7 @@ Deno.serve(async (req: Request) => {
     if (route === "/api/generate-image") {
       const prompt = cleanText(payload.prompt, 1000).trim();
       if (!prompt) return reply({ error: "Please describe the image you want to create." }, 400);
-      return await submitVeidaImage(prompt, req);
-    }
-    if (route === "/api/generate-image-status") {
-      return await checkVeidaImage(cleanText(payload.jobId, 64).trim());
-    }
-    if (route === "/api/generate-image-cancel") {
-      return await cancelVeidaImage(cleanText(payload.jobId, 64).trim());
+      return await generateVexaImage(prompt, req);
     }
 
     return reply({ error: "Unknown AI route: " + route }, 404);
