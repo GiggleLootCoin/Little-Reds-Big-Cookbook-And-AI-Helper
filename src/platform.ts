@@ -409,7 +409,7 @@ async function generateSupabaseImage(prompt: string, signal: AbortSignal, onProg
     throw new Error(submitted?.error || 'The free image service could not accept the request.');
   }
   const jobId = submitted.jobId;
-  onProgress?.('Your request is in the free volunteer image queue. This can take several minutes.');
+  onProgress?.('Your request is with Veida’s free image service. The anonymous allowance is limited, so availability can vary.');
   const deadline = Date.now() + 15 * 60 * 1000;
   let consecutiveErrors = 0;
   let lastProgress = '';
@@ -452,10 +452,10 @@ async function generateSupabaseImage(prompt: string, signal: AbortSignal, onProg
       const processing = Number(result?.processing || 0);
       const eta = Number(result?.eta || 0);
       let message = processing > 0
-        ? 'A volunteer worker is creating your image…'
+        ? 'Veida is creating your image…'
         : waiting > 0
-          ? 'Waiting in the free volunteer queue (' + waiting + ' jobs waiting)…'
-          : 'Waiting for a free volunteer worker…';
+          ? 'Waiting for Veida to finish (' + waiting + ' jobs waiting)…'
+          : 'Waiting for Veida to assign an image worker…';
       if (eta > 0) message += ' Estimated wait: about ' + Math.max(1, Math.ceil(eta / 60)) + ' min.';
       if (message !== lastProgress) {
         lastProgress = message;
@@ -470,13 +470,13 @@ async function generateSupabaseImage(prompt: string, signal: AbortSignal, onProg
       consecutiveErrors += 1;
       if (consecutiveErrors > 5) {
         await cancel(jobId);
-        throw new Error('The free volunteer queue could not be reached. Please try again later.');
+        throw new Error('Veida’s free image service could not be reached. Please try again later.');
       }
       onProgress?.('Reconnecting to the free volunteer queue…');
     }
   }
   await cancel(jobId);
-  throw new Error('The free volunteer queue is still busy after 15 minutes. Please try again later; no payment or API credits are required.');
+  throw new Error('Veida’s free image service is still processing after 15 minutes. Please try again later.');
 }
 
 export const api = {
