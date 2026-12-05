@@ -16,7 +16,7 @@ A phone-first, installable cookbook and general-purpose AI helper. The cookbook 
 - Detailed recipes with metric quantities, preparation and cooking times, numbered methods, chef’s notes and adjustable servings.
 - Kitchen measurement conversions and a personal Recipe Box for creating, editing, saving and backing up recipes.
 - Red’s AI Helper for cooking, calculations, everyday questions, learning, creativity and problem-solving.
-- Live web search with clickable sources when the search service returns results.
+- Live in-app web search is currently unavailable in the free-only deployment. The assistant must mark current answers as not live-verified; no paid Google Search grounding calls are made.
 - Photo analysis from a camera/gallery image selected by the visitor. The selected image is resized before it is sent for analysis; the camera is not continuously streamed to the AI.
 - AI image creation through community providers, with successful creations optionally saved to the local gallery. Provider availability and rate limits can change.
 - Local favourites, personal recipes, chat history, saved memories and an image gallery, with separate controls for clearing these categories.
@@ -29,7 +29,7 @@ A phone-first, installable cookbook and general-purpose AI helper. The cookbook 
 
 ## Expanded food idea library
 
-The inspiration library currently contains **222 distinct idea starters** across 57 meals and savoury dishes, 71 bakes and sweet treats, 32 chilled and frozen treats, and 65 no-bake ideas. Some no-bake options use a hob or kettle but do not need an oven. These are idea starters, not 222 fully written recipes; the illustrated starter recipes include complete ingredients and methods, and Red’s AI Helper can help turn other ideas into recipes when its online service is available.
+The inspiration library currently contains **225 distinct idea starters** across 57 meals and savoury dishes, 71 bakes and sweet treats, 32 chilled and frozen treats, and 65 no-bake ideas. Some no-bake options use a hob or kettle but do not need an oven. These are idea starters, not 222 fully written recipes; the illustrated starter recipes include complete ingredients and methods, and Red’s AI Helper can help turn other ideas into recipes when its online service is available.
 
 ## Access and free use
 
@@ -39,7 +39,7 @@ The public cookbook can be browsed without creating an account and is not behind
 
 The app uses the private Supabase `cookbook-ai` Edge Function as its hosted AI gateway. The function uses Gemini when the private `GEMINI_API_KEY` secret is available in Supabase. If it is not configured or cannot answer, the app can use available community AI fallbacks.
 
-Live web search is a separate retrieval step. Search results are passed to the assistant and shown as clickable sources. If search fails, the app should report that rather than invent sources.
+Live web search is not currently connected. Google Search grounding for Gemini 3.x is not included on the free API tier, so the app deliberately does not make paid search requests. The assistant explains this limitation and must not invent sources.
 
 Photo analysis uses the Supabase function and an available community vision fallback. Image creation uses community image providers. Their availability, limits and terms are controlled by those providers. Uninterrupted or unlimited AI access is not promised.
 
@@ -94,6 +94,6 @@ GitHub Actions runs automated tests, TypeScript checks, production builds, provi
 ## Guest AI, section photography and installation
 
 - The public cookbook, Red’s AI Helper, voice controls and device-local recipe tools are available without creating an account. Signing in is optional.
-- Online AI tries the configured Supabase/Gemini route and free provider fallbacks. Live web search is attempted separately; if it fails, the assistant must say that the answer is not live-verified. When all online providers are unavailable, only the clearly labelled limited offline kitchen helper remains.
+- Online AI tries the configured Supabase/Gemini route and free provider fallbacks. Live web search is currently unavailable in the free-only build; current answers are explicitly marked as not live-verified. When all online providers are unavailable, only the clearly labelled limited offline kitchen helper remains.
 - Section photographs for growing, spices, cooking, pantry skills, baking and seasonal knowledge are bundled locally during the build. The build checks that referenced food photographs and the branded SVG app icon exist before publishing.
 - Photo credits are generated at `photo-credits.html`. The app can be installed as a browser-based Android app; online AI, web search and image services still require an internet connection.
