@@ -390,93 +390,27 @@ function blobToDataUrl(blob: Blob): Promise<string> {
 async function generateSupabaseImage(prompt: string, signal: AbortSignal, onProgress?: (message: string) => void) {
   const headers = { 'Content-Type': 'application/json', ...(await authHeaders()) };
   const endpoint = SUPABASE_URL + '/functions/v1/cookbook-ai';
-  const cancel = async (jobId: string) => {
-    await fetch(endpoint, {
-      method: 'POST',
-      headers,
-      body: JSON.stringify({ route: '/api/generate-image-cancel', payload: { jobId } }),
-      signal: AbortSignal.timeout(7000),
-    }).catch(() => {});
-  };
-  const submission = await fetch(endpoint, {
+  onProgress?.('Sending your prompt to Vexa’s free image service…');
+  const response = await fetch(endpoint, {
     method: 'POST',
     headers,
     body: JSON.stringify({ route: '/api/generate-image', payload: { prompt } }),
     signal,
   });
-  const submitted = await submission.json().catch(() => ({}));
-  if (!submission.ok || typeof submitted?.jobId !== 'string') {
-    throw new Error(submitted?.error || 'The free image service could not accept the request.');
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    throw new Error(result?.error || 'The free image service could not complete this request.');
   }
-  const jobId = submitted.jobId;
-  onProgress?.('Your request is with Veida’s free image service. The anonymous allowance is limited, so availability can vary.');
-  const deadline = Date.now() + 15 * 60 * 1000;
-  let consecutiveErrors = 0;
-  let lastProgress = '';
-  while (Date.now() < deadline) {
-    if (signal.aborted) {
-      await cancel(jobId);
-      throw new Error('Image generation was cancelled.');
-    }
-    await new Promise(resolve => setTimeout(resolve, 10000));
-    if (signal.aborted) {
-      await cancel(jobId);
-      throw new Error('Image generation was cancelled.');
-    }
-    try {
-      const response = await fetch(endpoint, {
-        method: 'POST',
-        headers,
-        body: JSON.stringify({ route: '/api/generate-image-status', payload: { jobId } }),
-        signal,
-      });
-      const result = await response.json().catch(() => ({}));
-      if (!response.ok) {
-        if (!result?.done && response.status >= 500 && consecutiveErrors < 5) {
-          consecutiveErrors += 1;
-          onProgress?.('Veida is taking a moment to respond. Checking again…');
-          continue;
-        }
-        await cancel(jobId);
-        throw new Error(result?.error || 'The free image queue could not be checked.');
-      }
-      consecutiveErrors = 0;
-      if (result?.error) {
-        await cancel(jobId);
-        throw new Error(result.error);
-      }
-      if (result?.done === true && typeof result?.image === 'string' && result.image.length > 1000) {
-        return { image: result.image, mimeType: result.mimeType || 'image/png', mode: result.mode || 'veida-anonymous-free' };
-      }
-      const waiting = Number(result?.waiting || 0);
-      const processing = Number(result?.processing || 0);
-      const eta = Number(result?.eta || 0);
-      let message = processing > 0
-        ? 'Veida is creating your image…'
-        : waiting > 0
-          ? 'Waiting for Veida to finish (' + waiting + ' jobs waiting)…'
-          : 'Waiting for Veida to assign an image worker…';
-      if (eta > 0) message += ' Estimated wait: about ' + Math.max(1, Math.ceil(eta / 60)) + ' min.';
-      if (message !== lastProgress) {
-        lastProgress = message;
-        onProgress?.(message);
-      }
-    } catch (error: any) {
-      if (signal.aborted) {
-        await cancel(jobId);
-        throw new Error('Image generation was cancelled.');
-      }
-      if (error instanceof Error && !/fetch|network|timeout/i.test(error.message)) throw error;
-      consecutiveErrors += 1;
-      if (consecutiveErrors > 5) {
-        await cancel(jobId);
-        throw new Error('Veida’s free image service could not be reached. Please try again later.');
-      }
-      onProgress?.('Reconnecting to Veida’s free image service…');
-    }
+  if (result?.done !== true || typeof result?.image !== 'string' || result.image.length < 1000) {
+    throw new Error(result?.error || 'The image service returned no usable image.');
   }
-  await cancel(jobId);
-  throw new Error('Veida’s free image service is still processing after 15 minutes. Please try again later.');
+  onProgress?.('Your image is ready.');
+  return {
+    image: result.image,
+    mimeType: result.mimeType || 'image/png',
+    mode: result.mode || 'vexa-free-image',
+    model: result.model || 'Vexa',
+  };
 }
 
 export const api = {
