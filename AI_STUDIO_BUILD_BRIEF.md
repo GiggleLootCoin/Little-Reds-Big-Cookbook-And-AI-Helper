@@ -32,7 +32,8 @@ This is a **free, public, phone-first cookbook pilot**. Browsing, the AI helper 
 8. Photo understanding and AI image creation through available community services; report failures and provider limits honestly.
 9. Local favourites, personal Recipe Box, saved chat history, gallery and backups. Clearly explain that local data does not automatically sync across devices.
 10. Responsive Android-first layout, accessibility, and installable PWA behaviour on supported browsers.
-11. Creator, support, feedback, About and privacy information using the exact creator name LittleRedBigSmile.
+11. Cover subtitle: “30 Days of Ingredients, Dishes & Easy Directions. A Healthier, Happier You — All on a Budget.” Dedication: “Created with love by LittleRedBigSmile.” The introduction must still make clear this is not a day-by-day meal plan.
+12. Creator, support, feedback, About and privacy information using the exact creator name LittleRedBigSmile.
 
 ## AI architecture and current availability
 
@@ -55,7 +56,7 @@ This is a **free, public, phone-first cookbook pilot**. Browsing, the AI helper 
 - Recipe Box, favourites, chat history, saved memory and gallery are stored locally in each browser. They do not sync between devices.
 - The app depends on third-party providers for online AI, photo analysis and image creation. Their free availability can change without notice. Live in-app web search is deliberately disabled until a no-cost search provider can be connected; do not enable paid Google Search grounding without explicit approval.
 - The Gemini key remains in Supabase Edge Function secrets. Never ask the creator to paste a private key into chat or commit it to GitHub.
-- The public AI endpoint is intentionally accessible without sign-in. It has provider rate limits and should not be described as unlimited or abuse-proof.
+- The public AI endpoint is intentionally accessible without sign-in. It has a best-effort in-memory limit of 20 POST requests per IP per warm function instance per minute. This is not a globally shared or abuse-proof limit; provider quotas still apply.
 - Browser speech recognition, available installed speech voices and hands-free turn-taking depend on the browser and Android device. The physical Galaxy A12 experience must be confirmed by an actual device test; automated checks cannot prove speaker playback or microphone behaviour.
 - The app should explain its limits clearly and keep working with available fallbacks wherever possible.
 
