@@ -219,10 +219,116 @@ function rateLimitExceeded(req: Request) {
   return bucket.count > 20;
 }
 
+async function generateHordeImage(prompt: string): Promise<Response> {
+  const api = "https://aihorde.net/api";
+  const headers = {
+    apikey: "0000000000",
+    "Client-Agent": "LittleRedsBigCookbook:1.0:https://github.com/GiggleLootCoin/Little-Reds-Big-Cookbook-And-AI-Helper/issues",
+    "Content-Type": "application/json",
+  };
+  let requestId = "";
+  try {
+    let selectedModel: string | undefined;
+    try {
+      const modelsResponse = await fetch(api + "/v2/status/models?type=image", {
+        headers: { apikey: headers.apikey, "Client-Agent": headers["Client-Agent"] },
+        signal: AbortSignal.timeout(8000),
+      });
+      if (modelsResponse.ok) {
+        const models: any = await modelsResponse.json();
+        if (Array.isArray(models)) {
+          const available = models.filter((model: any) =>
+            typeof model?.name === "string" &&
+            Number(model?.count || 0) > 0 &&
+            !/(nsfw|porn|erotic|hentai)/i.test(model.name)
+          );
+          available.sort((a: any, b: any) => {
+            const preferred = (name: string) => /(flux|sdxl|stable diffusion|dreamshaper|deliberate|realistic|albedo)/i.test(name) ? 1 : 0;
+            return preferred(b.name) - preferred(a.name) || Number(b.count || 0) - Number(a.count || 0);
+          });
+          selectedModel = available[0]?.name;
+        }
+      }
+    } catch {
+      // The Horde can still choose a compatible default worker if model discovery is unavailable.
+    }
+    const requestBody: any = {
+      prompt: prompt + ", high-quality detailed photography, natural lighting",
+      params: { width: 512, height: 512, steps: 20, cfg_scale: 6.5, n: 1 },
+      nsfw: false,
+      censor_nsfw: true,
+      trusted_workers: false,
+      slow_workers: true,
+      r2: true,
+    };
+    if (selectedModel) requestBody.models = [selectedModel];
+    const submission = await fetch(api + "/v2/generate/async", {
+      method: "POST",
+      headers,
+      body: JSON.stringify(requestBody),
+      signal: AbortSignal.timeout(15000),
+    });
+    const submitted: any = await submission.json().catch(() => ({}));
+    if (!submission.ok || typeof submitted?.id !== "string") {
+      throw new Error(String(submitted?.message || submitted?.error || "The free volunteer image service did not accept the request.").slice(0, 260));
+    }
+    requestId = submitted.id;
+    const deadline = Date.now() + 108000;
+    while (Date.now() < deadline) {
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+      const checkResponse = await fetch(api + "/v2/generate/check/" + encodeURIComponent(requestId), {
+        headers: { apikey: headers.apikey, "Client-Agent": headers["Client-Agent"] },
+        signal: AbortSignal.timeout(10000),
+      });
+      const check: any = await checkResponse.json().catch(() => ({}));
+      if (!checkResponse.ok) throw new Error("The free image queue could not be checked (HTTP " + checkResponse.status + ").");
+      if (Number(check?.finished || 0) >= 1) {
+        const statusResponse = await fetch(api + "/v2/generate/status/" + encodeURIComponent(requestId), {
+          headers: { apikey: headers.apikey, "Client-Agent": headers["Client-Agent"] },
+          signal: AbortSignal.timeout(12000),
+        });
+        const status: any = await statusResponse.json().catch(() => ({}));
+        if (!statusResponse.ok) throw new Error("The free image result could not be retrieved (HTTP " + statusResponse.status + ").");
+        const imageUrl = status?.generations?.[0]?.img;
+        if (typeof imageUrl !== "string") throw new Error("The volunteer service completed without returning an image.");
+        const safeUrl = new URL(imageUrl);
+        if (safeUrl.protocol !== "https:" || safeUrl.username || safeUrl.password) throw new Error("The image service returned an unsafe image URL.");
+        const imageResponse = await fetch(safeUrl, { signal: AbortSignal.timeout(20000) });
+        if (!imageResponse.ok) throw new Error("The generated image download returned HTTP " + imageResponse.status + ".");
+        const bytes = new Uint8Array(await imageResponse.arrayBuffer());
+        if (!bytes.length || bytes.length > 9000000) throw new Error("The generated image is empty or exceeds the 9 MB limit.");
+        const headerMime = (imageResponse.headers.get("content-type") || "").split(";")[0].toLowerCase();
+        let mimeType = "";
+        if (bytes.length >= 8 && bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47) mimeType = "image/png";
+        else if (bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) mimeType = "image/jpeg";
+        else if (bytes.length >= 12 && bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[8] === 0x57 && bytes[9] === 0x45 && bytes[10] === 0x42 && bytes[11] === 0x50) mimeType = "image/webp";
+        else if (["image/png", "image/jpeg", "image/webp"].includes(headerMime)) mimeType = headerMime;
+        if (!mimeType) throw new Error("The volunteer service did not return a supported image file.");
+        let binary = "";
+        for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, Math.min(i + 0x8000, bytes.length)));
+        return reply({ image: btoa(binary), mimeType, mode: "ai-horde-anonymous", model: selectedModel || "community-default" });
+      }
+      if (Number(check?.faulted || 0) > 0 && Number(check?.waiting || 0) === 0 && Number(check?.processing || 0) === 0) {
+        throw new Error("The volunteer workers could not complete this image. Please try a different description.");
+      }
+    }
+    throw new Error("The free volunteer image queue is busy. Please try again later; no payment or API credits are required.");
+  } catch (error) {
+    if (requestId) {
+      fetch(api + "/v2/generate/status/" + encodeURIComponent(requestId), {
+        method: "DELETE",
+        headers: { apikey: headers.apikey, "Client-Agent": headers["Client-Agent"] },
+        signal: AbortSignal.timeout(5000),
+      }).catch(() => {});
+    }
+    return reply({ error: error instanceof Error ? error.message : "Free community image generation is temporarily unavailable." }, 502);
+  }
+}
+
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method === "GET") {
-    return reply({ ok: true, service: "Little Red's Big Cookbook AI", aiConfigured: Boolean(Deno.env.get("GEMINI_API_KEY")), liveSearchAvailable: true, searchProvider: "DuckDuckGo/Wiby/Search My Site", searchDailyCap: 50, imageGenerationAvailable: true, imageProvider: "Vexa community HD/Flux", model: "gemini-3.5-flash-lite" });
+    return reply({ ok: true, service: "Little Red's Big Cookbook AI", aiConfigured: Boolean(Deno.env.get("GEMINI_API_KEY")), liveSearchAvailable: true, searchProvider: "DuckDuckGo/Wiby/Search My Site", searchDailyCap: 50, imageGenerationAvailable: true, imageProvider: "AI Horde anonymous volunteer workers", model: "gemini-3.5-flash-lite" });
   }
   if (req.method !== "POST") return reply({ error: "Use POST for this endpoint." }, 405);
   if (rateLimitExceeded(req)) return reply({ error: "Too many requests from this connection. Please wait a minute and try again." }, 429);
@@ -350,25 +456,7 @@ Deno.serve(async (req: Request) => {
     if (route === "/api/generate-image") {
       const prompt = cleanText(payload.prompt, 1000).trim();
       if (!prompt) return reply({ error: "Please describe the image you want to create." }, 400);
-      const attempts = [{ model: "hd", preference: "speed" }, { model: "flux" }];
-      const failures: string[] = [];
-      for (const option of attempts) {
-        try {
-          const generated = await fetch("https://vexa-ai.pages.dev/image", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ prompt, ...option }), signal: AbortSignal.timeout(95000) });
-          const data: any = await generated.json().catch(() => ({}));
-          if (!generated.ok || data?.success !== true || typeof data?.proxy_url !== "string") throw new Error(String(data?.error || "Free image provider returned HTTP " + generated.status).slice(0, 180));
-          const imageResponse = await fetch(data.proxy_url, { signal: AbortSignal.timeout(20000) });
-          if (!imageResponse.ok) throw new Error("Generated image download returned HTTP " + imageResponse.status);
-          const mimeType = (imageResponse.headers.get("content-type") || "").split(";")[0].toLowerCase();
-          if (!["image/png", "image/jpeg", "image/webp"].includes(mimeType)) throw new Error("Image provider returned an unsupported image format.");
-          const bytes = new Uint8Array(await imageResponse.arrayBuffer());
-          if (!bytes.length || bytes.length > 9000000) throw new Error("Generated image is empty or exceeds the 9 MB limit.");
-          let binary = "";
-          for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, Math.min(i + 0x8000, bytes.length)));
-          return reply({ image: btoa(binary), mimeType, mode: "vexa-free-" + option.model });
-        } catch (error) { failures.push(error instanceof Error ? error.message : "Provider unavailable"); }
-      }
-      return reply({ error: "Free image generation is temporarily unavailable. " + failures.join(" | ") }, 502);
+      return await generateHordeImage(prompt);
     }
 
     return reply({ error: "Unknown AI route: " + route }, 404);
