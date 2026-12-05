@@ -51,7 +51,7 @@ test('every cookbook recipe has unique data, a method and its own declared photo
     assert.ok(image, recipe[2] + ' must have a local food photograph');
     imageNames.push(image[1]);
     if (image[1].startsWith('food/recipe-')) assert.ok(imageManifest.includes("file: '" + image[1].slice(5) + "'"), recipe[2] + ' exact dish photo must be downloaded and credited');
-    else if (image[1].startsWith('food/photo-')) assert.ok(imageManifest.includes(image[1].replace(/\.webp$/, '')), recipe[2] + ' ingredient image must be listed in the photo asset manifest');
+    else if (image[1].startsWith('food/photo-')) assert.ok(imageManifest.includes(image[1].slice(5).replace(/\.webp$/, '')), recipe[2] + ' ingredient image must be listed in the photo asset manifest');
     else assert.ok(existsSync(new URL('../public/images/' + image[1], import.meta.url)), recipe[2] + ' semantic photo asset must exist');
   }
   assert.equal(new Set(imageNames).size, imageNames.length, 'every recipe must have its own photograph');
