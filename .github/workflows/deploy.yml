@@ -87,6 +87,21 @@ jobs:
             process.exit(1);
           }
           NODE
+      - name: Inspect Vexa free image models and health
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == 'd8aff431c660029ffbebd1a9b5c1c5b5421b15b9'
+        run: |
+          node --input-type=module <<'NODE'
+          for (const endpoint of ['/health', '/models']) {
+            const response = await fetch('https://vexa-ai.pages.dev' + endpoint, {
+              headers: { Accept: 'application/json' },
+              signal: AbortSignal.timeout(15000)
+            });
+            const body = await response.text();
+            console.log(endpoint, 'HTTP', response.status, 'content-type:', response.headers.get('content-type'));
+            console.log(body.slice(0, 10000));
+            if (!response.ok) process.exitCode = 1;
+          }
+          NODE
       - name: Verify guest photo analysis reaches validation
         if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == 'ba1d167437bd99c327014fce283020fb20f1d1c2')
         run: |
