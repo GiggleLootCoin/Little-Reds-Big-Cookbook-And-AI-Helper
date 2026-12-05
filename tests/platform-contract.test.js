@@ -239,6 +239,15 @@ test('public product copy uses the approved title and does not compare the voice
 });
 
 
+test('main tabs return to the top and cookbook contents jump below the sticky header', async () => {
+  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  const css = await readFile(new URL('../src/index.css', import.meta.url), 'utf8');
+  assert.ok(app.includes('setPage(n[0]);\n                setActive(null);\n                window.scrollTo(0, 0);'));
+  assert.ok(app.includes("href={'#book-recipe-' + recipe.id}"));
+  assert.ok(app.includes("href={'#book-section-' + section.id}"));
+  assert.ok(css.includes('scroll-margin-top:150px'));
+});
+
 test('all promised cookbook areas are reachable and have real content behind them', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   for (const [id, label] of [
