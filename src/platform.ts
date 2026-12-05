@@ -369,7 +369,7 @@ async function askHostedAI(messages: Array<{ role: string; content: string }>, l
         ? '\n\nSources\n' + finalSources.map((source, index) => (index + 1) + '. [' + source.title + '](' + source.url + ')').join('\n')
         : '';
       return {
-        answer: (searchFailed ? 'Live web search is not available in this free-only build, so this reply is not checked against current sources. ' : '') + result.answer + sourceText,
+        answer: (searchFailed ? 'Live web search could not be completed, so this reply is not checked against current sources. ' : '') + result.answer + sourceText,
         sources: finalSources.map(({ title, url }) => ({ title, url })),
         mode: searchFailed ? 'search-unavailable-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-') : needsLiveSearch ? 'live-web-search-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-') : name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
       };
