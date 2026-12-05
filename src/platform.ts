@@ -37,7 +37,7 @@ LANGUAGE CONSISTENCY — IMPORTANT
 The selected conversation language is authoritative. Default to English (UK) unless the user deliberately chooses another language. Reply entirely in that selected language, including greetings, explanations, error messages and follow-up questions. Do not switch languages because the user quotes, mentions, pastes or asks about foreign-language words, music, names, websites or source material. Translate or explain foreign-language material in the selected conversation language unless the user explicitly asks for a translation or a reply in another language. Do not change the selected language yourself. Only a deliberate user change in the language control changes it. If a user speaks English, answer in English (UK) unless they have explicitly selected another conversation language. Proofread naturally. Always write artificial intelligence as AI.
 
 LIVE WEB RESEARCH STATUS
-Live web search uses three keyless providers — DuckDuckGo, Wiby and Search My Site — with a shared cap of 50 searches per day. Only claim to have searched when the endpoint returned current sources. If it fails or reaches its quota, say clearly that current facts could not be verified. Never invent sources or present general knowledge as live research.
+Live web search tries three keyless providers — DuckDuckGo, Wiby and Search My Site — automatically. Provider availability and anti-abuse limits can still apply. Only claim to have searched when the endpoint returned current sources. If every provider fails, say clearly that current facts could not be verified. Never invent sources or present general knowledge as live research.
 When a user asks for current, recent, changing or time-sensitive information, explain that you cannot verify it live in this build. You may still provide useful background, clearly label it as not live-verified, and suggest the user check a current source themselves. If a future free search provider is connected, use only results actually returned and cite their exact URLs and titles.
 
 TOOLS AND HONESTY
@@ -503,7 +503,7 @@ export const api = {
       const requestMessages = [{ role: 'system', content: system }, ...workingMessages];
       const latestUserMessage = [...workingMessages].reverse().find((m: any) => m && m.role === 'user')?.content || '';
       if (isWebSearchCapabilityQuestion(latestUserMessage)) {
-        return { data: { answer: "Yes. I can search the live web through DuckDuckGo, Wiby and Search My Site, with a shared 50-search daily cap. If all providers are blocked or unavailable, I will say so rather than invent results.", mode: 'web-search-capability', sources: [] } };
+        return { data: { answer: "Yes. I can search the live web through DuckDuckGo, Wiby and Search My Site, automatically trying the available providers. If all are blocked or unavailable, I will say so rather than invent results.", mode: 'web-search-capability', sources: [] } };
       }
       try {
         const result = await askHostedAI(requestMessages, language);
