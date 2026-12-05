@@ -56,7 +56,12 @@ test('the favourite music player starts on open and supports touch movement, res
   const appSource = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const cssSource = await readFile(new URL('../src/index.css', import.meta.url), 'utf8');
   assert.ok(appSource.includes('PLcbzv8SnAXwg'));
-  assert.ok(appSource.includes('autoplay=1&mute=0&controls=1'));
+  assert.ok(appSource.includes('autoplay=0&mute=0&controls=1'));
+  assert.ok(appSource.includes('A FEW INSTRUMENTAL FAVOURITES'));
+  assert.ok(appSource.includes('Nothing plays automatically'));
+  assert.ok(appSource.includes('with and without lyrics'));
+  assert.ok(!appSource.includes("func: 'playVideo'"));
+  assert.ok(!appSource.includes("func: 'unMute'"));
   assert.ok(appSource.includes('enablejsapi=1'));
   assert.ok(appSource.includes('favoriteMusicFrame'));
   assert.ok(appSource.includes("func: 'playVideo'"));
