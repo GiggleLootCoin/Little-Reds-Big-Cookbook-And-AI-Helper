@@ -825,107 +825,443 @@ const recipeData = [
 ];
 
 const kitchenLaughs = {
-  jokes: [
-    {title:'The Meal Prep Influencer',text:'I tried meal prepping on Sunday. By Monday, I had a fridge full of identical containers and the emotional range of a prison cafeteria. By Wednesday, I was eating cereal over the sink like a raccoon with a mortgage.'},
-    {title:'The Air Fryer',text:'My air fryer has changed my life. It says “shake halfway” like I’m its personal assistant. Mate, I bought you because I was tired of doing things. Now I’m employed by a tiny hot wind tunnel.'},
-    {title:'The Recipe Introduction',text:'I searched for a quick pasta recipe. First I had to read about the author’s childhood in Tuscany, her grandmother’s olive tree, and a summer romance with a man called Luca. LOVE THAT FOR YOU. I HAVE 14 MINUTES AND A PACKET OF PENNE.'},
-    {title:'The Avocado',text:'An avocado has two settings: concrete and a crime scene. There is no “ready”. You check it at breakfast: rock. You check it at lunch: rock. You check it at tea: suddenly it has the texture of a Victorian ghost and needs a solicitor.'},
-    {title:'The Kitchen Scale',text:'I bought a kitchen scale to be more precise. It turns out I don’t want precision. I want a machine that confirms my handful of cheese is a sensible portion. The scale has chosen violence.'},
-    {title:'The One-Pot Promise',text:'A recipe says “one pot”. That means one pot, one chopping board, three bowls, a colander, a measuring jug, six spoons, and a mysterious sticky patch that will remain on the counter until the next tenants.'},
-    {title:'The Leftovers',text:'Leftovers are just meals that have entered witness protection. You put them in a tub, write “Tuesday” on the lid, and by Friday nobody can identify the contents. The fridge becomes a cold-case unit.'},
-    {title:'The Garlic Clove',text:'A recipe says “two cloves of garlic”. That is not a quantity. That is a suggestion from someone who has never met garlic. I measure garlic in the number of people I’m willing to repel on public transport.'},
-    {title:'The Fancy Salt',text:'I saw a chef sprinkle flaky salt from a great height. I tried it. Half landed in the pan, half landed on the floor, and one crystal went directly into my sock. My dinner had texture. So did my foot.'},
-    {title:'The Grocery Bag',text:'I went shopping for three things. I came home with seventeen things, no bin bags, and the exact three things I went in for still on the list. Supermarket lighting makes me forget my own name.'},
-    {title:'The Tiny Herb Pot',text:'Supermarket basil is sold as a plant, but behaves like a hostage. You take it home, give it sunlight and water, and by Thursday it’s lying face-down like it heard the rent was going up.'},
-    {title:'The Dishwasher',text:'The dishwasher is a magical machine that turns dirty plates into clean plates, provided you first wash them by hand, arrange them like architectural plans, and whisper encouragement to the cutlery drawer.'},
-    {title:'The Measuring Cup',text:'I followed a recipe that said “a splash of milk”. How big is a splash? A polite splash? A pub-lad splash? I poured until the mixture looked emotionally supported.'},
-    {title:'The Food Delivery',text:'The app says your food is “being prepared”. That’s lovely. I’ve also been preparing. I’ve changed into pyjamas, checked the window eleven times, and started a new life while waiting for these chips.'},
-    {title:'The Sourdough Starter',text:'People name their sourdough starters. “This is Gerald.” Gerald needs feeding twice a day and has a better social life than me. I made toast once and somehow became a co-parent.'},
-    {title:'The Recipe Rating',text:'“Five stars! I changed the chicken to tofu, removed the garlic, used orange juice instead of tomatoes, cooked it in a kettle, and my husband hated it.” Brilliant review, Susan. You reviewed a different meal.'},
-    {title:'The Kitchen Timer',text:'My timer went off while I was in another room. I shouted “I KNOW!” at it. It beeped again. We are now in a long-distance relationship with unresolved communication issues.'},
-    {title:'The Fancy Coffee',text:'I bought a coffee machine with twelve settings. I wanted a cup of coffee, not to qualify as an apprentice engineer at a submarine control panel.'},
-    {title:'The Healthy Snack',text:'I made a healthy snack: apple slices with peanut butter. Then I made a second healthy snack. Then I made a third, because apparently the first two were just the warm-up act.'},
-    {title:'The Washing-Up Bowl',text:'The washing-up bowl is where kitchen utensils go to retire. One spoon has been soaking since Tuesday. It has seniority now. I’m waiting for it to start giving the other cutlery career advice.'}
+  "jokes": [
+    {
+      "title": "THE RECIPE THAT NEEDED A HOLIDAY",
+      "text": "I looked up a recipe called “Quick Weeknight Lasagne”. Step one: make fresh pasta. Step two: simmer sauce for three hours. Step three: prepare béchamel. Step four: apparently move to Italy and inherit a vineyard. I wanted dinner, not a new citizenship."
+    },
+    {
+      "title": "THE ONION HAS A LAWYER",
+      "text": "I was chopping an onion and crying so hard the neighbour knocked to ask if everything was all right. I said, “It’s the onion.” He said, “What did it do?” Honestly, I’d like to know what it told the onion solicitor."
+    },
+    {
+      "title": "THE BANANA RIPENING COMMITTEE",
+      "text": "On Monday the bananas are green. Tuesday they’re green with ambition. Wednesday they’re perfect for approximately eleven minutes. Thursday they’re brown enough to apply for planning permission. Friday they’re banana bread, because in this house we believe in rehabilitation."
+    },
+    {
+      "title": "THE PORTION SIZE",
+      "text": "The packet says serves four. Four what? Four toddlers? Four people who have just eaten a roast? Four very polite mice? I made it for two and there was enough left to feed the street. The packet needs to meet actual people."
+    },
+    {
+      "title": "THE SHOPPING LIST",
+      "text": "I wrote a shopping list so I wouldn't forget anything. I took it to the shop, bought everything that wasn't on it, then came home and found the list in my hand. At least the list had a lovely day out."
+    },
+    {
+      "title": "THE MYSTERY HERB",
+      "text": "A recipe said to finish with fresh coriander. I opened the fridge and found a green bunch in a bag. Could be coriander. Could be parsley. Could be something I rescued from a garden centre. I sniffed it like a detective. The plant remains at large."
+    },
+    {
+      "title": "THE LEFTOVER ECONOMY",
+      "text": "There are two kinds of leftovers: the ones you are genuinely excited to eat tomorrow, and the ones you put in a container because throwing food away feels like admitting defeat. The second category has its own postcode in my fridge."
+    },
+    {
+      "title": "THE PERFECT PANCAKE",
+      "text": "The first pancake is never a pancake. It is a sacrificial offering to the pan gods. The second is a rough draft. The third is a triumph. By the fourth, everyone has eaten the evidence and the cook is standing there with a spatula and no breakfast."
+    },
+    {
+      "title": "THE GARLIC MEASUREMENT",
+      "text": "A recipe says one clove of garlic. I respect the recipe, but I also respect garlic. One clove is a greeting. Three cloves is a conversation. Six cloves is a firm boundary. Eight cloves means the vampires can enjoy the evening elsewhere."
+    },
+    {
+      "title": "THE KETTLE'S UNION BREAK",
+      "text": "I put the kettle on, walked into another room and forgot why I was there. Came back, found a perfectly boiled kettle and no memory of the original plan. The kettle has done its job. I, meanwhile, am buffering."
+    },
+    {
+      "title": "THE FOOD LABEL",
+      "text": "A packet said “serving suggestion” and showed a beautiful bowl with herbs, a linen napkin and a tiny fork. The actual product looked like it had travelled in a shoe. I don't need a serving suggestion. I need a witness."
+    },
+    {
+      "title": "THE BAKING TEMPERATURE",
+      "text": "Baking is cooking with a contract. You can't just add a little more flour because the mixture looks at you funny. You can't freestyle the baking powder. You follow the instructions, and the oven still finds a way to humble you."
+    },
+    {
+      "title": "THE LAST BISCUIT",
+      "text": "There is always one biscuit left in the tin. Nobody eats it because everyone is being polite. It becomes the family heirloom. Eventually someone breaks it in half and suddenly we're negotiating like diplomats."
+    },
+    {
+      "title": "THE FOOD PHOTOGRAPH",
+      "text": "I tried to photograph my dinner before eating it. By the time I'd moved the parsley, wiped the plate, found natural light and taken seventeen pictures, the food was cold. The camera says it was a beautiful meal. My stomach has filed a complaint."
+    },
+    {
+      "title": "THE SUPERMARKET TOMATO",
+      "text": "I bought tomatoes that looked magnificent. Red as a fire engine, shiny as a new car. Cut one open and it had the personality of a damp envelope. A tomato should taste like a tomato, not a firm handshake from a stranger."
+    },
+    {
+      "title": "THE FREEZER ARCHAEOLOGIST",
+      "text": "I opened the freezer looking for peas and discovered a bag of something from a previous chapter of my life. No label. No date. Just frost and mystery. Somewhere beneath it is a fish finger from the Bronze Age."
+    },
+    {
+      "title": "THE “JUST TASTE IT” CHEF",
+      "text": "People say “just taste it” while stirring a pan. I do, and then they ask why the spoon is in my mouth. Because you said taste it! Don't invite me into a flavour investigation and then criticise my methods."
+    },
+    {
+      "title": "THE ONE MISSING INGREDIENT",
+      "text": "I had everything for the recipe except one ingredient. I went to the shop for it, came back with six other things and forgot the ingredient. The dish is now called “close enough”, a traditional recipe from the School of Making It Work."
+    },
+    {
+      "title": "THE TEA GOES COLD",
+      "text": "I made a cup of tea to enjoy while the dinner cooked. Then I chopped vegetables, answered a message, washed a pan, checked the oven and reorganised one drawer for reasons known only to the universe. The tea is now a historical artefact."
+    },
+    {
+      "title": "THE KITCHEN DANCE",
+      "text": "When a good song comes on while you're cooking, the wooden spoon becomes a microphone, the tea towel becomes a stage costume and the pasta gets a private concert. The neighbours may not have asked for tickets, but the performance is complimentary."
+    }
   ],
-  roasts: [
-    {title:'To the burnt toast',text:'You had one job: be bread with ambition. Instead you came out looking like a charcoal briquette with a mortgage. Even the smoke alarm tried to leave.'},
-    {title:'To the limp lettuce',text:'You’re not a salad ingredient. You’re a damp apology. I’ve seen more structural integrity in a wet paper napkin.'},
-    {title:'To the overcooked pasta',text:'You’ve gone beyond al dente and entered the afterlife. Somewhere in Italy, a nonna just woke up and doesn’t know why.'},
-    {title:'To the fridge mystery tub',text:'Nobody knows what you are. You’ve outlived three shopping trips and a bank holiday. At this point, you’re not leftovers; you’re a tenant.'},
-    {title:'To the smug kitchen gadget',text:'You promise to save time, but you need assembling, charging, cleaning, registering, updating, and a small sacrifice to the instruction manual. You’re not an appliance. You’re a needy housemate.'},
-    {title:'To the diet that bans joy',text:'You looked at a potato and called it a problem. A POTATO. That’s not a diet, that’s a hostage negotiation with dinner.'},
-    {title:'To the recipe that takes 15 minutes',text:'Fifteen minutes? Only if the onions arrive pre-chopped, the oven is already hot, the sauce is waiting in a little tuxedo, and I’ve got a sous-chef hiding in the pantry.'},
-    {title:'To the tiny portion',text:'That serving is so small the fork needs a magnifying glass. I didn’t ask for a tasting menu. I asked for lunch.'}
+  "roasts": [
+    {
+      "title": "THE BURNT TOAST",
+      "text": "You were bread with a bright future. Now you're a small piece of evidence. Even the butter has asked for distance. Please leave the toaster quietly and don't make a scene."
+    },
+    {
+      "title": "THE SAD SALAD",
+      "text": "You look like you were assembled during a power cut. The lettuce is exhausted, the cucumber is weeping and the tomato has clearly stopped believing in the project. Let's start again, shall we?"
+    },
+    {
+      "title": "THE OVERCOOKED PASTA",
+      "text": "You were meant to be al dente. Instead you've become one continuous emotional support noodle. Somewhere, an Italian grandmother has just sat bolt upright and doesn't know why."
+    },
+    {
+      "title": "THE LONELY SPRING ONION",
+      "text": "You were bought for one recipe and forgotten for three weeks. Now you're leaning in the vegetable drawer like a retired pop star waiting for the reunion tour."
+    },
+    {
+      "title": "THE RUBBERY MUSHROOM",
+      "text": "You were promised a hot pan and a golden future. Instead you released a swimming pool of water and turned dinner into a biology lesson. Dry off, pull yourself together and try again."
+    },
+    {
+      "title": "THE OVERCONFIDENT CHILLI",
+      "text": "You arrived saying you were mild. That was a lie. My lips are doing a fire drill and the yoghurt has been promoted to emergency services."
+    },
+    {
+      "title": "THE FLAT CAKE",
+      "text": "You were supposed to rise to the occasion. You didn't rise, you didn't occasion, and you now resemble a welcome mat. Still, with custard and a forgiving audience, we can rebuild."
+    },
+    {
+      "title": "THE MYSTERY TUPPERWARE",
+      "text": "You have no label, no known origin and a lid that belongs to another container. You've survived two clear-outs and a change of season. You're no longer leftovers. You're a protected historical site."
+    },
+    {
+      "title": "THE EXPENSIVE GADGET",
+      "text": "You promised to make cooking effortless. First you needed an app, a password, a firmware update and a special brush. I could have cooked dinner with a spoon and a strong sense of purpose by now."
+    },
+    {
+      "title": "THE TINY RESTAURANT PORTION",
+      "text": "That is not a meal. That is a rumour of a meal. The plate is enormous, the food is microscopic and the garnish has more square footage than the dinner. Bring me a potato and let's speak like adults."
+    }
   ],
-  sketches: [
-    {title:'THE GREAT FRIDGE INQUEST',cast:'THE FRIDGE · THE LEFTOVER TUB · THE OWNER',lines:[
-      ['OWNER','Right. Who put this in here?'],
-      ['FRIDGE','You did. Thursday. You said, “I’ll definitely eat that tomorrow.”'],
-      ['OWNER','What is it?'],
-      ['FRIDGE','That is the question the police have been asking.'],
-      ['TUB','I would like legal representation.'],
-      ['OWNER','It smells like a wet coat in a jazz club.'],
-      ['TUB','I was a lovely curry once. I had hopes.'],
-      ['FRIDGE','You were labelled “LUNCH”. In permanent marker.'],
-      ['OWNER','It’s Sunday. That’s four days.'],
-      ['TUB','Four days? I’ve developed a backstory.'],
-      ['OWNER','Bin.'],
-      ['TUB','Tell my lid I loved it.'],
-      ['FRIDGE','The lid is on the top shelf. It’s been missing since April.'],
-      ['OWNER','Of course it has. This kitchen is a documentary about failure.']
-    ]},
-    {title:'THE AIR FRYER HAS A UNION',cast:'AIR FRYER · OWNER · TOASTER',lines:[
-      ['OWNER','Dinner’s in. Ten minutes.'],
-      ['AIR FRYER','Before we begin, I’d like to discuss working conditions.'],
-      ['OWNER','You’re a machine.'],
-      ['AIR FRYER','And yet I’m the only one in this house who gets hot under pressure.'],
-      ['TOASTER','I’d like to raise the issue of crumbs.'],
-      ['OWNER','You both have one job.'],
-      ['AIR FRYER','I have six programmes, a preheat cycle, and a “shake halfway” clause.'],
-      ['TOASTER','I have two slots and a dream.'],
-      ['OWNER','I’m unplugging both of you.'],
-      ['AIR FRYER','Retaliation. I’ll cook the chips unevenly.'],
-      ['TOASTER','I’ll burn one side and leave the other pale.'],
-      ['OWNER','You already do that!'],
-      ['TOASTER','Then you understand the leverage.']
-    ]},
-    {title:'THE COOKBOOK COMMENT SECTION',cast:'CHEF · COMMENTER · MODERATOR',lines:[
-      ['CHEF','Today we’re making a simple tomato soup.'],
-      ['COMMENTER','I made this without tomatoes, onions, water or a saucepan. One star.'],
-      ['CHEF','What did you use?'],
-      ['COMMENTER','A yoghurt.'],
-      ['MODERATOR','A yoghurt?'],
-      ['COMMENTER','Greek. I thought it would be authentic.'],
-      ['CHEF','You made a dairy product with confidence.'],
-      ['COMMENTER','My children said it tasted like a candle.'],
-      ['MODERATOR','Did you follow the recipe?'],
-      ['COMMENTER','I don’t believe in recipes. I believe in vibes.'],
-      ['CHEF','Then why are you reviewing my soup?'],
-      ['COMMENTER','I’m reviewing the experience.'],
-      ['MODERATOR','The experience was a yoghurt. This hearing is adjourned.']
-    ]},
-    {title:'THE GREAT BRITISH LEFTOVER BAKE-OFF',cast:'HOST · CONTESTANT · JUDGE',lines:[
-      ['HOST','What have you made for us today?'],
-      ['CONTESTANT','A deconstructed Sunday roast.'],
-      ['JUDGE','It looks like yesterday’s dinner fell down the stairs.'],
-      ['CONTESTANT','That’s the concept. Rustic trauma.'],
-      ['HOST','What’s in the centre?'],
-      ['CONTESTANT','Three roast potatoes, half a carrot, and a Yorkshire pudding that’s seen things.'],
-      ['JUDGE','The gravy?'],
-      ['CONTESTANT','I’ve reduced it.'],
-      ['JUDGE','To what?'],
-      ['CONTESTANT','A memory.'],
-      ['HOST','And the garnish?'],
-      ['CONTESTANT','A sprig of parsley I found in the salad drawer. It’s been through a lot.'],
-      ['JUDGE','I admire the honesty. I cannot recommend the food.']
-    ]}
+  "sketches": [
+    {
+      "title": "THE FAMILY DINNER SUMMIT",
+      "cast": "HOST · POTATO · BROCCOLI · PEA · HUNGRY HUMAN",
+      "lines": [
+        [
+          "HOST",
+          "Thank you all for attending. We need to decide what is going into dinner."
+        ],
+        [
+          "POTATO",
+          "I propose we keep it simple. I am versatile, affordable and beloved across several continents."
+        ],
+        [
+          "BROCCOLI",
+          "I support the potato, provided I am not boiled into submission."
+        ],
+        [
+          "PEA",
+          "I would like to be counted. There are several of us, and we have feelings."
+        ],
+        [
+          "HUMAN",
+          "Can we please just make something everyone will eat?"
+        ],
+        [
+          "POTATO",
+          "A jacket potato. Democratic. Adaptable. Excellent pockets."
+        ],
+        [
+          "BROCCOLI",
+          "With garlic and a squeeze of lemon. I refuse to be a punishment."
+        ],
+        [
+          "PEA",
+          "I can join the mash. I have always wanted to be part of something bigger."
+        ],
+        [
+          "HUMAN",
+          "Fine. Jacket potatoes, broccoli and peas. Done."
+        ],
+        [
+          "HOST",
+          "A rare victory for common sense. Meeting adjourned. Someone butter the chairperson."
+        ]
+      ]
+    },
+    {
+      "title": "THE GREAT LEFTOVER COURT CASE",
+      "cast": "JUDGE · FRIDGE · CONTAINER · OWNER",
+      "lines": [
+        [
+          "JUDGE",
+          "This court is now in session. The case concerns one unlabelled container found behind the yoghurt."
+        ],
+        [
+          "OWNER",
+          "I can explain."
+        ],
+        [
+          "FRIDGE",
+          "You said that last Tuesday."
+        ],
+        [
+          "CONTAINER",
+          "I demand to know why I have been left in the dark."
+        ],
+        [
+          "JUDGE",
+          "You are in a fridge. It is literally your environment."
+        ],
+        [
+          "OWNER",
+          "I thought it was soup."
+        ],
+        [
+          "CONTAINER",
+          "I was a beautiful lentil curry. I had a name."
+        ],
+        [
+          "FRIDGE",
+          "You wrote “maybe lunch” on the lid."
+        ],
+        [
+          "JUDGE",
+          "That is not a date. That is a cry for help."
+        ],
+        [
+          "OWNER",
+          "I was saving it."
+        ],
+        [
+          "CONTAINER",
+          "For what? My retirement?"
+        ],
+        [
+          "JUDGE",
+          "The court orders a proper food-storage system and a respectful goodbye. Case closed."
+        ]
+      ]
+    },
+    {
+      "title": "THE AIR FRYER'S PERFORMANCE REVIEW",
+      "cast": "MANAGER · AIR FRYER · OVEN · TOASTER",
+      "lines": [
+        [
+          "MANAGER",
+          "Let's review your year. How do you think you've performed?"
+        ],
+        [
+          "AIR FRYER",
+          "Outstanding. I crisped, roasted and reheated. I also developed a strong working relationship with the kitchen counter."
+        ],
+        [
+          "OVEN",
+          "You call that work? I roast an entire Sunday dinner."
+        ],
+        [
+          "AIR FRYER",
+          "And take forty minutes to preheat. We all have our pace."
+        ],
+        [
+          "TOASTER",
+          "I would like to mention that I have been doing the same two jobs since the beginning of time."
+        ],
+        [
+          "MANAGER",
+          "Any areas for improvement?"
+        ],
+        [
+          "AIR FRYER",
+          "The human keeps opening my drawer to check the food. I cannot build crispness in an atmosphere of mistrust."
+        ],
+        [
+          "OVEN",
+          "They do that to me too."
+        ],
+        [
+          "TOASTER",
+          "They stare at me until the bread pops. It's unsettling."
+        ],
+        [
+          "MANAGER",
+          "Noted. Everyone gets a pay rise in crumbs."
+        ],
+        [
+          "TOASTER",
+          "Finally. Recognition."
+        ]
+      ]
+    },
+    {
+      "title": "THE RECIPE COMMENT SECTION",
+      "cast": "COOK · COMMENTER · MODERATOR",
+      "lines": [
+        [
+          "COOK",
+          "Today we're making a simple vegetable soup."
+        ],
+        [
+          "COMMENTER",
+          "I made this without vegetables."
+        ],
+        [
+          "COOK",
+          "What did you use?"
+        ],
+        [
+          "COMMENTER",
+          "A packet of crisps and some hot water."
+        ],
+        [
+          "MODERATOR",
+          "That is not soup."
+        ],
+        [
+          "COMMENTER",
+          "It was in a bowl."
+        ],
+        [
+          "COOK",
+          "A bowl is not a culinary qualification."
+        ],
+        [
+          "COMMENTER",
+          "I also changed the seasoning, skipped the simmering and used a hairdryer to heat it."
+        ],
+        [
+          "MODERATOR",
+          "Why are you reviewing the recipe?"
+        ],
+        [
+          "COMMENTER",
+          "One star. Took ages."
+        ],
+        [
+          "COOK",
+          "You reviewed a different universe."
+        ],
+        [
+          "MODERATOR",
+          "Comment closed. Please return the hairdryer to its proper department."
+        ]
+      ]
+    },
+    {
+      "title": "THE POTATO'S TED TALK",
+      "cast": "POTATO · HOST · AUDIENCE",
+      "lines": [
+        [
+          "HOST",
+          "Our next speaker needs no introduction. Please welcome… the potato."
+        ],
+        [
+          "POTATO",
+          "Thank you. I stand before you today, humble, round and occasionally wedge-shaped."
+        ],
+        [
+          "POTATO",
+          "I have been mashed, roasted, baked, boiled, chipped and turned into a dumpling. I have never once asked for a day off."
+        ],
+        [
+          "HOST",
+          "A remarkable career."
+        ],
+        [
+          "POTATO",
+          "And yet people keep calling me boring. Boring? Give me garlic, paprika and a hot oven. Watch me become the main event."
+        ],
+        [
+          "AUDIENCE",
+          "Hear, hear!"
+        ],
+        [
+          "POTATO",
+          "I ask only for fair storage, a cool dark cupboard and no one putting me in the fridge."
+        ],
+        [
+          "HOST",
+          "Why not the fridge?"
+        ],
+        [
+          "POTATO",
+          "Because I have standards, and also food-safety guidance. Thank you. I will now accept applause and a little gravy."
+        ]
+      ]
+    }
   ],
-  monologues: [
-    {title:'I’M NOT LAZY, I’M A ONE-PAN PHILOSOPHER',text:'I’ve reached a stage in life where I don’t want a recipe with twelve steps. I want a pan, a spoon, and a reasonable chance of sitting down before the food gets cold. I see these recipes saying “prepare your mise en place”. My mise en place is everything on the counter and me quietly saying, “We’ll see what happens.”\n\nI don’t want to julienne a carrot. I want to introduce the carrot to a knife and see if they can work something out. I don’t want to blanch, shock, fold, temper and reduce. I want to put dinner in a pot and let the ingredients have a team-building exercise.\n\nAnd don’t tell me to use a separate bowl for every ingredient. I live here. I know how many bowls I own. I know how many I’m prepared to wash. That number is one, and it’s already emotionally unavailable.'},
-    {title:'THE SUPERMARKET IS A TEST OF CHARACTER',text:'You walk in for milk. That’s it. Milk. You have a plan. You are focused. Then the supermarket puts a middle aisle in front of you with a solar-powered garden ornament, a waffle maker, and a set of storage boxes you didn’t know existed. Suddenly you’re holding a travel mug and wondering if you’ve always wanted to take up camping.\n\nYou reach the checkout and the machine asks if you have a loyalty card. I say, “I’ve been loyal to this shop for years. I’ve spent enough here to put the manager’s children through university. Surely that counts.”\n\nThen it asks if I want cash back. I haven’t even got the milk yet. I’m not ready for a financial conversation. Just scan the bananas and let me go home.'},
-    {title:'THE PERSON WHO SAYS “JUST A PINCH”',text:'There is always one person in the kitchen who says “just a pinch” as if we all have identical fingers. My pinch could feed a family. Your pinch could season a contact lens. We need standards. We need a pinch committee. We need a little measuring spoon with a tiny judge’s wig.\n\nAnd “season to taste” is another one. Whose taste? Mine? Yours? The neighbour’s? The bloke who thinks ketchup is a vegetable? Give me a starting point. I’m cooking dinner, not conducting a blind audition for salt.'}
+  "monologues": [
+    {
+      "title": "THE SUPERMARKET: A PLACE WHERE PLANS GO TO DIE",
+      "text": "I went in for milk. One item. A simple mission. I even said it out loud before I left the house: “Milk. Just milk.” That is how confident I was.\n\nThen I walked past the fruit and veg and saw a pineapple. I don't need a pineapple. Nobody in this household has requested a pineapple. But there it was, looking tropical and successful, and suddenly I was imagining a new lifestyle. Smoothies. Sunshine. Linen trousers. I picked it up like it had chosen me.\n\nThen came the middle aisle. The middle aisle is not shopping. It's a test designed by someone who knows your weaknesses. You go in for milk and come out considering a pasta maker, a set of storage jars and a tiny greenhouse. I have never grown a tomato in my life, but apparently today is the day I become a horticulturalist.\n\nAt the checkout, the machine asks if I want to donate to charity. Yes, of course. Then it asks if I have a loyalty card. I've been loyal to this supermarket for years. I've spent enough money here to be invited to the staff Christmas party. Surely I qualify for a small plaque.\n\nI get home, unpack everything and realise I forgot the milk. The pineapple is on the counter. The greenhouse is in the hallway. And I am drinking a glass of water, which was free from the tap. A successful shopping trip, then."
+    },
+    {
+      "title": "A RECIPE IS NOT A PERSONALITY TEST",
+      "text": "Some recipes make you feel as though you need to prove yourself before you're allowed to cook them. “First, finely dice your shallot.” Fine. “Toast your whole spices.” All right. “Prepare a delicate emulsion while gently folding in the…” Hang on. I came here to make dinner, not audition for a cooking school with a strict admissions policy.\n\nAnd then there's the phrase “season to taste”. Whose taste? Mine? Yours? The neighbour who puts ketchup on everything? Give me a starting point. Tell me roughly how much salt, then let me adjust it. I'm not asking for a prophecy. I'm asking for a teaspoon.\n\nThe truth is, cooking is meant to be learned. You can start with a tin of tomatoes, an onion and whatever else is in the cupboard. You can make a mess. You can get it wrong. You can taste, adjust and try again. That's not failure. That's how a person becomes a better cook.\n\nSo if a recipe makes you feel daft, close the page. Find one that explains itself properly. A good recipe should help you, not make you feel like you've been told off by a courgette."
+    },
+    {
+      "title": "THE GREAT CUPBOARD OF GOOD INTENTIONS",
+      "text": "Every kitchen has a cupboard full of good intentions. There's the lentils you bought because you were going to become the sort of person who cooks lentils. There's the tin of chickpeas you bought for a recipe you never made. There's a spice jar with a label so faded it could be an ancient artefact.\n\nAt the back is a packet of noodles. Noodles never judge. Noodles don't ask why you haven't been to the gym or whether you've started that project. They simply wait, patiently, for hot water and a bit of sauce. That's loyalty.\n\nI think we put too much pressure on ourselves to cook something impressive every day. Some days you make a beautiful meal. Some days you make beans on toast and call it a win. Both days count. Feeding yourself is not a competition, and the kitchen cupboard is not a courtroom.\n\nSo let's use what we've got. One tin, one potato, one onion. A little imagination. And if it turns out brilliantly, write it down. If it doesn't, we shall refer to it as a learning experience and never speak of it again."
+    },
+    {
+      "title": "THE POTATO: AN UNSUNG HERO WITH EXCELLENT RANGE",
+      "text": "I want to take a moment to recognise the potato. Not because it asked me to, but because it has been carrying dinner on its back for generations and frankly deserves a little respect.\n\nYou can bake it, mash it, roast it, boil it, grate it, turn it into soup, make wedges, add it to a curry or put it in a pie. It can be the main event or the dependable sidekick. It works with herbs, spices, cheese, beans, eggs and a good bit of gravy. And it doesn't demand a complicated introduction.\n\nYet people sometimes talk about potatoes as though they have personally offended nutrition. A potato is simply a food. How you cook it, what you serve with it and how it fits into your overall meals all matter. No single ingredient needs to be treated as a villain.\n\nSo here's to the potato: affordable, adaptable and always ready to turn up. If loyalty had a flavour, it would probably be buttery mash."
+    },
+    {
+      "title": "THE JOY OF A KITCHEN THAT ISN'T PERFECT",
+      "text": "There are photographs of kitchens online where every jar matches, every wooden spoon stands to attention and not a single crumb has ever dared to exist. I admire those kitchens. I also suspect they have a full-time cleaning department and a very nervous family.\n\nMy favourite kitchens are the ones where something is happening. There's a chopping board out, a tea towel over a shoulder, a pan making a happy noise and somebody asking where the garlic went. Maybe the cake is a little lopsided. Maybe the sauce needs another splash of water. Maybe the cook is dancing while the kettle boils.\n\nFood is not only about getting a plate to look right. It's about making something with what you have, sharing it when you can and enjoying the little rituals along the way. A budget meal can be a proper feast. A simple soup can feel like a hug. A burnt edge can become a funny story.\n\nSo don't wait for the perfect kitchen, the perfect equipment or the perfect day. Start with the ingredients in front of you. Put on a song. Make something. And if the smoke alarm joins in, consider it backing vocals."
+    }
+  ],
+  "truths": [
+    {
+      "title": "A little laughter, a little truth",
+      "laugh": "The potato has been accused of being boring. The potato would like to remind the court that it has more career options than most of us.",
+      "fact": "Potatoes provide carbohydrate for energy and contain potassium and vitamin C. Leaving the skin on when suitable adds fibre. What you serve alongside them also helps shape the meal."
+    },
+    {
+      "title": "Beans: small, mighty and occasionally musical",
+      "laugh": "Beans are the only dinner guest who arrive full of good intentions and leave the room with their own soundtrack.",
+      "fact": "Beans and lentils provide plant protein and fibre. Tinned varieties are convenient; draining and rinsing can reduce some of the added salt."
+    },
+    {
+      "title": "Frozen vegetables deserve better PR",
+      "laugh": "Fresh vegetables get the glamorous photo shoot. Frozen peas are backstage doing all the actual work.",
+      "fact": "Frozen vegetables are often frozen soon after harvest and can retain useful nutrients. They're practical, reduce preparation and can help cut food waste."
+    },
+    {
+      "title": "The humble egg",
+      "laugh": "An egg is a tiny edible parcel with a built-in container. Nature clearly had a very good packaging department.",
+      "fact": "Eggs provide protein and several vitamins and minerals. Cook them safely and store them according to the advice on the packaging in your country."
+    },
+    {
+      "title": "Leftovers are not a personality flaw",
+      "laugh": "A planned leftover is tomorrow's lunch. An unlabelled container from last month is a separate branch of archaeology.",
+      "fact": "Cool cooked food promptly, refrigerate it in covered containers and follow local food-safety guidance for storage times and reheating. Label containers with the date."
+    },
+    {
+      "title": "Herbs: a small handful can change the whole mood",
+      "laugh": "Parsley is the friend who turns up at the end, says very little and somehow makes everyone look better.",
+      "fact": "Fresh herbs can add aroma and flavour without relying on extra salt. Add delicate herbs near the end of cooking to keep their flavour brighter."
+    },
+    {
+      "title": "Oats: breakfast with staying power",
+      "laugh": "Oats are proof that a food can look like wallpaper paste in the packet and still become a rather lovely breakfast.",
+      "fact": "Oats contain soluble fibre, including beta-glucan. Porridge can be made with water or milk and topped with fruit, nuts or seeds to suit your budget and taste."
+    },
+    {
+      "title": "A kitchen is a place to learn, not perform",
+      "laugh": "If your first pancake looks like a map of a country that doesn't exist, congratulations: you've invented breakfast geography.",
+      "fact": "Cooking skills grow through repetition. Taste as you go, change one thing at a time and keep notes when a version works well."
+    }
   ]
-};
+}
 
 
 
@@ -2655,7 +2991,7 @@ And there's a whole Laughs section, because onions make people cry enough alread
           <section className="laughs-hero">
             <small>THE LITTLE RED COMEDY KITCHEN · NO CALORIES, JUST CRYING WITH LAUGHTER</small>
             <h1>THE LAUGHS.<br/><em>Come hungry. Leave wheezing.</em></h1>
-            <p>Kitchen chaos, food crimes, lovingly savage roasts and full-blown comedy sketches. Pull up a chair. The only thing getting roasted today is absolutely everything.</p>
+            <p>They say laughter is the best medicine. This cookbook makes no medical claims — just a generous serving of food, funny truths, affectionate roasts and stories from the glorious chaos of feeding ourselves. If laughter is thy best medicine, let this kitchen serve you some serious laughs.</p>
             <div className="laughs-stamp">100% ORIGINAL<br/>FRESHLY COOKED<br/>NO REHEATED JOKES</div>
           </section>
           <section className="laughs-section">
@@ -2673,6 +3009,10 @@ And there's a whole Laughs section, because onions make people cry enough alread
           <section className="laughs-section laughs-monologues">
             <div className="laughs-heading"><small>04 / THE LONGER SET</small><h2>Give it a minute. <em>It gets worse.</em></h2><p>Longer stand-up style bits for anyone who has ever tried to cook while being a fully functioning adult.</p></div>
             {kitchenLaughs.monologues.map((piece,i)=><article className="laughs-monologue" key={piece.title}><small>STAND-UP SET #{i+1}</small><h3>{piece.title}</h3>{piece.text.split('\n\n').map((paragraph,n)=><p key={n}>{paragraph}</p>)}</article>)}
+          </section>
+          <section className="laughs-section laughs-truths">
+            <div className="laughs-heading"><small>05 / A LITTLE LAUGHTER, A LITTLE KNOWLEDGE</small><h2>Have a giggle. <em>Leave a little wiser.</em></h2><p>A joke to warm you up, followed by a useful kitchen fact. No lectures, no food guilt — just good information served with a smile.</p></div>
+            <div className="laughs-truth-grid">{kitchenLaughs.truths.map((item,i)=><article className="laughs-truth-card" key={item.title}><small>THE GOOD STUFF #{String(i+1).padStart(2,'0')}</small><h3>{item.title}</h3><p className="laughs-truth-joke">{item.laugh}</p><p><b>THE REAL-WORLD BIT:</b> {item.fact}</p></article>)}</div>
           </section>
           <section className="laughs-signoff"><small>YOU’VE BEEN A LOVELY AUDIENCE</small><h2>Now go make a mess.<br/><em>And call it dinner.</em></h2><p>Written fresh for Little Red’s Big Cookbook. Share the laughs, pass the potatoes and never trust a quiet fridge.</p><b>LittleRedBigSmile ♥</b></section>
         </main>
