@@ -1978,7 +1978,7 @@ function App() {
         <div
           className="cookbook-cover-masthead"
           aria-label="Little Red’s Big Cookbook cover artwork"
-          style={{ backgroundImage: `url("${appImage('images/cookbook-cover-original.png')}")` }}
+          style={{ backgroundImage: `url("${appImage('IMG_b8cfd2e4-ade5-4b7f-ba9d-c5e8f5f345d4.png')}")` }}
         >
           <img
             src={appImage('images/cookbook-cover-original.png')}
