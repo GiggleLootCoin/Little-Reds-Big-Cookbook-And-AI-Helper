@@ -2130,6 +2130,14 @@ footer a{color:#f0b18d;font-size:11px}
 .laughs-monologue:last-child{border-bottom:0}
 .laughs-monologue h3{font:400 clamp(23px,3vw,31px)/1.15 'DM Serif Display',Georgia,serif}
 .laughs-monologue p+p{margin-top:12px}
+.laughs-truth-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.laughs-truth-card{padding:22px;border:1px solid #d9c6ae;border-radius:14px;background:linear-gradient(145deg,#fffaf1,#f0e5d5);box-shadow:0 8px 22px #3a21120a}
+.laughs-truth-card>small{color:#a34a35;font-size:8px;letter-spacing:.16em}
+.laughs-truth-card h3{margin:11px 0;font:400 23px/1.15 'DM Serif Display',Georgia,serif;color:#38231d}
+.laughs-truth-card p{color:#67574d;font-size:13px;line-height:1.8}
+.laughs-truth-card .laughs-truth-joke{padding:13px 15px;border-left:3px solid #bd8154;background:#f8eee2;color:#49352a;font:italic 14px/1.75 'DM Serif Display',Georgia,serif}
+.laughs-truth-card p:last-child{margin-bottom:0}
+.laughs-truth-card p>b{color:#a34a35;font-size:9px;letter-spacing:.08em}
 .laughs-signoff{margin:60px 0 15px;padding:clamp(28px,5vw,55px);border-radius:17px;background:#261815;color:#f7e9d8;text-align:center}
 .laughs-signoff>small{color:#e7b17d;font-size:8px;letter-spacing:.2em}
 .laughs-signoff h2{margin:15px 0;font:400 clamp(31px,5vw,52px)/1.05 'DM Serif Display',Georgia,serif}
@@ -2138,7 +2146,7 @@ footer a{color:#f0b18d;font-size:11px}
 @media(max-width:620px){
  .laughs-page{padding-left:14px;padding-right:14px}
  .laughs-hero{padding:26px 22px}
- .laughs-joke-grid,.laughs-roast-list{grid-template-columns:1fr}
+ .laughs-joke-grid,.laughs-roast-list,.laughs-truth-grid{grid-template-columns:1fr}
  .laughs-joke-card{padding:18px}
  .laughs-sketch summary{align-items:flex-start;flex-wrap:wrap;gap:8px}
  .laughs-sketch summary>small{width:100%;margin-left:0;text-align:left}
