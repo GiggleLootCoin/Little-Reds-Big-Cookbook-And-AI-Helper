@@ -343,7 +343,12 @@ test('image creation uses anonymous AI Horde volunteers without a paid key', asy
   assert.ok(edge.includes('slow_workers: true'));
   assert.ok(edge.includes('mode: "ai-horde-anonymous"'));
   assert.ok(!edge.includes('vexa-ai.pages.dev/image'));
-  assert.ok(platform.includes('130000'));
+  assert.ok(platform.includes('15 * 60 * 1000'));
+  assert.ok(platform.includes('/api/generate-image-status'));
+  assert.ok(platform.includes('/api/generate-image-cancel'));
+  assert.ok(platform.includes('payload?.onProgress'));
+  assert.ok(edge.includes('route === "/api/generate-image-status"'));
+  assert.ok(edge.includes('route === "/api/generate-image-cancel"'));
 });
 
 
