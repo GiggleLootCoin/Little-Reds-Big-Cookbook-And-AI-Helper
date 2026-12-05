@@ -78,7 +78,7 @@ export default function AuthScreen({ user, onContinue }: Props) {
           <label style={fieldLabel}>Email address<input type="email" value={email} onChange={e=>setEmail(e.target.value)} autoComplete="email" required style={field}/></label>
           <label style={fieldLabel}>Password
             <span style={{position:'relative',display:'block'}}>
-              <input type={showPassword?'text':'password'} value={password} onChange={e=>setPassword(e.target.value)} autoComplete={mode==='signup'?'new-password':'current-password'} minLength={12} required style={{...field,paddingRight:54}}/>
+              <input type={showPassword?'text':'password'} value={password} onChange={e=>setPassword(e.target.value)} autoComplete={mode==='signup'?'new-password':'current-password'} minLength={mode === 'signup' ? 12 : undefined} required style={{...field,paddingRight:54}}/>
               <button type="button" onClick={()=>setShowPassword(v=>!v)} aria-label={showPassword?'Hide password':'Show password'} aria-pressed={showPassword} style={{position:'absolute',right:6,top:'50%',transform:'translateY(-50%)',border:0,background:'transparent',color:'#f18a91',padding:9,cursor:'pointer',fontSize:18,lineHeight:1}}>{showPassword?'◉':'◉'}</button>
             </span>
           </label>
