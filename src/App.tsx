@@ -941,9 +941,9 @@ const ideaCollections = [
 },
 {title:'55+ No-Bake Dishes, Cheesecakes & Treats',intro:'No oven needed. A mix of savoury plates, fridge desserts, cheesecakes, fudge, bars and quick treats. Some recipes need chilling or a little hob time; each can be made with simple equipment.',items:[
 'Classic no-bake vanilla cheesecake','Lemon no-bake cheesecake','Strawberry no-bake cheesecake','Chocolate no-bake cheesecake','Biscoff-style biscuit cheesecake','White chocolate and raspberry cheesecake','Mini cheesecake pots','No-bake lime cheesecake','No-bake blueberry cheesecake','No-bake banoffee cheesecake',
-'Chocolate fudge','Three-ingredient condensed-milk fudge','Peanut butter fudge','Vanilla fudge','Chocolate and walnut fudge','Rocky road','White chocolate rocky road','Chocolate fridge cake','Chocolate biscuit cake','Millionaire-style fridge bars',
-'No-bake oat bars','Peanut butter oat bites','Coconut energy balls','Date and cocoa energy bites','Cereal treats','Chocolate cornflake cakes','Chocolate rice crispy treats','Coconut ice','Chocolate truffles','Chocolate truffles','Homemade chocolate bark','Yoghurt and berry bark','No-bake lemon bars','Jammy coconut fridge squares','Peanut butter chocolate squares',
-'Overnight oats','Bircher-style muesli','Yoghurt and fruit parfaits','Chia pudding pots','No-cook strawberry fool','Eton mess cups','Banoffee pudding cups','Lemon posset','Chocolate mousse pots','No-bake tiramisu-style cups','Icebox cake','No-bake strawberry icebox cake','Fruit and custard dessert cups','Fresh fruit salad','Watermelon and mint salad',
+'Chocolate fudge','Three-ingredient condensed-milk fudge','Peanut butter fudge','Vanilla fudge','Chocolate and walnut fudge','No-bake marshmallow chocolate squares','White chocolate rocky road','Chocolate fridge cake','Chocolate biscuit cake','Millionaire-style fridge bars',
+'No-bake oat bars','Peanut butter oat bites','Coconut energy balls','Date and cocoa energy bites','Cereal treats','Chocolate cornflake cakes','Chocolate rice crispy treats','Coconut ice','Chocolate truffles','No-bake cocoa tahini bites','Homemade chocolate bark','Yoghurt and berry bark','No-bake lemon bars','Jammy coconut fridge squares','Peanut butter chocolate squares',
+'Apple and cinnamon overnight oats','Bircher-style muesli','Yoghurt and fruit parfaits','Chia pudding pots','No-cook strawberry fool','Eton mess cups','Banoffee pudding cups','Orange and vanilla posset','Chocolate mousse pots','No-bake tiramisu-style cups','Icebox cake','No-bake strawberry icebox cake','Fruit and custard dessert cups','Fresh fruit salad','Watermelon and mint salad',
 'Greek-style chopped salad','Tomato, cucumber and feta salad','Classic coleslaw','Creamy pasta salad (using cooked, cooled pasta)','Three-bean salad','Chickpea and cucumber salad','Hummus and vegetable snack plates','Tuna and sweetcorn jacket-potato filling','Coronation chickpea sandwiches','Cream cheese and cucumber sandwiches','Avocado and tomato wraps','No-cook mezze platter','No-bake peanut butter cheesecake bites','Chocolate-dipped frozen banana coins','Fresh cucumber and yoghurt raita'
 ]}
 ];
@@ -2400,7 +2400,7 @@ And there's a whole Laughs section, because onions make people cry enough alread
           <section className="book-contents book-knowledge-contents" id="knowledge-contents">
             <p className="book-kicker">THE KNOW-HOW LIBRARY</p>
             <h2>Tips, tricks, hacks &amp; useful things to know</h2>
-            <p className="book-contents-intro">Twelve subject areas, with practical guides and explanations to dip into whenever you need them.</p>
+            <p className="book-contents-intro">Sixteen subject areas, plus the Healthier, Happier You collection, with practical guides and explanations to dip into whenever you need them.</p>
             <p className="book-contents-intro">Tap a subject to open that part of the book directly.</p><ol>{knowledgeSections.map(section=><li key={section.id}><span>{section.number}</span><a href={'#book-section-' + section.id}>{section.title}</a><i>{section.guides.length} guides</i></li>)}<li><span>♥</span><a href="#book-health-section">The Healthier, Happier You Collection</a><i>{weightSupportSection.guides.length} guides</i></li></ol>
 
           </section>
