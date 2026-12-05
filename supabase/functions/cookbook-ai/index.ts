@@ -192,14 +192,11 @@ Deno.serve(async (req: Request) => {
 
     if (route === "/api/check-password") {
       const prefix = cleanText(payload.prefix, 5).toUpperCase();
-      const suffix = cleanText(payload.suffix, 35).toUpperCase();
-      if (!/^[A-F0-9]{5}$/.test(prefix) || !/^[A-F0-9]{35}$/.test(suffix)) return reply({ error: "Invalid password-check hash." }, 400);
+      if (!/^[A-F0-9]{5}$/.test(prefix)) return reply({ error: "Invalid password-check hash prefix." }, 400);
       const breachResponse = await fetch("https://api.pwnedpasswords.com/range/" + prefix, { headers: { "Add-Padding": "true", "User-Agent": "Little-Reds-Big-Cookbook-Password-Check" }, signal: AbortSignal.timeout(12000) });
       if (!breachResponse.ok) return reply({ error: "The password safety check is temporarily unavailable. Please try again." }, 503);
-      const rows = (await breachResponse.text()).split("\n");
-      const match = rows.find((row) => row.split(":")[0]?.trim().toUpperCase() === suffix);
-      const count = match ? Number(match.split(":")[1]) || 0 : 0;
-      return reply({ ok: true, compromised: count > 0, count });
+      const rows = (await breachResponse.text()).split("\n").filter((row) => /^[A-F0-9]{35}:[0-9]+$/i.test(row.trim()));
+      return reply({ ok: true, rows });
     }
 
     if (route === "/api/search") {
