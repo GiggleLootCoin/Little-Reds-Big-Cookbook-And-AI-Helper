@@ -71,7 +71,8 @@ test('the favourite music player starts on open and supports touch movement, res
   assert.ok(cssSource.includes('z-index:9999'));
   assert.ok(cssSource.includes('min-width:150px'));
   assert.ok(cssSource.includes('min-height:120px'));
-  assert.ok(appSource.includes('A COUPLE OF MY FAVOURITE ONES'));
+  assert.ok(appSource.includes('OPTIONAL MUSIC WHILE YOU COOK'));
+  assert.ok(!appSource.includes('SUPPORT MY CREATIVE WORK'));
   assert.ok(appSource.includes('setFavoriteMusicOpen(false)'));
   assert.ok(appSource.includes('setFavoriteMusicOpen(true)'));
 });
@@ -85,4 +86,23 @@ test('creator voice stays singular and AI replies are clearly attributed', async
   assert.ok(!appSource.includes('ROUND HERE, WE PREFER TO COOK WITH LOVE.'));
   assert.ok(assistantSource.includes('Red’s AI Companion and Happy Helper'));
   assert.ok(edgeSource.includes('You are the AI voice, not the cookbook’s human creator, Red.'));
+});
+
+
+test('cookbook copy stays focused and the comedy section uses the new original material', async () => {
+  const appSource = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  assert.ok(appSource.includes('THE TEN-MINUTE RECIPE'));
+  assert.ok(appSource.includes('THE EMPTY MILK CARTON'));
+  assert.ok(appSource.includes('THE FRIDGE INTERROGATION'));
+  assert.ok(appSource.includes('THE INTERNET RECIPE INTRODUCTION'));
+  assert.ok(!appSource.includes('THE ONION HAS A LAWYER'));
+  assert.ok(!appSource.includes('THE BANANA RIPENING COMMITTEE'));
+  assert.ok(!appSource.includes('A little laughter, a little truth'));
+  assert.ok(!appSource.includes('A new subscriber isn\'t just another number'));
+  assert.ok(!appSource.includes('SUPPORT MY CREATIVE WORK'));
+  assert.ok(!appSource.includes('VISIT THE CREATOR’S SHOP'));
+  assert.ok(appSource.includes('The recipes and tools are here for you to use; you do not need to follow my channel or buy anything'));
+  assert.ok(appSource.includes('About & Contact'));
+  assert.equal((appSource.match(/https:\/\/youtube\.com\/@little-red-big-smile/g) || []).length <= 3, true);
+  assert.ok(!appSource.includes('I'm not here              <p'));
 });
