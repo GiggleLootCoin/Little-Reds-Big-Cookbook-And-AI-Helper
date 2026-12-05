@@ -70,8 +70,19 @@ const curatedFoodPhotos = [
 
 const outputDirectory = join(process.cwd(), 'public', 'images', 'food');
 await mkdir(outputDirectory, { recursive: true });
-// Remove the retired churros photograph that included a person's hand.
-await rm(join(outputDirectory, 'sweet-churros.jpg'), { force: true });
+// Purge retired images so stale people shots and duplicate homepage copies cannot survive a local rebuild.
+await Promise.all([
+  'sweet-churros.jpg',
+  'photo-1556910636-c508da52e01c.webp',
+  'photo-1768875845344-5663fa9acf15.webp',
+  'photo-1765005249334-8194ce969b64.webp'
+].map(file => rm(join(outputDirectory, file), { force: true })));
+await Promise.all([
+  'lasagne.webp',
+  'prawn-pasta.webp',
+  'roast-chicken.webp',
+  'tomato-soup.webp'
+].map(file => rm(join(process.cwd(), 'public', 'images', file), { force: true })));
 const userAgent = 'LittleRedsBigCookbook/1.0 (https://gigglelootcoin.github.io/Little-Reds-Big-Cookbook-And-AI-Helper/; licensed food photo caching)';
 const failures = [];
 let completed = 0;
