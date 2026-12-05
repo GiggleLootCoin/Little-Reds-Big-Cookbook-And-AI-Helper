@@ -509,60 +509,12 @@ export const api = {
       if (!prompt) throw new Error('Please describe the image you want to create.');
       if (prompt.length > 1000) throw new Error('Please keep the image description under 1,000 characters.');
       const controller = new AbortController();
-      const timer = window.setTimeout(() => controller.abort(), 120000);
-      const failures: string[] = [];
+      const timer = window.setTimeout(() => controller.abort(), 130000);
       try {
-        try {
-          const generatedImage = await generateSupabaseImage(prompt, controller.signal);
-          if (generatedImage.imageUrl || generatedImage.image) return { data: generatedImage };
-        } catch (error: any) {
-          if (controller.signal.aborted) throw error;
-          failures.push(error?.message || 'The cookbook image service was unavailable.');
-        }
-
-        try {
-          const generated = await fetch('https://vexa-ai.pages.dev/image', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ prompt, model: 'hd', preference: 'speed' }),
-            signal: controller.signal,
-          });
-          const result = await generated.json().catch(() => ({}));
-          if (!generated.ok || result?.success !== true || typeof result?.proxy_url !== 'string') {
-            throw new Error(result?.error || 'Vexa Flux image generation returned HTTP ' + generated.status + '.');
-          }
-          const imageResponse = await fetch(result.proxy_url, { signal: controller.signal, cache: 'no-store' });
-          if (!imageResponse.ok) throw new Error('Vexa image download returned HTTP ' + imageResponse.status + '.');
-          const blob = await imageResponse.blob();
-          if (!blob.type.startsWith('image/')) throw new Error('Vexa did not return a valid image file.');
-          return { data: { imageUrl: await blobToDataUrl(blob), mimeType: blob.type, mode: 'vexa-flux-image' } };
-        } catch (error: any) {
-          if (controller.signal.aborted) throw error;
-          failures.push(error?.message || 'Vexa image generation was unavailable.');
-        }
-
-        try {
-          const generated = await fetch('https://vexa-ai.pages.dev/image', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ prompt, model: 'flux' }),
-            signal: controller.signal,
-          });
-          const result = await generated.json().catch(() => ({}));
-          if (!generated.ok || result?.success !== true || typeof result?.proxy_url !== 'string') {
-            throw new Error(result?.error || 'Vexa HD image generation returned HTTP ' + generated.status + '.');
-          }
-          const imageResponse = await fetch(result.proxy_url, { signal: controller.signal, cache: 'no-store' });
-          if (!imageResponse.ok) throw new Error('Vexa HD image download returned HTTP ' + imageResponse.status + '.');
-          const blob = await imageResponse.blob();
-          if (!blob.type.startsWith('image/')) throw new Error('Vexa HD did not return a valid image file.');
-          return { data: { imageUrl: await blobToDataUrl(blob), mimeType: blob.type, mode: 'vexa-hd-image' } };
-        } catch (error: any) {
-          if (controller.signal.aborted) throw error;
-          failures.push(error?.message || 'Vexa HD image generation was unavailable.');
-        }
-
-        throw new Error('Free image generation is temporarily unavailable. ' + failures.join(' | '));
+        return { data: await generateSupabaseImage(prompt, controller.signal) };
+      } catch (error: any) {
+        if (controller.signal.aborted) throw new Error('The free volunteer image queue took too long. Please try again later.');
+        throw error;
       } finally {
         window.clearTimeout(timer);
       }
