@@ -60,8 +60,8 @@ test('Red’s two favourite background tracks play in sequence and loop', async 
   assert.ok(appSource.includes('use YouTube controls to mute, pause or resume'));
   assert.ok(appSource.includes('A little music from the moment the cookbook opens'));
   const cssSource = await readFile(new URL('../src/index.css', import.meta.url), 'utf8');
-  assert.match(cssSource, /\.red-favourite-music\\{[^}]*top:12px;right:12px/);
-  assert.match(cssSource, /\.red-favourite-music-toggle\\{[^}]*top:12px;right:12px/);
+  assert.match(cssSource, /\\.red-favourite-music\\{[^}]*top:12px;right:12px/);
+  assert.match(cssSource, /\\.red-favourite-music-toggle\\{[^}]*top:12px;right:12px/);
   assert.ok(appSource.includes('setFavoriteMusicOpen(false)'));
   assert.ok(appSource.includes('setFavoriteMusicOpen(true)'));
   assert.ok(appSource.includes("useState<'tiny' | 'small' | 'large'>('tiny')"));
