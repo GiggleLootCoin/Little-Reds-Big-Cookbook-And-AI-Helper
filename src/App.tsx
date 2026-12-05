@@ -2305,12 +2305,12 @@ function App() {
         </div>
         <iframe
           title="Red’s two favourite background tracks"
-          src="https://www.youtube-nocookie.com/embed/nxWqswMOoDE?playlist=nxWqswMOoDE%2C2L-8AEAJ1FY&loop=1&autoplay=1&mute=1&controls=1&playsinline=1&rel=0"
+          src="https://www.youtube-nocookie.com/embed/nxWqswMOoDE?playlist=nxWqswMOoDE%2C2L-8AEAJ1FY&loop=1&autoplay=1&mute=0&controls=1&playsinline=1&rel=0"
           allow="autoplay; encrypted-media; picture-in-picture; web-share"
           referrerPolicy="strict-origin-when-cross-origin"
           allowFullScreen
         />
-        <small className="red-favourite-music-note">Both favourites take turns, then repeat. Starts muted; use YouTube controls to unmute or pause.</small>
+        <small className="red-favourite-music-note">A little music from the moment the cookbook opens. Both favourites take turns and repeat; use YouTube controls to mute, pause or resume.</small>
       </section>
       {!favoriteMusicOpen && <button type="button" className="red-favourite-music-toggle" onClick={() => setFavoriteMusicOpen(true)}>♥ MUSIC</button>}
       {musicReady && <div className={'global-music-player' + (musicOpen ? ' is-open' : ' is-minimized')} style={musicPosition ? { left: musicPosition.x, top: musicPosition.y, right: 'auto', bottom: 'auto' } : undefined} aria-label="Movable and resizable YouTube music player">
