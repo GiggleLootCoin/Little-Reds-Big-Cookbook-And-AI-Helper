@@ -165,10 +165,10 @@ Deno.serve(async (req: Request) => {
       let playableAudio = audioBytes;
       if (!isWav) {
         // Only raw linear PCM can safely be wrapped in a basic WAV container.
-        if (!/^audio\\/(?:l16|pcm)(?:;|$)/i.test(returnedMimeType)) {
+        if (!(returnedMimeType.startsWith("audio/l16") || returnedMimeType.startsWith("audio/pcm"))) {
           return reply({ error: "The voice service returned an unsupported audio format: " + (returnedMimeType || "unknown") }, 502);
         }
-        const rateMatch = returnedMimeType.match(/rate=(\\d+)/i);
+        const rateMatch = returnedMimeType.match(/rate=([0-9]+)/i);
         const sampleRate = rateMatch ? Number(rateMatch[1]) : 24000;
         const wav = new Uint8Array(44 + audioBytes.length);
         const view = new DataView(wav.buffer);
