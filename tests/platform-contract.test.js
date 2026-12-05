@@ -337,22 +337,20 @@ test('cookbook section and inspiration counts agree with the actual content', as
 });
 
 
-test('image creation uses Veida’s free anonymous API without a paid key', async () => {
+test('image creation uses Vexa’s free no-key image API', async () => {
   const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
   assert.ok(edge.includes('https://vexa-ai.pages.dev/image'));
   assert.ok(edge.includes('proxy_url'));
   assert.ok(edge.includes('x-forwarded-for'));
   assert.ok(edge.includes('/image/proxy/'));
   assert.ok(edge.includes('mode: "vexa-free-image"'));
-  assert.ok(edge.includes('result?.success === true'));
-  assert.ok(!edge.includes('aihorde.net'));
-  assert.ok(platform.includes('15 * 60 * 1000'));
-  assert.ok(platform.includes('/api/generate-image-status'));
-  assert.ok(platform.includes('/api/generate-image-cancel'));
-  assert.ok(platform.includes('payload?.onProgress'));
-  assert.ok(edge.includes('route === "/api/generate-image-status"'));
-  assert.ok(edge.includes('route === "/api/generate-image-cancel"'));
+  assert.ok(edge.includes('result?.success !== true'));
+  assert.ok(platform.includes("Sending your prompt to Vexa’s free image service"));
+  assert.ok(platform.includes("result?.done !== true"));
+  assert.ok(edge.includes('route === "/api/generate-image"'));
 });
+
+
 
 test('live web search attempts keyless providers without an app-imposed daily cap', async () => {
   const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
@@ -399,10 +397,11 @@ test('cloud voice automatically falls back to the device speech engine', async (
 });
 
 
-test('anonymous image generation reports Vexa upstream unavailability without charging', async () => {
+test('image generation explains Vexa rate limits and free alternatives', async () => {
   const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
-  assert.ok(edge.includes('result?.success === true'));
-  assert.ok(edge.includes('No payment is configured'));
-  assert.ok(edge.includes('externalUrl: "https://freewebimage.com/"'));
-  assert.ok(edge.includes('per-IP limits apply'));
+  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  assert.ok(edge.includes('response.status === 429'));
+  assert.ok(edge.includes('rate-limited this connection'));
+  assert.ok(edge.includes('externalUrl: "https://vexa-ai.pages.dev/"'));
+  assert.ok(app.includes('https://freewebimage.com/'));
 });
