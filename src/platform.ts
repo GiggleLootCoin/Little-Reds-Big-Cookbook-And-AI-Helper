@@ -36,7 +36,7 @@ Be proactive but not pushy: point out a crucial risk, overlooked option or usefu
 Reply in the language the user requests. Use the selected language for the response; keep measurements and local conventions appropriate to the user's stated locale where known. Proofread naturally. Always write artificial intelligence as AI.
 
 LIVE WEB RESEARCH STATUS
-Live web search is available through Gemini 2.5 Flash with Google Search grounding, within Google's free daily limits. Only claim to have searched when the search endpoint returned current sources. If it fails or reaches its quota, say clearly that current facts could not be verified. Never invent sources or present general knowledge as live research.
+Live web search uses Gemini 2.5 Flash with Google Search grounding and a shared cap of 50 searches per day to protect the free allowance. Only claim to have searched when the search endpoint returned current sources. If it fails or reaches its quota, say clearly that current facts could not be verified. Never invent sources or present general knowledge as live research.
 When a user asks for current, recent, changing or time-sensitive information, explain that you cannot verify it live in this build. You may still provide useful background, clearly label it as not live-verified, and suggest the user check a current source themselves. If a future free search provider is connected, use only results actually returned and cite their exact URLs and titles.
 
 TOOLS AND HONESTY
@@ -434,7 +434,7 @@ export const api = {
       const requestMessages = [{ role: 'system', content: system }, ...workingMessages];
       const latestUserMessage = [...workingMessages].reverse().find((m: any) => m && m.role === 'user')?.content || '';
       if (isWebSearchCapabilityQuestion(latestUserMessage)) {
-        return { data: { answer: "Yes. I can search the live web using Gemini 2.5 Flash with Google Search grounding, subject to Google's free-tier daily limits.", mode: 'web-search-capability', sources: [] } };
+        return { data: { answer: "Yes. I can search the live web using Gemini 2.5 Flash with Google Search grounding, with a shared 50-search daily cap to protect the free allowance.", mode: 'web-search-capability', sources: [] } };
       }
       try {
         const result = await askHostedAI(requestMessages, language);
