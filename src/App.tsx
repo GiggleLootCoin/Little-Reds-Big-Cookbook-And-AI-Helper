@@ -826,93 +826,31 @@ const recipeData = [
 
 const kitchenLaughs = {
   jokes: [
-    { title: "THE RECIPE SERVES FOUR", text: "The recipe says it serves four. Lovely. Four what? Four sparrows? Four people who have just eaten? I made it exactly as written and one person ate the lot while the other three watched me with the quiet horror of a nature documentary." },
-    { title: "A CLOVE OF GARLIC", text: "The recipe says one clove of garlic. I used one bulb. The neighbours have cancelled their evening plans, the vampires have put the house up for sale and my breath could strip paint. But the pasta? Absolutely banging." },
-    { title: "THE AIR FRYER ANNOUNCEMENT", text: "Somebody buys an air fryer and within 48 hours they're telling you it can do everything. 'You can cook toast in it.' Yes, and I can boil a shoe. Doesn't mean I should. Please sit down and let the potatoes finish." },
-    { title: "THE SHOPPING LIST", text: "I wrote MILK, EGGS, BREAD in enormous letters. Came home with olives, a plant, two sauces, a candle called Midnight Fig and a packet of biscuits I don't even like. No milk. The list is now in charge of the investigation." },
-    { title: "THE PINCH OF SALT", text: "A recipe says 'add a pinch of salt'. My pinch apparently has the hand span of a Victorian dock worker. I tipped it in and the soup made a noise like it had just seen its tax bill. Start small, Red. We are seasoning dinner, not preserving a ship." },
-    { title: "THE ONION HAS WON", text: "I chopped one onion and cried like I'd been dumped by a man with a boat. The onion sat there looking smug. I was the one who bought it, peeled it and invited it into my home. That's how you know the relationship was toxic." },
-    { title: "THE CUP MEASUREMENT", text: "An American recipe says one cup of flour. Which cup? The tiny one for espresso? The mug with a chip? The novelty mug shaped like a cat? Give me grams. I'm baking, not conducting a pottery audition." },
-    { title: "THE LEFTOVER LABEL", text: "I labelled a container 'MONDAY'. It's Thursday. Nobody knows what is inside, including the person who cooked it. We are no longer having leftovers. We are opening a cold case." },
-    { title: "THE MEDIUM HEAT LIE", text: "Every hob has one setting called medium. Mine has volcanic, barely awake, and a mysterious setting where the pan gets hot but the food refuses to participate. I turn the knob like I'm cracking a safe. Dinner shouldn't require a security clearance." },
-    { title: "THE QUICK WASH-UP", text: "I cooked one meal and used every utensil in the drawer. The wooden spoon is in the sink, the whisk is wearing sauce, and a baking tray has somehow become involved. I wanted dinner, not a forensic clean-up." },
-    { title: "THE HEALTHY SNACK", text: "I bought celery because I was going to become the sort of person who snacks on celery. It has been in the fridge for nine days. Every time I open the drawer it looks at me like a disappointed PE teacher. I ate crisps beside it. We both know who won." },
-    { title: "THE CAKE INSTRUCTIONS", text: "The recipe says 'fold gently'. I folded so gently the flour is still in its original postcode. Then it says 'do not overmix'. I've mixed it twice, apologised to it and now I'm afraid to look directly at the bowl. It's a cake, not a hostage." }
+    {title:"THE PORTION-SIZE SCAM",text:"The recipe says serves four. Four who, though? Four sparrows? I served it up and watched one person go back for thirds while the rest of us did the maths. Next time the serving count is going in writing."},
+    {title:"GARLIC IS A LOVE LANGUAGE",text:"The recipe asked for two cloves. I heard 'make it taste like something worth getting out of bed for'. In went the garlic. The whole kitchen smells gorgeous, the neighbours know what's cooking, and nobody's kissing anybody until tomorrow. Worth it."},
+    {title:"THE SHOPPING LIST BETRAYAL",text:"I wrote down five things. FIVE. Came home with bits I fancied, a bargain I couldn't leave behind and absolutely none of the five things. The list was in my hand the whole time. At this point it's a witness."},
+    {title:"A PINCH IS NOT A HANDFUL",text:"I used to season by instinct. Lovely idea, until instinct turned up wearing boxing gloves. Now I add a little, taste, then add more. Dinner deserves confidence, not a salt-based incident."},
+    {title:"THE ONION SITUATION",text:"Chopping an onion and trying to look unbothered is a full performance. Eyes streaming, nose running, pretending everything's calm. Meanwhile the onion is sat there in little pieces like it hasn't just ruined the afternoon. Hella rude, honestly."},
+    {title:"LEFTOVERS: THE MYSTERY EDITION",text:"There's a container in the fridge with no label and no clear history. Could be yesterday's dinner. Could be Sunday's good intentions. Nobody wants to claim it. We need a detective and someone brave enough to lift the lid."},
+    {title:"THE HOB HAS ITS OWN AGENDA",text:"One ring is barely awake, another is auditioning for the surface of the sun, and the pan in the middle has decided to take the day off. You're not cooking dinner, you're negotiating a peace treaty. Keep an eye on that pan, mate."},
+    {title:"THE WASHING-UP AFTERMATH",text:"I made one meal. How have I used every bowl, three spoons, two pans and a utensil I don't remember owning? The food was lovely. The kitchen looks like a cooking show where the contestants have been eliminated."}
   ],
   roasts: [
-    { title: "THE RECIPE SKIPPER", text: "You read the ingredients, ignored the method and started cooking from vibes. The smoke alarm is now sous-chef, the sauce has separated from the family and the pasta is asking for a solicitor. Next time, read the instructions before you freestyle a Tuesday." },
-    { title: "THE EMPTY CARTON", text: "You put the empty milk carton back in the fridge. Bold move. A breathtaking commitment to making the next person's morning worse. May every biscuit you dunk break off and sink straight to the bottom." },
-    { title: "THE 'I'LL JUST TASTE IT' THIEF", text: "You said you'd only taste the chips. You've eaten half the tray, left six lonely ones and are standing there chewing with the confidence of a person who thinks nobody can count. I can count. Put the fork down, you crisp-handed bandit." },
-    { title: "THE PAN SOAKER", text: "That pan has been soaking so long it's started paying council tax. Stop calling it 'a little soak'. It's got a postcode, a favourite mug and better job security than the rest of us. Wash the thing." },
-    { title: "THE MICROWAVE MATHEMATICIAN", text: "You pressed thirty seconds twelve times instead of typing six minutes. The microwave thinks you're sending a distress signal. The number pad is not decorative, Professor." },
-    { title: "THE MEASUREMENT REBEL", text: "You used a tablespoon where the recipe said teaspoon because 'it's basically the same'. That's not cooking. That's a hostile takeover of the seasoning cupboard. The paprika has filed a complaint." },
-    { title: "THE DINNER COMMITTEE", text: "You rejected pasta, potatoes, rice, soup and sandwiches, then announced there was nothing to eat. You've got the menu flexibility of a parking bollard. Pick something before the cook starts charging consultation fees." },
-    { title: "THE OVEN DOOR INSPECTOR", text: "You opened the oven every two minutes to check the cake. Congratulations: you've invented a very expensive way to bake a brick. The cake needs heat, not constant supervision from a nervous pigeon." }
+    {title:"THE 'I KNOW WHAT I'M DOING' CHEF",text:"You skipped three steps, changed four ingredients and doubled the seasoning because you were feeling bold. Now you're staring into the pan like it owes you an explanation. Confidence is brilliant. A quick read of the recipe wouldn't hurt either."},
+    {title:"THE EMPTY CARTON ARTIST",text:"You put the empty carton back in the fridge. That's not forgetfulness, that's an installation piece. Very modern. Very annoying. The next person opening that fridge deserves compensation."},
+    {title:"THE DINNER COMMITTEE",text:"You said you were easy to feed. Then rejected pasta, rice, potatoes, soup and the thing you asked for yesterday. Pick a lane, lovely. The cook is not running a restaurant with a twenty-page menu."},
+    {title:"THE PAN SOAKER",text:"That pan has been soaking since the last bank holiday. It has settled in, made friends with the washing-up liquid and started a new life. Give it a scrub. You two have had enough time apart."},
+    {title:"THE MEASUREMENT MAVERICK",text:"The recipe said teaspoon. You used a tablespoon and called it close enough. That's not a little adjustment; that's a hostile takeover of the seasoning cupboard. Let's bring the teaspoon back into this relationship."}
   ],
   sketches: [
-    {
-      title: "THE DINNER COMMITTEE HAS COLLAPSED",
-      cast: "COOK · PICKY EATER · HUNGRY PERSON · POTATO",
-      lines: [
-        ["COOK", "What do you want for dinner?"],
-        ["PICKY EATER", "Anything."],
-        ["COOK", "Lovely. Curry?"],
-        ["PICKY EATER", "Not that."],
-        ["COOK", "Pasta?"],
-        ["PICKY EATER", "Had it yesterday."],
-        ["COOK", "Soup?"],
-        ["PICKY EATER", "It's too wet."],
-        ["POTATO", "I have never been more embarrassed to be a vegetable."],
-        ["HUNGRY PERSON", "Can we eat before I start chewing the placemats?"],
-        ["COOK", "Fine. Dinner is toast. Complaints can be submitted in writing."],
-        ["POTATO", "I'm leaving. This family has no vision."]
-      ]
-    },
-    {
-      title: "THE GREAT BRITISH KETTLE INCIDENT",
-      cast: "PERSON · KETTLE · TEA BAG · MUG",
-      lines: [
-        ["PERSON", "I'll just make a quick cup of tea."],
-        ["KETTLE", "You said that 40 minutes ago."],
-        ["PERSON", "I got distracted."],
-        ["MUG", "I've been sitting here with a tea bag in me like a tiny brown swimming pool."],
-        ["TEA BAG", "I'm exhausted. I've given everything."],
-        ["PERSON", "Where's the milk?"],
-        ["KETTLE", "You put it in the cupboard."],
-        ["PERSON", "Why would I do that?"],
-        ["MUG", "Because apparently we're all living with a raccoon."],
-        ["TEA BAG", "Can somebody please put me out of my misery?"]
-      ]
-    },
-    {
-      title: "THE CAKE SUPPORT GROUP",
-      cast: "BAKER · CAKE · OVEN · SMOKE ALARM",
-      lines: [
-        ["BAKER", "The recipe said this was foolproof."],
-        ["CAKE", "Then why am I shaped like a collapsed shed?"],
-        ["BAKER", "I followed most of the instructions."],
-        ["OVEN", "You set me to grill."],
-        ["BAKER", "Only for a minute."],
-        ["SMOKE ALARM", "I HAVE BEEN SCREAMING FOR TWELVE MINUTES."],
-        ["CAKE", "I was promised a rise. I got a sinkhole."],
-        ["BAKER", "We can cover it with icing."],
-        ["CAKE", "Don't put a hat on a disaster and call it a birthday."]
-      ]
-    }
+    {title:"THE DINNER GROUP CHAT",cast:"COOK · HUNGRY ONE · THE POTATO",lines:[["COOK","What are we having for dinner?"],["HUNGRY ONE","Anything. I'm easy."],["COOK","Lovely. Pasta?"],["HUNGRY ONE","Not pasta."],["COOK","Rice bowl?"],["HUNGRY ONE","Had rice yesterday."],["COOK","Soup?"],["HUNGRY ONE","I'm not in a soup mood."],["THE POTATO","I have been here the whole time. Just saying."],["COOK","Right. Potato it is."],["HUNGRY ONE","What kind?"],["COOK","The kind you can make yourself if you carry on."]]},
+    {title:"THE CUP OF TEA THAT NEVER HAPPENED",cast:"PERSON · KETTLE · MUG",lines:[["PERSON","I'll make a quick cup of tea."],["KETTLE","You said that ages ago."],["PERSON","I got distracted. It happens."],["MUG","I've been sat here with a tea bag in me. I'm practically a waiting room."],["PERSON","Where's the tea?"],["KETTLE","You haven't switched me on."],["PERSON","Oh, for goodness' sake."],["MUG","Big plans. No follow-through. Story of this kitchen."]]},
+    {title:"THE CAKE HAS NOTES",cast:"BAKER · CAKE · OVEN",lines:[["BAKER","The recipe said easy."],["CAKE","And yet here we are."],["BAKER","I made a few little changes."],["OVEN","You changed the temperature, the tin and the timing."],["BAKER","I was being creative."],["CAKE","I'm leaning to one side. Is that creative?"],["BAKER","We'll add icing."],["CAKE","So we're calling the rescue plan decoration. Fair enough."]]}
   ],
   monologues: [
-    {
-      title: "THE SUPERMARKET: THREE ITEMS AND A NEW PERSONALITY",
-      text: "I went in for milk, bread and eggs. Three things. A simple mission. A little shopping trip. Nothing dramatic.\n\nAt the entrance there's a display of storage boxes. I don't need storage boxes. I have cupboards full of storage boxes that are currently storing other storage boxes. But they're 40% off, so now I'm emotionally invested.\n\nI walk past the bakery and smell fresh bread. I remember the bread I'm supposed to buy. Excellent. Progress. Then I see a reduced sticker on a cheese I've never heard of. It's £1.20. I don't know what it is, but at that price I'm prepared to learn.\n\nAt the till I have cheese, storage boxes, biscuits, a kitchen gadget with no obvious purpose and a plant that looks like it needs a better home. The cashier asks if I found everything. I say yes, because I don't want to explain the missing milk.\n\nI get home. No milk. No bread. No eggs. But I can now store 14 things I don't own in boxes I didn't need. A flawless operation."
-    },
-    {
-      title: "THE ADULT DINNER DECISION",
-      text: "Being an adult is deciding what to eat while being too tired to cook the thing you decided to eat.\n\nYou open the fridge. Close it. Open the cupboard. Stare at a tin of beans as if it might offer career advice. You search for 'easy dinner' and the internet suggests a 14-step recipe involving a sauce that needs to rest overnight. Overnight? I'm hungry now.\n\nThen you remember you have potatoes. Potatoes are dependable. Potatoes don't ask how your day went. Potatoes don't send you a link to a six-part documentary about their feelings. You can roast them, mash them, fry them or put cheese on them.\n\nAnd just when you think you've cracked it, somebody asks, 'What's for dinner?' You have to resist the urge to hand them a raw potato and say, 'There's your starter. Use your imagination.'"
-    },
-    {
-      title: "BAKING: A RELATIONSHIP BUILT ON FALSE PROMISES",
-      text: "Baking starts with optimism. You put on an apron. You line up the ingredients. You tell yourself this time you'll measure everything properly. You're practically a professional.\n\nThen the butter is too hard, the eggs are too cold, the flour goes everywhere and the recipe says 'cream until pale and fluffy'. I've been whisking for ten minutes. It's not pale. It's not fluffy. It's beginning to resent me.\n\nThe cake goes in the oven. You set the timer and walk away like a calm, balanced adult. Three minutes later you're staring through the glass, checking whether it has risen. You open the door. The cake sinks. The oven sighs.\n\nBut you cut a slice, add a ridiculous amount of icing and announce that it's rustic. That's not failure. That's branding. If anyone asks, it was meant to look like that."
-    }
+    {title:"I WENT OUT FOR ONE THING",text:"I had a plan. One thing to buy. In, out, home. Easy.\n\nThen I saw something on offer. Didn't need it, but it was a good deal. Then I spotted the ingredient for a dish I've been meaning to try. Suddenly I'm having a full debate with myself in the aisle like there's a camera crew following me.\n\nI get home, unpack everything and realise the one thing I actually went for is missing. Of course it is. The main character of this little shopping adventure never even made it into the basket.\n\nStill, I've got enough bits to make something tasty. We'll call that a win and keep it moving. The list, meanwhile, has requested a transfer."},
+    {title:"WHAT'S FOR DINNER, THEN?",text:"There's a special kind of tired where you open the cupboard, stare at the ingredients and expect them to introduce themselves and suggest a plan.\n\nYou've got a bit of this, a little of that, and one lonely onion looking like it's waiting for its big break. You could order food, but the budget says let's be sensible. You could make something elaborate, but your energy has left the building.\n\nThen you remember: a good meal doesn't have to be complicated. Get a pan on, chop what needs chopping, season as you go and make the ingredients work together. Beans, rice, pasta, eggs, vegetables — there's usually a way to turn a few simple things into a proper plate of food.\n\nAnd if somebody asks what's for dinner while you're still figuring it out? Tell them the kitchen is in development. They'll get the finished product when it's ready."},
+    {title:"THE CAKE WAS MEANT TO LOOK LIKE THAT",text:"Baking begins with big dreams. Everything is measured, the bowl is ready and you're feeling like you've got your life together.\n\nThen the butter won't soften, the flour escapes, and the recipe says 'fold until just combined'. You're folding, you're mixing, you're questioning your choices. The kitchen's got more flour in the air than a bakery at opening time.\n\nEventually the cake comes out. It's a little wonky. One side has ambitions the other side doesn't share. But the smell is beautiful, the middle is cooked and the first slice tastes lovely.\n\nSo yes, it's homemade. Yes, it's a bit rustic. And yes, you're having another slice. We don't need a committee meeting about it."}
   ]
 };
 const ideaCollections = [
@@ -2769,28 +2707,28 @@ function App() {
       ) : page === 'laughs' ? (
         <main className="content laughs-page">
           <section className="laughs-hero">
-            <small>THE KITCHEN HAS ENTERED THE CHAT</small>
-            <h1>THE LAUGHS.<br/><em>No polite little chuckles.</em></h1>
-            <p>Fresh original comedy about food, family, shopping, cooking and the daily circus of being a functioning adult. A little sharp, a little savage, and absolutely no inspirational quotes wearing a fake moustache.</p>
-            <div className="laughs-stamp">ORIGINAL MATERIAL<br/>NO REHEATED JOKES<br/>HANDLE WITH TEA</div>
+            <small>A LITTLE LAUGH GOES A LONG WAY</small>
+            <h1>THE LAUGHS.<br/><em>Come on in.</em></h1>
+            <p>Original kitchen-side nonsense, everyday observations and the sort of moments that make you laugh after you've stopped pretending you're not annoyed.</p>
+            <div className="laughs-stamp">ALL ORIGINAL<br/>FRESHLY WRITTEN<br/>NO NONSENSE</div>
           </section>
           <section className="laughs-section">
-            <div className="laughs-heading"><small>01 / EVERYDAY KITCHEN CHAOS</small><h2>I've <em>been there too.</em></h2><p>For anyone who has ever opened the fridge and expected a miracle.</p></div>
-            <div className="laughs-joke-grid">{kitchenLaughs.jokes.map((joke,i)=><article className="laughs-joke-card" key={joke.title}><span>FRESHLY ROASTED #{String(i+1).padStart(2,'0')}</span><h3>{joke.title}</h3><p>{joke.text}</p></article>)}</div>
+            <div className="laughs-heading"><small>01 / EVERYDAY LIFE</small><h2>Little things. <em>Big reactions.</em></h2><p>Because sometimes the smallest thing is the one that sends you over the edge.</p></div>
+            <div className="laughs-joke-grid">{kitchenLaughs.jokes.map((joke,i)=><article className="laughs-joke-card" key={joke.title}><span>FRESHLY WRITTEN #{String(i+1).padStart(2,'0')}</span><h3>{joke.title}</h3><p>{joke.text}</p></article>)}</div>
           </section>
           <section className="laughs-section laughs-roasts">
-            <div className="laughs-heading"><small>02 / NO ONE IS SAFE. ESPECIALLY THE PAN.</small><h2>The roast is <em>personal.</em></h2><p>Some things need constructive criticism. Some need a full disciplinary hearing.</p></div>
+            <div className="laughs-heading"><small>02 / A FRIENDLY WORD</small><h2>Love you, but <em>sort it out.</em></h2><p>A little affectionate roasting. No actual feelings were harmed in the making of these observations.</p></div>
             <div className="laughs-roast-list">{kitchenLaughs.roasts.map((roast,i)=><article key={roast.title}><b>CASE #{String(i+1).padStart(2,'0')} · {roast.title}</b><p>{roast.text}</p></article>)}</div>
           </section>
           <section className="laughs-section">
-            <div className="laughs-heading"><small>03 / THE KITCHEN THEATRE</small><h2>Drama. Served <em>hot.</em></h2><p>Three short scenes from a household where even the cheese has had enough.</p></div>
+            <div className="laughs-heading"><small>03 / SHORT PLAYS</small><h2>Everybody's got <em>something to say.</em></h2><p>Three tiny dramas. All the usual suspects.</p></div>
             <div className="laughs-sketches">{kitchenLaughs.sketches.map((sketch,i)=><details className="laughs-sketch" key={sketch.title} open={i===0}><summary><span>SCENE {String(i+1).padStart(2,'0')}</span><b>{sketch.title}</b><small>{sketch.cast}</small></summary><div className="laughs-script">{sketch.lines.map(([speaker,line],n)=><p key={n}><b>{speaker}</b><span>{line}</span></p>)}</div></details>)}</div>
           </section>
           <section className="laughs-section laughs-monologues">
-            <div className="laughs-heading"><small>04 / THE LONG VERSION</small><h2>It gets worse. <em>In a good way.</em></h2><p>For when one punchline simply isn't enough.</p></div>
-            {kitchenLaughs.monologues.map((piece,i)=><article className="laughs-monologue" key={piece.title}><small>THE DAILY STRUGGLE #{i+1}</small><h3>{piece.title}</h3>{piece.text.split('\n\n').map((paragraph,n)=><p key={n}>{paragraph}</p>)}</article>)}
+            <div className="laughs-heading"><small>04 / THE LONGER STORY</small><h2>And another <em>thing...</em></h2><p>Settle in. We've all had one of these days.</p></div>
+            {kitchenLaughs.monologues.map((piece,i)=><article className="laughs-monologue" key={piece.title}><small>STORY TIME #{i+1}</small><h3>{piece.title}</h3>{piece.text.split('\n\n').map((paragraph,n)=><p key={n}>{paragraph}</p>)}</article>)}
           </section>
-          <section className="laughs-signoff"><small>RIGHT. THAT'S ENOUGH NONSENSE.</small><h2>Go make something lovely.<br/><em>And don't burn the pan.</em></h2><p>If dinner goes sideways, at least you've got material for next time.</p></section>
+          <section className="laughs-signoff"><small>RIGHT, THAT'S ENOUGH FROM ME.</small><h2>Keep your chin up.<br/><em>And save me a slice.</em></h2><p>Life's too short to take every little thing seriously. Have a laugh, have a bite, and carry on.</p></section>
         </main>
       ) : page === 'feedback' ? (
         <main className="content information-page">
