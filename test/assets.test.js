@@ -34,6 +34,8 @@ test('header and installed app use the creator-supplied original cookbook cover'
   assert.ok(app.includes("appImage('images/cookbook-cover-original.png')"));
   assert.ok(app.includes('alt="Little Red’s Big Cookbook — original cover artwork by LittleRedBigSmile"'));
   assert.ok(css.includes('cookbook-cover-header'));
+  assert.ok(css.includes('height:clamp(220px,30vw,360px)'));
+  assert.ok(css.includes('height:clamp(210px,62vw,280px)'));
   assert.ok(css.includes('winterBackdropDrift'));
   assert.ok(manifest.includes('./images/cookbook-cover-original.png'));
   assert.ok(html.includes('rel="icon" type="image/png" href="./images/cookbook-cover-original.png"'));
