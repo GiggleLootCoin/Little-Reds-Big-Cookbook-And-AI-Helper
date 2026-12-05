@@ -81,7 +81,7 @@ async function consumeFreeSearchRequest(): Promise<boolean> {
   const url = Deno.env.get('SUPABASE_URL');
   const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
   if (!url || !serviceKey) throw new Error('Free search quota guard is not configured; no Google Search request was sent.');
-  const response = await fetch(url.replace(/\\/$/, '') + '/rest/v1/rpc/consume_free_search_request', {
+  const response = await fetch((url.endsWith('/') ? url.slice(0, -1) : url) + '/rest/v1/rpc/consume_free_search_request', {
     method: 'POST',
     headers: { apikey: serviceKey, Authorization: 'Bearer ' + serviceKey, 'Content-Type': 'application/json' },
     body: '{}',
