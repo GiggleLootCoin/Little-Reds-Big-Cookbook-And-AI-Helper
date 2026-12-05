@@ -372,8 +372,9 @@ Deno.serve(async (req: Request) => {
       searchProvider: "DuckDuckGo/Wiby/Search My Site",
       imageGenerationAvailable: hordeAnonymousAvailable,
       imageProvider: "AI Horde anonymous volunteer workers",
-      imageFallbackAvailable: true,
-      imageFallbackProvider: "FreeWebImage",
+      imageFallbackAvailable: false,
+      imageFallbackProvider: null,
+      externalImageAlternative: "https://freewebimage.com/",
       model: "gemini-3.5-flash-lite",
     });
   }
