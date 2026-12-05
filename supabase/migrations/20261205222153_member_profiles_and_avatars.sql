@@ -47,7 +47,7 @@ create trigger profiles_set_updated_at
   for each row execute function public.set_profile_updated_at();
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-values ('cookbook-avatars', 'cookbook-avatars', true, 2097152, array['image/jpeg','image/png','image/webp'])
+values ('cookbook-avatars', 'cookbook-avatars', false, 2097152, array['image/jpeg','image/png','image/webp'])
 on conflict (id) do update
 set public = excluded.public,
     file_size_limit = excluded.file_size_limit,
