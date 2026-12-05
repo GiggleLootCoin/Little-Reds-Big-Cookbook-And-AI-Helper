@@ -1577,7 +1577,7 @@ function App() {
   }, []);
   const [favoriteMusicOpen, setFavoriteMusicOpen] = useState(true);
   const [favoriteMusicSize, setFavoriteMusicSize] = useState<'tiny' | 'small' | 'large'>('tiny');
-  const [favoriteMusicHeight, setFavoriteMusicHeight] = useState(90);
+  const [favoriteMusicHeight, setFavoriteMusicHeight] = useState(270);
   const [favoriteMusicPosition, setFavoriteMusicPosition] = useState<{ x: number; y: number } | null>(null);
   const [musicOpen, setMusicOpen] = useState(false);
   const [musicReady, setMusicReady] = useState(false);
@@ -2298,8 +2298,8 @@ function App() {
             <button type="button" onPointerDown={e => e.stopPropagation()} onClick={() => setFavoriteMusicSize('tiny')} aria-label="Make music player tiny">S</button>
             <button type="button" onPointerDown={e => e.stopPropagation()} onClick={() => setFavoriteMusicSize('small')} aria-label="Make music player small">M</button>
             <button type="button" onPointerDown={e => e.stopPropagation()} onClick={() => setFavoriteMusicSize('large')} aria-label="Make music player large">L</button>
-            <button type="button" onPointerDown={e => e.stopPropagation()} onClick={() => setFavoriteMusicHeight(h => Math.max(60, h - 40))} aria-label="Make video window shorter">↕−</button>
-            <button type="button" onPointerDown={e => e.stopPropagation()} onClick={() => setFavoriteMusicHeight(h => Math.min(360, h + 40))} aria-label="Make video window taller">↕+</button>
+            <button type="button" onPointerDown={e => e.stopPropagation()} onClick={() => setFavoriteMusicHeight(h => Math.max(250, h - 40))} aria-label="Make video window shorter">↕−</button>
+            <button type="button" onPointerDown={e => e.stopPropagation()} onClick={() => setFavoriteMusicHeight(h => Math.min(460, h + 40))} aria-label="Make video window taller">↕+</button>
             <button type="button" onPointerDown={e => e.stopPropagation()} onClick={() => setFavoriteMusicOpen(false)} aria-label="Minimise Red’s favourite music player">−</button>
           </div>
         </div>
