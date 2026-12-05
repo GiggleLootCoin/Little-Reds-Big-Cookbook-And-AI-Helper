@@ -1,4 +1,5 @@
 name: Build and validate cookbook
+# One-time live smoke checks run only on commits tagged [live-smoke] or manual dispatch.
 # Run static validation on every push; live provider checks are manual to protect free quotas.
 on:
   push:
