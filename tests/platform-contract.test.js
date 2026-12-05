@@ -31,8 +31,8 @@ test('image-generation capability questions describe the real provider and exter
   assert.equal(matcher.test('Generate an image of a red rose'), false);
   assert.ok(app.includes('if (isImageGenerationCapabilityQuestion(text))'));
   assert.ok(app.includes('Yes. The AI Creative Studio sends image prompts to Vexa’s free no-key image service.'));
-  assert.ok(app.includes('free sign-in option'));
-  assert.ok(app.includes('FreeWebImage as another free external generator'));
+  assert.ok(app.includes('rate-limited per IP'));
+  assert.ok(app.includes('FreeWebImage is an external alternative'));
   assert.ok(!app.includes('Yes. I can create original images from your description and save successful creations to My Gallery.'));
 });
 
