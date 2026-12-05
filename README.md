@@ -54,14 +54,14 @@ The AI request includes the selected conversation language. Cloud speech generat
 - The gallery keeps a limited number of recent generated images to avoid unlimited storage growth.
 - Back up personal recipes before clearing browser data or changing devices.
 - When hosted AI is used, recent chat messages may be sent to the active AI provider for context.
-- Live search sends the search query to public search services.
+- Live in-app web search is currently disabled in the free-only build; this feature does not send search queries to an external search service.
 - Photo analysis sends the selected resized photo and question to the configured vision provider. The camera is not continuously streamed.
-- Image creation sends the written prompt to the selected image provider.
+- Image creation sends the written prompt to the free Vexa community image service when available. The free image-generation service is currently returning errors, and paid generation is disabled.
 - Browser speech recognition depends on the Android/browser speech-recognition service and microphone permissions. Spoken replies are generated remotely and require an internet connection; no voice model is downloaded to the device.
 - Third-party providers process information sent to them under their own terms. Do not submit passwords, payment details, confidential material or private photographs.
 - Account registration and sign-in are handled by Supabase Auth. Local cookbook content does not automatically synchronise across devices.
 
-AI answers can be incomplete. Check ingredient labels for allergens and follow clear cooking, cooling and storage instructions. When live research is requested, use the linked source material to inspect the original information.
+AI answers can be incomplete. Check ingredient labels for allergens and follow clear cooking, cooling and storage instructions. Live in-app web search is not currently available; if a reply includes source links, open the original pages to check their context.
 
 ## Creator and contact
 
@@ -84,7 +84,7 @@ npx tsc --noEmit
 npm run build
 ```
 
-GitHub Actions runs automated tests, TypeScript checks, production builds, provider smoke checks and the GitHub Pages deployment.
+The push workflow runs automated tests, TypeScript checks, production builds and GitHub Pages deployment. The manual validation workflow includes optional live-provider smoke checks.
 
 
 ## Guest AI, section photography and installation
