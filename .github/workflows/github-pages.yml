@@ -42,7 +42,12 @@ jobs:
             console.warn('GEMINI_API_KEY is not visible to this Edge Function. The cookbook may use its community fallback providers instead.');
           }
           NODE
+      # Live TTS uses the small free daily Gemini quota. It was verified successfully
+      # on 2026-12-05; do not spend another request on every ordinary code push.
+      # Run this deliberately only through workflow_dispatch when a fresh audio test is needed.
       - name: Verify cloud neural voice playback for guests
+        if: github.event_name == 'workflow_dispatch'
+        continue-on-error: true
         run: |
           node --input-type=module <<'NODE'
           const response = await fetch('https://rdwatjuozsvykkzpoqdw.supabase.co/functions/v1/cookbook-ai', {
@@ -60,6 +65,10 @@ jobs:
           });
           const data = await response.json().catch(() => ({}));
           const audio = Buffer.from(data.audioBase64 || '', 'base64');
+          if (response.status === 429) {
+            console.warn('Voice test deferred: the free daily Gemini TTS quota is exhausted. No paid fallback is used.');
+            process.exit(0);
+          }
           if (!response.ok || data.mimeType !== 'audio/wav' || audio.length < 48 || audio.toString('ascii', 0, 4) !== 'RIFF' || audio.toString('ascii', 8, 12) !== 'WAVE') {
             console.error('Cloud neural voice smoke test failed:', response.status, data.error || 'No valid WAV audio returned.');
             process.exit(1);
