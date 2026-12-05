@@ -1548,6 +1548,7 @@ function App() {
     [imageBusy, setImageBusy] = useState(false),
     [imageProgress, setImageProgress] = useState(''),
     [imageError, setImageError] = useState(''),
+    [imageFallbackUrl, setImageFallbackUrl] = useState(''),
     [cameraFile, setCameraFile] = useState<File | null>(null),
     [cameraPreview, setCameraPreview] = useState(''),
     [cameraBusy, setCameraBusy] = useState(false),
@@ -1862,9 +1863,10 @@ function App() {
     setChat(msgs);
     setInput('');
     setBusy(true);
+    let imagePromptForFallback = '';
     try {
       if (isImageGenerationCapabilityQuestion(text)) {
-        const capabilityReply = "Yes. The AI Creative Studio creates images through AI Horde's free volunteer network. Anonymous requests need no account, API key or payment, but may take several minutes in the shared queue.";
+        const capabilityReply = "Yes. The AI Creative Studio tries AI Horde's free volunteer network first. If anonymous access is restricted, it offers FreeWebImage as an external no-login fallback. Neither requires a payment card.";
         setChat(current => [...current, { role: 'assistant', content: capabilityReply }]);
         speakReply(capabilityReply);
         return;
@@ -1977,6 +1979,7 @@ function App() {
     if (!imagePrompt.trim() || imageBusy) return;
     setImageBusy(true);
     setImageError('');
+    setImageFallbackUrl('');
     setImageProgress('Submitting to the free volunteer image queue…');
     try {
       const r = await api.post('/api/generate-image', { prompt: imagePrompt.trim(), onProgress: setImageProgress });
@@ -1985,6 +1988,7 @@ function App() {
       const dataUrl = r.data?.imageUrl || (typeof data === 'string' && data.startsWith('data:') ? data : data ? 'data:' + mime + ';base64,' + data : '');
       if (!dataUrl) throw new Error(r.data?.error || 'No image was returned.');
       setGeneratedImage(dataUrl);
+      setImageFallbackUrl('');
       try {
         const savedImage: GalleryImage = { id: String(Date.now()) + '-' + Math.random().toString(36).slice(2,8), dataUrl, prompt: imagePrompt.trim(), createdAt: Date.now() };
         await writeGalleryImage(savedImage);
@@ -1994,9 +1998,40 @@ function App() {
       } catch (galleryError) { console.warn('Image generated but could not be saved to the local gallery.', galleryError); }
     } catch (e) {
       setImageError(e?.response?.data?.error || e?.message || 'Image generation could not complete. Please try again.');
+      setImageFallbackUrl('https://freewebimage.com/?model=FLUX.2-klein-4B&size=1024x1024&prompt=' + encodeURIComponent(imagePrompt.trim()));
     } finally {
       setImageBusy(false);
       setImageProgress('');
+    }
+  }
+  async function importGeneratedImage(event: React.ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      setImageError('Please choose an image file.');
+      event.target.value = '';
+      return;
+    }
+    setImageBusy(true);
+    setImageError('');
+    setImageProgress('Preparing your downloaded image for the local gallery…');
+    try {
+      const prepared = await imageTools.resizeIfNeeded(file, { maxDimension:1600, maxPixels:2000000, quality:0.88, mimeType:'image/jpeg' });
+      const dataUrl = 'data:' + prepared.mimeType + ';base64,' + prepared.data;
+      const savedImage: GalleryImage = { id: String(Date.now()) + '-' + Math.random().toString(36).slice(2,8), dataUrl, prompt: 'Imported image: ' + file.name, createdAt: Date.now() };
+      await writeGalleryImage(savedImage);
+      const allImages = await readGalleryImages();
+      if (allImages.length > 30) for (const oldImage of allImages.slice(30)) await eraseGalleryImage(oldImage.id);
+      setGallery(allImages.slice(0,30));
+      setGeneratedImage(dataUrl);
+      setImageFallbackUrl('');
+      setImageProgress('');
+    } catch (error) {
+      setImageError(error instanceof Error ? error.message : 'That image could not be imported.');
+    } finally {
+      setImageBusy(false);
+      setImageProgress('');
+      event.target.value = '';
     }
   }
   function mic() {
