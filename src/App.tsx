@@ -827,290 +827,204 @@ const recipeData = [
 const kitchenLaughs = {
   "jokes": [
     {
-      "title": "THE RECIPE THAT NEEDED A HOLIDAY",
-      "text": "I looked up a recipe called “Quick Weeknight Lasagne”. Step one: make fresh pasta. Step two: simmer sauce for three hours. Step three: prepare béchamel. Step four: apparently move to Italy and inherit a vineyard. I wanted dinner, not a new citizenship."
+      "title": "THE TEN-MINUTE RECIPE",
+      "text": "The recipe says “ready in 10 minutes”. It has clearly been written by someone who has three sous-chefs, a dishwasher called Nigel and a vegetable drawer that organises itself. Ten minutes is how long it takes me to find the chopping board. The actual dinner is apparently arriving by carrier pigeon."
     },
     {
-      "title": "THE ONION HAS A LAWYER",
-      "text": "I was chopping an onion and crying so hard the neighbour knocked to ask if everything was all right. I said, “It’s the onion.” He said, “What did it do?” Honestly, I’d like to know what it told the onion solicitor."
+      "title": "JUST ONE MORE THING",
+      "text": "I was making a simple pasta dish. Then the recipe said “while that cooks, prepare the sauce”. Fair enough. Then “toast the pine nuts”, “chop the herbs”, “make a quick dressing” and “finish with a delicate drizzle”. I started with pasta. Somehow I've opened a small restaurant with no staff and a disciplinary problem."
     },
     {
-      "title": "THE BANANA RIPENING COMMITTEE",
-      "text": "On Monday the bananas are green. Tuesday they’re green with ambition. Wednesday they’re perfect for approximately eleven minutes. Thursday they’re brown enough to apply for planning permission. Friday they’re banana bread, because in this house we believe in rehabilitation."
+      "title": "THE OPEN-FRIDGE QUESTION",
+      "text": "Someone will stand in front of an open fridge for a full minute, staring directly at the food, then announce: “There's nothing to eat.” There's cheese. There's eggs. There's yesterday's dinner. There's enough food to start a village. What they mean is: “I can't be bothered to assemble a thought.” Close the door, Gordon Ramsay. The fridge isn't Netflix."
     },
     {
-      "title": "THE PORTION SIZE",
-      "text": "The packet says serves four. Four what? Four toddlers? Four people who have just eaten a roast? Four very polite mice? I made it for two and there was enough left to feed the street. The packet needs to meet actual people."
+      "title": "THE SHOPPING LIST BETRAYAL",
+      "text": "I went to the shop for three things and came home with eleven. None of the three things. I've got a candle, a novelty sponge, a bag of salad with the lifespan of a mayfly and something called “artisan drizzle”. The shopping list is still at home, enjoying a peaceful life without me."
     },
     {
-      "title": "THE SHOPPING LIST",
-      "text": "I wrote a shopping list so I wouldn't forget anything. I took it to the shop, bought everything that wasn't on it, then came home and found the list in my hand. At least the list had a lovely day out."
+      "title": "THE WASHING-UP MATHS",
+      "text": "I used one spoon. One. Somehow the sink now contains a saucepan, two bowls, a whisk, three knives and a baking tray that looks as though it has been through a police investigation. Cooking for one: one hungry person, seventeen witnesses."
     },
     {
-      "title": "THE MYSTERY HERB",
-      "text": "A recipe said to finish with fresh coriander. I opened the fridge and found a green bunch in a bag. Could be coriander. Could be parsley. Could be something I rescued from a garden centre. I sniffed it like a detective. The plant remains at large."
+      "title": "THE FOOD PHOTOGRAPHER",
+      "text": "Some people take a quick photo of dinner. I know someone who moves the plate three millimetres, turns the fork, adds a herb, removes the herb, wipes a fingerprint and waits for the sun to come out. By the time the photo is ready, the meal has entered the witness protection programme. Eat it, Picasso."
     },
     {
-      "title": "THE LEFTOVER ECONOMY",
-      "text": "There are two kinds of leftovers: the ones you are genuinely excited to eat tomorrow, and the ones you put in a container because throwing food away feels like admitting defeat. The second category has its own postcode in my fridge."
+      "title": "THE RECIPE REVIEW",
+      "text": "“Five stars! Lovely recipe. I changed the chicken to potatoes, removed the sauce, used a different oven, cooked it for half the time and served it cold. My husband didn't like it.” That's not a review, darling. That's a confession. The recipe has asked for legal representation."
     },
     {
-      "title": "THE PERFECT PANCAKE",
-      "text": "The first pancake is never a pancake. It is a sacrificial offering to the pan gods. The second is a rough draft. The third is a triumph. By the fourth, everyone has eaten the evidence and the cook is standing there with a spatula and no breakfast."
+      "title": "THE FREEZER TIME CAPSULE",
+      "text": "The freezer is where good intentions go to become unrecognisable. You put something in there thinking, “I'll use that next week.” Six months later you're holding a frosty parcel with no label, no shape and the energy of a sealed government document. If it starts humming, I'm calling an archaeologist."
     },
     {
-      "title": "THE GARLIC MEASUREMENT",
-      "text": "A recipe says one clove of garlic. I respect the recipe, but I also respect garlic. One clove is a greeting. Three cloves is a conversation. Six cloves is a firm boundary. Eight cloves means the vampires can enjoy the evening elsewhere."
+      "title": "THE EXPIRY-DATE NEGOTIATION",
+      "text": "I opened the fridge and found yoghurt that expired yesterday. I stared at it. It stared back. We both knew this was now a legal matter. I don't make the rules, but I do know that sniffing something while leaning away from it is not a recognised food-safety test."
     },
     {
-      "title": "THE KETTLE'S UNION BREAK",
-      "text": "I put the kettle on, walked into another room and forgot why I was there. Came back, found a perfectly boiled kettle and no memory of the original plan. The kettle has done its job. I, meanwhile, am buffering."
+      "title": "THE MEAL-PREP FANTASY",
+      "text": "Sunday night me buys containers and imagines a week of perfectly portioned meals. Monday me is impressed. Tuesday me is committed. Wednesday me is eating grated cheese over the sink because the containers are stacked behind a bag of spinach that has entered its final form. The ambition was beautiful. The execution has left the group chat."
     },
     {
-      "title": "THE FOOD LABEL",
-      "text": "A packet said “serving suggestion” and showed a beautiful bowl with herbs, a linen napkin and a tiny fork. The actual product looked like it had travelled in a shoe. I don't need a serving suggestion. I need a witness."
+      "title": "THE EMPTY MILK CARTON",
+      "text": "There is a special place in the afterlife for the person who puts an empty milk carton back in the fridge. Not the recycling. Not the bin. Back in the fridge. I hope their pillow is always warm on both sides and every charger only works at one very specific angle."
     },
     {
-      "title": "THE BAKING TEMPERATURE",
-      "text": "Baking is cooking with a contract. You can't just add a little more flour because the mixture looks at you funny. You can't freestyle the baking powder. You follow the instructions, and the oven still finds a way to humble you."
-    },
-    {
-      "title": "THE LAST BISCUIT",
-      "text": "There is always one biscuit left in the tin. Nobody eats it because everyone is being polite. It becomes the family heirloom. Eventually someone breaks it in half and suddenly we're negotiating like diplomats."
-    },
-    {
-      "title": "THE FOOD PHOTOGRAPH",
-      "text": "I tried to photograph my dinner before eating it. By the time I'd moved the parsley, wiped the plate, found natural light and taken seventeen pictures, the food was cold. The camera says it was a beautiful meal. My stomach has filed a complaint."
-    },
-    {
-      "title": "THE SUPERMARKET TOMATO",
-      "text": "I bought tomatoes that looked magnificent. Red as a fire engine, shiny as a new car. Cut one open and it had the personality of a damp envelope. A tomato should taste like a tomato, not a firm handshake from a stranger."
-    },
-    {
-      "title": "THE FREEZER ARCHAEOLOGIST",
-      "text": "I opened the freezer looking for peas and discovered a bag of something from a previous chapter of my life. No label. No date. Just frost and mystery. Somewhere beneath it is a fish finger from the Bronze Age."
-    },
-    {
-      "title": "THE “JUST TASTE IT” CHEF",
-      "text": "People say “just taste it” while stirring a pan. I do, and then they ask why the spoon is in my mouth. Because you said taste it! Don't invite me into a flavour investigation and then criticise my methods."
-    },
-    {
-      "title": "THE ONE MISSING INGREDIENT",
-      "text": "I had everything for the recipe except one ingredient. I went to the shop for it, came back with six other things and forgot the ingredient. The dish is now called “close enough”, a traditional recipe from the School of Making It Work."
-    },
-    {
-      "title": "THE TEA GOES COLD",
-      "text": "I made a cup of tea to enjoy while the dinner cooked. Then I chopped vegetables, answered a message, washed a pan, checked the oven and reorganised one drawer for reasons known only to the universe. The tea is now a historical artefact."
-    },
-    {
-      "title": "THE KITCHEN DANCE",
-      "text": "When a good song comes on while you're cooking, the wooden spoon becomes a microphone, the tea towel becomes a stage costume and the pasta gets a private concert. The neighbours may not have asked for tickets, but the performance is complimentary."
+      "title": "THE 'QUICK WASH' PAN",
+      "text": "“I'll just soak this pan.” Famous last words. Three days later it's become a permanent feature of the kitchen, like the kettle or the electricity bill. At this point I'm not washing it. I'm negotiating its departure."
     }
   ],
   "roasts": [
     {
-      "title": "THE BURNT TOAST",
-      "text": "You were bread with a bright future. Now you're a small piece of evidence. Even the butter has asked for distance. Please leave the toaster quietly and don't make a scene."
+      "title": "THE RECIPE AUTHOR",
+      "text": "You called this “easy”. It requires a blowtorch, three kinds of vinegar and the patience of a Victorian lighthouse keeper. Your idea of a quick supper is a six-part documentary. Put the shallot down and apologise."
     },
     {
-      "title": "THE SAD SALAD",
-      "text": "You look like you were assembled during a power cut. The lettuce is exhausted, the cucumber is weeping and the tomato has clearly stopped believing in the project. Let's start again, shall we?"
+      "title": "THE OPEN-FRIDGE PHILOSOPHER",
+      "text": "You have opened the fridge four times in two minutes, as if a new meal might have spawned behind the mustard. It hasn't. The cheese is still cheese. The eggs are still eggs. Close the door and use the brain you brought into the room."
     },
     {
-      "title": "THE OVERCOOKED PASTA",
-      "text": "You were meant to be al dente. Instead you've become one continuous emotional support noodle. Somewhere, an Italian grandmother has just sat bolt upright and doesn't know why."
+      "title": "THE EMPTY CARTON ARTIST",
+      "text": "You finished the milk, put the empty carton back and walked away like a tiny domestic supervillain. That's not forgetfulness. That's a sequel nobody ordered."
     },
     {
-      "title": "THE LONELY SPRING ONION",
-      "text": "You were bought for one recipe and forgotten for three weeks. Now you're leaning in the vegetable drawer like a retired pop star waiting for the reunion tour."
+      "title": "THE MICROWAVE BUTTON MASHER",
+      "text": "You pressed “add 30 seconds” eleven times instead of entering three minutes. The microwave now thinks you're trying to send it Morse code. Use the numbers. They're right there."
     },
     {
-      "title": "THE RUBBERY MUSHROOM",
-      "text": "You were promised a hot pan and a golden future. Instead you released a swimming pool of water and turned dinner into a biology lesson. Dry off, pull yourself together and try again."
+      "title": "THE SALT-ON-A-WOUND COOK",
+      "text": "You tasted the sauce, decided it needed “a little something”, then added every spice in the cupboard. The dish now has more plot twists than a crime drama. Put the paprika down. Dinner doesn't need a backstory."
     },
     {
-      "title": "THE OVERCONFIDENT CHILLI",
-      "text": "You arrived saying you were mild. That was a lie. My lips are doing a fire drill and the yoghurt has been promoted to emergency services."
+      "title": "THE PAN THAT 'JUST NEEDS A SOAK'",
+      "text": "You've been soaking that pan since Tuesday. It has developed a social life and started receiving post. Either wash it or give it a tenancy agreement."
     },
     {
-      "title": "THE FLAT CAKE",
-      "text": "You were supposed to rise to the occasion. You didn't rise, you didn't occasion, and you now resemble a welcome mat. Still, with custard and a forgiving audience, we can rebuild."
+      "title": "THE GARNISH EXECUTIVE",
+      "text": "You put one microscopic leaf on a plate the size of a satellite dish and charged restaurant money. That's not fine dining. That's a salad trying to escape."
     },
     {
-      "title": "THE MYSTERY TUPPERWARE",
-      "text": "You have no label, no known origin and a lid that belongs to another container. You've survived two clear-outs and a change of season. You're no longer leftovers. You're a protected historical site."
-    },
-    {
-      "title": "THE EXPENSIVE GADGET",
-      "text": "You promised to make cooking effortless. First you needed an app, a password, a firmware update and a special brush. I could have cooked dinner with a spoon and a strong sense of purpose by now."
-    },
-    {
-      "title": "THE TINY RESTAURANT PORTION",
-      "text": "That is not a meal. That is a rumour of a meal. The plate is enormous, the food is microscopic and the garnish has more square footage than the dinner. Bring me a potato and let's speak like adults."
+      "title": "THE 'I DON'T NEED THE RECIPE' CONFIDENT",
+      "text": "You glanced at the ingredients, ignored the method and started improvising like a jazz musician with no instrument. Now the cake is dense enough to stop a door. Sit down, Delia. The measuring jug was trying to help."
     }
   ],
   "sketches": [
     {
-      "title": "THE FAMILY DINNER SUMMIT",
-      "cast": "HOST · POTATO · BROCCOLI · PEA · HUNGRY HUMAN",
+      "title": "THE FRIDGE INTERROGATION",
+      "cast": "HUMAN · FRIDGE · LEFTOVER CONTAINER · CHEESE",
       "lines": [
         [
-          "HOST",
-          "Thank you all for attending. We need to decide what is going into dinner."
-        ],
-        [
-          "POTATO",
-          "I propose we keep it simple. I am versatile, affordable and beloved across several continents."
-        ],
-        [
-          "BROCCOLI",
-          "I support the potato, provided I am not boiled into submission."
-        ],
-        [
-          "PEA",
-          "I would like to be counted. There are several of us, and we have feelings."
-        ],
-        [
           "HUMAN",
-          "Can we please just make something everyone will eat?"
-        ],
-        [
-          "POTATO",
-          "A jacket potato. Democratic. Adaptable. Excellent pockets."
-        ],
-        [
-          "BROCCOLI",
-          "With garlic and a squeeze of lemon. I refuse to be a punishment."
-        ],
-        [
-          "PEA",
-          "I can join the mash. I have always wanted to be part of something bigger."
-        ],
-        [
-          "HUMAN",
-          "Fine. Jacket potatoes, broccoli and peas. Done."
-        ],
-        [
-          "HOST",
-          "A rare victory for common sense. Meeting adjourned. Someone butter the chairperson."
-        ]
-      ]
-    },
-    {
-      "title": "THE GREAT LEFTOVER COURT CASE",
-      "cast": "JUDGE · FRIDGE · CONTAINER · OWNER",
-      "lines": [
-        [
-          "JUDGE",
-          "This court is now in session. The case concerns one unlabelled container found behind the yoghurt."
-        ],
-        [
-          "OWNER",
-          "I can explain."
+          "There's nothing to eat."
         ],
         [
           "FRIDGE",
-          "You said that last Tuesday."
+          "I'm sorry, what? I'm literally full."
         ],
         [
-          "CONTAINER",
-          "I demand to know why I have been left in the dark."
+          "HUMAN",
+          "There's nothing I fancy."
         ],
         [
-          "JUDGE",
-          "You are in a fridge. It is literally your environment."
+          "CHEESE",
+          "I've been here since Thursday. We used to be close."
         ],
         [
-          "OWNER",
-          "I thought it was soup."
+          "LEFTOVER CONTAINER",
+          "I contain yesterday's dinner. A perfectly good dinner."
         ],
         [
-          "CONTAINER",
-          "I was a beautiful lentil curry. I had a name."
+          "HUMAN",
+          "I don't know what that is."
+        ],
+        [
+          "LEFTOVER CONTAINER",
+          "You made me."
         ],
         [
           "FRIDGE",
-          "You wrote “maybe lunch” on the lid."
+          "And labelled you “Tuesday”. It is Friday."
         ],
         [
-          "JUDGE",
-          "That is not a date. That is a cry for help."
+          "HUMAN",
+          "I need inspiration."
         ],
         [
-          "OWNER",
-          "I was saving it."
+          "CHEESE",
+          "You need a plate."
         ],
         [
-          "CONTAINER",
-          "For what? My retirement?"
-        ],
-        [
-          "JUDGE",
-          "The court orders a proper food-storage system and a respectful goodbye. Case closed."
+          "FRIDGE",
+          "And to stop holding my door open. I'm not a cinema."
         ]
       ]
     },
     {
-      "title": "THE AIR FRYER'S PERFORMANCE REVIEW",
-      "cast": "MANAGER · AIR FRYER · OVEN · TOASTER",
+      "title": "THE FAMILY MEAL COMMITTEE",
+      "cast": "COOK · PICKY EATER · HUNGRY PERSON · POTATO",
       "lines": [
         [
-          "MANAGER",
-          "Let's review your year. How do you think you've performed?"
+          "COOK",
+          "What would everyone like for dinner?"
         ],
         [
-          "AIR FRYER",
-          "Outstanding. I crisped, roasted and reheated. I also developed a strong working relationship with the kitchen counter."
+          "PICKY EATER",
+          "Anything."
         ],
         [
-          "OVEN",
-          "You call that work? I roast an entire Sunday dinner."
+          "COOK",
+          "Lovely. Curry?"
         ],
         [
-          "AIR FRYER",
-          "And take forty minutes to preheat. We all have our pace."
+          "PICKY EATER",
+          "Not curry."
         ],
         [
-          "TOASTER",
-          "I would like to mention that I have been doing the same two jobs since the beginning of time."
+          "COOK",
+          "Pasta?"
         ],
         [
-          "MANAGER",
-          "Any areas for improvement?"
+          "PICKY EATER",
+          "Had that yesterday."
         ],
         [
-          "AIR FRYER",
-          "The human keeps opening my drawer to check the food. I cannot build crispness in an atmosphere of mistrust."
+          "COOK",
+          "Jacket potatoes?"
         ],
         [
-          "OVEN",
-          "They do that to me too."
+          "PICKY EATER",
+          "Too potato-y."
         ],
         [
-          "TOASTER",
-          "They stare at me until the bread pops. It's unsettling."
+          "POTATO",
+          "I beg your pardon?"
         ],
         [
-          "MANAGER",
-          "Noted. Everyone gets a pay rise in crumbs."
+          "HUNGRY PERSON",
+          "Can we eat before the next general election?"
         ],
         [
-          "TOASTER",
-          "Finally. Recognition."
+          "COOK",
+          "Fine. Everyone gets a spoon and a tin of beans."
+        ],
+        [
+          "POTATO",
+          "I resign. This committee is beneath me."
         ]
       ]
     },
     {
-      "title": "THE RECIPE COMMENT SECTION",
+      "title": "THE GREAT RECIPE COMMENT SECTION",
       "cast": "COOK · COMMENTER · MODERATOR",
       "lines": [
         [
           "COOK",
-          "Today we're making a simple vegetable soup."
+          "Here's my simple recipe for tomato soup."
         ],
         [
           "COMMENTER",
-          "I made this without vegetables."
+          "I made this without tomatoes."
         ],
         [
           "COOK",
@@ -1118,152 +1032,58 @@ const kitchenLaughs = {
         ],
         [
           "COMMENTER",
-          "A packet of crisps and some hot water."
+          "Chocolate milk."
         ],
         [
           "MODERATOR",
-          "That is not soup."
+          "That is not tomato soup."
         ],
         [
           "COMMENTER",
-          "It was in a bowl."
+          "I also cooked it in a kettle."
         ],
         [
           "COOK",
-          "A bowl is not a culinary qualification."
+          "Why?"
         ],
         [
           "COMMENTER",
-          "I also changed the seasoning, skipped the simmering and used a hairdryer to heat it."
+          "The oven was too far away."
         ],
         [
           "MODERATOR",
-          "Why are you reviewing the recipe?"
+          "How did it taste?"
         ],
         [
           "COMMENTER",
-          "One star. Took ages."
+          "One star. Too chocolatey."
         ],
         [
           "COOK",
-          "You reviewed a different universe."
+          "You've reviewed a different planet."
         ],
         [
           "MODERATOR",
-          "Comment closed. Please return the hairdryer to its proper department."
-        ]
-      ]
-    },
-    {
-      "title": "THE POTATO'S TED TALK",
-      "cast": "POTATO · HOST · AUDIENCE",
-      "lines": [
-        [
-          "HOST",
-          "Our next speaker needs no introduction. Please welcome… the potato."
-        ],
-        [
-          "POTATO",
-          "Thank you. I stand before you today, humble, round and occasionally wedge-shaped."
-        ],
-        [
-          "POTATO",
-          "I have been mashed, roasted, baked, boiled, chipped and turned into a dumpling. I have never once asked for a day off."
-        ],
-        [
-          "HOST",
-          "A remarkable career."
-        ],
-        [
-          "POTATO",
-          "And yet people keep calling me boring. Boring? Give me garlic, paprika and a hot oven. Watch me become the main event."
-        ],
-        [
-          "AUDIENCE",
-          "Hear, hear!"
-        ],
-        [
-          "POTATO",
-          "I ask only for fair storage, a cool dark cupboard and no one putting me in the fridge."
-        ],
-        [
-          "HOST",
-          "Why not the fridge?"
-        ],
-        [
-          "POTATO",
-          "Because I have standards, and also food-safety guidance. Thank you. I will now accept applause and a little gravy."
+          "Comment locked. Kettle placed on gardening duty."
         ]
       ]
     }
   ],
   "monologues": [
     {
-      "title": "THE SUPERMARKET: A PLACE WHERE PLANS GO TO DIE",
-      "text": "I went in for milk. One item. A simple mission. I even said it out loud before I left the house: “Milk. Just milk.” That is how confident I was.\n\nThen I walked past the fruit and veg and saw a pineapple. I don't need a pineapple. Nobody in this household has requested a pineapple. But there it was, looking tropical and successful, and suddenly I was imagining a new lifestyle. Smoothies. Sunshine. Linen trousers. I picked it up like it had chosen me.\n\nThen came the middle aisle. The middle aisle is not shopping. It's a test designed by someone who knows your weaknesses. You go in for milk and come out considering a pasta maker, a set of storage jars and a tiny greenhouse. I have never grown a tomato in my life, but apparently today is the day I become a horticulturalist.\n\nAt the checkout, the machine asks if I want to donate to charity. Yes, of course. Then it asks if I have a loyalty card. I've been loyal to this supermarket for years. I've spent enough money here to be invited to the staff Christmas party. Surely I qualify for a small plaque.\n\nI get home, unpack everything and realise I forgot the milk. The pineapple is on the counter. The greenhouse is in the hallway. And I am drinking a glass of water, which was free from the tap. A successful shopping trip, then."
+      "title": "THE SUPERMARKET: A QUEST WITH NO HERO",
+      "text": "I went in for bread. Bread. Not a new identity, not a lifestyle change, not a second mortgage. Just bread.\n\nFive minutes later I'm in the middle aisle holding a pasta machine. I've never made pasta. I barely make decisions. But apparently this is the day I become an Italian grandmother with a small production line.\n\nThen the loyalty card machine asks whether I'd like to save 12p on something I didn't want. I press yes because I'm not made of money. It prints a receipt long enough to qualify as a historical document. Somewhere, a tree is looking at me with disappointment.\n\nI get home. No bread. I've got a candle shaped like a pear, three bags of snacks, a plant I don't recognise and a pasta machine that will be used once, photographed twice and eventually donated to a more ambitious household.\n\nThe bread? Still at the shop. Probably telling the other loaves what happened."
     },
     {
-      "title": "A RECIPE IS NOT A PERSONALITY TEST",
-      "text": "Some recipes make you feel as though you need to prove yourself before you're allowed to cook them. “First, finely dice your shallot.” Fine. “Toast your whole spices.” All right. “Prepare a delicate emulsion while gently folding in the…” Hang on. I came here to make dinner, not audition for a cooking school with a strict admissions policy.\n\nAnd then there's the phrase “season to taste”. Whose taste? Mine? Yours? The neighbour who puts ketchup on everything? Give me a starting point. Tell me roughly how much salt, then let me adjust it. I'm not asking for a prophecy. I'm asking for a teaspoon.\n\nThe truth is, cooking is meant to be learned. You can start with a tin of tomatoes, an onion and whatever else is in the cupboard. You can make a mess. You can get it wrong. You can taste, adjust and try again. That's not failure. That's how a person becomes a better cook.\n\nSo if a recipe makes you feel daft, close the page. Find one that explains itself properly. A good recipe should help you, not make you feel like you've been told off by a courgette."
+      "title": "THE INTERNET RECIPE INTRODUCTION",
+      "text": "I searched for a quick way to cook an egg. The page opened with a photograph of a farmhouse in Tuscany, a paragraph about the author's grandmother, a story about a summer that changed their relationship with breakfast and a sponsored link to a ceramic spoon.\n\nI'm happy for your grandmother. I'm delighted Tuscany exists. But the egg is in my hand and the pan is getting hot. We are not here for a memoir. We are here because I need to know whether the yolk is meant to wobble.\n\nThen comes the recipe. “Simply separate the whites.” Simply? I've got two bowls, one shell, a wet tea towel and an egg white on the floor. If this is simple, I'd hate to see the advanced course.\n\nGive me the temperature, the timing and the actual ingredients. I promise I'll read your life story after breakfast. Possibly."
     },
     {
-      "title": "THE GREAT CUPBOARD OF GOOD INTENTIONS",
-      "text": "Every kitchen has a cupboard full of good intentions. There's the lentils you bought because you were going to become the sort of person who cooks lentils. There's the tin of chickpeas you bought for a recipe you never made. There's a spice jar with a label so faded it could be an ancient artefact.\n\nAt the back is a packet of noodles. Noodles never judge. Noodles don't ask why you haven't been to the gym or whether you've started that project. They simply wait, patiently, for hot water and a bit of sauce. That's loyalty.\n\nI think we put too much pressure on ourselves to cook something impressive every day. Some days you make a beautiful meal. Some days you make beans on toast and call it a win. Both days count. Feeding yourself is not a competition, and the kitchen cupboard is not a courtroom.\n\nSo let's use what we've got. One tin, one potato, one onion. A little imagination. And if it turns out brilliantly, write it down. If it doesn't, we shall refer to it as a learning experience and never speak of it again."
-    },
-    {
-      "title": "THE POTATO: AN UNSUNG HERO WITH EXCELLENT RANGE",
-      "text": "I want to take a moment to recognise the potato. Not because it asked me to, but because it has been carrying dinner on its back for generations and frankly deserves a little respect.\n\nYou can bake it, mash it, roast it, boil it, grate it, turn it into soup, make wedges, add it to a curry or put it in a pie. It can be the main event or the dependable sidekick. It works with herbs, spices, cheese, beans, eggs and a good bit of gravy. And it doesn't demand a complicated introduction.\n\nYet people sometimes talk about potatoes as though they have personally offended nutrition. A potato is simply a food. How you cook it, what you serve with it and how it fits into your overall meals all matter. No single ingredient needs to be treated as a villain.\n\nSo here's to the potato: affordable, adaptable and always ready to turn up. If loyalty had a flavour, it would probably be buttery mash."
-    },
-    {
-      "title": "THE JOY OF A KITCHEN THAT ISN'T PERFECT",
-      "text": "There are photographs of kitchens online where every jar matches, every wooden spoon stands to attention and not a single crumb has ever dared to exist. I admire those kitchens. I also suspect they have a full-time cleaning department and a very nervous family.\n\nMy favourite kitchens are the ones where something is happening. There's a chopping board out, a tea towel over a shoulder, a pan making a happy noise and somebody asking where the garlic went. Maybe the cake is a little lopsided. Maybe the sauce needs another splash of water. Maybe the cook is dancing while the kettle boils.\n\nFood is not only about getting a plate to look right. It's about making something with what you have, sharing it when you can and enjoying the little rituals along the way. A budget meal can be a proper feast. A simple soup can feel like a hug. A burnt edge can become a funny story.\n\nSo don't wait for the perfect kitchen, the perfect equipment or the perfect day. Start with the ingredients in front of you. Put on a song. Make something. And if the smoke alarm joins in, consider it backing vocals."
-    }
-  ],
-  "truths": [
-    {
-      "title": "A little laughter, a little truth",
-      "laugh": "The potato has been accused of being boring. The potato would like to remind the court that it has more career options than most of us.",
-      "fact": "Potatoes provide carbohydrate for energy and contain potassium and vitamin C. Leaving the skin on when suitable adds fibre. What you serve alongside them also helps shape the meal."
-    },
-    {
-      "title": "Beans: small, mighty and occasionally musical",
-      "laugh": "Beans are the only dinner guest who arrive full of good intentions and leave the room with their own soundtrack.",
-      "fact": "Beans and lentils provide plant protein and fibre. Tinned varieties are convenient; draining and rinsing can reduce some of the added salt."
-    },
-    {
-      "title": "Frozen vegetables deserve better PR",
-      "laugh": "Fresh vegetables get the glamorous photo shoot. Frozen peas are backstage doing all the actual work.",
-      "fact": "Frozen vegetables are often frozen soon after harvest and can retain useful nutrients. They're practical, reduce preparation and can help cut food waste."
-    },
-    {
-      "title": "The humble egg",
-      "laugh": "An egg is a tiny edible parcel with a built-in container. Nature clearly had a very good packaging department.",
-      "fact": "Eggs provide protein and several vitamins and minerals. Cook them safely and store them according to the advice on the packaging in your country."
-    },
-    {
-      "title": "Leftovers are not a personality flaw",
-      "laugh": "A planned leftover is tomorrow's lunch. An unlabelled container from last month is a separate branch of archaeology.",
-      "fact": "Cool cooked food promptly, refrigerate it in covered containers and follow local food-safety guidance for storage times and reheating. Label containers with the date."
-    },
-    {
-      "title": "Herbs: a small handful can change the whole mood",
-      "laugh": "Parsley is the friend who turns up at the end, says very little and somehow makes everyone look better.",
-      "fact": "Fresh herbs can add aroma and flavour without relying on extra salt. Add delicate herbs near the end of cooking to keep their flavour brighter."
-    },
-    {
-      "title": "Oats: breakfast with staying power",
-      "laugh": "Oats are proof that a food can look like wallpaper paste in the packet and still become a rather lovely breakfast.",
-      "fact": "Oats contain soluble fibre, including beta-glucan. Porridge can be made with water or milk and topped with fruit, nuts or seeds to suit your budget and taste."
-    },
-    {
-      "title": "A kitchen is a place to learn, not perform",
-      "laugh": "If your first pancake looks like a map of a country that doesn't exist, congratulations: you've invented breakfast geography.",
-      "fact": "Cooking skills grow through repetition. Taste as you go, change one thing at a time and keep notes when a version works well."
+      "title": "THE ADULT WHO HAS TO DECIDE WHAT'S FOR DINNER",
+      "text": "Being an adult is mostly deciding what to eat while being too tired to make the thing you decided to eat.\n\nYou open the fridge. Close it. Open the cupboard. Close it. Look at a potato like it owes you money. Then you search online for “easy dinner” and the internet suggests a 14-step recipe involving an ingredient only grown on a mountain in Peru.\n\nYou don't need a culinary journey. You need something warm, affordable and ready before your personality leaves the building.\n\nAnd the worst part? Tomorrow you'll have to do it all again. Nobody tells you that adulthood is just an endless subscription to feeding yourself. No free trial. No unsubscribe button. Just you, a saucepan and the eternal question: “What have we got in?”"
     }
   ]
-}
-
-
+};
 
 const ideaCollections = [
 {title:'50+ Meals & Savoury Dishes',intro:'Everyday budget-friendly ideas, from quick lunches to filling family dinners.',items:[
@@ -1309,7 +1129,7 @@ const nav = [
   ['home', 'Home'],
   ['heart', 'Heart of Red'],
   ['budget', 'Budget Kitchen'],
-  ['community', 'Community & Music'],
+  ['community', 'About & Contact'],
   ['tips', 'Tips & How To’s'],
   ['grow', 'Grow Your Own'],
   ['laughs', 'The Laughs'],
@@ -2554,33 +2374,10 @@ function App() {
               <div className="red-letter-aside"><span>AND YOU DON'T HAVE TO FIGURE IT ALL OUT ALONE.</span><p>I know you might have your hands full while cooking, so I've installed a hands-free chat option with your AI Helper that I truly hope you find to be actually helpful. Ask it about ingredients, recipes, quantities, substitutions, cooking steps or the little kitchen mystery currently staring back at you. I wanted a helpful voice close by while your hands are busy doing the good stuff.</p></div>
               <p>One little thought to carry into the kitchen: the words you say to yourself matter. Try speaking to yourself as you would to someone you love. A gentle “I am learning”, “I am worthy of care”, or “I can take this one step at a time” is a kinder place to begin than criticism. These words are not magic spells or a substitute for practical care; they're a reminder that you deserve respect, especially from yourself.</p>
               <p>There's room here for healthier choices and weight-loss goals, too — approached with kindness, sensible information and no shame. Maybe you're learning to cook, feeding a family, cooking for one, stretching every penny, or simply trying to feel a bit better in yourself. Wherever you're starting from, I hope you find ideas that fit your real life, your tastes and your budget. You don't need a perfect kitchen or a perfect plan. You just need somewhere to begin.</p>
-              <p>And because I am me, this couldn't be just recipes and sensible advice. There's music, because cooking with a favourite tune on can turn an ordinary evening into a tiny celebration. And don't worry — I'm not here to tell you what music to listen to, especially if it isn't mine! 😂 I'm simply inviting you to have a little look (or listen) around my own musical corner if you're curious.
-
-I've added a few of my main playlists so you can watch or simply listen to my released music. And I've picked one of my personal favourites to welcome you in: it is set to start automatically with sound where your browser allows it, and you can mute, pause or resume it whenever you fancy. The other playlists never start by themselves — you choose those.
-
-If you find a song you enjoy, I'd love it if you popped over to its video and left me a comment. Your feedback genuinely means a lot to me. I read and respond to every comment, so I hope I'll get to say hello to you in one of them soon.
-
-And there’s a whole Laughs section, because onions make people cry enough already — a good laugh can help put things right. Expect food jokes, roasts, sketches and kitchen comedy for those moments when the saucepan is boiling over and your dignity has quietly left the building. Have a look around, make yourself at home, and enjoy whatever takes your fancy.</p>
+              <p>There is an optional music player if you fancy a soundtrack while you cook. It is there for company, not as the point of the site. The heart of this place is good food, useful ideas, affordable choices and a helpful companion when you need one.</p>
               <p className="red-letter-personal">Now for the bit behind it all. I'm one person, making this happen with limited resources, no big company behind me and no bottomless budget. Just a phone, a stubborn streak, a head full of ideas and a heart that apparently didn't get the memo about keeping projects small. I've had to think creatively, learn as I go and find ways to build something meaningful with what I have. It isn't the size of the team or the money behind an idea that gives it heart. Sometimes it's simply one person deciding to give it a go — and refusing to let a small budget mean a small dream.</p>
               <p>I have put real thought, time and care into this original creation. I hope that shows in the details, and I hope you feel a little piece of me here with you. If this place helps you make a lovely meal for less, try something new, feel encouraged on your health journey, learn a useful trick, discover a song, or laugh so hard you forget what you walked into the kitchen for, then it has already done something worthwhile.</p>
-              <p>I'm not here to tell you how to live. I just hope to leave you with a few more possibilities, a little encouragement and as many reasons to smile as I can manage. As I always say, “An attitude of gratitude will get you to a higher latitude.” And don't be giving me the thanks to the credit now — I don't mind if you do, don't get me wrong, but don't be trying to put too much cream on my tacos! Stay too blessed to be stressed, and keep on smiling.</p>
-              <section aria-labelledby="meet-red-title" style={{margin:'34px 0',padding:'clamp(20px,4vw,38px)',border:'1px solid #8d4b58',borderRadius:22,background:'linear-gradient(145deg,#211317,#120f12)',color:'#fff'}}>
-                <p style={{letterSpacing:'.16em',fontSize:11,fontWeight:800,color:'#f0a6ad'}}>A LITTLE MORE ABOUT THE GIRL BEHIND THE COOKBOOK</p>
-                <h3 id="meet-red-title" style={{fontFamily:'Georgia,serif',fontSize:'clamp(30px,5vw,48px)',lineHeight:1.05,margin:'10px 0 18px'}}>Meet the girl<br/><em>behind the cookbook.</em></h3>
-                <p>Right, so who is the girl behind all this, then? Well, I'm the person wearing rather a lot of hats behind the scenes! I'm a creator, developer, designer, YouTube creator and musician. I write and make my own music, build things, dream up ideas and generally find all sorts of ways to try to put a smile on somebody's face. I have other creative projects on the go too, but those can remain my little mysteries for now!</p>
-                <p>This cookbook is one of the ways I get to bring all those interests together. It takes a lot of different skills, patience, problem-solving and a fair bit of figuring things out as I go. I'm not a big company with a big team and a bottomless budget. I'm one person who cared enough about an idea to keep working at it.</p>
-                <p>And I hope you can feel that care when you use it. This is meant to be a deep dive, not just a quick look. So open your hearts and your eyes, have a proper look around, and make yourself at home.</p>
-              </section>
-              <section aria-labelledby="free-cookbook-title" style={{margin:'34px 0',padding:'clamp(20px,4vw,38px)',border:'1px solid #a36a46',borderRadius:22,background:'#191412',color:'#fff'}}>
-                <p style={{letterSpacing:'.16em',fontSize:11,fontWeight:800,color:'#e9b98e'}}>A NOTE ABOUT KEEPING THIS FREE</p>
-                <h3 id="free-cookbook-title" style={{fontFamily:'Georgia,serif',fontSize:'clamp(27px,4vw,40px)',lineHeight:1.1,margin:'10px 0 18px'}}>Made to enrich lives, not to make people pay.</h3>
-                <p>I want to be really clear about something. I'm fully aware that I could charge for something like this. I know it has value, and I am not going to pretend that the time, effort and work that goes into creating and looking after it are worth nothing. Money helps keep the lights on and food in the home, just as it does for most people.</p>
-                <p>But I deliberately chose not to charge people to use this cookbook. I want you to be able to come in, explore it, use it and enjoy it without having to pay me a penny. Unlimited use of the cookbook itself is not conditional on donating, joining a membership or buying anything. If money is tight, please don't feel you are being left out. That is one of the very reasons I want this to be available.</p>
-                <p>What I'm really asking is simple: please give it a fair try. Enjoy it. If you feel like telling me what you think, I'd genuinely love to hear your feedback. Visit my YouTube channel, watch a video, listen to a song, join a livestream, share something that made you smile or tell somebody about a recipe you enjoyed. A new subscriber isn't just another number to me; it's another person joining my YouTube family. When I call you brother or sister, I mean it with affection.</p>
-                <p>If you do have it on your heart and in your means to support me financially, I appreciate that more than I can easily put into words. You can explore my YouTube memberships, Super Thanks, Super Chats and shop through my channel. I also have different support options for people in the US and internationally, including Cash App and Buy Me a Coffee. There is absolutely no pressure, and none of those things is an entrance fee. Memberships also let me give something back through special stickers, live chats, shout-outs, community posts and sometimes a little creative surprise.</p>
-                <p>And if you'd like to suggest merchandise you'd actually wear or use, please tell me. I love hearing community ideas and have already made things based on requests. But whether you ever spend a penny or not, you are welcome here. I didn't make this to get rich. I made it in the hope of enriching somebody else's day, kitchen or life. If it brings you something useful, a new idea or a good laugh, that means a great deal to me.</p>
-                <p style={{fontFamily:'Georgia,serif',fontSize:22,color:'#f0b6bd',fontStyle:'italic'}}>Thank you for being here. Your company and your smile mean a great deal to me.</p>
-              </section>
+              <p>I'm not here              <p className="red-letter-personal">I created this independently as LittleRedBigSmile. I wanted a practical, welcoming place where good food, useful knowledge and a little creativity can live together. The cookbook is free to browse and use; I hope it makes everyday cooking feel easier and more enjoyable.</p>
               <section aria-labelledby="power-one-title" style={{margin:'34px 0',padding:'clamp(20px,4vw,38px)',border:'1px solid #8d4b58',borderRadius:22,background:'linear-gradient(145deg,#211317,#100e11)',color:'#fff'}}>
                 <p style={{letterSpacing:'.16em',fontSize:11,fontWeight:800,color:'#f0a6ad'}}>A THOUGHT FROM RED · MINDFULNESS OVER MINDLESSNESS</p>
                 <h3 id="power-one-title" style={{fontFamily:'Georgia,serif',fontSize:'clamp(30px,5vw,48px)',lineHeight:1.05,margin:'10px 0 8px'}}>The Power of 1</h3>
@@ -2611,7 +2408,7 @@ And there’s a whole Laughs section, because onions make people cry enough alre
             <div className="feature-layout">
               <button className="feature-main" onClick={() => {setActive(data[5]);setServings(data[5].servings);}}>
                 <img src={data[5].image} alt={data[5].name} decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/>
-                <span className="feature-label">A LITTLE RED FAVOURITE · {data[5].region.toUpperCase()}</span>
+                <span className="feature-label">RECIPE PICK · {data[5].region.toUpperCase()}</span>
                 <span className="feature-title">{data[5].name}</span>
                 <span className="feature-meta">{data[5].time} MINUTES <i>·</i> {data[5].servings} SERVINGS <b>READ THE RECIPE ↗</b></span>
               </button>
@@ -2627,43 +2424,8 @@ And there’s a whole Laughs section, because onions make people cry enough alre
             <div className="feature-heading"><div><small>03 / FOLLOW YOUR APPETITE</small><h2>Choose a craving.<br/><em>Meet your next favourite.</em></h2></div><p>Comforting favourites, fresh flavours and dishes inspired by different cuisines. Pick what sounds good today.</p></div>
             <div className="collection-grid">{data.slice(6,12).map((r,index) => <button className="collection-card" key={r.id} onClick={() => {setActive(r);setServings(r.servings);}}><div className="collection-image"><img src={r.image} alt={r.name} loading="lazy" decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/><span>0{index+1}</span></div><small>{r.region.toUpperCase()} · {r.time} MIN</small><b>{r.name}</b><i>DISCOVER RECIPE ↗</i></button>)}</div>
           </section>
-          <section className="creator-music" aria-labelledby="creator-music-title">
-            <div className="creator-music-copy">
-              <small>05 / FROM THE CREATOR</small>
-              <p className="creator-eyebrow">SUPPORT MY CREATIVE WORK</p>
-              <h2 id="creator-music-title">A little support helps me keep creating.</h2>
-              <p>If you’re enjoying the cookbook, you can support my creative work here. Have a look at LittleRedBigSmile on YouTube for my music, videos and other projects. Every view, listen, like, comment, share and subscription means a lot. Thank you.</p>
-              <div className="creator-support-links">
-                <small>SUPPORT LINKS</small>
-                <div className="creator-music-links">
-                  <a href="https://littleredbigsmile-shop.fourthwall.com/" target="_blank" rel="noopener noreferrer">🛍 LittleRedBigSmile's Shop</a>
-                  <a href="https://cash.app/$LittleRedBigSmile" target="_blank" rel="noopener noreferrer">💚 CashApp</a>
-                  <a href="https://buymeacoffee.com/littleredbigsmile" target="_blank" rel="noopener noreferrer">☕ 💕 Buymeacoffee (International)</a>
-                </div>
-              </div>
-              <div className="creator-music-links">
-                <a href="https://youtube.com/@little-red-big-smile?si=U1pBT09zB91GBrW3" target="_blank" rel="noopener noreferrer">❤️ Visit My YouTube Channel</a>
-                <a href="https://youtube.com/playlist?list=PLJjpSU2JUfak&si=8svXKNDe92XFA7__" target="_blank" rel="noopener noreferrer">🎶 Open The Music Playlists</a>
-              </div>
-            </div>
-            <div className="creator-player">
-              <div className="creator-player-heading"><span>✦</span><div><b>RED’S MUSIC, YOUR WAY</b><small>Choose a playlist, then choose what to hear.</small></div></div>
-              <p className="creator-player-description">Red’s personal favourite starts automatically in the background when the cookbook opens (muted first, so you stay in control). The playlists below are different: choose one, browse its tracks and press play yourself whenever you fancy listening.</p>
-              <div className="creator-playlist-choices">
-                <button type="button" className={musicPlaylist === 'love' ? 'is-selected' : ''} onClick={() => setMusicPlaylist('love')}>❤️ LOVE SONGS</button>
-                <button type="button" className={musicPlaylist === 'puff' ? 'is-selected' : ''} onClick={() => setMusicPlaylist('puff')}>🌬🔥 PUFF ON THIS!</button>
-                <button type="button" className={musicPlaylist === 'beats' ? 'is-selected' : ''} onClick={() => setMusicPlaylist('beats')}>🎧 INSTRUMENTALS &amp; BEATS</button>
-                <button type="button" className={musicPlaylist === 'cooking' ? 'is-selected' : ''} onClick={() => setMusicPlaylist('cooking')}>♫ RED’S ORIGINAL MUSIC</button>
-                <button type="button" className={musicPlaylist === 'healing' ? 'is-selected' : ''} onClick={() => setMusicPlaylist('healing')}>✧ RED’S FREQUENCIES</button>
-                <button type="button" className={musicPlaylist === 'christmas' ? 'is-selected' : ''} onClick={() => setMusicPlaylist('christmas')}>❄ RED’S ORIGINAL CHRISTMAS SONGS</button>
-              </div>
-              <a className="creator-playlist-browse" href={activeMusicPlaylist.url} target="_blank" rel="noopener noreferrer">VIEW SONGS & CHOOSE A TRACK ↗</a>
-              <button type="button" className="creator-player-open" onClick={() => { setMusicReady(true); setMusicOpen(true); }}>OPEN PLAYER <span>♫</span></button>
-              <small className="creator-player-note">Only this selected favourite track starts automatically. These playlists stay paused until you choose to play one.</small>
-            </div>
-          </section>
+          <section className="editorial-ribbon"><span>OPTIONAL MUSIC WHILE YOU COOK</span><i>✳</i><span>THE FOOD COMES FIRST</span><i>✳</i><span>MAKE YOURSELF AT HOME</span></section>
           <section className="companion-strip"><div className="companion-mark">✳</div><div><small>06 / A HELPFUL EXTRA HAND</small><h2>A hand in the kitchen. Help with the rest of life, too.</h2><p>Get help with recipe steps, quantities, conversions and substitutions — or ask about anything beyond the kitchen.</p></div><button onClick={() => setPage('assistant')}>MEET YOUR AI COMPANION <span>↗</span></button></section>
-          <p className="creator-signoff">MADE FOR CURIOUS COOKS · <b>LittleRedBigSmile</b> <span>♥</span></p>
         </main>
       ) : page === 'heart' ? (
         <main className="content information-page">
@@ -2699,12 +2461,11 @@ And there’s a whole Laughs section, because onions make people cry enough alre
         </main>
       ) : page === 'community' ? (
         <main className="content information-page">
-          <small>THE LITTLE REDBIGSMILE COMMUNITY CORNER</small>
-          <h1>Good food.<br/><em>Good music. Good company.</em></h1>
-          <p className="about-intro">The cookbook is one part of a wider creative corner. Find the channel, listen to original music and playlists, join public livestreams when they are announced, or send an idea for the next update.</p>
-          <section><h2>Find LittleRedBigSmile</h2><p>Visit the YouTube channel for videos, community posts, livestream announcements and ways to leave feedback.</p><p><a href="https://youtube.com/@little-red-big-smile" target="_blank" rel="noopener noreferrer">VISIT THE YOUTUBE CHANNEL ↗</a></p></section>
-          <section><h2>Music to cook, create or unwind to</h2><ul><li><a href="https://youtube.com/playlist?list=PLJjpSU2JUfak" target="_blank" rel="noopener noreferrer">Music playlists ↗</a></li><li><a href="https://www.youtube.com/playlist?list=PLP6Bh2QOhlDM" target="_blank" rel="noopener noreferrer">Love Songs by LittleRedBigSmile ↗</a></li><li><a href="https://www.youtube.com/playlist?list=PLL6ycCI-V4bw" target="_blank" rel="noopener noreferrer">Puff On This! playlist ↗</a></li><li><a href="https://www.youtube.com/playlist?list=PLJFApLzOaNXQ" target="_blank" rel="noopener noreferrer">Instrumentals &amp; Beats ↗</a></li></ul></section>
-          <section><h2>Take part</h2><p>Share a recipe idea, tell me what needs fixing, suggest a growing guide or let me know what made you smile.</p><p><a href="https://www.youtube.com/@little-red-big-smile/about" target="_blank" rel="noopener noreferrer">CONTACT LITTLE REDBIGSMILE ↗</a></p><p><a href="https://littleredbigsmile-shop.fourthwall.com/" target="_blank" rel="noopener noreferrer">VISIT THE CREATOR’S SHOP ↗</a></p><p>Support is always optional. The cookbook remains free to browse and use.</p></section>
+          <small>ABOUT THIS PROJECT</small>
+          <h1>A useful little corner<br/><em>of the kitchen.</em></h1>
+          <p className="about-intro">This is a free cookbook and practical AI companion for everyday cooking: recipes with proper quantities and clear steps, ingredient ideas, budget-friendly inspiration, baking and sweets, growing guides and useful kitchen know-how.</p>
+          <section><h2>Created independently</h2><p>I’m LittleRedBigSmile, the person behind this project. I made it to bring useful food ideas and a genuinely helpful companion together in one place. The recipes and tools are here for you to use; you do not need to follow my channel or buy anything to enjoy the cookbook.</p><p><a href="https://youtube.com/@little-red-big-smile" target="_blank" rel="noopener noreferrer">A little more about the creator ↗</a></p></section>
+          <section><h2>Have an idea or spotted a problem?</h2><p>Tell me what could be clearer, what you would like to cook, or what needs fixing. Your feedback helps me improve the project.</p><p><a href="https://www.youtube.com/@little-red-big-smile/about" target="_blank" rel="noopener noreferrer">Contact LittleRedBigSmile ↗</a></p></section>
         </main>
       ) : page === 'grow' ? (
         <main className="content tips-library-page">
@@ -3053,35 +2814,34 @@ And there’s a whole Laughs section, because onions make people cry enough alre
       ) : page === 'laughs' ? (
         <main className="content laughs-page">
           <section className="laughs-hero">
-            <small>THE LITTLE RED COMEDY KITCHEN · NO CALORIES, JUST CRYING WITH LAUGHTER</small>
-            <h1>THE LAUGHS.<br/><em>Come hungry. Leave wheezing.</em></h1>
-            <p>They say laughter is the best medicine. This cookbook makes no medical claims — just a generous serving of food, funny truths, affectionate roasts and stories from the glorious chaos of getting dinner on the table. If laughter is thy best medicine, let this kitchen serve you some serious laughs.</p>
-            <div className="laughs-stamp">100% ORIGINAL<br/>FRESHLY COOKED<br/>NO REHEATED JOKES</div>
+            <small>THE KITCHEN HAS ENTERED THE CHAT</small>
+            <h1>THE LAUGHS.<br/><em>No polite little chuckles.</em></h1>
+            <p>Fresh original comedy about food, family, shopping, cooking and the daily circus of being a functioning adult. A little sharp, a little savage, and absolutely no inspirational quotes wearing a fake moustache.</p>
+            <div className="laughs-stamp">ORIGINAL MATERIAL<br/>NO REHEATED JOKES<br/>HANDLE WITH TEA</div>
           </section>
           <section className="laughs-section">
-            <div className="laughs-heading"><small>01 / QUICK BITES</small><h2>Little jokes. <em>Big damage.</em></h2><p>For the moments when dinner is late, the fridge is suspicious and the kitchen has personally betrayed you.</p></div>
-            <div className="laughs-joke-grid">{kitchenLaughs.jokes.map((joke,i)=><article className="laughs-joke-card" key={joke.title}><span>THE DAILY CRUMB #{String(i+1).padStart(2,'0')}</span><h3>{joke.title}</h3><p>{joke.text}</p></article>)}</div>
+            <div className="laughs-heading"><small>01 / EVERYDAY KITCHEN CHAOS</small><h2>We've all <em>been there.</em></h2><p>For anyone who has ever opened the fridge and expected a miracle.</p></div>
+            <div className="laughs-joke-grid">{kitchenLaughs.jokes.map((joke,i)=><article className="laughs-joke-card" key={joke.title}><span>FRESHLY ROASTED #{String(i+1).padStart(2,'0')}</span><h3>{joke.title}</h3><p>{joke.text}</p></article>)}</div>
           </section>
           <section className="laughs-section laughs-roasts">
-            <div className="laughs-heading"><small>02 / THE ROASTING TRAY</small><h2>Absolutely <em>well done.</em></h2><p>Nothing personal. Unless you’re a burnt slice of toast. Then we need to talk.</p></div>
-            <div className="laughs-roast-list">{kitchenLaughs.roasts.map((roast,i)=><article key={roast.title}><b>ROAST #{String(i+1).padStart(2,'0')} · {roast.title}</b><p>{roast.text}</p></article>)}</div>
+            <div className="laughs-heading"><small>02 / NO ONE IS SAFE. ESPECIALLY THE PAN.</small><h2>The roast is <em>personal.</em></h2><p>Some things need constructive criticism. Some need a full disciplinary hearing.</p></div>
+            <div className="laughs-roast-list">{kitchenLaughs.roasts.map((roast,i)=><article key={roast.title}><b>CASE #{String(i+1).padStart(2,'0')} · {roast.title}</b><p>{roast.text}</p></article>)}</div>
           </section>
           <section className="laughs-section">
-            <div className="laughs-heading"><small>03 / LIVE FROM THE KITCHEN</small><h2>Sketches from <em>the hot mess.</em></h2><p>Read them aloud. Give everyone a voice. The fridge is a surprisingly good dramatic actor.</p></div>
-            <div className="laughs-sketches">{kitchenLaughs.sketches.map((sketch,i)=><details className="laughs-sketch" key={sketch.title} open={i===0}><summary><span>SKETCH {String(i+1).padStart(2,'0')}</span><b>{sketch.title}</b><small>{sketch.cast}</small></summary><div className="laughs-script">{sketch.lines.map(([speaker,line],n)=><p key={n}><b>{speaker}</b><span>{line}</span></p>)}</div></details>)}</div>
+            <div className="laughs-heading"><small>03 / THE KITCHEN THEATRE</small><h2>Drama. Served <em>hot.</em></h2><p>Three short scenes from a household where even the cheese has had enough.</p></div>
+            <div className="laughs-sketches">{kitchenLaughs.sketches.map((sketch,i)=><details className="laughs-sketch" key={sketch.title} open={i===0}><summary><span>SCENE {String(i+1).padStart(2,'0')}</span><b>{sketch.title}</b><small>{sketch.cast}</small></summary><div className="laughs-script">{sketch.lines.map(([speaker,line],n)=><p key={n}><b>{speaker}</b><span>{line}</span></p>)}</div></details>)}</div>
           </section>
           <section className="laughs-section laughs-monologues">
-            <div className="laughs-heading"><small>04 / THE LONGER SET</small><h2>Give it a minute. <em>It gets worse.</em></h2><p>Longer stand-up style bits for anyone who has ever tried to cook while being a fully functioning adult.</p></div>
-            {kitchenLaughs.monologues.map((piece,i)=><article className="laughs-monologue" key={piece.title}><small>STAND-UP SET #{i+1}</small><h3>{piece.title}</h3>{piece.text.split('\n\n').map((paragraph,n)=><p key={n}>{paragraph}</p>)}</article>)}
+            <div className="laughs-heading"><small>04 / THE LONG VERSION</small><h2>It gets worse. <em>In a good way.</em></h2><p>For when one punchline simply isn't enough.</p></div>
+            {kitchenLaughs.monologues.map((piece,i)=><article className="laughs-monologue" key={piece.title}><small>THE DAILY STRUGGLE #{i+1}</small><h3>{piece.title}</h3>{piece.text.split('\n\n').map((paragraph,n)=><p key={n}>{paragraph}</p>)}</article>)}
           </section>
-          <section className="laughs-section laughs-truths">
-            <div className="laughs-heading"><small>05 / A LITTLE LAUGHTER, A LITTLE KNOWLEDGE</small><h2>Have a giggle. <em>Leave a little wiser.</em></h2><p>A joke to warm you up, followed by a useful kitchen fact. No lectures, no food guilt — just good information served with a smile.</p></div>
-            <div className="laughs-truth-grid">{kitchenLaughs.truths.map((item,i)=><article className="laughs-truth-card" key={item.title}><small>THE GOOD STUFF #{String(i+1).padStart(2,'0')}</small><h3>{item.title}</h3><p className="laughs-truth-joke">{item.laugh}</p><p><b>THE REAL-WORLD BIT:</b> {item.fact}</p></article>)}</div>
-          </section>
-          <section className="laughs-signoff"><small>YOU’VE BEEN A LOVELY AUDIENCE</small><h2>Now go make a mess.<br/><em>And call it dinner.</em></h2><p>Written fresh for Little Red’s Big Cookbook. Share the laughs, pass the potatoes and never trust a quiet fridge.</p><b>LittleRedBigSmile ♥</b></section>
+          <section className="laughs-signoff"><small>RIGHT. THAT'S ENOUGH NONSENSE.</small><h2>Go make something lovely.<br/><em>And don't burn the pan.</em></h2><p>If dinner goes sideways, at least you've got material for next time.</p></section>
         </main>
       ) : page === 'feedback' ? (
-        <main className="content information-page"><small>HELP MAKE THE COOKBOOK BETTER</small><h1>Issues & ideas.</h1><section><h2>Tell me what needs attention</h2><p>Found a problem or have an idea that could make the cookbook better? Tell me about it. I read every message and will consider what’s practical and useful to add.</p><p>I look after this project myself, so replies may take a little time. The best way to reach me is through the About section of my YouTube channel.</p><div className="feedback-email"><div><a href="https://www.youtube.com/@little-red-big-smile/about" target="_blank" rel="noopener noreferrer">CONTACT LITTLE REDBIGSMILE ↗</a><a href="https://www.youtube.com/@little-red-big-smile/about" target="_blank" rel="noopener noreferrer">SEND A COOKBOOK SUGGESTION ↗</a></div></div></section><section className="feedback-youtube"><h2>The best way to reach the creator</h2><p>You can also find me on YouTube, join a livestream or leave a comment on one of my videos. Subscribe if you’d like to keep up with my songs, livestreams and other projects.</p><a href="https://youtube.com/@little-red-big-smile?si=U1pBT09zB91GBrW3" target="_blank" rel="noopener noreferrer">VISIT LITTLE REDBIGSMILE ON YOUTUBE ↗</a></section></main>
+        <main className="content information-page">
+          <small>HELP IMPROVE THE COOKBOOK</small><h1>Issues & ideas.</h1>
+          <section><h2>Tell me what needs attention</h2><p>Found a problem or have an idea that could make the cookbook more useful? Send me a message. I look after this project myself, so replies may take a little time.</p><p><a href="https://www.youtube.com/@little-red-big-smile/about" target="_blank" rel="noopener noreferrer">Contact LittleRedBigSmile ↗</a></p></section>
+        </main>
       ) : page === 'gallery' ? (
         <main className="content gallery-page">
           <div className="gallery-title-row">
@@ -3298,16 +3058,10 @@ And there’s a whole Laughs section, because onions make people cry enough alre
       )}
       <footer>
         <b>LITTLE RED’S BIG COOKBOOK AND AI HELPER</b>
-        <span>By LittleRedBigSmile</span>
-        <span>Good food. Big flavours. Creative ideas. Your kitchen, your way.</span>
-        <a href="https://littleredbigsmile-shop.fourthwall.com/" target="_blank" rel="noopener noreferrer">LittleRedBigSmile's Shop</a>
-        <a href="https://youtube.com/@little-red-big-smile?si=U1pBT09zB91GBrW3" target="_blank" rel="noopener noreferrer">❤️ Visit My YouTube Channel ↗</a>
-        <a href="https://youtube.com/playlist?list=PLJjpSU2JUfak&si=8svXKNDe92XFA7__" target="_blank" rel="noopener noreferrer">🎶 Open The Music Playlists ↗</a>
-        <a href="https://www.youtube.com/playlist?list=PLdsayy-nZWw8" target="_blank" rel="noopener noreferrer">💗 Healing Frequencies By LittleRedBigSmile ↗</a>
-        <a href="https://www.youtube.com/playlist?list=PLP6Bh2QOhlDM" target="_blank" rel="noopener noreferrer">Love Songs By LittleRedBigSmile ↗</a>
-        <a href="https://www.youtube.com/playlist?list=PLL6ycCI-V4bw" target="_blank" rel="noopener noreferrer">Puff On This! 🌬🔥♡ Playlist ♡ By LittleRedBigSmile ↗</a>
-        <a href="https://www.youtube.com/playlist?list=PLJFApLzOaNXQ" target="_blank" rel="noopener noreferrer">Instrumentals &amp; Beats By LittleRedBigSmile ↗</a>
-        <a href={appImage('references.html')} target="_blank" rel="noopener noreferrer">📚 Food, Growing &amp; Wellbeing Reference Shelf ↗</a>
+        <span>Created by LittleRedBigSmile</span>
+        <span>Good food. Big flavours. Useful ideas. Your kitchen, your way.</span>
+        <a href="https://youtube.com/@little-red-big-smile" target="_blank" rel="noopener noreferrer">About the creator</a>
+        <a href={appImage('references.html')} target="_blank" rel="noopener noreferrer">Food, growing &amp; wellbeing references</a>
       </footer>
     </div>
   );
