@@ -35,9 +35,14 @@ test('cloud speech supports language selection and translated page reading', () 
 });
 
 test('hands-free mode resumes listening after cloud speech playback finishes', () => {
-  assert.ok(app.includes('audio.onended = () => {'));
+  assert.ok(app.includes('voiceAudioContextRef'));
+  assert.ok(app.includes('unlockVoicePlayback()'));
+  assert.ok(app.includes('context.decodeAudioData(bytes.buffer.slice(0))'));
+  assert.ok(app.includes('source.onended = () => {'));
   assert.ok(app.includes('if (handsFreeRef.current) window.setTimeout(() => mic(), 500)'));
-  assert.ok(app.includes('audio.play()'));
+  assert.ok(app.includes('source.start(0)'));
+  assert.ok(!app.includes('speechSynthesis'));
+
   assert.ok(app.includes('stopSpokenAudio'));
   assert.ok(app.includes('speechRequestRef.current += 1'));
 });
@@ -87,7 +92,20 @@ test('creator voice stays singular and AI replies are clearly attributed', async
   assert.ok(appSource.includes('Just a little bit of food for thought from Red’s AI and your Happy Helper'));
   assert.ok(appSource.includes('A COOKBOOK FROM MY KITCHEN TO YOURS'));
   assert.ok(!appSource.includes('ROUND HERE, WE PREFER TO COOK WITH LOVE.'));
-  assert.ok(assistantSource.includes('Red’s AI Companion and Happy Helper'));
+  assert.ok(assistantSource.includes('Red’s AI Helper and your Happy Helper'));
+  assert.ok(appSource.includes('50+ Baking & Sweets Ideas'));
+  assert.ok(!appSource.includes('50+ Bakes'));
+  assert.ok(appSource.includes('I\'m not here for a memoir. I\'m here because I need to know'));
+  assert.ok(!appSource.includes('We are not here for a memoir'));
+  assert.ok(appSource.includes('I\'ve <em>been there too.</em>'));
+  assert.ok(!appSource.includes('We\'ve all <em>been there.</em>'));
+  assert.ok(appSource.includes('paid generation is switched off so nothing can spend money'));
+  assert.ok(!appSource.includes('I can create original images from your description'));
+  assert.ok(appSource.includes("setSelectedVoice('Aoede')"));
+  assert.ok(!appSource.includes('en_GB-jenny_dioco-medium'));
+  assert.ok(!appSource.includes('Search the web for the latest guidance on storing cooked rice'));
+  assert.ok(appSource.includes('Explain safe ways to store and reheat cooked rice.'));
+
   assert.ok(edgeSource.includes('You are the AI voice, not the cookbook’s human creator, Red.'));
 });
 
