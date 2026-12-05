@@ -217,7 +217,7 @@ test('public product copy uses the approved title and does not compare the voice
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8');
   assert.ok(app.includes('Little Red’s Big Cookbook And AI Helper'));
-  assert.ok(app.includes('30 Days of Ingredients, Dishes & Easy Directions. A Healthier, Happier You — All on a Budget.'));
+  assert.ok(app.includes('30 Days of Ingredients, Dishes, Easy Directions and a Healthier, Happier You — All on a Budget.'));
   assert.ok(app.includes('CREATED WITH LOVE BY <b>LittleRedBigSmile</b>'));
   assert.ok(app.includes('There’s no day-by-day meal plan here.'));
   assert.doesNotMatch(app, /ChatGPT Live/i);
