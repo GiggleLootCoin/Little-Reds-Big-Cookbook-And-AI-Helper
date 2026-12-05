@@ -356,7 +356,7 @@ test('new account passwords use privacy-preserving breached-password screening',
   assert.ok(auth.includes("crypto.subtle.digest('SHA-1'"));
   assert.ok(auth.includes("payload: { prefix: hash.slice(0, 5) }"));
   assert.ok(auth.includes('data.rows.some'));
-  assert.ok(auth.includes('password.length < 12'));
+  assert.ok(auth.includes('password.length < 12'));\n  assert.ok(auth.includes("minLength={mode === 'signup' ? 12 : undefined}"));
   assert.ok(!auth.includes('suffix: hash.slice(5)'));
   assert.ok(edge.includes('api.pwnedpasswords.com/range/'));
   assert.ok(edge.includes('return reply({ ok: true, rows });'));
