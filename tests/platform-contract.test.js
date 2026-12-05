@@ -383,3 +383,15 @@ test('photo analysis has timed Gemini, free Kilo vision and Vexa fallbacks', () 
   assert.ok(platform.includes("mode: 'vexa-photo-analysis'"));
   assert.ok(platform.includes('Photo analysis is temporarily unavailable.'));
 });
+
+
+test('cloud voice automatically falls back to the device speech engine', async () => {
+  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  const voice = app.slice(app.indexOf('async function speakReply('), app.indexOf('function readTranslatedPage()'));
+  assert.ok(voice.includes('window.speechSynthesis'));
+  assert.ok(voice.includes('new SpeechSynthesisUtterance(clean)'));
+  assert.ok(voice.includes('localSpeech.getVoices()'));
+  assert.ok(voice.includes('localSpeech.speak(utterance)'));
+  assert.ok(voice.includes('utterance.onend'));
+  assert.ok(voice.includes('if (handsFreeRef.current) window.setTimeout(() => mic(), 500)'));
+});
