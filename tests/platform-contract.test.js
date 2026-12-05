@@ -30,9 +30,9 @@ test('image-generation capability questions describe the free provider and its a
   assert.equal(matcher.test('Does this app generate images?'), true);
   assert.equal(matcher.test('Generate an image of a red rose'), false);
   assert.ok(app.includes('if (isImageGenerationCapabilityQuestion(text))'));
-  assert.ok(app.includes('Yes. The AI Creative Studio can create original images using free community image providers.'));
+  assert.ok(app.includes('Yes. The AI Creative Studio creates images through AI Horde\'s free volunteer network.'));
   assert.ok(!app.includes('Yes. I can create original images from your description and save successful creations to My Gallery.'));
-  assert.ok(app.includes('Image creation uses free community providers; availability depends on their capacity and fair-use limits.'));
+  assert.ok(app.includes('Image creation uses AI Horde\'s free volunteer workers.'));
 });
 
 test('photo MIME validation accepts only supported image formats', () => {
@@ -69,7 +69,7 @@ test('AI helper sidebar explains local storage and online provider sharing accur
 test('project documentation accurately describes free live search and image generation', async () => {
   const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8');
   assert.ok(readme.includes('Live web search uses keyless DuckDuckGo, Wiby and Search My Site providers'));
-  assert.ok(readme.includes('free image generation uses the Vexa community image API'));
+  assert.ok(readme.includes('AI image creation uses AI Horde\'s anonymous volunteer network.'));
   assert.ok(readme.includes('paid generation is disabled'));
   assert.ok(!readme.includes('Live search sends the search query to public search services.'));
 });
