@@ -92,6 +92,15 @@ test('homepage slideshow has four unique photographs separate from recipe cards 
   assert.doesNotMatch(slideshow[0], /images\/lasagne\.webp|images\/prawn-pasta\.webp|images\/roast-chicken\.webp|images\/tomato-soup\.webp/, 'slideshow must not reuse the recipe-card image copies');
 });
 
+test('churros recipe uses a still-life photo without the old hand-held image', async () => {
+  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  const downloader = await readFile(new URL('../scripts/fetch-food-images.mjs', import.meta.url), 'utf8');
+  assert.ok(app.includes("image:appImage('images/food/photo-1702896287488-0a83b9baaab9.webp')"));
+  assert.ok(downloader.includes('photo-1702896287488-0a83b9baaab9'));
+  assert.ok(!app.includes('sweet-churros.jpg'));
+  assert.ok(!downloader.includes("title: 'Mexican churro.jpg'"));
+});
+
 test('knowledge sections use distinct local still-life photographs without stock people', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const downloader = await readFile(new URL('../scripts/fetch-food-images.mjs', import.meta.url), 'utf8');
