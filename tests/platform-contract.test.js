@@ -339,6 +339,17 @@ test('image creation proxies free Vexa HD and Flux providers without a paid key'
 });
 
 
+test('new account passwords use privacy-preserving breached-password screening', async () => {
+  const auth = await readFile(new URL('../src/AuthScreen.tsx', import.meta.url), 'utf8');
+  const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
+  assert.ok(auth.includes("crypto.subtle.digest('SHA-1'"));
+  assert.ok(auth.includes("payload: { prefix: hash.slice(0, 5) }"));
+  assert.ok(auth.includes('data.rows.some'));
+  assert.ok(auth.includes('password.length < 12'));
+  assert.ok(!auth.includes('suffix: hash.slice(5)'));
+  assert.ok(edge.includes('api.pwnedpasswords.com/range/'));
+  assert.ok(edge.includes('return reply({ ok: true, rows });'));
+});
 test('photo analysis has timed Gemini, free Kilo vision and Vexa fallbacks', () => {
   assert.ok(platform.includes('async function askKiloImage'));
   assert.ok(platform.includes("model: 'nvidia/nemotron-3.5-super-vl:free'"));
