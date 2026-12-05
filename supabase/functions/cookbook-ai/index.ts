@@ -189,14 +189,14 @@ const rateBuckets = new Map<string, { startedAt: number; count: number }>();
 async function consumeFreeSearchRequest(): Promise<boolean> {
   const url = Deno.env.get('SUPABASE_URL');
   const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
-  if (!url || !serviceKey) throw new Error('Free search quota guard is not configured; no Google Search request was sent.');
+  if (!url || !serviceKey) throw new Error('Free search quota guard is not configured; no paid search request was sent.');
   const response = await fetch((url.endsWith('/') ? url.slice(0, -1) : url) + '/rest/v1/rpc/consume_free_search_request', {
     method: 'POST',
     headers: { apikey: serviceKey, Authorization: 'Bearer ' + serviceKey, 'Content-Type': 'application/json' },
     body: '{}',
     signal: AbortSignal.timeout(8000),
   });
-  if (!response.ok) throw new Error('Free search quota guard returned HTTP ' + response.status + '; no Google Search request was sent.');
+  if (!response.ok) throw new Error('Free search quota guard returned HTTP ' + response.status + '; no paid search request was sent.');
   return (await response.json()) === true;
 }
 function rateLimitExceeded(req: Request) {
