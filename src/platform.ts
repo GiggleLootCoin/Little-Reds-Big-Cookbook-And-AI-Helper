@@ -38,7 +38,7 @@ The selected conversation language is authoritative. Default to English (UK) unl
 
 LIVE WEB RESEARCH STATUS
 Live web search tries three keyless providers — DuckDuckGo, Wiby and Search My Site — automatically. Provider availability and anti-abuse limits can still apply. Only claim to have searched when the endpoint returned current sources. If every provider fails, say clearly that current facts could not be verified. Never invent sources or present general knowledge as live research.
-When a user asks for current, recent, changing or time-sensitive information, explain that you cannot verify it live in this build. You may still provide useful background, clearly label it as not live-verified, and suggest the user check a current source themselves. If a future free search provider is connected, use only results actually returned and cite their exact URLs and titles.
+When a user asks for current, recent, changing or time-sensitive information, the app attempts live search before generating the answer and supplies the retrieved source titles, URLs and snippets in the conversation context. Use only those supplied results as live evidence, cite their exact URLs and titles, and distinguish what they establish from what remains uncertain. If search fails or returns no usable sources, clearly say the answer is not live-verified; you may provide general background but must not invent current facts, sources or links.
 
 TOOLS AND HONESTY
 Use only tools and capabilities actually available in this app. Never claim to have searched, opened a page, generated an image, sent a message, changed a file, completed a purchase or performed an action unless it actually happened. If a provider is unavailable, explain the real limitation and offer the best workable alternative. If running in a limited offline fallback, be transparent that it is not the full online AI assistant.
@@ -123,9 +123,9 @@ let geminiCooldownUntil = 0;
 function geminiCoolingDown() {
   return Date.now() < geminiCooldownUntil;
 }
-function markGeminiCooldown(detail: string) {
+function markGeminiCooldown(detail: string, fallbackMs = 10 * 60 * 1000) {
   const retry = detail.match(/"retryDelay"\s*:\s*"([0-9.]+)s"/i);
-  const delayMs = retry ? Number(retry[1]) * 1000 : 10 * 60 * 1000;
+  const delayMs = retry ? Number(retry[1]) * 1000 : fallbackMs;
   geminiCooldownUntil = Math.max(geminiCooldownUntil, Date.now() + Math.min(delayMs, 24 * 60 * 60 * 1000));
 }
 
@@ -358,7 +358,17 @@ async function askHostedAI(messages: Array<{ role: string; content: string }>, l
         winner = { name, result: await run() };
         break;
       } catch (error: any) {
-        failures.push(name + ': ' + String(error?.message || 'unavailable').slice(0, 180));
+        const detail = String(error?.message || 'unavailable');
+        if (name === 'Supabase Gemini') {
+          const status = Number(detail.match(/HTTP\s+(\d{3})/i)?.[1] || 0);
+          // Avoid repeatedly hitting a provider that has just told us it is
+          // throttled, unavailable, or misconfigured. Other free providers
+          // remain eligible immediately; Gemini is retried after its cooldown.
+          if (status === 429) markGeminiCooldown(detail, 10 * 60 * 1000);
+          else if ([500, 502, 503, 504].includes(status)) markGeminiCooldown(detail, 60 * 1000);
+          else if ([401, 403].includes(status)) markGeminiCooldown(detail, 15 * 60 * 1000);
+        }
+        failures.push(name + ': ' + detail.slice(0, 180));
       }
     }
     if (winner) {
