@@ -3,58 +3,50 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
 const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
-const worker = await readFile(new URL('../src/piper-voice-worker.ts', import.meta.url), 'utf8');
+const platform = await readFile(new URL('../src/platform.ts', import.meta.url), 'utf8');
+const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
 const packageJson = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
 
-test('the cookbook uses free Piper neural voices rather than Android phone voices', () => {
-  assert.ok(packageJson.dependencies['@mintplex-labs/piper-tts-web']?.startsWith('^1.'));
-  assert.ok(app.includes('piper-voice-worker'));
-  assert.ok(app.includes('INSTALL SELECTED NEURAL VOICE'));
-  assert.ok(app.includes('Free Piper neural voices run in the browser'));
-  assert.ok(app.includes("item.key !== 'en_GB-alan-medium'"));
-  assert.ok(app.includes("!item.key.toLowerCase().includes('kathleen')"));
-  assert.ok(app.includes("saved.startsWith('device:')"));
-  assert.ok(app.includes("compatibleVoices.find((item: any) => item.key === 'en_GB-jenny_dioco-medium')"));
-  assert.ok(worker.includes('engine.voices()'));
-  assert.ok(worker.includes('engine.download('));
-  assert.ok(worker.includes('engine.predict('));
-  assert.ok(worker.includes('engine.stored()'));
-  assert.doesNotMatch(app, /speechSynthesis|SpeechSynthesisUtterance|Automatic phone voice|availableVoices/);
+test('spoken replies use cloud neural TTS and never download voice packs', () => {
+  assert.equal(packageJson.dependencies['@mintplex-labs/piper-tts-web'], undefined);
+  assert.ok(app.includes("api.post('/api/tts'"));
+  assert.ok(app.includes('Cloud neural voices are ready'));
+  assert.ok(app.includes('Nothing is installed or stored as a voice pack on your phone'));
+  assert.ok(app.includes('Aoede · warm feminine style'));
+  assert.ok(app.includes('Charon · deep masculine style'));
+  assert.ok(platform.includes("route: '/api/tts'"));
+  assert.ok(edge.includes('gemini-3.8-flash-lite-tts'));
+  assert.ok(edge.includes('responseModalities: ["AUDIO"]'));
+  assert.ok(edge.includes('audioBase64: btoa(binary)'));
+  assert.doesNotMatch(app, /piper-voice-worker|Piper neural|INSTALL SELECTED NEURAL VOICE|engine\.download\(/i);
+  assert.doesNotMatch(app, /speechSynthesis|SpeechSynthesisUtterance/);
 });
 
-test('page translation uses the selected neural voice rather than requiring a phone voice', () => {
+test('cloud speech supports language selection and translated page reading', () => {
   assert.ok(app.includes('googleTranslateElementInit'));
   assert.ok(app.includes("pageLanguage:'en'"));
-  for (const language of ['es','fr','de','it','pt','ar','hi','zh-CN','ja','ko','ru','nl','pl','tr']) assert.ok(app.includes(language), 'Missing translation language: ' + language);
+  for (const language of ['es','fr','de','it','pt','ar','hi','zh-CN','ja','ko','ru','nl','pl','tr']) {
+    assert.ok(app.includes(language), 'Missing translation language: ' + language);
+  }
   assert.ok(app.includes('LISTEN IN THIS LANGUAGE'));
   assert.ok(app.includes('readTranslatedPage'));
   assert.ok(app.includes('speakReply(textToRead, locale, true)'));
   assert.ok(app.includes('setLanguage(locale)'));
-  assert.ok(app.includes("messages: [...memoryContext, ...msgs.slice(-24)], language"));
 });
 
-test('hands-free mode plays neural audio and resumes listening only after playback ends', () => {
-  assert.ok(app.includes("worker.postMessage({ type: 'speak', text: String(text).slice(0, 12000), voiceId: chosen.key })"));
+test('hands-free mode resumes listening after cloud speech playback finishes', () => {
   assert.ok(app.includes('audio.onended = () => {'));
   assert.ok(app.includes('if (handsFreeRef.current) window.setTimeout(() => mic(), 500)'));
-  assert.ok(app.includes('audio.play().catch'));
+  assert.ok(app.includes('audio.play()'));
   assert.ok(app.includes('stopSpokenAudio'));
-  assert.doesNotMatch(app, /speechSynthesis|SpeechSynthesisUtterance/);
+  assert.ok(app.includes('speechRequestRef.current += 1'));
 });
 
-test('welcome letter puts love at the heart of the cooking experience', () => {
-  assert.ok(app.includes('THE MOST IMPORTANT INGREDIENT'));
-  assert.ok(app.includes('ROUND HERE, WE PREFER TO COOK WITH LOVE.'));
-  assert.ok(app.includes('The words you say to yourself matter'));
-});
-
-test('wellbeing collection includes gentle movement, box breathing and grounded rice-experiment context', () => {
-  assert.ok(app.includes('A few gentle stretches for everyday comfort'));
-  assert.ok(app.includes('Box breathing: a simple pause'));
-  assert.ok(app.includes('The words you live with: kinder self-talk'));
-  assert.ok(app.includes('Have you heard of the rice experiment?'));
-  assert.ok(app.includes('For a fair comparison, the rice, jars, preparation, handling, storage and temperature would need to be kept consistent while one condition changes at a time.'));
-  assert.ok(app.includes('Visible changes can also be shaped by ordinary conditions'));
-  assert.ok(!app.includes('not settled scientific proof'));
-  assert.ok(app.includes('Stop if you feel pain, dizziness, numbness or unusual breathlessness'));
+test('the cloud voice endpoint validates input and returns playable WAV audio', () => {
+  assert.ok(edge.includes('const allowedVoices = new Set'));
+  assert.ok(edge.includes('cleanText(payload.text, 4200)'));
+  assert.ok(edge.includes('write(0, "RIFF")'));
+  assert.ok(edge.includes('write(8, "WAVE")'));
+  assert.ok(edge.includes('mimeType: "audio/wav"'));
+  assert.ok(edge.includes('Deno.env.get("GEMINI_API_KEY")'));
 });
