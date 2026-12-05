@@ -2984,7 +2984,7 @@ And there’s a whole Laughs section, because onions make people cry enough alre
           <section className="laughs-hero">
             <small>THE LITTLE RED COMEDY KITCHEN · NO CALORIES, JUST CRYING WITH LAUGHTER</small>
             <h1>THE LAUGHS.<br/><em>Come hungry. Leave wheezing.</em></h1>
-            <p>They say laughter is the best medicine. This cookbook makes no medical claims — just a generous serving of food, funny truths, affectionate roasts and stories from the glorious chaos of feeding ourselves. If laughter is thy best medicine, let this kitchen serve you some serious laughs.</p>
+            <p>They say laughter is the best medicine. This cookbook makes no medical claims — just a generous serving of food, funny truths, affectionate roasts and stories from the glorious chaos of getting dinner on the table. If laughter is thy best medicine, let this kitchen serve you some serious laughs.</p>
             <div className="laughs-stamp">100% ORIGINAL<br/>FRESHLY COOKED<br/>NO REHEATED JOKES</div>
           </section>
           <section className="laughs-section">
