@@ -34,9 +34,9 @@ test('header displays the dedicated cookbook logo and the install uses the light
   assert.match(app, /<b>Little Red’s<\/b>[\s\S]*?<span>Big Cookbook<\/span>[\s\S]*?AND AI HELPER/);
   assert.match(app, /className="brand-mark" aria-label="Little Red’s Big Cookbook app icon"[\s\S]*?cookbook-app-icon\.svg/);
   assert.match(css, /header \.brand-wordmark/);
-  assert.match(manifest, /cookbook-app-icon\.svg/);
+  assert.match(manifest, /IMG_b8cfd2e4-ade5-4b7f-ba9d-c5e8f5f345d4\.png/);
   assert.match(icon, /<svg[\s\S]*viewBox="0 0 1024 1024"/);
-  assert.match(html, /rel="icon" type="image\/svg\+xml"/);
+  assert.match(html, /rel="icon" type="image\\/png"/);
   assert.doesNotMatch(manifest, /cookbook-cover-original\.png/);
   assert.match(app, /install-modal-backdrop/);
   assert.match(app, /installModalOpen/);
