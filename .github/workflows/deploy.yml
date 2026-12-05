@@ -204,11 +204,11 @@ jobs:
             signal: AbortSignal.timeout(145000)
           });
           const data = await response.json().catch(() => ({}));
-          if (!response.ok || typeof data.image !== 'string' || data.image.length < 1000 || !String(data.mimeType || '').startsWith('image/')) {
+          if (!response.ok || data.mode !== 'ai-horde-anonymous' || typeof data.image !== 'string' || data.image.length < 1000 || !String(data.mimeType || '').startsWith('image/')) {
             console.error('Free image-generation gateway did not return a usable image:', response.status, data);
             process.exit(1);
           }
-          console.log('Free image-generation gateway returned a real image:', data.mimeType, data.image.length, 'base64 characters; provider:', data.mode);
+          console.log('AI Horde anonymous image generation returned a real image:', data.mimeType, data.image.length, 'base64 characters; model:', data.model);
           NODE
       - name: Check free multimodal photo-analysis provider
         if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[live-smoke]')
