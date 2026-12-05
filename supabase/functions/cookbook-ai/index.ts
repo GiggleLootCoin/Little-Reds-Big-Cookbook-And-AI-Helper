@@ -147,7 +147,7 @@ function extractSources(data: any) {
   }).slice(0, 8);
 }
 
-async function gemini(contents: any[], opts: { webSearch?: boolean; system?: string; model?: string } = {}) {
+async function gemini(contents: any[], opts: { system?: string } = {}) {
   const key = Deno.env.get("GEMINI_API_KEY");
   if (!key) throw new Error("The Gemini API key is not configured for this project’s Edge Function.");
   const body: any = {
@@ -155,9 +155,8 @@ async function gemini(contents: any[], opts: { webSearch?: boolean; system?: str
     generationConfig: { temperature: 0.65, maxOutputTokens: 1800 },
   };
   if (opts.system) body.systemInstruction = { parts: [{ text: opts.system }] };
-  if (opts.webSearch) body.tools = [{ google_search: {} }];
   const response = await fetch(
-    "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(opts.model || "gemini-3.5-flash-lite") + ":generateContent?key=" + encodeURIComponent(key),
+    "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=" + encodeURIComponent(key),
     {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -242,7 +241,7 @@ Deno.serve(async (req: Request) => {
       if (!messages.length) return reply({ error: "Please enter a message first." }, 400);
       const system = cleanText(systemMessage?.content, 12000) ||
         "You are Red’s AI Helper and Happy Helper inside Little Red’s Big Cookbook. You are the AI voice, not the cookbook’s human creator, Red. When an answer is your own contribution, introduce it naturally as “Just a little bit of food for thought from Red’s AI and your Happy Helper.” Never claim to be Red or speak on Red’s behalf. Be accurate, warm, practical and concise. For cooking, use metric measurements by default, give realistic timings and safe food handling guidance. Do not invent facts or sources. Distinguish verified facts from uncertainty.";
-      const result = await gemini(messages, { system, webSearch: false });
+      const result = await gemini(messages, { system });
       return reply({ answer: result.answer, sources: result.sources, mode: payload.webSearch ? "gemini-live-search" : "gemini" });
     }
 
