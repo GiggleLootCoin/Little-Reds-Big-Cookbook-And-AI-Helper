@@ -65,7 +65,7 @@ The AI request includes the selected conversation language. The AI provider must
 - Third-party providers process information sent to them under their own terms. Do not submit passwords, payment details, confidential material or private photographs.
 - Account registration and sign-in are handled by Supabase Auth. Local cookbook content does not automatically synchronise across devices.
 
-AI can make mistakes. Do not rely on it as the sole authority for allergy, medical, legal or critical food-safety decisions; verify important information with authoritative sources.
+AI answers can be incomplete. Check ingredient labels for allergens and follow clear cooking, cooling and storage instructions. When live research is requested, use the linked source material to inspect the original information.
 
 ## Creator and contact
 
