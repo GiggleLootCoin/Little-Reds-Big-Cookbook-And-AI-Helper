@@ -179,16 +179,21 @@ jobs:
               return 'Vexa Flux';
             },
             async () => {
-              const url = new URL('https://image.pollinations.ai/prompt/' + encodeURIComponent(prompt));
-              url.searchParams.set('width', '512');
-              url.searchParams.set('height', '512');
-              url.searchParams.set('model', 'flux');
-              url.searchParams.set('nologo', 'true');
-              const response = await fetch(url, { signal: AbortSignal.timeout(45000) });
-              const cors = response.headers.get('access-control-allow-origin');
-              if (cors !== '*' && cors !== 'https://gigglelootcoin.github.io') throw new Error('Pollinations image lacks browser CORS permission.');
-              if (!response.ok || !response.headers.get('content-type')?.startsWith('image/')) throw new Error('Pollinations did not deliver an image file.');
-              return 'Pollinations';
+              const generated = await fetch('https://vexa-ai.pages.dev/image', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ prompt, model: 'hd', preference: 'quality' }),
+                signal: AbortSignal.timeout(30000)
+              });
+              const data = await generated.json().catch(() => ({}));
+              if (!generated.ok || data?.success !== true || typeof data?.proxy_url !== 'string') {
+                throw new Error(data?.error || 'Vexa HD image endpoint returned HTTP ' + generated.status);
+              }
+              const image = await fetch(data.proxy_url, { signal: AbortSignal.timeout(30000) });
+              const cors = image.headers.get('access-control-allow-origin');
+              if (cors !== '*' && cors !== 'https://gigglelootcoin.github.io') throw new Error('Vexa HD image download lacks browser CORS permission.');
+              if (!image.ok || !image.headers.get('content-type')?.startsWith('image/')) throw new Error('Vexa HD did not deliver an image file.');
+              return 'Vexa HD';
             }
           ];
           let passed = false;
