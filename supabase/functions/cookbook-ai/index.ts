@@ -424,7 +424,22 @@ Deno.serve(async (req: Request) => {
         },
       );
       const raw = await response.text();
-      if (!response.ok) return reply({ error: "Cloud voice generation returned HTTP " + response.status + ": " + raw.slice(0, 500) }, response.status === 429 ? 429 : 502);
+      if (!response.ok) {
+        if (response.status === 429) {
+          return reply({
+            error: "The free daily cloud-voice allowance has been reached. Your written reply is still available; please try spoken playback again after the provider's daily quota resets. No paid service will be used.",
+          }, 429);
+        }
+        if (response.status === 503) {
+          return reply({
+            error: "The online neural voice service is temporarily unavailable. Your written reply is still available; please try spoken playback again later.",
+          }, 503);
+        }
+        console.error("cookbook-ai: cloud voice provider returned HTTP " + response.status + ": " + raw.slice(0, 300));
+        return reply({
+          error: "The online neural voice service could not create audio just now. Your written reply is still available.",
+        }, 502);
+      }
       let result: any;
       try { result = JSON.parse(raw); } catch { return reply({ error: "The voice service returned an unreadable response." }, 502); }
       const audioPart = (result?.candidates?.[0]?.content?.parts || []).find((part: any) => part?.inlineData?.data);
