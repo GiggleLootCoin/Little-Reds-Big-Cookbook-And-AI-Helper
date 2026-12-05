@@ -88,7 +88,7 @@ export default function AuthScreen({ user, onContinue }: Props) {
       {message && <p role="status" style={{color:'#a8e2b5',lineHeight:1.5}}>{message}</p>}
       {error && <p role="alert" style={{color:'#ff9da5',lineHeight:1.5}}>{error}</p>}
       <button type="button" onClick={onContinue} style={{...secondary,marginTop:12}}>BACK TO PUBLIC COOKBOOK</button>
-      <p style={{fontSize:11,color:'#96878a',lineHeight:1.5,marginTop:18}}>Your password stays private and is never displayed in your cookbook profile.</p>
+      <p style={{fontSize:11,color:'#96878a',lineHeight:1.5,marginTop:18}}>For new accounts, a partial password hash is checked against a public breach list. Your password itself is not sent to that breach-check service or displayed in your cookbook profile.</p>
     </section>
   </main>;
 }
