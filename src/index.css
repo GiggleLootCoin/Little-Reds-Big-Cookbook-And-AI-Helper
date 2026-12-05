@@ -2877,3 +2877,24 @@ header.cookbook-cover-header{
 @media(prefers-reduced-motion:reduce){
   .cookbook-cover-masthead,.cookbook-cover-masthead:before{animation:none!important;transition:none!important}
 }
+
+/* Hydration & Water Wisdom */
+.hydration-page{max-width:1180px}
+.hydration-safety{margin:24px 0;padding:20px 22px;border:1px solid #c16b57;border-left:5px solid #d45d49;border-radius:12px;background:linear-gradient(120deg,#351b1d,#201719);color:#fff0e7}
+.hydration-safety strong{color:#ffb49b;letter-spacing:.09em;font-size:12px}
+.hydration-safety p{margin:9px 0 0;line-height:1.7}
+.hydration-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:center;margin:28px 0;padding:clamp(16px,3vw,28px);border:1px solid #6d4c42;border-radius:18px;background:linear-gradient(135deg,#21191a,#171b21)}
+.hydration-feature img{display:block;width:100%;height:auto;border-radius:12px}
+.hydration-feature small{color:#e6b58d;font-weight:800;letter-spacing:.1em}
+.hydration-feature h2,.hydration-method-grid h2,.hydration-truth h2,.hydration-links h2{font-family:Georgia,serif;font-weight:400;color:#ffe9d7}
+.hydration-feature p,.hydration-method-grid p,.hydration-truth li,.hydration-links p{line-height:1.72;color:#e5d8d0}
+.hydration-method-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0}
+.hydration-method-grid article{padding:20px;border:1px solid #554047;border-radius:15px;background:linear-gradient(145deg,#21191d,#151a20)}
+.hydration-method-grid article img{width:100%;height:auto;max-height:230px;object-fit:contain;margin-bottom:12px;border-radius:10px;background:#f5eee3}
+.hydration-method-grid h2{font-size:23px;margin:8px 0}
+.hydration-truth,.hydration-links{margin:28px 0;padding:clamp(18px,3vw,28px);border-radius:16px;background:#19191d;border:1px solid #59474a}
+.hydration-truth ul,.hydration-links ul{padding-left:22px}
+.hydration-truth li{margin:10px 0}
+.hydration-links a{color:#ffc49f;text-decoration:underline;text-underline-offset:3px}
+.hydration-disclaimer{padding-top:14px;border-top:1px solid #59474a;font-size:12px;color:#c9b9b2!important}
+@media(max-width:700px){.hydration-feature{grid-template-columns:1fr}.hydration-method-grid{grid-template-columns:1fr}.hydration-feature img{max-height:220px;object-fit:contain}}
