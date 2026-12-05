@@ -121,6 +121,56 @@ Deno.serve(async (req: Request) => {
       return reply({ answer: result.answer, sources: result.sources, mode: payload.webSearch ? "gemini-live-search" : "gemini" });
     }
 
+    if (route === "/api/tts") {
+      const text = cleanText(payload.text, 4200).trim();
+      const language = cleanText(payload.language, 40) || "English (UK)";
+      const voice = cleanText(payload.voice, 24);
+      const allowedVoices = new Set(["Aoede", "Kore", "Leda", "Zephyr", "Charon", "Puck", "Fenrir", "Orus"]);
+      if (!text) return reply({ error: "There is no text to speak." }, 400);
+      if (!allowedVoices.has(voice)) return reply({ error: "Choose one of the available cookbook voices." }, 400);
+      const key = Deno.env.get("GEMINI_API_KEY");
+      if (!key) return reply({ error: "The cloud voice service is not configured." }, 503);
+      const response = await fetch(
+        "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-lite-tts:generateContent?key=" + encodeURIComponent(key),
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: "Speak naturally and clearly in " + language + ". Use a warm, conversational delivery and the requested voice character. Read only the words that follow, without adding an introduction or commentary:\\n\\n" + text }] }],
+            generationConfig: {
+              responseModalities: ["AUDIO"],
+              speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voice } } },
+            },
+          }),
+          signal: AbortSignal.timeout(55000),
+        },
+      );
+      const raw = await response.text();
+      if (!response.ok) return reply({ error: "Cloud voice generation returned HTTP " + response.status + ": " + raw.slice(0, 500) }, response.status === 429 ? 429 : 502);
+      let result: any;
+      try { result = JSON.parse(raw); } catch { return reply({ error: "The voice service returned an unreadable response." }, 502); }
+      const audioPart = (result?.candidates?.[0]?.content?.parts || []).find((part: any) => part?.inlineData?.data);
+      if (!audioPart?.inlineData?.data) return reply({ error: "The voice service returned no playable audio." }, 502);
+      const pcmBinary = atob(String(audioPart.inlineData.data));
+      const pcm = new Uint8Array(pcmBinary.length);
+      for (let i = 0; i < pcm.length; i += 1) pcm[i] = pcmBinary.charCodeAt(i);
+      const rateMatch = String(audioPart.inlineData.mimeType || "").match(/rate=(\\d+)/i);
+      const sampleRate = rateMatch ? Number(rateMatch[1]) : 24000;
+      const wav = new Uint8Array(44 + pcm.length);
+      const view = new DataView(wav.buffer);
+      const write = (offset: number, value: string) => { for (let i = 0; i < value.length; i += 1) wav[offset + i] = value.charCodeAt(i); };
+      write(0, "RIFF"); view.setUint32(4, 36 + pcm.length, true); write(8, "WAVE");
+      write(12, "fmt "); view.setUint32(16, 16, true); view.setUint16(20, 1, true);
+      view.setUint16(22, 1, true); view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * 2, true); view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true); write(36, "data"); view.setUint32(40, pcm.length, true);
+      wav.set(pcm, 44);
+      let binary = "";
+      const chunkSize = 0x8000;
+      for (let i = 0; i < wav.length; i += chunkSize) binary += String.fromCharCode(...wav.subarray(i, Math.min(i + chunkSize, wav.length)));
+      return reply({ audioBase64: btoa(binary), mimeType: "audio/wav", voice, language, mode: "gemini-cloud-tts" });
+    }
+
     if (route === "/api/search") {
       // Gemini 3.x Google Search grounding is unavailable on the free API tier.
       // Do not make a paid search request or pretend live results were retrieved.
