@@ -64,7 +64,7 @@ test('the cloud voice endpoint validates input and returns playable WAV audio', 
   assert.ok(edge.includes('route === "/api/check-password"'));
   assert.ok(edge.includes('api.pwnedpasswords.com/range/'));
   assert.ok(edge.includes('route === "/api/generate-image"'));
-  assert.ok(edge.includes('vexa-ai.pages.dev/image'));
+  assert.ok(edge.includes('https://aihorde.net/api'));\n  assert.ok(edge.includes('mode: "ai-horde-anonymous"'));
   assert.ok(platform.includes('const LIVE_WEB_SEARCH_ENABLED = true;'));
 });
 
@@ -127,7 +127,7 @@ test('creator voice stays singular and AI replies are clearly attributed', async
   assert.ok(!appSource.includes('possible effects we may not immediately see'));
   assert.ok(appSource.includes('I\'ve <em>been there too.</em>'));
   assert.ok(!appSource.includes('We\'ve all <em>been there.</em>'));
-  assert.ok(appSource.includes('free community image providers'));
+  assert.ok(appSource.includes('AI Horde\'s free volunteer network'));
   assert.ok(!appSource.includes('Image generation is currently unavailable in the free-only build'));
   assert.ok(appSource.includes("setSelectedVoice('Aoede')"));
   assert.ok(!appSource.includes('en_GB-jenny_dioco-medium'));
