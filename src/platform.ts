@@ -434,7 +434,7 @@ async function generateSupabaseImage(prompt: string, signal: AbortSignal, onProg
       if (!response.ok) {
         if (!result?.done && response.status >= 500 && consecutiveErrors < 5) {
           consecutiveErrors += 1;
-          onProgress?.('The volunteer queue is taking a moment to respond. Checking again…');
+          onProgress?.('Veida is taking a moment to respond. Checking again…');
           continue;
         }
         await cancel(jobId);
@@ -446,7 +446,7 @@ async function generateSupabaseImage(prompt: string, signal: AbortSignal, onProg
         throw new Error(result.error);
       }
       if (result?.done === true && typeof result?.image === 'string' && result.image.length > 1000) {
-        return { image: result.image, mimeType: result.mimeType || 'image/png', mode: result.mode || 'ai-horde-anonymous' };
+        return { image: result.image, mimeType: result.mimeType || 'image/png', mode: result.mode || 'veida-anonymous-free' };
       }
       const waiting = Number(result?.waiting || 0);
       const processing = Number(result?.processing || 0);
@@ -472,7 +472,7 @@ async function generateSupabaseImage(prompt: string, signal: AbortSignal, onProg
         await cancel(jobId);
         throw new Error('Veida’s free image service could not be reached. Please try again later.');
       }
-      onProgress?.('Reconnecting to the free volunteer queue…');
+      onProgress?.('Reconnecting to Veida’s free image service…');
     }
   }
   await cancel(jobId);
@@ -584,7 +584,7 @@ export const api = {
       try {
         return { data: await generateSupabaseImage(prompt, controller.signal, payload?.onProgress) };
       } catch (error: any) {
-        if (controller.signal.aborted) throw new Error('The free volunteer image queue took too long. Please try again later.');
+        if (controller.signal.aborted) throw new Error('Veida’s free image service took too long. Please try again later.');
         throw error;
       } finally {
         window.clearTimeout(timer);
