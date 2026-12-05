@@ -30,9 +30,10 @@ test('image-generation capability questions describe the free provider and its a
   assert.equal(matcher.test('Does this app generate images?'), true);
   assert.equal(matcher.test('Generate an image of a red rose'), false);
   assert.ok(app.includes('if (isImageGenerationCapabilityQuestion(text))'));
-  assert.ok(app.includes('Yes. The AI Creative Studio creates images through AI Horde\'s free volunteer network.'));
+  assert.ok(app.includes("Yes. The AI Creative Studio tries AI Horde's free volunteer network first."));
+  assert.ok(app.includes('it offers FreeWebImage as an external no-login fallback.'));
+  assert.ok(app.includes('Neither requires a payment card.'));
   assert.ok(!app.includes('Yes. I can create original images from your description and save successful creations to My Gallery.'));
-  assert.ok(app.includes('Image creation uses AI Horde\'s free volunteer workers.'));
 });
 
 test('photo MIME validation accepts only supported image formats', () => {
