@@ -2367,8 +2367,8 @@ function App() {
         </div>
         <iframe
           ref={favoriteMusicFrame}
-          title="Red’s two favourite background tracks"
-          src={'https://www.youtube-nocookie.com/embed/nxWqswMOoDE?playlist=nxWqswMOoDE%2C2L-8AEAJ1FY&loop=1&autoplay=1&mute=0&controls=1&playsinline=1&rel=0&enablejsapi=1&origin=' + encodeURIComponent(window.location.origin)}
+          title="Red’s Original Music playlist"
+          src={'https://www.youtube-nocookie.com/embed/videoseries?list=PLJjpSU2JUfak&autoplay=1&mute=0&controls=1&playsinline=1&rel=0&enablejsapi=1&origin=' + encodeURIComponent(window.location.origin)}
           allow="autoplay; encrypted-media; picture-in-picture; web-share"
           referrerPolicy="strict-origin-when-cross-origin"
           allowFullScreen
