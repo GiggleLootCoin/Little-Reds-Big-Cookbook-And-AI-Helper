@@ -13,6 +13,7 @@
     {
       "src": "./images/cookbook-cover-original.png",
       "type": "image/png",
+      "sizes": "1024x1024",
       "purpose": "any"
     }
   ]
