@@ -1,5 +1,5 @@
 name: Build and validate cookbook
-# One-time live smoke checks cover keyless web search, the free daily quota, HIBP privacy, Vexa image generation, voice and guest AI; run on [live-smoke] commits or manual dispatch.
+# One-time live smoke checks cover keyless web search, the free daily quota, HIBP privacy, AI Horde anonymous image generation, voice and guest AI; run on [live-smoke] commits or manual dispatch.
 # Run static validation on every push; live provider checks are manual to protect free quotas.
 on:
   push:
@@ -201,7 +201,7 @@ jobs:
               route: '/api/generate-image',
               payload: { prompt: 'A single red apple on a plain cream plate, realistic studio food photograph' }
             }),
-            signal: AbortSignal.timeout(120000)
+            signal: AbortSignal.timeout(145000)
           });
           const data = await response.json().catch(() => ({}));
           if (!response.ok || typeof data.image !== 'string' || data.image.length < 1000 || !String(data.mimeType || '').startsWith('image/')) {
