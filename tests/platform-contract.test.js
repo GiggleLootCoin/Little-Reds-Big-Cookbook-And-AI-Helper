@@ -241,11 +241,16 @@ test('all promised cookbook areas are reachable and have real content behind the
     assert.ok(app.includes("['" + id + "', '" + label + "']"), 'Missing navigation item: ' + label);
     if (id !== 'assistant') assert.ok(app.includes("page === '" + id + "'"), 'Missing page: ' + label);
   }
-  const comedy = app.split('const kitchenLaughs = {')[1]?.split('\n};')[0] || '';
-  assert.ok(comedy.includes('jokes: [') && (comedy.match(/title:/g) || []).length >= 20);
-  assert.ok(comedy.includes('roasts: ['));
-  assert.ok(comedy.includes('sketches: ['));
-  assert.ok(comedy.includes('monologues: ['));
+  const comedy = app.split('const kitchenLaughs = ')[1]?.split('\n};')[0] || '';
+  assert.ok(comedy.includes('"jokes"') && (comedy.match(/"title"/g) || []).length >= 40);
+  assert.ok(comedy.includes('"roasts"'));
+  assert.ok(comedy.includes('"sketches"'));
+  assert.ok(comedy.includes('"monologues"'));
+  assert.ok(comedy.includes('"truths"'));
+  assert.ok(comedy.includes('THE RECIPE THAT NEEDED A HOLIDAY'));
+  assert.ok(comedy.includes('THE POTATO: AN UNSUNG HERO WITH EXCELLENT RANGE'));
+  assert.ok(app.includes('If laughter is thy best medicine, let this kitchen serve you some serious laughs.'));
+  assert.ok(app.includes('A joke to warm you up, followed by a useful kitchen fact.'));
   assert.ok(app.includes("id: 'grow-more'"));
   assert.ok(app.includes("id: 'ingredient-encyclopedia'"));
   assert.ok(app.includes("id: 'seasonal-kitchen'"));
