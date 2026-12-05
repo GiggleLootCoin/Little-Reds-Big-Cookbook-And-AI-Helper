@@ -138,3 +138,35 @@ test('personal recipes never borrow an unrelated stock dish photograph', () => {
   assert.ok(app.includes('className="book-recipe-no-image"'));
   assert.ok(app.includes("item.image.includes('recipe-roasted-vegetables.jpg')"));
 });
+
+
+test('every printed cookbook contents entry is a direct, working in-page link', () => {
+  const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  assert.match(app, /href=\{'#book-recipe-' \+ recipe\.id\}/);
+  assert.match(app, /id=\{'book-recipe-' \+ recipe\.id\}/);
+  assert.match(app, /href=\{'#book-section-' \+ section\.id\}/);
+  assert.match(app, /id=\{'book-section-' \+ section\.id\}/);
+  assert.match(app, /href="#book-health-section"/);
+  assert.match(app, /id="book-health-section"/);
+  assert.match(app, /className="book-section-tabs no-print"/);
+});
+
+test('main cookbook sections are exposed as accessible touch-friendly tabs', () => {
+  const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  assert.match(app, /role="tablist" aria-label="Main cookbook sections"/);
+  assert.match(app, /role="tab"/);
+  assert.match(app, /aria-selected=\{page === n\[0\]\}/);
+});
+
+test('cookbook copy contains no alcohol or alcoholic ingredient references', () => {
+  const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  assert.doesNotMatch(app, /\b(alcohol|wine|beer|vodka|rum|whisky|whiskey|cocktail|champagne|prosecco|marsala|cider|brandy|liqueur)\b/i);
+});
+
+test('Red’s signature wording is present in the welcome letter', () => {
+  const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  assert.ok(app.includes('An attitude of gratitude will get you to a higher latitude'));
+  assert.ok(app.includes('too much cream on my tacos'));
+  assert.ok(app.includes('Stay too blessed to be stressed'));
+  assert.ok(app.includes('keep on smiling'));
+});
