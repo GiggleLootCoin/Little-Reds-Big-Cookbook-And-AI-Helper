@@ -133,7 +133,7 @@ test('creator voice stays singular and AI replies are clearly attributed', async
   assert.ok(!appSource.includes('possible effects we may not immediately see'));
   assert.ok(appSource.includes('I\'ve <em>been there too.</em>'));
   assert.ok(!appSource.includes('We\'ve all <em>been there.</em>'));
-  assert.ok(appSource.includes('Veida’s free anonymous image service'));
+  assert.ok(appSource.includes('Vexa’s free no-key image service'));
   assert.ok(!appSource.includes('Image generation is currently unavailable in the free-only build'));
   assert.ok(appSource.includes("setSelectedVoice('Aoede')"));
   assert.ok(!appSource.includes('en_GB-jenny_dioco-medium'));
