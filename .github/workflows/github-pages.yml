@@ -7,7 +7,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: cookbook-pages-publish
+  group: cookbook-pages-publish-v2
   cancel-in-progress: true
 jobs:
   build:
