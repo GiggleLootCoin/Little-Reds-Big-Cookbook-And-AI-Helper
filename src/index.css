@@ -2684,11 +2684,11 @@ header .brand-mark img{display:block;width:100%;height:100%;object-fit:cover;bor
 
 
 /* Floating favourite video: touch drag plus explicit width and height controls for Android. */
-.red-favourite-music{position:fixed;z-index:89;top:12px;right:12px;left:auto;bottom:auto;display:flex;flex-direction:column;box-sizing:border-box;width:150px;max-width:calc(100vw - 16px);min-width:118px;min-height:90px;max-height:75vh;padding:7px;border:1px solid #92505a;border-radius:12px;background:linear-gradient(145deg,#211317,#101114);box-shadow:0 12px 34px #000b;color:#fff2e9;overflow:hidden;touch-action:pan-y}
+.red-favourite-music{position:fixed;z-index:89;top:12px;right:12px;left:auto;bottom:auto;display:flex;flex-direction:column;box-sizing:border-box;width:232px;max-width:calc(100vw - 16px);min-width:216px;min-height:250px;max-height:80vh;padding:7px;border:1px solid #92505a;border-radius:12px;background:linear-gradient(145deg,#211317,#101114);box-shadow:0 12px 34px #000b;color:#fff2e9;overflow:hidden;touch-action:pan-y}
 .red-favourite-music.is-open{display:flex}
 .red-favourite-music.is-minimized{display:none}
-.red-favourite-music.size-tiny{width:124px}
-.red-favourite-music.size-small{width:190px}
+.red-favourite-music.size-tiny{width:216px}
+.red-favourite-music.size-small{width:260px}
 .red-favourite-music.size-large{width:min(340px,calc(100vw - 16px))}
 .red-favourite-music-heading{display:flex;flex:0 0 auto;align-items:center;justify-content:space-between;gap:5px;margin-bottom:5px;cursor:grab;touch-action:none;user-select:none}
 .red-favourite-music-heading:active{cursor:grabbing}
@@ -2697,7 +2697,7 @@ header .brand-mark img{display:block;width:100%;height:100%;object-fit:cover;bor
 .red-favourite-music-heading small{color:#cdbab5;font-size:7px;line-height:1.2}
 .red-favourite-music-actions{display:flex;gap:3px;flex:none}
 .red-favourite-music-actions button{min-width:20px;height:22px;padding:0 4px;border:1px solid #654047;border-radius:6px;background:#201619;color:#ffe2d8;font-size:8px;font-weight:900;touch-action:manipulation}
-.red-favourite-music iframe{display:block;flex:1 1 auto;width:100%;height:calc(100% - 42px);min-height:38px;aspect-ratio:auto;border:0;border-radius:6px;background:#050607}
+ .red-favourite-music iframe{display:block;flex:1 1 auto;width:100%;height:200px;min-height:200px;aspect-ratio:auto;border:0;border-radius:6px;background:#050607}
 .red-favourite-music-note{display:block;flex:0 0 auto;margin:4px 1px 0;color:#cdbab5;font-size:7px;line-height:1.2}
 .red-favourite-music-toggle{position:fixed;z-index:89;top:12px;right:12px;left:auto;bottom:auto;min-height:32px;padding:0 11px;border:1px solid #a94b5b;border-radius:999px;background:linear-gradient(120deg,#e65043,#872538);color:#fff;font-size:8px;font-weight:900;letter-spacing:.05em;box-shadow:0 8px 26px #0009}
 @media(max-width:520px){.red-favourite-music{top:8px;right:8px;left:auto;bottom:auto}.red-favourite-music-toggle{top:8px;right:8px;left:auto;bottom:auto}.red-favourite-music.size-large{width:calc(100vw - 16px)}}
