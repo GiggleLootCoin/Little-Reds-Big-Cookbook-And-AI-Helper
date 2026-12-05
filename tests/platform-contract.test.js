@@ -73,7 +73,7 @@ test('project documentation accurately describes free live search and image gene
 
 test('companion explains live research honestly and uses the free Gemini search model', () => {
   assert.ok(platform.includes('LIVE WEB RESEARCH STATUS'));
-  assert.ok(platform.includes('Live web search is available through Gemini 2.5 Flash with Google Search grounding'));
+  assert.ok(platform.includes('Live web search uses Gemini 2.5 Flash with Google Search grounding and a shared cap of 50 searches per day'));
   assert.ok(platform.includes('function askSupabaseSearch'));
 });
 
@@ -93,7 +93,7 @@ test('assistant shows a clear, friendly message when a request cannot connect', 
 test('web-search capability questions are answered directly without searching generic terms', () => {
   assert.ok(platform.includes('function isWebSearchCapabilityQuestion'));
   assert.ok(platform.includes("mode: 'web-search-capability'"));
-  assert.ok(platform.includes('Yes. I can search the live web using Gemini 2.5 Flash with Google Search grounding'));
+  assert.ok(platform.includes('Yes. I can search the live web using Gemini 2.5 Flash with Google Search grounding, with a shared 50-search daily cap'));
   assert.ok(platform.includes('if (isWebSearchCapabilityQuestion(latest)) return false'));
   assert.ok(platform.includes('function getLiveSearchQuery'));
   assert.ok(platform.includes('const query = getLiveSearchQuery(latestUserMessage)'));
