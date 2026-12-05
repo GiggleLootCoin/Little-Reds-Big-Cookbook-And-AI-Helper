@@ -302,7 +302,8 @@ test('Gemini gateway preserves the cookbook system prompt and reports keyless se
   assert.ok(edge.includes('const systemMessage = incomingMessages.find'));
   assert.ok(edge.includes('cleanText(systemMessage?.content, 12000)'));
   assert.ok(!edge.includes('google_search'));
-  assert.ok(edge.includes('liveSearchAvailable: true'));\n  assert.ok(edge.includes('searchProvider: "DuckDuckGo/Wiby/Search My Site"'));
+  assert.ok(edge.includes('liveSearchAvailable: true'));
+  assert.ok(edge.includes('searchProvider: "DuckDuckGo/Wiby/Search My Site"'));
 });
 
 test('AI providers are tried sequentially and Gemini quota errors trigger a cooldown', () => {
