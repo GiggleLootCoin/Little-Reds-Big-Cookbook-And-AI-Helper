@@ -2741,7 +2741,7 @@ header.cookbook-cover-header{
 }
 .cookbook-cover-masthead{
   position:relative;isolation:isolate;display:grid;place-items:center;
-  width:100%;height:clamp(132px,18vw,205px);overflow:hidden;
+  width:100%;height:clamp(220px,30vw,360px);overflow:hidden;
   background-color:#17131a;background-position:center 42%;background-size:cover;
   border-bottom:1px solid rgba(230,190,147,.25);
 }
@@ -2791,7 +2791,7 @@ header.cookbook-cover-header{
 .cookbook-header-controls .install-app-button{min-height:38px;padding:10px 13px;font-size:9px}
 @media(max-width:760px){
   header.cookbook-cover-header{position:relative!important}
-  .cookbook-cover-masthead{height:clamp(122px,34vw,168px)}
+  .cookbook-cover-masthead{height:clamp(210px,62vw,280px)}
   .cookbook-header-controls{display:flex;flex-direction:column;align-items:stretch;gap:7px;padding:8px 9px 10px}
   .cookbook-header-controls nav{order:1;width:100%;justify-content:flex-start;padding:0 1px 3px}
   .cookbook-header-controls nav button{min-height:39px;padding:8px 11px;font-size:8px}
