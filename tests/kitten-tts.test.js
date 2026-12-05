@@ -55,7 +55,7 @@ test('the cloud voice endpoint validates input and returns playable WAV audio', 
 test('the favourite music player starts on open and supports touch movement, resizing and saved layout', async () => {
   const appSource = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const cssSource = await readFile(new URL('../src/index.css', import.meta.url), 'utf8');
-  assert.ok(appSource.includes('PLJjpSU2JUfak'));
+  assert.ok(appSource.includes('PLcbzv8SnAXwg'));
   assert.ok(appSource.includes('autoplay=1&mute=0&controls=1'));
   assert.ok(appSource.includes('enablejsapi=1'));
   assert.ok(appSource.includes('favoriteMusicFrame'));
