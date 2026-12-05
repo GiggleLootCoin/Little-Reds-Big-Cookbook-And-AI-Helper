@@ -34,6 +34,7 @@ const photoIds = [
 // Exact recipe-to-photograph matches from Wikimedia Commons.
 // The build downloads each image and its licence metadata together.
 const curatedFoodPhotos = [
+  { recipe: 'Indian Vegetable Biryani', file: 'recipe-vegetable-biryani.jpg', title: 'Vegetable Biryani.JPG' },
   { recipe: 'French Crêpes', file: 'sweet-crepes.jpg', title: 'Crêpe, French dessert.jpg' },
   { recipe: 'Turkish-Style Baklava', file: 'sweet-baklava.jpg', title: 'Baklava 1.jpg' },
   { recipe: 'Sicilian Cannoli', file: 'sweet-cannoli.jpg', title: 'Cannoli siciliani.jpg' },
@@ -221,6 +222,7 @@ async function downloadCuratedFoodPhotos() {
     '<p>Recipe photographs are sourced from Wikimedia Commons. Each image remains under its original licence; use the source and licence links below for the full terms.</p>' +
     '<ol>' + rows + '</ol>' +
     '<h2>Homepage slideshow photographs</h2><ul>' +
+    '<li>Indian Vegetable Biryani: Miansari66 — <a href="https://commons.wikimedia.org/wiki/File:Vegetable_Biryani.JPG" rel="noreferrer">Wikimedia Commons · CC0</a></li>' +
     '<li>Lasagne: Elena Leya — <a href="https://unsplash.com/photos/a-piece-of-lasagna-on-a-white-plate-MZLVQdTCUgQ" rel="noreferrer">Unsplash</a></li>' +
     '<li>Prawn pasta: Eduardo Gonzalez — <a href="https://unsplash.com/photos/a-bowl-of-pasta-with-shrimp-and-tomato-sauce-rqnK9xwDg5c" rel="noreferrer">Unsplash</a></li>' +
     '<li>Roasted chicken: Amanda Lim — <a href="https://unsplash.com/photos/roasted-chicken-on-black-metal-grill-e_A-SFvqV08" rel="noreferrer">Unsplash</a></li>' +
