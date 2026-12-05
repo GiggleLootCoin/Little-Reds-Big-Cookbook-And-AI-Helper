@@ -1,17 +1,53 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { supabase } from './supabase';
 
 type Props = { user: any; onContinue: () => void };
+const AVATAR_BUCKET = 'cookbook-avatars';
+const USERNAME_RULE = /^[A-Za-z0-9_]{3,20}$/;
 
 export default function AuthScreen({ user, onContinue }: Props) {
   const [mode, setMode] = useState<'signin'|'signup'>('signin');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [newPassword, setNewPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [displayName, setDisplayName] = useState('');
+  const [username, setUsername] = useState('');
+  const [avatarUrl, setAvatarUrl] = useState('');
+  const [avatarPreview, setAvatarPreview] = useState('');
+  const [selectedAvatar, setSelectedAvatar] = useState<File | null>(null);
+  const [avatarRemoved, setAvatarRemoved] = useState(false);
+  const [profileLoading, setProfileLoading] = useState(false);
+  const [profileBusy, setProfileBusy] = useState(false);
+  const [forgotMode, setForgotMode] = useState(false);
+  const [recoveryMode, setRecoveryMode] = useState(() => new URLSearchParams(window.location.hash.replace(/^#/, '')).get('type') === 'recovery');
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    if (!user?.id) return;
+    let active = true;
+    setProfileLoading(true);
+    setEmail(user.email || '');
+    setDisplayName(String(user.user_metadata?.display_name || user.user_metadata?.full_name || user.user_metadata?.name || ''));
+    setUsername(String(user.user_metadata?.username || ''));
+    setAvatarUrl(String(user.user_metadata?.avatar_url || ''));
+    supabase.from('profiles').select('username, avatar_url').eq('id', user.id).maybeSingle()
+      .then(({ data, error: loadError }) => {
+        if (!active) return;
+        if (loadError) {
+          setError('I could not load your member profile. Please try again.');
+          return;
+        }
+        if (data) {
+          setUsername(data.username || '');
+          setAvatarUrl(data.avatar_url || '');
+        }
+      })
+      .finally(() => { if (active) setProfileLoading(false); });
+    return () => { active = false; };
+  }, [user?.id]);
 
   async function checkPasswordAgainstBreaches(value: string) {
     const digest = await crypto.subtle.digest('SHA-1', new TextEncoder().encode(value));
@@ -32,16 +68,20 @@ export default function AuthScreen({ user, onContinue }: Props) {
     setBusy(true); setMessage(''); setError('');
     try {
       if (mode === 'signup') {
+        if (!USERNAME_RULE.test(username.trim())) throw new Error('Choose a username of 3–20 characters using letters, numbers or underscores.');
         if (password.length < 12) throw new Error('Please use a password with at least 12 characters.');
         await checkPasswordAgainstBreaches(password);
         const { data, error } = await supabase.auth.signUp({
           email: email.trim(),
           password,
-          options: { data: { display_name: displayName.trim() }, emailRedirectTo: 'https://gigglelootcoin.github.io/Little-Reds-Big-Cookbook-And-AI-Helper/' },
+          options: {
+            data: { display_name: displayName.trim(), username: username.trim() },
+            emailRedirectTo: 'https://gigglelootcoin.github.io/Little-Reds-Big-Cookbook-And-AI-Helper/',
+          },
         });
         if (error) throw error;
-        if (!data.session) setMessage('A warm welcome! I’m so glad you’re here. I created this cookbook myself, and I hope it makes cooking easier, more affordable and more enjoyable. Please check your inbox for the confirmation link, then return here to sign in.');
-        else setMessage('Your account is ready.');
+        if (!data.session) setMessage('Your account has been created. Check your inbox for the confirmation link, then return here and sign in. Your username will be ready in your member profile.');
+        else setMessage('Your account is ready. You can now finish setting up your profile.');
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
         if (error) throw error;
@@ -52,6 +92,96 @@ export default function AuthScreen({ user, onContinue }: Props) {
     } finally { setBusy(false); }
   }
 
+  async function saveProfile(event: React.FormEvent) {
+    event.preventDefault();
+    if (!user?.id) return;
+    const cleanUsername = username.trim();
+    if (!USERNAME_RULE.test(cleanUsername)) {
+      setError('Choose a username of 3–20 characters using letters, numbers or underscores.');
+      return;
+    }
+    if (selectedAvatar && !['image/jpeg', 'image/png', 'image/webp'].includes(selectedAvatar.type)) {
+      setError('Please choose a JPG, PNG or WebP picture.');
+      return;
+    }
+    if (selectedAvatar && selectedAvatar.size > 2 * 1024 * 1024) {
+      setError('That picture is larger than 2 MB. Choose a smaller image.');
+      return;
+    }
+
+    setProfileBusy(true); setError(''); setMessage('');
+    let uploadedPath = '';
+    try {
+      let nextAvatarUrl = avatarRemoved ? null : (avatarUrl || null);
+      if (selectedAvatar) {
+        const extension = selectedAvatar.type === 'image/png' ? 'png' : selectedAvatar.type === 'image/webp' ? 'webp' : 'jpg';
+        uploadedPath = `${user.id}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${extension}`;
+        const { error: uploadError } = await supabase.storage.from(AVATAR_BUCKET).upload(uploadedPath, selectedAvatar, {
+          contentType: selectedAvatar.type,
+          cacheControl: '3600',
+          upsert: false,
+        });
+        if (uploadError) throw uploadError;
+        nextAvatarUrl = supabase.storage.from(AVATAR_BUCKET).getPublicUrl(uploadedPath).data.publicUrl;
+      }
+
+      const { error: profileError } = await supabase.from('profiles').upsert({
+        id: user.id,
+        username: cleanUsername,
+        avatar_url: nextAvatarUrl,
+      }, { onConflict: 'id' });
+      if (profileError) throw profileError;
+
+      const { error: metadataError } = await supabase.auth.updateUser({
+        data: { username: cleanUsername, display_name: displayName.trim(), avatar_url: nextAvatarUrl },
+      });
+      if (metadataError) throw metadataError;
+
+      if ((avatarRemoved || selectedAvatar) && avatarUrl) {
+        const marker = `/object/public/${AVATAR_BUCKET}/`;
+        const oldPath = avatarUrl.includes(marker) ? decodeURIComponent(avatarUrl.split(marker)[1].split('?')[0]) : '';
+        if (oldPath) await supabase.storage.from(AVATAR_BUCKET).remove([oldPath]);
+      }
+      setAvatarUrl(nextAvatarUrl || '');
+      setAvatarPreview('');
+      setSelectedAvatar(null);
+      setAvatarRemoved(false);
+      setMessage('Your profile has been saved.');
+    } catch (e: any) {
+      if (uploadedPath) await supabase.storage.from(AVATAR_BUCKET).remove([uploadedPath]);
+      if (e?.code === '23505') setError('That username is already taken. Try another one.');
+      else setError(e?.message || 'Your profile could not be saved. Please try again.');
+    } finally { setProfileBusy(false); }
+  }
+
+  async function sendPasswordReset(event: React.FormEvent) {
+    event.preventDefault();
+    setBusy(true); setError(''); setMessage('');
+    try {
+      const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+        redirectTo: 'https://gigglelootcoin.github.io/Little-Reds-Big-Cookbook-And-AI-Helper/',
+      });
+      if (error) throw error;
+      setMessage('Password reset instructions have been sent if that email belongs to an account. Check your inbox.');
+    } catch (e: any) { setError(e?.message || 'The reset email could not be sent. Please try again.'); }
+    finally { setBusy(false); }
+  }
+
+  async function updatePassword(event: React.FormEvent) {
+    event.preventDefault();
+    if (newPassword.length < 12) { setError('Please use a password with at least 12 characters.'); return; }
+    setBusy(true); setError(''); setMessage('');
+    try {
+      const { error } = await supabase.auth.updateUser({ password: newPassword });
+      if (error) throw error;
+      setNewPassword('');
+      setRecoveryMode(false);
+      window.history.replaceState({}, document.title, window.location.pathname);
+      setMessage('Your password has been changed. You are signed in.');
+    } catch (e: any) { setError(e?.message || 'Your password could not be changed. Please try again.'); }
+    finally { setBusy(false); }
+  }
+
   async function signOut() {
     setBusy(true); setError(''); setMessage('');
     const { error } = await supabase.auth.signOut();
@@ -59,43 +189,96 @@ export default function AuthScreen({ user, onContinue }: Props) {
     setBusy(false);
   }
 
+  function chooseAvatar(file?: File) {
+    setError(''); setMessage('');
+    if (!file) return;
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+      setError('Please choose a JPG, PNG or WebP picture.');
+      return;
+    }
+    if (file.size > 2 * 1024 * 1024) {
+      setError('That picture is larger than 2 MB. Choose a smaller image.');
+      return;
+    }
+    setSelectedAvatar(file);
+    setAvatarRemoved(false);
+    const reader = new FileReader();
+    reader.onload = () => setAvatarPreview(String(reader.result || ''));
+    reader.readAsDataURL(file);
+  }
+
+  const visibleAvatar = avatarPreview || (avatarRemoved ? '' : avatarUrl);
+
   return <main style={{minHeight:'100vh',padding:'28px 18px',boxSizing:'border-box',display:'grid',placeItems:'center',background:'radial-gradient(ellipse at 20% 10%,#301219,#08090b 65%)',color:'#f7eee9',fontFamily:'system-ui,sans-serif'}}>
-    <section style={{width:'min(100%,440px)',boxSizing:'border-box',padding:26,border:'1px solid #63303b',borderTop:'4px solid #d64b55',borderRadius:18,background:'#151114',boxShadow:'0 22px 70px #0009'}}>
+    <section style={{width:'min(100%,480px)',boxSizing:'border-box',padding:26,border:'1px solid #63303b',borderTop:'4px solid #d64b55',borderRadius:18,background:'#151114',boxShadow:'0 22px 70px #0009'}}>
       <p style={{fontSize:11,letterSpacing:3,color:'#f18a91',fontWeight:800}}>LITTLE RED’S BIG COOKBOOK</p>
       <h1 style={{fontFamily:'Georgia,serif',fontWeight:400,fontSize:34,lineHeight:1.08,margin:'10px 0'}}>Your kitchen.<br/><em>Your account.</em></h1>
-      {user ? <>
-        <p style={{color:'#c9b9b6',lineHeight:1.6}}>You’re signed in as <b style={{color:'#fff',overflowWrap:'anywhere'}}>{user.email}</b>.</p>
+      {recoveryMode ? <>
+        <p style={copy}>Choose a new password for your cookbook account.</p>
+        <form onSubmit={updatePassword} style={formStyle}>
+          <label style={fieldLabel}>New password<input type="password" value={newPassword} onChange={e=>setNewPassword(e.target.value)} minLength={12} autoComplete="new-password" required style={field}/></label>
+          <button type="submit" disabled={busy} style={primary}>{busy?'PLEASE WAIT…':'SAVE NEW PASSWORD'}</button>
+        </form>
+      </> : user ? <>
+        <p style={copy}>Manage your member details. Your email stays private; your username and profile picture are yours to change.</p>
+        {profileLoading ? <p style={copy}>Loading your profile…</p> : <form onSubmit={saveProfile} style={formStyle}>
+          <div style={{display:'grid',justifyItems:'center',gap:10,margin:'4px 0 12px'}}>
+            {visibleAvatar ? <img src={visibleAvatar} alt="Your profile" style={{width:112,height:112,borderRadius:'50%',objectFit:'cover',border:'3px solid #b94b5a',background:'#09090c'}}/> : <div aria-label="No profile picture selected" style={{width:112,height:112,borderRadius:'50%',display:'grid',placeItems:'center',border:'2px dashed #85505a',background:'#09090c',color:'#f18a91',fontSize:42}}>＋</div>}
+            <label style={uploadLabel}>CHOOSE PROFILE PICTURE<input type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>chooseAvatar(e.target.files?.[0])} style={{display:'none'}}/></label>
+            {(avatarUrl || selectedAvatar) && <button type="button" onClick={()=>{setSelectedAvatar(null);setAvatarPreview('');setAvatarRemoved(true);}} style={textButton}>REMOVE PICTURE</button>}
+            <small style={{color:'#a99598'}}>JPG, PNG or WebP · up to 2 MB</small>
+          </div>
+          <label style={fieldLabel}>Display name<input value={displayName} onChange={e=>setDisplayName(e.target.value)} maxLength={50} autoComplete="name" style={field}/></label>
+          <label style={fieldLabel}>Username<input value={username} onChange={e=>setUsername(e.target.value)} minLength={3} maxLength={20} pattern="[A-Za-z0-9_]{3,20}" autoCapitalize="none" autoCorrect="off" required style={field}/><small style={{color:'#a99598',fontWeight:400}}>3–20 letters, numbers or underscores. Each username is unique.</small></label>
+          <label style={fieldLabel}>Email address<input value={user.email || ''} readOnly style={{...field,opacity:.7}}/></label>
+          <button type="submit" disabled={profileBusy} style={{...primary,opacity:profileBusy?.65:1}}>{profileBusy?'SAVING…':'SAVE MY PROFILE'}</button>
+        </form>}
         <button type="button" onClick={onContinue} style={primary}>CONTINUE TO THE COOKBOOK</button>
         <button type="button" disabled={busy} onClick={signOut} style={secondary}>{busy?'PLEASE WAIT…':'SIGN OUT'}</button>
+      </> : forgotMode ? <>
+        <p style={copy}>Enter the email address for your account and we’ll send a password reset link.</p>
+        <form onSubmit={sendPasswordReset} style={formStyle}>
+          <label style={fieldLabel}>Email address<input type="email" value={email} onChange={e=>setEmail(e.target.value)} autoComplete="email" required style={field}/></label>
+          <button type="submit" disabled={busy} style={primary}>{busy?'SENDING…':'SEND RESET LINK'}</button>
+        </form>
+        <button type="button" onClick={()=>{setForgotMode(false);setError('');setMessage('');}} style={secondary}>BACK TO SIGN IN</button>
       </> : <>
-        <p style={{color:'#c9b9b6',lineHeight:1.6}}>Signing in is optional. The cookbook, Red’s AI Helper, hands-free voice and device-local recipe saves are available to guests without an account. Create an account only if you want to sign in; your locally saved items stay on this device.</p>
+        <p style={copy}>Signing in is optional. Everyone can browse the cookbook and use the guest features. A member account gives you a personal profile with a changeable username and picture.</p>
         <div style={{display:'flex',gap:8,margin:'18px 0'}}>
           <button type="button" onClick={()=>{setMode('signin');setError('');setMessage('');}} style={mode==='signin'?tabOn:tabOff}>SIGN IN</button>
           <button type="button" onClick={()=>{setMode('signup');setError('');setMessage('');}} style={mode==='signup'?tabOn:tabOff}>CREATE ACCOUNT</button>
         </div>
-        <form onSubmit={submit} style={{display:'grid',gap:12}}>
-          {mode==='signup' && <label style={fieldLabel}>Name<input value={displayName} onChange={e=>setDisplayName(e.target.value)} autoComplete="name" required style={field}/></label>}
+        <form onSubmit={submit} style={formStyle}>
+          {mode==='signup' && <>
+            <label style={fieldLabel}>Display name<input value={displayName} onChange={e=>setDisplayName(e.target.value)} autoComplete="name" maxLength={50} required style={field}/></label>
+            <label style={fieldLabel}>Choose a username<input value={username} onChange={e=>setUsername(e.target.value)} minLength={3} maxLength={20} pattern="[A-Za-z0-9_]{3,20}" autoCapitalize="none" autoCorrect="off" required style={field}/><small style={{color:'#a99598',fontWeight:400}}>3–20 letters, numbers or underscores.</small></label>
+          </>}
           <label style={fieldLabel}>Email address<input type="email" value={email} onChange={e=>setEmail(e.target.value)} autoComplete="email" required style={field}/></label>
           <label style={fieldLabel}>Password
             <span style={{position:'relative',display:'block'}}>
               <input type={showPassword?'text':'password'} value={password} onChange={e=>setPassword(e.target.value)} autoComplete={mode==='signup'?'new-password':'current-password'} minLength={mode === 'signup' ? 12 : undefined} required style={{...field,paddingRight:54}}/>
-              <button type="button" onClick={()=>setShowPassword(v=>!v)} aria-label={showPassword?'Hide password':'Show password'} aria-pressed={showPassword} style={{position:'absolute',right:6,top:'50%',transform:'translateY(-50%)',border:0,background:'transparent',color:'#f18a91',padding:9,cursor:'pointer',fontSize:18,lineHeight:1}}>{showPassword?'◉':'◉'}</button>
+              <button type="button" onClick={()=>setShowPassword(v=>!v)} aria-label={showPassword?'Hide password':'Show password'} aria-pressed={showPassword} style={{position:'absolute',right:6,top:'50%',transform:'translateY(-50%)',border:0,background:'transparent',color:'#f18a91',padding:9,cursor:'pointer',fontSize:18,lineHeight:1}}>◉</button>
             </span>
           </label>
-          <button type="submit" disabled={busy} style={{...primary,opacity:busy ? 0.65 : 1}}>{busy?'PLEASE WAIT…':mode==='signup'?'CREATE MY ACCOUNT':'SIGN IN SECURELY'}</button>
+          <button type="submit" disabled={busy} style={{...primary,opacity:busy?0.65:1}}>{busy?'PLEASE WAIT…':mode==='signup'?'CREATE MY ACCOUNT':'SIGN IN SECURELY'}</button>
         </form>
+        {mode==='signin' && <button type="button" onClick={()=>{setForgotMode(true);setError('');setMessage('');}} style={textButton}>FORGOT YOUR PASSWORD?</button>}
       </>}
       {message && <p role="status" style={{color:'#a8e2b5',lineHeight:1.5}}>{message}</p>}
-      {error && <p role="alert" style={{color:'#ff9da5',lineHeight:1.5}}>{error}</p>}
+      {error && <p role="alert" style={{color:'#ff9da5',lineHeight:1.5,overflowWrap:'anywhere'}}>{error}</p>}
       <button type="button" onClick={onContinue} style={{...secondary,marginTop:12}}>BACK TO PUBLIC COOKBOOK</button>
-      <p style={{fontSize:11,color:'#96878a',lineHeight:1.5,marginTop:18}}>For new accounts, a partial password hash is checked against a public breach list. Your password itself is not sent to that breach-check service or displayed in your cookbook profile.</p>
+      {!user && !recoveryMode && !forgotMode && <p style={{fontSize:11,color:'#96878a',lineHeight:1.5,marginTop:18}}>New account passwords are checked against a public breach list using a partial hash. Your password itself is not sent to that service.</p>}
     </section>
   </main>;
 }
 
-const primary: React.CSSProperties = {width:'100%',padding:'13px 16px',border:0,borderRadius:9,background:'linear-gradient(110deg,#9f263c,#e0525b)',color:'#fff',fontWeight:800,letterSpacing:1,cursor:'pointer'};
-const secondary: React.CSSProperties = {width:'100%',padding:'12px 16px',border:'1px solid #69404a',borderRadius:9,background:'transparent',color:'#f4e8e6',fontWeight:700,cursor:'pointer'};
+const copy: React.CSSProperties = {color:'#c9b9b6',lineHeight:1.6};
+const formStyle: React.CSSProperties = {display:'grid',gap:12,margin:'16px 0'};
+const primary: React.CSSProperties = {width:'100%',padding:'13px 16px',border:0,borderRadius:9,background:'linear-gradient(110deg,#9f263c,#e0525b)',color:'#fff',fontWeight:800,letterSpacing:1,cursor:'pointer',marginTop:8};
+const secondary: React.CSSProperties = {width:'100%',padding:'12px 16px',border:'1px solid #69404a',borderRadius:9,background:'transparent',color:'#f4e8e6',fontWeight:700,cursor:'pointer',marginTop:9};
 const tabOn: React.CSSProperties = {flex:1,padding:11,border:'1px solid #c84c5b',borderRadius:8,background:'#55202b',color:'#fff',fontWeight:800};
 const tabOff: React.CSSProperties = {flex:1,padding:11,border:'1px solid #49323a',borderRadius:8,background:'transparent',color:'#c9b9b6',fontWeight:700};
 const fieldLabel: React.CSSProperties = {display:'grid',gap:6,fontSize:13,fontWeight:700,color:'#e9d9d8'};
 const field: React.CSSProperties = {width:'100%',boxSizing:'border-box',padding:13,border:'1px solid #60404a',borderRadius:8,background:'#09090c',color:'#fff',font:'inherit'};
+const uploadLabel: React.CSSProperties = {display:'inline-flex',alignItems:'center',justifyContent:'center',padding:'11px 16px',border:'1px solid #a74a59',borderRadius:8,color:'#ffdfe1',fontSize:11,fontWeight:800,letterSpacing:.6,cursor:'pointer'};
+const textButton: React.CSSProperties = {border:0,background:'transparent',color:'#f18a91',fontSize:11,fontWeight:800,letterSpacing:.5,padding:9,cursor:'pointer'};
