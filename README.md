@@ -20,6 +20,7 @@ A phone-first, installable cookbook and general-purpose AI helper. The cookbook 
 - Photo analysis from a camera/gallery image selected by the visitor. The selected image is resized before it is sent for analysis; the camera is not continuously streamed to the AI.
 - AI image creation uses Vexa AI’s free no-key image endpoint. It requires no API key or payment for its anonymous allowance. The free tier is limited, outputs are 1K and watermarked, and a shared daily IP allowance applies. If that allowance is used, visitors can open Vexa directly and use its free sign-in option.
 - Local favourites, personal recipes, chat history, saved memories and an image gallery, with separate controls for clearing these categories.
+- Optional member accounts with a unique editable username, editable display name, private profile picture upload, sign-in, sign-out and password reset. Member profiles are stored in Supabase with per-user row security; avatar files are held in a private bucket and delivered through short-lived signed image links.
 - Cloud neural voice playback powered by Gemini TTS. Voices are generated online and work across supported devices without downloading or storing voice packs.
 - Hands-free turn-taking with cloud-generated spoken replies where the browser supports speech recognition and the visitor grants microphone permission.
 - A page translation control powered by Google’s website translation service, plus spoken page reading through cloud neural TTS.
@@ -59,7 +60,7 @@ The AI request includes the selected conversation language. Cloud speech generat
 - Image creation sends the written prompt to Vexa AI's free no-key image service. It is rate-limited per IP and depends on upstream providers. No paid image service is configured.
 - Browser speech recognition depends on the Android/browser speech-recognition service and microphone permissions. Spoken replies are generated remotely and require an internet connection; no voice model is downloaded to the device.
 - Third-party providers process information sent to them under their own terms. Do not submit passwords, payment details, confidential material or private photographs.
-- Account registration and sign-in are handled by Supabase Auth. Local cookbook content does not automatically synchronise across devices.
+- Account registration, sign-in and password recovery are handled by Supabase Auth. Member usernames and private profile pictures are stored online and tied to each account. Favourites, personal recipes, ingredient preferences and other cookbook saves remain on the current device and do not automatically synchronise across devices yet.
 
 AI answers can be incomplete. Check ingredient labels for allergens and follow clear cooking, cooling and storage instructions. Live search can reach current web sources when the Google grounding provider is available; open cited pages to check their context. If a search fails or reaches its free limit, the assistant will say that current information could not be verified.
 
