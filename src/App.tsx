@@ -1575,6 +1575,7 @@ function App() {
     });
     return () => { alive = false; subscription.unsubscribe(); };
   }, []);
+  const [favoriteMusicOpen, setFavoriteMusicOpen] = useState(true);
   const [musicOpen, setMusicOpen] = useState(false);
   const [musicReady, setMusicReady] = useState(false);
   const [musicPlaylist, setMusicPlaylist] = useState('cooking');
@@ -2277,6 +2278,21 @@ function App() {
         <small role="status">{translationStatus}</small>
       </section>
       {installStatus && <div className="install-status" role="status"><span>{installStatus}</span><button type="button" onClick={() => setInstallStatus('')} aria-label="Dismiss install message">×</button></div>}
+      <section className={'red-favourite-music' + (favoriteMusicOpen ? ' is-open' : ' is-minimized')} aria-label="Red’s personal favourite background music">
+        <div className="red-favourite-music-heading">
+          <span><b>♥ RED’S PERSONAL FAVOURITE</b><small>My pick to have on in the background</small></span>
+          <button type="button" onClick={() => setFavoriteMusicOpen(false)} aria-label="Minimise Red’s favourite music player">MINIMISE −</button>
+        </div>
+        <iframe
+          title="Red’s personal favourite background music"
+          src="https://www.youtube-nocookie.com/embed/nxWqswMOoDE?autoplay=1&mute=1&controls=1&playsinline=1&rel=0"
+          allow="autoplay; encrypted-media; picture-in-picture; web-share"
+          referrerPolicy="strict-origin-when-cross-origin"
+          allowFullScreen
+        />
+        <small className="red-favourite-music-note">Starts automatically on mute. Use the YouTube controls to unmute, pause or resume whenever you like.</small>
+      </section>
+      {!favoriteMusicOpen && <button type="button" className="red-favourite-music-toggle" onClick={() => setFavoriteMusicOpen(true)}>♥ RED’S FAVOURITE MUSIC</button>}
       {musicReady && <div className={'global-music-player' + (musicOpen ? ' is-open' : ' is-minimized')} style={musicPosition ? { left: musicPosition.x, top: musicPosition.y, right: 'auto', bottom: 'auto' } : undefined} aria-label="Movable and resizable YouTube music player">
         <div className="global-music-heading" onPointerDown={e => { if ((e.target as HTMLElement).closest('button')) return; const rect = e.currentTarget.parentElement!.getBoundingClientRect(); musicDrag.current = { pointerId: e.pointerId, startX: e.clientX, startY: e.clientY, originX: rect.left, originY: rect.top }; e.currentTarget.setPointerCapture(e.pointerId); }} onPointerMove={e => { const drag = musicDrag.current; if (!drag || drag.pointerId !== e.pointerId) return; const x = Math.max(0, Math.min(window.innerWidth - 120, drag.originX + e.clientX - drag.startX)); const y = Math.max(0, Math.min(window.innerHeight - 90, drag.originY + e.clientY - drag.startY)); setMusicPosition({ x, y }); }} onPointerUp={e => { if (musicDrag.current?.pointerId === e.pointerId) musicDrag.current = null; }} onPointerCancel={() => { musicDrag.current = null; }}><span>⠿ &nbsp;♫ {activeMusicPlaylist.title} · DRAG TO MOVE</span><button type="button" onPointerDown={e => e.stopPropagation()} onClick={() => setMusicOpen(false)} aria-label="Minimise music player">MINIMISE −</button></div>
         <iframe title={activeMusicPlaylist.title + ' playlist'} src={'https://www.youtube-nocookie.com/embed/videoseries?list=' + activeMusicPlaylist.id} allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
@@ -2449,7 +2465,7 @@ function App() {
               <p>There's room here for healthier choices and weight-loss goals, too — approached with kindness, sensible information and no shame. Maybe you're learning to cook, feeding a family, cooking for one, stretching every penny, or simply trying to feel a bit better in yourself. Wherever you're starting from, I hope you find ideas that fit your real life, your tastes and your budget. You don't need a perfect kitchen or a perfect plan. You just need somewhere to begin.</p>
               <p>And because I am me, this couldn't be just recipes and sensible advice. There's music, because cooking with a favourite tune on can turn an ordinary evening into a tiny celebration. And don't worry — I'm not here to tell you what music to listen to, especially if it isn't mine! 😂 I'm simply inviting you to have a little look (or listen) around my own musical corner if you're curious.
 
-I've added a few of my main playlists so you can watch or simply listen to my released music, and there's a floating-window video player for your convenience, too. Nothing starts playing unless you press play — no surprise soundtrack suddenly bursting into your kitchen while you're trying to concentrate on the onions!
+I've added a few of my main playlists so you can watch or simply listen to my released music. And I've picked one personal favourite to welcome you in: it starts automatically in the background, muted at first, so you can unmute it, pause it or resume it whenever you fancy. The other playlists never start by themselves — you choose those.
 
 If you find a song you enjoy, I'd love it if you popped over to its video and left me a comment. Your feedback genuinely means a lot to me. I read and respond to every comment, so I hope I'll get to say hello to you in one of them soon.
 
@@ -2541,7 +2557,7 @@ And there's a whole Laughs section, because onions make people cry enough alread
             </div>
             <div className="creator-player">
               <div className="creator-player-heading"><span>✦</span><div><b>RED’S MUSIC, YOUR WAY</b><small>Choose a playlist, then choose what to hear.</small></div></div>
-              <p className="creator-player-description">Choose from love songs, laid-back sounds, instrumentals and beats, frequencies or Christmas music. Pick a playlist, browse the tracks, and press play whenever you feel like listening. You can keep the player open while you cook or explore the cookbook.</p>
+              <p className="creator-player-description">Red’s personal favourite starts automatically in the background when the cookbook opens (muted first, so you stay in control). The playlists below are different: choose one, browse its tracks and press play yourself whenever you fancy listening.</p>
               <div className="creator-playlist-choices">
                 <button type="button" className={musicPlaylist === 'love' ? 'is-selected' : ''} onClick={() => setMusicPlaylist('love')}>❤️ LOVE SONGS</button>
                 <button type="button" className={musicPlaylist === 'puff' ? 'is-selected' : ''} onClick={() => setMusicPlaylist('puff')}>🌬🔥 PUFF ON THIS!</button>
@@ -2552,7 +2568,7 @@ And there's a whole Laughs section, because onions make people cry enough alread
               </div>
               <a className="creator-playlist-browse" href={activeMusicPlaylist.url} target="_blank" rel="noopener noreferrer">VIEW SONGS & CHOOSE A TRACK ↗</a>
               <button type="button" className="creator-player-open" onClick={() => { setMusicReady(true); setMusicOpen(true); }}>OPEN PLAYER <span>♫</span></button>
-              <small className="creator-player-note">The player opens paused. You choose when to press play. The song list can be browsed on YouTube.</small>
+              <small className="creator-player-note">Only Red’s personal favourite starts automatically. These playlists stay paused until you choose to play one.</small>
             </div>
           </section>
           <section className="companion-strip"><div className="companion-mark">✳</div><div><small>06 / A HELPFUL EXTRA HAND</small><h2>A hand in the kitchen. Help with the rest of life, too.</h2><p>Get help with recipe steps, quantities, conversions and substitutions — or ask about anything beyond the kitchen.</p></div><button onClick={() => setPage('assistant')}>MEET YOUR AI COMPANION <span>↗</span></button></section>
