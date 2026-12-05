@@ -500,7 +500,6 @@ export const api = {
         }
 
         throw new Error('Free image generation is temporarily unavailable. ' + failures.join(' | '));
-        }
       } finally {
         window.clearTimeout(timer);
       }
