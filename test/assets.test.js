@@ -80,25 +80,25 @@ test('food photography build requests high-resolution, high-quality originals', 
 test('homepage slideshow has four unique photographs separate from recipe cards and knowledge sections', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const downloader = await readFile(new URL('../scripts/fetch-food-images.mjs', import.meta.url), 'utf8');
-  const map = app.match(/const knowledgeSectionImages:[\\s\\S]*?\\n};/);
-  const slideshow = app.match(/aria-label="Featured cookbook and food photography"[\\s\\S]*?\\]\\.map/);
+  const map = app.match(/const knowledgeSectionImages:[\s\S]*?\n};/);
+  const slideshow = app.match(/aria-label="Featured cookbook and food photography"[\s\S]*?\]\.map/);
   assert.ok(map && slideshow, 'homepage slideshow and knowledge photo map must exist');
-  const sectionIds = [...map[0].matchAll(/src: 'images\\/food\\/(photo-[^']+)\\.webp'/g)].map(match => match[1]);
-  const slideIds = [...slideshow[0].matchAll(/images\\/food\\/(photo-[^'"]+)\\.webp/g)].map(match => match[1]);
+  const sectionIds = [...map[0].matchAll(/src: 'images\/food\/(photo-[^']+)\.webp'/g)].map(match => match[1]);
+  const slideIds = [...slideshow[0].matchAll(/images\/food\/(photo-[^'"]+)\.webp/g)].map(match => match[1]);
   assert.equal(slideIds.length, 4, 'homepage must have four food photographs plus the original cover');
   assert.equal(new Set(slideIds).size, 4, 'slideshow photographs must all be different');
   assert.ok(slideIds.every(id => !sectionIds.includes(id)), 'slideshow photographs must not repeat section photographs');
   for (const id of slideIds) assert.ok(downloader.includes(id), 'slideshow photograph must be bundled locally: ' + id);
-  assert.doesNotMatch(slideshow[0], /images\\/lasagne\\.webp|images\\/prawn-pasta\\.webp|images\\/roast-chicken\\.webp|images\\/tomato-soup\\.webp/, 'slideshow must not reuse the recipe-card image copies');
+  assert.doesNotMatch(slideshow[0], /images\/lasagne\.webp|images\/prawn-pasta\.webp|images\/roast-chicken\.webp|images\/tomato-soup\.webp/, 'slideshow must not reuse the recipe-card image copies');
 });
 
 test('knowledge sections use distinct local still-life photographs without stock people', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const downloader = await readFile(new URL('../scripts/fetch-food-images.mjs', import.meta.url), 'utf8');
   const verifier = await readFile(new URL('../scripts/verify-section-images.mjs', import.meta.url), 'utf8');
-  const map = app.match(/const knowledgeSectionImages:[\\s\\S]*?\\n};/);
+  const map = app.match(/const knowledgeSectionImages:[\s\S]*?\n};/);
   assert.ok(map, 'knowledge section photo map must exist');
-  const ids = [...map[0].matchAll(/src: 'images\\/food\\/(photo-[^']+)\\.webp'/g)].map(match => match[1]);
+  const ids = [...map[0].matchAll(/src: 'images\/food\/(photo-[^']+)\.webp'/g)].map(match => match[1]);
   assert.equal(ids.length, 16, 'all 16 knowledge sections must have a photograph');
   assert.equal(new Set(ids).size, 16, 'each knowledge section must have a different photograph');
   for (const id of ids) {
@@ -112,8 +112,6 @@ test('knowledge sections use distinct local still-life photographs without stock
   assert.match(app, /className="tips-topic-thumb"/, 'topic summaries must show their own relevant photographs');
   assert.doesNotMatch(app, /className="tips-topic-hero"/, 'the same topic photograph must not be repeated again when expanded');
 });
-
-
 
 test('public reference shelf is linked and user-facing copy avoids blanket defensive disclaimers', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
