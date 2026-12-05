@@ -46,7 +46,7 @@ jobs:
             console.error('AI endpoint CORS configuration is incorrect.');
             process.exit(1);
           }
-          console.log('Guest Google Search grounding returned live citable sources:', data.results.length);
+          console.log('Guest keyless web search returned live citable sources:', data.results.length);
           NODE
       - name: Verify breached-password rejection endpoint
         if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[live-smoke]')
@@ -114,7 +114,7 @@ jobs:
           }
           console.log('Gemini API key configured in the active Edge Function:', Boolean(data.aiConfigured));
           if (!data.aiConfigured || data.liveSearchAvailable !== true || data.searchProvider !== 'DuckDuckGo/Wiby/Search My Site' || data.searchDailyCap !== 50) {
-            console.error('Gemini or free Google Search grounding is not configured in this Supabase project.');
+            console.error('The Gemini AI or keyless live-search capability is not configured in this Supabase project.');
             process.exit(1);
           }
           NODE
