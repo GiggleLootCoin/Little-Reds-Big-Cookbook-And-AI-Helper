@@ -56,7 +56,16 @@ test('the cloud voice endpoint validates input and returns playable WAV audio', 
   assert.ok(edge.includes('playableAudio = audioBytes'));
   assert.ok(edge.includes('unsupported audio format'));
   assert.ok(edge.includes('mimeType: "audio/wav"'));
-  assert.ok(edge.includes('Deno.env.get("GEMINI_API_KEY")'));\n  assert.ok(edge.includes('gemini-2.5-flash'));\n  assert.ok(edge.includes('google_search'));\n  assert.ok(edge.includes('groundingSupports'));\n  assert.ok(edge.includes('route === "/api/search"'));\n  assert.ok(edge.includes('route === "/api/check-password"'));\n  assert.ok(edge.includes('api.pwnedpasswords.com/range/'));\n  assert.ok(edge.includes('route === "/api/generate-image"'));\n  assert.ok(edge.includes('vexa-ai.pages.dev/image'));\n  assert.ok(platform.includes('const LIVE_WEB_SEARCH_ENABLED = true;'));\n  assert.ok(edge.includes('gemini-2.5-flash'));\n  assert.ok(edge.includes('google_search'));\n  assert.ok(edge.includes('groundingSupports'));\n  assert.ok(edge.includes('route === "/api/search"'));\n  assert.ok(edge.includes('route === "/api/check-password"'));\n  assert.ok(edge.includes('api.pwnedpasswords.com/range/'));\n  assert.ok(edge.includes('route === "/api/generate-image"'));\n  assert.ok(edge.includes('vexa-ai.pages.dev/image'));\n  assert.ok(platform.includes('const LIVE_WEB_SEARCH_ENABLED = true;'));
+  assert.ok(edge.includes('Deno.env.get("GEMINI_API_KEY")'));
+  assert.ok(edge.includes('gemini-2.5-flash'));
+  assert.ok(edge.includes('google_search'));
+  assert.ok(edge.includes('groundingSupports'));
+  assert.ok(edge.includes('route === "/api/search"'));
+  assert.ok(edge.includes('route === "/api/check-password"'));
+  assert.ok(edge.includes('api.pwnedpasswords.com/range/'));
+  assert.ok(edge.includes('route === "/api/generate-image"'));
+  assert.ok(edge.includes('vexa-ai.pages.dev/image'));
+  assert.ok(platform.includes('const LIVE_WEB_SEARCH_ENABLED = true;'));
 });
 
 
