@@ -1,5 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <title>Little Red’s Big Cookbook And AI Helper — Android maskable app icon</title>
-  <rect width="512" height="512" fill="#08090b"/>
-  <image href="./cookbook-cover-original.png" x="24" y="24" width="464" height="464" preserveAspectRatio="xMidYMid meet"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title description">
+  <title id="title">Little Red’s Big Cookbook And AI Helper — Android maskable icon</title>
+  <desc id="description">A safe-area crop of the original black, red and gold cookbook cover artwork.</desc>
+  <rect x="0" y="0" width="512" height="512" rx="112" fill="#08090b"/>
+  <image href="./cookbook-cover-original.png" xlink:href="./cookbook-cover-original.png" x="30" y="30" width="452" height="452" preserveAspectRatio="xMidYMid meet"/>
+  <metadata>Official Android maskable icon. Original creator-supplied cover asset is used unchanged.</metadata>
 </svg>
