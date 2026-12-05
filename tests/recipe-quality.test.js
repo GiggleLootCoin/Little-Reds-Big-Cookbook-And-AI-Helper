@@ -170,3 +170,22 @@ test('Red’s signature wording is present in the welcome letter', () => {
   assert.ok(app.includes('Stay too blessed to be stressed'));
   assert.ok(app.includes('keep on smiling'));
 });
+
+
+test('International Holiday cards use the exact matching roast and biryani photographs', () => {
+  const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  const block = app.slice(app.indexOf('const internationalHolidayIdeas = ['), app.indexOf('const sweetTreats = ['));
+  assert.match(block, /British Christmas roast and sides[^}]*image:'recipe-roast-chicken\.jpg'/);
+  assert.match(block, /Indian vegetable biryani[^}]*image:'recipe-vegetable-biryani\.jpg'/);
+  assert.ok(app.includes('FESTIVE TABLES & TRADITIONS'));
+  assert.ok(!app.includes('A WORLD OF SEASONAL TABLES'));
+  const downloader = readFileSync(new URL('../scripts/fetch-food-images.mjs', import.meta.url), 'utf8');
+  assert.ok(downloader.includes("file: 'recipe-vegetable-biryani.jpg', title: 'Vegetable Biryani.JPG'"));
+  assert.ok(downloader.includes('File:Vegetable_Biryani.JPG'));
+});
+
+test('AI Helper describes the live search that is actually implemented', () => {
+  const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  assert.ok(app.includes('I can search the live web using free keyless providers'));
+  assert.ok(!app.includes('live web search is not currently enabled in this free-only build'));
+});
