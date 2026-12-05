@@ -44,9 +44,9 @@ jobs:
           NODE
       # Live TTS uses the small free daily Gemini quota. It was verified successfully
       # on 2026-12-05; do not spend another request on every ordinary code push.
-      # Run this deliberately only through workflow_dispatch when a fresh audio test is needed.
+      # Run this deliberately through workflow_dispatch or a one-off [tts-smoke] commit when fresh audio verification is needed.
       - name: Verify cloud neural voice playback for guests
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[tts-smoke]')
         continue-on-error: true
         run: |
           node --input-type=module <<'NODE'
