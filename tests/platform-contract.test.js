@@ -272,13 +272,13 @@ test('all promised cookbook areas are reachable and have real content behind the
     if (id !== 'assistant') assert.ok(app.includes("page === '" + id + "'"), 'Missing page: ' + label);
   }
   const comedy = app.split('const kitchenLaughs = ')[1]?.split('\n};')[0] || '';
-  assert.ok(comedy.includes('"jokes"') && (comedy.match(/"title"/g) || []).length >= 24);
-  assert.ok(comedy.includes('"roasts"'));
-  assert.ok(comedy.includes('"sketches"'));
-  assert.ok(comedy.includes('"monologues"'));
+  assert.ok(comedy.includes('jokes:') && (comedy.match(/title:/g) || []).length >= 24);
+  assert.ok(comedy.includes('roasts:'));
+  assert.ok(comedy.includes('sketches:'));
+  assert.ok(comedy.includes('monologues:'));
   assert.ok(!comedy.includes('"truths"'));
-  assert.ok(comedy.includes('THE TEN-MINUTE RECIPE'));
-  assert.ok(comedy.includes('THE EMPTY MILK CARTON'));
+  assert.ok(comedy.includes('THE RECIPE SERVES FOUR'));
+  assert.ok(comedy.includes('A CLOVE OF GARLIC'));
   assert.ok(app.includes('No polite little chuckles.'));
   assert.ok(app.includes('Fresh original comedy about food, family, shopping, cooking and the daily circus of being a functioning adult.'));
   assert.ok(app.includes("id: 'grow-more'"));
