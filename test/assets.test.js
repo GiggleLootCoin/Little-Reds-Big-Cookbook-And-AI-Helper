@@ -113,7 +113,7 @@ test('knowledge sections use distinct local still-life photographs without stock
   for (const id of ids) {
     assert.ok(downloader.includes(id), 'section photograph must be bundled locally: ' + id);
   }
-  const photoList = downloader.match(/const photoIds = \\[([\\s\\S]*?)\\];/);
+  const photoList = downloader.match(/const photoIds = \[([\s\S]*?)\];/);
   assert.ok(photoList, 'download list must exist');
   for (const id of ['photo-1556910636-c508da52e01c', 'photo-1768875845344-5663fa9acf15', 'photo-1765005249334-8194ce969b64', 'photo-1759409117421-1a64af35f118']) {
     assert.ok(!app.includes(id) && !photoList[1].includes(id), 'unrelated people photograph must not be selected: ' + id);
