@@ -1463,23 +1463,6 @@ function App() {
       }));
     } catch {}
   }, [favoriteMusicPrefsReady, favoriteMusicWidth, favoriteMusicHeight, favoriteMusicPosition, favoriteMusicOpen]);
-  useEffect(() => {
-    const tryStartWithSound = () => {
-      const target = favoriteMusicFrame.current?.contentWindow;
-      if (!target) return;
-      target.postMessage(JSON.stringify({ event: 'command', func: 'unMute', args: [] }), '*');
-      target.postMessage(JSON.stringify({ event: 'command', func: 'playVideo', args: [] }), '*');
-    };
-    const unlockOnFirstInteraction = () => tryStartWithSound();
-    const retry = window.setTimeout(tryStartWithSound, 1200);
-    window.addEventListener('pointerdown', unlockOnFirstInteraction, { once: true, capture: true });
-    window.addEventListener('keydown', unlockOnFirstInteraction, { once: true, capture: true });
-    return () => {
-      window.clearTimeout(retry);
-      window.removeEventListener('pointerdown', unlockOnFirstInteraction, true);
-      window.removeEventListener('keydown', unlockOnFirstInteraction, true);
-    };
-  }, []);
   const musicPlaylists = {
     love: { title: 'Love Songs By LittleRedBigSmile', id: 'PLP6Bh2QOhlDM', url: 'https://www.youtube.com/playlist?list=PLP6Bh2QOhlDM' },
     puff: { title: 'Puff On This! Playlist By LittleRedBigSmile', id: 'PLL6ycCI-V4bw', url: 'https://www.youtube.com/playlist?list=PLL6ycCI-V4bw' },
