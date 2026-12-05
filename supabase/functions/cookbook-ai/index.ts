@@ -223,12 +223,15 @@ const VEIDA_API = "https://veida.ai/api/ai";
 function validVeidaTaskId(value: string): boolean {
   return /^[a-zA-Z0-9_-]{8,128}$/.test(value);
 }
-async function submitVeidaImage(prompt: string): Promise<Response> {
+async function submitVeidaImage(prompt: string, req: Request): Promise<Response> {
   try {
     const anonId = "little-reds-cookbook-" + crypto.randomUUID();
+    const forwardedIp = req.headers.get("cf-connecting-ip") || req.headers.get("x-real-ip") || req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "";
+    const requestHeaders: Record<string, string> = { "Content-Type": "application/json", "x-anon-id": anonId };
+    if (/^[0-9a-fA-F:.]{3,64}$/.test(forwardedIp)) requestHeaders["x-forwarded-for"] = forwardedIp;
     const response = await fetch(VEIDA_API + "/generate", {
       method: "POST",
-      headers: { "Content-Type": "application/json", "x-anon-id": anonId },
+      headers: requestHeaders,
       body: JSON.stringify({
         provider: "kie",
         mediaType: "image",
@@ -470,7 +473,7 @@ Deno.serve(async (req: Request) => {
     if (route === "/api/generate-image") {
       const prompt = cleanText(payload.prompt, 1000).trim();
       if (!prompt) return reply({ error: "Please describe the image you want to create." }, 400);
-      return await submitVeidaImage(prompt);
+      return await submitVeidaImage(prompt, req);
     }
     if (route === "/api/generate-image-status") {
       return await checkVeidaImage(cleanText(payload.jobId, 64).trim());
