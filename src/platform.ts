@@ -274,7 +274,7 @@ async function askHostedAI(messages: Array<{ role: string; content: string }>, l
       const latestUserMessage = [...messages].reverse().find(message => message.role === 'user')?.content || '';
       const query = getLiveSearchQuery(latestUserMessage);
       try {
-        liveSources = await withProviderTimeout(signal => askSupabaseSearch(query, signal), controller.signal, 22000);
+        liveSources = await withProviderTimeout(signal => askSupabaseSearch(query, signal), controller.signal, 18000);
         if (!liveSources.length) throw new Error('The search provider returned no usable sources.');
         const research = liveSources.map((source, index) => '[' + (index + 1) + '] ' + source.title + '\nURL: ' + source.url + '\nSnippet: ' + source.snippet).join('\n\n');
         workingMessages = [
@@ -294,7 +294,7 @@ async function askHostedAI(messages: Array<{ role: string; content: string }>, l
     providers.push(['Supabase Gemini', async () => withProviderTimeout(
       signal => askSupabaseGemini(workingMessages, language, signal, needsLiveSearch && !searchFailed),
       controller.signal,
-      48000,
+      24000,
     )]);
     providers.push(
       ['Vexa AI', async () => ({
@@ -344,7 +344,7 @@ async function askHostedAI(messages: Array<{ role: string; content: string }>, l
       const answer = data?.choices?.[0]?.message?.content || data?.choices?.[0]?.text || data?.answer || data?.text || (typeof data === 'string' ? data : '');
       if (typeof answer === 'string' && answer.trim()) return answer.trim();
       throw new Error('Pollinations returned an empty or unrecognised reply.');
-    }, controller.signal, 22000);
+    }, controller.signal, 18000);
     return { answer: response, sources: [], mode: 'pollinations' };
   } finally { window.clearTimeout(timer); }
 }
