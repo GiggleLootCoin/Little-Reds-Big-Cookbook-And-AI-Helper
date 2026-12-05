@@ -332,14 +332,18 @@ test('cookbook section and inspiration counts agree with the actual content', as
 });
 
 
-test('image creation proxies free Vexa HD and Flux providers without a paid key', async () => {
+test('image creation uses anonymous AI Horde volunteers without a paid key', async () => {
   const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
-  assert.ok(platform.includes("https://vexa-ai.pages.dev/image"));
-  assert.ok(platform.includes("model: 'flux'"));
-  assert.ok(platform.includes("model: 'hd'"));
-  assert.doesNotMatch(platform, /image\.pollinations\.ai|text\.pollinations\.ai/);
-  assert.ok(edge.includes('Vexa community HD/Flux'));
-  assert.ok(edge.includes('mode: "vexa-free-" + option.model'));
+  assert.ok(edge.includes('https://aihorde.net/api'));
+  assert.ok(edge.includes('apikey: "0000000000"'));
+  assert.ok(edge.includes('Client-Agent'));
+  assert.ok(edge.includes('/v2/generate/async'));
+  assert.ok(edge.includes('/v2/generate/check/'));
+  assert.ok(edge.includes('/v2/generate/status/'));
+  assert.ok(edge.includes('slow_workers: true'));
+  assert.ok(edge.includes('mode: "ai-horde-anonymous"'));
+  assert.ok(!edge.includes('vexa-ai.pages.dev/image'));
+  assert.ok(platform.includes('130000'));
 });
 
 
