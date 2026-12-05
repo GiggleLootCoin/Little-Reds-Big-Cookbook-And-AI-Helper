@@ -113,7 +113,7 @@ jobs:
             process.exit(1);
           }
           console.log('Gemini API key configured in the active Edge Function:', Boolean(data.aiConfigured));
-          if (!data.aiConfigured || data.liveSearchAvailable !== true || data.searchProvider !== 'DuckDuckGo/Wiby/Search My Site' || data.searchDailyCap !== 50) {
+          if (!data.aiConfigured || data.liveSearchAvailable !== true || data.searchProvider !== 'DuckDuckGo/Wiby/Search My Site' || data.searchDailyCap !== 50 || data.imageGenerationAvailable !== true || data.imageProvider !== 'AI Horde anonymous volunteer workers') {
             console.error('The Gemini AI or keyless live-search capability is not configured in this Supabase project.');
             process.exit(1);
           }
