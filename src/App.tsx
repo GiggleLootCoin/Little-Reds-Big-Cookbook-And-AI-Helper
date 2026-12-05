@@ -2147,7 +2147,7 @@ function App() {
             <div className="red-letter-inner">
               <p className="red-letter-kicker">A NOTE FROM RED · MADE WITH HEART, NOT A BIG BUDGET</p>
               <h2 id="red-welcome-title">A little kitchen.<br/><em>A very big heart.</em></h2>
-              <p className="red-letter-opening">Welcome to Little Red’s Big Cookbook And AI Helper. Whether you’re on a budget, a diet, a mission, or just curious about what Red’s cooked up and that’s why you’re here, thank you for being here. Now let’s see what we can cook up together!</p>
+              <p className="red-letter-opening">Welcome to Little Red’s Big Cookbook And AI Helper! Whether you’re watching the pennies, feeding a family, cooking for one, trying something new or simply having a nose around to see what Red’s been up to, I’m glad you’re here. Now, let’s see what we can cook up together.</p>
               <div className="red-letter-love"><span>♥ THE MOST IMPORTANT INGREDIENT ♥</span><h3>ROUND HERE, WE PREFER TO COOK WITH LOVE.</h3><p>Because food is more than a list of ingredients. The care we put into preparing it matters. The words you say to yourself matter, too, and the kindness we share around the table all matter to the experience. You choose your own beliefs and your own kitchen rituals; we're not here to tell you what to think. But if there's one ingredient I hope you'll never leave out, it's love.</p></div>
               <p>Now, let's get one thing straight: <strong>having less money does not mean you should have to live on instant noodles and call it a day.</strong> Top Ramen has its place, bless its little salty heart, but it doesn't need to become your entire food group. You deserve proper, satisfying, delicious meals too. A tight budget calls for imagination, not a lifetime sentence to the same packet dinner.</p>
               <p>That's what I want this cookbook to help with. Start with what you've got. Discover what those everyday ingredients can become. Find affordable ideas, explore flavours from different corners of the world, try something healthier, or make a little treat just because Tuesday needs cheering up. No rigid meal plan, no food snobbery and absolutely no judgement if your first attempt looks like it took a wrong turn on the way to the plate. We've all made a meal that looked better in our imagination. Some of mine may yet testify.</p>
@@ -2163,7 +2163,7 @@ If you find a song you enjoy, I'd love it if you popped over to its video and le
 And there's a whole Laughs section, because onions make people cry enough already — the rest of us should be trying to make them laugh. Expect food jokes, roasts, sketches and kitchen comedy for those moments when the saucepan is boiling over and your dignity has quietly left the building. Have a look around, make yourself at home, and enjoy whatever takes your fancy.</p>
               <p className="red-letter-personal">Now for the bit behind it all. I'm one person, making this happen with limited resources, no big company behind me and no bottomless budget. Just a phone, a stubborn streak, a head full of ideas and a heart that apparently didn't get the memo about keeping projects small. I've had to think creatively, learn as I go and find ways to build something meaningful with what I have. It isn't the size of the team or the money behind an idea that gives it heart. Sometimes it's simply one person deciding to give it a go — and refusing to let a small budget mean a small dream.</p>
               <p>I have put real thought, time and care into this original creation. I hope that shows in the details, and I hope you feel a little piece of me here with you. If this place helps you make a lovely meal for less, try something new, feel encouraged on your health journey, learn a useful trick, discover a song, or laugh so hard you forget what you walked into the kitchen for, then it has already done something worthwhile.</p>
-              <p>I'm not here to tell you how to live. I just hope to leave you with a few more possibilities, a little encouragement and as many reasons to smile as I can manage. Life will hand us all sorts of things to deal with; when it gives you a choice, I hope you choose to smile — and be kind to yourself while you're at it.</p>
+              <p>I'm not here to tell you how to live. I just hope to leave you with a few more possibilities, a little encouragement and as many reasons to smile as I can manage. As I always say, “An attitude of gratitude will get you to a higher latitude.” And don't be giving me the thanks to the credit now — I don't mind if you do, don't get me wrong, but don't be trying to put too much cream on my tacos! Stay too blessed to be stressed, and keep on smiling.</p>
               <section aria-labelledby="meet-red-title" style={{margin:'34px 0',padding:'clamp(20px,4vw,38px)',border:'1px solid #8d4b58',borderRadius:22,background:'linear-gradient(145deg,#211317,#120f12)',color:'#fff'}}>
                 <p style={{letterSpacing:'.16em',fontSize:11,fontWeight:800,color:'#f0a6ad'}}>A LITTLE MORE ABOUT THE GIRL BEHIND THE COOKBOOK</p>
                 <h3 id="meet-red-title" style={{fontFamily:'Georgia,serif',fontSize:'clamp(30px,5vw,48px)',lineHeight:1.05,margin:'10px 0 18px'}}>Meet the girl<br/><em>behind the cookbook.</em></h3>
@@ -2396,24 +2396,20 @@ And there's a whole Laughs section, because onions make people cry enough alread
             <p>There’s no day-by-day meal plan here. Have a browse, start with the ingredients you’ve got, change the servings to suit, and make each dish your own.</p>
             <p className="book-credit">LittleRedBigSmile</p>
           </section>
-          <section className="book-contents">
-            <p className="book-kicker">INSIDE THIS EDITION</p>
-            <h2>The recipe collection</h2>
-            <ol>{data.map((recipe,index)=><li key={recipe.id}><span>{String(index+1).padStart(2,'0')}</span>{recipe.name}<i>{recipe.region}</i></li>)}</ol>
-          </section>
-          <section className="book-contents book-knowledge-contents">
+          <section className="book-contents" id="recipe-contents"><p className="book-kicker">INSIDE THIS EDITION</p><h2>The recipe collection</h2><p className="book-contents-intro">Tap any recipe title to jump straight to its ingredients and method.</p><ol>{data.map((recipe,index)=><li key={recipe.id}><span>{String(index+1).padStart(2,'0')}</span><a href={'#book-recipe-' + recipe.id}>{recipe.name}</a><i>{recipe.region}</i></li>)}</ol></section>
+          <section className="book-contents book-knowledge-contents" id="knowledge-contents">
             <p className="book-kicker">THE KNOW-HOW LIBRARY</p>
             <h2>Tips, tricks, hacks &amp; useful things to know</h2>
             <p className="book-contents-intro">Twelve subject areas, with practical guides and explanations to dip into whenever you need them.</p>
-            <ol>{knowledgeSections.map(section=><li key={section.id}><span>{section.number}</span>{section.title}<i>{section.guides.length} guides</i></li>)}<li><span>♥</span>The Healthier, Happier You Collection<i>{weightSupportSection.guides.length} guides</i></li></ol>
+            <p className="book-contents-intro">Tap a subject to open that part of the book directly.</p><ol>{knowledgeSections.map(section=><li key={section.id}><span>{section.number}</span><a href={'#book-section-' + section.id}>{section.title}</a><i>{section.guides.length} guides</i></li>)}<li><span>♥</span><a href="#book-health-section">The Healthier, Happier You Collection</a><i>{weightSupportSection.guides.length} guides</i></li></ol>
 
           </section>
-          <div className="book-toolbar no-print">
+          <nav className="book-section-tabs no-print" aria-label="Jump to a cookbook section"><a href="#recipe-contents">RECIPES</a><a href="#book-health-section">HEALTHIER &amp; HAPPIER</a>{knowledgeSections.map(section=><a key={section.id} href={'#book-section-' + section.id}>{section.number} · {section.title}</a>)}</nav><div className="book-toolbar no-print">
             <div><b>Your cookbook, ready to keep.</b><span>Use your Android browser’s print menu, then choose “Save as PDF”.</span></div>
             <button className="redbtn" onClick={printCookbook}><FileDown size={17}/> SAVE COOKBOOK AS PDF</button>
           </div>
           {data.map((recipe,index)=>(
-            <article className="book-recipe" key={recipe.id}>
+            <article className="book-recipe" id={'book-recipe-' + recipe.id} key={recipe.id}>
               <div className="book-recipe-heading">
                 <p className="book-kicker">RECIPE {String(index+1).padStart(2,'0')} · {recipe.region.toUpperCase()}</p>
                 <h2>{recipe.name}</h2>
@@ -2434,7 +2430,7 @@ And there's a whole Laughs section, because onions make people cry enough alread
             <h2>Useful things to know.<br/><em>Good ideas to keep.</em></h2>
             <p>Cooking gets easier when you understand a few simple principles. This collection is here to help you make confident choices, solve little kitchen problems and get more from the ingredients you already have.</p>
           </section>
-          <section className="book-knowledge-section book-health-section">
+          <section className="book-knowledge-section book-health-section" id="book-health-section">
             <p className="book-kicker">THE HEALTHIER, HAPPIER YOU COLLECTION</p>
             <h2>Food that nourishes.<br/><em>Habits that feel possible.</em></h2>
             <p className="book-knowledge-subtitle">A kind, flexible collection for people who want to manage their weight while still enjoying satisfying food. No crash diets, shame or miracle promises.</p>
@@ -2448,7 +2444,7 @@ And there's a whole Laughs section, because onions make people cry enough alread
             ))}
           </section>
           {knowledgeSections.map(section=>(
-            <section className="book-knowledge-section" key={section.id}>
+            <section className="book-knowledge-section" id={'book-section-' + section.id} key={section.id}>
               <p className="book-kicker">KNOW-HOW {section.number}</p>
               <h2>{section.title}</h2>
               <p className="book-knowledge-subtitle">{section.subtitle}</p>
@@ -2465,7 +2461,7 @@ And there's a whole Laughs section, because onions make people cry enough alread
               <p className="book-recipe-foot">LITTLE RED’S BIG COOKBOOK · LittleRedBigSmile</p>
             </section>
           ))}
-          <section className="book-ending"><p className="book-kicker">FROM MY KITCHEN TO YOURS</p><h2>Make something<br/><em>lovely.</em></h2><p>Thank you for bringing this book into your kitchen.</p><b>LittleRedBigSmile</b></section>
+          <section className="book-ending" id="book-ending"><p className="book-kicker">FROM MY KITCHEN TO YOURS</p><h2>Make something<br/><em>lovely.</em></h2><p>Thank you for bringing this book into your kitchen.</p><b>LittleRedBigSmile</b></section>
         </main>
  ) : page === 'places' ? (
         <main className="places-page">
