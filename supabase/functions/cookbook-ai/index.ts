@@ -265,13 +265,28 @@ async function submitHordeImage(prompt: string): Promise<Response> {
       r2: true,
     };
     if (selectedModel) requestBody.models = [selectedModel];
-    const submission = await fetch(HORDE_API + "/v2/generate/async", {
+    let submission = await fetch(HORDE_API + "/v2/generate/async", {
       method: "POST",
       headers: HORDE_HEADERS,
       body: JSON.stringify(requestBody),
       signal: AbortSignal.timeout(15000),
     });
-    const submitted: any = await submission.json().catch(() => ({}));
+    let submitted: any = await submission.json().catch(() => ({}));
+    // If a model disappeared or rejected this job after discovery, silently
+    // retry once without pinning a model so the Horde scheduler can choose
+    // another compatible volunteer worker.
+    if ((!submission.ok || typeof submitted?.id !== "string" || !validHordeJobId(submitted.id)) && selectedModel) {
+      const fallbackBody = { ...requestBody };
+      delete fallbackBody.models;
+      submission = await fetch(HORDE_API + "/v2/generate/async", {
+        method: "POST",
+        headers: HORDE_HEADERS,
+        body: JSON.stringify(fallbackBody),
+        signal: AbortSignal.timeout(15000),
+      });
+      submitted = await submission.json().catch(() => ({}));
+      selectedModel = undefined;
+    }
     if (!submission.ok || typeof submitted?.id !== "string" || !validHordeJobId(submitted.id)) {
       return reply({ error: String(submitted?.message || submitted?.error || "The free volunteer image service did not accept the request.").slice(0, 260) }, 502);
     }
