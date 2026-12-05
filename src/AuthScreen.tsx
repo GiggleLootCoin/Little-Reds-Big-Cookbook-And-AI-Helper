@@ -13,6 +13,16 @@ export default function AuthScreen({ user, onContinue }: Props) {
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
 
+  async function checkPasswordAgainstBreaches(value: string) {
+    const digest = await crypto.subtle.digest('SHA-1', new TextEncoder().encode(value));
+    const hash = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('').toUpperCase();
+    const { data, error } = await supabase.functions.invoke('cookbook-ai', {
+      body: { route: '/api/check-password', payload: { prefix: hash.slice(0, 5), suffix: hash.slice(5) } },
+    });
+    if (error || !data?.ok) throw new Error(data?.error || 'I could not complete the password safety check. Please try again.');
+    if (data.compromised) throw new Error('This password appears in known data breaches. Please choose a different password.');
+  }
+
   async function submit(event: React.FormEvent) {
     event.preventDefault();
     setBusy(true); setMessage(''); setError('');
@@ -62,7 +72,7 @@ export default function AuthScreen({ user, onContinue }: Props) {
           <label style={fieldLabel}>Email address<input type="email" value={email} onChange={e=>setEmail(e.target.value)} autoComplete="email" required style={field}/></label>
           <label style={fieldLabel}>Password
             <span style={{position:'relative',display:'block'}}>
-              <input type={showPassword?'text':'password'} value={password} onChange={e=>setPassword(e.target.value)} autoComplete={mode==='signup'?'new-password':'current-password'} minLength={8} required style={{...field,paddingRight:54}}/>
+              <input type={showPassword?'text':'password'} value={password} onChange={e=>setPassword(e.target.value)} autoComplete={mode==='signup'?'new-password':'current-password'} minLength={12} required style={{...field,paddingRight:54}}/>
               <button type="button" onClick={()=>setShowPassword(v=>!v)} aria-label={showPassword?'Hide password':'Show password'} aria-pressed={showPassword} style={{position:'absolute',right:6,top:'50%',transform:'translateY(-50%)',border:0,background:'transparent',color:'#f18a91',padding:9,cursor:'pointer',fontSize:18,lineHeight:1}}>{showPassword?'◉':'◉'}</button>
             </span>
           </label>
