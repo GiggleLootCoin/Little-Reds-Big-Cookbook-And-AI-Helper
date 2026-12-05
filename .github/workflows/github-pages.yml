@@ -41,6 +41,34 @@ jobs:
             console.warn('GEMINI_API_KEY is not visible to this Edge Function. The cookbook may use its community fallback providers instead.');
           }
           NODE
+      - name: Verify cloud neural voice playback for guests
+        run: |
+          node --input-type=module <<'NODE'
+          const response = await fetch('https://rdwatjuozsvykkzpoqdw.supabase.co/functions/v1/cookbook-ai', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'apikey': 'sb_publishable_QSgJJB_LAF_gvJT-caLPXA_tqnMBt-H',
+              'Origin': 'https://gigglelootcoin.github.io'
+            },
+            body: JSON.stringify({
+              route: '/api/tts',
+              payload: { text: 'Hello. Your cookbook voice is ready.', voice: 'Aoede', language: 'English (UK)' }
+            }),
+            signal: AbortSignal.timeout(70000)
+          });
+          const data = await response.json().catch(() => ({}));
+          const audio = Buffer.from(data.audioBase64 || '', 'base64');
+          if (!response.ok || data.mimeType !== 'audio/wav' || audio.length < 48 || audio.toString('ascii', 0, 4) !== 'RIFF' || audio.toString('ascii', 8, 12) !== 'WAVE') {
+            console.error('Cloud neural voice smoke test failed:', response.status, data.error || 'No valid WAV audio returned.');
+            process.exit(1);
+          }
+          if (response.headers.get('access-control-allow-origin') !== '*') {
+            console.error('Cloud voice endpoint CORS configuration is incorrect.');
+            process.exit(1);
+          }
+          console.log('Guest cloud neural voice returned playable WAV audio (' + audio.length + ' bytes).');
+          NODE
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload production site
