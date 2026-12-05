@@ -235,7 +235,7 @@ async function generateVexaImage(prompt: string, req: Request): Promise<Response
           model,
           ...(model === "hd" ? { preference: "quality" } : {}),
         }),
-        signal: AbortSignal.timeout(105000),
+        signal: AbortSignal.timeout(45000),
       });
       const result: any = await response.json().catch(() => ({}));
       if (response.status === 429) {
@@ -253,7 +253,7 @@ async function generateVexaImage(prompt: string, req: Request): Promise<Response
         failures.push("Vexa returned an untrusted image address.");
         continue;
       }
-      const imageResponse = await fetch(imageUrl, { signal: AbortSignal.timeout(25000) });
+      const imageResponse = await fetch(imageUrl, { signal: AbortSignal.timeout(20000) });
       if (!imageResponse.ok) {
         failures.push("Vexa image download returned HTTP " + imageResponse.status + ".");
         continue;
