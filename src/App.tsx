@@ -2174,7 +2174,7 @@ function App() {
                   <li>Tap the browser’s three-dot menu (⋮).</li>
                   <li>Choose <b>Install app</b> or <b>Add to Home screen</b>, then confirm.</li>
                 </ol>
-                <p className="install-modal-note">If “Install app” is shown, that opens your phone’s real installation confirmation. The cookbook cover is used as its home-screen icon.</p>
+                <p className="install-modal-note">If “Install app” is shown, that opens your phone’s real installation confirmation. The cookbook app icon is used as its home-screen icon.</p>
               </div>
             )}
             <button type="button" className="install-modal-secondary" onClick={() => setInstallModalOpen(false)}>CLOSE</button>
