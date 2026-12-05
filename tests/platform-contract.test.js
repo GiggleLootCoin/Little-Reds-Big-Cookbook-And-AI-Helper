@@ -56,6 +56,13 @@ test('live search source titles and URLs are preserved as clickable citations', 
   assert.ok(platform.includes("'](' + source.url + ')'"));
 });
 
+test('AI helper sidebar explains local storage and online provider sharing accurately', async () => {
+  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  assert.ok(app.includes('Saved chat history and memories are stored in this browser on this device.'));
+  assert.ok(app.includes('Online replies send your message and relevant recent context to an AI provider'));
+  assert.ok(!app.includes('Your chats and saved memories stay in this browser on this device.'));
+});
+
 test('project documentation accurately describes unavailable live search and image generation', async () => {
   const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8');
   assert.ok(readme.includes('Live in-app web search is currently disabled in the free-only build'));
