@@ -52,14 +52,14 @@ test('the cloud voice endpoint validates input and returns playable WAV audio', 
 });
 
 
-test('Red’s personal favourite is the only background track configured to autoplay', async () => {
+test('One of Red’s personal favourites is the only track configured to autoplay', async () => {
   const appSource = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   assert.ok(appSource.includes('nxWqswMOoDE'));
   assert.ok(appSource.includes('autoplay=1&mute=1&controls=1&playsinline=1'));
-  assert.ok(appSource.includes('RED’S PERSONAL FAVOURITE'));
+  assert.ok(appSource.includes('ONE OF RED’S PERSONAL FAVOURITES'));
   assert.ok(appSource.includes('Use the YouTube controls to unmute, pause or resume'));
   assert.ok(appSource.includes('setFavoriteMusicOpen(false)'));
   assert.ok(appSource.includes('setFavoriteMusicOpen(true)'));
-  assert.ok(appSource.includes('Only Red’s personal favourite starts automatically'));
+  assert.ok(appSource.includes('Only this selected favourite track starts automatically'));
   assert.doesNotMatch(appSource, /videoseries\?list=.*autoplay=1/i);
 });
