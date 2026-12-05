@@ -347,22 +347,7 @@ async function askHostedAI(messages: Array<{ role: string; content: string }>, l
       };
     }
     if (needsLiveSearch && !searchFailed) throw new Error('Live search found sources, but the assistant could not summarise them: ' + failures.join(' | '));
-    const response = await withProviderTimeout(async signal => {
-      const result = await fetch('https://text.pollinations.ai/openai', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/plain' },
-        body: JSON.stringify({ model: 'openai-fast', messages: workingMessages, temperature: 0.65, max_tokens: 900, private: true }),
-        signal,
-      });
-      const raw = await result.text();
-      if (!result.ok) throw new Error('Pollinations returned HTTP ' + result.status + ': ' + raw.slice(0, 180));
-      let data: any;
-      try { data = JSON.parse(raw); } catch { data = { text: raw }; }
-      const answer = data?.choices?.[0]?.message?.content || data?.choices?.[0]?.text || data?.answer || data?.text || (typeof data === 'string' ? data : '');
-      if (typeof answer === 'string' && answer.trim()) return answer.trim();
-      throw new Error('Pollinations returned an empty or unrecognised reply.');
-    }, controller.signal, 18000);
-    return { answer: response, sources: [], mode: 'pollinations' };
+    throw new Error('The available free AI providers are unavailable right now. ' + failures.join(' | '));
   } finally { window.clearTimeout(timer); }
 }
 
@@ -388,16 +373,11 @@ async function generateSupabaseImage(prompt: string, signal: AbortSignal) {
     return { image: result.image, mimeType: result.mimeType || 'image/png', mode: 'pollinations-image' };
   }
   if (typeof result?.imageUrl === 'string' && /^https:\/\//i.test(result.imageUrl)) {
-    try {
-      const imageResponse = await fetch(result.imageUrl, { signal, cache: 'no-store' });
-      if (imageResponse.ok) {
-        const blob = await imageResponse.blob();
-        if (blob.type.startsWith('image/')) {
-          return { imageUrl: await blobToDataUrl(blob), mimeType: blob.type, mode: 'pollinations-image' };
-        }
-      }
-    } catch { /* The original image URL can still be displayed directly. */ }
-    return { imageUrl: result.imageUrl, mimeType: result.mimeType || 'image/jpeg', mode: 'pollinations-image' };
+    const imageResponse = await fetch(result.imageUrl, { signal, cache: 'no-store' });
+    if (!imageResponse.ok) throw new Error('The image provider returned HTTP ' + imageResponse.status + '.');
+    const blob = await imageResponse.blob();
+    if (!blob.type.startsWith('image/')) throw new Error('The image provider did not return a valid image file.');
+    return { imageUrl: await blobToDataUrl(blob), mimeType: blob.type, mode: 'supabase-image-gateway' };
   }
   throw new Error('The image service returned no usable image.');
 }
@@ -519,26 +499,7 @@ export const api = {
           failures.push(error?.message || 'Vexa HD image generation was unavailable.');
         }
 
-        try {
-          const url = new URL('https://image.pollinations.ai/prompt/' + encodeURIComponent(prompt));
-          url.searchParams.set('width', '768');
-          url.searchParams.set('height', '768');
-          url.searchParams.set('model', 'flux');
-          url.searchParams.set('nologo', 'true');
-          url.searchParams.set('private', 'true');
-          url.searchParams.set('safe', 'true');
-          url.searchParams.set('seed', String(Math.floor(Math.random() * 2147483647)));
-          const response = await fetch(url.toString(), { signal: controller.signal, cache: 'no-store' });
-          if (!response.ok) {
-            const detail = await response.text().catch(() => '');
-            throw new Error('Pollinations returned HTTP ' + response.status + ': ' + detail.slice(0, 140));
-          }
-          const blob = await response.blob();
-          if (!blob.type.startsWith('image/')) throw new Error('Pollinations did not return a valid image file.');
-          return { data: { imageUrl: await blobToDataUrl(blob), mimeType: blob.type, mode: 'pollinations-fallback' } };
-        } catch (error: any) {
-          failures.push(error?.message || 'Pollinations image generation was unavailable.');
-          throw new Error('Image generation is temporarily unavailable. ' + failures.join(' | '));
+        throw new Error('Free image generation is temporarily unavailable. ' + failures.join(' | '));
         }
       } finally {
         window.clearTimeout(timer);
