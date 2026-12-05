@@ -2030,15 +2030,21 @@ function App() {
   return (
     <div className="app">
       <div className="ambient-lights" aria-hidden="true"><i/><i/><i/><i/></div>
-      <header>
-        <div className="brand-mark" aria-label="Little Red’s Big Cookbook app icon">
-          <img src={appImage('images/cookbook-app-icon.svg')} alt="Little Red’s Big Cookbook" width="58" height="58" />
+      <header className="cookbook-cover-header">
+        <div
+          className="cookbook-cover-masthead"
+          aria-label="Little Red’s Big Cookbook original cover"
+          style={{ backgroundImage: `url("${appImage('images/cookbook-cover-original.png')}")` }}
+        >
+          <img
+            src={appImage('images/cookbook-cover-original.png')}
+            alt="Little Red’s Big Cookbook — original cover artwork by LittleRedBigSmile"
+            width="1024"
+            height="1536"
+            fetchPriority="high"
+          />
         </div>
-        <div className="brand brand-wordmark" aria-label="Little Red’s Big Cookbook and AI Helper">
-          <b>Little Red’s</b>
-          <span>Big Cookbook</span>
-          <small>BY LittleRedBigSmile · AND AI HELPER</small>
-        </div>
+        <div className="cookbook-header-controls">
         <nav role="tablist" aria-label="Main cookbook sections">
           {nav.map(n => (
             <button
@@ -2061,6 +2067,7 @@ function App() {
         <div className="header-actions">
           <button type="button" className="install-app-button" onClick={handleInstall} aria-label="Install Little Red’s Big Cookbook">{installPrompt ? '↓ INSTALL APP' : '＋ INSTALL APP'}</button>
           <button type="button" className="account-link" onClick={() => setPage('account')}>{authUser ? 'MY ACCOUNT' : 'SIGN IN'}</button>
+        </div>
         </div>
       </header>
       {installModalOpen && (
