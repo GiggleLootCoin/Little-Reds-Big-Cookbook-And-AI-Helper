@@ -111,7 +111,7 @@ async function searchKeylessWeb(query: string) {
     const url = new URL(provider.url);
     url.searchParams.set('q', query);
     if (provider.name === 'duckduckgo') url.searchParams.set('kl', 'wt-wt');
-    const response = await fetch(url, { headers: { 'Accept': 'text/html,application/xhtml+xml', 'User-Agent': 'Mozilla/5.0 (compatible; LittleRedsBigCookbook/1.0)' }, signal: AbortSignal.timeout(9000) });
+    const response = await fetch(url, { headers: { 'Accept': 'text/html,application/xhtml+xml', 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36', 'Accept-Language': 'en-GB,en;q=0.9' }, signal: AbortSignal.timeout(9000) });
     if (!response.ok) throw new Error('HTTP ' + response.status);
     const html = await response.text();
     if (html.length > 2000000) throw new Error('Search response too large');
