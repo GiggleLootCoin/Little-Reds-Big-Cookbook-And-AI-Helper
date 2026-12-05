@@ -293,3 +293,14 @@ test('cookbook section and inspiration counts agree with the actual content', as
   assert.ok(readme.includes('225 distinct idea starters'));
   assert.ok(readme.includes('16 practical guides'));
 });
+
+
+test('image creation uses free Vexa community providers and never spends a Pollinations balance', async () => {
+  const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
+  assert.ok(platform.includes("https://vexa-ai.pages.dev/image"));
+  assert.ok(platform.includes("model: 'flux'"));
+  assert.ok(platform.includes("model: 'hd'"));
+  assert.doesNotMatch(platform, /image\.pollinations\.ai|text\.pollinations\.ai/);
+  assert.ok(edge.includes('Paid Pollinations image generation is disabled in this free-only build'));
+  assert.ok(edge.includes('}, 503);'));
+});
