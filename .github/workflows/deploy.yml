@@ -65,7 +65,9 @@ jobs:
             signal: AbortSignal.timeout(15000)
           });
           const data = await response.json().catch(() => ({}));
-          const knownCompromisedSuffix = '1E4C9B93F3F0682250B6CF8331B7EE68FD8';\n          const rejected = Array.isArray(data.rows) && data.rows.some(row => { const [suffix, count] = String(row).split(':'); return suffix?.toUpperCase() === knownCompromisedSuffix && Number(count) > 0; });\n          if (!response.ok || data.ok !== true || !rejected) {
+          const knownCompromisedSuffix = '1E4C9B93F3F0682250B6CF8331B7EE68FD8';
+          const rejected = Array.isArray(data.rows) && data.rows.some(row => { const [suffix, count] = String(row).split(':'); return suffix?.toUpperCase() === knownCompromisedSuffix && Number(count) > 0; });
+          if (!response.ok || data.ok !== true || !rejected) {
             console.error('Known breached-password check failed:', response.status, data);
             process.exit(1);
           }
