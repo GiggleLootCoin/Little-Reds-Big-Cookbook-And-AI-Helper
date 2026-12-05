@@ -153,7 +153,7 @@ test('public reference shelf is linked and user-facing copy avoids blanket defen
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const references = await readFile(new URL('../public/references.html', import.meta.url), 'utf8');
   assert.match(app, /references\.html/);
-  for (const phrase of ['World Health Organization', 'NHS', 'Food Standards Agency', 'Royal Horticultural Society']) {
+  for (const phrase of ['WHO — Food safety', 'NHS', 'Food Standards Agency', 'Royal Horticultural Society']) {
     assert.ok(references.includes(phrase), 'reference shelf must include ' + phrase);
   }
   for (const phrase of ['not medical advice', 'seek a qualified healthcare professional', 'not settled scientific proof', 'not reliable proof', 'AI can make mistakes']) {
