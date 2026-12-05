@@ -305,3 +305,12 @@ test('image creation uses free Vexa community providers and never spends a Polli
   assert.ok(edge.includes('Paid Pollinations image generation is disabled in this free-only build'));
   assert.ok(edge.includes('}, 503);'));
 });
+
+
+test('photo analysis has timed Gemini, free Kilo vision and Vexa fallbacks', () => {
+  assert.ok(platform.includes('async function askKiloImage'));
+  assert.ok(platform.includes("model: 'nvidia/nemotron-3.5-super-vl:free'"));
+  assert.ok(platform.includes("mode: 'kilo-free-vision'"));
+  assert.ok(platform.includes("mode: 'vexa-photo-analysis'"));
+  assert.ok(platform.includes('Photo analysis is temporarily unavailable.'));
+});
