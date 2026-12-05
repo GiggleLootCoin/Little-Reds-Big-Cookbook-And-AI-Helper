@@ -333,17 +333,15 @@ test('cookbook section and inspiration counts agree with the actual content', as
 });
 
 
-test('image creation uses anonymous AI Horde volunteers without a paid key', async () => {
+test('image creation uses Veida’s free anonymous API without a paid key', async () => {
   const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
-  assert.ok(edge.includes('https://aihorde.net/api'));
-  assert.ok(edge.includes('apikey: "0000000000"'));
-  assert.ok(edge.includes('Client-Agent'));
-  assert.ok(edge.includes('/v2/generate/async'));
-  assert.ok(edge.includes('/v2/generate/check/'));
-  assert.ok(edge.includes('/v2/generate/status/'));
-  assert.ok(edge.includes('slow_workers: true'));
-  assert.ok(edge.includes('mode: "ai-horde-anonymous"'));
-  assert.ok(!edge.includes('vexa-ai.pages.dev/image'));
+  assert.ok(edge.includes('https://veida.ai/api/ai'));
+  assert.ok(edge.includes('x-anon-id'));
+  assert.ok(edge.includes('x-forwarded-for'));
+  assert.ok(edge.includes('/anon-query'));
+  assert.ok(edge.includes('mode: "veida-anonymous-free"'));
+  assert.ok(edge.includes('data?.wall === true'));
+  assert.ok(!edge.includes('aihorde.net'));
   assert.ok(platform.includes('15 * 60 * 1000'));
   assert.ok(platform.includes('/api/generate-image-status'));
   assert.ok(platform.includes('/api/generate-image-cancel'));
@@ -351,7 +349,6 @@ test('image creation uses anonymous AI Horde volunteers without a paid key', asy
   assert.ok(edge.includes('route === "/api/generate-image-status"'));
   assert.ok(edge.includes('route === "/api/generate-image-cancel"'));
 });
-
 
 test('live web search attempts keyless providers without an app-imposed daily cap', async () => {
   const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
