@@ -277,7 +277,9 @@ test('AI providers are tried sequentially and Gemini quota errors trigger a cool
 test('cookbook section and inspiration counts agree with the actual content', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8');
-  const ideaBlock = app.split('const ideaCollections = [')[1]?.split('const sweetTreats')[0] || '';
+  const ideaStart = app.indexOf('const ideaCollections = [');
+  const ideaEnd = app.indexOf('\n];', ideaStart);
+  const ideaBlock = ideaStart >= 0 && ideaEnd > ideaStart ? app.slice(ideaStart, ideaEnd) : '';
   const ideaItems = [...ideaBlock.matchAll(/items:\[([\s\S]*?)\]/g)]
     .flatMap(group => [...group[1].matchAll(/'([^']*)'/g)].map(match => match[1]));
   assert.equal(ideaItems.length, 225);
