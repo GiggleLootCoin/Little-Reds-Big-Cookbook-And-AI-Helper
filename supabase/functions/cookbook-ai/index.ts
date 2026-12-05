@@ -243,8 +243,9 @@ async function generateHordeImage(prompt: string): Promise<Response> {
             !/(nsfw|porn|erotic|hentai)/i.test(model.name)
           );
           available.sort((a: any, b: any) => {
+            const eta = (model: any) => Number.isFinite(Number(model?.eta)) ? Number(model.eta) : Number.MAX_SAFE_INTEGER;
             const preferred = (name: string) => /(flux|sdxl|stable diffusion|dreamshaper|deliberate|realistic|albedo)/i.test(name) ? 1 : 0;
-            return preferred(b.name) - preferred(a.name) || Number(b.count || 0) - Number(a.count || 0);
+            return eta(a) - eta(b) || preferred(b.name) - preferred(a.name) || Number(b.count || 0) - Number(a.count || 0);
           });
           selectedModel = available[0]?.name;
         }
@@ -254,7 +255,7 @@ async function generateHordeImage(prompt: string): Promise<Response> {
     }
     const requestBody: any = {
       prompt: prompt + ", high-quality detailed photography, natural lighting",
-      params: { width: 512, height: 512, steps: 20, cfg_scale: 6.5, n: 1 },
+      params: { width: 512, height: 512, steps: 16, cfg_scale: 6.5, n: 1 },
       nsfw: false,
       censor_nsfw: true,
       trusted_workers: false,
