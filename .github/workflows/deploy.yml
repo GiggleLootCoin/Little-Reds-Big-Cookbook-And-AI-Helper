@@ -1,5 +1,5 @@
 name: Build and validate cookbook
-# One-time live smoke checks cover keyless web search, the free daily quota, HIBP privacy, AI Horde anonymous image generation, voice and guest AI; run on [live-smoke] commits or manual dispatch.
+# Optional live smoke checks cover keyless web search, HIBP privacy, AI Horde anonymous image generation, voice and guest AI; run manually to avoid spending free provider quotas.
 # Run static validation on every push; live provider checks are manual to protect free quotas.
 on:
   push:
@@ -110,7 +110,7 @@ jobs:
             process.exit(1);
           }
           console.log('Gemini API key configured in the active Edge Function:', Boolean(data.aiConfigured));
-          if (!data.aiConfigured || data.liveSearchAvailable !== true || data.searchProvider !== 'DuckDuckGo/Wiby/Search My Site' || data.searchDailyCap !== 50 || data.imageGenerationAvailable !== true || data.imageProvider !== 'AI Horde anonymous volunteer workers') {
+          if (!data.aiConfigured || data.liveSearchAvailable !== true || data.searchProvider !== 'DuckDuckGo/Wiby/Search My Site' || Object.hasOwn(data, 'searchDailyCap') || data.imageGenerationAvailable !== true || data.imageProvider !== 'AI Horde anonymous volunteer workers' || data.imageFallbackAvailable !== false || data.externalImageAlternative !== 'https://freewebimage.com/') {
             console.error('The Gemini AI or keyless live-search capability is not configured in this Supabase project.');
             process.exit(1);
           }
