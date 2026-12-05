@@ -3,7 +3,8 @@ import { join } from 'node:path';
 
 const root = process.cwd();
 const app = await readFile(join(root, 'src', 'App.tsx'), 'utf8');
-const downloader = await readFile(join(root, 'scripts', 'fetch-food-images.mjs'), 'utf8');\nconst photoList = downloader.match(/const photoIds = \\[([\\s\\S]*?)\\];/);
+const downloader = await readFile(join(root, 'scripts', 'fetch-food-images.mjs'), 'utf8');
+const photoList = downloader.match(/const photoIds = \[([\s\S]*?)\];/);
 const localImageRefs = [...new Set([...app.matchAll(/images\/food\/[^'"\s)]+/g)].map(match => match[0]))];
 const sectionBlock = app.match(/const knowledgeSectionImages:[\s\S]*?\n};/);
 const slideshowBlock = app.match(/aria-label="Featured cookbook and food photography"[\s\S]*?\]\.map/);
