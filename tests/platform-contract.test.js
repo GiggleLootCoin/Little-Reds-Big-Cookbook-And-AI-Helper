@@ -213,7 +213,7 @@ test('feedback page directs cookbook questions and suggestions to the creator’
   assert.doesNotMatch(app, /littleredbigsmile@gmail\.com|mailto:/i);
   assert.ok(app.includes('Contact LittleRedBigSmile'));
   assert.ok(app.includes('Contact LittleRedBigSmile'));
-  assert.ok(app.includes('https://www.youtube.com/@little-red-big-smile/about'));
+  assert.ok(app.includes('https://www.youtube.com/@Little-Red-Big-Smile/about'));
   assert.ok(app.includes('I look after this project myself, so replies may take a little time.'));
 });
 
