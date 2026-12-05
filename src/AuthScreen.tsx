@@ -32,9 +32,10 @@ export default function AuthScreen({ user, onContinue }: Props) {
     setEmail(user.email || '');
     setDisplayName(String(user.user_metadata?.display_name || user.user_metadata?.full_name || user.user_metadata?.name || ''));
     setUsername(String(user.user_metadata?.username || ''));
-    setAvatarUrl(String(user.user_metadata?.avatar_url || ''));
+    setAvatarUrl('');
+    setAvatarPath('');
     supabase.from('profiles').select('username, avatar_url').eq('id', user.id).maybeSingle()
-      .then(({ data, error: loadError }) => {
+      .then(async ({ data, error: loadError }) => {
         if (!active) return;
         if (loadError) {
           setError('I could not load your member profile. Please try again.');
@@ -42,7 +43,12 @@ export default function AuthScreen({ user, onContinue }: Props) {
         }
         if (data) {
           setUsername(data.username || '');
-          setAvatarUrl(data.avatar_url || '');
+          const path = data.avatar_url || '';
+          setAvatarPath(path);
+          if (path) {
+            const { data: signed } = await supabase.storage.from(AVATAR_BUCKET).createSignedUrl(path, 3600);
+            if (active) setAvatarUrl(signed?.signedUrl || '');
+          }
         }
       })
       .finally(() => { if (active) setProfileLoading(false); });
@@ -112,7 +118,7 @@ export default function AuthScreen({ user, onContinue }: Props) {
     setProfileBusy(true); setError(''); setMessage('');
     let uploadedPath = '';
     try {
-      let nextAvatarUrl = avatarRemoved ? null : (avatarUrl || null);
+      let nextAvatarPath = avatarRemoved ? null : (avatarPath || null);
       if (selectedAvatar) {
         const extension = selectedAvatar.type === 'image/png' ? 'png' : selectedAvatar.type === 'image/webp' ? 'webp' : 'jpg';
         uploadedPath = `${user.id}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${extension}`;
@@ -122,27 +128,27 @@ export default function AuthScreen({ user, onContinue }: Props) {
           upsert: false,
         });
         if (uploadError) throw uploadError;
-        nextAvatarUrl = supabase.storage.from(AVATAR_BUCKET).getPublicUrl(uploadedPath).data.publicUrl;
+        nextAvatarPath = uploadedPath;
       }
 
       const { error: profileError } = await supabase.from('profiles').upsert({
         id: user.id,
         username: cleanUsername,
-        avatar_url: nextAvatarUrl,
+        avatar_url: nextAvatarPath,
       }, { onConflict: 'id' });
       if (profileError) throw profileError;
 
       const { error: metadataError } = await supabase.auth.updateUser({
-        data: { username: cleanUsername, display_name: displayName.trim(), avatar_url: nextAvatarUrl },
+        data: { username: cleanUsername, display_name: displayName.trim(), avatar_url: nextAvatarPath },
       });
       if (metadataError) console.warn('Profile saved, but auth display metadata did not refresh:', metadataError.message);
 
-      if ((avatarRemoved || selectedAvatar) && avatarUrl) {
-        const marker = `/object/public/${AVATAR_BUCKET}/`;
-        const oldPath = avatarUrl.includes(marker) ? decodeURIComponent(avatarUrl.split(marker)[1].split('?')[0]) : '';
-        if (oldPath) await supabase.storage.from(AVATAR_BUCKET).remove([oldPath]);
-      }
-      setAvatarUrl(nextAvatarUrl || '');
+      if ((avatarRemoved || selectedAvatar) && avatarPath) await supabase.storage.from(AVATAR_BUCKET).remove([avatarPath]);
+      setAvatarPath(nextAvatarPath || '');
+      if (nextAvatarPath) {
+        const { data: signed } = await supabase.storage.from(AVATAR_BUCKET).createSignedUrl(nextAvatarPath, 3600);
+        setAvatarUrl(signed?.signedUrl || '');
+      } else setAvatarUrl('');
       setAvatarPreview('');
       setSelectedAvatar(null);
       setAvatarRemoved(false);
@@ -220,13 +226,13 @@ export default function AuthScreen({ user, onContinue }: Props) {
           <button type="submit" disabled={busy} style={primary}>{busy?'PLEASE WAIT…':'SAVE NEW PASSWORD'}</button>
         </form>
       </> : user ? <>
-        <p style={copy}>Manage your member details. Your email stays private; your username and profile picture are yours to change.</p>
+        <p style={copy}>Manage your member details. Your email and profile picture are private. Your username is yours to change.</p>
         {profileLoading ? <p style={copy}>Loading your profile…</p> : <form onSubmit={saveProfile} style={formStyle}>
           <div style={{display:'grid',justifyItems:'center',gap:10,margin:'4px 0 12px'}}>
             {visibleAvatar ? <img src={visibleAvatar} alt="Your profile" style={{width:112,height:112,borderRadius:'50%',objectFit:'cover',border:'3px solid #b94b5a',background:'#09090c'}}/> : <div aria-label="No profile picture selected" style={{width:112,height:112,borderRadius:'50%',display:'grid',placeItems:'center',border:'2px dashed #85505a',background:'#09090c',color:'#f18a91',fontSize:42}}>＋</div>}
             <label style={uploadLabel}>CHOOSE PROFILE PICTURE<input type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>chooseAvatar(e.target.files?.[0])} style={{display:'none'}}/></label>
             {(avatarUrl || selectedAvatar) && <button type="button" onClick={()=>{setSelectedAvatar(null);setAvatarPreview('');setAvatarRemoved(true);}} style={textButton}>REMOVE PICTURE</button>}
-            <small style={{color:'#a99598'}}>JPG, PNG or WebP · up to 2 MB</small>
+            <small style={{color:'#a99598'}}>JPG, PNG or WebP · up to 2 MB · visible only to you</small>
           </div>
           <label style={fieldLabel}>Display name<input value={displayName} onChange={e=>setDisplayName(e.target.value)} maxLength={50} autoComplete="name" style={field}/></label>
           <label style={fieldLabel}>Username<input value={username} onChange={e=>setUsername(e.target.value)} minLength={3} maxLength={20} pattern="[A-Za-z0-9_]{3,20}" autoCapitalize="none" autoCorrect="off" required style={field}/><small style={{color:'#a99598',fontWeight:400}}>3–20 letters, numbers or underscores. Each username is unique.</small></label>
