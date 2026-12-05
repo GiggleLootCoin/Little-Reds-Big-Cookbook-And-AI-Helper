@@ -9,6 +9,7 @@ test('image generation uses the free Veida endpoint, never the rejected AI Horde
   const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8');
   assert.match(edge, /https:\/\/veida\.ai\/api\/ai/);
   assert.match(edge, /x-anon-id/);
+  assert.match(edge, /x-forwarded-for/);
   assert.match(edge, /\/anon-query/);
   assert.match(edge, /data\?\.wall === true/);
   assert.match(edge, /cdn\.veida\.ai/);
