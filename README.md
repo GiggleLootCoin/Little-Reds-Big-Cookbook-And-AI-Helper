@@ -7,7 +7,7 @@ A phone-first, installable cookbook and general-purpose AI helper. The cookbook 
 ## Included features
 
 - Responsive cookbook with recipe browsing, food photography, cuisine/region categories and ingredient search.
-- Dedicated Grow Your Own section with 12 practical guides: windowsill herbs, spring onions, salad leaves, tomatoes, potatoes, garlic, herb cuttings, composting, seed saving, seasonal growing and pollinator-friendly pest care.
+- Dedicated Grow Your Own section with 16 practical guides: windowsill herbs, spring onions, salad leaves, tomatoes, potatoes, garlic, herb cuttings, composting, seed saving, seasonal growing and pollinator-friendly pest care.
 - Expanded knowledge library: Ingredient Encyclopedia, Seasonal Kitchen, Little Red’s Kitchen Almanac & Wisdom, Flavour Lab, budget know-how, storage, food safety, baking and troubleshooting.
 - A substantial original Laughs section with Daily Crumb jokes, The Roasting Tray, sketches and longer comedy pieces.
 - Dedicated Tips & How To’s library with practical step-by-step guides and Did You Know facts.
