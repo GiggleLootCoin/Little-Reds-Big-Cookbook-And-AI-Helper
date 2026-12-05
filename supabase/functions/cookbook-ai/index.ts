@@ -73,12 +73,35 @@ function makeContents(messages: any[]) {
   })).filter((m) => m.parts[0].text.trim());
 }
 
+const rateBuckets = new Map<string, { startedAt: number; count: number }>();
+function rateLimitExceeded(req: Request) {
+  const ip = req.headers.get("cf-connecting-ip") ||
+    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    req.headers.get("x-real-ip") || "";
+  if (!ip) return false;
+  const now = Date.now();
+  let bucket = rateBuckets.get(ip);
+  if (!bucket || now - bucket.startedAt >= 60_000) {
+    rateBuckets.set(ip, { startedAt: now, count: 1 });
+    bucket = rateBuckets.get(ip)!;
+  } else {
+    bucket.count += 1;
+  }
+  if (rateBuckets.size > 2000) {
+    for (const [key, value] of rateBuckets) {
+      if (now - value.startedAt >= 60_000) rateBuckets.delete(key);
+    }
+  }
+  return bucket.count > 20;
+}
+
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method === "GET") {
     return reply({ ok: true, service: "Little Red's Big Cookbook AI", aiConfigured: Boolean(Deno.env.get("GEMINI_API_KEY")), liveSearchAvailable: false, model: "gemini-3.5-flash-lite" });
   }
   if (req.method !== "POST") return reply({ error: "Use POST for this endpoint." }, 405);
+  if (rateLimitExceeded(req)) return reply({ error: "Too many requests from this connection. Please wait a minute and try again." }, 429);
 
   try {
     const body = await req.json().catch(() => ({}));
