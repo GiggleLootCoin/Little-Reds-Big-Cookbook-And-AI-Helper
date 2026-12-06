@@ -196,7 +196,7 @@ test('International Holidays and Seasonal Meals is a visible cookbook destinatio
   assert.ok(app.includes("['holidays', 'Seasonal Meals']"));
   assert.ok(app.includes("page === 'holidays'"));
   assert.ok(app.includes('International Holidays & Seasonal Meals.'));
-  assert.ok(app.includes('A little celebration calendar'));
+  assert.ok(app.includes('International celebration calendar'));
   assert.ok(css.includes('.seasonal-meal-grid'));
 });
 test('seasonal toggle controls actual atmosphere and mobile header remains sticky', async () => {
