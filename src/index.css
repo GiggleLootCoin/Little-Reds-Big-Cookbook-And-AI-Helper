@@ -3765,3 +3765,54 @@ body{background:#100b10!important}
  }
  .app .winter-snowfall{display:none!important}
 }
+
+
+/* Final correction: the full original cover is the header; uploaded square artwork is app icon only. */
+header.cookbook-cover-header{
+  background:rgba(12,9,12,.18)!important;
+  backdrop-filter:none!important;
+}
+.cookbook-cover-masthead{
+  position:relative!important;
+  width:100%!important;
+  height:clamp(104px,20vw,184px)!important;
+  min-height:104px!important;max-height:184px!important;
+  padding:0!important;margin:0!important;overflow:hidden!important;
+  background:transparent!important;
+}
+.cookbook-cover-masthead:before,.cookbook-cover-masthead:after{
+  display:none!important;content:none!important;background:none!important;
+}
+.cookbook-cover-masthead>img{
+  display:block!important;width:100%!important;height:100%!important;
+  max-width:100%!important;max-height:100%!important;
+  object-fit:contain!important;object-position:center!important;
+  background:transparent!important;filter:none!important;
+  padding:0!important;margin:0 auto!important;border:0!important;
+  border-radius:0!important;box-shadow:none!important;
+}
+@media(max-width:760px){
+ .cookbook-cover-masthead{height:clamp(96px,25vw,140px)!important;min-height:96px!important;max-height:140px!important}
+}
+/* Keep every page shell transparent so the fireplace remains visible behind content. */
+.app,.app>main,.app main,.app main>section,.app main>section>div,
+.app main>.page-shell,.app main>.page-content,.app main>.editorial-home,
+.app main .section-wrap,.app main .content-wrap,.app main .page-inner,
+.app main .seasonal-holidays-page,.app main .hydration-page,
+.app main .tips-library-page,.app main .information-page{
+ background-color:transparent!important;background-image:none!important;
+ backdrop-filter:none!important;
+}
+.app .winter-atmosphere{
+ position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;
+ height:100dvh!important;display:block!important;visibility:visible!important;
+ opacity:1!important;z-index:0!important;pointer-events:none!important;
+ background:#100b10 url("https://img.youtube.com/vi/j9fYZzfCrd0/hqdefault.jpg") center/cover no-repeat!important;
+}
+.app .winter-atmosphere iframe{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ min-width:100%!important;min-height:100%!important;transform:none!important;
+ border:0!important;pointer-events:none!important;z-index:0!important;
+}
+.app .winter-atmosphere-shade{display:none!important;opacity:0!important}
