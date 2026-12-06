@@ -3684,3 +3684,32 @@ html,body,#root{background:#100b10!important}
     display:block!important;visibility:visible!important;opacity:1!important;
   }
 }
+
+
+/* FIREPLACE VISIBILITY: transparent page shells; keep individual cards readable. */
+html,body,#root{background:transparent!important;min-height:100%!important}
+body{background:#100b10!important}
+#root{position:relative!important;isolation:isolate!important}
+.app{position:relative!important;isolation:isolate!important;min-height:100vh!important;background:transparent!important}
+.app .winter-atmosphere{
+  position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;
+  display:block!important;visibility:visible!important;opacity:1!important;
+  z-index:0!important;pointer-events:none!important;overflow:hidden!important;
+  background:#100b10!important;
+}
+.app .winter-atmosphere iframe{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  min-width:100%!important;min-height:100%!important;
+  transform:none!important;border:0!important;pointer-events:none!important;
+}
+.app .winter-atmosphere-shade{display:none!important}
+.app>header,.app>main,.app>footer,.app>.global-music-player{
+  position:relative!important;z-index:3!important;
+}
+.app>main,.app main,.app main>section,.app main>.page-shell,
+.app main>.page-content,.app main>.editorial-home,.app main>.seasonal-holidays-page{
+  background:transparent!important;background-color:transparent!important;
+  background-image:none!important;backdrop-filter:none!important;
+}
+.app main>section>header,.app main>section>.section-heading{background:transparent!important}
