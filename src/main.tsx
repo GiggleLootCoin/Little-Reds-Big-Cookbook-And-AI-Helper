@@ -51,7 +51,7 @@ if ('serviceWorker' in navigator && import.meta.env.PROD) {
       refreshedForThisUpdate = true;
       window.location.reload();
     });
-    navigator.serviceWorker.register('./service-worker.js?release=20261206n', {
+    navigator.serviceWorker.register('./service-worker.js?release=20261206o', {
       updateViaCache: 'none',
     }).then(registration => registration.update()).catch(() => {
       // The cookbook remains usable online if offline installation is unavailable.
