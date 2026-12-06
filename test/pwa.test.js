@@ -11,7 +11,7 @@ test('PWA cache updates do not clear caches belonging to other apps on the same 
   assert.ok(!worker.includes('filter(key => key !== CACHE'));
 });
 
-test('installable manifest uses the latest uploaded creator logo as its app icon', async () => {
+test('installable manifest uses the original cookbook cover with an Android-safe maskable icon', async () => {
   const manifest = JSON.parse(await readFile(new URL('../public/manifest.json', import.meta.url), 'utf8'));
   const sourceManifest = JSON.parse(await readFile(new URL('../manifest.json', import.meta.url), 'utf8'));
   assert.deepEqual(manifest, sourceManifest, 'source and deployed manifests must stay aligned');
