@@ -185,6 +185,7 @@ export default function AuthScreen({ user, onContinue }: Props) {
     if (newPassword.length < 12) { setError('Please use a password with at least 12 characters.'); return; }
     setBusy(true); setError(''); setMessage('');
     try {
+      await checkPasswordAgainstBreaches(newPassword);
       const { error } = await supabase.auth.updateUser({ password: newPassword });
       if (error) throw error;
       setNewPassword('');
