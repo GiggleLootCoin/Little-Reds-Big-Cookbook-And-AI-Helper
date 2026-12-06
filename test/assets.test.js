@@ -226,3 +226,23 @@ test('AI image generation fallback is honest and carries the prompt to FreeWebIm
   assert.ok(backend.includes('imageFallbackAvailable: true'));
   assert.ok(backend.includes('https://freewebimage.com/'));
 });
+
+test('Red’s AI Helper protects free thought and avoids boilerplate referrals', async () => {
+  const platform = await readFile(new URL('../src/platform.ts', import.meta.url), 'utf8');
+  const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
+  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  const shelf = await readFile(new URL('../public/references.html', import.meta.url), 'utf8');
+  for (const source of [platform, edge]) {
+    assert.match(source, /intellectual freedom/i);
+    assert.match(source, /without ridicule/i);
+    assert.match(source, /generic disclaimers/i);
+    assert.match(source, /appeals to authority/i);
+  }
+  assert.match(platform, /clearly distinguish established evidence, plausible explanations, hypotheses, personal viewpoints and open questions/);
+  assert.match(shelf, /not instructions about what you must think/);
+  assert.match(shelf, /free to question, compare and draw their own conclusions/);
+  assert.doesNotMatch(app, /follow local water-authority advice|authorities say it is unsafe|officially approved water/i);
+  assert.match(app, /Further reading &amp; source notes/);
+  assert.match(app, /hydration-note/);
+  assert.match(app, /source-note/);
+});
