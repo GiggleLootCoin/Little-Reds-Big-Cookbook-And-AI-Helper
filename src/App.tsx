@@ -2265,7 +2265,7 @@ function App() {
                 <button className="signature-save-link" onClick={() => setPage('about')}>SAVE TO MY HOME SCREEN <span>↓</span></button>
               </div>
               <button className="home-book-preview" type="button" onClick={() => setPage('book')} aria-label="Open the full cookbook">
-                <img src={appImage('IMG_b8cfd2e4-ade5-4b7f-ba9d-c5e8f5f345d4.png')} alt="The original Little Red’s Big Cookbook cover by LittleRedBigSmile" loading="lazy" decoding="async"/>
+                <img src={appImage('images/cookbook-cover-original.png')} alt="The original Little Red’s Big Cookbook cover by LittleRedBigSmile" loading="lazy" decoding="async"/>
                 <span><small>THE NEW EDITION</small><b>Take a look inside</b><i>OPEN THE BOOK ↗</i></span>
               </button>
               <div className="signature-byline"><span>MADE WITH CARE</span><b>LittleRedBigSmile</b></div>
