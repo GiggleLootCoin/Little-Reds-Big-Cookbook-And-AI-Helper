@@ -43,8 +43,8 @@ test('hands-free mode resumes listening after cloud speech playback finishes', (
   assert.ok(app.includes('source.onended = () => {'));
   assert.ok(app.includes('if (handsFreeRef.current) window.setTimeout(() => mic(), 500)'));
   assert.ok(app.includes('source.start(0)'));
-  assert.ok(app.includes('localSpeech.speak(utterance)'), 'hands-free mode must retain device speech as a fallback');
-  assert.ok(app.includes('utterance.onend'), 'device speech completion must resume hands-free listening');
+  assert.doesNotMatch(app, /localSpeech\.speak|utterance\.onend|SpeechSynthesisUtterance/i, 'hands-free speech must stay on the cloud neural voice');
+  assert.ok(app.includes('if (handsFreeRef.current) window.setTimeout(() => mic(), 900)'), 'hands-free listening must recover after a cloud voice error');
 
   assert.ok(app.includes('stopSpokenAudio'));
   assert.ok(app.includes('speechRequestRef.current += 1'));
