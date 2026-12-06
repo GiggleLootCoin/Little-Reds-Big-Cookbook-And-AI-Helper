@@ -1989,7 +1989,7 @@ function App() {
         <div
           className="cookbook-cover-masthead"
           aria-label="Little Red’s Big Cookbook cover artwork"
-          style={{ backgroundImage: 'none' }}
+          style={{ backgroundImage: `url("${appImage('IMG_b8cfd2e4-ade5-4b7f-ba9d-c5e8f5f345d4.png')}")` }}
         >
           <img
             src={appImage('images/cookbook-cover-original.png')}
@@ -2224,7 +2224,7 @@ function App() {
           <section className="opening-slideshow" aria-label="Featured cookbook and food photography">
             <div className="opening-slide-frame">
               {[
-                { image: appImage('IMG_b8cfd2e4-ade5-4b7f-ba9d-c5e8f5f345d4.png'), title: 'Little Red’s Big Cookbook', eyebrow: 'THE ORIGINAL EDITION', copy: 'A beautiful collection of food, ideas and inspiration by LittleRedBigSmile.', recipe: null, cover: true },
+                { image: appImage('images/cookbook-cover-original.png'), title: 'Little Red’s Big Cookbook', eyebrow: 'THE ORIGINAL EDITION', copy: 'A beautiful collection of food, ideas and inspiration by LittleRedBigSmile.', recipe: null, cover: true },
                 { image: appImage('images/food/photo-1739790397103-f1736c44235a.webp'), title: 'Homemade Lasagne', eyebrow: 'COMFORT FOOD · ITALIAN-INSPIRED', copy: 'Layers of pasta, rich tomato sauce and a golden baked top.', recipe: null, cover: false },
                 { image: appImage('images/food/photo-1696177004990-d565c634f935.webp'), title: 'Prawn Pasta', eyebrow: 'FRESHLY PREPARED · SEAFOOD', copy: 'A colourful pasta dish with prawns, ready for a lovely meal.', recipe: null, cover: false },
                 { image: appImage('images/food/photo-1630564510761-a560db92a09b.webp'), title: 'Roast Chicken', eyebrow: 'A FAMILY FAVOURITE', copy: 'Golden roast chicken, photographed as a real finished dish.', recipe: null, cover: false },
