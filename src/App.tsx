@@ -2043,10 +2043,11 @@ function App() {
         type="button"
         className="fireplace-start-control"
         onClick={(event) => {
+          const control = event.currentTarget;
           const frame = document.getElementById('cookbook-fireplace-video') as HTMLIFrameElement | null;
           if (frame) frame.src = 'https://www.youtube.com/embed/j9fYZzfCrd0?autoplay=1&mute=1&controls=1&loop=1&playlist=j9fYZzfCrd0&playsinline=1&rel=0&modestbranding=1&enablejsapi=1';
-          event.currentTarget.textContent = 'FIREPLACE STARTED';
-          window.setTimeout(() => { event.currentTarget.style.display = 'none'; }, 1600);
+          control.textContent = 'FIREPLACE STARTED';
+          window.setTimeout(() => { control.style.display = 'none'; }, 1600);
         }}
       >IF THE FIREPLACE ISN’T MOVING, TAP HERE</button>
       {installModalOpen && (
