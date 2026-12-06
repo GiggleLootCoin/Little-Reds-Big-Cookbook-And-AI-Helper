@@ -94,3 +94,5 @@ The push workflow runs automated tests, TypeScript checks, production builds and
 - Online AI tries the configured Supabase/Gemini route first, then the free Vexa and Kilo providers if Gemini is unavailable. Live web search attempts the keyless DuckDuckGo, Wiby and Search My Site providers; availability depends on those providers, and the assistant marks answers as not live-verified whenever search cannot return usable sources. When all online AI providers are unavailable, only the clearly labelled limited offline kitchen helper remains.
 - Section photographs for growing, spices, cooking, pantry skills, baking and seasonal knowledge are bundled locally during the build. The build checks that referenced food photographs and the branded SVG app icon exist before publishing.
 - Photo credits are generated at `photo-credits.html`. The app can be installed as a browser-based Android app; online AI, web search and image services still require an internet connection.
+
+<!-- Full release smoke-test trigger: [full-smoke] [live-smoke] [tts-smoke] [image-smoke] -->
