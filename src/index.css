@@ -2905,7 +2905,7 @@ header.cookbook-cover-header{
   --winter-wine:#641f31;
   --winter-wine-deep:#211017;
   --winter-gold:#d7b477;
-  --winter-cream:#fff3e4;
+  --winter-cream:#dfcbb2;
 }
 html,body{background:#100b10!important}
 .app{
@@ -3021,3 +3021,7 @@ header.cookbook-cover-header{z-index:80!important}
   .app main .card:hover,.app main .recipe-card:hover,.app main .collection-card:hover,
   .cookbook-header-controls button:hover{transform:none!important}
 }
+/* Muted parchment cream: softer against the winter burgundy and charcoal */
+:root{--winter-cream:#dfcbb2}
+.app{color:#e4d4c2!important}
+.app main h1,.app main h2,.app main h3,.app main .section-title{color:#e8d7c2}
