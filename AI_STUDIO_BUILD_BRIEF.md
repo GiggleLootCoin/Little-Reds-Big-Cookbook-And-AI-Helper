@@ -14,6 +14,15 @@ This is a **free, public, phone-first cookbook pilot**. Browsing, the AI helper 
 - Do not introduce paid hosting, usage-credit platforms, Cloudflare, Netlify, Render, Replit, Lovable, Base44, AppDeploy or a separate RedAI/GGUF project.
 - Keep hosting and maintenance free where practical, and be honest about third-party services that may impose their own limits.
 
+## Visual identity and creator voice
+
+- The full-width masthead uses `public/images/cookbook-cover-original.png` as the original cover artwork, fitted edge-to-edge responsively without a white tile or separate logo box. The app icon uses the creator's uploaded `IMG_b8cfd2e4-ade5-4b7f-ba9d-c5e8f5f345d4.png`.
+- The permanent fireside background is the original uploaded `1796534781944.gif` at the repository root. Render it as a fixed, full-viewport background behind the app; do not replace it with a YouTube iframe, generated still, or another video.
+- The front page and page shells remain mostly transparent so the fireplace is visible. Use solid, high-contrast text and translucent, intentionally designed cards for readability. Never apply blanket opaque backgrounds to every nested element or global wildcard background resets.
+- Use the established black, deep burgundy/red and warm-gold visual identity. Keep the header, navigation, recipe pages, seasonal pages, hydration, Laughs, account, AI chat, gallery and footer visually consistent while giving each section its own clear layout.
+- The Seasonal control opens International Holidays & Seasonal Meals. The seasonal-motion switch controls snowfall only; it must not hide or stop the fireplace.
+- Write in LittleRedBigSmile's natural conversational voice. Do not invent personal habits or equipment. Do not use a forced regional stereotype or mention private background details to readers. The Laughs section is original and must not reference microwaves, crisps or air fryers.
+
 ## Source and hosting
 
 - This GitHub repository is the source of truth.
@@ -27,7 +36,7 @@ This is a **free, public, phone-first cookbook pilot**. Browsing, the AI helper 
 3. A varied, international recipe collection with matching food photography, metric quantities, adjustable servings, prep/cook times, chef notes and clear numbered methods.
 4. Red’s AI Helper, a general-purpose assistant for cooking, calculations, everyday questions, learning, creativity and problem-solving.
 5. Language selection that informs AI replies and available spoken output.
-6. Cloud neural Gemini text-to-speech with selectable feminine and masculine voice styles, language selection, spoken replies and hands-free turn-taking. No Piper voice packs are downloaded. Browser speech recognition and playback still depend on the visitor’s browser, microphone permission and device.
+6. Cloud neural Gemini text-to-speech with selectable feminine and masculine voice styles, language selection, spoken replies and hands-free turn-taking. No Piper voice packs are downloaded. The TTS smoke test passed on 2026-12-05; run the explicit [tts-smoke] workflow check when re-verification is needed. Browser speech recognition and playback still depend on the visitor’s browser, microphone permission and device.
 7. Live web research is implemented through free, keyless DuckDuckGo, Wiby and Search My Site providers. It returns real source links when providers respond; provider blocking and rate limits can temporarily prevent results. Do not claim Google Search grounding is used.
 8. Photo understanding and AI image creation through available community services; report failures and provider limits honestly.
 9. Local favourites, personal Recipe Box, saved chat history, gallery and backups. Clearly explain that local data does not automatically sync across devices.
