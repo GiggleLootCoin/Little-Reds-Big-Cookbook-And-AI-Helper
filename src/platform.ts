@@ -387,14 +387,14 @@ function blobToDataUrl(blob: Blob): Promise<string> {
   });
 }
 
-async function generateSupabaseImage(prompt: string, signal: AbortSignal, onProgress?: (message: string) => void) {
+async function generateSupabaseImage(prompt: string, signal: AbortSignal, onProgress?: (message: string) => void, allowCommunityFallback = false) {
   const headers = { 'Content-Type': 'application/json', ...(await authHeaders()) };
   const endpoint = SUPABASE_URL + '/functions/v1/cookbook-ai';
   onProgress?.('Trying the built-in free image service…');
   const response = await fetch(endpoint, {
     method: 'POST',
     headers,
-    body: JSON.stringify({ route: '/api/generate-image', payload: { prompt } }),
+    body: JSON.stringify({ route: '/api/generate-image', payload: { prompt, allowCommunityFallback } }),
     signal,
   });
   const result = await response.json().catch(() => ({}));
@@ -516,7 +516,7 @@ export const api = {
       const controller = new AbortController();
       const timer = window.setTimeout(() => controller.abort(), 15 * 60 * 1000);
       try {
-        return { data: await generateSupabaseImage(prompt, controller.signal, payload?.onProgress) };
+        return { data: await generateSupabaseImage(prompt, controller.signal, payload?.onProgress, payload?.allowCommunityFallback === true) };
       } catch (error: any) {
         if (controller.signal.aborted) throw new Error('The built-in image service took too long. Use the FreeWebImage fallback below.');
         throw error;
