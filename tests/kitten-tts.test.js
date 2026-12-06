@@ -36,6 +36,13 @@ test('cloud speech supports language selection and translated page reading', () 
   assert.ok(app.includes('setLanguage(locale)'));
 });
 
+test('Android hands-free start uses the tap gesture and reports microphone state clearly', () => {
+  assert.ok(app.includes('Start recognition directly inside the user\'s tap'));
+  assert.ok(app.includes('Listening — speak naturally. I will answer aloud, then listen again.'));
+  assert.ok(app.includes('I heard you. Preparing your spoken reply…'));
+  assert.ok(app.includes('Allow microphone access for this site in Android browser settings'));
+});
+
 test('hands-free mode resumes listening after cloud speech playback finishes', () => {
   assert.ok(app.includes('voiceAudioContextRef'));
   assert.ok(app.includes('unlockVoicePlayback()'));
