@@ -129,6 +129,36 @@ jobs:
           }
           console.log('Free web search returned ' + data.results.length + ' valid results from: ' + (data.providers || []).join(', '));
           NODE
+      - name: Verify opt-in anonymous AI Horde image fallback
+        if: contains(github.event.head_commit.message, '[horde-smoke]')
+        continue-on-error: true
+        run: |
+          node --input-type=module <<'NODE'
+          const response = await fetch('https://rdwatjuozsvykkzpoqdw.supabase.co/functions/v1/cookbook-ai', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'apikey': 'sb_publishable_QSgJJB_LAF_gvJT-caLPXA_tqnMBt-H',
+              'Origin': 'https://gigglelootcoin.github.io'
+            },
+            body: JSON.stringify({
+              route: '/api/generate-image',
+              payload: {
+                prompt: 'A single red apple on a plain warm cream table, simple still life',
+                allowCommunityFallback: true
+              }
+            }),
+            signal: AbortSignal.timeout(145000)
+          });
+          const data = await response.json().catch(() => ({}));
+          const image = Buffer.from(data.image || '', 'base64');
+          const valid = ['image/png', 'image/jpeg', 'image/webp'].includes(data.mimeType) && image.length > 2048;
+          if (!response.ok || data.done !== true || !valid) {
+            console.error('Opt-in community image fallback failed:', response.status, data.error || 'No valid image returned.');
+            process.exit(1);
+          }
+          console.log('Opt-in free image fallback returned a valid image using ' + (data.model || data.mode || 'community worker') + '.');
+          NODE
       - name: Verify free in-app image generation
         if: contains(github.event.head_commit.message, '[image-smoke]')
         continue-on-error: true
