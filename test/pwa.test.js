@@ -44,15 +44,15 @@ test('fireside redesign keeps the original GIF behind transparent page shells an
   const css = await readFile(new URL('../src/index.css', import.meta.url), 'utf8');
   const manifest = JSON.parse(await readFile(new URL('../public/manifest.json', import.meta.url), 'utf8'));
   assert.ok(app.includes("appImage('1796534781944.gif')"), 'use the creator-uploaded looping fireplace GIF');
-  assert.ok(app.includes("appImage('images/cookbook-cover-original.png')"), 'use the supplied cookbook cover in the masthead');
-  assert.ok(app.includes('className="cookbook-cover-masthead-backdrop"'), 'the masthead must have a matching full-width backdrop behind the intact cover');
+  assert.ok(app.includes("appImage('images/little-red-cover-art.svg')"), 'use the creator-supplied artwork in the compact masthead');
+  assert.ok(app.includes('className="cookbook-masthead-title"'), 'the compact masthead must display the creator branding over the supplied artwork');
   assert.ok(app.includes('className="winter-fireplace-gif"'), 'fireplace GIF must have its dedicated image class');
   assert.ok(css.includes('body>.winter-atmosphere .winter-fireplace-gif'), 'body-level GIF must be styled as the fixed background');
   assert.ok(css.includes('object-fit:cover!important'), 'fireplace must cover the viewport');
   assert.ok(css.includes('background:rgba(15,9,13,.18)!important'), 'homepage must use a mostly transparent page layer');
   assert.ok(css.includes('color:#fff1e4!important'), 'page text must remain fully opaque and readable');
   assert.ok(css.includes('.cookbook-cover-masthead>img'), 'header cover must be fitted responsively');
-  assert.ok(css.includes('.cookbook-cover-masthead-backdrop img'), 'the matching background layer must fill the banner');
+  assert.ok(css.includes('.cookbook-masthead-title strong'), 'the compact masthead title must remain styled');
   assert.ok(css.includes('object-fit:contain!important'), 'the full foreground book cover must remain uncropped');
   assert.ok(css.includes('.seasonal-page-shortcut'), 'seasonal navigation styling must remain present');
   assert.ok(manifest.icons.some(icon => icon.src === './IMG_b8cfd2e4-ade5-4b7f-ba9d-c5e8f5f345d4.png'), 'uploaded logo must remain the app icon');
