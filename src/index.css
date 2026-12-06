@@ -3595,3 +3595,23 @@ header.cookbook-cover-header{
  .cookbook-cover-masthead{height:clamp(88px,24vw,116px)!important;max-height:116px!important}
  .cookbook-cover-masthead>img{object-fit:cover!important;object-position:center 50%!important}
 }
+
+
+/* Last word on masthead sizing: keep the supplied square artwork whole and compact. */
+.cookbook-cover-masthead{
+  height:clamp(104px,20vw,148px)!important;
+  min-height:0!important;max-height:148px!important;
+  padding:4px 8px!important;
+  background:#100b10!important;background-image:none!important;
+}
+.cookbook-cover-masthead>img{
+  display:block!important;width:auto!important;height:100%!important;
+  max-width:min(100%,148px)!important;max-height:100%!important;
+  object-fit:contain!important;object-position:center!important;
+  background:transparent!important;border:0!important;border-radius:0!important;
+  outline:0!important;box-shadow:none!important;padding:0!important;margin:0 auto!important;
+}
+@media(max-width:760px){
+  .cookbook-cover-masthead{height:clamp(96px,26vw,126px)!important;max-height:126px!important}
+  .cookbook-cover-masthead>img{max-width:min(100%,126px)!important;object-fit:contain!important}
+}
