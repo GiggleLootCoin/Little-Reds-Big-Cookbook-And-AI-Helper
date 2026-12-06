@@ -3615,3 +3615,72 @@ header.cookbook-cover-header{
   .cookbook-cover-masthead{height:clamp(96px,26vw,126px)!important;max-height:126px!important}
   .cookbook-cover-masthead>img{max-width:min(100%,126px)!important;object-fit:contain!important}
 }
+
+
+/* DECEMBER FIREPLACE FIX — make the video a true visible page backdrop */
+html,body,#root{background:#100b10!important}
+.app{
+  position:relative!important;
+  isolation:isolate!important;
+  min-height:100vh!important;
+  overflow:visible!important;
+  background:transparent!important;
+}
+.app .winter-atmosphere{
+  display:block!important;
+  position:fixed!important;
+  inset:0!important;
+  width:100vw!important;
+  height:100vh!important;
+  z-index:0!important;
+  opacity:1!important;
+  overflow:hidden!important;
+  pointer-events:none!important;
+  background:#100b10!important;
+}
+.app .winter-atmosphere iframe{
+  display:block!important;
+  visibility:visible!important;
+  position:absolute!important;
+  top:50%!important;
+  left:50%!important;
+  width:max(100vw,177.78vh)!important;
+  height:max(100vh,56.25vw)!important;
+  min-width:200px!important;
+  min-height:200px!important;
+  transform:translate(-50%,-50%)!important;
+  border:0!important;
+  opacity:1!important;
+  filter:none!important;
+  pointer-events:none!important;
+}
+.app .winter-atmosphere-shade{display:none!important}
+.app .winter-snowfall{z-index:2!important;pointer-events:none!important}
+.app>.ambient-lights{z-index:0!important;pointer-events:none!important}
+.app>header,.app>main,.app>.global-music-player{
+  position:relative!important;z-index:3!important;
+}
+.app>header{z-index:100!important}
+.app>main,.app>main.content,.app>main.editorial-home,
+.app main.content,.app main.editorial-home,.app main.information-page,
+.app main.tips-library-page,.app main.seasonal-holidays-page,
+.app main.hydration-page,.app main.sweets-page,.app main.gallery-page{
+  background:transparent!important;
+  background-color:transparent!important;
+  backdrop-filter:none!important;
+}
+.app>main>section,.app main.editorial-home>section{
+  background-color:transparent!important;
+}
+@media(max-width:760px){
+  .app .winter-atmosphere iframe{
+    width:max(100vw,177.78vh)!important;
+    height:max(100vh,56.25vw)!important;
+    opacity:1!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .app .winter-atmosphere,.app .winter-atmosphere iframe{
+    display:block!important;visibility:visible!important;opacity:1!important;
+  }
+}
