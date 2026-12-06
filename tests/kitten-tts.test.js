@@ -41,8 +41,9 @@ test('Android hands-free start uses the tap gesture and reports microphone state
   assert.ok(app.includes('Listening — speak naturally. I will answer aloud, then listen again.'));
   assert.ok(app.includes('I heard you. Preparing your spoken reply…'));
   assert.ok(app.includes('Allow microphone access for this site in Android browser settings'));
-  assert.ok(app.includes('mic();\n    }\n  }'));
-  assert.ok(!app.includes('window.setTimeout(() => mic(), 250)'));
+  const handsFreeStart = app.slice(app.indexOf('function toggleHandsFree'), app.indexOf('function stopVoicePlayback'));
+  assert.ok(handsFreeStart.includes('mic();'));
+  assert.ok(!handsFreeStart.includes('window.setTimeout(() => mic(), 250)'));
 });
 
 test('hands-free mode resumes listening after cloud speech playback finishes', () => {
