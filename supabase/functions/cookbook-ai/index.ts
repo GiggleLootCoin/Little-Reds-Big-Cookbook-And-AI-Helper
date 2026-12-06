@@ -298,7 +298,7 @@ async function generateHordeImage(prompt: string): Promise<Response> {
   });
 }
 
-async function generateVexaImage(prompt: string, req: Request): Promise<Response> {
+async function generateVexaImage(prompt: string, req: Request, fastFallback = false): Promise<Response> {
   const forwardedIp = req.headers.get("cf-connecting-ip") || req.headers.get("x-real-ip") || req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "";
   const headers: Record<string, string> = { "Content-Type": "application/json", Accept: "application/json" };
   if (/^[0-9a-fA-F:.]{3,64}$/.test(forwardedIp)) headers["x-forwarded-for"] = forwardedIp;
@@ -313,7 +313,7 @@ async function generateVexaImage(prompt: string, req: Request): Promise<Response
           model,
           ...(model === "hd" ? { preference: "quality" } : {}),
         }),
-        signal: AbortSignal.timeout(45000),
+        signal: AbortSignal.timeout(fastFallback ? 12000 : 45000),
       });
       const result: any = await response.json().catch(() => ({}));
       if (response.status === 429) {
@@ -331,7 +331,7 @@ async function generateVexaImage(prompt: string, req: Request): Promise<Response
         failures.push("Vexa returned an untrusted image address.");
         continue;
       }
-      const imageResponse = await fetch(imageUrl, { signal: AbortSignal.timeout(20000) });
+      const imageResponse = await fetch(imageUrl, { signal: AbortSignal.timeout(fastFallback ? 10000 : 20000) });
       if (!imageResponse.ok) {
         failures.push("Vexa image download returned HTTP " + imageResponse.status + ".");
         continue;
@@ -381,8 +381,8 @@ Deno.serve(async (req: Request) => {
       aiConfigured: Boolean(Deno.env.get("GEMINI_API_KEY")),
       liveSearchAvailable: true,
       searchProvider: "DuckDuckGo/Wiby/Search My Site",
-      imageGenerationAvailable: false,
-      imageProvider: "Vexa in-app image service (currently unavailable upstream)",
+      imageGenerationAvailable: true,
+      imageProvider: "Vexa in-app generation with optional anonymous AI Horde community fallback",
       imageFallbackAvailable: true,
       imageFallbackProvider: "FreeWebImage external generator (one free generation daily; no sign-up)",
       externalImageAlternative: "https://freewebimage.com/",
@@ -529,7 +529,7 @@ Deno.serve(async (req: Request) => {
       const prompt = cleanText(payload.prompt, 1000).trim();
       if (!prompt) return reply({ error: "Please describe the image you want to create." }, 400);
       const allowCommunityFallback = payload.allowCommunityFallback === true;
-      const vexaResponse = await generateVexaImage(prompt, req);
+      const vexaResponse = await generateVexaImage(prompt, req, allowCommunityFallback);
       if (vexaResponse.ok || !allowCommunityFallback) return vexaResponse;
       try {
         return await generateHordeImage(prompt);
