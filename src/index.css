@@ -2898,3 +2898,126 @@ header.cookbook-cover-header{
 .hydration-links a{color:#ffc49f;text-decoration:underline;text-underline-offset:3px}
 .hydration-disclaimer{padding-top:14px;border-top:1px solid #59474a;font-size:12px;color:#c9b9b2!important}
 @media(max-width:700px){.hydration-feature{grid-template-columns:1fr}.hydration-method-grid{grid-template-columns:1fr}.hydration-feature img{max-height:220px;object-fit:contain}}
+
+
+/* LITTLE RED'S WINTER HEARTH — warm burgundy, candlelight gold and gentle snowfall */
+:root{
+  --winter-wine:#641f31;
+  --winter-wine-deep:#211017;
+  --winter-gold:#d7b477;
+  --winter-cream:#fff3e4;
+}
+html,body{background:#100b10!important}
+.app{
+  background:linear-gradient(180deg,rgba(20,12,17,.18),rgba(15,11,16,.58))!important;
+  color:#fff2e7;
+}
+.winter-atmosphere{
+  position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 50% 18%,rgba(171,89,58,.22),transparent 48%),
+    linear-gradient(145deg,#1b1117,#0c1017 60%,#1b1115);
+}
+.winter-atmosphere iframe{
+  position:absolute;top:50%;left:50%;width:max(100vw,177.78vh);
+  height:max(100vh,56.25vw);transform:translate(-50%,-50%);
+  border:0;opacity:.42;filter:brightness(.62) saturate(.78);
+}
+.winter-atmosphere-shade{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse at 50% 48%,rgba(15,9,12,.12),rgba(11,10,15,.64) 78%),
+    linear-gradient(90deg,rgba(26,10,18,.38),transparent 34%,transparent 68%,rgba(16,10,17,.42)),
+    linear-gradient(0deg,rgba(13,10,15,.72),rgba(19,11,16,.12) 52%,rgba(16,10,15,.42));
+}
+.winter-snowfall{
+  position:fixed;inset:0;z-index:1;overflow:hidden;pointer-events:none;
+  contain:strict;opacity:.86;
+}
+.winter-snowfall span{
+  position:absolute;top:-12vh;display:block;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff 0,#eaf2fa 55%,rgba(220,232,246,.35) 100%);
+  box-shadow:0 0 7px rgba(238,246,255,.45);
+  opacity:0;will-change:transform,opacity;
+  animation:littleRedSnowFall linear infinite;
+}
+@keyframes littleRedSnowFall{
+  0%{transform:translate3d(0,-12vh,0) rotate(0);opacity:0}
+  9%{opacity:.72}
+  50%{transform:translate3d(calc(var(--snow-drift,0px)*.45),48vh,0) rotate(160deg);opacity:.82}
+  91%{opacity:.62}
+  100%{transform:translate3d(var(--snow-drift,0px),112vh,0) rotate(320deg);opacity:0}
+}
+.app>.ambient-lights{z-index:0!important;opacity:.68}
+.app>header,.app>main,.app>.global-music-player{position:relative;z-index:3}
+header.cookbook-cover-header{z-index:80!important}
+.cookbook-header-controls{
+  background:linear-gradient(105deg,rgba(20,11,17,.98),rgba(62,22,34,.97) 52%,rgba(18,12,18,.98))!important;
+  border-top:1px solid rgba(218,181,126,.2)!important;
+}
+.cookbook-header-controls nav button{
+  min-height:42px;padding:10px 15px;border:1px solid transparent;border-radius:11px;
+  color:#f2e2d5;font-size:10px;font-weight:800;letter-spacing:.075em;
+  transition:transform .22s ease,background .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+.cookbook-header-controls nav button:hover{
+  transform:translateY(-2px);border-color:rgba(222,183,125,.42);
+  background:rgba(179,87,75,.22);color:#fff7eb;
+}
+.cookbook-header-controls nav button.on{
+  color:#fff8ed!important;
+  background:linear-gradient(135deg,#9d3540,#5b1c30)!important;
+  border-color:rgba(228,189,130,.56)!important;
+  box-shadow:0 7px 20px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.12);
+}
+.cookbook-header-controls .install-app-button,
+.cookbook-header-controls .account-link,
+.cookbook-header-controls .seasonal-toggle{
+  min-height:40px;padding:9px 14px;border:1px solid rgba(224,188,132,.58);
+  border-radius:12px;background:linear-gradient(135deg,#6c2437,#321722);
+  color:#fff2df;font-size:9px;font-weight:900;letter-spacing:.09em;
+  box-shadow:0 5px 15px rgba(0,0,0,.22);
+  transition:transform .2s ease,filter .2s ease,box-shadow .2s ease;
+}
+.cookbook-header-controls .seasonal-toggle{
+  background:linear-gradient(135deg,#9a633a,#684025);
+  color:#fff6e5;border-color:rgba(245,204,139,.7);
+}
+.cookbook-header-controls .install-app-button:hover,
+.cookbook-header-controls .account-link:hover,
+.cookbook-header-controls .seasonal-toggle:hover{
+  transform:translateY(-2px);filter:brightness(1.13);
+  box-shadow:0 9px 22px rgba(0,0,0,.3);
+}
+.app main h1,.app main h2,.app main h3,.app main .section-title{
+  font-family:'DM Serif Display',Georgia,serif;
+  letter-spacing:-.018em;
+}
+.app main .card,.app main .recipe-card,.app main .collection-card{
+  border-radius:17px;
+  box-shadow:0 14px 34px rgba(14,8,12,.22);
+  transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease;
+}
+.app main .card:hover,.app main .recipe-card:hover,.app main .collection-card:hover{
+  transform:translateY(-3px);box-shadow:0 19px 42px rgba(14,8,12,.28);
+}
+.app main button{
+  transition:transform .18s ease,filter .18s ease,box-shadow .18s ease;
+}
+.app main button:hover{filter:brightness(1.06)}
+.app main button:active{transform:translateY(1px)}
+@media(max-width:760px){
+  .winter-atmosphere iframe{opacity:.3;filter:brightness(.55) saturate(.7)}
+  .winter-snowfall{opacity:.72}
+  .cookbook-header-controls .seasonal-toggle{min-height:36px;padding:8px 11px;font-size:8px}
+  .cookbook-header-controls nav button{min-height:40px;padding:9px 12px}
+  .app main .card,.app main .recipe-card,.app main .collection-card{border-radius:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  .winter-snowfall{display:none!important}
+  .winter-atmosphere iframe{display:none!important}
+  .app main .card,.app main .recipe-card,.app main .collection-card,
+  .cookbook-header-controls button{transition:none!important}
+  .app main .card:hover,.app main .recipe-card:hover,.app main .collection-card:hover,
+  .cookbook-header-controls button:hover{transform:none!important}
+}
