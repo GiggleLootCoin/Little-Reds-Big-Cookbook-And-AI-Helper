@@ -179,7 +179,7 @@ test('all 225+ dish inspiration starters can open the AI and request a complete 
 test('winter hearth includes a muted looping fireplace, controllable natural snowfall and reduced-motion support', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const css = await readFile(new URL('../src/index.css', import.meta.url), 'utf8');
-  assert.ok(app.includes('youtube-nocookie.com/embed/GfBX5iB0sBQ'), 'the seasonal background must include the fireplace video');
+  assert.ok(app.includes('youtube-nocookie.com/embed/mPoW7iEitPE'), 'the seasonal background must include the fireplace video');
   assert.ok(app.includes('autoplay=1&mute=1&controls=0&loop=1'), 'the fireplace must run silently as a looping background');
   assert.ok(app.includes('little-red-seasonal-motion'), 'the seasonal setting must be remembered');
   assert.ok(app.includes('SEASONAL ON') && app.includes('SEASONAL OFF'), 'readers must be able to switch seasonal effects off');
@@ -188,4 +188,22 @@ test('winter hearth includes a muted looping fireplace, controllable natural sno
   assert.ok(css.includes('@media(prefers-reduced-motion:reduce)'), 'reduced-motion preferences must be respected');
   assert.ok(css.includes('.winter-atmosphere iframe'), 'the fireplace must be layered as a background, not placed in the reading flow');
   assert.ok(css.includes('--winter-wine') && css.includes('--winter-gold'), 'the seasonal palette must use the cookbook burgundy and gold identity');
+});
+
+test('International Holidays and Seasonal Meals is a visible cookbook destination', async () => {
+  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  const css = await readFile(new URL('../src/index.css', import.meta.url), 'utf8');
+  assert.ok(app.includes("['holidays', 'Seasonal Meals']"));
+  assert.ok(app.includes("page === 'holidays'"));
+  assert.ok(app.includes('International Holidays & Seasonal Meals.'));
+  assert.ok(app.includes('A little celebration calendar'));
+  assert.ok(css.includes('.seasonal-meal-grid'));
+});
+test('seasonal toggle controls actual atmosphere and mobile header remains sticky', async () => {
+  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  const css = await readFile(new URL('../src/index.css', import.meta.url), 'utf8');
+  assert.ok(app.includes('data-seasonal-motion={seasonalMotion ? "on" : "off"}'));
+  assert.ok(app.includes('setSeasonalMotion(value => !value)'));
+  assert.ok(css.includes('.app[data-seasonal-motion="off"] .winter-atmosphere'));
+  assert.match(css, /@media\(max-width:760px\)\{\s*header\.cookbook-cover-header\{position:sticky!important/);
 });
