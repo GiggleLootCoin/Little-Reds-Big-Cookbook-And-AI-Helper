@@ -1986,7 +1986,7 @@ function App() {
         <>
           <div className="winter-atmosphere" aria-hidden="true">
             <iframe
-              src="https://www.youtube-nocookie.com/embed/mPoW7iEitPE?autoplay=1&mute=1&controls=0&loop=1&playlist=GfBX5iB0sBQ&playsinline=1&rel=0&modestbranding=1"
+              src="https://www.youtube-nocookie.com/embed/mPoW7iEitPE?autoplay=1&mute=1&controls=0&loop=1&playlist=mPoW7iEitPE&playsinline=1&rel=0&modestbranding=1"
               title="Quiet fireplace ambience"
               allow="autoplay; encrypted-media"
               tabIndex={-1}
