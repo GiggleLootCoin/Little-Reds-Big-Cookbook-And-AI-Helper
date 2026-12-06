@@ -175,7 +175,7 @@ test('all 225+ dish inspiration starters can open the AI and request a complete 
 test('winter hearth includes a muted looping fireplace, controllable natural snowfall and reduced-motion support', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const css = await readFile(new URL('../src/index.css', import.meta.url), 'utf8');
-  assert.ok(app.includes('youtube-nocookie.com/embed/mPoW7iEitPE'), 'the seasonal background must include the fireplace video');
+  assert.ok(app.includes('youtube.com/embed/L_LUpnjgPso'), 'the seasonal background must include the fireplace video');
   assert.ok(app.includes('autoplay=1&mute=1&controls=0&loop=1'), 'the fireplace must run silently as a looping background');
   assert.ok(app.includes('little-red-seasonal-motion'), 'the seasonal setting must be remembered');
   assert.ok(app.includes('SEASONAL ON') && app.includes('SEASONAL OFF'), 'readers must be able to switch seasonal effects off');
@@ -206,8 +206,8 @@ test('seasonal toggle controls actual atmosphere and mobile header remains stick
 
 test('fireplace loop playlist matches the embedded fireplace video', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
-  assert.ok(app.includes('youtube-nocookie.com/embed/mPoW7iEitPE'));
-  assert.ok(app.includes('loop=1&playlist=mPoW7iEitPE'));
+  assert.ok(app.includes('youtube.com/embed/L_LUpnjgPso'));
+  assert.ok(app.includes('loop=1&playlist=L_LUpnjgPso'));
   assert.ok(!app.includes('playlist=GfBX5iB0sBQ'));
 });
 
