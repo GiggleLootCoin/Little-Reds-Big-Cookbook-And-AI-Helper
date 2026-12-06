@@ -2011,19 +2011,22 @@ function App() {
       <header className="cookbook-cover-header">
         <div
           className="cookbook-cover-masthead"
-          aria-label="Little Red’s Big Cookbook logo and background artwork"
+          aria-label="Little Red’s Big Cookbook by LittleRedBigSmile"
         >
-          <div className="cookbook-cover-masthead-backdrop" aria-hidden="true">
-            <img src={appImage('images/cookbook-cover-original.png')} alt="" loading="eager" decoding="async"/>
-          </div>
           <img
-            src={appImage('images/cookbook-cover-original.png')}
-            alt="Little Red’s Big Cookbook cover artwork by LittleRedBigSmile"
-            width="1024"
-            height="1024"
+            src={appImage('images/little-red-cover-art.svg')}
+            alt=""
+            aria-hidden="true"
+            width="1600"
+            height="900"
             fetchPriority="high"
             decoding="async"
           />
+          <div className="cookbook-masthead-title">
+            <span>LITTLE RED’S BIG</span>
+            <strong>COOKBOOK</strong>
+            <small>CREATED BY LittleRedBigSmile</small>
+          </div>
         </div>
         <div className="cookbook-header-controls">
         <nav role="tablist" aria-label="Main cookbook sections">
