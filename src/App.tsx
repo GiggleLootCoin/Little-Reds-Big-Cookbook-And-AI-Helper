@@ -854,25 +854,25 @@ const kitchenLaughs = {
     {title:"THE GROUP CHAT AT DINNER TIME",cast:"THE COOK · THE HUNGRY ONE · THE PHONE",lines:[["THE COOK","Food will be ready shortly."],["THE HUNGRY ONE","How shortly?"],["THE COOK","When it's ready."],["THE HUNGRY ONE","Can you give me a time?"],["THE PHONE","You've sent seven messages asking the same question."],["THE HUNGRY ONE","I'm just checking."],["THE COOK","I'm cooking, not running a live broadcast."],["THE PHONE","Would you like me to set a reminder to stop asking?"],["THE HUNGRY ONE","No."],["THE COOK","Good. Dinner is nearly ready."]]}
   ],
   monologues: [
-    {title:"I WENT OUT FOR ONE THING",text:"There was a plan. A simple plan. One thing to pick up, then home. No drama, no wandering about, no getting distracted. In and out. Easy.
+    {title:"I WENT OUT FOR ONE THING",text:`There was a plan. A simple plan. One thing to pick up, then home. No drama, no wandering about, no getting distracted. In and out. Easy.
 
 Then I spotted something useful. Then something else caught my eye. Then I remembered an ingredient I'd been meaning to get. Before long, the original mission had disappeared under a pile of perfectly reasonable little decisions.
 
 I got home, unpacked everything and discovered the one thing I actually needed was still sitting on the list. Of course it was. The list had done its job. I was the weak link.
 
-Still, there are ingredients to work with and a dinner to make. We'll call it a creative shopping trip and try again next time. The list is coming with me, and this time we're having a proper conversation."},
-    {title:"THE GREAT DINNER DEBATE",text:"There's a particular moment when you open the cupboard, look at what's there and expect the ingredients to put their hands up and volunteer a plan.
+Still, there are ingredients to work with and a dinner to make. We'll call it a creative shopping trip and try again next time. The list is coming with me, and this time we're having a proper conversation.`},
+    {title:"THE GREAT DINNER DEBATE",text:`There's a particular moment when you open the cupboard, look at what's there and expect the ingredients to put their hands up and volunteer a plan.
 
 A bit of this, a little of that, something that needs using and one item that has been waiting patiently for its big moment. You don't need a complicated production. You need a good idea and a bit of imagination.
 
 Then somebody appears and asks what you're making. You haven't decided yet. You're still in the planning department. The kitchen is open, the meeting is in progress and the committee has not reached a decision.
 
-Give it a minute. A few simple ingredients can become a proper meal when you put them together with a bit of thought. And if anyone asks again before you've finished deciding, they can join the committee and bring a useful suggestion."},
-    {title:"A LITTLE PERSPECTIVE, PLEASE",text:"Some days everything seems to take twice as long as it should. You set out to do one thing and five other things turn up demanding attention. The smallest inconvenience suddenly wants to be the headline act.
+Give it a minute. A few simple ingredients can become a proper meal when you put them together with a bit of thought. And if anyone asks again before you've finished deciding, they can join the committee and bring a useful suggestion.`},
+    {title:"A LITTLE PERSPECTIVE, PLEASE",text:`Some days everything seems to take twice as long as it should. You set out to do one thing and five other things turn up demanding attention. The smallest inconvenience suddenly wants to be the headline act.
 
 And sometimes you just have to stop for a second, have a little laugh at the whole performance and remind yourself that not every moment needs a dramatic soundtrack. Some things need sorting. Some things can wait. Some things are genuinely funny once you've stopped being annoyed about them.
 
-So take a breath, have a look at what's actually in front of you and do the next sensible thing. No grand speech required. No perfect performance. Just one thing at a time, and a little room for a smile along the way."}
+So take a breath, have a look at what's actually in front of you and do the next sensible thing. No grand speech required. No perfect performance. Just one thing at a time, and a little room for a smile along the way.`}
   ]
 };
 const ideaCollections = [
