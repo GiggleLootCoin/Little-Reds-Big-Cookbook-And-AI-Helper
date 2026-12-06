@@ -1170,6 +1170,13 @@ function App() {
     });
     return () => { alive = false; subscription.unsubscribe(); };
   }, []);
+  const [seasonalMotion, setSeasonalMotion] = useState<boolean>(() => {
+    try { return localStorage.getItem('little-red-seasonal-motion') !== 'off'; }
+    catch { return true; }
+  });
+  useEffect(() => {
+    try { localStorage.setItem('little-red-seasonal-motion', seasonalMotion ? 'on' : 'off'); } catch {}
+  }, [seasonalMotion]);
   const [favoriteMusicOpen, setFavoriteMusicOpen] = useState(true);
   const [favoriteMusicSize, setFavoriteMusicSize] = useState<'tiny' | 'small' | 'large'>('tiny');
   const [favoriteMusicWidth, setFavoriteMusicWidth] = useState(216);
@@ -1974,11 +1981,37 @@ function App() {
   return (
     <div className="app">
       <div className="ambient-lights" aria-hidden="true"><i/><i/><i/><i/></div>
+      {seasonalMotion && (
+        <>
+          <div className="winter-atmosphere" aria-hidden="true">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/GfBX5iB0sBQ?autoplay=1&mute=1&controls=0&loop=1&playlist=GfBX5iB0sBQ&playsinline=1&rel=0&modestbranding=1"
+              title="Quiet fireplace ambience"
+              allow="autoplay; encrypted-media"
+              tabIndex={-1}
+            />
+            <div className="winter-atmosphere-shade" />
+          </div>
+          <div className="winter-snowfall" aria-hidden="true">
+            {Array.from({ length: 34 }, (_, i) => {
+              const size = 2 + (i % 4);
+              return <span key={i} style={{
+                left: `${(i * 37) % 100}%`,
+                animationDelay: `-${(i * 13) % 25}s`,
+                animationDuration: `${14 + (i * 7) % 18}s`,
+                width: `${size}px`,
+                height: `${size}px`,
+                '--snow-drift': `${((i * 19) % 80) - 40}px`,
+              } as React.CSSProperties} />;
+            })}
+          </div>
+        </>
+      )}
       <header className="cookbook-cover-header">
         <div
           className="cookbook-cover-masthead"
           aria-label="Little Red’s Big Cookbook cover artwork"
-          style={{ backgroundImage: `url("${appImage('images/cookbook-cover-original.png')}")` }}
+          style={{ backgroundImage: `url("${appImage('IMG_b8cfd2e4-ade5-4b7f-ba9d-c5e8f5f345d4.png')}")` }}
         >
           <img
             src={appImage('images/cookbook-cover-original.png')}
@@ -2010,6 +2043,13 @@ function App() {
         </nav>
         <div className="header-actions">
           <button type="button" className="install-app-button" onClick={handleInstall} aria-label="Install Little Red’s Big Cookbook">{installPrompt ? '↓ INSTALL APP' : '＋ INSTALL APP'}</button>
+          <button
+            type="button"
+            className="seasonal-toggle"
+            aria-pressed={seasonalMotion}
+            onClick={() => setSeasonalMotion(value => !value)}
+            title={seasonalMotion ? 'Turn off the fireplace and snowfall effects' : 'Turn on the fireplace and snowfall effects'}
+          >{seasonalMotion ? '✦ SEASONAL ON' : '✧ SEASONAL OFF'}</button>
           <button type="button" className="account-link" onClick={() => setPage('account')}>{authUser ? 'MY ACCOUNT' : 'SIGN IN'}</button>
         </div>
         </div>
