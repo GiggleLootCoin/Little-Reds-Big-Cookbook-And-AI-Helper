@@ -303,7 +303,8 @@ async function generateVexaImage(prompt: string, req: Request, fastFallback = fa
   const headers: Record<string, string> = { "Content-Type": "application/json", Accept: "application/json" };
   if (/^[0-9a-fA-F:.]{3,64}$/.test(forwardedIp)) headers["x-forwarded-for"] = forwardedIp;
   const failures: string[] = [];
-  for (const model of ["flux", "hd"]) {
+  const imageModels = fastFallback ? ["flux"] : ["flux", "hd"];
+  for (const model of imageModels) {
     try {
       const response = await fetch(VEXA_IMAGE_API, {
         method: "POST",
