@@ -3213,7 +3213,9 @@ header.cookbook-cover-header{
   margin:0!important;padding:5px 12px!important;overflow:hidden!important;
   background:rgba(12,9,12,.26)!important;border:0!important;
 }
-.cookbook-cover-masthead:before,.cookbook-cover-masthead:after{display:none!important;content:none!important}
+.cookbook-cover-masthead{background-color:#100b10!important;background-position:center 43%!important;background-size:cover!important;background-repeat:no-repeat!important}
+.cookbook-cover-masthead:before{content:""!important;display:block!important;position:absolute!important;inset:-12px!important;z-index:0!important;background-image:inherit!important;background-position:center 43%!important;background-size:cover!important;filter:blur(12px) brightness(.28) saturate(.82)!important;transform:scale(1.05)!important}
+.cookbook-cover-masthead:after{content:""!important;display:block!important;position:absolute!important;inset:0!important;z-index:0!important;background:linear-gradient(90deg,rgba(9,6,9,.18),transparent 25%,transparent 75%,rgba(9,6,9,.18))!important;pointer-events:none!important}
 .cookbook-cover-masthead>img{
   display:block!important;width:auto!important;height:100%!important;
   max-width:100%!important;max-height:100%!important;min-width:0!important;
