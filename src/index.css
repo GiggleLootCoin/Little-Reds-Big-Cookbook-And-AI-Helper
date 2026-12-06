@@ -4097,3 +4097,14 @@ body>.winter-atmosphere .winter-atmosphere-shade{position:absolute!important;ins
 #root .app .winter-snowfall{position:fixed!important;inset:0!important;z-index:2!important;pointer-events:none!important}
 @media(max-width:760px){body>.winter-atmosphere iframe{width:max(100vw,177.78vh)!important;height:max(100vh,56.25vw)!important}}
 @media(prefers-reduced-motion:reduce){#root .app .winter-snowfall{display:none!important}}
+
+.fireplace-start-control{
+ position:fixed!important;right:14px!important;bottom:calc(18px + env(safe-area-inset-bottom))!important;z-index:9999!important;
+ max-width:calc(100vw - 28px)!important;padding:11px 15px!important;
+ border:1px solid rgba(240,198,143,.7)!important;border-radius:999px!important;
+ background:rgba(31,17,18,.88)!important;color:#fff3e5!important;
+ box-shadow:0 6px 24px rgba(0,0,0,.35)!important;
+ font-size:10px!important;font-weight:900!important;letter-spacing:.08em!important;
+ backdrop-filter:blur(8px)!important;-webkit-backdrop-filter:blur(8px)!important;
+}
+.fireplace-start-control:active{transform:scale(.97)}
