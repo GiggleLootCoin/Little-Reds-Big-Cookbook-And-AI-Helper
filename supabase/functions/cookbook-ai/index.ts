@@ -220,6 +220,84 @@ function rateLimitExceeded(req: Request) {
 }
 
 const VEXA_IMAGE_API = "https://vexa-ai.pages.dev/image";
+async function generateHordeImage(prompt: string): Promise<Response> {
+  const base = "https://aihorde.net/api/v2";
+  const headers = {
+    "Content-Type": "application/json",
+    "apikey": "0000000000",
+    "Client-Agent": "LittleRedsBigCookbook:1.0",
+  };
+  const submitted = await fetch(base + "/generate/async", {
+    method: "POST",
+    headers,
+    body: JSON.stringify({
+      prompt: prompt + ", high quality, carefully composed",
+      params: { width: 512, height: 512, steps: 20, n: 1 },
+      nsfw: false,
+      censor_nsfw: true,
+      trusted_workers: false,
+    }),
+    signal: AbortSignal.timeout(15000),
+  });
+  const accepted: any = await submitted.json().catch(() => ({}));
+  if (!submitted.ok || typeof accepted?.id !== "string") {
+    throw new Error("AI Horde could not accept the anonymous request: " + String(accepted?.message || accepted?.error || submitted.status).slice(0, 220));
+  }
+  const requestId = accepted.id;
+  const deadline = Date.now() + 85000;
+  let completed = false;
+  while (Date.now() < deadline) {
+    await new Promise(resolve => setTimeout(resolve, 2500));
+    const checkResponse = await fetch(base + "/generate/check/" + encodeURIComponent(requestId), {
+      headers: { "apikey": "0000000000", "Client-Agent": "LittleRedsBigCookbook:1.0" },
+      signal: AbortSignal.timeout(10000),
+    });
+    const check: any = await checkResponse.json().catch(() => ({}));
+    if (!checkResponse.ok) throw new Error("AI Horde status check returned HTTP " + checkResponse.status);
+    if (check?.faulted === true) throw new Error("AI Horde could not find a compatible volunteer worker for this request.");
+    if (check?.done === true) { completed = true; break; }
+  }
+  if (!completed) {
+    return reply({
+      error: "The free community image queue is busy. Your request was accepted but did not finish within 85 seconds. Try again later or use the FreeWebImage alternative.",
+      requestId,
+      externalUrl: "https://aihorde.net/generate/image",
+    }, 504);
+  }
+  const statusResponse = await fetch(base + "/generate/status/" + encodeURIComponent(requestId), {
+    headers: { "apikey": "0000000000", "Client-Agent": "LittleRedsBigCookbook:1.0" },
+    signal: AbortSignal.timeout(12000),
+  });
+  const status: any = await statusResponse.json().catch(() => ({}));
+  const generatedUrl = status?.generations?.[0]?.img;
+  if (!statusResponse.ok || typeof generatedUrl !== "string") {
+    throw new Error("AI Horde finished without returning an image.");
+  }
+  const imageUrl = new URL(generatedUrl);
+  if (imageUrl.protocol !== "https:") throw new Error("AI Horde returned an unsupported image address.");
+  const imageResponse = await fetch(imageUrl, { signal: AbortSignal.timeout(15000) });
+  if (!imageResponse.ok) throw new Error("AI Horde image download returned HTTP " + imageResponse.status);
+  const bytes = new Uint8Array(await imageResponse.arrayBuffer());
+  if (!bytes.length || bytes.length > 9000000) throw new Error("AI Horde returned an empty image or an image larger than 9 MB.");
+  const headerMime = (imageResponse.headers.get("content-type") || "").split(";")[0].toLowerCase();
+  let mimeType = "";
+  if (bytes.length >= 8 && bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47) mimeType = "image/png";
+  else if (bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) mimeType = "image/jpeg";
+  else if (bytes.length >= 12 && bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[8] === 0x57 && bytes[9] === 0x45 && bytes[10] === 0x42 && bytes[11] === 0x50) mimeType = "image/webp";
+  else if (["image/png", "image/jpeg", "image/webp"].includes(headerMime)) mimeType = headerMime;
+  if (!mimeType) throw new Error("AI Horde returned an unsupported image format.");
+  let binary = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, Math.min(i + 0x8000, bytes.length)));
+  return reply({
+    done: true,
+    image: btoa(binary),
+    mimeType,
+    mode: "aihorde-free-image",
+    model: String(status?.generations?.[0]?.model || "AI Horde community model"),
+    source: "AI Horde volunteer workers",
+  });
+}
+
 async function generateVexaImage(prompt: string, req: Request): Promise<Response> {
   const forwardedIp = req.headers.get("cf-connecting-ip") || req.headers.get("x-real-ip") || req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "";
   const headers: Record<string, string> = { "Content-Type": "application/json", Accept: "application/json" };
@@ -450,7 +528,19 @@ Deno.serve(async (req: Request) => {
     if (route === "/api/generate-image") {
       const prompt = cleanText(payload.prompt, 1000).trim();
       if (!prompt) return reply({ error: "Please describe the image you want to create." }, 400);
-      return await generateVexaImage(prompt, req);
+      const allowCommunityFallback = payload.allowCommunityFallback === true;
+      const vexaResponse = await generateVexaImage(prompt, req);
+      if (vexaResponse.ok || !allowCommunityFallback) return vexaResponse;
+      try {
+        return await generateHordeImage(prompt);
+      } catch (error) {
+        const detail = error instanceof Error ? error.message.slice(0, 220) : "AI Horde image generation failed.";
+        return reply({
+          error: "The built-in image service and the opted-in community fallback are both unavailable right now. " + detail,
+          externalUrl: "https://freewebimage.com/",
+          communityUrl: "https://aihorde.net/generate/image",
+        }, 502);
+      }
     }
 
     return reply({ error: "Unknown AI route: " + route }, 404);
