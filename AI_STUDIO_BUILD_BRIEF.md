@@ -87,3 +87,5 @@ Do not claim physical-device testing unless it has actually happened. Do not cal
 
 
 <!-- [horde-smoke] -->
+
+<!-- [horde-smoke] verify the deployed community image route -->
