@@ -23,9 +23,9 @@ test('installable manifest uses the latest uploaded creator logo as its app icon
   assert.ok(manifest.icons.some(icon => icon.src === './images/cookbook-app-icon-maskable.svg' && icon.type === 'image/svg+xml' && icon.purpose === 'maskable'));
   assert.ok(manifest.icons.some(icon => icon.sizes === '1024x1024' && icon.src === './images/cookbook-cover-original.png'));
   assert.ok(manifest.icons.some(icon => icon.sizes === '512x512' && icon.src === './images/cookbook-app-icon-maskable.svg'));
-  assert.equal(manifest.icons.length, 4);
+  assert.equal(manifest.icons.length, 3);
   const maskable = await readFile(new URL('../public/images/cookbook-app-icon-maskable.svg', import.meta.url), 'utf8');
-  assert.ok(maskable.includes('../images/cookbook-cover-original.png'), 'maskable icon must use the latest locally bundled creator artwork');
+  assert.ok(maskable.includes('./cookbook-cover-original.png'), 'maskable icon must use the latest locally bundled creator artwork');
   const cookbookCover = await readFile(new URL('../public/images/cookbook-cover-original.png', import.meta.url));
   const latestLogo = await readFile(new URL('../public/IMG_b8cfd2e4-ade5-4b7f-ba9d-c5e8f5f345d4.png', import.meta.url));
   assert.ok(cookbookCover.length > 1000, 'the original cookbook cover artwork must be bundled');
