@@ -35,3 +35,17 @@ test('installable manifest uses the latest uploaded creator logo as its app icon
   assert.ok(html.includes('rel="icon" type="image/png" href="./IMG_b8cfd2e4-ade5-4b7f-ba9d-c5e8f5f345d4.png"'));
   assert.ok(html.includes('rel="apple-touch-icon" href="./IMG_b8cfd2e4-ade5-4b7f-ba9d-c5e8f5f345d4.png'));
 });
+
+
+test('fireside visual redesign uses the original looping fireplace and loads after legacy styles', async () => {
+  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  const entry = await readFile(new URL('../src/main.tsx', import.meta.url), 'utf8');
+  const design = await readFile(new URL('../src/redesign.css', import.meta.url), 'utf8');
+  assert.ok(app.includes("appImage('1796534781944.gif')"), 'the uploaded looping fireplace must be the backdrop asset');
+  assert.ok(app.includes('winter-fireplace-gif'), 'the fireplace image must use its dedicated backdrop class');
+  assert.ok(entry.includes("import './redesign.css'"), 'the redesign must load in the production entry point');
+  assert.ok(entry.indexOf("import './redesign.css'") > entry.indexOf("import './index.css'"), 'the redesign must override legacy styles');
+  assert.ok(design.includes('object-fit:cover!important'), 'the fireplace must cover the viewport');
+  assert.ok(design.includes('grid-template-columns:1fr!important'), 'mobile recipe grids must collapse to one column');
+  assert.ok(design.includes('cookbook-cover-masthead>img'), 'the supplied cover must be fitted in the masthead');
+});
