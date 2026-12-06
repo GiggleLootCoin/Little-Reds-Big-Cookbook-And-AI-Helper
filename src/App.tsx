@@ -1988,15 +1988,15 @@ function App() {
       <header className="cookbook-cover-header">
         <div
           className="cookbook-cover-masthead"
-          aria-label="Little Red’s Big Cookbook cover artwork"
-          style={{ backgroundImage: `url("${appImage('IMG_b8cfd2e4-ade5-4b7f-ba9d-c5e8f5f345d4.png')}")` }}
+          aria-label="Little Red’s Big Cookbook logo and original background artwork"
         >
           <img
-            src={appImage('images/cookbook-cover-original.png')}
-            alt="Little Red’s Big Cookbook — original cover artwork by LittleRedBigSmile"
+            src={appImage('IMG_b8cfd2e4-ade5-4b7f-ba9d-c5e8f5f345d4.png')}
+            alt="Little Red’s Big Cookbook logo and background by LittleRedBigSmile"
             width="1024"
             height="1024"
             fetchPriority="high"
+            decoding="async"
           />
         </div>
         <div className="cookbook-header-controls">
