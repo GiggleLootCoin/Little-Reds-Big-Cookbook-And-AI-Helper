@@ -1965,7 +1965,7 @@ function App() {
           {typeof document !== 'undefined' && createPortal(
             <div className="winter-atmosphere" aria-hidden="true">
               <iframe
-                src="https://www.youtube-nocookie.com/embed/j9fYZzfCrd0?autoplay=1&mute=1&controls=0&loop=1&playlist=j9fYZzfCrd0&playsinline=1&rel=0&modestbranding=1"
+                src="https://www.youtube.com/embed/j9fYZzfCrd0?autoplay=1&mute=1&controls=0&loop=1&playlist=j9fYZzfCrd0&playsinline=1&rel=0&modestbranding=1"
                 title="Christmas fireplace and crackling fire background video"
                 allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
                 referrerPolicy="strict-origin-when-cross-origin"
