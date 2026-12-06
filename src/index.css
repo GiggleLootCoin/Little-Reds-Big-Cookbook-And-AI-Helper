@@ -3807,7 +3807,7 @@ header.cookbook-cover-header{
  position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;
  height:100dvh!important;display:block!important;visibility:visible!important;
  opacity:1!important;z-index:0!important;pointer-events:none!important;
- background:#100b10 url("https://img.youtube.com/vi/j9fYZzfCrd0/hqdefault.jpg") center/cover no-repeat!important;
+ background:#100b10 url("https://img.youtube.com/vi/2L-8AEAJ1FY/hqdefault.jpg") center/cover no-repeat!important;
 }
 .app .winter-atmosphere iframe{
  display:block!important;visibility:visible!important;opacity:1!important;
@@ -3928,7 +3928,7 @@ body{margin:0!important;background:#100b10!important}
   position:fixed!important;inset:0!important;
   width:100vw!important;height:100vh!important;height:100dvh!important;
   z-index:0!important;overflow:hidden!important;pointer-events:none!important;
-  background:#100b10 url("https://img.youtube.com/vi/j9fYZzfCrd0/maxresdefault.jpg") center/cover no-repeat!important;
+  background:#100b10 url("https://img.youtube.com/vi/2L-8AEAJ1FY/maxresdefault.jpg") center/cover no-repeat!important;
 }
 .app .winter-atmosphere iframe{
   display:block!important;visibility:visible!important;opacity:1!important;
@@ -4026,7 +4026,7 @@ body>.winter-atmosphere{
   width:100vw!important;height:100vh!important;height:100dvh!important;
   display:block!important;visibility:visible!important;opacity:1!important;
   z-index:0!important;overflow:hidden!important;pointer-events:none!important;
-  background:#100b10 url("https://img.youtube.com/vi/j9fYZzfCrd0/maxresdefault.jpg") center center/cover no-repeat!important;
+  background:#100b10 url("https://img.youtube.com/vi/2L-8AEAJ1FY/maxresdefault.jpg") center center/cover no-repeat!important;
 }
 body>.winter-atmosphere iframe{
   position:absolute!important;top:50%!important;left:50%!important;
@@ -4083,7 +4083,7 @@ body>.winter-atmosphere .winter-atmosphere-shade{
 /* FIREPLACE: one body-level video layer; clear opaque page canvases. */
 html,body{min-height:100%!important;margin:0!important;background:#100b10!important}
 body{position:relative!important}
-body>.winter-atmosphere{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;display:block!important;visibility:visible!important;opacity:1!important;overflow:hidden!important;z-index:0!important;pointer-events:none!important;background:#100b10 url("https://img.youtube.com/vi/j9fYZzfCrd0/hqdefault.jpg") center/cover no-repeat!important}
+body>.winter-atmosphere{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;display:block!important;visibility:visible!important;opacity:1!important;overflow:hidden!important;z-index:0!important;pointer-events:none!important;background:#100b10 url("https://img.youtube.com/vi/2L-8AEAJ1FY/hqdefault.jpg") center/cover no-repeat!important}
 body>.winter-atmosphere iframe{position:absolute!important;left:50%!important;top:50%!important;width:max(100vw,177.78vh)!important;height:max(100vh,56.25vw)!important;min-width:0!important;min-height:0!important;transform:translate(-50%,-50%)!important;display:block!important;visibility:visible!important;opacity:1!important;border:0!important;background:transparent!important;pointer-events:none!important}
 body>.winter-atmosphere .winter-atmosphere-shade{position:absolute!important;inset:0!important;background:rgba(12,7,10,.06)!important;pointer-events:none!important}
 #root{position:relative!important;z-index:1!important;isolation:auto!important;min-height:100vh!important;background:transparent!important;background-color:transparent!important}
