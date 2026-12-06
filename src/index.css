@@ -4108,3 +4108,27 @@ body>.winter-atmosphere .winter-atmosphere-shade{position:absolute!important;ins
  backdrop-filter:blur(8px)!important;-webkit-backdrop-filter:blur(8px)!important;
 }
 .fireplace-start-control:active{transform:scale(.97)}
+
+
+/* Original uploaded looping fireplace GIF — no iframe, no opaque page canvas. */
+body>.winter-atmosphere{
+  position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;
+  display:block!important;visibility:visible!important;opacity:1!important;overflow:hidden!important;
+  z-index:0!important;pointer-events:none!important;background:#100b10!important;
+}
+body>.winter-atmosphere .winter-fireplace-gif{
+  position:absolute!important;inset:0!important;display:block!important;
+  width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;
+  object-fit:cover!important;object-position:center center!important;
+  opacity:1!important;visibility:visible!important;border:0!important;
+}
+body>.winter-atmosphere .winter-atmosphere-shade{
+  position:absolute!important;inset:0!important;background:rgba(12,7,10,.10)!important;pointer-events:none!important;
+}
+#root{position:relative!important;z-index:1!important;isolation:auto!important;min-height:100vh!important;background:transparent!important;background-color:transparent!important}
+#root .app{position:relative!important;z-index:auto!important;isolation:auto!important;min-height:100vh!important;min-height:100dvh!important;overflow:visible!important;background:transparent!important;background-color:transparent!important}
+#root .app>header,#root .app>main,#root .app>footer{background:transparent!important;background-color:transparent!important}
+#root .app main{background:transparent!important;background-color:transparent!important}
+@media(max-width:760px){
+ body>.winter-atmosphere .winter-fireplace-gif{object-fit:cover!important;object-position:center center!important}
+}
