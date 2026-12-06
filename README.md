@@ -85,7 +85,7 @@ npx tsc --noEmit
 npm run build
 ```
 
-The push workflow runs automated tests, TypeScript checks, production builds and GitHub Pages deployment. Live-provider smoke checks are deliberately opt-in to protect free quotas: `[live-smoke]` checks guest AI and live search, `[tts-smoke]` checks cloud voice, and `[image-smoke]` checks in-app image generation.
+The push workflow runs automated tests, TypeScript checks, production builds and GitHub Pages deployment. Live-provider smoke checks are deliberately opt-in to protect free quotas: `[live-smoke]` checks guest AI and live search, `[tts-smoke]` checks cloud voice, `[image-smoke]` checks the built-in image provider, and `[horde-smoke]` checks the consent-based AI Horde fallback.
 
 
 ## Guest AI, section photography and installation
