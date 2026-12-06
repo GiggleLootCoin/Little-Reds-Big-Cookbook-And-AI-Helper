@@ -3298,3 +3298,51 @@ html,body,#root{background:#100b10!important}
 .app .seasonal-holiday-intro,.app .seasonal-calendar,.app .seasonal-meal-grid article,.app .international-calendar-grid article,.app .editorial-feature,.app .collection-preview{box-shadow:0 14px 34px rgba(0,0,0,.2);backdrop-filter:blur(5px)}
 .cookbook-header-controls{background:rgba(19,10,16,.88)!important;backdrop-filter:blur(10px)!important}
 @media(max-width:760px){.app{overflow:visible!important}.app>main.content,.app>main.editorial-home,.app>main.tips-library-page,.app>main.information-page,.app>main.seasonal-holidays-page{background:transparent!important}.app main.content{background:transparent!important}.winter-atmosphere iframe{opacity:.98!important}}
+
+
+/* TRUE FIREPLACE BACKDROP — keep large page surfaces translucent, not just main */
+.app,.app>main,.app>main.content,.app>.editorial-home{
+  background:transparent!important;
+}
+.app .signature-cover{
+  background:linear-gradient(90deg,rgba(23,13,18,.48),rgba(23,13,18,.22))!important;
+}
+.app .signature-copy{
+  background:linear-gradient(145deg,rgba(29,14,19,.62),rgba(39,19,25,.48))!important;
+  backdrop-filter:blur(3px);
+}
+.app .signature-image{background:rgba(30,20,20,.16)!important}
+.app .editorial-feature,.app .collection-preview{
+  background:rgba(20,14,18,.30)!important;
+}
+.app .feature-heading,.app .feature-layout,.app .collection-grid,
+.app .ingredient-section,.app .companion-strip{
+  background:transparent!important;
+}
+.app .feature-main{
+  background:rgba(20,14,18,.34)!important;
+}
+.app .opening-slideshow,.app .opening-slide-frame{
+  background:rgba(16,10,14,.08)!important;
+}
+.app .editorial-ribbon{
+  background:rgba(130,43,48,.76)!important;
+}
+.app .seasonal-holiday-intro,
+.app .seasonal-calendar,
+.app .seasonal-meal-grid article,
+.app .international-calendar-grid article,
+.app .tips-topic,.app .tips-special-topic,
+.app .sweet-facts,.app .idea-library article{
+  background:rgba(30,20,25,.46)!important;
+}
+.app .ingredient-callout{
+  background:rgba(40,25,30,.42)!important;
+}
+.app .winter-atmosphere{z-index:0!important}
+.app .winter-snowfall{z-index:2!important}
+.app>header,.app>main,.app>.global-music-player{position:relative;z-index:3}
+@media(max-width:760px){
+  .app .signature-copy{background:rgba(29,14,19,.62)!important}
+  .app .editorial-feature,.app .collection-preview{background:rgba(20,14,18,.30)!important}
+}
