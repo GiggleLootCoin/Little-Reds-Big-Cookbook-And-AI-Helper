@@ -16,7 +16,7 @@ This is a **free, public, phone-first cookbook pilot**. Browsing, the AI helper 
 
 ## Visual identity and creator voice
 
-- The full-width masthead uses `public/images/cookbook-cover-original.png` as the original cover artwork, fitted edge-to-edge responsively without a white tile or separate logo box. The app icon uses the creator's uploaded `IMG_b8cfd2e4-ade5-4b7f-ba9d-c5e8f5f345d4.png`.
+- The masthead uses `public/images/cookbook-cover-original.png` twice as a single composition: a softened, full-width backdrop fills the banner while the complete original transparent book cover stays crisp, centered and uncropped in front. No white tile or separate logo box. The app icon uses the creator's uploaded `IMG_b8cfd2e4-ade5-4b7f-ba9d-c5e8f5f345d4.png`.
 - The permanent fireside background is the original uploaded `1796534781944.gif` at the repository root. Render it as a fixed, full-viewport background behind the app; do not replace it with a YouTube iframe, generated still, or another video.
 - The front page and page shells remain mostly transparent so the fireplace is visible. Use solid, high-contrast text and translucent, intentionally designed cards for readability. Never apply blanket opaque backgrounds to every nested element or global wildcard background resets.
 - Use the established black, deep burgundy/red and warm-gold visual identity. Keep the header, navigation, recipe pages, seasonal pages, hydration, Laughs, account, AI chat, gallery and footer visually consistent while giving each section its own clear layout.
