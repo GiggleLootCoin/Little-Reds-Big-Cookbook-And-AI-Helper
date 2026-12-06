@@ -26,7 +26,7 @@ A phone-first, installable cookbook and general-purpose AI helper. The cookbook 
 - A page translation control powered by Google’s website translation service, plus spoken page reading through cloud neural TTS.
 - YouTube playlists in a movable player. Playback begins only when the visitor opens and plays the player.
 - Dish-specific recipe photography, regional food images and an in-app photo credits/licences page and a public reference shelf linking to WHO, NHS, Food Standards Agency and RHS guidance. Personal recipes do not borrow an unrelated stock photograph.
-- Installable Progressive Web App support on compatible browsers. The app shell and previously cached assets may be available offline; AI, search, translation and image services require an internet connection.
+- Installable Progressive Web App support on compatible browsers. The winter fireplace is bundled as a 30-frame animated GIF with an infinite loop and is checked during every production build. The app shell and previously cached assets may be available offline; AI, search, translation and image services require an internet connection.
 
 ## Expanded food idea library
 
