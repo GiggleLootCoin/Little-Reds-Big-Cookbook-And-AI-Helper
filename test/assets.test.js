@@ -31,12 +31,12 @@ test('original cookbook cover stays intact in the responsive header and uploaded
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
   const latestLogo = await readFile(new URL('../public/IMG_b8cfd2e4-ade5-4b7f-ba9d-c5e8f5f345d4.png', import.meta.url));
   assert.ok(app.includes('className="cookbook-cover-masthead"'));
-  assert.ok(app.includes("src={appImage('images/cookbook-cover-original.png')}"), 'original full cover is the header image');
+  assert.ok(app.includes("src={appImage('images/little-red-cover-art.svg')}"), 'compact creator-supplied artwork is the header image');
   const header = app.slice(app.indexOf('<header className="cookbook-cover-header">'), app.indexOf('</header>'));
-  assert.ok(header.includes("images/cookbook-cover-original.png"), 'original full cover is used in the header');
-  assert.ok(app.includes('alt="Little Red’s Big Cookbook cover artwork by LittleRedBigSmile"'));
-  assert.ok(header.includes('className="cookbook-cover-masthead-backdrop"'), 'the banner is filled by a softened echo of the same cover');
-  assert.ok(css.includes('.cookbook-cover-masthead-backdrop img'), 'the blurred background image fills the masthead');
+  assert.ok(header.includes("images/little-red-cover-art.svg"), 'creator artwork is used in the header');
+  assert.ok(header.includes('aria-hidden="true"'), 'decorative header artwork is not announced twice');
+  assert.ok(header.includes('className="cookbook-masthead-title"'), 'compact masthead carries the exact creator branding');
+  assert.ok(css.includes('.cookbook-masthead-title strong'), 'compact masthead title is styled for the mobile header');
   assert.ok(css.includes('cookbook-cover-header'));
   assert.ok(css.includes('object-fit:contain!important'));
   assert.ok(css.includes('background-image:none!important'));
