@@ -1,4 +1,4 @@
-const CACHE = 'little-red-cookbook-v155';
+const CACHE = 'little-red-cookbook-v156';
 const CACHE_PREFIX = 'little-red-cookbook-';
 const BASE = new URL('./', self.location.href);
 
@@ -32,6 +32,7 @@ self.addEventListener('fetch', event => {
     const isNavigation = request.mode === 'navigate';
     const isAppAsset = url.pathname.includes('/assets/') ||
       url.pathname.includes('/images/') ||
+      url.pathname.endsWith('/1796534781944.gif') ||
       url.pathname.endsWith('/icon-192.png') ||
       url.pathname.endsWith('/IMG_b8cfd2e4-ade5-4b7f-ba9d-c5e8f5f345d4.png') ||
       url.pathname.endsWith('/manifest.json');
