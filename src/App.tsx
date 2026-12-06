@@ -1694,7 +1694,8 @@ function App() {
       const wantsImage = ((imageAction && imageSubject) || directImageRequest || /\b(can|could|would)\s+you\s+(generate|create|draw|make|render)\s+(images?|pictures?|photos?|artwork|visuals?)\b/i.test(text));
       if (wantsImage) {
         setImageBusy(true);
-        setImageProgress('Sending your prompt to Vexa’s free image service…');
+        setImageProgress('Trying the built-in free image service…');
+        imagePromptForFallback = text.trim();
         const imageResult = await api.post('/api/generate-image', { prompt: text.trim(), onProgress: setImageProgress });
         const imageData = imageResult.data?.image;
         const imageUrl = imageResult.data?.imageUrl || (typeof imageData === 'string' && imageData.startsWith('data:') ? imageData : imageData ? 'data:' + (imageResult.data?.mimeType || 'image/png') + ';base64,' + imageData : '');
@@ -1724,9 +1725,19 @@ function App() {
     } catch (e) {
       // Keep technical diagnostics out of the public chat; record them for troubleshooting.
       console.error('Red AI request failed:', e);
-      const errorMessage = 'I’m having trouble connecting right now. Please try again in a moment.';
-      setChat(m => [...m, { role: 'assistant', content: errorMessage }]);
-      speakReply(errorMessage);
+      if (imagePromptForFallback) {
+        const fallbackUrl = 'https://freewebimage.com/?model=FLUX.2-klein-4B&size=1024x1024&prompt=' + encodeURIComponent(imagePromptForFallback);
+        setImagePrompt(imagePromptForFallback);
+        setImageFallbackUrl(fallbackUrl);
+        setImageError('The built-in image generator is unavailable. Your prompt is ready for the free external generator below.');
+        const errorMessage = 'The built-in image service is unavailable right now. I’ve carried your prompt into the AI Creative Studio below. Open FreeWebImage there to create it using its free daily generation.';
+        setChat(m => [...m, { role: 'assistant', content: errorMessage }]);
+        speakReply(errorMessage);
+      } else {
+        const errorMessage = 'I’m having trouble connecting right now. Please try again in a moment.';
+        setChat(m => [...m, { role: 'assistant', content: errorMessage }]);
+        speakReply(errorMessage);
+      }
     } finally {
       askLockRef.current = false;
       setBusy(false);
