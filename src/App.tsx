@@ -1808,7 +1808,7 @@ function App() {
     setImageBusy(true);
     setImageError('');
     setImageFallbackUrl('');
-    setImageProgress('Sending your prompt to Vexa’s free image service…');
+    setImageProgress('Trying the built-in free image service…');
     try {
       const r = await api.post('/api/generate-image', { prompt: imagePrompt.trim(), onProgress: setImageProgress });
       const data = r.data?.image;
