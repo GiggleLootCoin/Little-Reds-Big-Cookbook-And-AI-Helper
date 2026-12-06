@@ -1982,6 +1982,14 @@ function App() {
           {typeof document !== 'undefined' && createPortal(
             <div className="winter-atmosphere" aria-hidden="true">
               <img
+                className="winter-fireplace-backdrop"
+                src={appImage('1796534781944.gif')}
+                alt=""
+                aria-hidden="true"
+                fetchPriority="high"
+                decoding="async"
+              />
+              <img
                 className="winter-fireplace-gif"
                 src={appImage('1796534781944.gif')}
                 alt=""
