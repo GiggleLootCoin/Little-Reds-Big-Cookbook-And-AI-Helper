@@ -3721,3 +3721,47 @@ body{background:#100b10!important}
 }
 .app[data-seasonal-motion="off"] .winter-snowfall{display:none!important}
 .app[data-seasonal-motion="on"] .winter-atmosphere{display:block!important;visibility:visible!important;opacity:1!important}
+
+
+/* FIREPLACE — final mobile/PWA visibility repair.
+   The YouTube player must retain a 16:9 frame and a real origin referrer. */
+.app .winter-atmosphere{
+  position:fixed!important;inset:0!important;
+  width:100vw!important;height:100vh!important;height:100dvh!important;
+  display:block!important;visibility:visible!important;opacity:1!important;
+  overflow:hidden!important;z-index:0!important;pointer-events:none!important;
+  background:#100b10 url("https://img.youtube.com/vi/L_LUpnjgPso/hqdefault.jpg") center/cover no-repeat!important;
+}
+.app .winter-atmosphere iframe{
+  position:absolute!important;top:50%!important;left:50%!important;
+  width:max(100vw,177.78vh)!important;
+  height:max(100vh,56.25vw)!important;
+  min-width:0!important;min-height:0!important;
+  transform:translate(-50%,-50%)!important;
+  display:block!important;visibility:visible!important;opacity:1!important;
+  border:0!important;pointer-events:none!important;
+}
+.app .winter-atmosphere-shade{display:none!important;opacity:0!important}
+.app>main,.app>main>div:not([class*="card"]),
+.app>main>section,.app>main>section>div:not([class*="card"]),
+.app main .page-shell,.app main .page-content,
+.app main .editorial-home,.app main .seasonal-holidays-page,
+.app main .hydration-page,.app main .tips-library-page{
+  background:transparent!important;background-color:transparent!important;
+  background-image:none!important;backdrop-filter:none!important;
+}
+.app .signature-copy,.app .signature-cover,.app .editorial-feature,
+.app .collection-preview,.app .feature-main{
+  background:rgba(22,15,19,.34)!important;
+}
+@media(max-width:760px){
+ .app .winter-atmosphere iframe{
+  width:max(100vw,177.78vh)!important;height:max(100vh,56.25vw)!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .app .winter-atmosphere,.app .winter-atmosphere iframe{
+  display:block!important;visibility:visible!important;opacity:1!important;
+ }
+ .app .winter-snowfall{display:none!important}
+}
