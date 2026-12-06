@@ -246,3 +246,19 @@ test('Red’s AI Helper protects free thought and avoids boilerplate referrals',
   assert.match(app, /hydration-note/);
   assert.match(app, /source-note/);
 });
+
+
+test('winter palette is subdued, sticky header is not trapped by overflow, and seasonal meals have a direct shortcut', async () => {
+  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  const css = await readFile(new URL('../src/index.css', import.meta.url), 'utf8');
+  assert.ok(app.includes('className="seasonal-page-shortcut"'));
+  assert.ok(app.includes("setPage('holidays')"));
+  assert.ok(app.includes('Lunar New Year'));
+  assert.ok(app.includes('Nowruz'));
+  assert.ok(app.includes('Mid-Autumn Festival'));
+  assert.ok(app.includes('Hanukkah, Christmas & Kwanzaa'));
+  assert.match(css, /\.app\{\s*overflow:clip!important/);
+  assert.match(css, /--paper:#171316/);
+  assert.match(css, /--card:#251c21/);
+  assert.ok(css.includes('.international-calendar-grid'));
+});
