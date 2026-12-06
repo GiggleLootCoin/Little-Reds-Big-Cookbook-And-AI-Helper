@@ -2030,7 +2030,7 @@ function App() {
             className="seasonal-toggle"
             aria-pressed={seasonalMotion}
             onClick={() => setSeasonalMotion(value => !value)}
-            title={seasonalMotion ? 'Turn off the fireplace and snowfall effects' : 'Turn on the fireplace and snowfall effects'}
+            title={seasonalMotion ? 'Turn off snowfall effects' : 'Turn on snowfall effects'}
           >{seasonalMotion ? '✦ SEASONAL ON' : '✧ SEASONAL OFF'}</button>
           <button type="button" className="account-link" onClick={() => setPage('account')}>{authUser ? 'MY ACCOUNT' : 'SIGN IN'}</button>
         </div>
