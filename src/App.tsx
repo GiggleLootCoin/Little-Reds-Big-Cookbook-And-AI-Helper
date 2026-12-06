@@ -1992,7 +1992,7 @@ function App() {
           style={{ backgroundImage: 'none' }}
         >
           <img
-            src={appImage('IMG_b8cfd2e4-ade5-4b7f-ba9d-c5e8f5f345d4.png')}
+            src={appImage('images/cookbook-cover-original.png')}
             alt="Little Red’s Big Cookbook — original cover artwork by LittleRedBigSmile"
             width="1024"
             height="1024"
