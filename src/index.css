@@ -3980,3 +3980,58 @@ footer b{color:#f6d9b2!important}footer a{color:#f0c98f!important}
   .cookbook-cover-masthead{height:clamp(138px,36vw,166px)!important}
   .cookbook-cover-masthead>img{max-width:min(100%,158px)!important;padding:2px!important}
 }
+
+
+/* Final visual correction: keep the creator's cover artwork legible and let the
+   winter fireplace remain visible through the page instead of opaque page panels. */
+.cookbook-cover-masthead{
+  height:clamp(190px,28vw,320px)!important;
+  background:#17131a!important;
+}
+.cookbook-cover-masthead-backdrop img{
+  object-fit:cover!important;
+  filter:blur(19px) brightness(.50) saturate(1.12)!important;
+  opacity:.86!important;
+}
+.cookbook-cover-masthead>img{
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+.winter-atmosphere-shade{
+  background:linear-gradient(180deg,rgba(10,6,9,.04),rgba(10,6,9,.10) 55%,rgba(10,6,9,.16))!important;
+}
+#root,.app,.app main.content{
+  background:transparent!important;
+  background-color:transparent!important;
+}
+.app main.content .filters,
+.app main.content .finder,
+.app main.content .ingredient-results,
+.app main.content .recipe-box-add,
+.app main.content .recipe-box-section,
+.app main.content .information-page>section,
+.app main.content .live-voice-settings,
+.app main.content .live-voice-transcript{
+  background:linear-gradient(145deg,rgba(28,21,26,.82),rgba(16,14,18,.78))!important;
+  backdrop-filter:blur(9px);
+}
+.app main.content .card{
+  background:linear-gradient(155deg,rgba(33,24,29,.86),rgba(18,16,20,.82))!important;
+  backdrop-filter:blur(8px);
+}
+@media(max-width:900px){
+  .cookbook-cover-masthead{height:clamp(190px,48vw,260px)!important}
+  .cookbook-cover-masthead>img{max-width:100%!important}
+}
+@media(max-width:650px){
+  .cookbook-cover-masthead{height:clamp(190px,58vw,230px)!important}
+  .cookbook-cover-masthead>img{max-width:100%!important;padding:0!important}
+}
