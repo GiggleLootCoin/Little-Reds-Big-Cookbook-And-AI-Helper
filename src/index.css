@@ -4079,3 +4079,21 @@ body>.winter-atmosphere .winter-atmosphere-shade{
   width:max(100vw,177.78vh)!important;height:max(100vh,56.25vw)!important;
  }
 }
+
+/* FIREPLACE: one body-level video layer; clear opaque page canvases. */
+html,body{min-height:100%!important;margin:0!important;background:#100b10!important}
+body{position:relative!important}
+body>.winter-atmosphere{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;display:block!important;visibility:visible!important;opacity:1!important;overflow:hidden!important;z-index:0!important;pointer-events:none!important;background:#100b10 url("https://img.youtube.com/vi/j9fYZzfCrd0/hqdefault.jpg") center/cover no-repeat!important}
+body>.winter-atmosphere iframe{position:absolute!important;left:50%!important;top:50%!important;width:max(100vw,177.78vh)!important;height:max(100vh,56.25vw)!important;min-width:0!important;min-height:0!important;transform:translate(-50%,-50%)!important;display:block!important;visibility:visible!important;opacity:1!important;border:0!important;background:transparent!important;pointer-events:none!important}
+body>.winter-atmosphere .winter-atmosphere-shade{position:absolute!important;inset:0!important;background:rgba(12,7,10,.06)!important;pointer-events:none!important}
+#root{position:relative!important;z-index:1!important;isolation:auto!important;min-height:100vh!important;background:transparent!important;background-color:transparent!important}
+#root .app{position:relative!important;z-index:auto!important;isolation:auto!important;min-height:100vh!important;min-height:100dvh!important;overflow:visible!important;background:transparent!important;background-color:transparent!important;color:#f7eee7!important}
+#root .app header,#root .app main,#root .app main>*,#root .app main>*>*,#root .app main section,#root .app main section>*,#root .app main .content,#root .app main .page-shell,#root .app main .page-content,#root .app main .content-wrap,#root .app main .section-wrap,#root .app main .page-inner,#root .app main .editorial-home,#root .app main .seasonal-holidays-page,#root .app main .hydration-page,#root .app main .tips-library-page,#root .app main .information-page,#root .app main .signature-cover,#root .app main .editorial-feature,#root .app main .collection-preview,#root .app main .ingredient-callout,#root .app main .feature-main,#root .app main .detail,#root .app main .places-page{background:transparent!important;background-color:transparent!important;background-image:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#root .app main article,#root .app main .card,#root .app main [class*="card"],#root .app main .filters,#root .app main .finder,#root .app main .chat,#root .app main .columns>section,#root .app main .chatlayout>aside{background:rgba(18,12,16,.58)!important;background-color:rgba(18,12,16,.58)!important;border-color:rgba(224,188,143,.25)!important;backdrop-filter:blur(2px)!important;-webkit-backdrop-filter:blur(2px)!important}
+#root .app button,#root .app input,#root .app textarea,#root .app select{background-color:rgba(24,15,20,.90)!important}
+#root .app header.cookbook-cover-header{position:sticky!important;top:0!important;z-index:20!important;background:rgba(13,9,12,.48)!important;backdrop-filter:blur(4px)!important;-webkit-backdrop-filter:blur(4px)!important}
+#root .app .cookbook-header-controls{background:rgba(20,12,17,.68)!important;backdrop-filter:blur(4px)!important;-webkit-backdrop-filter:blur(4px)!important}
+#root .app .ambient-lights{position:fixed!important;inset:0!important;z-index:1!important;pointer-events:none!important}
+#root .app .winter-snowfall{position:fixed!important;inset:0!important;z-index:2!important;pointer-events:none!important}
+@media(max-width:760px){body>.winter-atmosphere iframe{width:max(100vw,177.78vh)!important;height:max(100vh,56.25vw)!important}}
+@media(prefers-reduced-motion:reduce){#root .app .winter-snowfall{display:none!important}}
