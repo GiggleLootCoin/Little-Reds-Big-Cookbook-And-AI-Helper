@@ -10,7 +10,7 @@
 html{background:#100b10!important;scroll-padding-top:18px}
 body{background:#100b10!important;color:var(--lr-ink)!important}
 #root,.app{background:transparent!important;color:var(--lr-ink)!important}
-.app{min-height:100svh!important;padding-bottom:max(125px,calc(120px + env(safe-area-inset-bottom)))!important;overflow:clip!important}
+.app{min-height:100svh!important;padding-bottom:max(125px,calc(120px + env(safe-area-inset-bottom)))!important;overflow:visible!important}
 body>.winter-atmosphere{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;z-index:0!important;display:block!important;visibility:visible!important;opacity:1!important;overflow:hidden!important;pointer-events:none!important;background:#100b10!important}
 body>.winter-atmosphere .winter-fireplace-gif{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center!important;display:block!important;opacity:1!important;visibility:visible!important}
 body>.winter-atmosphere-shade,body>.winter-atmosphere .winter-atmosphere-shade{position:absolute!important;inset:0!important;background:linear-gradient(180deg,rgba(12,7,10,.24),rgba(12,7,10,.34) 45%,rgba(12,7,10,.64))!important;pointer-events:none!important}
