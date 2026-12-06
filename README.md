@@ -96,3 +96,5 @@ The push workflow runs automated tests, TypeScript checks, production builds and
 - Photo credits are generated at `photo-credits.html`. The app can be installed as a browser-based Android app; online AI, web search and image services still require an internet connection.
 
 <!-- Full release smoke-test trigger: [full-smoke] [live-smoke] [tts-smoke] [image-smoke] -->
+
+Release verification is run through the repository's opt-in free-provider smoke checks; unavailable third-party free quotas are reported without switching to paid services.
