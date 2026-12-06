@@ -70,7 +70,7 @@ This is my personal project. I’m **LittleRedBigSmile**, and I create and look 
 
 Creator credit: **LittleRedBigSmile**
 
-YouTube About: https://www.youtube.com/@Little-Red-Big-Smile/about
+YouTube About: https://m.youtube.com/channel/UCESaIz5i9XJp1Gk7OV_l28g
 
 For cookbook questions, issues or suggestions, use the **About** section of my YouTube channel.
 
