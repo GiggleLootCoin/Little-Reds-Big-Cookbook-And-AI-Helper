@@ -18,7 +18,7 @@ A phone-first, installable cookbook and general-purpose AI helper. The cookbook 
 - Red’s AI Helper for cooking, calculations, everyday questions, learning, creativity and problem-solving.
 - Live web search uses free, keyless DuckDuckGo, Wiby and Search My Site providers. The app tries all available providers; upstream provider limits and availability still apply. If every provider blocks or fails, the assistant marks the answer as not live-verified.
 - Photo analysis from a camera/gallery image selected by the visitor. The selected image is resized before it is sent for analysis; the camera is not continuously streamed to the AI.
-- AI image creation uses Vexa AI’s free no-key image endpoint. It requires no API key or payment for its anonymous allowance. The free tier is limited, outputs are 1K and watermarked, and a shared daily IP allowance applies. If that allowance is used, visitors can open Vexa directly and use its free sign-in option.
+- The built-in Vexa image endpoint is currently failing at its upstream providers. The AI Creative Studio therefore offers a FreeWebImage fallback with the prompt carried across. FreeWebImage currently provides one anonymous generation each day, with two more available after watching three short ads; unshared images are deleted after 24 hours.
 - Local favourites, personal recipes, chat history, saved memories and an image gallery, with separate controls for clearing these categories.
 - Optional member accounts with a unique editable username, editable display name, private profile picture upload, sign-in, sign-out and password reset. Member profiles are stored in Supabase with per-user row security; avatar files are held in a private bucket and delivered through short-lived signed image links.
 - Cloud neural voice playback powered by Gemini TTS. Voices are generated online and work across supported devices without downloading or storing voice packs.
@@ -42,7 +42,7 @@ The app uses the private Supabase `cookbook-ai` Edge Function as its hosted AI g
 
 Live web search uses keyless DuckDuckGo, Wiby and Search My Site providers. If providers are blocked or unavailable, the assistant says so and never invents sources.
 
-Photo analysis uses the Supabase function and available community vision fallbacks. Image creation sends prompts to Vexa AI; its upstream providers, rate limits and terms apply.
+Photo analysis uses the Supabase function and Gemini. Image creation first tries Vexa AI; if it fails, the user can open FreeWebImage with the prompt prefilled. FreeWebImage's separate terms, limits and 24-hour storage apply.
 
 ## Voice and language
 
@@ -57,7 +57,7 @@ The AI request includes the selected conversation language. Cloud speech generat
 - When hosted AI is used, recent chat messages may be sent to the active AI provider for context.
 - Live web search uses keyless DuckDuckGo, Wiby and Search My Site providers. Search results are returned only when a provider supplies real source links.
 - Photo analysis sends the selected resized photo and question to the configured vision provider. The camera is not continuously streamed.
-- Image creation sends the written prompt to Vexa AI's free no-key image service. It is rate-limited per IP and depends on upstream providers. No paid image service is configured.
+- Image creation tries Vexa AI's no-key endpoint. If that endpoint is unavailable, the app opens FreeWebImage with the prompt carried across. FreeWebImage offers one free daily generation without sign-up and two additional generations after three short ads. No paid image service is configured.
 - Browser speech recognition depends on the Android/browser speech-recognition service and microphone permissions. Spoken replies are generated remotely and require an internet connection; no voice model is downloaded to the device.
 - Third-party providers process information sent to them under their own terms. Do not submit passwords, payment details, confidential material or private photographs.
 - Account registration, sign-in and password recovery are handled by Supabase Auth. Member usernames and private profile pictures are stored online and tied to each account. Favourites, personal recipes, ingredient preferences and other cookbook saves remain on the current device and do not automatically synchronise across devices yet.
