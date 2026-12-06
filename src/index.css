@@ -251,7 +251,7 @@ nav button:hover,nav button.on{background:var(--ink);color:#fff}
 .chat form .send{background:var(--tomato);color:#fff}
 .chat form button:disabled{opacity:.4}
 .chat form input{flex:1;min-width:0;padding:10px;border:0;outline:0;background:transparent;color:var(--ink);font-size:13px}
-.disclaimer{display:block;padding:0 14px 14px;text-align:center;color:var(--muted);font-size:9px;line-height:1.5}
+.source-note{display:block;padding:0 14px 14px;text-align:center;color:var(--muted);font-size:9px;line-height:1.5}
 .web-search-control{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:18px 0;padding:15px 18px;border:1px solid var(--line);border-radius:4px;background:#eee7dc}
 .web-search-control label{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:11px;font-weight:800}
 .web-search-control label svg{color:var(--tomato)}
@@ -1029,7 +1029,7 @@ nav button{color:#c9bcb4}nav button:hover,nav button.on{background:#e64c38;color
 .detailhero{border-color:#ffffff22;box-shadow:0 24px 60px #0009}
 .columns ul,.columns ol{color:#d6c8be}.columns h2{color:#fff1e8}
 .serves{color:#d8c9bf}.serves button{background:#211a1d;border-color:#574349}
-.muted,.disclaimer,.camera-note,.handsfree-note{color:#b7aaa2}
+.muted,.source-note,.camera-note,.handsfree-note{color:#b7aaa2}
 .chatlayout aside,.chat,.image-studio,.camera-studio{background:#151316;border-color:#44373c;color:#f5eee8}
 .chatlayout aside p,.chathead span{color:#bcaea5}.chathead{border-color:#40343a}
 .messages{background:#0d0c0f}.msg{background:#211a1e;color:#f8eee6;border-color:#493940}
@@ -2896,7 +2896,7 @@ header.cookbook-cover-header{
 .hydration-truth ul,.hydration-links ul{padding-left:22px}
 .hydration-truth li{margin:10px 0}
 .hydration-links a{color:#ffc49f;text-decoration:underline;text-underline-offset:3px}
-.hydration-disclaimer{padding-top:14px;border-top:1px solid #59474a;font-size:12px;color:#c9b9b2!important}
+.hydration-note{padding-top:14px;border-top:1px solid #59474a;font-size:12px;color:#c9b9b2!important}
 @media(max-width:700px){.hydration-feature{grid-template-columns:1fr}.hydration-method-grid{grid-template-columns:1fr}.hydration-feature img{max-height:220px;object-fit:contain}}
 
 
