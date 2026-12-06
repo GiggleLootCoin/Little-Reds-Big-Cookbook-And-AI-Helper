@@ -1349,6 +1349,7 @@ function App() {
     [imageProgress, setImageProgress] = useState(''),
     [imageError, setImageError] = useState(''),
     [imageFallbackUrl, setImageFallbackUrl] = useState(''),
+    [allowCommunityImageFallback, setAllowCommunityImageFallback] = useState(false),
     [cameraFile, setCameraFile] = useState<File | null>(null),
     [cameraPreview, setCameraPreview] = useState(''),
     [cameraBusy, setCameraBusy] = useState(false),
@@ -1666,7 +1667,7 @@ function App() {
     let imagePromptForFallback = '';
     try {
       if (isImageGenerationCapabilityQuestion(text)) {
-        const capabilityReply = "I can help you write and refine image prompts. The built-in Vexa image service is currently unavailable upstream, so the AI Creative Studio offers a direct FreeWebImage fallback. It is free without signing up: one generation each day, with two more available after watching three short ads. Your prompt is carried across to the generator.";
+        const capabilityReply = "Yes. The AI Creative Studio tries its free in-app image generator first. If that provider is unavailable, you can optionally enable the AI Horde community fallback in the studio; that shares the prompt with volunteer workers. If you leave that option off, the studio gives you a separate FreeWebImage alternative instead.";
         setChat(current => [...current, { role: 'assistant', content: capabilityReply }]);
         speakReply(capabilityReply);
         return;
@@ -1793,7 +1794,7 @@ function App() {
     setImageFallbackUrl('');
     setImageProgress('Trying the built-in free image service…');
     try {
-      const r = await api.post('/api/generate-image', { prompt: imagePrompt.trim(), onProgress: setImageProgress });
+      const r = await api.post('/api/generate-image', { prompt: imagePrompt.trim(), allowCommunityFallback: allowCommunityImageFallback, onProgress: setImageProgress });
       const data = r.data?.image;
       const mime = r.data?.mimeType || 'image/png';
       const dataUrl = r.data?.imageUrl || (typeof data === 'string' && data.startsWith('data:') ? data : data ? 'data:' + mime + ';base64,' + data : '');
@@ -3045,13 +3046,17 @@ function App() {
           <section className="image-studio">
             <div className="image-studio-heading">
               <div><small>AI CREATIVE STUDIO</small><h2>Bring your ideas to life.</h2>
-                <p>Describe the picture you have in mind. The studio tries its built-in free image service first. If it is unavailable, use FreeWebImage below; your prompt is carried across. FreeWebImage currently offers one free generation daily without signing up, with two more available after three short ads. Download your result there within 24 hours.</p>
+                <p>Describe the picture you have in mind. The studio tries its free in-app generator first. If that service is unavailable, you can optionally let the free AI Horde community try your prompt. Otherwise, your prompt is ready for the separate FreeWebImage site.</p>
               </div>
               <Sparkles size={30}/>
             </div>
             <form className="image-create-form" onSubmit={event => { event.preventDefault(); makeImage(); }} style={{display:'grid',gap:12,marginTop:18}}>
               <label htmlFor="image-prompt" style={{fontWeight:700}}>Describe your image</label>
               <textarea id="image-prompt" value={imagePrompt} onChange={event => setImagePrompt(event.target.value)} maxLength={1000} rows={3} placeholder="For example: A beautiful rustic kitchen with warm morning light, fresh herbs and a freshly baked loaf…" style={{width:'100%',minHeight:100,padding:14,borderRadius:12,background:'#171315',color:'#fff',border:'1px solid #59313b',font:'inherit',resize:'vertical'}} />
+              <label style={{display:'flex',alignItems:'flex-start',gap:10,fontSize:13,lineHeight:1.5,color:'#e7d5d8',padding:'12px',border:'1px solid #67404a',borderRadius:10,background:'rgba(12,8,10,.42)'}}>
+                <input type="checkbox" checked={allowCommunityImageFallback} onChange={event=>setAllowCommunityImageFallback(event.target.checked)} style={{marginTop:3,accentColor:'#d64b55',width:18,height:18,flexShrink:0}}/>
+                <span><strong>Allow the free community image fallback if the built-in generator fails.</strong><br/>This sends your image prompt to AI Horde volunteer workers. Their service may retain prompts and usage data under its own privacy policy. Leave this unticked if you prefer not to share the prompt; FreeWebImage remains an external alternative.</span>
+              </label>
               <button className="redbtn" type="submit" disabled={imageBusy || !imagePrompt.trim()} style={{justifySelf:'start',display:'inline-flex',alignItems:'center',gap:8,opacity:imageBusy || !imagePrompt.trim()?0.6:1}}>
                 <WandSparkles size={17}/>{imageBusy ? 'CREATING YOUR IMAGE…' : 'CREATE IMAGE'}
               </button>
