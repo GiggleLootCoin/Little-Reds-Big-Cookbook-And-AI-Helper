@@ -129,6 +129,37 @@ jobs:
           }
           console.log('Free web search returned ' + data.results.length + ' valid results from: ' + (data.providers || []).join(', '));
           NODE
+      - name: Verify free in-app image generation
+        if: contains(github.event.head_commit.message, '[image-smoke]')
+        continue-on-error: true
+        run: |
+          node --input-type=module <<'NODE'
+          const response = await fetch('https://rdwatjuozsvykkzpoqdw.supabase.co/functions/v1/cookbook-ai', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'apikey': 'sb_publishable_QSgJJB_LAF_gvJT-caLPXA_tqnMBt-H',
+              'Origin': 'https://gigglelootcoin.github.io'
+            },
+            body: JSON.stringify({
+              route: '/api/generate-image',
+              payload: { prompt: 'A simple red apple on a warm cream kitchen table, natural window light, photorealistic food photography' }
+            }),
+            signal: AbortSignal.timeout(100000)
+          });
+          const data = await response.json().catch(() => ({}));
+          const image = Buffer.from(data.image || '', 'base64');
+          const validImage = ['image/png', 'image/jpeg', 'image/webp'].includes(data.mimeType) &&
+            image.length > 2048 &&
+            ((data.mimeType === 'image/png' && image.subarray(0,4).toString('hex') === '89504e47') ||
+             (data.mimeType === 'image/jpeg' && image.subarray(0,3).toString('hex') === 'ffd8ff') ||
+             (data.mimeType === 'image/webp' && image.subarray(8,12).toString('ascii') === 'WEBP'));
+          if (!response.ok || data.done !== true || !validImage) {
+            console.error('In-app image generation unavailable:', response.status, data.error || 'No valid generated image returned.');
+            process.exit(1);
+          }
+          console.log('Free in-app image generation returned a valid ' + data.mimeType + ' image (' + image.length + ' bytes) using ' + (data.model || 'Vexa') + '.');
+          NODE
       - name: Verify breached-password screening endpoint
         if: github.event_name == 'workflow_dispatch'
         run: |
