@@ -448,3 +448,13 @@ test('image generation health reports the configured in-app and opt-in fallback 
   assert.ok(edge.includes('optional anonymous AI Horde community fallback'));
   assert.ok(edge.includes('fastFallback ? 12000 : 45000'));
 });
+
+
+test('community image fallback consent links to its privacy policy and explains queue time', async () => {
+  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  const platform = await readFile(new URL('../src/platform.ts', import.meta.url), 'utf8');
+  assert.ok(app.includes('https://aihorde.net/privacy/'));
+  assert.ok(app.includes('read the <a href='));
+  assert.ok(platform.includes('your opted-in prompt will enter the free community queue'));
+  assert.ok(platform.includes('may take up to 85 seconds'));
+});
