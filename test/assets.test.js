@@ -175,3 +175,17 @@ test('all 225+ dish inspiration starters can open the AI and request a complete 
   assert.match(app, /ingredients to avoid: ' \+ \(dislikedIngredients \|\| 'none saved'\)/);
   assert.match(app, /Tap any dish to open Red’s AI Helper/);
 });
+
+test('winter hearth includes a muted looping fireplace, controllable natural snowfall and reduced-motion support', async () => {
+  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  const css = await readFile(new URL('../src/index.css', import.meta.url), 'utf8');
+  assert.ok(app.includes('youtube-nocookie.com/embed/GfBX5iB0sBQ'), 'the seasonal background must include the fireplace video');
+  assert.ok(app.includes('autoplay=1&mute=1&controls=0&loop=1'), 'the fireplace must run silently as a looping background');
+  assert.ok(app.includes('little-red-seasonal-motion'), 'the seasonal setting must be remembered');
+  assert.ok(app.includes('SEASONAL ON') && app.includes('SEASONAL OFF'), 'readers must be able to switch seasonal effects off');
+  assert.ok(app.includes('Array.from({ length: 34 }'), 'snowfall must use multiple independently moving flakes');
+  assert.ok(css.includes('@keyframes littleRedSnowFall'), 'snow must move naturally down the screen');
+  assert.ok(css.includes('@media(prefers-reduced-motion:reduce)'), 'reduced-motion preferences must be respected');
+  assert.ok(css.includes('.winter-atmosphere iframe'), 'the fireplace must be layered as a background, not placed in the reading flow');
+  assert.ok(css.includes('--winter-wine') && css.includes('--winter-gold'), 'the seasonal palette must use the cookbook burgundy and gold identity');
+});
