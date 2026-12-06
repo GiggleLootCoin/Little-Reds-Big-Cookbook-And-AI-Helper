@@ -3514,3 +3514,49 @@ header.cookbook-cover-header{
  .cookbook-cover-masthead{height:clamp(94px,27vw,132px)!important;max-height:132px!important}
  .cookbook-cover-masthead>img{height:100%!important;max-width:100%!important;object-fit:contain!important}
 }
+
+
+/* FINAL HEADER + FIREPLACE LAYER CORRECTION */
+.cookbook-cover-masthead{
+  position:relative!important;isolation:isolate!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;height:clamp(100px,19vw,156px)!important;
+  min-height:0!important;max-height:156px!important;
+  margin:0!important;padding:5px 10px!important;overflow:hidden!important;
+  background:#100b10!important;background-image:none!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+}
+.cookbook-cover-masthead:before,.cookbook-cover-masthead:after{
+  content:none!important;display:none!important;background-image:none!important;
+}
+.cookbook-cover-masthead>img{
+  display:block!important;position:relative!important;z-index:1!important;
+  width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;
+  min-width:0!important;min-height:0!important;
+  object-fit:contain!important;object-position:center!important;
+  background:transparent!important;border:0!important;border-radius:0!important;
+  box-shadow:none!important;padding:0!important;margin:0!important;
+}
+.winter-atmosphere{
+  position:fixed!important;inset:0!important;z-index:0!important;
+  display:block!important;opacity:1!important;pointer-events:none!important;
+  overflow:hidden!important;background:#100b10!important;
+}
+.winter-atmosphere iframe{
+  display:block!important;position:absolute!important;top:50%!important;left:50%!important;
+  width:max(100vw,177.78vh)!important;height:max(100vh,56.25vw)!important;
+  transform:translate(-50%,-50%)!important;border:0!important;
+  opacity:1!important;filter:brightness(1.06) saturate(1.08)!important;
+  pointer-events:none!important;
+}
+.winter-atmosphere-shade{
+  position:absolute!important;inset:0!important;pointer-events:none!important;
+  background:linear-gradient(180deg,rgba(10,7,10,.03),rgba(10,7,10,.10) 55%,rgba(10,7,10,.18))!important;
+}
+.app,.app>main,.app>main.content,.app>main.editorial-home{
+  background:transparent!important;background-color:transparent!important;
+}
+@media(max-width:760px){
+  .cookbook-cover-masthead{height:clamp(90px,25vw,122px)!important;max-height:122px!important;padding:4px 7px!important}
+  .cookbook-cover-masthead>img{object-fit:contain!important}
+}
