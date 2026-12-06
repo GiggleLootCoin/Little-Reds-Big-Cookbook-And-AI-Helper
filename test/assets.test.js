@@ -207,7 +207,7 @@ test('seasonal toggle controls actual atmosphere and mobile header remains stick
 test('fireplace loop playlist matches the embedded fireplace video', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   assert.ok(app.includes('youtube-nocookie.com/embed/L_LUpnjgPso'));
-  assert.ok(app.includes('loop=1&playlist=L_LUpnjgPso'));
+  assert.ok(/loop=1&playlist=L_LUpnjgPso/.test(app));
   assert.ok(!app.includes('playlist=GfBX5iB0sBQ'));
 });
 
