@@ -43,7 +43,16 @@ if (root) {
 }
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./service-worker.js').catch(() => {
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    let refreshedForThisUpdate = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!hadController || refreshedForThisUpdate) return;
+      refreshedForThisUpdate = true;
+      window.location.reload();
+    });
+    navigator.serviceWorker.register('./service-worker.js?release=20261206b', {
+      updateViaCache: 'none',
+    }).then(registration => registration.update()).catch(() => {
       // The cookbook remains usable online if offline installation is unavailable.
     });
   });
