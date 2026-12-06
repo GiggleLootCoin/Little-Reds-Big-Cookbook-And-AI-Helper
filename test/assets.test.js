@@ -24,7 +24,7 @@ test('every cookbook photo reference is bundled by the prebuild downloader', asy
 });
 
 
-test('latest uploaded logo is the sole fitted header image and the installed app icon', async () => {
+test('original cookbook cover stays intact in the responsive header and uploaded logo remains the app icon', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const css = await readFile(new URL('../src/index.css', import.meta.url), 'utf8');
   const manifest = await readFile(new URL('../public/manifest.json', import.meta.url), 'utf8');
@@ -34,7 +34,9 @@ test('latest uploaded logo is the sole fitted header image and the installed app
   assert.ok(app.includes("src={appImage('images/cookbook-cover-original.png')}"), 'original full cover is the header image');
   const header = app.slice(app.indexOf('<header className="cookbook-cover-header">'), app.indexOf('</header>'));
   assert.ok(header.includes("images/cookbook-cover-original.png"), 'original full cover is used in the header');
-  assert.ok(app.includes('alt="Little Red’s Big Cookbook logo and background by LittleRedBigSmile"'));
+  assert.ok(app.includes('alt="Little Red’s Big Cookbook cover artwork by LittleRedBigSmile"'));
+  assert.ok(header.includes('className="cookbook-cover-masthead-backdrop"'), 'the banner is filled by a softened echo of the same cover');
+  assert.ok(css.includes('.cookbook-cover-masthead-backdrop img'), 'the blurred background image fills the masthead');
   assert.ok(css.includes('cookbook-cover-header'));
   assert.ok(css.includes('object-fit:contain!important'));
   assert.ok(css.includes('background-image:none!important'));
