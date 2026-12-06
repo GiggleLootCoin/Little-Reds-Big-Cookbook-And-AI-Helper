@@ -1965,7 +1965,7 @@ function App() {
           {typeof document !== 'undefined' && createPortal(
             <div className="winter-atmosphere" aria-hidden="true">
               <iframe
-                id="cookbook-fireplace-video" src="https://www.youtube.com/embed/j9fYZzfCrd0?autoplay=1&mute=1&controls=0&loop=1&playlist=j9fYZzfCrd0&playsinline=1&rel=0&modestbranding=1&enablejsapi=1"
+                id="cookbook-fireplace-video" src="https://www.youtube.com/embed/2L-8AEAJ1FY?autoplay=1&mute=1&controls=0&loop=1&playlist=2L-8AEAJ1FY&playsinline=1&rel=0&modestbranding=1&enablejsapi=1"
                 title="Christmas fireplace and crackling fire background video"
                 allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
                 referrerPolicy="strict-origin-when-cross-origin"
@@ -2045,7 +2045,7 @@ function App() {
         onClick={(event) => {
           const control = event.currentTarget;
           const frame = document.getElementById('cookbook-fireplace-video') as HTMLIFrameElement | null;
-          if (frame) frame.src = 'https://www.youtube.com/embed/j9fYZzfCrd0?autoplay=1&mute=1&controls=1&loop=1&playlist=j9fYZzfCrd0&playsinline=1&rel=0&modestbranding=1&enablejsapi=1';
+          if (frame) frame.src = 'https://www.youtube.com/embed/2L-8AEAJ1FY?autoplay=1&mute=1&controls=1&loop=1&playlist=2L-8AEAJ1FY&playsinline=1&rel=0&modestbranding=1&enablejsapi=1';
           control.textContent = 'FIREPLACE STARTED';
           window.setTimeout(() => { control.style.display = 'none'; }, 1600);
         }}
