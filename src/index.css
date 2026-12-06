@@ -3399,3 +3399,78 @@ header.cookbook-cover-header{
  .cookbook-cover-masthead{height:clamp(100px,28vw,142px)!important;max-height:142px!important}
  .cookbook-cover-masthead>img{object-fit:cover!important;object-position:center 48%!important}
 }
+
+
+/* HEADER + FIREPLACE FINISH — one artwork, no white tile, visible ambience. */
+header.cookbook-cover-header{
+  width:100%!important;max-width:none!important;min-height:0!important;
+  padding:0!important;margin:0!important;background:rgba(12,8,12,.90)!important;
+  border:0!important;border-bottom:1px solid rgba(211,169,119,.42)!important;
+  box-shadow:0 5px 18px rgba(0,0,0,.24)!important;
+}
+.cookbook-cover-masthead{
+  position:relative!important;isolation:isolate!important;
+  width:100%!important;height:clamp(118px,23vw,174px)!important;
+  min-height:0!important;max-height:174px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  padding:4px 10px!important;margin:0!important;overflow:hidden!important;
+  background:#100b10!important;background-image:none!important;
+}
+.cookbook-cover-masthead:before{display:none!important;content:none!important}
+.cookbook-cover-masthead:after{display:none!important;content:none!important}
+.cookbook-cover-masthead>img{
+  display:block!important;position:relative!important;
+  width:auto!important;height:100%!important;max-height:100%!important;
+  max-width:min(100%,174px)!important;min-width:0!important;
+  margin:0 auto!important;padding:0!important;
+  object-fit:contain!important;object-position:center!important;
+  background:transparent!important;border:0!important;border-radius:0!important;
+  outline:0!important;box-shadow:none!important;filter:none!important;
+}
+.cookbook-header-controls{
+  min-height:0!important;padding:6px clamp(8px,2vw,18px)!important;
+  background:rgba(16,10,14,.84)!important;border:0!important;
+  border-top:1px solid rgba(211,169,119,.14)!important;
+  box-shadow:none!important;backdrop-filter:blur(9px)!important;
+}
+.app,.app>main,.app>main.content,.app>main.editorial-home{
+  overflow:visible!important;background:transparent!important;background-color:transparent!important;
+}
+.app main.content,.app main.editorial-home{
+  background:transparent!important;background-color:transparent!important;
+}
+.app main.content>section,.app main.editorial-home>section{
+  background-color:transparent!important;
+}
+.app .signature-cover{background:rgba(16,10,14,.18)!important}
+.app .signature-copy{
+  background:linear-gradient(145deg,rgba(24,13,18,.58),rgba(32,17,23,.38))!important;
+  border-color:rgba(218,177,126,.30)!important;backdrop-filter:blur(4px)!important;
+}
+.app .signature-image{background:transparent!important}
+.app .opening-slideshow,.app .opening-slide-frame{background:transparent!important}
+.app .opening-slide-caption{
+  background:linear-gradient(90deg,rgba(12,8,11,.72),rgba(12,8,11,.22))!important;
+}
+.app .editorial-feature,.app .collection-preview,.app .feature-main,
+.app .ingredient-callout,.app .seasonal-holiday-intro,
+.app .seasonal-calendar,.app .seasonal-meal-grid article,
+.app .international-calendar-grid article,.app .tips-topic,
+.app .tips-special-topic,.app .sweet-facts,.app .idea-library article,
+.app .laughs-hero,.app .hydration-page section{
+  background:rgba(24,16,21,.48)!important;
+  border-color:rgba(218,177,126,.24)!important;
+  backdrop-filter:blur(4px)!important;
+}
+.app .collection-card,.app .recipe-card,.app .place-card,.app .gallery-card,
+.app .chat,.app .chatlayout>aside{
+  background:rgba(20,14,18,.68)!important;
+}
+@media(max-width:760px){
+  .cookbook-cover-masthead{height:clamp(108px,31vw,142px)!important;max-height:142px!important}
+  .cookbook-cover-masthead>img{max-width:min(100%,142px)!important}
+  .cookbook-header-controls{padding:5px 7px!important}
+  .app .signature-cover{background:rgba(16,10,14,.16)!important}
+  .app .signature-copy{background:rgba(24,13,18,.56)!important}
+}
+@media(prefers-reduced-motion:reduce){.winter-atmosphere iframe{opacity:1!important;display:block!important}}
