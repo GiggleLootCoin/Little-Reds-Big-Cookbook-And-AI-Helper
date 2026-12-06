@@ -207,3 +207,22 @@ test('seasonal toggle controls actual atmosphere and mobile header remains stick
   assert.ok(css.includes('.app[data-seasonal-motion="off"] .winter-atmosphere'));
   assert.match(css, /@media\(max-width:760px\)\{\s*header\.cookbook-cover-header\{position:sticky!important/);
 });
+
+test('fireplace loop playlist matches the embedded fireplace video', async () => {
+  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  assert.ok(app.includes('youtube-nocookie.com/embed/mPoW7iEitPE'));
+  assert.ok(app.includes('loop=1&playlist=mPoW7iEitPE'));
+  assert.ok(!app.includes('playlist=GfBX5iB0sBQ'));
+});
+
+test('AI image generation fallback is honest and carries the prompt to FreeWebImage', async () => {
+  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  const backend = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
+  assert.ok(app.includes('setImageFallbackUrl(\'https://freewebimage.com/?model=FLUX.2-klein-4B&size=1024x1024&prompt=\' + encodeURIComponent(imagePrompt.trim()))'));
+  assert.ok(app.includes('OPEN FREEWEBIMAGE WITH YOUR PROMPT'));
+  assert.ok(app.includes('imagePromptForFallback = text.trim()'));
+  assert.ok(app.includes('setImagePrompt(imagePromptForFallback)'));
+  assert.ok(backend.includes('imageGenerationAvailable: false'));
+  assert.ok(backend.includes('imageFallbackAvailable: true'));
+  assert.ok(backend.includes('https://freewebimage.com/'));
+});
