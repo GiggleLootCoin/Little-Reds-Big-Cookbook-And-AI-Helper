@@ -390,7 +390,7 @@ function blobToDataUrl(blob: Blob): Promise<string> {
 async function generateSupabaseImage(prompt: string, signal: AbortSignal, onProgress?: (message: string) => void, allowCommunityFallback = false) {
   const headers = { 'Content-Type': 'application/json', ...(await authHeaders()) };
   const endpoint = SUPABASE_URL + '/functions/v1/cookbook-ai';
-  onProgress?.('Trying the built-in free image service…');
+  onProgress?.(allowCommunityFallback ? 'Trying Vexa first. If it is unavailable, your opted-in prompt will enter the free community queue, which may take up to 85 seconds…' : 'Trying the built-in free image service…');
   const response = await fetch(endpoint, {
     method: 'POST',
     headers,
