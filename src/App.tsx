@@ -1989,10 +1989,10 @@ function App() {
         <div
           className="cookbook-cover-masthead"
           aria-label="Little Red’s Big Cookbook cover artwork"
-          style={{ backgroundImage: `url("${appImage('IMG_b8cfd2e4-ade5-4b7f-ba9d-c5e8f5f345d4.png')}")` }}
+          style={{ backgroundImage: 'none' }}
         >
           <img
-            src={appImage('images/cookbook-cover-original.png')}
+            src={appImage('IMG_b8cfd2e4-ade5-4b7f-ba9d-c5e8f5f345d4.png')}
             alt="Little Red’s Big Cookbook — original cover artwork by LittleRedBigSmile"
             width="1024"
             height="1024"
@@ -2224,7 +2224,7 @@ function App() {
           <section className="opening-slideshow" aria-label="Featured cookbook and food photography">
             <div className="opening-slide-frame">
               {[
-                { image: appImage('images/cookbook-cover-original.png'), title: 'Little Red’s Big Cookbook', eyebrow: 'THE ORIGINAL EDITION', copy: 'A beautiful collection of food, ideas and inspiration by LittleRedBigSmile.', recipe: null, cover: true },
+                { image: appImage('IMG_b8cfd2e4-ade5-4b7f-ba9d-c5e8f5f345d4.png'), title: 'Little Red’s Big Cookbook', eyebrow: 'THE ORIGINAL EDITION', copy: 'A beautiful collection of food, ideas and inspiration by LittleRedBigSmile.', recipe: null, cover: true },
                 { image: appImage('images/food/photo-1739790397103-f1736c44235a.webp'), title: 'Homemade Lasagne', eyebrow: 'COMFORT FOOD · ITALIAN-INSPIRED', copy: 'Layers of pasta, rich tomato sauce and a golden baked top.', recipe: null, cover: false },
                 { image: appImage('images/food/photo-1696177004990-d565c634f935.webp'), title: 'Prawn Pasta', eyebrow: 'FRESHLY PREPARED · SEAFOOD', copy: 'A colourful pasta dish with prawns, ready for a lovely meal.', recipe: null, cover: false },
                 { image: appImage('images/food/photo-1630564510761-a560db92a09b.webp'), title: 'Roast Chicken', eyebrow: 'A FAMILY FAVOURITE', copy: 'Golden roast chicken, photographed as a real finished dish.', recipe: null, cover: false },
@@ -2265,7 +2265,7 @@ function App() {
                 <button className="signature-save-link" onClick={() => setPage('about')}>SAVE TO MY HOME SCREEN <span>↓</span></button>
               </div>
               <button className="home-book-preview" type="button" onClick={() => setPage('book')} aria-label="Open the full cookbook">
-                <img src={appImage('images/cookbook-cover-original.png')} alt="The original Little Red’s Big Cookbook cover by LittleRedBigSmile" loading="lazy" decoding="async"/>
+                <img src={appImage('IMG_b8cfd2e4-ade5-4b7f-ba9d-c5e8f5f345d4.png')} alt="The original Little Red’s Big Cookbook cover by LittleRedBigSmile" loading="lazy" decoding="async"/>
                 <span><small>THE NEW EDITION</small><b>Take a look inside</b><i>OPEN THE BOOK ↗</i></span>
               </button>
               <div className="signature-byline"><span>MADE WITH CARE</span><b>LittleRedBigSmile</b></div>
@@ -2466,7 +2466,7 @@ function App() {
             <h1>Little Red’s<br/><em>Big Cookbook</em></h1>
             <p className="book-subtitle">And AI Helper</p>
             <p className="book-promise">30 Days of Ingredients, Dishes, Easy Directions and a Healthier, Happier You — All on a Budget.</p>
-            <div className="book-cover-image"><img src={appImage('images/cookbook-cover-original.png')} alt="Original Little Red’s Big Cookbook And AI Helper cover by LittleRedBigSmile" decoding="async" fetchPriority="high"/></div>
+            <div className="book-cover-image"><img src={appImage('IMG_b8cfd2e4-ade5-4b7f-ba9d-c5e8f5f345d4.png')} alt="Original Little Red’s Big Cookbook And AI Helper cover by LittleRedBigSmile" decoding="async" fetchPriority="high"/></div>
             <p className="book-credit">CREATED WITH LOVE BY <b>LittleRedBigSmile</b></p>
           </section>
           <section className="book-introduction">
@@ -2759,7 +2759,7 @@ function App() {
           <small>A QUICK GUIDE</small><h1>Everything you can do.<br/><em>And how to do it.</em></h1>
           <p className="about-intro">The cookbook, kitchen tools and AI Helper are all together here. This guide shows you what’s included, where to find it and how to use it. <a href={appImage('photo-credits.html')} target="_blank" rel="noreferrer">View food photograph credits and licences.</a></p>
           <section className="install-guide" aria-labelledby="install-guide-title">
-            <div className="install-guide-art"><img src={appImage('images/cookbook-cover-original.png')} alt="The cookbook cover used as the app icon" decoding="async"/></div>
+            <div className="install-guide-art"><img src={appImage('IMG_b8cfd2e4-ade5-4b7f-ba9d-c5e8f5f345d4.png')} alt="The cookbook cover used as the app icon" decoding="async"/></div>
             <div className="install-guide-copy">
               <small>KEEP IT CLOSE</small><h2 id="install-guide-title">Save the cookbook to your home screen.</h2>
               <p>Add it once and it will sit on your phone like an app. The red-and-gold cookbook cover is the artwork used for its home-screen icon.</p>
