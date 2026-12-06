@@ -423,3 +423,19 @@ test('member profile edits use authenticated row ownership and private avatar st
   assert.ok(auth.includes('createSignedUrl(nextAvatarPath, 3600)'));
   assert.ok(auth.includes('username: cleanUsername'));
 });
+
+
+test('AI Creative Studio offers an explicit opt-in community image fallback and passes consent to the server', async () => {
+  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  const platform = await readFile(new URL('../src/platform.ts', import.meta.url), 'utf8');
+  const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
+  assert.ok(app.includes('checked={allowCommunityImageFallback}'));
+  assert.ok(app.includes('allowCommunityFallback: allowCommunityImageFallback'));
+  assert.ok(app.includes('This sends your image prompt to AI Horde volunteer workers'));
+  assert.ok(platform.includes('payload: { prompt, allowCommunityFallback }'));
+  assert.ok(edge.includes('payload.allowCommunityFallback === true'));
+  assert.ok(edge.includes('https://aihorde.net/api/v2/generate/async'));
+  assert.ok(edge.includes('https://aihorde.net/api/v2/generate/check/'));
+  assert.ok(edge.includes('https://aihorde.net/api/v2/generate/status/'));
+  assert.ok(edge.includes('mode: "aihorde-free-image"'));
+});
