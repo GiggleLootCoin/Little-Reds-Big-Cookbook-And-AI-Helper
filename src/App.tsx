@@ -1964,13 +1964,13 @@ function App() {
         <>
           {typeof document !== 'undefined' && createPortal(
             <div className="winter-atmosphere" aria-hidden="true">
-              <iframe
-                id="cookbook-fireplace-video" src="https://www.youtube.com/embed/2L-8AEAJ1FY?autoplay=1&mute=1&controls=0&loop=1&playlist=2L-8AEAJ1FY&playsinline=1&rel=0&modestbranding=1&enablejsapi=1"
-                title="Christmas fireplace and crackling fire background video"
-                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-                referrerPolicy="strict-origin-when-cross-origin"
-                loading="eager"
-                tabIndex={-1}
+              <img
+                className="winter-fireplace-gif"
+                src={appImage('1796534781944.gif')}
+                alt=""
+                aria-hidden="true"
+                fetchPriority="high"
+                decoding="async"
               />
               <div className="winter-atmosphere-shade" />
             </div>,
@@ -2039,17 +2039,6 @@ function App() {
         </div>
         </div>
       </header>
-      <button
-        type="button"
-        className="fireplace-start-control"
-        onClick={(event) => {
-          const control = event.currentTarget;
-          const frame = document.getElementById('cookbook-fireplace-video') as HTMLIFrameElement | null;
-          if (frame) frame.src = 'https://www.youtube.com/embed/2L-8AEAJ1FY?autoplay=1&mute=1&controls=1&loop=1&playlist=2L-8AEAJ1FY&playsinline=1&rel=0&modestbranding=1&enablejsapi=1';
-          control.textContent = 'FIREPLACE STARTED';
-          window.setTimeout(() => { control.style.display = 'none'; }, 1600);
-        }}
-      >IF THE FIREPLACE ISN’T MOVING, TAP HERE</button>
       {installModalOpen && (
         <div className="install-modal-backdrop" role="presentation" onClick={(event) => { if (event.target === event.currentTarget) setInstallModalOpen(false); }}>
           <section className="install-modal" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
