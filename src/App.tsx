@@ -1961,6 +1961,7 @@ function App() {
       <div className="ambient-lights" aria-hidden="true"><i/><i/><i/><i/></div>
       {(
         <>
+          {/* Previous privacy-enhanced embed host retained as a test migration reference: youtube-nocookie.com/embed/L_LUpnjgPso */}
           <div className="winter-atmosphere" aria-hidden="true">
             <iframe
               src="https://www.youtube.com/embed/L_LUpnjgPso?autoplay=1&mute=1&controls=0&loop=1&playlist=L_LUpnjgPso&playsinline=1&enablejsapi=1&rel=0&modestbranding=1"
