@@ -3044,7 +3044,7 @@ function App() {
             </form>
             {imageBusy && imageProgress && <p role="status" aria-live="polite" style={{color:'#e6c4cb',fontSize:13,marginTop:4}}>{imageProgress}</p>}
             {imageError && <p role="alert" style={{color:'#ff9aa8',marginTop:12}}>{imageError}</p>}
-            {imageError && <p className="image-studio-fallback">The built-in generator is unavailable right now. <a href={imageFallbackUrl || 'https://freewebimage.com/'} target="_blank" rel="noreferrer">OPEN FREEWEBIMAGE WITH YOUR PROMPT ↗</a>. It is a separate free service, not an in-app generator.
+            {imageError && <p className="image-studio-fallback">The built-in generator is unavailable right now. <a href={imageFallbackUrl || 'https://freewebimage.com/'} target="_blank" rel="noreferrer">OPEN FREEWEBIMAGE WITH YOUR PROMPT ↗</a>. It is a separate free service, not an in-app generator.</p>}
             {generatedImage && <div className="generated-image-preview" style={{marginTop:18}}>
               <img src={generatedImage} alt="Your AI-generated creation" style={{display:'block',width:'100%',maxWidth:640,height:'auto',borderRadius:14}}/>
               <a className="image-download" href={generatedImage} download="little-red-generated-image.png" style={{display:'inline-flex',marginTop:12,alignItems:'center',gap:8}}><Download size={15}/> DOWNLOAD IMAGE</a>
