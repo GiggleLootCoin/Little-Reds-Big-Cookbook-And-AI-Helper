@@ -175,14 +175,14 @@ test('all 225+ dish inspiration starters can open the AI and request a complete 
 test('winter hearth includes a muted looping fireplace, controllable natural snowfall and reduced-motion support', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const css = await readFile(new URL('../src/index.css', import.meta.url), 'utf8');
-  assert.ok(app.includes('youtube.com/embed/2L-8AEAJ1FY'), 'the seasonal background must include the fireplace video');
-  assert.ok(app.includes('autoplay=1&mute=1&controls=0&loop=1'), 'the fireplace must run silently as a looping background');
+  assert.ok(app.includes("appImage('1796534781944.gif')"), 'the seasonal background must use Red’s original uploaded looping fireplace GIF');
+  assert.ok(!app.includes('youtube.com/embed/'), 'the fireplace must not depend on an embedded YouTube player');
   assert.ok(app.includes('little-red-seasonal-motion'), 'the seasonal setting must be remembered');
   assert.ok(app.includes('SEASONAL ON') && app.includes('SEASONAL OFF'), 'readers must be able to switch seasonal effects off');
   assert.ok(app.includes('Array.from({ length: 34 }'), 'snowfall must use multiple independently moving flakes');
   assert.ok(css.includes('@keyframes littleRedSnowFall'), 'snow must move naturally down the screen');
   assert.ok(css.includes('@media(prefers-reduced-motion:reduce)'), 'reduced-motion preferences must be respected');
-  assert.ok(css.includes('.winter-atmosphere iframe'), 'the fireplace must be layered as a background, not placed in the reading flow');
+  assert.ok(css.includes('.winter-fireplace-gif'), 'the original animated GIF must be layered as a full-screen background');
   assert.ok(css.includes('--winter-wine') && css.includes('--winter-gold'), 'the seasonal palette must use the cookbook burgundy and gold identity');
 });
 
@@ -206,9 +206,9 @@ test('seasonal toggle controls actual atmosphere and mobile header remains stick
 
 test('fireplace loop playlist matches the embedded fireplace video', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
-  assert.ok(app.includes('youtube.com/embed/2L-8AEAJ1FY'));
-  assert.ok(/loop=1&playlist=2L-8AEAJ1FY/.test(app));
-  assert.ok(!app.includes('playlist=GfBX5iB0sBQ'));
+  assert.ok(app.includes("appImage('1796534781944.gif')"));
+  assert.ok(app.includes('winter-fireplace-gif'));
+  assert.ok(!app.includes('youtube.com/embed/'));
 });
 
 test('AI image generation fallback is honest and carries the prompt to FreeWebImage', async () => {
