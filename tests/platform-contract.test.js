@@ -434,7 +434,8 @@ test('AI Creative Studio offers an explicit opt-in community image fallback and 
   assert.ok(app.includes('This sends your image prompt to AI Horde volunteer workers'));
   assert.ok(platform.includes('payload: { prompt, allowCommunityFallback }'));
   assert.ok(edge.includes('payload.allowCommunityFallback === true'));
-  assert.ok(edge.includes('https://aihorde.net/api/v2/generate/async'));
+  assert.ok(edge.includes('const base = "https://aihorde.net/api/v2";'));
+  assert.ok(edge.includes('base + "/generate/async"'));
   assert.ok(edge.includes('https://aihorde.net/api/v2/generate/check/'));
   assert.ok(edge.includes('https://aihorde.net/api/v2/generate/status/'));
   assert.ok(edge.includes('mode: "aihorde-free-image"'));
