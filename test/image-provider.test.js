@@ -1,9 +1,8 @@
-
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
-test('image generation uses the free no-key Vexa endpoint and a real external fallback', async () => {
+test('image generation truthfully reports Vexa status and carries prompts to the free external fallback', async () => {
   const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const platform = await readFile(new URL('../src/platform.ts', import.meta.url), 'utf8');
@@ -13,11 +12,14 @@ test('image generation uses the free no-key Vexa endpoint and a real external fa
   assert.match(edge, /proxy_url/);
   assert.match(edge, /image\/proxy\//);
   assert.match(edge, /result\?\.success !== true/);
-  assert.match(edge, /mode: "vexa-free-image"/);
-  assert.doesNotMatch(edge + app + platform + readme, /aihorde\.net|AI Horde|veida\.ai|Veida/i);
-  assert.match(app, /Vexa’s free no-key image service/);
+  assert.match(edge, /imageGenerationAvailable: false/);
+  assert.match(edge, /imageFallbackAvailable: true/);
+  assert.match(edge, /FreeWebImage external generator/);
+  assert.match(app, /The built-in Vexa image service is currently unavailable upstream/);
+  assert.match(app, /OPEN FREEWEBIMAGE WITH YOUR PROMPT/);
   assert.match(app, /https:\/\/freewebimage\.com\//);
-  assert.match(platform, /Vexa’s free image service/);
+  assert.match(platform, /Trying the built-in free image service/);
   assert.match(platform, /result\?\.done !== true/);
-  assert.match(readme, /Vexa AI’s free no-key image endpoint/);
+  assert.match(readme, /FreeWebImage fallback/);
+  assert.match(readme, /one anonymous generation each day/);
 });
