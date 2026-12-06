@@ -85,7 +85,7 @@ npx tsc --noEmit
 npm run build
 ```
 
-The push workflow runs automated tests, TypeScript checks, production builds and GitHub Pages deployment. The manual validation workflow includes optional live-provider smoke checks.
+The push workflow runs automated tests, TypeScript checks, production builds and GitHub Pages deployment. Live-provider smoke checks are deliberately opt-in to protect free quotas: `[live-smoke]` checks guest AI and live search, `[tts-smoke]` checks cloud voice, and `[image-smoke]` checks in-app image generation.
 
 
 ## Guest AI, section photography and installation
