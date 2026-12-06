@@ -23,7 +23,7 @@ export function answerOffline(messages) {
     return `${volume[0]} is approximately ${Math.round(ml)} ml (${(ml / 1000).toFixed(3)} litres). Cup sizes vary by country; this uses a 240 ml cup.`;
   }
   if (/safe|temperature|internal temp|cooked through|chicken/.test(q) && /cook|food|meat|temperature|chicken|pork|turkey/.test(q)) {
-    return 'For food safety, use a clean food thermometer in the thickest part. UK guidance commonly uses 70°C for 2 minutes, 75°C for 30 seconds, or 80°C for 6 seconds as equivalent core-temperature combinations. Check the centre, avoid touching bone, and follow the packet or current official guidance for the specific food. Do not rely on colour alone.';
+    return 'Use a clean food thermometer in the thickest part. Common UK time-and-temperature combinations are 70°C for 2 minutes, 75°C for 30 seconds, or 80°C for 6 seconds at the centre. Avoid touching bone with the probe. Colour alone cannot reliably show whether the centre is cooked.';
   }
   if (/scale|servings|portion|people|double|half|quantit/.test(q)) {
     const ratio = question.match(/(\d+)\s*(?:to|for)\s*(\d+)\s*(?:servings|people|portions)/i);
