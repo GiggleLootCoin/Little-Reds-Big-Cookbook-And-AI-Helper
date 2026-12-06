@@ -19,9 +19,9 @@ test('spoken replies use cloud neural TTS and never download voice packs', () =>
   assert.ok(edge.includes('responseModalities: ["AUDIO"]'));
   assert.ok(edge.includes('audioBase64: btoa(binary)'));
   assert.doesNotMatch(app, /piper-voice-worker|Piper neural|INSTALL SELECTED NEURAL VOICE|engine\.download\(/i);
-  assert.ok(app.includes('window.speechSynthesis'), 'cloud TTS must have a local device-voice fallback');
-  assert.ok(app.includes('new SpeechSynthesisUtterance(clean)'));
-  assert.ok(app.includes('localSpeech.speak(utterance)'));
+  assert.doesNotMatch(app, /window\.speechSynthesis|SpeechSynthesisUtterance|localSpeech\.speak/i, 'spoken replies must never silently switch to phone voices');
+  assert.ok(app.includes('Your written reply is still available'));
+  assert.ok(app.includes('if (handsFreeRef.current) window.setTimeout(() => mic(), 900)'));
 });
 
 test('cloud speech supports language selection and translated page reading', () => {
