@@ -24,26 +24,26 @@ test('every cookbook photo reference is bundled by the prebuild downloader', asy
 });
 
 
-test('original cookbook cover stays intact in the responsive header and uploaded logo remains the app icon', async () => {
+test('original cookbook cover stays intact in the responsive header and is used for the app icon', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const css = await readFile(new URL('../src/index.css', import.meta.url), 'utf8');
   const manifest = await readFile(new URL('../public/manifest.json', import.meta.url), 'utf8');
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
-  const latestLogo = await readFile(new URL('../public/IMG_b8cfd2e4-ade5-4b7f-ba9d-c5e8f5f345d4.png', import.meta.url));
+  const cookbookCover = await readFile(new URL('../public/images/cookbook-cover-original.png', import.meta.url));
   assert.ok(app.includes('className="cookbook-cover-masthead"'));
   assert.ok(app.includes("src={appImage('images/cookbook-cover-original.png')}"), 'compact creator-supplied artwork is the header image');
   const header = app.slice(app.indexOf('<header className="cookbook-cover-header">'), app.indexOf('</header>'));
   assert.ok(header.includes("images/cookbook-cover-original.png"), 'creator artwork is used in the header');
-  assert.ok(header.includes('aria-hidden="true"'), 'decorative header artwork is not announced twice');
+  assert.ok(header.includes('alt="Little Red’s Big Cookbook — original cover artwork by LittleRedBigSmile"'), 'the original cover has meaningful accessible text');
   assert.ok(header.includes('alt="Little Red’s Big Cookbook — original cover artwork by LittleRedBigSmile"'), 'compact masthead carries the exact creator branding');
   assert.ok(css.includes('.cookbook-cover-masthead>img'), 'compact masthead title is styled for the mobile header');
   assert.ok(css.includes('cookbook-cover-header'));
   assert.ok(css.includes('object-fit:contain!important'));
   assert.ok(css.includes('background-image:none!important'));
   assert.ok(css.includes('winter-atmosphere iframe'));
-  assert.ok(manifest.includes('./IMG_b8cfd2e4-ade5-4b7f-ba9d-c5e8f5f345d4.png'));
-  assert.ok(html.includes('rel="icon" type="image/png" href="./IMG_b8cfd2e4-ade5-4b7f-ba9d-c5e8f5f345d4.png"'));
-  assert.ok(latestLogo.length > 1000000, 'creator-uploaded logo must be bundled');
+  assert.ok(manifest.includes('./images/cookbook-cover-original.png'));
+  assert.ok(html.includes('rel="icon" type="image/png" href="./images/cookbook-cover-original.png"'));
+  assert.ok(cookbookCover.length > 1000000, 'original creator cookbook cover must be bundled as the app icon');
   assert.ok((app.match(/https:\/\/m\.youtube\.com\/channel\/UCESaIz5i9XJp1Gk7OV_l28g/g) || []).length >= 4, 'all creator links use the updated channel');
 });
 test('homepage uses the creator-supplied cookbook cover, never a food photo as the book cover', async () => {
