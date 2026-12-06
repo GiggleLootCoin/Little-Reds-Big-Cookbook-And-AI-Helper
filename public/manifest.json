@@ -14,25 +14,25 @@
       "src": "./IMG_b8cfd2e4-ade5-4b7f-ba9d-c5e8f5f345d4.png",
       "sizes": "1024x1024",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
     },
     {
       "src": "./IMG_b8cfd2e4-ade5-4b7f-ba9d-c5e8f5f345d4.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
     },
     {
       "src": "./IMG_b8cfd2e4-ade5-4b7f-ba9d-c5e8f5f345d4.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
     },
     {
-      "src": "./images/cookbook-app-icon-maskable.svg",
+      "src": "./IMG_b8cfd2e4-ade5-4b7f-ba9d-c5e8f5f345d4.png",
       "sizes": "512x512",
-      "type": "image/svg+xml",
-      "purpose": "maskable"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
