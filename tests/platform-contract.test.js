@@ -282,8 +282,8 @@ test('all promised cookbook areas are reachable and have real content behind the
   assert.ok(comedy.includes('sketches:'));
   assert.ok(comedy.includes('monologues:'));
   assert.ok(!comedy.includes('"truths"'));
-  assert.ok(comedy.includes('THE RECIPE SERVES FOUR'));
-  assert.ok(comedy.includes('A CLOVE OF GARLIC'));
+  assert.ok(comedy.includes('THE PORTION-SIZE QUESTION'));
+  assert.ok(comedy.includes('THE ONION KNOWS WHAT IT DID'));
   assert.ok(app.includes('No polite little chuckles.'));
   assert.ok(app.includes('Fresh original comedy about food, family, shopping, cooking and the daily circus of being a functioning adult.'));
   assert.ok(app.includes("id: 'grow-more'"));
