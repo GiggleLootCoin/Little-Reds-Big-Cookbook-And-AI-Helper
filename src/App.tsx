@@ -2012,9 +2012,12 @@ function App() {
           className="cookbook-cover-masthead"
           aria-label="Little Red’s Big Cookbook logo and background artwork"
         >
+          <div className="cookbook-cover-masthead-backdrop" aria-hidden="true">
+            <img src={appImage('images/cookbook-cover-original.png')} alt="" loading="eager" decoding="async"/>
+          </div>
           <img
             src={appImage('images/cookbook-cover-original.png')}
-            alt="Little Red’s Big Cookbook logo and background by LittleRedBigSmile"
+            alt="Little Red’s Big Cookbook cover artwork by LittleRedBigSmile"
             width="1024"
             height="1024"
             fetchPriority="high"
