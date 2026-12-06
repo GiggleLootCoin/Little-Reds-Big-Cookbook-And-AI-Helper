@@ -4007,3 +4007,75 @@ header.cookbook-cover-header{
   .app .winter-atmosphere,.app .winter-atmosphere iframe{display:block!important;opacity:1!important;visibility:visible!important}
   .app .winter-snowfall{display:none!important}
 }
+
+
+/* TRUE PAGE BACKDROP — fireplace is portalled to BODY, outside every app stacking context. */
+html,body{min-height:100%;background:#100b10!important}
+body{position:relative!important;margin:0!important;background:#100b10!important}
+body:before{z-index:-1!important}
+#root{position:relative!important;z-index:1!important;isolation:auto!important;min-height:100vh!important;background:transparent!important}
+.app{
+  position:relative!important;z-index:auto!important;isolation:auto!important;
+  min-height:100vh!important;min-height:100dvh!important;
+  overflow:visible!important;background:transparent!important;
+  background-color:transparent!important;color:#f7eee7!important;
+}
+/* Body-level video cannot be buried by #root, app isolation, or page panels. */
+body>.winter-atmosphere{
+  position:fixed!important;inset:0!important;
+  width:100vw!important;height:100vh!important;height:100dvh!important;
+  display:block!important;visibility:visible!important;opacity:1!important;
+  z-index:0!important;overflow:hidden!important;pointer-events:none!important;
+  background:#100b10 url("https://img.youtube.com/vi/j9fYZzfCrd0/maxresdefault.jpg") center center/cover no-repeat!important;
+}
+body>.winter-atmosphere iframe{
+  position:absolute!important;top:50%!important;left:50%!important;
+  width:max(100vw,177.78vh)!important;height:max(100vh,56.25vw)!important;
+  min-width:0!important;min-height:0!important;
+  transform:translate(-50%,-50%)!important;
+  display:block!important;visibility:visible!important;opacity:1!important;
+  border:0!important;pointer-events:none!important;background:transparent!important;
+}
+body>.winter-atmosphere .winter-atmosphere-shade{
+  position:absolute!important;inset:0!important;
+  background:rgba(12,7,10,.12)!important;pointer-events:none!important;
+}
+#root .app>header,#root .app>main,#root .app>footer,
+#root .app>.always-ai,#root .app>.global-music-player{
+  position:relative!important;z-index:1!important;
+}
+/* The former full-page and full-width opaque shells were hiding the fire. */
+#root .app>main,#root .app>main.content,#root .app>main.editorial-home,
+#root .app main.content,#root .app main.editorial-home,
+#root .app main>section,#root .app main>div,
+#root .app main>section>div,#root .app .signature-cover,
+#root .app .editorial-feature,#root .app .collection-preview,
+#root .app .ingredient-callout,#root .app .feature-main,
+#root .app .content,.app .detail,.app .places-page{
+  background:rgba(14,9,12,.24)!important;
+  background-color:rgba(14,9,12,.24)!important;
+  background-image:none!important;
+  box-shadow:none!important;
+}
+/* Keep smaller cards legible, but no opaque slabs. */
+#root .app main article,#root .app main .card,
+#root .app main [class*="card"],#root .app main .filters,
+#root .app main .finder,#root .app main .chat,
+#root .app main .columns>section,#root .app main .chatlayout>aside{
+  background:rgba(18,12,16,.62)!important;
+  background-color:rgba(18,12,16,.62)!important;
+  border-color:rgba(224,188,143,.25)!important;
+  backdrop-filter:blur(3px)!important;
+  -webkit-backdrop-filter:blur(3px)!important;
+}
+#root .app>header,.app header.cookbook-cover-header{
+  background:rgba(13,9,12,.70)!important;
+  backdrop-filter:blur(5px)!important;
+  -webkit-backdrop-filter:blur(5px)!important;
+}
+#root .app footer{background:rgba(13,9,12,.68)!important}
+@media(max-width:760px){
+ body>.winter-atmosphere iframe{
+  width:max(100vw,177.78vh)!important;height:max(100vh,56.25vw)!important;
+ }
+}
