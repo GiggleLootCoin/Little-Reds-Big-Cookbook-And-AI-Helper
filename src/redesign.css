@@ -123,3 +123,53 @@ footer a{color:#f0c98f!important}
  .app *, .app *:before, .app *:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
  .winter-snowfall{display:none!important}
 }
+
+
+/* FIREPLACE VISIBILITY — remove legacy opaque root and section paint layers.
+   The background GIF is a body-level layer; every app wrapper above it must stay transparent. */
+html,body,#root,.app,.app>main,.app main.editorial-home,.app main.content,
+.app main.detail,.app main.places-page{
+  background:transparent!important;
+  background-color:transparent!important;
+}
+#root{position:relative!important;z-index:1!important;isolation:auto!important}
+.app{position:relative!important;z-index:1!important;isolation:auto!important}
+.app main section{
+  background:transparent!important;
+  background-color:transparent!important;
+}
+.app main section>.card,
+.app main section>.feature-main,
+.app main section>.signature-copy,
+.app main section>.signature-cover,
+.app main section>.collection-preview,
+.app main section>.ingredient-callout,
+.app main section>.seasonal-calendar,
+.app main section>.international-holiday-panel,
+.app main section>.hydration-feature,
+.app main section>.hydration-method-grid,
+.app main section>.laughs-joke-card{
+  background:rgba(23,14,19,.78)!important;
+  background-color:rgba(23,14,19,.78)!important;
+}
+.app main .card,.app main article,.app main .filters,.app main .finder,
+.app main .chat,.app main .columns>section,.app main .feature-main,
+.app main .signature-copy,.app main .signature-cover,
+.app main .collection-preview,.app main .ingredient-callout,
+.app main .seasonal-calendar,.app main .international-holiday-panel,
+.app main .hydration-feature,.app main .hydration-safety,
+.app main .hydration-truth,.app main .laughs-joke-card{
+  background:rgba(23,14,19,.80)!important;
+  background-color:rgba(23,14,19,.80)!important;
+}
+body>.winter-atmosphere{z-index:0!important}
+body>.winter-atmosphere .winter-fireplace-gif{
+  opacity:1!important;filter:none!important;mix-blend-mode:normal!important;
+}
+body>.winter-atmosphere .winter-atmosphere-shade{
+  background:linear-gradient(180deg,rgba(10,7,9,.12),rgba(10,7,9,.22) 48%,rgba(10,7,9,.42))!important;
+}
+@media(max-width:700px){
+  body>.winter-atmosphere .winter-fireplace-gif{object-position:center center!important}
+  .app main section{background-color:transparent!important}
+}
