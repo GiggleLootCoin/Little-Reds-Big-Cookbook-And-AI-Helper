@@ -3713,3 +3713,11 @@ body{background:#100b10!important}
   background-image:none!important;backdrop-filter:none!important;
 }
 .app main>section>header,.app main>section>.section-heading{background:transparent!important}
+
+
+/* The fireplace is permanent; the seasonal switch controls snowfall only. */
+.app[data-seasonal-motion="off"] .winter-atmosphere{
+  display:block!important;visibility:visible!important;opacity:1!important;
+}
+.app[data-seasonal-motion="off"] .winter-snowfall{display:none!important}
+.app[data-seasonal-motion="on"] .winter-atmosphere{display:block!important;visibility:visible!important;opacity:1!important}
