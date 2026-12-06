@@ -3288,3 +3288,83 @@ header.cookbook-cover-header{
   .winter-snowfall span{animation:none!important;display:none!important}
   .cookbook-header-controls button{transition:none!important}
 }
+
+
+/* AUTHORITATIVE HEADER + FIREPLACE OVERRIDE */
+header.cookbook-cover-header{
+  background:transparent!important;
+  box-shadow:none!important;
+  border:0!important;
+  backdrop-filter:none!important;
+}
+.cookbook-cover-masthead{
+  position:relative!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;
+  height:clamp(104px,15vw,150px)!important;
+  min-height:0!important;
+  max-height:150px!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:hidden!important;
+  background:transparent!important;
+  border:0!important;
+}
+.cookbook-cover-masthead:before,
+.cookbook-cover-masthead:after{display:none!important;content:none!important}
+.cookbook-cover-masthead>img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  object-fit:cover!important;
+  object-position:center 48%!important;
+  padding:0!important;
+  margin:0!important;
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  filter:none!important;
+}
+.app{overflow:visible!important;background:transparent!important}
+.winter-atmosphere{
+  position:fixed!important;inset:0!important;z-index:0!important;
+  display:block!important;overflow:hidden!important;pointer-events:none!important;
+}
+.winter-atmosphere iframe{
+  position:absolute!important;top:50%!important;left:50%!important;
+  width:max(100vw,177.78vh)!important;height:max(100vh,56.25vw)!important;
+  transform:translate(-50%,-50%)!important;
+  display:block!important;opacity:1!important;
+  filter:brightness(1) saturate(1.08)!important;
+  border:0!important;pointer-events:none!important;
+}
+.winter-atmosphere-shade{
+  background:rgba(10,7,10,.12)!important;
+  pointer-events:none!important;
+}
+.app>header,.app>main,.app>.global-music-player{position:relative!important;z-index:3!important}
+.app>main,.app>main.content,.app>main.editorial-home,.app main.content,
+.app main.information-page,.app main.tips-library-page,
+.app main.seasonal-holidays-page,.app main.hydration-page,
+.app main.sweets-page,.app main.gallery-page{
+  background:transparent!important;background-color:transparent!important;
+  backdrop-filter:none!important;
+}
+.app .signature-cover{background:rgba(17,10,14,.24)!important}
+.app .signature-copy{background:rgba(24,13,18,.44)!important;backdrop-filter:blur(3px)!important}
+.app .editorial-feature,.app .collection-preview,.app .ingredient-callout,
+.app .feature-main,.app .seasonal-holiday-intro,.app .seasonal-calendar,
+.app .seasonal-meal-grid article,.app .international-calendar-grid article,
+.app .tips-topic,.app .tips-special-topic,.app .sweet-facts,
+.app .idea-library article,.app .laughs-hero,.app .hydration-page section{
+  background:rgba(22,15,19,.38)!important;backdrop-filter:blur(3px)!important;
+}
+@media(max-width:760px){
+  .cookbook-cover-masthead{height:clamp(82px,24vw,112px)!important;max-height:112px!important}
+  .cookbook-cover-masthead>img{object-position:center 48%!important}
+}
