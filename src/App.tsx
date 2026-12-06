@@ -1861,11 +1861,15 @@ function App() {
     rec.lang = language;
     rec.continuous = false;
     rec.interimResults = false;
-    rec.onstart = () => setListening(true);
+    rec.onstart = () => {
+      setListening(true);
+      setSpeechStatus('Listening — speak naturally. I will answer aloud, then listen again.');
+    };
     rec.onresult = (e: any) => {
       const transcript = String(e.results?.[0]?.[0]?.transcript || '').trim();
       if (transcript) {
         heardSpeech = true;
+        setSpeechStatus('I heard you. Preparing your spoken reply…');
         setInput(transcript);
         ask(transcript);
       }
@@ -1877,18 +1881,16 @@ function App() {
         canRetry = false;
         handsFreeRef.current = false;
         setHandsFree(false);
-        setChat(current => [...current, {
-          role: 'assistant',
-          content: error === 'audio-capture'
-            ? 'The microphone could not be accessed. Check that your microphone is connected and that this browser has permission to use it.'
-            : 'Microphone permission is blocked. Allow microphone access for this site in your browser settings, then start hands-free conversation again.',
-        }]);
+        const message = error === 'audio-capture'
+          ? 'The microphone could not be accessed. Check that your microphone is connected, close other apps using it, and allow microphone access for this site.'
+          : 'Microphone permission is blocked. Allow microphone access for this site in Android browser settings, then start hands-free conversation again.';
+        setSpeechStatus(message);
+        setChat(current => [...current, { role: 'assistant', content: message }]);
       } else if (error && error !== 'no-speech') {
         canRetry = false;
-        if (handsFreeRef.current) setChat(current => [...current, {
-          role: 'assistant',
-          content: 'Speech recognition stopped unexpectedly. You can try the microphone again or continue by typing.',
-        }]);
+        const message = 'Voice input stopped unexpectedly (' + error + '). Check your connection and microphone permission, then restart Live Voice.';
+        setSpeechStatus(message);
+        if (handsFreeRef.current) setChat(current => [...current, { role: 'assistant', content: message }]);
       }
     };
     rec.onend = () => {
@@ -1920,7 +1922,9 @@ function App() {
       setVoiceSpeaking(false);
       setListening(false);
     } else {
-      window.setTimeout(() => mic(), 250);
+      // Start recognition directly inside the user's tap so Android Chrome can
+      // honour the microphone permission gesture without a delayed callback.
+      mic();
     }
   }
   function card(r: any) {
