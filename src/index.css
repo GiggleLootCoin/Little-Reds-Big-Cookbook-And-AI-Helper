@@ -4047,3 +4047,34 @@ footer b{color:#f6d9b2!important}footer a{color:#f0c98f!important}
 header.cookbook-cover-header{height:auto!important;min-height:0!important;padding:0!important}
 @media(max-width:900px){.cookbook-cover-masthead{height:104px!important;min-height:104px!important;max-height:104px!important}}
 @media(max-width:650px){.cookbook-cover-masthead{height:88px!important;min-height:88px!important;max-height:88px!important}.cookbook-masthead-title span{font-size:7px!important}.cookbook-masthead-title strong{font-size:25px!important}.cookbook-masthead-title small{font-size:7px!important}}
+
+
+/* Corrected full-frame presentation: show the entire original fireplace animation. */
+body>.winter-atmosphere{
+  background:#09080b!important;
+}
+body>.winter-atmosphere .winter-fireplace-gif{
+  object-fit:contain!important;
+  object-position:center center!important;
+  background:#09080b!important;
+}
+/* Use the actual supplied cookbook cover as the masthead, uncropped and unobstructed. */
+.cookbook-cover-masthead{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  height:clamp(210px,30vw,320px)!important;
+  min-height:210px!important;max-height:320px!important;
+  padding:8px 12px!important;overflow:hidden!important;
+  background:linear-gradient(135deg,#100b10,#2a171c 52%,#0b0a0d)!important;
+}
+.cookbook-cover-masthead:before,.cookbook-cover-masthead:after{display:none!important}
+.cookbook-cover-masthead>img{
+  display:block!important;position:relative!important;inset:auto!important;
+  width:auto!important;height:100%!important;max-width:100%!important;max-height:100%!important;
+  object-fit:contain!important;object-position:center!important;
+  padding:0!important;margin:0 auto!important;border:0!important;border-radius:0!important;
+  filter:drop-shadow(0 8px 22px rgba(0,0,0,.55))!important;
+}
+@media(max-width:650px){
+  .cookbook-cover-masthead{height:clamp(190px,64vw,250px)!important;min-height:190px!important;max-height:250px!important;padding:7px!important}
+  .cookbook-cover-masthead>img{width:auto!important;height:100%!important;max-width:100%!important;object-fit:contain!important}
+}
