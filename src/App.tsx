@@ -1963,9 +1963,12 @@ function App() {
         <>
           <div className="winter-atmosphere" aria-hidden="true">
             <iframe
-              src="https://www.youtube-nocookie.com/embed/mPoW7iEitPE?autoplay=1&mute=1&controls=0&loop=1&playlist=mPoW7iEitPE&playsinline=1&rel=0&modestbranding=1"
-              title="Quiet fireplace ambience"
-              allow="autoplay; encrypted-media"
+              src="https://www.youtube.com/embed/L_LUpnjgPso?autoplay=1&mute=1&controls=0&loop=1&playlist=L_LUpnjgPso&playsinline=1&enablejsapi=1&rel=0"
+              title="Holiday fireplace background video"
+              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+              referrerPolicy="strict-origin-when-cross-origin"
+              loading="eager"
+              allowFullScreen
               tabIndex={-1}
             />
             <div className="winter-atmosphere-shade" />
