@@ -909,6 +909,7 @@ const nav = [
   ['grow', 'Grow Your Own'],
   ['laughs', 'The Laughs'],
   ['discover', 'Recipes'],
+  ['holidays', 'Seasonal Meals'],
   ['sweets', 'Baking & Sweets'],
   ['ingredients', 'Ingredients'],
   ['places', 'Explore'],
@@ -1979,13 +1980,13 @@ function App() {
     return <AuthScreen user={authUser} onContinue={() => setPage('home')} />;
   }
   return (
-    <div className="app">
+    <div className="app" data-seasonal-motion={seasonalMotion ? "on" : "off"}>
       <div className="ambient-lights" aria-hidden="true"><i/><i/><i/><i/></div>
       {seasonalMotion && (
         <>
           <div className="winter-atmosphere" aria-hidden="true">
             <iframe
-              src="https://www.youtube-nocookie.com/embed/GfBX5iB0sBQ?autoplay=1&mute=1&controls=0&loop=1&playlist=GfBX5iB0sBQ&playsinline=1&rel=0&modestbranding=1"
+              src="https://www.youtube-nocookie.com/embed/mPoW7iEitPE?autoplay=1&mute=1&controls=0&loop=1&playlist=GfBX5iB0sBQ&playsinline=1&rel=0&modestbranding=1"
               title="Quiet fireplace ambience"
               allow="autoplay; encrypted-media"
               tabIndex={-1}
@@ -2676,6 +2677,30 @@ function App() {
           </section>
           <div className="preference-result-count" aria-live="polite">{filtered.length} {filtered.length === 1 ? 'recipe' : 'recipes'} match your current search and preferences.</div>
           {filtered.length ? <div className="grid">{filtered.map(card)}</div> : <section className="recipe-empty-state"><h2>No recipes match those filters.</h2><p>Try another ingredient, remove a region or search term, or clear your food preferences to see the full collection again.</p><button type="button" onClick={() => { setQuery(''); setRegion('All'); setLikedIngredients(''); setDislikedIngredients(''); }}>CLEAR ALL FILTERS</button></section>}
+        </main>
+      ) : page === 'holidays' ? (
+        <main className="content seasonal-holidays-page">
+          <small>AROUND THE WORLD · THROUGH THE SEASONS</small>
+          <h1>International Holidays & Seasonal Meals.</h1>
+          <p>Food is one of the lovely ways people celebrate. Explore familiar favourites and dishes from different traditions throughout the year. Choose what suits your table, your ingredients and your budget.</p>
+          <section className="seasonal-holiday-intro">
+            <div><span>THE SEASONAL TABLE</span><h2>Different celebrations. Something delicious to share.</h2><p>Ideas for winter gatherings, spring festivals, summer celebrations and harvest time — with room to make each dish your own.</p></div>
+            <img src={appImage('images/roast-chicken.webp')} alt="A freshly prepared roast chicken meal" loading="lazy"/>
+          </section>
+          <div className="seasonal-meal-grid">
+            <article><img src={appImage('images/roast-chicken.webp')} alt="Roast chicken with vegetables" loading="lazy"/><small>BRITAIN · WINTER</small><h2>Christmas & winter gatherings</h2><p>Roast chicken, golden potatoes, seasonal vegetables, warming soups and simple puddings for a table made to share.</p><ul><li>Roast chicken and vegetables</li><li>Potato and leek soup</li><li>Apple crumble</li></ul></article>
+            <article><img src={appImage('images/lasagne.webp')} alt="Homemade baked lasagne" loading="lazy"/><small>ITALY · FAMILY CELEBRATIONS</small><h2>Italian celebrations</h2><p>Comforting dishes for family gatherings, festive meals and long lunches.</p><ul><li>Homemade lasagne</li><li>Tomato and basil pasta</li><li>Simple tiramisu-style dessert ideas</li></ul></article>
+            <article><img src={appImage('images/tomato-soup.webp')} alt="A bowl of homemade tomato soup" loading="lazy"/><small>SEASONAL · ALL YEAR</small><h2>Harvest & seasonal cooking</h2><p>Make the most of vegetables, fruit and pantry ingredients when they are plentiful and good value.</p><ul><li>Tomato soup with herbs</li><li>Vegetable bakes</li><li>Fruit crumbles and compotes</li></ul></article>
+          </div>
+          <section className="seasonal-calendar">
+            <h2>A little celebration calendar</h2>
+            <div><b>January–March</b><span>New Year meals, Lunar New Year, winter comfort food and spring preparations.</span></div>
+            <div><b>April–June</b><span>Easter, Eid celebrations (dates vary), spring gatherings and early summer produce.</span></div>
+            <div><b>July–September</b><span>Summer picnics, harvest festivals, outdoor meals and fresh seasonal fruit.</span></div>
+            <div><b>October–December</b><span>Diwali (dates vary), autumn harvest meals, Thanksgiving in the United States and Christmas traditions around the world.</span></div>
+            <p>Celebration dates can change from year to year, and traditions differ between families and communities. This is a starting point, not a fixed menu.</p>
+          </section>
+          <button className="seasonal-browse-button" type="button" onClick={() => { setPage('discover'); setQuery(''); setRegion('All'); window.scrollTo({top:0,behavior:'smooth'}); }}>BROWSE ALL RECIPES <span>↗</span></button>
         </main>
       ) : page === 'ingredients' ? (
         <main className="content">
