@@ -3277,3 +3277,24 @@ html,body{background:#100b10!important}
   .winter-snowfall{display:none!important}
   .winter-atmosphere iframe{opacity:.45!important}
 }
+
+
+/* FIREPLACE VISIBILITY FIX — the page must never paint an opaque sheet over the video. */
+html,body,#root{background:#100b10!important}
+.app{overflow:visible!important;isolation:isolate!important;background:transparent!important}
+.winter-atmosphere{position:fixed!important;inset:0!important;z-index:0!important;width:100vw!important;height:100vh!important;overflow:hidden!important;opacity:1!important;background:transparent!important}
+.winter-atmosphere iframe{position:absolute!important;top:50%!important;left:50%!important;width:max(100vw,177.78vh)!important;height:max(100vh,56.25vw)!important;transform:translate(-50%,-50%)!important;opacity:.96!important;filter:brightness(.98) saturate(1.04)!important;border:0!important;pointer-events:none!important}
+.winter-atmosphere-shade{background:linear-gradient(180deg,rgba(12,8,11,.05),rgba(12,8,11,.10) 55%,rgba(12,8,11,.20))!important}
+.app>main,.app>header,.app>.global-music-player{position:relative;z-index:3}
+.app>main.content,.app>main.editorial-home,.app>main.detail,.app>main.tips-library-page,.app>main.information-page,.app>main.seasonal-holidays-page,.app>main.sweets-page{background:transparent!important}
+.app main.content{background:transparent!important;backdrop-filter:none!important}
+.app .editorial-feature,.app .collection-preview{background:rgba(20,14,18,.40)!important;backdrop-filter:blur(3px)}
+.app .ingredient-callout{background:rgba(40,25,30,.48)!important}
+.app .opening-slideshow,.app .opening-slide-frame{background:rgba(16,10,14,.12)!important}
+.app .seasonal-holiday-intro{background:linear-gradient(125deg,rgba(72,30,43,.56),rgba(28,21,25,.52))!important}
+.app .seasonal-meal-grid article,.app .international-calendar-grid article{background:linear-gradient(145deg,rgba(43,29,34,.62),rgba(22,21,25,.60))!important}
+.app .seasonal-calendar{background:rgba(30,23,27,.55)!important}
+.app .tips-topic,.app .tips-special-topic,.app .sweet-facts,.app .idea-library article{background:rgba(24,17,21,.55)!important}
+.app .seasonal-holiday-intro,.app .seasonal-calendar,.app .seasonal-meal-grid article,.app .international-calendar-grid article,.app .editorial-feature,.app .collection-preview{box-shadow:0 14px 34px rgba(0,0,0,.2);backdrop-filter:blur(5px)}
+.cookbook-header-controls{background:rgba(19,10,16,.88)!important;backdrop-filter:blur(10px)!important}
+@media(max-width:760px){.app{overflow:visible!important}.app>main.content,.app>main.editorial-home,.app>main.tips-library-page,.app>main.information-page,.app>main.seasonal-holidays-page{background:transparent!important}.app main.content{background:transparent!important}.winter-atmosphere iframe{opacity:.98!important}}
