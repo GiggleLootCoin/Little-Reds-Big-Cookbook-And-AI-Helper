@@ -2014,19 +2014,13 @@ function App() {
           aria-label="Little Red’s Big Cookbook by LittleRedBigSmile"
         >
           <img
-            src={appImage('images/little-red-cover-art.svg')}
-            alt=""
-            aria-hidden="true"
-            width="1600"
-            height="900"
+            src={appImage('images/cookbook-cover-original.png')}
+            alt="Little Red’s Big Cookbook — original cover artwork by LittleRedBigSmile"
+            width="1024"
+            height="1024"
             fetchPriority="high"
             decoding="async"
           />
-          <div className="cookbook-masthead-title">
-            <span>LITTLE RED’S BIG</span>
-            <strong>COOKBOOK</strong>
-            <small>CREATED BY LittleRedBigSmile</small>
-          </div>
         </div>
         <div className="cookbook-header-controls">
         <nav role="tablist" aria-label="Main cookbook sections">
