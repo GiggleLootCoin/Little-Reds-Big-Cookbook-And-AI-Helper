@@ -111,7 +111,7 @@ jobs:
             process.exit(1);
           }
           console.log('Gemini API key configured in the active Edge Function:', Boolean(data.aiConfigured));
-          if (!data.aiConfigured || data.liveSearchAvailable !== true || data.searchProvider !== 'DuckDuckGo/Wiby/Search My Site' || Object.hasOwn(data, 'searchDailyCap') || data.imageGenerationAvailable !== false || data.imageProvider !== 'Vexa in-app image service (currently unavailable upstream)' || data.imageFallbackAvailable !== true || data.imageFallbackProvider !== 'FreeWebImage external generator (one free generation daily; no sign-up)' || data.externalImageAlternative !== 'https://freewebimage.com/') {
+          if (!data.aiConfigured || data.liveSearchAvailable !== true || data.searchProvider !== 'DuckDuckGo/Wiby/Search My Site' || Object.hasOwn(data, 'searchDailyCap') || data.imageGenerationAvailable !== true || data.imageProvider !== 'Vexa in-app generation with optional anonymous AI Horde community fallback' || data.imageFallbackAvailable !== true || data.imageFallbackProvider !== 'FreeWebImage external generator (one free generation daily; no sign-up)' || data.externalImageAlternative !== 'https://freewebimage.com/') {
             console.error('The Gemini AI or keyless live-search capability is not configured in this Supabase project.');
             process.exit(1);
           }
