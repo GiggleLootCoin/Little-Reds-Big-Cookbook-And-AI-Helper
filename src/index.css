@@ -3560,3 +3560,21 @@ header.cookbook-cover-header{
   .cookbook-cover-masthead{height:clamp(90px,25vw,122px)!important;max-height:122px!important;padding:4px 7px!important}
   .cookbook-cover-masthead>img{object-fit:contain!important}
 }
+
+
+/* Single uploaded logo: no white card, no second image, full responsive contain fit. */
+.cookbook-cover-masthead{
+  background-image:none!important;
+  background-color:transparent!important;
+  background:transparent!important;
+}
+.cookbook-cover-masthead:before,.cookbook-cover-masthead:after{
+  display:none!important;content:none!important;background-image:none!important;
+}
+.cookbook-cover-masthead>img{
+  width:100%!important;height:100%!important;
+  max-width:100%!important;max-height:100%!important;
+  object-fit:contain!important;object-position:center!important;
+  background:transparent!important;padding:0!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+}
