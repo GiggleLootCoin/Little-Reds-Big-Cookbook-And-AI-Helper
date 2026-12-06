@@ -70,7 +70,8 @@ test('AI helper sidebar explains local storage and online provider sharing accur
 test('project documentation accurately describes free live search and image generation', async () => {
   const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8');
   assert.ok(readme.includes('Live web search uses keyless DuckDuckGo, Wiby and Search My Site providers'));
-  assert.ok(readme.includes('AI image creation uses Vexa AI’s free no-key image endpoint.'));
+  assert.ok(readme.includes('The built-in Vexa image endpoint is currently failing at its upstream providers.'));
+  assert.ok(readme.includes('FreeWebImage fallback'));
   assert.ok(readme.includes('No paid image service is configured.'));
   assert.ok(!readme.includes('Live search sends the search query to public search services.'));
 });
@@ -337,7 +338,7 @@ test('cookbook section and inspiration counts agree with the actual content', as
 });
 
 
-test('image creation uses Vexa’s free no-key image API', async () => {
+test('image creation uses the Vexa endpoint with a verified free external fallback', async () => {
   const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
   assert.ok(edge.includes('https://vexa-ai.pages.dev/image'));
   assert.ok(edge.includes('proxy_url'));
@@ -345,7 +346,7 @@ test('image creation uses Vexa’s free no-key image API', async () => {
   assert.ok(edge.includes('/image/proxy/'));
   assert.ok(edge.includes('mode: "vexa-free-image"'));
   assert.ok(edge.includes('result?.success !== true'));
-  assert.ok(platform.includes("Sending your prompt to Vexa’s free image service"));
+  assert.ok(platform.includes("Trying the built-in free image service"));
   assert.ok(platform.includes("result?.done !== true"));
   assert.ok(edge.includes('route === "/api/generate-image"'));
 });
