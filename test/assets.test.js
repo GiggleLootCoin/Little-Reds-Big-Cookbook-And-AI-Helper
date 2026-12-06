@@ -220,7 +220,11 @@ test('AI image generation fallback is honest and carries the prompt to FreeWebIm
   assert.ok(app.includes('OPEN FREEWEBIMAGE WITH YOUR PROMPT'));
   assert.ok(app.includes('imagePromptForFallback = text.trim()'));
   assert.ok(app.includes('setImagePrompt(imagePromptForFallback)'));
-  assert.ok(backend.includes('imageGenerationAvailable: false'));
+  assert.ok(backend.includes('imageGenerationAvailable: true'));
+  assert.ok(backend.includes('async function generateHordeImage'));
+  assert.ok(backend.includes('payload.allowCommunityFallback === true'));
+  assert.ok(app.includes('checked={allowCommunityImageFallback}'));
+  assert.ok(app.includes('This sends your image prompt to AI Horde volunteer workers'));
   assert.ok(backend.includes('imageFallbackAvailable: true'));
   assert.ok(backend.includes('https://freewebimage.com/'));
 });
