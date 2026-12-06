@@ -1374,7 +1374,6 @@ function App() {
     const source = voiceAudioSourceRef.current;
     voiceAudioSourceRef.current = null;
     if (source) { source.onended = null; try { source.stop(); } catch {} }
-    try { window.speechSynthesis?.cancel(); } catch {}
   }
   function unlockVoicePlayback() {
     const AudioContextClass = window.AudioContext || (window as any).webkitAudioContext;
