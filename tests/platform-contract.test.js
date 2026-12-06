@@ -30,9 +30,9 @@ test('image-generation capability questions describe the real provider and exter
   assert.equal(matcher.test('Does this app generate images?'), true);
   assert.equal(matcher.test('Generate an image of a red rose'), false);
   assert.ok(app.includes('if (isImageGenerationCapabilityQuestion(text))'));
-  assert.ok(app.includes('The built-in Vexa image service is currently unavailable upstream'));
-  assert.ok(app.includes('one generation each day'));
-  assert.ok(app.includes('direct FreeWebImage fallback'));
+  assert.ok(app.includes('The AI Creative Studio tries its free in-app image generator first.'));
+  assert.ok(app.includes('AI Horde community fallback'));
+  assert.ok(app.includes('FreeWebImage alternative'));
   assert.ok(!app.includes('Yes. I can create original images from your description and save successful creations to My Gallery.'));
 });
 
@@ -70,8 +70,8 @@ test('AI helper sidebar explains local storage and online provider sharing accur
 test('project documentation accurately describes free live search and image generation', async () => {
   const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8');
   assert.ok(readme.includes('Live web search uses keyless DuckDuckGo, Wiby and Search My Site providers'));
-  assert.ok(readme.includes('The built-in Vexa image endpoint is currently failing at its upstream providers.'));
-  assert.ok(readme.includes('FreeWebImage fallback'));
+  assert.ok(readme.includes('Vexa image generation is attempted first'));
+  assert.ok(readme.includes('AI Horde') && readme.includes('FreeWebImage'));
   assert.ok(readme.includes('No paid image service is configured.'));
   assert.ok(!readme.includes('Live search sends the search query to public search services.'));
 });
@@ -438,4 +438,12 @@ test('AI Creative Studio offers an explicit opt-in community image fallback and 
   assert.ok(edge.includes('https://aihorde.net/api/v2/generate/check/'));
   assert.ok(edge.includes('https://aihorde.net/api/v2/generate/status/'));
   assert.ok(edge.includes('mode: "aihorde-free-image"'));
+});
+
+
+test('image generation health reports the configured in-app and opt-in fallback route', async () => {
+  const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
+  assert.ok(edge.includes('imageGenerationAvailable: true'));
+  assert.ok(edge.includes('optional anonymous AI Horde community fallback'));
+  assert.ok(edge.includes('fastFallback ? 12000 : 45000'));
 });
