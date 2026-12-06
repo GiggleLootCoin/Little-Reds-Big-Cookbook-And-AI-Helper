@@ -3474,3 +3474,43 @@ header.cookbook-cover-header{
   .app .signature-copy{background:rgba(24,13,18,.56)!important}
 }
 @media(prefers-reduced-motion:reduce){.winter-atmosphere iframe{opacity:1!important;display:block!important}}
+
+
+/* Responsive two-layer masthead: latest uploaded image is the full-bleed backdrop;
+   the original cookbook cover remains the centred foreground artwork. */
+header.cookbook-cover-header{
+  display:block!important;width:100%!important;overflow:hidden!important;
+  background:#100b10!important;border:0!important;border-radius:0!important;
+}
+.cookbook-cover-masthead{
+  position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;height:clamp(112px,17vw,176px)!important;
+  min-height:0!important;max-height:176px!important;margin:0!important;padding:0!important;
+  overflow:hidden!important;background-color:#100b10!important;
+  background-position:center 48%!important;background-size:cover!important;background-repeat:no-repeat!important;
+  border:0!important;border-radius:0!important;
+}
+.cookbook-cover-masthead:before{
+  content:""!important;display:block!important;position:absolute!important;inset:0!important;
+  z-index:0!important;background:inherit!important;background-position:center 48%!important;
+  background-size:cover!important;filter:blur(8px) brightness(.56)!important;transform:scale(1.04)!important;
+}
+.cookbook-cover-masthead:after{
+  content:""!important;display:block!important;position:absolute!important;inset:0!important;
+  z-index:0!important;background:linear-gradient(90deg,rgba(8,5,8,.2),transparent 18%,transparent 82%,rgba(8,5,8,.2))!important;
+}
+.cookbook-cover-masthead>img{
+  position:relative!important;z-index:1!important;display:block!important;
+  width:auto!important;height:100%!important;max-width:100%!important;max-height:100%!important;
+  min-width:0!important;object-fit:contain!important;object-position:center!important;
+  margin:0!important;padding:0!important;background:transparent!important;
+  border:0!important;border-radius:0!important;box-shadow:0 3px 12px rgba(0,0,0,.35)!important;filter:none!important;
+}
+.cookbook-header-controls{
+  width:100%!important;min-height:0!important;margin:0!important;border-radius:0!important;
+  background:rgba(17,11,15,.94)!important;
+}
+@media(max-width:760px){
+ .cookbook-cover-masthead{height:clamp(94px,27vw,132px)!important;max-height:132px!important}
+ .cookbook-cover-masthead>img{height:100%!important;max-width:100%!important;object-fit:contain!important}
+}
