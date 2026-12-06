@@ -2383,8 +2383,8 @@ function App() {
           <small>ABOUT THIS PROJECT</small>
           <h1>A useful little corner<br/><em>of the kitchen.</em></h1>
           <p className="about-intro">This is a free cookbook and practical AI companion for everyday cooking: recipes with proper quantities and clear steps, ingredient ideas, budget-friendly inspiration, baking and sweets, growing guides and useful kitchen know-how.</p>
-          <section><h2>Created independently</h2><p>I’m LittleRedBigSmile, the person behind this project. I made it to bring useful food ideas and a genuinely helpful companion together in one place. The recipes and tools are here for you to use; you do not need to follow my channel or buy anything to enjoy the cookbook.</p><p><a href="https://youtube.com/@Little-Red-Big-Smile" target="_blank" rel="noopener noreferrer">A little more about the creator ↗</a></p></section>
-          <section><h2>Have an idea or spotted a problem?</h2><p>Tell me what could be clearer, what you would like to cook, or what needs fixing. Your feedback helps me improve the project.</p><p><a href="https://www.youtube.com/@Little-Red-Big-Smile/about" target="_blank" rel="noopener noreferrer">Contact LittleRedBigSmile ↗</a></p></section>
+          <section><h2>Created independently</h2><p>I’m LittleRedBigSmile, the person behind this project. I made it to bring useful food ideas and a genuinely helpful companion together in one place. The recipes and tools are here for you to use; you do not need to follow my channel or buy anything to enjoy the cookbook.</p><p><a href="https://m.youtube.com/channel/UCESaIz5i9XJp1Gk7OV_l28g" target="_blank" rel="noopener noreferrer">A little more about the creator ↗</a></p></section>
+          <section><h2>Have an idea or spotted a problem?</h2><p>Tell me what could be clearer, what you would like to cook, or what needs fixing. Your feedback helps me improve the project.</p><p><a href="https://m.youtube.com/channel/UCESaIz5i9XJp1Gk7OV_l28g" target="_blank" rel="noopener noreferrer">Contact LittleRedBigSmile ↗</a></p></section>
         </main>
       ) : page === 'grow' ? (
         <main className="content tips-library-page">
@@ -2823,7 +2823,7 @@ function App() {
       ) : page === 'feedback' ? (
         <main className="content information-page">
           <small>HELP IMPROVE THE COOKBOOK</small><h1>Issues & ideas.</h1>
-          <section><h2>Tell me what needs attention</h2><p>Found a problem or have an idea that could make the cookbook more useful? Send me a message. I look after this project myself, so replies may take a little time.</p><p><a href="https://www.youtube.com/@Little-Red-Big-Smile/about" target="_blank" rel="noopener noreferrer">Contact LittleRedBigSmile ↗</a></p></section>
+          <section><h2>Tell me what needs attention</h2><p>Found a problem or have an idea that could make the cookbook more useful? Send me a message. I look after this project myself, so replies may take a little time.</p><p><a href="https://m.youtube.com/channel/UCESaIz5i9XJp1Gk7OV_l28g" target="_blank" rel="noopener noreferrer">Contact LittleRedBigSmile ↗</a></p></section>
         </main>
       ) : page === 'gallery' ? (
         <main className="content gallery-page">
@@ -3045,7 +3045,7 @@ function App() {
         <b>LITTLE RED’S BIG COOKBOOK AND AI HELPER</b>
         <span>Created by LittleRedBigSmile</span>
         <span>Good food. Big flavours. Useful ideas. Your kitchen, your way.</span>
-        <a href="https://youtube.com/@Little-Red-Big-Smile" target="_blank" rel="noopener noreferrer">About the creator</a>
+        <a href="https://m.youtube.com/channel/UCESaIz5i9XJp1Gk7OV_l28g" target="_blank" rel="noopener noreferrer">About the creator</a>
         <a href={appImage('references.html')} target="_blank" rel="noopener noreferrer">Food, growing &amp; wellbeing references</a>
       </footer>
     </div>
