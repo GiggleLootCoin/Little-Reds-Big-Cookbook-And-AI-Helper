@@ -3025,3 +3025,90 @@ header.cookbook-cover-header{z-index:80!important}
 :root{--winter-cream:#dfcbb2}
 .app{color:#e4d4c2!important}
 .app main h1,.app main h2,.app main h3,.app main .section-title{color:#e8d7c2}
+
+/* WINTER CONTROLS + STICKY HEADER REPAIR */
+.app{position:relative;isolation:isolate;min-height:100vh}
+header.cookbook-cover-header{
+  position:sticky!important;top:0!important;z-index:100!important;
+  width:100%!important;max-width:100%!important;
+}
+@media(max-width:760px){
+  header.cookbook-cover-header{position:sticky!important;top:0!important;z-index:100!important}
+}
+.winter-atmosphere{z-index:0!important;display:block!important}
+.winter-atmosphere iframe{
+  display:block!important;pointer-events:none!important;
+  opacity:.58!important;filter:brightness(.72) saturate(.9)!important;
+}
+.winter-atmosphere-shade{pointer-events:none!important}
+.winter-snowfall{z-index:2!important}
+.app>header,.app>main,.app>.global-music-player{position:relative;z-index:3}
+.app>header.cookbook-cover-header{z-index:100!important}
+.cookbook-header-controls .seasonal-toggle{
+  cursor:pointer!important;position:relative;z-index:4;
+  min-width:118px!important;touch-action:manipulation;
+}
+.app[data-seasonal-motion="off"] .winter-atmosphere,
+.app[data-seasonal-motion="off"] .winter-snowfall{display:none!important}
+.app[data-seasonal-motion="on"] .winter-atmosphere,
+.app[data-seasonal-motion="on"] .winter-snowfall{display:block}
+.cookbook-header-controls .seasonal-toggle[aria-pressed="true"]{
+  background:linear-gradient(135deg,#a66a37,#684025)!important;
+  box-shadow:0 0 0 2px rgba(229,184,116,.18),0 5px 16px rgba(0,0,0,.28)!important;
+}
+.cookbook-header-controls .seasonal-toggle[aria-pressed="false"]{
+  background:linear-gradient(135deg,#38232b,#21171d)!important;
+  border-color:rgba(218,181,126,.38)!important;color:#e5d4c4!important;
+}
+.seasonal-holidays-page{max-width:1180px}
+.seasonal-holiday-intro{
+  display:grid;grid-template-columns:minmax(0,1.1fr) minmax(220px,.9fr);
+  gap:24px;align-items:center;margin:28px 0;padding:clamp(18px,3vw,30px);
+  border:1px solid rgba(216,177,126,.34);border-radius:18px;
+  background:linear-gradient(125deg,rgba(72,30,43,.94),rgba(28,21,25,.96));
+}
+.seasonal-holiday-intro>div>span,.seasonal-meal-grid article>small{
+  color:#d7ae7d;font-size:10px;font-weight:900;letter-spacing:.13em
+}
+.seasonal-holiday-intro h2,.seasonal-calendar h2{
+  margin:10px 0;font-family:'DM Serif Display',Georgia,serif;color:#e5d2bc
+}
+.seasonal-holiday-intro p,.seasonal-meal-grid p,.seasonal-meal-grid li,.seasonal-calendar span{
+  color:#d4c4b4;line-height:1.7
+}
+.seasonal-holiday-intro img{
+  width:100%;height:230px;object-fit:cover;border-radius:13px;
+  border:1px solid rgba(216,177,126,.22)
+}
+.seasonal-meal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:24px 0}
+.seasonal-meal-grid article{
+  min-width:0;padding:14px;border:1px solid rgba(216,177,126,.25);border-radius:16px;
+  background:linear-gradient(145deg,rgba(43,29,34,.97),rgba(22,21,25,.98));
+  box-shadow:0 12px 30px rgba(0,0,0,.2)
+}
+.seasonal-meal-grid article img{display:block;width:100%;height:175px;object-fit:cover;border-radius:10px;margin-bottom:14px}
+.seasonal-meal-grid h2{font-family:'DM Serif Display',Georgia,serif;color:#e4d1bb;font-size:23px;margin:9px 0}
+.seasonal-meal-grid ul{padding-left:19px}
+.seasonal-meal-grid li{margin:5px 0}
+.seasonal-calendar{
+  margin:28px 0;padding:clamp(18px,3vw,28px);border-radius:16px;
+  background:rgba(30,23,27,.94);border:1px solid rgba(216,177,126,.26)
+}
+.seasonal-calendar>div{
+  display:grid;grid-template-columns:minmax(130px,.36fr) 1fr;gap:16px;
+  padding:13px 0;border-bottom:1px solid rgba(216,177,126,.16)
+}
+.seasonal-calendar b{color:#d7ae7d;font-size:13px}
+.seasonal-calendar>p{color:#bfae9f;font-size:12px;line-height:1.65;margin-top:18px}
+.seasonal-browse-button{
+  margin:10px 0 28px;padding:14px 20px;border:1px solid rgba(225,185,128,.55);
+  border-radius:12px;background:linear-gradient(135deg,#742b3d,#3b1b28);
+  color:#f1dfca;font-weight:900;letter-spacing:.08em
+}
+@media(max-width:760px){
+  .seasonal-holiday-intro{grid-template-columns:1fr}
+  .seasonal-holiday-intro img{height:190px}
+  .seasonal-meal-grid{grid-template-columns:1fr}
+  .seasonal-meal-grid article img{height:200px}
+  .seasonal-calendar>div{grid-template-columns:1fr;gap:4px}
+}
