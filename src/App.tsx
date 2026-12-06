@@ -1519,43 +1519,10 @@ function App() {
         if (handsFreeRef.current) window.setTimeout(() => mic(), 500);
       };
       source.start(0);
-    } catch (error: any) {
+     } catch (error: any) {
       if (requestId !== speechRequestRef.current) return;
-      // Silent local fallback: Android/Chrome device voices keep spoken replies
-      // available when the cloud neural voice is throttled or temporarily offline.
-      const localSpeech = window.speechSynthesis;
-      if (localSpeech && typeof SpeechSynthesisUtterance !== 'undefined') {
-        try {
-          localSpeech.cancel();
-          const utterance = new SpeechSynthesisUtterance(clean);
-          utterance.lang = locale || 'en-GB';
-          utterance.rate = 1;
-          utterance.pitch = 1;
-          const availableVoices = localSpeech.getVoices();
-          const languagePrefix = utterance.lang.toLowerCase().split('-')[0];
-          const matchingVoice = availableVoices.find(item => item.lang.toLowerCase() === utterance.lang.toLowerCase())
-            || availableVoices.find(item => item.lang.toLowerCase().startsWith(languagePrefix));
-          if (matchingVoice) utterance.voice = matchingVoice;
-          utterance.onend = () => {
-            if (requestId !== speechRequestRef.current) return;
-            setVoiceSpeaking(false); setPageAudioBusy(false); setSpeechStatus('Spoken reply finished.');
-            if (handsFreeRef.current) window.setTimeout(() => mic(), 500);
-          };
-          utterance.onerror = () => {
-            if (requestId !== speechRequestRef.current) return;
-            setVoiceSpeaking(false); setPageAudioBusy(false);
-            setSpeechStatus('Spoken playback is unavailable on this device.');
-            if (handsFreeRef.current) window.setTimeout(() => mic(), 900);
-          };
-          setVoiceSpeaking(true); setPageAudioBusy(true); setSpeechStatus('Speaking…');
-          localSpeech.speak(utterance);
-          return;
-        } catch {
-          // Fall through to the normal recovery state if the device engine fails.
-        }
-      }
       setVoiceSpeaking(false); setPageAudioBusy(false);
-      setSpeechStatus(String(error?.message || 'The online voice service is temporarily unavailable.'));
+      setSpeechStatus(String(error?.message || 'The cloud neural voice service is temporarily unavailable. Your written reply is still available.'));
       if (handsFreeRef.current) window.setTimeout(() => mic(), 900);
     }
   }
@@ -2055,6 +2022,7 @@ function App() {
         </nav>
         <div className="header-actions">
           <button type="button" className="install-app-button" onClick={handleInstall} aria-label="Install Little Red’s Big Cookbook">{installPrompt ? '↓ INSTALL APP' : '＋ INSTALL APP'}</button>
+          <button type="button" className="seasonal-page-shortcut" aria-current={page === 'holidays' ? 'page' : undefined} onClick={() => { setPage('holidays'); setActive(null); window.scrollTo({top:0,behavior:'smooth'}); }}>SEASONAL MEALS</button>
           <button
             type="button"
             className="seasonal-toggle"
@@ -2704,12 +2672,23 @@ function App() {
             <article><img src={appImage('images/tomato-soup.webp')} alt="A bowl of homemade tomato soup" loading="lazy"/><small>SEASONAL · ALL YEAR</small><h2>Harvest & seasonal cooking</h2><p>Make the most of vegetables, fruit and pantry ingredients when they are plentiful and good value.</p><ul><li>Tomato soup with herbs</li><li>Vegetable bakes</li><li>Fruit crumbles and compotes</li></ul></article>
           </div>
           <section className="seasonal-calendar">
-            <h2>A little celebration calendar</h2>
-            <div><b>January–March</b><span>New Year meals, Lunar New Year, winter comfort food and spring preparations.</span></div>
-            <div><b>April–June</b><span>Easter, Eid celebrations (dates vary), spring gatherings and early summer produce.</span></div>
-            <div><b>July–September</b><span>Summer picnics, harvest festivals, outdoor meals and fresh seasonal fruit.</span></div>
-            <div><b>October–December</b><span>Diwali (dates vary), autumn harvest meals, Thanksgiving in the United States and Christmas traditions around the world.</span></div>
-            <p>Celebration dates can change from year to year, and traditions differ between families and communities. This is a starting point, not a fixed menu.</p>
+            <h2>International celebration calendar</h2>
+            <p className="seasonal-calendar-intro">A year-round guide to celebrations, traditions and dishes from different parts of the world. Some dates follow lunar or regional calendars and move each year.</p>
+            <div className="international-calendar-grid">
+              <article><b>January–February</b><h3>Lunar New Year</h3><span>Celebrated across Chinese, Vietnamese, Korean and other communities. Try dumplings, noodles, spring rolls, rice dishes and sweet treats; family traditions vary.</span></article>
+              <article><b>February–March</b><h3>Holi</h3><span>The Hindu festival of colours, often shared with festive sweets and snacks such as gujiya, ladoo and savoury chaats.</span></article>
+              <article><b>February–April</b><h3>Ramadan & Eid al-Fitr</h3><span>Dates vary with the lunar calendar. Iftar tables differ around the world, with soups, dates, breads, rice dishes, stews and celebratory sweets.</span></article>
+              <article><b>March</b><h3>Nowruz</h3><span>Persian New Year, celebrated by many communities. Fresh herbs, rice, fish, fragrant stews and sweet pastries feature in different family traditions.</span></article>
+              <article><b>March–April</b><h3>Easter & Passover</h3><span>Springtime traditions with very different meanings and foods across communities: roast meals, eggs, breads, matzo dishes and family favourites.</span></article>
+              <article><b>April</b><h3>Vaisakhi</h3><span>A major Sikh festival and harvest celebration in Punjab and beyond. Ideas include chole, rice, seasonal vegetables and traditional sweets.</span></article>
+              <article><b>June</b><h3>Midsummer</h3><span>Marked in parts of Northern Europe with outdoor gatherings, potatoes, berries, salads, fish and simple cakes.</span></article>
+              <article><b>July</b><h3>Bastille Day</h3><span>France’s national day on 14 July. Make a relaxed table of quiche, ratatouille, bread, salads and fruit tarts.</span></article>
+              <article><b>September–October</b><h3>Mid-Autumn Festival</h3><span>Celebrated in several East and Southeast Asian communities, often with mooncakes, tea, fruit and family gatherings.</span></article>
+              <article><b>October–November</b><h3>Diwali</h3><span>The Festival of Lights, celebrated by Hindu, Jain, Sikh and some Buddhist communities. Festive ideas include samosas, chaat, dal, rice and sweets.</span></article>
+              <article><b>November</b><h3>Thanksgiving</h3><span>Observed on different dates in different places. In the United States it falls on the fourth Thursday of November; roast vegetables, pies and shared sides are popular.</span></article>
+              <article><b>November–January</b><h3>Hanukkah, Christmas & Kwanzaa</h3><span>Distinct celebrations with their own histories and traditions. Ideas range from latkes and festive bakes to roast dinners, stews, greens and shared family dishes.</span></article>
+            </div>
+            <p>Dates can shift from year to year, and not everyone celebrates in the same way. These are invitations to explore, not fixed menus or assumptions about anyone’s traditions.</p>
           </section>
           <button className="seasonal-browse-button" type="button" onClick={() => { setPage('discover'); setQuery(''); setRegion('All'); window.scrollTo({top:0,behavior:'smooth'}); }}>BROWSE ALL RECIPES <span>↗</span></button>
         </main>
