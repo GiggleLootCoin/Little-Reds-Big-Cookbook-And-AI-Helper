@@ -32,7 +32,8 @@ test('latest uploaded logo is the sole fitted header image and the installed app
   const latestLogo = await readFile(new URL('../public/IMG_b8cfd2e4-ade5-4b7f-ba9d-c5e8f5f345d4.png', import.meta.url));
   assert.ok(app.includes('className="cookbook-cover-masthead"'));
   assert.ok(app.includes("src={appImage('IMG_b8cfd2e4-ade5-4b7f-ba9d-c5e8f5f345d4.png')}"), 'latest upload is the sole header image');
-  assert.ok(!app.includes("src={appImage('images/cookbook-cover-original.png')}"), 'old cover is not layered over the header artwork');
+  const header = app.slice(app.indexOf('<header className="cookbook-cover-header">'), app.indexOf('</header>'));
+  assert.ok(!header.includes("images/cookbook-cover-original.png"), 'old cover is not layered over the header artwork');
   assert.ok(app.includes('alt="Little Red’s Big Cookbook logo and background by LittleRedBigSmile"'));
   assert.ok(css.includes('cookbook-cover-header'));
   assert.ok(css.includes('object-fit:contain!important'));
