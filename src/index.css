@@ -4078,3 +4078,29 @@ body>.winter-atmosphere .winter-fireplace-gif{
   .cookbook-cover-masthead{height:clamp(190px,64vw,250px)!important;min-height:190px!important;max-height:250px!important;padding:7px!important}
   .cookbook-cover-masthead>img{width:auto!important;height:100%!important;max-width:100%!important;object-fit:contain!important}
 }
+
+
+/* Fireplace portrait treatment: the same animation fills the screen softly behind
+   a sharp 9:16 foreground crop focused on the fireplace side. */
+body>.winter-atmosphere{isolation:isolate!important;background:#09080b!important}
+body>.winter-atmosphere .winter-fireplace-backdrop{
+  position:absolute!important;inset:-3%!important;display:block!important;
+  width:106%!important;height:106%!important;max-width:none!important;max-height:none!important;
+  object-fit:cover!important;object-position:center center!important;
+  filter:blur(18px) brightness(.42) saturate(.82)!important;
+  opacity:.92!important;transform:scale(1.04)!important;
+}
+body>.winter-atmosphere .winter-fireplace-gif{
+  position:absolute!important;top:50%!important;left:50%!important;right:auto!important;bottom:auto!important;
+  width:min(100vw,56.25dvh)!important;height:min(100dvh,177.78vw)!important;
+  max-width:none!important;max-height:none!important;
+  transform:translate(-50%,-50%)!important;
+  object-fit:cover!important;object-position:right center!important;
+  background:#09080b!important;
+  border-left:1px solid rgba(230,190,147,.22)!important;
+  border-right:1px solid rgba(230,190,147,.22)!important;
+  box-shadow:0 0 44px rgba(0,0,0,.45)!important;
+}
+@media(max-aspect-ratio:9/16){
+  body>.winter-atmosphere .winter-fireplace-gif{width:100vw!important;height:177.78vw!important}
+}
