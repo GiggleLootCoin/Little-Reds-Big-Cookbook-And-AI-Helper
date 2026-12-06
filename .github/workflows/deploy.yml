@@ -1,6 +1,6 @@
 name: Build and validate cookbook
 # Optional live smoke checks run only on workflow_dispatch or a one-off [live-smoke] commit. [live-smoke] The Vexa image check uses its free per-IP rate limit; ordinary pushes never spend it.
-# Manual verification is intentionally opt-in; this comment-only change triggers one live integration pass.
+# Manual verification is intentionally opt-in; this [live-smoke] run verifies the repaired external image fallback without paid generation.
 # Run static validation on every push; live provider checks are manual to protect free quotas.
 on:
   push:
