@@ -84,3 +84,6 @@ Every update should pass:
 - GitHub Pages deployment
 
 Do not claim physical-device testing unless it has actually happened. Do not call the pilot fully verified if a required live provider check fails; state the affected feature and use a tested fallback where available.
+
+
+<!-- [horde-smoke] -->
