@@ -3625,7 +3625,7 @@ body>.winter-atmosphere .winter-atmosphere-shade{
   position:relative!important;z-index:3!important;
 }
 
-/* Header artwork: one full-bleed image, no white tile, responsive crop. */
+/* Header artwork: a blurred full-width echo fills the banner while the complete original cover stays crisp and uncropped. */
 header.cookbook-cover-header{
   position:relative!important;top:auto!important;z-index:50!important;
   display:block!important;width:100%!important;height:auto!important;min-height:0!important;
@@ -3636,70 +3636,39 @@ header.cookbook-cover-header{
   backdrop-filter:blur(8px)!important;-webkit-backdrop-filter:blur(8px)!important;
 }
 .cookbook-cover-masthead{
-  position:relative!important;display:block!important;
-  width:100%!important;height:clamp(150px,22vw,250px)!important;
+  position:relative!important;display:grid!important;place-items:center!important;
+  width:100%!important;height:clamp(154px,22vw,250px)!important;
   min-height:0!important;max-height:none!important;
   margin:0!important;padding:0!important;overflow:hidden!important;
-  background:#160e13!important;
+  isolation:isolate!important;
+  background:linear-gradient(110deg,#100b10,#29141c 50%,#100b10)!important;
 }
-.cookbook-cover-masthead:before,.cookbook-cover-masthead:after{display:none!important;content:none!important}
-.cookbook-cover-masthead>img{
-  position:absolute!important;inset:0!important;
-  display:block!important;width:100%!important;height:100%!important;
-  max-width:none!important;max-height:none!important;
+.cookbook-cover-masthead-backdrop{
+  position:absolute!important;inset:-18px!important;z-index:0!important;
+  display:block!important;overflow:hidden!important;pointer-events:none!important;
+}
+.cookbook-cover-masthead-backdrop img{
+  position:absolute!important;inset:0!important;display:block!important;
+  width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;
   object-fit:cover!important;object-position:center 46%!important;
-  margin:0!important;padding:0!important;
+  filter:blur(17px) brightness(.42) saturate(1.12)!important;
+  transform:scale(1.12)!important;opacity:.92!important;
+}
+.cookbook-cover-masthead:before{
+  content:""!important;display:block!important;position:absolute!important;inset:0!important;z-index:1!important;
+  pointer-events:none!important;
+  background:linear-gradient(90deg,rgba(10,6,9,.68),rgba(10,6,9,.08) 34%,rgba(10,6,9,.08) 66%,rgba(10,6,9,.68)),linear-gradient(180deg,rgba(10,6,9,.06),rgba(10,6,9,.18))!important;
+}
+.cookbook-cover-masthead:after{display:none!important;content:none!important}
+.cookbook-cover-masthead>img{
+  position:relative!important;z-index:2!important;
+  display:block!important;width:auto!important;height:100%!important;
+  max-width:min(100%,clamp(154px,19vw,236px))!important;max-height:100%!important;
+  object-fit:contain!important;object-position:center!important;
+  margin:0 auto!important;padding:3px!important;
   border:0!important;border-radius:0!important;background:transparent!important;
-  box-shadow:none!important;filter:none!important;
+  box-shadow:none!important;filter:drop-shadow(0 8px 18px rgba(0,0,0,.55))!important;
 }
-.cookbook-header-controls{
-  display:flex!important;align-items:center!important;gap:12px!important;
-  width:100%!important;min-height:58px!important;box-sizing:border-box!important;
-  padding:9px clamp(12px,2.6vw,32px)!important;
-  background:rgba(15,9,13,.80)!important;
-  border-top:1px solid rgba(255,255,255,.045)!important;
-  backdrop-filter:blur(12px)!important;-webkit-backdrop-filter:blur(12px)!important;
-}
-.cookbook-header-controls nav{
-  display:flex!important;flex:1 1 auto!important;align-items:center!important;
-  justify-content:flex-start!important;gap:5px!important;min-width:0!important;
-  max-width:100%!important;margin:0!important;overflow-x:auto!important;
-  scrollbar-width:thin!important;scrollbar-color:rgba(229,189,131,.42) transparent!important;
-}
-.cookbook-header-controls nav button{
-  flex:0 0 auto!important;min-height:40px!important;
-  padding:10px 14px!important;white-space:nowrap!important;
-  border:1px solid transparent!important;border-radius:999px!important;
-  background:rgba(255,255,255,.035)!important;color:#f5e8dc!important;
-  font-size:10px!important;font-weight:850!important;letter-spacing:.045em!important;
-  transition:background .18s ease,border-color .18s ease,transform .18s ease!important;
-}
-.cookbook-header-controls nav button.on,
-.cookbook-header-controls nav button[aria-selected="true"]{
-  background:linear-gradient(135deg,#bd3946,#76232f)!important;
-  border-color:rgba(244,216,172,.52)!important;color:#fff!important;
-  box-shadow:0 5px 16px rgba(0,0,0,.24)!important;
-}
-.cookbook-header-controls .header-actions{
-  display:flex!important;align-items:center!important;justify-content:flex-end!important;
-  gap:7px!important;flex:0 0 auto!important;flex-wrap:wrap!important;
-}
-.cookbook-header-controls .header-actions button{
-  min-height:38px!important;padding:9px 12px!important;
-  border:1px solid rgba(229,189,131,.36)!important;border-radius:999px!important;
-  background:rgba(255,255,255,.07)!important;color:#fff1df!important;
-  font-size:9px!important;font-weight:900!important;letter-spacing:.04em!important;
-}
-.cookbook-header-controls .header-actions .seasonal-page-shortcut{
-  background:linear-gradient(135deg,#9f303c,#6c202b)!important;
-  border-color:rgba(244,216,172,.46)!important;
-}
-.cookbook-header-controls .header-actions .seasonal-toggle[aria-pressed="true"]{
-  background:rgba(133,94,46,.30)!important;color:#f7dcae!important;
-  border-color:rgba(229,189,131,.60)!important;
-}
-.cookbook-header-controls .header-actions .account-link{border-color:rgba(244,216,172,.50)!important}
-
 /* The translation strip is glass, with opaque type and usable controls. */
 .translate-toolbar{
   position:relative!important;z-index:4!important;
@@ -4001,4 +3970,13 @@ footer b{color:#f6d9b2!important}footer a{color:#f0c98f!important}
 @media(prefers-reduced-motion:reduce){
   .app *,.app *:before,.app *:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .app>.winter-snowfall{display:none!important}
+}
+
+@media(max-width:900px){
+  .cookbook-cover-masthead{height:clamp(146px,30vw,194px)!important}
+  .cookbook-cover-masthead>img{max-width:min(100%,180px)!important}
+}
+@media(max-width:650px){
+  .cookbook-cover-masthead{height:clamp(138px,36vw,166px)!important}
+  .cookbook-cover-masthead>img{max-width:min(100%,158px)!important;padding:2px!important}
 }
