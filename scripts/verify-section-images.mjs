@@ -77,6 +77,76 @@ try {
   failures.push('The cookbook SVG app icon is missing');
 }
 
+// The uploaded winter fireplace must be published as a real animated asset,
+// and the GIF itself must carry an infinite-loop extension.
+try {
+  const fireplacePath = join(root, 'public', '1796534781944.gif');
+  const gif = await readFile(fireplacePath);
+  if (gif.length < 100000 || !['GIF87a', 'GIF89a'].includes(gif.toString('ascii', 0, 6))) {
+    failures.push('The published fireplace background is missing, too small or not a GIF');
+  } else {
+    let offset = 13;
+    let frames = 0;
+    let loopCount = null;
+    const packed = gif[10];
+    if (packed & 0x80) offset += 3 * (1 << ((packed & 7) + 1));
+    while (offset < gif.length) {
+      const marker = gif[offset++];
+      if (marker === 0x3b) break;
+      if (marker === 0x21) {
+        const label = gif[offset++];
+        if (label === 0xff) {
+          const size = gif[offset++];
+          const application = gif.toString('ascii', offset, offset + size);
+          offset += size;
+          const blocks = [];
+          while (offset < gif.length) {
+            const size = gif[offset++];
+            if (!size) break;
+            for (let i = 0; i < size; i++) blocks.push(gif[offset++]);
+          }
+          if (application.startsWith('NETSCAPE') && blocks.length >= 3 && blocks[0] === 1) {
+            loopCount = blocks[1] + (blocks[2] << 8);
+          }
+        } else if (label === 0xf9) {
+          const size = gif[offset++];
+          offset += size + 1;
+        } else {
+          const size = gif[offset++];
+          offset += size;
+          while (offset < gif.length) {
+            const size = gif[offset++];
+            if (!size) break;
+            offset += size;
+          }
+        }
+      } else if (marker === 0x2c) {
+        frames++;
+        offset += 8;
+        const localPacked = gif[offset++];
+        if (localPacked & 0x80) offset += 3 * (1 << ((localPacked & 7) + 1));
+        offset++;
+        while (offset < gif.length) {
+          const size = gif[offset++];
+          if (!size) break;
+          offset += size;
+        }
+      } else {
+        failures.push('The fireplace GIF contains an invalid block marker');
+        break;
+      }
+    }
+    if (frames < 2) failures.push('The fireplace background is not animated');
+    if (loopCount !== 0) failures.push('The fireplace background does not declare an infinite loop');
+    if (!app.includes("appImage('1796534781944.gif')")) failures.push('The app is not wired to the published fireplace GIF');
+    const worker = await readFile(join(root, 'public', 'service-worker.js'), 'utf8');
+    if (!worker.includes("url.pathname.endsWith('/1796534781944.gif')")) failures.push('The service worker does not cache the fireplace asset');
+    console.log('Verified published fireplace GIF: ' + frames + ' frames, infinite loop, ' + Math.round(gif.length / 1024) + ' KB.');
+  }
+} catch (error) {
+  failures.push('The published fireplace GIF could not be verified: ' + (error instanceof Error ? error.message : String(error)));
+}
+
 if (failures.length) {
   console.error('Cookbook image verification failed:\n' + failures.join('\n'));
   process.exit(1);
