@@ -36,8 +36,8 @@ test('header uses the original cover while the installed app uses the latest upl
   assert.ok(app.includes("appImage('IMG_b8cfd2e4-ade5-4b7f-ba9d-c5e8f5f345d4.png')"), 'latest upload must fill the responsive header backdrop while the original cover remains the fitted foreground logo');
   assert.ok(app.includes('alt="Little Red’s Big Cookbook — original cover artwork by LittleRedBigSmile"'));
   assert.ok(css.includes('cookbook-cover-header'));
-  assert.ok(css.includes('height:clamp(220px,30vw,360px)'));
-  assert.ok(css.includes('height:clamp(210px,62vw,280px)'));
+  assert.ok(css.includes('height:clamp(112px,17vw,176px)'));
+  assert.ok(css.includes('height:clamp(94px,27vw,132px)'));
   assert.ok(css.includes('winterBackdropDrift'));
   assert.ok(manifest.includes('./IMG_b8cfd2e4-ade5-4b7f-ba9d-c5e8f5f345d4.png'));
   assert.ok(html.includes('rel="icon" type="image/png" href="./IMG_b8cfd2e4-ade5-4b7f-ba9d-c5e8f5f345d4.png"'));
