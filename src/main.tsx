@@ -3,6 +3,7 @@ import type { ErrorInfo, ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App';
 import './index.css';
+import './redesign.css';
 import './snowfall.css';
 import './snowfall';
 
@@ -50,7 +51,7 @@ if ('serviceWorker' in navigator && import.meta.env.PROD) {
       refreshedForThisUpdate = true;
       window.location.reload();
     });
-    navigator.serviceWorker.register('./service-worker.js?release=20261206m', {
+    navigator.serviceWorker.register('./service-worker.js?release=20261206n', {
       updateViaCache: 'none',
     }).then(registration => registration.update()).catch(() => {
       // The cookbook remains usable online if offline installation is unavailable.
