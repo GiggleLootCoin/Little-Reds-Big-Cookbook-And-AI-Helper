@@ -404,3 +404,22 @@ test('image generation explains Vexa rate limits and free alternatives', async (
   assert.ok(edge.includes('externalUrl: "https://vexa-ai.pages.dev/"'));
   assert.ok(app.includes('https://freewebimage.com/'));
 });
+
+
+test('account creation and password recovery both screen new passwords against known breaches', async () => {
+  const auth = await readFile(new URL('../src/AuthScreen.tsx', import.meta.url), 'utf8');
+  assert.ok(auth.includes('async function checkPasswordAgainstBreaches(value: string)'));
+  const signup = auth.slice(auth.indexOf("if (mode === 'signup')"), auth.indexOf("} else {", auth.indexOf("if (mode === 'signup')")));
+  assert.ok(signup.includes('await checkPasswordAgainstBreaches(password)'));
+  const recovery = auth.slice(auth.indexOf('async function updatePassword'), auth.indexOf('async function signOut'));
+  assert.ok(recovery.includes('await checkPasswordAgainstBreaches(newPassword)'));
+  assert.ok(recovery.indexOf('await checkPasswordAgainstBreaches(newPassword)') < recovery.indexOf('supabase.auth.updateUser({ password: newPassword })'));
+});
+
+test('member profile edits use authenticated row ownership and private avatar storage', async () => {
+  const auth = await readFile(new URL('../src/AuthScreen.tsx', import.meta.url), 'utf8');
+  assert.ok(auth.includes("supabase.from('profiles')"));
+  assert.ok(auth.includes("supabase.storage.from(AVATAR_BUCKET).upload(uploadedPath"));
+  assert.ok(auth.includes('createSignedUrl(nextAvatarPath, 3600)'));
+  assert.ok(auth.includes('username: cleanUsername'));
+});
