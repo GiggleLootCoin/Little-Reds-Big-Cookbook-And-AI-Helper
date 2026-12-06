@@ -390,7 +390,7 @@ function blobToDataUrl(blob: Blob): Promise<string> {
 async function generateSupabaseImage(prompt: string, signal: AbortSignal, onProgress?: (message: string) => void) {
   const headers = { 'Content-Type': 'application/json', ...(await authHeaders()) };
   const endpoint = SUPABASE_URL + '/functions/v1/cookbook-ai';
-  onProgress?.('Sending your prompt to Vexa’s free image service…');
+  onProgress?.('Trying the built-in free image service…');
   const response = await fetch(endpoint, {
     method: 'POST',
     headers,
@@ -518,7 +518,7 @@ export const api = {
       try {
         return { data: await generateSupabaseImage(prompt, controller.signal, payload?.onProgress) };
       } catch (error: any) {
-        if (controller.signal.aborted) throw new Error('Vexa’s free image service took too long. Please try again later.');
+        if (controller.signal.aborted) throw new Error('The built-in image service took too long. Use the FreeWebImage fallback below.');
         throw error;
       } finally {
         window.clearTimeout(timer);
