@@ -3562,573 +3562,443 @@ header.cookbook-cover-header{
 }
 
 
-/* Single uploaded logo: no white card, no second image, full responsive contain fit. */
-.cookbook-cover-masthead{
-  background-image:none!important;
-  background-color:transparent!important;
-  background:transparent!important;
-}
-.cookbook-cover-masthead:before,.cookbook-cover-masthead:after{
-  display:none!important;content:none!important;background-image:none!important;
-}
-.cookbook-cover-masthead>img{
-  width:100%!important;height:100%!important;
-  max-width:100%!important;max-height:100%!important;
-  object-fit:contain!important;object-position:center!important;
-  background:transparent!important;padding:0!important;
-  border:0!important;border-radius:0!important;box-shadow:none!important;
-}
 
-
-/* Fill the complete masthead with the creator's supplied logo artwork. */
-.cookbook-cover-masthead{
-  width:100%!important;height:clamp(92px,22vw,136px)!important;
-  min-height:0!important;max-height:136px!important;
-  padding:0!important;background:#100b10!important;background-image:none!important;
-  overflow:hidden!important;
+/* LITTLE RED'S BIG COOKBOOK — CONSOLIDATED FIRESIDE DESIGN SYSTEM
+   One transparent page canvas, solid readable type, and intentionally translucent content surfaces.
+   This replaces the accumulated contradictory background overrides below the original stylesheet. */
+:root{
+  --lr-ink:#fff5e9;
+  --lr-muted:#ddcbbb;
+  --lr-gold:#e5bd83;
+  --lr-gold-bright:#f4d8ac;
+  --lr-red:#bd3946;
+  --lr-red-deep:#76232f;
+  --lr-glass:rgba(22,13,18,.62);
+  --lr-glass-strong:rgba(18,11,15,.78);
+  --lr-glass-soft:rgba(27,17,22,.40);
+  --lr-line:rgba(229,189,131,.26);
+  --lr-shadow:0 18px 48px rgba(0,0,0,.30);
 }
-.cookbook-cover-masthead>img{
-  width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;
-  object-fit:cover!important;object-position:center 50%!important;
-}
-@media(max-width:760px){
- .cookbook-cover-masthead{height:clamp(88px,24vw,116px)!important;max-height:116px!important}
- .cookbook-cover-masthead>img{object-fit:cover!important;object-position:center 50%!important}
-}
-
-
-/* Last word on masthead sizing: keep the supplied square artwork whole and compact. */
-.cookbook-cover-masthead{
-  height:clamp(104px,20vw,148px)!important;
-  min-height:0!important;max-height:148px!important;
-  padding:4px 8px!important;
-  background:#100b10!important;background-image:none!important;
-}
-.cookbook-cover-masthead>img{
-  display:block!important;width:auto!important;height:100%!important;
-  max-width:min(100%,148px)!important;max-height:100%!important;
-  object-fit:contain!important;object-position:center!important;
-  background:transparent!important;border:0!important;border-radius:0!important;
-  outline:0!important;box-shadow:none!important;padding:0!important;margin:0 auto!important;
-}
-@media(max-width:760px){
-  .cookbook-cover-masthead{height:clamp(96px,26vw,126px)!important;max-height:126px!important}
-  .cookbook-cover-masthead>img{max-width:min(100%,126px)!important;object-fit:contain!important}
-}
-
-
-/* DECEMBER FIREPLACE FIX — make the video a true visible page backdrop */
-html,body,#root{background:#100b10!important}
-.app{
-  position:relative!important;
-  isolation:isolate!important;
-  min-height:100vh!important;
-  overflow:visible!important;
-  background:transparent!important;
-}
-.app .winter-atmosphere{
-  display:block!important;
-  position:fixed!important;
-  inset:0!important;
-  width:100vw!important;
-  height:100vh!important;
-  z-index:0!important;
-  opacity:1!important;
-  overflow:hidden!important;
-  pointer-events:none!important;
+html,body{
+  min-height:100%!important;
+  margin:0!important;
   background:#100b10!important;
+  color:var(--lr-ink)!important;
 }
-.app .winter-atmosphere iframe{
-  display:block!important;
-  visibility:visible!important;
-  position:absolute!important;
-  top:50%!important;
-  left:50%!important;
-  width:max(100vw,177.78vh)!important;
-  height:max(100vh,56.25vw)!important;
-  min-width:200px!important;
-  min-height:200px!important;
-  transform:translate(-50%,-50%)!important;
-  border:0!important;
-  opacity:1!important;
-  filter:none!important;
-  pointer-events:none!important;
-}
-.app .winter-atmosphere-shade{display:none!important}
-.app .winter-snowfall{z-index:2!important;pointer-events:none!important}
-.app>.ambient-lights{z-index:0!important;pointer-events:none!important}
-.app>header,.app>main,.app>.global-music-player{
-  position:relative!important;z-index:3!important;
-}
-.app>header{z-index:100!important}
-.app>main,.app>main.content,.app>main.editorial-home,
-.app main.content,.app main.editorial-home,.app main.information-page,
-.app main.tips-library-page,.app main.seasonal-holidays-page,
-.app main.hydration-page,.app main.sweets-page,.app main.gallery-page{
-  background:transparent!important;
-  background-color:transparent!important;
-  backdrop-filter:none!important;
-}
-.app>main>section,.app main.editorial-home>section{
-  background-color:transparent!important;
-}
-@media(max-width:760px){
-  .app .winter-atmosphere iframe{
-    width:max(100vw,177.78vh)!important;
-    height:max(100vh,56.25vw)!important;
-    opacity:1!important;
-  }
-}
-@media(prefers-reduced-motion:reduce){
-  .app .winter-atmosphere,.app .winter-atmosphere iframe{
-    display:block!important;visibility:visible!important;opacity:1!important;
-  }
-}
-
-
-/* FIREPLACE VISIBILITY: transparent page shells; keep individual cards readable. */
-html,body,#root{background:transparent!important;min-height:100%!important}
-body{background:#100b10!important}
-#root{position:relative!important;isolation:isolate!important}
-.app{position:relative!important;isolation:isolate!important;min-height:100vh!important;background:transparent!important}
-.app .winter-atmosphere{
-  position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;
-  display:block!important;visibility:visible!important;opacity:1!important;
-  z-index:0!important;pointer-events:none!important;overflow:hidden!important;
-  background:#100b10!important;
-}
-.app .winter-atmosphere iframe{
-  display:block!important;visibility:visible!important;opacity:1!important;
-  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
-  min-width:100%!important;min-height:100%!important;
-  transform:none!important;border:0!important;pointer-events:none!important;
-}
-.app .winter-atmosphere-shade{display:none!important}
-.app>header,.app>main,.app>footer,.app>.global-music-player{
-  position:relative!important;z-index:3!important;
-}
-.app>main,.app main,.app main>section,.app main>.page-shell,
-.app main>.page-content,.app main>.editorial-home,.app main>.seasonal-holidays-page{
-  background:transparent!important;background-color:transparent!important;
-  background-image:none!important;backdrop-filter:none!important;
-}
-.app main>section>header,.app main>section>.section-heading{background:transparent!important}
-
-
-/* The fireplace is permanent; the seasonal switch controls snowfall only. */
-.app[data-seasonal-motion="off"] .winter-atmosphere{
-  display:block!important;visibility:visible!important;opacity:1!important;
-}
-.app[data-seasonal-motion="off"] .winter-snowfall{display:none!important}
-.app[data-seasonal-motion="on"] .winter-atmosphere{display:block!important;visibility:visible!important;opacity:1!important}
-
-
-/* FIREPLACE — final mobile/PWA visibility repair.
-   The YouTube player must retain a 16:9 frame and a real origin referrer. */
-.app .winter-atmosphere{
+body{position:relative!important}
+body>.winter-atmosphere{
   position:fixed!important;inset:0!important;
   width:100vw!important;height:100vh!important;height:100dvh!important;
   display:block!important;visibility:visible!important;opacity:1!important;
   overflow:hidden!important;z-index:0!important;pointer-events:none!important;
-  background:#100b10 url("https://img.youtube.com/vi/L_LUpnjgPso/hqdefault.jpg") center/cover no-repeat!important;
-}
-.app .winter-atmosphere iframe{
-  position:absolute!important;top:50%!important;left:50%!important;
-  width:max(100vw,177.78vh)!important;
-  height:max(100vh,56.25vw)!important;
-  min-width:0!important;min-height:0!important;
-  transform:translate(-50%,-50%)!important;
-  display:block!important;visibility:visible!important;opacity:1!important;
-  border:0!important;pointer-events:none!important;
-}
-.app .winter-atmosphere-shade{display:none!important;opacity:0!important}
-.app>main,.app>main>div:not([class*="card"]),
-.app>main>section,.app>main>section>div:not([class*="card"]),
-.app main .page-shell,.app main .page-content,
-.app main .editorial-home,.app main .seasonal-holidays-page,
-.app main .hydration-page,.app main .tips-library-page{
-  background:transparent!important;background-color:transparent!important;
-  background-image:none!important;backdrop-filter:none!important;
-}
-.app .signature-copy,.app .signature-cover,.app .editorial-feature,
-.app .collection-preview,.app .feature-main{
-  background:rgba(22,15,19,.34)!important;
-}
-@media(max-width:760px){
- .app .winter-atmosphere iframe{
-  width:max(100vw,177.78vh)!important;height:max(100vh,56.25vw)!important;
- }
-}
-@media(prefers-reduced-motion:reduce){
- .app .winter-atmosphere,.app .winter-atmosphere iframe{
-  display:block!important;visibility:visible!important;opacity:1!important;
- }
- .app .winter-snowfall{display:none!important}
-}
-
-
-/* Final correction: the full original cover is the header; uploaded square artwork is app icon only. */
-header.cookbook-cover-header{
-  background:rgba(12,9,12,.18)!important;
-  backdrop-filter:none!important;
-}
-.cookbook-cover-masthead{
-  position:relative!important;
-  width:100%!important;
-  height:clamp(104px,20vw,184px)!important;
-  min-height:104px!important;max-height:184px!important;
-  padding:0!important;margin:0!important;overflow:hidden!important;
-  background:transparent!important;
-}
-.cookbook-cover-masthead:before,.cookbook-cover-masthead:after{
-  display:none!important;content:none!important;background:none!important;
-}
-.cookbook-cover-masthead>img{
-  display:block!important;width:100%!important;height:100%!important;
-  max-width:100%!important;max-height:100%!important;
-  object-fit:contain!important;object-position:center!important;
-  background:transparent!important;filter:none!important;
-  padding:0!important;margin:0 auto!important;border:0!important;
-  border-radius:0!important;box-shadow:none!important;
-}
-@media(max-width:760px){
- .cookbook-cover-masthead{height:clamp(96px,25vw,140px)!important;min-height:96px!important;max-height:140px!important}
-}
-/* Keep every page shell transparent so the fireplace remains visible behind content. */
-.app,.app>main,.app main,.app main>section,.app main>section>div,
-.app main>.page-shell,.app main>.page-content,.app main>.editorial-home,
-.app main .section-wrap,.app main .content-wrap,.app main .page-inner,
-.app main .seasonal-holidays-page,.app main .hydration-page,
-.app main .tips-library-page,.app main .information-page{
- background-color:transparent!important;background-image:none!important;
- backdrop-filter:none!important;
-}
-.app .winter-atmosphere{
- position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;
- height:100dvh!important;display:block!important;visibility:visible!important;
- opacity:1!important;z-index:0!important;pointer-events:none!important;
- background:#100b10 url("https://img.youtube.com/vi/2L-8AEAJ1FY/hqdefault.jpg") center/cover no-repeat!important;
-}
-.app .winter-atmosphere iframe{
- display:block!important;visibility:visible!important;opacity:1!important;
- position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
- min-width:100%!important;min-height:100%!important;transform:none!important;
- border:0!important;pointer-events:none!important;z-index:0!important;
-}
-.app .winter-atmosphere-shade{display:none!important;opacity:0!important}
-
-
-/* Fireplace must remain visible through all content panels, not just the page root. */
-.app main *:not(img):not(svg):not(path):not(button):not(input):not(textarea):not(select):not(video):not(iframe):not(canvas){
-  background-color:transparent!important;
-  background-image:none!important;
-  backdrop-filter:none!important;
-  -webkit-backdrop-filter:none!important;
-}
-.app main article,.app main .card,.app main [class*="card"],
-.app main .filters,.app main .finder,.app main .chat,.app main .chatlayout>aside{
-  background:rgba(17,11,15,.46)!important;
-}
-.app main button,.app main input,.app main textarea,.app main select{
-  background-color:rgba(18,12,16,.82)!important;
-}
-.app .winter-atmosphere{z-index:0!important}
-.app>header,.app>main,.app>footer,.app>.global-music-player{z-index:3!important;position:relative!important}
-
-
-/* REDESIGNED BACKDROP LAYERS — fireplace is the canvas; content floats above it. */
-html,body,#root{min-height:100%;background:#100b10!important}
-body{margin:0!important}
-.app{
-  position:relative!important;isolation:isolate!important;
-  min-height:100vh!important;min-height:100dvh!important;
-  background:transparent!important;background-color:transparent!important;
-}
-.app .winter-atmosphere{
-  position:fixed!important;inset:0!important;
-  width:100vw!important;height:100vh!important;height:100dvh!important;
-  display:block!important;visibility:visible!important;opacity:1!important;
-  z-index:-1!important;overflow:hidden!important;pointer-events:none!important;
   background:#100b10!important;
 }
-.app .winter-atmosphere iframe{
-  position:absolute!important;top:50%!important;left:50%!important;
-  width:max(100vw,177.78vh)!important;height:max(100vh,56.25vw)!important;
-  min-width:0!important;min-height:0!important;
-  transform:translate(-50%,-50%)!important;
-  display:block!important;visibility:visible!important;opacity:1!important;
-  border:0!important;filter:brightness(.92) saturate(1.12)!important;
-  pointer-events:none!important;
-}
-.app .winter-atmosphere-shade{
-  display:block!important;position:absolute!important;inset:0!important;
-  pointer-events:none!important;
-  background:linear-gradient(180deg,rgba(13,8,12,.10),rgba(13,8,12,.18) 58%,rgba(13,8,12,.28))!important;
-}
-.app .winter-snowfall{position:fixed!important;inset:0!important;z-index:1!important;pointer-events:none!important}
-.app>.ambient-lights{z-index:1!important;pointer-events:none!important}
-.app>header,.app>main,.app>footer,.app>.global-music-player{
-  position:relative!important;z-index:2!important;
-}
-/* Strip opaque page-sized panels. Do not strip the styling from controls/cards. */
-.app>main,.app>main>*,.app main>section,.app main>section>*, 
-.app main .page-shell,.app main .page-content,.app main .content-wrap,
-.app main .section-wrap,.app main .page-inner,.app main .editorial-home,
-.app main .seasonal-holidays-page,.app main .hydration-page,
-.app main .tips-library-page,.app main .information-page{
-  background-color:transparent!important;background-image:none!important;
-  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
-}
-/* All non-control wrappers become see-through; actual content cards stay softly legible. */
-.app main *:not(img):not(svg):not(path):not(button):not(input):not(textarea):not(select):not(video):not(iframe):not(canvas):not(article):not([class*="card"]){
-  background-color:transparent!important;background-image:none!important;
-  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
-}
-.app main article,.app main [class*="card"],.app main .feature-main,
-.app main .signature-copy,.app main .signature-cover,.app main .editorial-feature,
-.app main .collection-preview,.app main .filters,.app main .finder,
-.app main .chat,.app main .chatlayout>aside{
-  background:rgba(18,12,16,.48)!important;
-  border-color:rgba(224,188,143,.22)!important;
-  box-shadow:0 10px 28px rgba(0,0,0,.20)!important;
-  backdrop-filter:blur(3px)!important;-webkit-backdrop-filter:blur(3px)!important;
-}
-.app main button,.app main input,.app main textarea,.app main select{
-  background-color:rgba(24,15,20,.82)!important;
-}
-header.cookbook-cover-header{
-  background:rgba(12,9,12,.48)!important;
-  backdrop-filter:blur(5px)!important;-webkit-backdrop-filter:blur(5px)!important;
-}
-.cookbook-header-controls{
-  background:rgba(20,12,17,.68)!important;
-  backdrop-filter:blur(5px)!important;-webkit-backdrop-filter:blur(5px)!important;
-}
-@media(max-width:760px){
- .app .winter-atmosphere iframe{
-  width:max(100vw,177.78vh)!important;height:max(100vh,56.25vw)!important;
- }
-}
-@media(prefers-reduced-motion:reduce){.app .winter-snowfall{display:none!important}}
-
-
-/* DEC 6 — SINGLE AUTHORITATIVE FIREPLACE LAYER + TRANSLUCENT CONTENT */
-html,body,#root{min-height:100%;background:#100b10!important}
-body{margin:0!important;background:#100b10!important}
-#root{position:relative!important;min-height:100vh!important;background:#100b10!important}
-.app{
-  position:relative!important;isolation:isolate!important;
-  min-height:100vh!important;min-height:100dvh!important;
-  overflow:visible!important;background:transparent!important;
-  background-color:transparent!important;
-}
-/* The iframe is the bottom visual layer INSIDE the app stack. Never use a negative z-index. */
-.app>.winter-atmosphere,.app .winter-atmosphere{
-  display:block!important;visibility:visible!important;opacity:1!important;
-  position:fixed!important;inset:0!important;
-  width:100vw!important;height:100vh!important;height:100dvh!important;
-  z-index:0!important;overflow:hidden!important;pointer-events:none!important;
-  background:#100b10 url("https://img.youtube.com/vi/2L-8AEAJ1FY/maxresdefault.jpg") center/cover no-repeat!important;
-}
-.app .winter-atmosphere iframe{
-  display:block!important;visibility:visible!important;opacity:1!important;
-  position:absolute!important;top:50%!important;left:50%!important;
-  width:max(100vw,177.78vh)!important;
-  height:max(100vh,56.25vw)!important;
-  min-width:0!important;min-height:0!important;
-  transform:translate(-50%,-50%)!important;
-  border:0!important;pointer-events:none!important;
-  filter:none!important;z-index:0!important;
-}
-.app .winter-atmosphere-shade{
-  display:block!important;position:absolute!important;inset:0!important;
-  background:rgba(12,7,10,.10)!important;pointer-events:none!important;
-}
-.app>.ambient-lights{position:fixed!important;inset:0!important;z-index:1!important;pointer-events:none!important}
-.app>.winter-snowfall{position:fixed!important;inset:0!important;z-index:2!important;pointer-events:none!important}
-.app>header,.app>main,.app>footer,.app>.global-music-player{
-  position:relative!important;z-index:3!important;
-}
-/* Undo the old global dark-panel rules specifically inside the content area. */
-.app>main,.app>main.content,.app>main.editorial-home,.app main,
-.app main>section,.app main>div,.app main>section>div,
-.app main .page-shell,.app main .page-content,.app main .content-wrap,
-.app main .section-wrap,.app main .page-inner,.app main .editorial-home,
-.app main .seasonal-holidays-page,.app main .hydration-page,
-.app main .tips-library-page,.app main .information-page,
-.app main .sweets-page,.app main .gallery-page{
-  background:transparent!important;background-color:transparent!important;
-  background-image:none!important;backdrop-filter:none!important;
-  -webkit-backdrop-filter:none!important;
-}
-/* Make every ordinary layout wrapper transparent; preserve cards and interactive controls. */
-.app main *:not(img):not(svg):not(path):not(button):not(input):not(textarea):not(select):not(video):not(iframe):not(canvas):not(article):not([class*="card"]):not([role="dialog"]){
-  background-color:transparent!important;background-image:none!important;
-  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
-}
-/* Readable content surfaces stay dark, but let the fire show through. */
-.app main article,.app main [class*="card"],.app main .feature-main,
-.app main .signature-copy,.app main .signature-cover,.app main .editorial-feature,
-.app main .collection-preview,.app main .filters,.app main .finder,
-.app main .chat,.app main .chatlayout>aside,.app main .ingredient-callout,
-.app main .detailhero,.app main .columns>section,.app main .gallery-card,
-.app main .place-card,.app main .photo-question,.app main .automatic-search-note{
-  background:rgba(20,12,16,.58)!important;
-  border-color:rgba(224,188,143,.24)!important;
-  box-shadow:0 10px 28px rgba(0,0,0,.20)!important;
-  backdrop-filter:blur(2px)!important;-webkit-backdrop-filter:blur(2px)!important;
-}
-.app main button,.app main input,.app main textarea,.app main select{
-  background-color:rgba(24,15,20,.90)!important;
-}
-header.cookbook-cover-header{
-  position:sticky!important;top:0!important;z-index:100!important;
-  background:rgba(15,10,14,.58)!important;
-  backdrop-filter:blur(4px)!important;-webkit-backdrop-filter:blur(4px)!important;
-}
-.cookbook-header-controls{
-  background:rgba(20,12,17,.72)!important;
-  backdrop-filter:blur(4px)!important;-webkit-backdrop-filter:blur(4px)!important;
-}
-.app[data-seasonal-motion="off"] .winter-atmosphere,
-.app[data-seasonal-motion="on"] .winter-atmosphere{
-  display:block!important;visibility:visible!important;opacity:1!important;
-}
-.app[data-seasonal-motion="off"] .winter-snowfall{display:none!important}
-.app[data-seasonal-motion="on"] .winter-snowfall{display:block!important}
-@media(max-width:760px){
-  .app .winter-atmosphere iframe{
-    width:max(100vw,177.78vh)!important;
-    height:max(100vh,56.25vw)!important;
-  }
-  header.cookbook-cover-header{position:sticky!important;top:0!important}
-}
-@media(prefers-reduced-motion:reduce){
-  .app .winter-atmosphere,.app .winter-atmosphere iframe{display:block!important;opacity:1!important;visibility:visible!important}
-  .app .winter-snowfall{display:none!important}
-}
-
-
-/* TRUE PAGE BACKDROP — fireplace is portalled to BODY, outside every app stacking context. */
-html,body{min-height:100%;background:#100b10!important}
-body{position:relative!important;margin:0!important;background:#100b10!important}
-body:before{z-index:-1!important}
-#root{position:relative!important;z-index:1!important;isolation:auto!important;min-height:100vh!important;background:transparent!important}
-.app{
-  position:relative!important;z-index:auto!important;isolation:auto!important;
-  min-height:100vh!important;min-height:100dvh!important;
-  overflow:visible!important;background:transparent!important;
-  background-color:transparent!important;color:#f7eee7!important;
-}
-/* Body-level video cannot be buried by #root, app isolation, or page panels. */
-body>.winter-atmosphere{
-  position:fixed!important;inset:0!important;
-  width:100vw!important;height:100vh!important;height:100dvh!important;
-  display:block!important;visibility:visible!important;opacity:1!important;
-  z-index:0!important;overflow:hidden!important;pointer-events:none!important;
-  background:#100b10 url("https://img.youtube.com/vi/2L-8AEAJ1FY/maxresdefault.jpg") center center/cover no-repeat!important;
-}
-body>.winter-atmosphere iframe{
-  position:absolute!important;top:50%!important;left:50%!important;
-  width:max(100vw,177.78vh)!important;height:max(100vh,56.25vw)!important;
-  min-width:0!important;min-height:0!important;
-  transform:translate(-50%,-50%)!important;
-  display:block!important;visibility:visible!important;opacity:1!important;
-  border:0!important;pointer-events:none!important;background:transparent!important;
+body>.winter-atmosphere .winter-fireplace-gif{
+  position:absolute!important;inset:0!important;
+  display:block!important;width:100%!important;height:100%!important;
+  max-width:none!important;max-height:none!important;
+  object-fit:cover!important;object-position:center center!important;
+  opacity:1!important;visibility:visible!important;
+  filter:none!important;mix-blend-mode:normal!important;
 }
 body>.winter-atmosphere .winter-atmosphere-shade{
   position:absolute!important;inset:0!important;
-  background:rgba(12,7,10,.12)!important;pointer-events:none!important;
+  background:linear-gradient(180deg,rgba(10,6,9,.12),rgba(10,6,9,.20) 55%,rgba(10,6,9,.32))!important;
+  pointer-events:none!important;
 }
-#root .app>header,#root .app>main,#root .app>footer,
-#root .app>.always-ai,#root .app>.global-music-player{
-  position:relative!important;z-index:1!important;
+#root{
+  position:relative!important;z-index:1!important;isolation:auto!important;
+  min-height:100vh!important;background:transparent!important;
 }
-/* The former full-page and full-width opaque shells were hiding the fire. */
-#root .app>main,#root .app>main.content,#root .app>main.editorial-home,
-#root .app main.content,#root .app main.editorial-home,
-#root .app main>section,#root .app main>div,
-#root .app main>section>div,#root .app .signature-cover,
-#root .app .editorial-feature,#root .app .collection-preview,
-#root .app .ingredient-callout,#root .app .feature-main,
-#root .app .content,.app .detail,.app .places-page{
-  background:rgba(14,9,12,.24)!important;
-  background-color:rgba(14,9,12,.24)!important;
-  background-image:none!important;
-  box-shadow:none!important;
+#root .app{
+  position:relative!important;z-index:auto!important;isolation:auto!important;
+  min-height:100vh!important;min-height:100dvh!important;
+  overflow:visible!important;padding-bottom:max(120px,calc(120px + env(safe-area-inset-bottom)))!important;
+  background:transparent!important;background-color:transparent!important;
+  color:var(--lr-ink)!important;
 }
-/* Keep smaller cards legible, but no opaque slabs. */
-#root .app main article,#root .app main .card,
-#root .app main [class*="card"],#root .app main .filters,
-#root .app main .finder,#root .app main .chat,
-#root .app main .columns>section,#root .app main .chatlayout>aside{
-  background:rgba(18,12,16,.62)!important;
-  background-color:rgba(18,12,16,.62)!important;
-  border-color:rgba(224,188,143,.25)!important;
-  backdrop-filter:blur(3px)!important;
-  -webkit-backdrop-filter:blur(3px)!important;
-}
-#root .app>header,.app header.cookbook-cover-header{
-  background:rgba(13,9,12,.70)!important;
-  backdrop-filter:blur(5px)!important;
-  -webkit-backdrop-filter:blur(5px)!important;
-}
-#root .app footer{background:rgba(13,9,12,.68)!important}
-@media(max-width:760px){
- body>.winter-atmosphere iframe{
-  width:max(100vw,177.78vh)!important;height:max(100vh,56.25vw)!important;
- }
+.app>.ambient-lights{position:fixed!important;inset:0!important;z-index:1!important;pointer-events:none!important;opacity:.38!important}
+.app>.winter-snowfall{position:fixed!important;inset:0!important;z-index:2!important;pointer-events:none!important}
+.app[data-seasonal-motion="off"] .winter-snowfall{display:none!important}
+.app[data-seasonal-motion="on"] .winter-snowfall{display:block!important}
+.app>header,.app>main,.app>footer,.app>.global-music-player{
+  position:relative!important;z-index:3!important;
 }
 
-/* FIREPLACE: one body-level video layer; clear opaque page canvases. */
-html,body{min-height:100%!important;margin:0!important;background:#100b10!important}
-body{position:relative!important}
-body>.winter-atmosphere{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;display:block!important;visibility:visible!important;opacity:1!important;overflow:hidden!important;z-index:0!important;pointer-events:none!important;background:#100b10 url("https://img.youtube.com/vi/2L-8AEAJ1FY/hqdefault.jpg") center/cover no-repeat!important}
-body>.winter-atmosphere iframe{position:absolute!important;left:50%!important;top:50%!important;width:max(100vw,177.78vh)!important;height:max(100vh,56.25vw)!important;min-width:0!important;min-height:0!important;transform:translate(-50%,-50%)!important;display:block!important;visibility:visible!important;opacity:1!important;border:0!important;background:transparent!important;pointer-events:none!important}
-body>.winter-atmosphere .winter-atmosphere-shade{position:absolute!important;inset:0!important;background:rgba(12,7,10,.06)!important;pointer-events:none!important}
-#root{position:relative!important;z-index:1!important;isolation:auto!important;min-height:100vh!important;background:transparent!important;background-color:transparent!important}
-#root .app{position:relative!important;z-index:auto!important;isolation:auto!important;min-height:100vh!important;min-height:100dvh!important;overflow:visible!important;background:transparent!important;background-color:transparent!important;color:#f7eee7!important}
-#root .app header,#root .app main,#root .app main>*,#root .app main>*>*,#root .app main section,#root .app main section>*,#root .app main .content,#root .app main .page-shell,#root .app main .page-content,#root .app main .content-wrap,#root .app main .section-wrap,#root .app main .page-inner,#root .app main .editorial-home,#root .app main .seasonal-holidays-page,#root .app main .hydration-page,#root .app main .tips-library-page,#root .app main .information-page,#root .app main .signature-cover,#root .app main .editorial-feature,#root .app main .collection-preview,#root .app main .ingredient-callout,#root .app main .feature-main,#root .app main .detail,#root .app main .places-page{background:transparent!important;background-color:transparent!important;background-image:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-#root .app main article,#root .app main .card,#root .app main [class*="card"],#root .app main .filters,#root .app main .finder,#root .app main .chat,#root .app main .columns>section,#root .app main .chatlayout>aside{background:rgba(18,12,16,.58)!important;background-color:rgba(18,12,16,.58)!important;border-color:rgba(224,188,143,.25)!important;backdrop-filter:blur(2px)!important;-webkit-backdrop-filter:blur(2px)!important}
-#root .app button,#root .app input,#root .app textarea,#root .app select{background-color:rgba(24,15,20,.90)!important}
-#root .app header.cookbook-cover-header{position:sticky!important;top:0!important;z-index:20!important;background:rgba(13,9,12,.48)!important;backdrop-filter:blur(4px)!important;-webkit-backdrop-filter:blur(4px)!important}
-#root .app .cookbook-header-controls{background:rgba(20,12,17,.68)!important;backdrop-filter:blur(4px)!important;-webkit-backdrop-filter:blur(4px)!important}
-#root .app .ambient-lights{position:fixed!important;inset:0!important;z-index:1!important;pointer-events:none!important}
-#root .app .winter-snowfall{position:fixed!important;inset:0!important;z-index:2!important;pointer-events:none!important}
-@media(max-width:760px){body>.winter-atmosphere iframe{width:max(100vw,177.78vh)!important;height:max(100vh,56.25vw)!important}}
-@media(prefers-reduced-motion:reduce){#root .app .winter-snowfall{display:none!important}}
+/* Header artwork: one full-bleed image, no white tile, responsive crop. */
+header.cookbook-cover-header{
+  position:relative!important;top:auto!important;z-index:50!important;
+  display:block!important;width:100%!important;height:auto!important;min-height:0!important;
+  margin:0!important;padding:0!important;overflow:visible!important;
+  background:rgba(13,8,12,.34)!important;
+  border:0!important;border-bottom:1px solid var(--lr-line)!important;
+  box-shadow:0 12px 36px rgba(0,0,0,.24)!important;
+  backdrop-filter:blur(8px)!important;-webkit-backdrop-filter:blur(8px)!important;
+}
+.cookbook-cover-masthead{
+  position:relative!important;display:block!important;
+  width:100%!important;height:clamp(150px,22vw,250px)!important;
+  min-height:0!important;max-height:none!important;
+  margin:0!important;padding:0!important;overflow:hidden!important;
+  background:#160e13!important;
+}
+.cookbook-cover-masthead:before,.cookbook-cover-masthead:after{display:none!important;content:none!important}
+.cookbook-cover-masthead>img{
+  position:absolute!important;inset:0!important;
+  display:block!important;width:100%!important;height:100%!important;
+  max-width:none!important;max-height:none!important;
+  object-fit:cover!important;object-position:center 46%!important;
+  margin:0!important;padding:0!important;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;filter:none!important;
+}
+.cookbook-header-controls{
+  display:flex!important;align-items:center!important;gap:12px!important;
+  width:100%!important;min-height:58px!important;box-sizing:border-box!important;
+  padding:9px clamp(12px,2.6vw,32px)!important;
+  background:rgba(15,9,13,.80)!important;
+  border-top:1px solid rgba(255,255,255,.045)!important;
+  backdrop-filter:blur(12px)!important;-webkit-backdrop-filter:blur(12px)!important;
+}
+.cookbook-header-controls nav{
+  display:flex!important;flex:1 1 auto!important;align-items:center!important;
+  justify-content:flex-start!important;gap:5px!important;min-width:0!important;
+  max-width:100%!important;margin:0!important;overflow-x:auto!important;
+  scrollbar-width:thin!important;scrollbar-color:rgba(229,189,131,.42) transparent!important;
+}
+.cookbook-header-controls nav button{
+  flex:0 0 auto!important;min-height:40px!important;
+  padding:10px 14px!important;white-space:nowrap!important;
+  border:1px solid transparent!important;border-radius:999px!important;
+  background:rgba(255,255,255,.035)!important;color:#f5e8dc!important;
+  font-size:10px!important;font-weight:850!important;letter-spacing:.045em!important;
+  transition:background .18s ease,border-color .18s ease,transform .18s ease!important;
+}
+.cookbook-header-controls nav button.on,
+.cookbook-header-controls nav button[aria-selected="true"]{
+  background:linear-gradient(135deg,#bd3946,#76232f)!important;
+  border-color:rgba(244,216,172,.52)!important;color:#fff!important;
+  box-shadow:0 5px 16px rgba(0,0,0,.24)!important;
+}
+.cookbook-header-controls .header-actions{
+  display:flex!important;align-items:center!important;justify-content:flex-end!important;
+  gap:7px!important;flex:0 0 auto!important;flex-wrap:wrap!important;
+}
+.cookbook-header-controls .header-actions button{
+  min-height:38px!important;padding:9px 12px!important;
+  border:1px solid rgba(229,189,131,.36)!important;border-radius:999px!important;
+  background:rgba(255,255,255,.07)!important;color:#fff1df!important;
+  font-size:9px!important;font-weight:900!important;letter-spacing:.04em!important;
+}
+.cookbook-header-controls .header-actions .seasonal-page-shortcut{
+  background:linear-gradient(135deg,#9f303c,#6c202b)!important;
+  border-color:rgba(244,216,172,.46)!important;
+}
+.cookbook-header-controls .header-actions .seasonal-toggle[aria-pressed="true"]{
+  background:rgba(133,94,46,.30)!important;color:#f7dcae!important;
+  border-color:rgba(229,189,131,.60)!important;
+}
+.cookbook-header-controls .header-actions .account-link{border-color:rgba(244,216,172,.50)!important}
 
-.fireplace-start-control{
- position:fixed!important;right:14px!important;bottom:calc(18px + env(safe-area-inset-bottom))!important;z-index:9999!important;
- max-width:calc(100vw - 28px)!important;padding:11px 15px!important;
- border:1px solid rgba(240,198,143,.7)!important;border-radius:999px!important;
- background:rgba(31,17,18,.88)!important;color:#fff3e5!important;
- box-shadow:0 6px 24px rgba(0,0,0,.35)!important;
- font-size:10px!important;font-weight:900!important;letter-spacing:.08em!important;
- backdrop-filter:blur(8px)!important;-webkit-backdrop-filter:blur(8px)!important;
+/* The translation strip is glass, with opaque type and usable controls. */
+.translate-toolbar{
+  position:relative!important;z-index:4!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  gap:12px!important;flex-wrap:wrap!important;
+  padding:12px clamp(12px,3vw,34px)!important;
+  background:rgba(17,10,14,.62)!important;
+  border-bottom:1px solid var(--lr-line)!important;
+  color:#fff1e4!important;
+  backdrop-filter:blur(9px)!important;-webkit-backdrop-filter:blur(9px)!important;
 }
-.fireplace-start-control:active{transform:scale(.97)}
+.translate-toolbar-label b{color:var(--lr-gold-bright)!important}
+.translate-toolbar-label span,.translate-toolbar>small{color:#e8d8c8!important}
+.translate-audio-actions button{
+  min-height:36px!important;padding:9px 13px!important;
+  border:1px solid rgba(244,216,172,.38)!important;border-radius:999px!important;
+  background:linear-gradient(135deg,#a93440,#70232d)!important;color:#fff!important;
+}
+.translate-audio-actions button:last-child{background:rgba(255,255,255,.07)!important}
 
+/* The front page is a floating editorial layer, not a solid cream sheet. */
+.app>main,.app>main.content,.app>main.editorial-home,.app main{
+  color:var(--lr-ink)!important;
+  background:transparent!important;background-color:transparent!important;
+}
+.editorial-home{
+  width:100%!important;max-width:1600px!important;margin:0 auto!important;
+  overflow:visible!important;color:var(--lr-ink)!important;
+  background:rgba(14,8,12,.16)!important;
+}
+.opening-slideshow{
+  margin:clamp(12px,2.4vw,30px)!important;
+  border:1px solid rgba(229,189,131,.30)!important;border-radius:22px!important;
+  overflow:hidden!important;background:rgba(15,9,13,.28)!important;
+  box-shadow:var(--lr-shadow)!important;
+}
+.opening-slide-frame{
+  height:clamp(300px,43vw,560px)!important;min-height:280px!important;
+  background:rgba(16,10,14,.25)!important;
+}
+.opening-slide.is-cover{background:rgba(16,10,14,.18)!important}
+.opening-slide.is-cover>img.slide-cover-image{
+  object-fit:contain!important;padding:10px clamp(14px,5vw,62px)!important;
+}
+.opening-slide-caption{
+  text-shadow:0 3px 22px rgba(0,0,0,.72)!important;
+}
+.opening-slide-caption small{color:#f0c98f!important}
+.opening-slide-caption h2{color:#fff4e8!important}
+.opening-slide-caption p{color:#f0e2d5!important}
+.opening-slide-controls>button{
+  background:rgba(18,10,14,.64)!important;border-color:rgba(244,216,172,.55)!important;
+  backdrop-filter:blur(8px)!important;
+}
+.signature-cover{
+  margin:clamp(12px,2.4vw,30px)!important;
+  border:1px solid rgba(229,189,131,.25)!important;border-radius:22px!important;
+  overflow:hidden!important;background:rgba(20,12,16,.22)!important;
+  box-shadow:var(--lr-shadow)!important;
+}
+.signature-copy{
+  background:rgba(20,12,16,.42)!important;
+  backdrop-filter:blur(5px)!important;-webkit-backdrop-filter:blur(5px)!important;
+}
+.signature-copy h1,.signature-copy h2{color:#fff2e5!important}
+.signature-description,.signature-copy p{color:#ead9ca!important}
+.signature-kicker,.signature-overline,.signature-byline{color:#edc58e!important}
+.signature-primary,.signature-actions button{
+  border-radius:999px!important;transition:transform .18s ease,filter .18s ease!important;
+}
+.signature-primary{background:linear-gradient(135deg,#c13b48,#79232e)!important;color:#fff!important;border:1px solid rgba(244,216,172,.45)!important}
+.signature-link,.signature-save-link{color:#f3d7b1!important}
+.signature-image{background:rgba(16,10,14,.24)!important}
+.signature-image-caption{background:linear-gradient(0deg,rgba(12,7,10,.78),transparent)!important}
+.signature-image-caption small{color:#f0c98f!important}
+.editorial-ribbon{
+  margin:14px clamp(12px,2.4vw,30px)!important;
+  border:1px solid rgba(229,189,131,.28)!important;border-radius:999px!important;
+  background:rgba(119,34,43,.78)!important;color:#fff5e9!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.18)!important;
+}
+.red-welcome-letter{
+  margin:clamp(14px,2.6vw,34px)!important;
+  padding:clamp(14px,3vw,38px)!important;
+  border:1px solid rgba(229,189,131,.26)!important;border-radius:22px!important;
+  background:rgba(18,11,15,.34)!important;
+  box-shadow:var(--lr-shadow)!important;
+  backdrop-filter:blur(3px)!important;-webkit-backdrop-filter:blur(3px)!important;
+}
+.red-letter-inner{
+  max-width:1080px!important;margin:0 auto!important;
+  padding:clamp(18px,3.8vw,54px)!important;
+  border:1px solid rgba(229,189,131,.20)!important;border-radius:18px!important;
+  background:rgba(20,12,16,.56)!important;color:#fff1e5!important;
+}
+.red-letter-inner h2,.red-letter-inner h3,.red-letter-inner h4{color:#fff0df!important}
+.red-letter-inner p{color:#e9d8c9!important}
+.red-letter-kicker,.red-letter-inner small,.red-letter-love>span{color:#f0c98f!important}
+.red-letter-love,.red-letter-aside,.red-letter-mantra{
+  border:1px solid rgba(229,189,131,.24)!important;border-radius:15px!important;
+  background:rgba(119,34,43,.30)!important;color:#fff0e2!important;
+}
+.editorial-feature,.collection-preview,.ingredient-callout,.companion-strip{
+  margin:clamp(14px,2.6vw,34px)!important;
+  border:1px solid rgba(229,189,131,.24)!important;border-radius:20px!important;
+  background:rgba(18,11,15,.48)!important;color:#fff0e2!important;
+  box-shadow:var(--lr-shadow)!important;
+  backdrop-filter:blur(4px)!important;-webkit-backdrop-filter:blur(4px)!important;
+}
+.feature-heading h2,.editorial-home h2{color:#fff1e3!important}
+.feature-heading small,.feature-meta,.side-info small{color:#e9c58f!important}
+.feature-main,.side-recipe{border:1px solid rgba(229,189,131,.22)!important;border-radius:14px!important;overflow:hidden!important}
+.feature-main{background:rgba(20,12,16,.34)!important}
+.side-recipe{background:rgba(20,12,16,.42)!important}
+.ingredient-callout{padding:clamp(18px,4vw,52px)!important}
+.ingredient-callout h2,.ingredient-callout h3{color:#fff0e2!important}
+.ingredient-callout p{color:#e7d6c6!important}
+.collection-preview{padding:clamp(18px,3vw,36px)!important}
+.collection-card,.collection-preview article{
+  border:1px solid rgba(229,189,131,.20)!important;border-radius:15px!important;
+  background:rgba(20,12,16,.50)!important;overflow:hidden!important;
+}
+.companion-strip{background:rgba(20,12,16,.72)!important}
 
-/* Original uploaded looping fireplace GIF — no iframe, no opaque page canvas. */
-body>.winter-atmosphere{
-  position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;
-  display:block!important;visibility:visible!important;opacity:1!important;overflow:hidden!important;
-  z-index:0!important;pointer-events:none!important;background:#100b10!important;
+/* Shared page frame and typography. Text stays fully opaque and high-contrast. */
+.app main.content{
+  width:min(100%,1500px)!important;margin:0 auto!important;
+  padding:clamp(24px,4vw,54px) clamp(14px,3.5vw,44px)!important;
+  color:#fff1e4!important;background:rgba(15,9,13,.18)!important;
 }
-body>.winter-atmosphere .winter-fireplace-gif{
-  position:absolute!important;inset:0!important;display:block!important;
-  width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;
-  object-fit:cover!important;object-position:center center!important;
-  opacity:1!important;visibility:visible!important;border:0!important;
+.app main.content>h1,.app main.content>.gallery-title-row h1,
+.app main.content>.live-voice-hero h1,.app main.content>.chatpage h1{
+  color:#fff4e8!important;font-family:'DM Serif Display',Georgia,serif!important;
+  font-weight:400!important;letter-spacing:-.025em!important;
 }
-body>.winter-atmosphere .winter-atmosphere-shade{
-  position:absolute!important;inset:0!important;background:rgba(12,7,10,.10)!important;pointer-events:none!important;
+.app main.content h2,.app main.content h3,.app main.content h4{color:#f8e5d1!important}
+.app main.content p,.app main.content li,.app main.content label{color:#ead9c9!important}
+.app main.content>small,.app main.content section>small,.app main .gallery-title-row small{color:#edc58e!important}
+.app main.content a{color:#f3cb91!important}
+.app main.content hr{border:0!important;border-top:1px solid var(--lr-line)!important}
+.app main.content>section{
+  margin:clamp(14px,2.2vw,26px) 0!important;
 }
-#root{position:relative!important;z-index:1!important;isolation:auto!important;min-height:100vh!important;background:transparent!important;background-color:transparent!important}
-#root .app{position:relative!important;z-index:auto!important;isolation:auto!important;min-height:100vh!important;min-height:100dvh!important;overflow:visible!important;background:transparent!important;background-color:transparent!important}
-#root .app>header,#root .app>main,#root .app>footer{background:transparent!important;background-color:transparent!important}
-#root .app main{background:transparent!important;background-color:transparent!important}
-@media(max-width:760px){
- body>.winter-atmosphere .winter-fireplace-gif{object-fit:cover!important;object-position:center center!important}
+.app main.content article,.app main.content .card,.app main.content [class*="card"],
+.app main.content .filters,.app main.content .finder,.app main.content .chat,
+.app main.content .chatlayout>aside,.app main.content .columns>section,
+.app main.content .hydration-feature,.app main.content .hydration-safety,
+.app main.content .hydration-truth,.app main.content .seasonal-holiday-intro,
+.app main.content .seasonal-calendar,.app main.content .laughs-hero,
+.app main.content .laughs-section,.app main.content .laughs-signoff,
+.app main.content .live-voice-hero,.app main.content .live-voice-settings,
+.app main.content .live-voice-transcript,.app main.content .image-studio,
+.app main.content .photo-question,.app main.content .memory-history-panel,
+.app main.content .recipe-box-section,.app main.content .gallery-empty,
+.app main.content .gallery-toolbar,.app main.content .about-live-guide,
+.app main.content .local-data-management{
+  background:rgba(20,12,16,.62)!important;
+  border:1px solid rgba(229,189,131,.24)!important;
+  border-radius:17px!important;color:#fff0e3!important;
+  box-shadow:0 12px 30px rgba(0,0,0,.22)!important;
+  backdrop-filter:blur(4px)!important;-webkit-backdrop-filter:blur(4px)!important;
+}
+.app main.content article{padding:clamp(14px,2vw,22px)!important}
+.app main.content .filters,.app main.content .finder{padding:16px!important}
+.app main.content input,.app main.content textarea,.app main.content select{
+  min-height:42px!important;max-width:100%!important;
+  border:1px solid rgba(229,189,131,.34)!important;border-radius:11px!important;
+  background:rgba(11,8,10,.88)!important;color:#fff4e9!important;
+}
+.app main.content input::placeholder,.app main.content textarea::placeholder{color:#bfae9f!important}
+.app main.content button,.app .always-ai button{
+  transition:transform .18s ease,filter .18s ease,box-shadow .18s ease!important;
+}
+.app main.content button:hover,.app .always-ai button:hover{filter:brightness(1.10)!important}
+.app main.content button:active{transform:translateY(1px) scale(.985)!important}
+.app main.content .redbtn,.app main.content .install,.app main.content .send,
+.app main.content .signature-primary,.app main.content .live-voice-start,
+.app main.content .image-create-form button,.app main.content .seasonal-browse-button,
+.app main.content .red-letter-cta,.app main.content .about-open-live{
+  min-height:42px!important;padding:11px 17px!important;
+  border:1px solid rgba(244,216,172,.46)!important;border-radius:999px!important;
+  background:linear-gradient(135deg,#c13d49,#76232f)!important;
+  color:#fff8ef!important;font-weight:850!important;
+  box-shadow:0 8px 22px rgba(83,18,29,.26)!important;
+}
+.app main.content .grid,.app main.content .seasonal-meal-grid,
+.app main.content .holiday-idea-grid,.app main.content .hydration-method-grid,
+.app main.content .gallery-grid,.app main.content .idea-library,
+.app main.content .laughs-joke-grid,.app main.content .laughs-roast-list,
+.app main.content .laughs-sketches{gap:clamp(12px,2vw,22px)!important}
+.app main.content .seasonal-meal-grid article,
+.app main.content .hydration-method-grid article,
+.app main.content .laughs-joke-card,
+.app main.content .laughs-roast-list article,
+.app main.content .laughs-sketch,
+.app main.content .laughs-monologue,
+.app main.content .gallery-card,
+.app main.content .place-card,
+.app main.content .seasonal-calendar article{
+  background:rgba(19,12,16,.68)!important;
+  border:1px solid rgba(229,189,131,.24)!important;
+  border-radius:16px!important;overflow:hidden!important;
+}
+.app main.content .seasonal-meal-grid img,
+.app main.content .hydration-method-grid img,
+.app main.content .hydration-feature img,
+.app main.content .gallery-card img{
+  display:block!important;max-width:100%!important;
+  object-fit:cover!important;
+}
+.app main.content .laughs-hero{position:relative!important;padding:clamp(22px,4vw,48px)!important}
+.app main.content .laughs-heading h2,.app main.content .laughs-hero h1{color:#fff1e3!important}
+.app main.content .laughs-heading em,.app main.content .laughs-hero em{color:#f0c48c!important}
+.app main.content .laughs-joke-card span,.app main.content .laughs-roast-list b,
+.app main.content .laughs-sketch summary span{color:#edc58e!important}
+.app main.content .laughs-script p{border-bottom:1px solid rgba(229,189,131,.14)!important}
+.app main.content .chathead,.app main.content .messages,.app main.content .chat form,
+.app main.content .quick{background:rgba(13,9,12,.74)!important;color:#fff1e4!important}
+.app main.content .msg{background:rgba(44,27,34,.92)!important;border-color:rgba(229,189,131,.20)!important;color:#fff1e4!important}
+.app main.content .msg.user{background:rgba(120,36,47,.90)!important;color:#fff!important}
+.app main.content .chathead span,.app main.content .source-note{color:#ddcbbb!important}
+.app main.content .chatlayout{gap:clamp(14px,2vw,22px)!important}
+.app main.content .chatlayout>aside{padding:clamp(14px,2vw,22px)!important}
+.app main.content .live-voice-status{border-color:rgba(229,189,131,.34)!important}
+.app main.content .live-voice-status.is-listening{color:#c8f2d5!important}
+.app main.content .live-voice-status.is-speaking{color:#f2d49b!important}
+.app main.content .image-studio{padding:clamp(18px,3vw,30px)!important}
+.app main.content .gallery-card-info{background:rgba(14,9,12,.82)!important;color:#fff0e3!important}
+.app main.content .gallery-actions a,.app main.content .gallery-actions button{
+  border:1px solid rgba(229,189,131,.32)!important;border-radius:999px!important;
+  background:rgba(255,255,255,.07)!important;color:#f7e4cf!important;
+}
+
+/* Floating helper/music surfaces keep their existing controls and interactions. */
+.always-ai{
+  z-index:90!important;border:1px solid rgba(229,189,131,.42)!important;
+  border-radius:17px!important;background:rgba(17,11,15,.94)!important;
+  color:#fff2e5!important;box-shadow:0 14px 40px rgba(0,0,0,.40)!important;
+  backdrop-filter:blur(15px)!important;-webkit-backdrop-filter:blur(15px)!important;
+}
+.always-ai-label b{color:#fff1e3!important}
+.always-ai-label small{color:#ddcbbb!important}
+.always-ai-form{background:rgba(8,7,9,.92)!important;border-radius:12px!important}
+.red-favourite-music{
+  border:1px solid rgba(229,189,131,.40)!important;border-radius:15px!important;
+  background:rgba(17,11,15,.94)!important;color:#fff1e4!important;
+  box-shadow:var(--lr-shadow)!important;backdrop-filter:blur(14px)!important;
+  -webkit-backdrop-filter:blur(14px)!important;
+}
+footer{
+  position:relative!important;z-index:3!important;
+  display:flex!important;flex-wrap:wrap!important;gap:12px 22px!important;
+  padding:24px clamp(16px,5vw,64px)!important;
+  border-top:1px solid var(--lr-line)!important;
+  background:rgba(13,8,12,.76)!important;color:#e9d8c8!important;
+  backdrop-filter:blur(10px)!important;-webkit-backdrop-filter:blur(10px)!important;
+}
+footer b{color:#f6d9b2!important}footer a{color:#f0c98f!important}
+
+/* Mobile-first navigation and grids: readable, scrollable, no clipped controls. */
+@media(max-width:900px){
+  .cookbook-header-controls{flex-direction:column!important;align-items:stretch!important;gap:7px!important;padding:9px 10px 11px!important}
+  .cookbook-header-controls .header-actions{order:1!important;justify-content:center!important;width:100%!important}
+  .cookbook-header-controls nav{order:2!important;width:100%!important;padding:2px 1px 5px!important}
+  .cookbook-header-controls nav button{min-height:42px!important;padding:10px 13px!important}
+  .cookbook-cover-masthead{height:clamp(132px,29vw,190px)!important}
+  .translate-toolbar{gap:9px!important}
+}
+@media(max-width:650px){
+  .cookbook-cover-masthead{height:clamp(116px,32vw,156px)!important}
+  .cookbook-cover-masthead>img{object-position:center 46%!important}
+  .cookbook-header-controls .header-actions{gap:6px!important}
+  .cookbook-header-controls .header-actions button{min-height:40px!important;padding:8px 10px!important;font-size:8px!important}
+  .opening-slideshow{margin:9px!important;border-radius:15px!important}
+  .opening-slide-frame{height:clamp(250px,72vw,390px)!important;min-height:250px!important}
+  .opening-slide-caption{left:16px!important;right:16px!important;bottom:22px!important;max-width:90%!important}
+  .opening-slide-caption h2{font-size:clamp(27px,8vw,40px)!important}
+  .opening-slide-caption p{font-size:12px!important}
+  .signature-cover{grid-template-columns:1fr!important;margin:10px!important}
+  .signature-copy{min-height:0!important;padding:28px 20px 62px!important}
+  .signature-copy h1{font-size:clamp(44px,13vw,68px)!important}
+  .signature-image{min-height:290px!important}
+  .signature-bottomline{left:18px!important;right:18px!important;bottom:14px!important;top:auto!important}
+  .red-welcome-letter{margin:10px!important;padding:9px!important}
+  .red-letter-inner{padding:18px 15px!important}
+  .editorial-feature,.collection-preview,.ingredient-callout,.companion-strip{margin:12px!important;padding:16px!important}
+  .app main.content{padding:23px 12px!important}
+  .app main.content .seasonal-meal-grid,.app main.content .holiday-idea-grid,
+  .app main.content .hydration-method-grid,.app main.content .gallery-grid,
+  .app main.content .laughs-joke-grid,.app main.content .laughs-roast-list,
+  .app main.content .laughs-sketches{grid-template-columns:1fr!important}
+  .app main.content .chatlayout{grid-template-columns:1fr!important}
+  .app main.content .chatlayout>aside{order:2!important}
+  .app main.content .chat{order:1!important;min-width:0!important}
+  .app main.content .messages{height:380px!important}
+  .always-ai{width:calc(100% - 18px)!important;max-width:calc(100vw - 18px)!important;box-sizing:border-box!important;bottom:max(8px,env(safe-area-inset-bottom))!important}
+  footer{align-items:flex-start!important;flex-direction:column!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .app *,.app *:before,.app *:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .app>.winter-snowfall{display:none!important}
 }
