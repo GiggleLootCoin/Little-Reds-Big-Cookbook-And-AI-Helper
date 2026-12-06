@@ -3578,3 +3578,20 @@ header.cookbook-cover-header{
   background:transparent!important;padding:0!important;
   border:0!important;border-radius:0!important;box-shadow:none!important;
 }
+
+
+/* Fill the complete masthead with the creator's supplied logo artwork. */
+.cookbook-cover-masthead{
+  width:100%!important;height:clamp(92px,22vw,136px)!important;
+  min-height:0!important;max-height:136px!important;
+  padding:0!important;background:#100b10!important;background-image:none!important;
+  overflow:hidden!important;
+}
+.cookbook-cover-masthead>img{
+  width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;
+  object-fit:cover!important;object-position:center 50%!important;
+}
+@media(max-width:760px){
+ .cookbook-cover-masthead{height:clamp(88px,24vw,116px)!important;max-height:116px!important}
+ .cookbook-cover-masthead>img{object-fit:cover!important;object-position:center 50%!important}
+}
