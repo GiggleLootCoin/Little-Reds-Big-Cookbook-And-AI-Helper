@@ -3112,3 +3112,56 @@ header.cookbook-cover-header{
   .seasonal-meal-grid article img{height:200px}
   .seasonal-calendar>div{grid-template-columns:1fr;gap:4px}
 }
+
+
+/* FINAL PHONE + WINTER PALETTE REPAIR */
+.app{
+  overflow:clip!important;
+  --paper:#171316;
+  --paper-deep:#241b20;
+  --card:#251c21;
+  --ink:#f0e2d7;
+  --ink-soft:#d8c7bc;
+  --muted:#b9a7a0;
+  --line:#4b373d;
+  --tomato:#df725b;
+  --tomato-dark:#9b3c38;
+  --tomato-light:#f29b80;
+}
+.app main.content{background:var(--paper)!important;color:#f0e2d7}
+.app main.content .filters>div,
+.app main.content .filters select,
+.app main.content .finder,
+.app main.content .seasonal-calendar,
+.app main.content .seasonal-meal-grid article{
+  background:linear-gradient(145deg,#241a20,#171316)!important;
+  border-color:rgba(218,177,126,.27)!important;
+}
+.app main.content .seasonal-calendar{color:#e8d7c8}
+.app main.content .seasonal-calendar h2{color:#f0d7b5}
+.app main.content .seasonal-calendar p{color:#cbbab0}
+.seasonal-calendar-intro{max-width:760px;color:#d0bfb4;line-height:1.75}
+.international-calendar-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0}
+.international-calendar-grid article{min-width:0;padding:17px;border:1px solid rgba(218,177,126,.24);border-radius:14px;background:linear-gradient(145deg,#2a1d24,#191519)}
+.international-calendar-grid article>b{color:#d7ae7d;font-size:9px;letter-spacing:.13em;text-transform:uppercase}
+.international-calendar-grid h3{margin:9px 0 7px;color:#f2dfc9;font:400 21px/1.15 'DM Serif Display',Georgia,serif}
+.international-calendar-grid span{display:block;color:#cbbab0;font-size:12px;line-height:1.7}
+.cookbook-header-controls .seasonal-page-shortcut{min-height:40px;padding:9px 13px;border:1px solid rgba(224,188,132,.58);border-radius:12px;background:linear-gradient(135deg,#51303a,#291b23);color:#fff2df;font-size:9px;font-weight:900;letter-spacing:.08em;white-space:nowrap;touch-action:manipulation}
+.cookbook-header-controls .seasonal-page-shortcut[aria-current="page"]{background:linear-gradient(135deg,#9d3540,#5b1c30);box-shadow:0 0 0 2px rgba(229,184,116,.18)}
+.cookbook-header-controls .seasonal-page-shortcut:hover{filter:brightness(1.14);transform:translateY(-1px)}
+@media(max-width:760px){
+  .international-calendar-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .international-calendar-grid article{padding:13px}
+  .international-calendar-grid h3{font-size:19px}
+  .cookbook-header-controls{flex-wrap:wrap;gap:8px;padding:8px 10px}
+  .cookbook-header-controls nav{order:1;flex:1 1 100%;justify-content:flex-start}
+  .cookbook-header-controls .header-actions{order:2;width:100%;display:flex;gap:7px;flex-wrap:nowrap;overflow-x:auto;padding:2px 0}
+  .cookbook-header-controls .header-actions button{flex:0 0 auto;min-height:38px;padding:8px 10px;font-size:8px}
+  header.cookbook-cover-header{position:sticky!important;top:0!important}
+}
+@media(max-width:390px){.international-calendar-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){
+  .winter-snowfall span{animation:none!important;display:none!important}
+  .winter-atmosphere iframe{opacity:.24!important}
+  .cookbook-header-controls button{transition:none!important}
+}
