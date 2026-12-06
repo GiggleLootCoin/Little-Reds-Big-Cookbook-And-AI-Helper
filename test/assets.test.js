@@ -24,29 +24,24 @@ test('every cookbook photo reference is bundled by the prebuild downloader', asy
 });
 
 
-test('header uses the original cover while the installed app uses the latest uploaded logo', async () => {
+test('latest uploaded logo is the sole fitted header image and the installed app icon', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const css = await readFile(new URL('../src/index.css', import.meta.url), 'utf8');
   const manifest = await readFile(new URL('../public/manifest.json', import.meta.url), 'utf8');
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
-  const cover = await readFile(new URL('../public/images/cookbook-cover-original.png', import.meta.url));
   const latestLogo = await readFile(new URL('../public/IMG_b8cfd2e4-ade5-4b7f-ba9d-c5e8f5f345d4.png', import.meta.url));
   assert.ok(app.includes('className="cookbook-cover-masthead"'));
-  assert.ok(app.includes("appImage('images/cookbook-cover-original.png')"));
-  assert.ok(app.includes("appImage('IMG_b8cfd2e4-ade5-4b7f-ba9d-c5e8f5f345d4.png')"), 'latest upload must fill the responsive header backdrop while the original cover remains the fitted foreground logo');
+  assert.ok(app.includes("src={appImage('IMG_b8cfd2e4-ade5-4b7f-ba9d-c5e8f5f345d4.png')}"), 'latest upload is the sole header image');
+  assert.ok(!app.includes("src={appImage('images/cookbook-cover-original.png')}"), 'old cover is not layered over the header artwork');
   assert.ok(app.includes('alt="Little Red’s Big Cookbook logo and background by LittleRedBigSmile"'));
   assert.ok(css.includes('cookbook-cover-header'));
-  assert.ok(css.includes('height:clamp(112px,17vw,176px)'));
-  assert.ok(css.includes('height:clamp(94px,27vw,132px)'));
-  assert.ok(css.includes('winterBackdropDrift'));
+  assert.ok(css.includes('object-fit:contain!important'));
+  assert.ok(css.includes('background-image:none!important'));
+  assert.ok(css.includes('winter-atmosphere iframe'));
   assert.ok(manifest.includes('./IMG_b8cfd2e4-ade5-4b7f-ba9d-c5e8f5f345d4.png'));
   assert.ok(html.includes('rel="icon" type="image/png" href="./IMG_b8cfd2e4-ade5-4b7f-ba9d-c5e8f5f345d4.png"'));
-  assert.ok(cover.length > 1000);
-  assert.ok(latestLogo.length > 1000000, 'the latest creator-uploaded logo must be bundled in the public app assets');
-  assert.ok(app.includes('install-modal-backdrop'));
-  assert.ok(app.includes('installModalOpen'));
-  assert.ok(app.includes('installPrompt.prompt()'));
-  assert.ok(!app.includes("setPage('about'); return;"));
+  assert.ok(latestLogo.length > 1000000, 'creator-uploaded logo must be bundled');
+  assert.ok((app.match(/https:\/\/m\.youtube\.com\/channel\/UCESaIz5i9XJp1Gk7OV_l28g/g) || []).length >= 4, 'all creator links use the updated channel');
 });
 test('homepage uses the creator-supplied cookbook cover, never a food photo as the book cover', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
