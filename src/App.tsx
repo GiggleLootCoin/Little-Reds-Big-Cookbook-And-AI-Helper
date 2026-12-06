@@ -1959,14 +1959,14 @@ function App() {
   return (
     <div className="app" data-seasonal-motion={seasonalMotion ? "on" : "off"}>
       <div className="ambient-lights" aria-hidden="true"><i/><i/><i/><i/></div>
-      {seasonalMotion && (
+      {(
         <>
           <div className="winter-atmosphere" aria-hidden="true">
             <iframe
-              src="https://www.youtube.com/embed/L_LUpnjgPso?autoplay=1&mute=1&controls=0&loop=1&playlist=L_LUpnjgPso&playsinline=1&enablejsapi=1&rel=0"
+              src="https://www.youtube-nocookie.com/embed/L_LUpnjgPso?autoplay=1&mute=1&controls=0&loop=1&playlist=L_LUpnjgPso&playsinline=1&enablejsapi=1&origin=https%3A%2F%2Fgigglelootcoin.github.io&rel=0"
               title="Holiday fireplace background video"
               allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-              referrerPolicy="strict-origin-when-cross-origin"
+              referrerPolicy="origin"
               loading="eager"
               allowFullScreen
               tabIndex={-1}
