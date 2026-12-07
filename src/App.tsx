@@ -1384,6 +1384,41 @@ function App() {
   });
   const [publicVisitCount, setPublicVisitCount] = useState<number | null>(null);
   const [publicUseCount, setPublicUseCount] = useState<number | null>(null);
+  const [onlineNowCount, setOnlineNowCount] = useState<number | null>(null);
+  useEffect(() => {
+    let mounted = true;
+    let channel: ReturnType<typeof supabase.channel> | null = null;
+    let tabKey = '';
+    try {
+      tabKey = sessionStorage.getItem('little-red-cookbook-presence-tab') || `cookbook-${crypto.randomUUID()}`;
+      sessionStorage.setItem('little-red-cookbook-presence-tab', tabKey);
+    } catch {
+      tabKey = `cookbook-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    }
+    channel = supabase.channel('little-reds-big-cookbook-online', { config: { presence: { key: tabKey } } });
+    channel.on('presence', { event: 'sync' }, () => {
+      if (!mounted || !channel) return;
+      setOnlineNowCount(Object.keys(channel.presenceState()).length);
+    });
+    channel.subscribe(async status => {
+      if (!mounted || !channel) return;
+      if (status === 'SUBSCRIBED') {
+        try {
+          await channel.track({ online_at: new Date().toISOString(), app: 'little-reds-big-cookbook' });
+          setOnlineNowCount(Object.keys(channel.presenceState()).length);
+        } catch { setOnlineNowCount(null); }
+      } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') {
+        setOnlineNowCount(null);
+      }
+    });
+    return () => {
+      mounted = false;
+      if (channel) {
+        void channel.untrack();
+        void supabase.removeChannel(channel);
+      }
+    };
+  }, []);
   useEffect(() => {
     let active = true;
     const namespace = 'gigglelootcoin.github.io';
@@ -3144,7 +3179,7 @@ function App() {
       )}
       <footer>
         <b>LITTLE RED’S BIG COOKBOOK AND AI HELPER</b>
-        <div aria-label="Live cookbook activity totals" style={{display:'grid',gridTemplateColumns:'repeat(2,minmax(0,1fr))',gap:10,width:'min(100%,420px)',margin:'14px auto',textAlign:'center'}}>
+        <div aria-label="Live cookbook activity totals" style={{display:'grid',gridTemplateColumns:'repeat(3,minmax(0,1fr))',gap:8,width:'min(100%,520px)',margin:'14px auto',textAlign:'center'}}>
           <div style={{padding:'14px 10px',border:'1px solid #743744',borderRadius:12,background:'linear-gradient(145deg,#241116,#100d10)'}}>
             <strong style={{display:'block',fontSize:24,color:'#ff8b91',fontVariantNumeric:'tabular-nums'}}>{publicVisitCount === null ? '—' : publicVisitCount.toLocaleString()}</strong>
             <span style={{fontSize:10,letterSpacing:1.4,fontWeight:800}}>TOTAL VISITS</span>
@@ -3153,8 +3188,12 @@ function App() {
             <strong style={{display:'block',fontSize:24,color:'#ff8b91',fontVariantNumeric:'tabular-nums'}}>{publicUseCount === null ? '—' : publicUseCount.toLocaleString()}</strong>
             <span style={{fontSize:10,letterSpacing:1.4,fontWeight:800}}>COOKBOOK ACTIONS</span>
           </div>
+          <div style={{padding:'14px 8px',border:'1px solid #743744',borderRadius:12,background:'linear-gradient(145deg,#241116,#100d10)'}}>
+            <strong style={{display:'block',fontSize:24,color:'#ff8b91',fontVariantNumeric:'tabular-nums'}}>{onlineNowCount === null ? '—' : onlineNowCount.toLocaleString()}</strong>
+            <span style={{fontSize:10,letterSpacing:1.1,fontWeight:800}}>ONLINE NOW</span>
+          </div>
         </div>
-        <small style={{maxWidth:420,margin:'0 auto',lineHeight:1.5}}>Visits count page openings. Actions count AI Helper questions and selected cookbook explorations. These are aggregate totals, not a count of verified individual people; chat text and account details are not sent to the counter. Counter by <a href="https://counterapi.com/" target="_blank" rel="noopener noreferrer">CounterAPI</a>.</small>
+        <small style={{maxWidth:420,margin:'0 auto',lineHeight:1.5}}>Visits count page openings. Actions count AI Helper questions and selected cookbook explorations. Online now counts connected browser sessions in real time; one person using multiple tabs or devices may count more than once. No names, account details or chat text are shared. Counter by <a href="https://counterapi.com/" target="_blank" rel="noopener noreferrer">CounterAPI</a>.</small>
         <span>Created by LittleRedBigSmile</span>
         <span>Good food. Big flavours. Useful ideas. Your kitchen, your way.</span>
         <a href="https://m.youtube.com/channel/UCESaIz5i9XJp1Gk7OV_l28g" target="_blank" rel="noopener noreferrer">About the creator</a>
