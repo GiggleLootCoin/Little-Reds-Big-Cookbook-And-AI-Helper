@@ -925,6 +925,8 @@ const data = [...recipeData, ...sweetTreats].filter((recipe) => {
 });
 const nav = [
   ['home', 'Home'],
+  ['assistant', 'AI Helper'],
+  ['live', 'Live Voice'],
   ['heart', 'Heart of Red'],
   ['budget', 'Budget Kitchen'],
   ['community', 'About & Contact'],
@@ -942,8 +944,6 @@ const nav = [
   ['ingredients', 'Ingredients'],
   ['places', 'Explore'],
   ['book', 'Cookbook'],
-  ['assistant', 'AI Helper'],
-  ['live', 'Live Voice'],
   ['saved', 'My Recipe Box'],
   ['gallery', 'Gallery'],
   ['about', 'Save & Help'],
