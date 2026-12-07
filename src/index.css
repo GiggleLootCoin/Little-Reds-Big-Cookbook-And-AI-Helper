@@ -4236,3 +4236,73 @@ body>.winter-atmosphere .winter-atmosphere-shade{
  .cookbook-share-actions{gap:8px!important}
  .cookbook-share-actions button{min-height:48px;padding:12px 6px!important;font-size:12px}
 }
+
+/* Mobile action layout: keep Share fully inside the screen and easy to tap. */
+@media(max-width:760px){
+  .cookbook-header-controls{overflow:visible!important;box-sizing:border-box}
+  .cookbook-header-controls .header-actions{
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    align-items:stretch!important;
+    justify-content:stretch!important;
+    gap:8px!important;
+    width:100%!important;
+    min-width:0!important;
+    box-sizing:border-box!important;
+  }
+  .cookbook-header-controls .header-actions>button{
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:100%!important;
+    min-width:0!important;
+    min-height:44px!important;
+    margin:0!important;
+    padding:10px 5px!important;
+    box-sizing:border-box!important;
+    white-space:nowrap!important;
+    text-align:center!important;
+    font-size:clamp(8px,2.5vw,10px)!important;
+    letter-spacing:.35px!important;
+  }
+  .cookbook-header-controls .header-actions .account-link{
+    width:100%!important;
+    padding:10px 5px!important;
+  }
+  .cookbook-share-backdrop{display:flex!important;align-items:center!important;justify-content:center!important;padding:8px!important;overflow-y:auto!important}
+  .cookbook-share-modal{
+    width:100%!important;
+    max-width:440px!important;
+    max-height:calc(100dvh - 16px)!important;
+    padding:14px!important;
+    padding-bottom:8px!important;
+    overflow-y:auto!important;
+    box-sizing:border-box!important;
+  }
+  .cookbook-share-actions{
+    position:sticky!important;
+    bottom:0!important;
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:8px!important;
+    width:100%!important;
+    margin-top:12px!important;
+    padding:12px 0 max(12px,env(safe-area-inset-bottom))!important;
+    box-sizing:border-box!important;
+    background:linear-gradient(180deg,rgba(12,11,13,.94),#0c0b0d 30%)!important;
+  }
+  .cookbook-share-actions>button{
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:100%!important;
+    min-width:0!important;
+    min-height:48px!important;
+    margin:0!important;
+    padding:10px 4px!important;
+    box-sizing:border-box!important;
+    white-space:nowrap!important;
+    font-size:clamp(10px,3vw,12px)!important;
+    line-height:1.15!important;
+  }
+}
