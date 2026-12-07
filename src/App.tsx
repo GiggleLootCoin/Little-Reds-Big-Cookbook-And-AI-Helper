@@ -2400,6 +2400,31 @@ function App() {
             </div>
             <div className="signature-bottomline"><span>REAL FOOD · REAL KITCHENS · ENDLESS POSSIBILITIES</span><span>SCROLL TO EXPLORE ↓</span></div>
           </section>
+          <section aria-label="Little Red's cookbook community activity" style={{margin:'clamp(22px,4vw,42px) auto',width:'min(100% - 32px,1080px)',padding:'clamp(20px,4vw,34px)',border:'1px solid #74404b',borderRadius:24,background:'radial-gradient(ellipse at top,#3a1822 0%,#1b1015 48%,#100d10 100%)',boxShadow:'0 18px 48px rgba(0,0,0,.18)',color:'#fff'}}>
+            <div style={{textAlign:'center',marginBottom:22}}>
+              <span style={{fontSize:10,fontWeight:800,letterSpacing:'.22em',color:'#e9a1aa'}}>A COMMUNITY GROWING TOGETHER</span>
+              <h2 style={{fontFamily:'Georgia,serif',fontSize:'clamp(25px,4vw,38px)',fontWeight:500,margin:'9px 0 6px'}}>Every visit adds to the story.</h2>
+              <p style={{margin:0,color:'#e7cbd0',fontSize:14}}>Thank you for being part of Little Red’s kitchen.</p>
+            </div>
+            <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(150px,1fr))',gap:12}}>
+              <div style={{padding:'20px 12px',textAlign:'center',border:'1px solid #874b58',borderRadius:16,background:'rgba(255,255,255,.045)'}}>
+                <div aria-hidden="true" style={{fontSize:21,marginBottom:8}}>◉</div>
+                <strong style={{display:'block',fontSize:'clamp(27px,4vw,36px)',lineHeight:1.1,color:'#ffd0d5',fontVariantNumeric:'tabular-nums'}}>{publicVisitCount === null ? '—' : publicVisitCount.toLocaleString()}</strong>
+                <span style={{display:'block',fontSize:10,letterSpacing:'.15em',fontWeight:800,color:'#f0c4cb',marginTop:8}}>TOTAL VISITS</span>
+              </div>
+              <div style={{padding:'20px 12px',textAlign:'center',border:'1px solid #874b58',borderRadius:16,background:'rgba(255,255,255,.045)'}}>
+                <div aria-hidden="true" style={{fontSize:21,marginBottom:8}}>✧</div>
+                <strong style={{display:'block',fontSize:'clamp(27px,4vw,36px)',lineHeight:1.1,color:'#ffd0d5',fontVariantNumeric:'tabular-nums'}}>{publicUseCount === null ? '—' : publicUseCount.toLocaleString()}</strong>
+                <span style={{display:'block',fontSize:10,letterSpacing:'.15em',fontWeight:800,color:'#f0c4cb',marginTop:8}}>COOKBOOK ACTIONS</span>
+              </div>
+              <div style={{padding:'20px 12px',textAlign:'center',border:'1px solid #874b58',borderRadius:16,background:'rgba(255,255,255,.045)'}}>
+                <div aria-hidden="true" style={{fontSize:21,marginBottom:8}}>●</div>
+                <strong style={{display:'block',fontSize:'clamp(27px,4vw,36px)',lineHeight:1.1,color:'#ffd0d5',fontVariantNumeric:'tabular-nums'}}>{onlineNowCount === null ? '—' : onlineNowCount.toLocaleString()}</strong>
+                <span style={{display:'block',fontSize:10,letterSpacing:'.15em',fontWeight:800,color:'#f0c4cb',marginTop:8}}>ONLINE NOW</span>
+              </div>
+            </div>
+            <p style={{textAlign:'center',fontSize:11,lineHeight:1.5,color:'#cdb4ba',margin:'17px 0 0'}}>Visits count page openings. Actions count selected cookbook interactions. Online now counts connected browser sessions, not verified individual people.</p>
+          </section>
           <section className="editorial-ribbon"><span>COOK WITH WHAT YOU HAVE</span><i>✳</i><span>FOLLOW YOUR APPETITE</span><i>✳</i><span>MAKE IT YOURS</span></section>
           <section className="red-welcome-letter" aria-labelledby="red-welcome-title">
             <div className="red-letter-ornament" aria-hidden="true"><span>♥</span><i></i><span>✳</span></div>
