@@ -75,5 +75,5 @@ test('homepage community statistics use Supabase and appear before the hero slid
   const hero = app.indexOf('Featured cookbook and food photography');
   assert.ok(communityStats >= 0 && hero > communityStats, 'community statistics must appear before the homepage slideshow');
   assert.ok(app.includes('CommunityStatsStrip onlineNow={onlineNowCount || 0}'), 'homepage statistics must include live presence');
-  assert.doesNotMatch(app, /counterapi\\.com\\/api\\//, 'retired CounterAPI endpoints must not be used');
+  assert.ok(!app.includes('counterapi.com/api/'), 'retired CounterAPI endpoints must not be used');
 });
