@@ -4200,3 +4200,17 @@ body>.winter-atmosphere .winter-atmosphere-shade{
  .community-hero{padding:25px 18px}
  .kitchen-match-list button{align-items:flex-start;flex-direction:column}
 }
+
+.kitchen-match-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;align-items:center}
+.kitchen-match-row>button:last-child{padding:9px 11px;border:1px solid #9d5c62;border-radius:22px;background:rgba(130,44,56,.22);color:#f8d8d4;font-size:9px;font-weight:900;letter-spacing:.04em}
+.app .card{overflow:hidden;border:1px solid rgba(222,176,153,.22)!important;border-radius:17px!important;box-shadow:0 10px 28px rgba(0,0,0,.2)!important;transition:transform .2s ease,border-color .2s ease}
+.app .card:active{transform:scale(.99)}
+.app .card .photo{aspect-ratio:4/3;overflow:hidden}
+.app .card .photo img{width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
+.app .card:hover .photo img{transform:scale(1.035)}
+.app .card .cardbody{padding:16px!important}
+.app .card .cardbody h3{font:600 clamp(19px,2.2vw,24px)/1.14 Georgia,serif!important;letter-spacing:-.02em}
+.app .card .cardbody p{color:#d8c9c2;line-height:1.6}
+.cookbook-header-controls nav button{border-radius:22px!important;letter-spacing:.035em!important;transition:background .18s ease,color .18s ease,border-color .18s ease}
+.cookbook-header-controls nav button.on{background:linear-gradient(120deg,#873442,#4e202b)!important;border-color:#d7a09a!important;color:#fff4ec!important;box-shadow:0 4px 14px rgba(0,0,0,.22)}
+@media(max-width:650px){.kitchen-match-row{grid-template-columns:1fr}.kitchen-match-row>button:last-child{justify-self:start}}
