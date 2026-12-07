@@ -6,7 +6,7 @@ test('PWA cache updates do not clear caches belonging to other apps on the same 
   const worker = await readFile(new URL('../public/service-worker.js', import.meta.url), 'utf8');
   const sourceWorker = await readFile(new URL('../service-worker.js', import.meta.url), 'utf8');
   assert.equal(worker, sourceWorker, 'root and deployed service workers must stay identical');
-  assert.ok(worker.includes("const CACHE = 'little-red-cookbook-v165'"));
+  assert.ok(worker.includes("const CACHE = 'little-red-cookbook-v166'"));
   assert.ok(worker.includes('key.startsWith(CACHE_PREFIX) && key !== CACHE'));
   assert.ok(!worker.includes('filter(key => key !== CACHE'));
 });
@@ -23,7 +23,9 @@ test('installable manifest uses the original cookbook cover with an Android-safe
   assert.ok(manifest.icons.some(icon => icon.src === './images/cookbook-app-icon-maskable.svg' && icon.type === 'image/svg+xml' && icon.purpose === 'maskable'));
   assert.ok(manifest.icons.some(icon => icon.sizes === '1024x1024' && icon.src === './images/cookbook-cover-original.png'));
   assert.ok(manifest.icons.some(icon => icon.sizes === '512x512' && icon.src === './images/cookbook-app-icon-maskable.svg'));
-  assert.equal(manifest.icons.length, 3);
+  assert.equal(manifest.icons.length, 4);
+  assert.ok(manifest.icons.some(icon => icon.src === './icon-192.png' && icon.sizes === '192x192' && icon.type === 'image/png' && icon.purpose === 'any'), 'Android must have a correctly sized 192px PNG icon');
+  assert.ok(manifest.icons.some(icon => icon.src === './images/cookbook-app-icon.svg' && icon.sizes === '512x512' && icon.purpose === 'any'), 'Android must have a 512px standard app icon');
   const maskable = await readFile(new URL('../public/images/cookbook-app-icon-maskable.svg', import.meta.url), 'utf8');
   assert.ok(maskable.includes('./cookbook-cover-original.png'), 'maskable icon must use the latest locally bundled creator artwork');
   const cookbookCover = await readFile(new URL('../public/images/cookbook-cover-original.png', import.meta.url));
