@@ -26,7 +26,7 @@ export function CommunityStatsStrip({onlineNow=0}:{onlineNow?:number}){
   </div>
  </section>;
 }
-export function CommunityHub({onlineNow=0}:{onlineNow?:number}){
+export function CommunityHub({onlineNow=0,freeNote=''}:{onlineNow?:number;freeNote?:string}){
  const [dishes,setDishes]=useState<Dish[]>([]);
  const [name,setName]=useState(()=>{try{return localStorage.getItem('little-red-community-name-v1')||'';}catch{return '';}});
  const [title,setTitle]=useState(''); const [story,setStory]=useState(''); const [photo,setPhoto]=useState<File|null>(null);
@@ -70,7 +70,7 @@ export function CommunityHub({onlineNow=0}:{onlineNow?:number}){
  };
  const milestones=[{n:100,label:'First 100 visits'},{n:500,label:'500 visits'},{n:1000,label:'1,000 visits'},{n:100,kind:'dishes_shared',label:'100 dishes shared'},{n:500,kind:'community_hearts',label:'500 community hearts'}];
  return <main className="content community-page">
-  <header className="community-hero"><small>FROM OUR KITCHENS TO ONE ANOTHER</small><h1>A community with<br/><em>a little heart.</em></h1><p>Share what you have cooked, celebrate other people’s creations and help this welcoming kitchen grow.</p></header>
+  <header className="community-hero"><small>FROM OUR KITCHENS TO ONE ANOTHER</small><h1>A community with<br/><em>a little heart.</em></h1><p>Share what you have cooked, celebrate other people’s creations and help this welcoming kitchen grow.</p>{freeNote&&<p>{freeNote}</p>}</header>
   <CommunityStatsStrip onlineNow={onlineNow}/>
   <section className="community-milestones"><small>EVERY LITTLE MILESTONE MATTERS</small><h2>Community milestones</h2><div className="community-milestone-grid">{milestones.map(m=>{const value=m.kind?Number((stats as any)[m.kind]||0):stats.visits;return <article key={m.label}><span>♥</span><b>{m.label}</b><small>{Math.min(100,Math.round(value/m.n*100))}% of the way</small><div><i style={{width:Math.min(100,value/m.n*100)+'%'}}/></div><small>{value.toLocaleString()} / {m.n.toLocaleString()}</small></article>})}</div></section>
   <section className="community-share"><small>SHOW US WHAT’S COOKING</small><h2>Share a dish from your kitchen</h2><p>Post a photo and a few words. Please share only pictures you have permission to post, and avoid including private details.</p>
