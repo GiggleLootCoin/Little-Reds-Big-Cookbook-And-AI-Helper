@@ -1,0 +1,2 @@
+drop trigger if exists guard_blocked_community_comments on public.community_testimonial_comments;
+create trigger guard_blocked_community_comments before insert or update on public.community_testimonial_comments for each row execute function private.guard_community_member_writes();
