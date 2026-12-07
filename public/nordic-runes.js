@@ -15,6 +15,9 @@
  const ENGINE='https://esm.sh/@pbji/piper-tts-web@1.0.4?bundle';
  function convert(value,key){const map=MAPS[key],s=value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();let out='';for(let i=0;i<s.length;i++){const pair=s.slice(i,i+2);if(map[pair]){out+=map[pair];i++;}else out+=map[s[i]]||s[i];}return out;}
  function mount(){
+  // Keep the separate Nordic runic writing/speech tool off the dedicated Live Voice screen.
+  // It remains available alongside the page-language tools elsewhere in the cookbook.
+  if(document.querySelector('.live-voice-page')){document.getElementById(ID)?.remove();return;}
   const anchor=document.getElementById('google_translate_element');
   if(!anchor||document.getElementById(ID))return;
   const p=document.createElement('section');p.id=ID;p.setAttribute('aria-label','Nordic runic writing and speech');
