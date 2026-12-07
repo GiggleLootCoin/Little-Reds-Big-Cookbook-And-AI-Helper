@@ -169,8 +169,9 @@ test('all 225+ dish inspiration starters can open the AI and request a complete 
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   assert.match(app, /className="idea-recipe-link"/);
   assert.match(app, /setPage\('assistant'\); void ask\('Please turn ' \+ item/);
-  assert.match(app, /liked ingredients: ' \+ \(likedIngredients \|\| 'none saved'\)/);
-  assert.match(app, /ingredients to avoid: ' \+ \(dislikedIngredients \|\| 'none saved'\)/);
+  assert.match(app, /Please turn ' \+ item \+ ' into a complete, dependable recipe for 4 servings/);
+  assert.doesNotMatch(app, /likedIngredients|dislikedIngredients|liked ingredients:|ingredients to avoid:/, 'dish starters must not reintroduce likes or dislikes');
+  assert.match(app, /heart-saved favourites|heart-based favourites|favourites saved with a heart/i);
   assert.match(app, /Tap any dish to open Red’s AI Helper/);
 });
 
