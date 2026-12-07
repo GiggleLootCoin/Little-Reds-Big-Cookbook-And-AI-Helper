@@ -41,7 +41,7 @@ const curatedFoodPhotos = [
   { recipe: 'Welsh Cakes', file: 'sweet-welsh-cakes.jpg', title: 'Welsh Cakes at Senedd Cymru.jpg' },
   { recipe: 'Scottish Shortbread', file: 'sweet-shortbread.jpg', title: 'Scottish Shortbread Biscuits.jpg' },
   { recipe: 'Brazilian Chocolate Brigadeiros', file: 'sweet-brigadeiros.jpg', title: 'BrigadeiroBrazil.jpg' },
-  { recipe: 'Indian Coconut Ladoo', file: 'sweet-coconut-ladoo.jpg', title: 'Coconut Ladoo Indian Sweets.jpg' },
+  { recipe: 'Indian Coconut Ladoo', file: 'sweet-coconut-ladoo.jpg', title: 'Coconut Ladoo.JPG' },
 
   { recipe: 'Proper Cottage Pie', file: 'recipe-pie.jpg', title: 'Cottage pie pot.jpg' },
   { recipe: 'Bangers and Mash', file: 'recipe-bangers-and-mash.jpg', title: 'Sausage, mashed potato, and gravy - London, UK.jpg' },
