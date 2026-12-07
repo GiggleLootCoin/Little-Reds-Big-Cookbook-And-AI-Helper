@@ -4123,3 +4123,80 @@ body>.winter-atmosphere .winter-atmosphere-shade{
 #root,#root .app,#root .app main.content{
   background:transparent!important;background-color:transparent!important;
 }
+
+
+/* Community launch: refined editorial hierarchy, responsive statistics and cooking tools. */
+.community-stats-wrap{position:relative;z-index:2;width:min(1080px,calc(100% - 24px));margin:14px auto 22px;padding:17px clamp(12px,3vw,22px);border:1px solid rgba(211,143,151,.5);border-radius:20px;background:linear-gradient(115deg,rgba(48,23,32,.96),rgba(18,14,19,.95) 60%,rgba(43,23,30,.96));box-shadow:0 12px 34px rgba(0,0,0,.24);color:#fff8f1}
+.community-stats-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.community-stats-heading span,.community-hero>small,.community-milestones>small,.community-share>small,.community-feed>div>small,.kitchen-tool-panel>small{font-size:9px;letter-spacing:.17em;font-weight:900;color:#efb6bd}
+.community-stats-heading small{font-size:10px;color:#d8c3c4}
+.community-stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.community-stat{min-width:0;padding:12px 7px;border:1px solid rgba(225,161,168,.25);border-radius:13px;background:rgba(255,255,255,.045);text-align:center}
+.community-stat strong{display:block;color:#ffe0df;font:700 clamp(21px,4vw,30px)/1.1 Georgia,serif;font-variant-numeric:tabular-nums}
+.community-stat b{display:block;margin-top:6px;color:#f5d0d1;font-size:9px;letter-spacing:.08em}
+.community-stat small{display:block;margin-top:4px;color:#c8b4b7;font-size:10px}
+.kitchen-day-feature{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);max-width:1120px;margin:20px auto 30px;overflow:hidden;border:1px solid rgba(220,173,142,.42);border-radius:22px;background:linear-gradient(120deg,rgba(39,24,27,.96),rgba(16,14,17,.96));box-shadow:0 18px 45px rgba(0,0,0,.25)}
+.kitchen-day-photo{position:relative;min-height:280px;background:#171116}
+.kitchen-day-photo img{width:100%;height:100%;min-height:280px;position:absolute;inset:0;object-fit:cover}
+.kitchen-day-photo>span{position:absolute;left:16px;bottom:16px;padding:8px 11px;border-radius:30px;background:rgba(15,10,12,.8);color:#ffe4d4;font-size:9px;letter-spacing:.12em;font-weight:800}
+.kitchen-day-copy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(22px,4vw,42px)}
+.kitchen-day-copy>small{font-size:9px;letter-spacing:.18em;font-weight:900;color:#e8a9a5}
+.kitchen-day-copy h2{margin:12px 0 8px;color:#fff2e7;font:500 clamp(27px,4vw,43px)/1.08 Georgia,serif}
+.kitchen-day-copy p{color:#e0d1c8;line-height:1.7}
+.kitchen-day-copy>div{display:flex;gap:15px;flex-wrap:wrap;color:#e4bdb3;font-size:10px;letter-spacing:.1em;font-weight:800}
+.kitchen-day-copy button{margin-top:20px;border:1px solid #d99a91;border-radius:30px;padding:12px 17px;background:linear-gradient(120deg,#9e3543,#63202d);color:white;font-size:10px;font-weight:900;letter-spacing:.1em}
+.community-page,.kitchen-studio-page{max-width:1120px!important}
+.community-hero{padding:36px clamp(16px,4vw,46px);border-radius:22px;background:linear-gradient(120deg,rgba(53,24,34,.95),rgba(17,14,18,.92)),url('/images/food/recipe-roasted-vegetables.jpg') center/cover;color:#fff4eb}
+.community-hero h1,.kitchen-studio-page>h1{font:500 clamp(39px,7vw,66px)/1.02 Georgia,serif;color:#fff2e8;margin:13px 0}
+.community-hero h1 em,.kitchen-studio-page>h1 em{color:#e8b3a7}
+.community-hero p{max-width:650px;color:#e6d5d0;line-height:1.7}
+.community-milestones,.community-share,.community-feed,.kitchen-tool-panel{margin:20px 0;padding:clamp(17px,3vw,28px);border:1px solid rgba(215,166,145,.24);border-radius:19px;background:linear-gradient(145deg,rgba(31,23,27,.94),rgba(15,14,17,.93));color:#f7eee7}
+.community-milestones h2,.community-share h2,.community-feed h2,.kitchen-tool-panel h2{margin:8px 0 15px;color:#fff0e5;font:500 clamp(25px,4vw,36px)/1.1 Georgia,serif}
+.community-milestone-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.community-milestone-grid article{padding:14px;border:1px solid rgba(215,166,145,.22);border-radius:13px;background:rgba(255,255,255,.035)}
+.community-milestone-grid article>span{display:block;color:#e9a6a7;font-size:18px}
+.community-milestone-grid article>b{display:block;margin:6px 0;color:#f8e6da;font-size:13px}
+.community-milestone-grid article small{display:block;color:#cbb8b4;font-size:10px}
+.community-milestone-grid article>div{height:5px;margin:9px 0;border-radius:9px;background:#49353a;overflow:hidden}
+.community-milestone-grid article>div i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#a73d4b,#e9b69d)}
+.community-share form{display:grid;gap:12px;max-width:700px}
+.community-share label,.kitchen-calculator label{display:grid;gap:6px;color:#f1dcd2;font-size:12px}
+.community-share input,.community-share textarea,.kitchen-tool-panel input,.kitchen-tool-panel textarea{width:100%;box-sizing:border-box;padding:12px;border:1px solid rgba(221,173,156,.35);border-radius:10px;background:#171317;color:#fff4ed}
+.community-photo-picker{padding:13px;border:1px dashed #a46c70;border-radius:12px}
+.community-photo-picker small{color:#c8b5b2}
+.community-share .redbtn,.kitchen-tool-panel .redbtn{width:fit-content;max-width:100%}
+.community-feed>div:first-child{margin-bottom:15px}
+.community-dish-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.community-dish-card{overflow:hidden;border:1px solid rgba(215,166,145,.23);border-radius:15px;background:rgba(255,255,255,.035)}
+.community-dish-card>img{width:100%;height:210px;object-fit:cover;background:#20171b}
+.community-dish-card>div{padding:15px}
+.community-dish-card small,.community-dish-card span{color:#c9b4b1;font-size:10px}
+.community-dish-card h3{margin:7px 0;color:#fff0e5;font:500 23px Georgia,serif}
+.community-dish-card p{color:#e0d0ca;line-height:1.55}
+.community-dish-card button{display:block;margin-top:12px;padding:9px 13px;border:1px solid #a95861;border-radius:24px;background:rgba(132,43,57,.25);color:#ffdadd;font-size:10px;font-weight:900}
+.kitchen-studio-page>small{color:#e4a8a5;letter-spacing:.16em;font-weight:900}
+.kitchen-studio-page>.about-intro{max-width:760px;color:#e0d1ca;line-height:1.7}
+.kitchen-tool-panel>p{color:#d9c9c4;line-height:1.6}
+.kitchen-match-list{display:grid;gap:7px;margin:12px 0}
+.kitchen-match-list button{display:flex;justify-content:space-between;gap:10px;padding:12px;border:1px solid rgba(219,170,150,.25);border-radius:10px;background:rgba(255,255,255,.04);color:#fff0e5;text-align:left}
+.kitchen-match-list span{color:#d8b8b0;font-size:11px}
+.substitution-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:15px 0}
+.substitution-grid article{display:grid;gap:6px;padding:12px;border-radius:11px;background:rgba(255,255,255,.04);border:1px solid rgba(219,170,150,.2)}
+.substitution-grid b{color:#f4c4b7;font-size:12px}.substitution-grid span{color:#dfd0c9;font-size:12px;line-height:1.5}
+.kitchen-calculator{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}
+.kitchen-calculator>strong{grid-column:1/-1;color:#f3c6b8}
+.kitchen-tool-panel form{display:flex;gap:8px;flex-wrap:wrap}
+.kitchen-tool-panel form input{flex:1;min-width:150px}
+.shopping-list{display:grid;gap:7px;margin:13px 0}
+.shopping-list label{display:flex;align-items:center;gap:8px;color:#eee0d8}
+.shopping-list label input{width:auto}
+.shopping-list label button{margin-left:auto;border:0;background:none;color:#e6a4a6;font-size:10px}
+@media(max-width:650px){
+ .community-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .community-milestone-grid,.community-dish-grid,.substitution-grid{grid-template-columns:1fr}
+ .kitchen-day-feature{grid-template-columns:1fr;margin:12px}
+ .kitchen-day-photo,.kitchen-day-photo img{min-height:230px}
+ .kitchen-day-copy{padding:22px}
+ .community-hero{padding:25px 18px}
+ .kitchen-match-list button{align-items:flex-start;flex-direction:column}
+}
