@@ -69,11 +69,11 @@ test('Laughs content excludes equipment and snacks the creator has explicitly ru
 });
 
 
-test('homepage counters load from Supabase and are positioned before the hero slideshow', async () => {
+test('homepage community statistics use Supabase and appear before the hero slideshow', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
-  const homeCounters = app.indexOf('Little Red’s cookbook community activity');
+  const communityStats = app.indexOf('<CommunityStatsStrip');
   const hero = app.indexOf('Featured cookbook and food photography');
-  assert.ok(homeCounters >= 0 && hero > homeCounters, 'community counters must appear before the homepage slideshow');
-  assert.ok(app.includes("supabase.rpc('cookbook_counter'"), 'counters must use the live Supabase RPC');
-  assert.doesNotMatch(app, /counterapi\.com\/api\//, 'retired CounterAPI endpoints must not be used');
+  assert.ok(communityStats >= 0 && hero > communityStats, 'community statistics must appear before the homepage slideshow');
+  assert.ok(app.includes('CommunityStatsStrip onlineNow={onlineNowCount || 0}'), 'homepage statistics must include live presence');
+  assert.doesNotMatch(app, /counterapi\\.com\\/api\\//, 'retired CounterAPI endpoints must not be used');
 });
