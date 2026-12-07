@@ -11,7 +11,7 @@ function visitorId(){
 function Counter({value,label,why}:{value:number;label:string;why:string}){
  return <article className="community-stat"><strong>{Number(value||0).toLocaleString()}</strong><b>{label}</b><small>{why}</small></article>;
 }
-export function CommunityStatsStrip(){
+export function CommunityStatsStrip({onlineNow=0}:{onlineNow?:number}){
  const [stats,setStats]=useState<Stats>(zero);
  useEffect(()=>{let alive=true;supabase.rpc('cookbook_community_stats').then(({data,error})=>{if(!alive||error)return;setStats({...zero,...data});});return()=>{alive=false;};},[]);
  return <section className="community-stats-wrap" aria-label="Cookbook community statistics">
@@ -19,14 +19,14 @@ export function CommunityStatsStrip(){
   <div className="community-stats-grid">
    <Counter value={stats.visits} label="TOTAL VISITS" why="Shows our reach"/>
    <Counter value={stats.actions} label="COOKBOOK ACTIONS" why="Shows engagement"/>
-   <Counter value={0} label="ONLINE NOW" why="Live connected sessions"/>
+   <Counter value={onlineNow} label="ONLINE NOW" why="Live connected sessions"/>
    <Counter value={stats.recipes_saved} label="RECIPES SAVED" why="Shows usefulness"/>
    <Counter value={stats.community_hearts} label="COMMUNITY HEARTS" why="Shows appreciation"/>
    <Counter value={stats.dishes_shared} label="DISHES SHARED" why="Shows participation"/>
   </div>
  </section>;
 }
-export function CommunityHub(){
+export function CommunityHub({onlineNow=0}:{onlineNow?:number}){
  const [dishes,setDishes]=useState<Dish[]>([]);
  const [name,setName]=useState(()=>{try{return localStorage.getItem('little-red-community-name-v1')||'';}catch{return '';}});
  const [title,setTitle]=useState(''); const [story,setStory]=useState(''); const [photo,setPhoto]=useState<File|null>(null);
@@ -71,7 +71,7 @@ export function CommunityHub(){
  const milestones=[{n:100,label:'First 100 visits'},{n:500,label:'500 visits'},{n:1000,label:'1,000 visits'},{n:100,kind:'dishes_shared',label:'100 dishes shared'},{n:500,kind:'community_hearts',label:'500 community hearts'}];
  return <main className="content community-page">
   <header className="community-hero"><small>FROM OUR KITCHENS TO ONE ANOTHER</small><h1>A community with<br/><em>a little heart.</em></h1><p>Share what you have cooked, celebrate other people’s creations and help this welcoming kitchen grow.</p></header>
-  <CommunityStatsStrip/>
+  <CommunityStatsStrip onlineNow={onlineNow}/>
   <section className="community-milestones"><small>EVERY LITTLE MILESTONE MATTERS</small><h2>Community milestones</h2><div className="community-milestone-grid">{milestones.map(m=>{const value=m.kind?Number((stats as any)[m.kind]||0):stats.visits;return <article key={m.label}><span>♥</span><b>{m.label}</b><small>{Math.min(100,Math.round(value/m.n*100))}% of the way</small><div><i style={{width:Math.min(100,value/m.n*100)+'%'}}/></div><small>{value.toLocaleString()} / {m.n.toLocaleString()}</small></article>})}</div></section>
   <section className="community-share"><small>SHOW US WHAT’S COOKING</small><h2>Share a dish from your kitchen</h2><p>Post a photo and a few words. Please share only pictures you have permission to post, and avoid including private details.</p>
    <form onSubmit={share}><label>Your display name<input value={name} maxLength={48} onChange={e=>setName(e.target.value)} required placeholder="What should we call you?"/></label><label>Dish name<input value={title} maxLength={100} onChange={e=>setTitle(e.target.value)} required placeholder="What did you make?"/></label><label>Your story or tip<textarea value={story} maxLength={1200} onChange={e=>setStory(e.target.value)} rows={3} placeholder="Tell us what you changed, loved or learned..."/></label><label className="community-photo-picker">Add a dish photo (optional)<input type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>setPhoto(e.target.files?.[0]||null)}/><small>{photo?photo.name:'JPG, PNG or WebP · up to 5 MB'}</small></label><button className="redbtn" disabled={busy}>{busy?'SHARING…':'SHARE MY DISH ♥'}</button>{notice&&<p role="status">{notice}</p>}</form>
