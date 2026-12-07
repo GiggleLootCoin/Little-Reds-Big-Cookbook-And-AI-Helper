@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { api, image as imageTools } from './platform';
 import { supabase } from './supabase';
 import { CommunityHub, CommunityStatsStrip, KitchenStudio } from './CommunityKitchen';
+import YourKitchen from './YourKitchen';
 import AuthScreen from './AuthScreen';
 import { scaledIngredient, findIngredientMatches } from './recipe-utils.js';
 import {
@@ -923,6 +924,7 @@ const nav = [
   ['budget', 'Budget Kitchen'],
   ['community', 'About & Contact'],
   ['kitchen', 'Kitchen Studio'],
+  ['your-kitchen', 'Your Kitchen'],
   ['tips', 'Tips & How To’s'],
   ['hydration', 'Hydration & Water'],
   ['grow', 'Grow Your Own'],
@@ -2511,6 +2513,8 @@ function App() {
         <CommunityHub onlineNow={onlineNowCount || 0} freeNote="The recipes and tools are here for you to use; you do not need to follow my channel or buy anything to enjoy the cookbook."/>
       ) : page === 'kitchen' ? (
         <KitchenStudio recipes={data} onOpenRecipe={r=>{setActive(r);setServings(r.servings||4);}} onAsk={q=>{setPage('assistant');void ask(q);}}/>
+      ) : page === 'your-kitchen' ? (
+        <YourKitchen user={authUser} onSignIn={() => setPage('account')} />
             ) : page === 'grow' ? (
         <main className="content tips-library-page">
           <small>THE LITTLE RED GROWING PATCH</small>
