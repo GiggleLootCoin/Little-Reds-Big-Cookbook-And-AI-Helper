@@ -2387,7 +2387,8 @@ function App() {
               <p className="signature-kicker">A COOKBOOK FROM MY KITCHEN TO YOURS</p>
               <h1>Good food.<br/><em>Big-hearted</em><br/>cooking.</h1>
               <p className="signature-description">Good, honest recipes, ideas for using what you have, and handy kitchen know-how. No set meal plans. Just plenty of ways to make something lovely with what’s already in your kitchen.</p>
-              <div className="signature-actions">
+              <p className="creator-follow-link"><a href="https://m.youtube.com/channel/UCESaIz5i9XJp1Gk7OV_l28g" target="_blank" rel="noopener noreferrer">Meet LittleRedBigSmile ↗</a></p>
+               <div className="signature-actions">
                 <button className="signature-primary" onClick={() => setPage('discover')}>OPEN THE COOKBOOK <span>↗</span></button>
                 <button className="signature-link" onClick={() => setPage('ingredients')}>I’VE GOT INGREDIENTS <span>→</span></button>
                 <button className="signature-save-link" onClick={() => setPage('about')}>SAVE TO MY HOME SCREEN <span>↓</span></button>
