@@ -1,5 +1,5 @@
 -- Enforce one moderator at the database level, not merely in the interface.
-create unique index if not exists community_moderators_singleton_idx
+create unique index if not exists community_moderators_single_moderator_only
 on public.community_moderators ((true));
 revoke all on table public.community_moderators from anon,authenticated;
 grant select on table public.community_moderators to authenticated;
