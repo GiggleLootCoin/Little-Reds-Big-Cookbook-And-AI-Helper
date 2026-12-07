@@ -19,7 +19,10 @@ test('spoken replies use cloud neural TTS and never download voice packs', () =>
   assert.ok(edge.includes('responseModalities: ["AUDIO"]'));
   assert.ok(edge.includes('audioBase64: btoa(binary)'));
   assert.doesNotMatch(app, /piper-voice-worker|Piper neural|INSTALL SELECTED NEURAL VOICE|engine\.download\(/i);
-  assert.doesNotMatch(app, /window\.speechSynthesis|SpeechSynthesisUtterance|localSpeech\.speak/i, 'spoken replies must never silently switch to phone voices');
+  assert.ok(app.includes('window.speechSynthesis'));
+  assert.ok(app.includes('new SpeechUtterance(clean)'));
+  assert.ok(app.includes('Cloud voice unavailable; trying your Android built-in voice'));
+  assert.ok(app.includes('Spoken reply finished.'));
   assert.ok(app.includes('Your written reply is still available'));
   assert.ok(app.includes('if (handsFreeRef.current) window.setTimeout(() => mic(), 900)'));
 });
