@@ -86,7 +86,7 @@ export default function YourKitchen({ user, onSignIn }: Props) {
 
   return <main style={panel}>
     <p style={{color:'#e6b1a5',fontWeight:800,letterSpacing:2}}>YOUR KITCHEN</p>
-    <h1 style={{fontSize:'clamp(2rem,7vw,3.4rem)',margin:'8px 0'}}>Welcome back to Your Kitchen, {displayName || 'Chef'}!</h1>
+    <h1 style={{fontSize:'clamp(2rem,7vw,3.4rem)',margin:'8px 0'}}>Welcome back to {kitchenName || 'Your Kitchen'}, {displayName || 'Chef'}!</h1>
     <p style={{color:'#c8b9b1',lineHeight:1.7}}>Build your own little corner of the cookbook. Choose the name visitors will see, tell them about your cooking, and add a food-only banner.</p>
     {notice && <p role="status" style={{padding:12,borderRadius:10,background:'#211719',color:'#f4c8b7'}}>{notice}</p>}
     <form onSubmit={save} style={{display:'grid',gap:18}}>
