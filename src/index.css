@@ -4590,3 +4590,5 @@ body{color:var(--ink);background:var(--paper)}
  .app .collection-preview{margin:36px 12px!important}
  .app .companion-strip{margin:35px 12px!important}
 }
+
+/* Deployment retrigger: publish the verified mobile-first visual refresh. */
