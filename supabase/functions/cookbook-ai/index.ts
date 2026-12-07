@@ -414,7 +414,7 @@ Deno.serve(async (req: Request) => {
       service: "Little Red's Big Cookbook AI",
       aiConfigured: Boolean(Deno.env.get("GEMINI_API_KEY")),
       liveSearchAvailable: true,
-      searchProvider: "DuckDuckGo/Wiby/Search My Site",
+      searchProvider: "DuckDuckGo/Wiby/Search My Site/Bing RSS",
       imageGenerationAvailable: true,
       imageProvider: "Vexa in-app generation with optional anonymous AI Horde community fallback",
       imageFallbackAvailable: true,
