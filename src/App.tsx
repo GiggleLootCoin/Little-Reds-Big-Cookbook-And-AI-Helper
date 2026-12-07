@@ -2211,6 +2211,7 @@ function App() {
               </div>
             </div>
             <span style={{display:'inline-flex',alignItems:'center',gap:7,color:'#ffcf9c',fontSize:10,fontWeight:900,letterSpacing:2}}><Share2 size={15}/> PASS A GOOD THING ALONG</span>
+            <p style={{margin:'9px 0 0',color:'#ffb7a8',fontSize:13,fontWeight:900,letterSpacing:3,textTransform:'uppercase'}}>Sharing Is Caring</p>
             <h2 id="share-cookbook-title" style={{fontFamily:"'DM Serif Display',Georgia,serif",fontWeight:400,fontSize:31,lineHeight:1.08,margin:'10px 24px 9px',color:'#fff0d8'}}>Good food tastes even better when it’s shared.</h2>
             <p style={{color:'#e1cfc4',fontFamily:"'DM Serif Display',Georgia,serif",fontStyle:'italic',fontSize:16,lineHeight:1.45,margin:'0 0 17px'}}>“Come on in, make yourself at home, and let’s create something delicious.”</p>
             <div style={{display:'grid',placeItems:'center',padding:13,background:'linear-gradient(145deg,#fff9eb,#f1dfc4)',border:'1px solid #d5b783',borderRadius:17,width:'fit-content',margin:'0 auto 15px',boxShadow:'0 10px 28px #0008'}}>
