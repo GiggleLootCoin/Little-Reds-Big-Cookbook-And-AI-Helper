@@ -921,7 +921,7 @@ const nav = [
   ['home', 'Home'],
   ['heart', 'Heart of Red'],
   ['budget', 'Budget Kitchen'],
-  ['community', 'Community Kitchen'],
+  ['community', 'About & Contact'],
   ['kitchen', 'Kitchen Studio'],
   ['tips', 'Tips & How To’s'],
   ['hydration', 'Hydration & Water'],
@@ -2507,7 +2507,7 @@ function App() {
           <section className="tips-topic tips-special-topic"><h2>Five little money-saving habits</h2><ol><li>Check cupboards, fridge and freezer before shopping.</li><li>Compare unit prices, not just packet prices.</li><li>Choose ingredients that can work in several different dishes.</li><li>Use delicate ingredients first and plan a second use for leftovers.</li><li>Keep a short list of low-cost meals your household genuinely enjoys.</li></ol><p>There is no shame in repeating an affordable favourite. The aim is a kitchen that works in real life.</p></section>
         </main>
       ) : page === 'community' ? (
-        <CommunityHub onlineNow={onlineNowCount || 0}/>
+        <CommunityHub onlineNow={onlineNowCount || 0} freeNote="The recipes and tools are here for you to use; you do not need to follow my channel or buy anything to enjoy the cookbook."/>
       ) : page === 'kitchen' ? (
         <KitchenStudio recipes={data} onOpenRecipe={r=>{setActive(r);setServings(r.servings||4);}} onAsk={q=>{setPage('assistant');void ask(q);}}/>
             ) : page === 'grow' ? (
@@ -3151,7 +3151,8 @@ function App() {
           </section>
           </main>
       )}
-      <footer>
+      <a className="creator-channel-footer" href="https://m.youtube.com/channel/UCESaIz5i9XJp1Gk7OV_l28g" target="_blank" rel="noopener noreferrer">LittleRedBigSmile · Creator channel ↗</a>
+<footer>
         <b>LITTLE RED’S BIG COOKBOOK AND AI HELPER</b>
         <span>Created by LittleRedBigSmile</span>
         <span>Good food. Big flavours. Useful ideas. Your kitchen, your way.</span>
