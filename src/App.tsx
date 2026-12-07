@@ -32,6 +32,8 @@ import {
   FileDown,
   Copy,
   Check,
+  Share2,
+  QrCode,
 } from 'lucide-react';
 
 
@@ -1217,6 +1219,8 @@ function App() {
   const [installPrompt, setInstallPrompt] = useState<any>(null);
   const [installStatus, setInstallStatus] = useState('');
   const [installModalOpen, setInstallModalOpen] = useState(false);
+  const [shareModalOpen, setShareModalOpen] = useState(false);
+  const [shareStatus, setShareStatus] = useState('');
   const [translationStatus, setTranslationStatus] = useState('Choose a language to translate this page.');
   const [pageAudioBusy, setPageAudioBusy] = useState(false);
   useEffect(() => {
@@ -1241,6 +1245,28 @@ function App() {
       setInstallModalOpen(true);
     } finally {
       setInstallPrompt(null);
+    }
+  };
+  const shareCookbookLink = typeof window !== 'undefined' ? window.location.href : 'https://gigglelootcoin.github.io/Little-Reds-Big-Cookbook-And-AI-Helper/';
+  const shareQrCodeUrl = `https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=12&data=${encodeURIComponent(shareCookbookLink)}`;
+  const copyCookbookLink = async () => {
+    try {
+      await navigator.clipboard.writeText(shareCookbookLink);
+      setShareStatus('Cookbook link copied. Ready to paste and share.');
+    } catch {
+      setShareStatus('Copy is unavailable in this browser. Select the link above and copy it.');
+    }
+  };
+  const openNativeShare = async () => {
+    if (!navigator.share) {
+      setShareStatus('Your browser does not offer the share menu. Use COPY LINK instead.');
+      return;
+    }
+    try {
+      await navigator.share({ title: 'Little Red’s Big Cookbook and AI Helper', text: 'Come and explore Little Red’s Big Cookbook by LittleRedBigSmile.', url: shareCookbookLink });
+      setShareStatus('Share menu opened.');
+    } catch (error) {
+      if (error instanceof Error && error.name !== 'AbortError') setShareStatus('The share menu could not be opened. You can still copy the link.');
     }
   };
   const musicDrag = useRef<{ pointerId: number; startX: number; startY: number; originX: number; originY: number } | null>(null);
@@ -2150,6 +2176,7 @@ function App() {
           ))}
         </nav>
         <div className="header-actions">
+          <button type="button" className="install-app-button" onClick={() => { setShareStatus(''); setShareModalOpen(true); }} aria-label="Share Little Red’s Big Cookbook"><Share2 size={14} style={{verticalAlign:'-2px',marginRight:5}}/> SHARE</button>
           <button type="button" className="install-app-button" onClick={handleInstall} aria-label="Install Little Red’s Big Cookbook">{installPrompt ? '↓ INSTALL APP' : '＋ INSTALL APP'}</button>
           <button type="button" className="seasonal-page-shortcut" aria-current={page === 'holidays' ? 'page' : undefined} onClick={() => { setPage('holidays'); setActive(null); window.scrollTo({top:0,behavior:'smooth'}); }}>SEASONAL MEALS</button>
           <button
@@ -2164,6 +2191,27 @@ function App() {
         </div>
       </header>
       {page === 'home' && <CommunityStatsStrip onlineNow={onlineNowCount || 0}/>}
+      {shareModalOpen && (
+        <div role="presentation" onClick={event => { if (event.target === event.currentTarget) setShareModalOpen(false); }} style={{position:'fixed',inset:0,zIndex:10020,background:'rgba(0,0,0,.82)',display:'grid',placeItems:'center',padding:16,overflowY:'auto'}}>
+          <section role="dialog" aria-modal="true" aria-labelledby="share-cookbook-title" style={{position:'relative',width:'min(100%,440px)',maxHeight:'92vh',overflowY:'auto',padding:22,borderRadius:18,border:'1px solid #8c3d4b',background:'linear-gradient(160deg,#241317,#0c0b0d 72%)',color:'#fff',boxShadow:'0 20px 70px rgba(0,0,0,.65)',textAlign:'center'}}>
+            <button type="button" onClick={() => setShareModalOpen(false)} aria-label="Close share window" style={{position:'absolute',right:12,top:10,border:0,background:'transparent',color:'#fff',fontSize:27,cursor:'pointer'}}>×</button>
+            <span style={{display:'inline-flex',alignItems:'center',gap:7,color:'#ffb8a9',fontSize:11,fontWeight:900,letterSpacing:1.5}}><Share2 size={15}/> SPREAD THE LOVE OF GOOD FOOD</span>
+            <h2 id="share-cookbook-title" style={{fontFamily:'Georgia,serif',fontSize:25,margin:'10px 24px 8px'}}>Share Little Red’s Big Cookbook</h2>
+            <p style={{color:'#d7c5c6',fontSize:13,lineHeight:1.55,margin:'0 0 16px'}}>Invite someone into the kitchen. They can open the cookbook straight from your link or scan this QR code.</p>
+            <div style={{display:'grid',placeItems:'center',padding:12,background:'#fff',borderRadius:14,width:'fit-content',margin:'0 auto 15px'}}>
+              <img src={shareQrCodeUrl} alt="QR code linking to Little Red’s Big Cookbook and AI Helper" width="220" height="220" loading="eager" style={{display:'block',width:220,height:220,maxWidth:'100%'}}/>
+            </div>
+            <label htmlFor="cookbook-share-url" style={{display:'block',textAlign:'left',fontSize:11,fontWeight:800,color:'#ffcabd',marginBottom:6}}>COOKBOOK LINK</label>
+            <input id="cookbook-share-url" readOnly value={shareCookbookLink} onFocus={event=>event.currentTarget.select()} style={{width:'100%',boxSizing:'border-box',padding:12,borderRadius:9,border:'1px solid #70404a',background:'#09090b',color:'#fff',fontSize:12}}/>
+            <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:9,marginTop:12}}>
+              <button type="button" onClick={copyCookbookLink} style={{padding:'12px 9px',border:0,borderRadius:9,background:'#a52d3d',color:'#fff',fontWeight:900,cursor:'pointer'}}><Copy size={15} style={{verticalAlign:'-3px',marginRight:5}}/> COPY LINK</button>
+              <button type="button" onClick={openNativeShare} style={{padding:'12px 9px',border:'1px solid #a85a66',borderRadius:9,background:'#24151a',color:'#fff',fontWeight:900,cursor:'pointer'}}><Share2 size={15} style={{verticalAlign:'-3px',marginRight:5}}/> SHARE</button>
+            </div>
+            {shareStatus && <p role="status" aria-live="polite" style={{fontSize:12,color:'#ffd0c5',margin:'12px 0 0'}}>{shareStatus}</p>}
+            <p style={{fontSize:10,color:'#a99598',lineHeight:1.5,margin:'14px 0 0'}}>The QR code opens the public cookbook website. Anyone with the link can visit it.</p>
+          </section>
+        </div>
+      )}
       {installModalOpen && (
         <div className="install-modal-backdrop" role="presentation" onClick={(event) => { if (event.target === event.currentTarget) setInstallModalOpen(false); }}>
           <section className="install-modal" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
