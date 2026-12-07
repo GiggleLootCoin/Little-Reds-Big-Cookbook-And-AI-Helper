@@ -82,7 +82,7 @@ test('companion explains live research honestly and uses free keyless providers'
   assert.ok(!app.includes('50-search daily cap'));
   assert.ok(app.includes('free search providers may apply their own rate limits'));
   assert.ok(platform.includes('LIVE WEB RESEARCH STATUS'));
-  assert.ok(platform.includes('Live web search tries three keyless providers — DuckDuckGo, Wiby and Search My Site — automatically.'));
+  assert.ok(platform.includes('Live web search automatically tries four independent keyless routes: DuckDuckGo, Wiby, Search My Site and Bing RSS.'));
   assert.ok(platform.includes('function askSupabaseSearch'));
 });
 
@@ -309,7 +309,7 @@ test('Gemini gateway preserves the cookbook system prompt and reports keyless se
   assert.ok(edge.includes('cleanText(systemMessage?.content, 12000)'));
   assert.ok(!edge.includes('google_search'));
   assert.ok(edge.includes('liveSearchAvailable: true'));
-  assert.ok(edge.includes('searchProvider: "DuckDuckGo/Wiby/Search My Site"'));
+  assert.ok(edge.includes('searchProvider: "DuckDuckGo/Wiby/Search My Site/Bing RSS"'));
 });
 
 test('AI providers are tried sequentially and Gemini quota errors trigger a cooldown', () => {
