@@ -1,0 +1,93 @@
+import { useEffect, useMemo, useState } from 'react';
+import { supabase } from './supabase';
+
+type Dish = { id:string; author_name:string; title:string; story:string; recipe:any; image_path:string|null; created_at:string; hearts?:number };
+type Stats = { visits:number; actions:number; recipes_saved:number; community_hearts:number; dishes_shared:number };
+const zero:Stats={visits:0,actions:0,recipes_saved:0,community_hearts:0,dishes_shared:0};
+function visitorId(){
+  try { let id=localStorage.getItem('little-red-community-visitor-v1'); if(!id){id='visitor-'+crypto.randomUUID();localStorage.setItem('little-red-community-visitor-v1',id);} return id; }
+  catch { return 'visitor-'+Math.random().toString(36).slice(2)+Date.now(); }
+}
+function Counter({value,label,why}:{value:number;label:string;why:string}){
+ return <article className="community-stat"><strong>{Number(value||0).toLocaleString()}</strong><b>{label}</b><small>{why}</small></article>;
+}
+export function CommunityStatsStrip(){
+ const [stats,setStats]=useState<Stats>(zero);
+ useEffect(()=>{let alive=true;supabase.rpc('cookbook_community_stats').then(({data,error})=>{if(!alive||error)return;setStats({...zero,...data});});return()=>{alive=false;};},[]);
+ return <section className="community-stats-wrap" aria-label="Cookbook community statistics">
+  <div className="community-stats-heading"><span>♥ THE LITTLE RED’S COOKBOOK COMMUNITY</span><small>Every visit, recipe and shared moment counts</small></div>
+  <div className="community-stats-grid">
+   <Counter value={stats.visits} label="TOTAL VISITS" why="Shows our reach"/>
+   <Counter value={stats.actions} label="COOKBOOK ACTIONS" why="Shows engagement"/>
+   <Counter value={0} label="ONLINE NOW" why="Live connected sessions"/>
+   <Counter value={stats.recipes_saved} label="RECIPES SAVED" why="Shows usefulness"/>
+   <Counter value={stats.community_hearts} label="COMMUNITY HEARTS" why="Shows appreciation"/>
+   <Counter value={stats.dishes_shared} label="DISHES SHARED" why="Shows participation"/>
+  </div>
+ </section>;
+}
+export function CommunityHub(){
+ const [dishes,setDishes]=useState<Dish[]>([]);
+ const [name,setName]=useState(()=>{try{return localStorage.getItem('little-red-community-name-v1')||'';}catch{return '';}});
+ const [title,setTitle]=useState(''); const [story,setStory]=useState(''); const [photo,setPhoto]=useState<File|null>(null);
+ const [busy,setBusy]=useState(false); const [notice,setNotice]=useState(''); const [stats,setStats]=useState<Stats>(zero);
+ const [visitor]=useState(visitorId);
+ const load=async()=>{
+  const [{data:rows},{data:counts},{data:summary}]=await Promise.all([
+   supabase.from('community_dishes').select('id,author_name,title,story,recipe,image_path,created_at').order('created_at',{ascending:false}).limit(40),
+   supabase.from('community_dish_hearts').select('dish_id'),
+   supabase.rpc('cookbook_community_stats')
+  ]);
+  const heartMap:Record<string,number>={};(counts||[]).forEach((h:any)=>heartMap[h.dish_id]=(heartMap[h.dish_id]||0)+1);
+  setDishes((rows||[]).map((d:any)=>({...d,hearts:heartMap[d.id]||0})));
+  if(summary)setStats({...zero,...summary});
+ };
+ useEffect(()=>{void load();},[]);
+ const share=async(e:any)=>{
+  e.preventDefault();if(!title.trim()||!name.trim()){setNotice('Add your name and a dish title first.');return;}
+  setBusy(true);setNotice('');
+  try{
+   let image_path:string|null=null;
+   if(photo){
+    if(!['image/jpeg','image/png','image/webp'].includes(photo.type)||photo.size>5*1024*1024)throw new Error('Choose a JPG, PNG or WebP photo under 5 MB.');
+    const ext=photo.type==='image/png'?'png':photo.type==='image/webp'?'webp':'jpg';
+    image_path=visitor+'/'+crypto.randomUUID()+'.'+ext;
+    const upload=await supabase.storage.from('community-dishes').upload(image_path,photo,{contentType:photo.type,upsert:false});
+    if(upload.error)throw upload.error;
+   }
+   const result=await supabase.from('community_dishes').insert({author_id:visitor,author_name:name.trim().slice(0,48),title:title.trim().slice(0,100),story:story.trim().slice(0,1200),recipe:{},image_path});
+   if(result.error)throw result.error;
+   await supabase.rpc('cookbook_increment_community_counter',{p_key:'dishes_shared'});
+   try{localStorage.setItem('little-red-community-name-v1',name.trim());}catch{}
+   setTitle('');setStory('');setPhoto(null);setNotice('Your dish has been shared with the community.');await load();
+  }catch(err:any){setNotice(err?.message||'Your dish could not be shared. Please try again.');}
+  finally{setBusy(false);}
+ };
+ const heart=async(id:string)=>{
+  const {error}=await supabase.from('community_dish_hearts').insert({dish_id:id,visitor_id:visitor});
+  if(error){setNotice(error.code==='23505'?'You have already sent this dish a heart.':'Could not add your heart just now.');return;}
+  await supabase.rpc('cookbook_increment_community_counter',{p_key:'community_hearts'});await load();
+ };
+ const milestones=[{n:100,label:'First 100 visits'},{n:500,label:'500 visits'},{n:1000,label:'1,000 visits'},{n:100,kind:'dishes_shared',label:'100 dishes shared'},{n:500,kind:'community_hearts',label:'500 community hearts'}];
+ return <main className="content community-page">
+  <header className="community-hero"><small>FROM OUR KITCHENS TO ONE ANOTHER</small><h1>A community with<br/><em>a little heart.</em></h1><p>Share what you have cooked, celebrate other people’s creations and help this welcoming kitchen grow.</p></header>
+  <CommunityStatsStrip/>
+  <section className="community-milestones"><small>EVERY LITTLE MILESTONE MATTERS</small><h2>Community milestones</h2><div className="community-milestone-grid">{milestones.map(m=>{const value=m.kind?Number((stats as any)[m.kind]||0):stats.visits;return <article key={m.label}><span>♥</span><b>{m.label}</b><small>{Math.min(100,Math.round(value/m.n*100))}% of the way</small><div><i style={{width:Math.min(100,value/m.n*100)+'%'}}/></div><small>{value.toLocaleString()} / {m.n.toLocaleString()}</small></article>})}</div></section>
+  <section className="community-share"><small>SHOW US WHAT’S COOKING</small><h2>Share a dish from your kitchen</h2><p>Post a photo and a few words. Please share only pictures you have permission to post, and avoid including private details.</p>
+   <form onSubmit={share}><label>Your display name<input value={name} maxLength={48} onChange={e=>setName(e.target.value)} required placeholder="What should we call you?"/></label><label>Dish name<input value={title} maxLength={100} onChange={e=>setTitle(e.target.value)} required placeholder="What did you make?"/></label><label>Your story or tip<textarea value={story} maxLength={1200} onChange={e=>setStory(e.target.value)} rows={3} placeholder="Tell us what you changed, loved or learned..."/></label><label className="community-photo-picker">Add a dish photo (optional)<input type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>setPhoto(e.target.files?.[0]||null)}/><small>{photo?photo.name:'JPG, PNG or WebP · up to 5 MB'}</small></label><button className="redbtn" disabled={busy}>{busy?'SHARING…':'SHARE MY DISH ♥'}</button>{notice&&<p role="status">{notice}</p>}</form>
+  </section>
+  <section className="community-feed"><div><small>MADE BY THE COMMUNITY</small><h2>From your kitchens</h2></div>{dishes.length?<div className="community-dish-grid">{dishes.map(d=>{const url=d.image_path?supabase.storage.from('community-dishes').getPublicUrl(d.image_path).data.publicUrl:'';return <article className="community-dish-card" key={d.id}>{url&&<img src={url} alt={d.title} loading="lazy"/>}<div><small>{new Date(d.created_at).toLocaleDateString()}</small><h3>{d.title}</h3><p>{d.story}</p><span>Shared by {d.author_name}</span><button type="button" onClick={()=>void heart(d.id)}>♥ SEND A HEART · {d.hearts||0}</button></div></article>})}</div>:<p>Be the first to share something from your kitchen.</p>}</section>
+ </main>;
+}
+export function KitchenStudio({recipes,onOpenRecipe,onAsk}:{recipes:any[];onOpenRecipe:(r:any)=>void;onAsk:(q:string)=>void}){
+ const [items,setItems]=useState('');const [servings,setServings]=useState(4);const [base,setBase]=useState(4);const [shopping,setShopping]=useState<string[]>([]);const [manual,setManual]=useState('');
+ const substitutions=[['No lemon','A little vinegar or lime juice'],['No cream','Milk with a little butter, or plain yoghurt where suitable'],['No egg for binding','Mashed potato, mashed beans or a suitable commercial egg replacer'],['No breadcrumbs','Crushed oats or finely crushed crackers'],['No fresh garlic','A smaller amount of garlic granules'],['No fresh herbs','Dried herbs; start with about one-third as much']];
+ const scaled=useMemo(()=>Math.max(0.25,servings/base),[servings,base]);
+ const matches=useMemo(()=>{const terms=items.toLowerCase().split(/[,\n]+/).map(x=>x.trim()).filter(Boolean);if(!terms.length)return[];return recipes.map(r=>({...r,matchCount:(r.tags||[]).concat((r.ingredients||[]).join(' ').toLowerCase().split(/[^a-z]+/)).filter((tag:string)=>terms.some(t=>tag.includes(t)||t.includes(tag))).length})).filter(r=>r.matchCount>0).sort((a,b)=>b.matchCount-a.matchCount).slice(0,8);},[items,recipes]);
+ return <main className="content kitchen-studio-page"><small>THE LITTLE RED KITCHEN INTELLIGENCE DESK</small><h1>Start with what<br/><em>you already have.</em></h1><p className="about-intro">A practical set of tools for making ingredients work harder. No rigid meal plan, no judgement and no need for a perfect pantry.</p>
+ <section className="kitchen-tool-panel"><small>01 · WHAT’S IN YOUR KITCHEN?</small><h2>Find dishes from your ingredients</h2><textarea rows={3} value={items} onChange={e=>setItems(e.target.value)} placeholder="Potatoes, onions, eggs, spinach, chickpeas..."/>{matches.length>0&&<div className="kitchen-match-list">{matches.map(r=><button key={r.id} onClick={()=>onOpenRecipe(r)}><b>{r.name}</b><span>{r.matchCount} ingredient matches · {r.time} min</span></button>)}</div>}{items.trim()&&matches.length===0&&<p>No close match in the current recipe collection. Ask the AI Helper for fresh ideas.</p>}<button className="redbtn" type="button" onClick={()=>onAsk('Suggest several realistic meals using these ingredients: '+items+'. Include quantities, substitutions and clear steps.')}>ASK THE AI HELPER FOR MORE IDEAS</button></section>
+ <section className="kitchen-tool-panel"><small>02 · SMART SUBSTITUTIONS</small><h2>Missing an ingredient?</h2><p>Match the job the ingredient does, then adjust to taste. These are starting points, not guaranteed one-for-one swaps.</p><div className="substitution-grid">{substitutions.map(([a,b])=><article key={a}><b>{a}</b><span>{b}</span></article>)}</div><button className="redbtn" type="button" onClick={()=>onAsk('Help me substitute an ingredient in a recipe. Ask me which ingredient is missing and what the recipe is, then suggest suitable alternatives and amounts.')}>ASK FOR A PERSONAL SUBSTITUTION</button></section>
+ <section className="kitchen-tool-panel"><small>03 · QUANTITY CALCULATOR</small><h2>Scale a recipe</h2><div className="kitchen-calculator"><label>Original servings<input type="number" min="1" max="100" value={base} onChange={e=>setBase(Math.max(1,Number(e.target.value)||1))}/></label><label>New servings<input type="number" min="1" max="100" value={servings} onChange={e=>setServings(Math.max(1,Number(e.target.value)||1))}/></label><strong>Multiply quantities by {scaled.toFixed(2)}×</strong></div><p>Open any recipe and use its serving controls to see the ingredient quantities scaled individually.</p></section>
+ <section className="kitchen-tool-panel"><small>04 · SMART SHOPPING LIST</small><h2>Build your shopping list</h2><form onSubmit={e=>{e.preventDefault();if(manual.trim())setShopping(v=>[...v,manual.trim()]);setManual('');}}><input value={manual} onChange={e=>setManual(e.target.value)} placeholder="Add an ingredient or item"/><button className="redbtn">ADD ITEM</button></form><div className="shopping-list">{shopping.map((item,i)=><label key={i}><input type="checkbox"/>{item}<button type="button" onClick={()=>setShopping(v=>v.filter((_,n)=>n!==i))}>REMOVE</button></label>)}</div><button type="button" onClick={()=>navigator.clipboard?.writeText(shopping.join('\n'))} disabled={!shopping.length}>COPY SHOPPING LIST</button></section>
+ </main>;
+}
