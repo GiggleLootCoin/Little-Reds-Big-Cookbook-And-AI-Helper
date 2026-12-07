@@ -5,6 +5,7 @@ import { supabase } from './supabase';
 import { CommunityHub, CommunityStatsStrip, KitchenStudio } from './CommunityKitchen';
 import YourKitchen from './YourKitchen';
 import TestimonialsAndTruths from './TestimonialsAndTruths';
+import CommunityModeration from './CommunityModeration';
 import AuthScreen from './AuthScreen';
 import { scaledIngredient, findIngredientMatches } from './recipe-utils.js';
 import {
@@ -927,6 +928,7 @@ const nav = [
   ['kitchen', 'Kitchen Studio'],
   ['your-kitchen', 'Your Kitchen'],
   ['testimonials', 'Testimonials & Truths'],
+  ['moderation', 'Moderation Centre'],
   ['tips', 'Tips & How To’s'],
   ['hydration', 'Hydration & Water'],
   ['grow', 'Grow Your Own'],
@@ -2519,6 +2521,8 @@ function App() {
         <YourKitchen user={authUser} onSignIn={() => setPage('account')} />
       ) : page === 'testimonials' ? (
         <TestimonialsAndTruths />
+      ) : page === 'moderation' ? (
+        <CommunityModeration user={authUser} />
             ) : page === 'grow' ? (
         <main className="content tips-library-page">
           <small>THE LITTLE RED GROWING PATCH</small>
