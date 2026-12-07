@@ -2204,11 +2204,18 @@ function App() {
         <div role="presentation" onClick={event => { if (event.target === event.currentTarget) setShareModalOpen(false); }} style={{position:'fixed',inset:0,zIndex:10020,background:'rgba(0,0,0,.82)',display:'grid',placeItems:'center',padding:16,overflowY:'auto'}}>
           <section role="dialog" aria-modal="true" aria-labelledby="share-cookbook-title" style={{position:'relative',width:'min(100%,440px)',maxHeight:'92vh',overflowY:'auto',padding:22,borderRadius:18,border:'1px solid #8c3d4b',background:'linear-gradient(160deg,#241317,#0c0b0d 72%)',color:'#fff',boxShadow:'0 20px 70px rgba(0,0,0,.65)',textAlign:'center'}}>
             <button type="button" onClick={() => setShareModalOpen(false)} aria-label="Close share window" style={{position:'absolute',right:12,top:10,border:0,background:'transparent',color:'#fff',fontSize:27,cursor:'pointer'}}>×</button>
-            <span style={{display:'inline-flex',alignItems:'center',gap:7,color:'#ffb8a9',fontSize:11,fontWeight:900,letterSpacing:1.5}}><Share2 size={15}/> SPREAD THE LOVE OF GOOD FOOD</span>
-            <h2 id="share-cookbook-title" style={{fontFamily:'Georgia,serif',fontSize:25,margin:'10px 24px 8px'}}>Share Little Red’s Big Cookbook</h2>
-            <p style={{color:'#d7c5c6',fontSize:13,lineHeight:1.55,margin:'0 0 16px'}}>Invite someone into the kitchen. They can open the cookbook straight from your link or scan this QR code.</p>
-            <div style={{display:'grid',placeItems:'center',padding:12,background:'#fff',borderRadius:14,width:'fit-content',margin:'0 auto 15px'}}>
-              <img src={shareQrCodeUrl} alt="QR code linking to Little Red’s Big Cookbook and AI Helper" width="220" height="220" loading="eager" style={{display:'block',width:220,height:220,maxWidth:'100%'}}/>
+            <div style={{position:'relative',overflow:'hidden',height:142,margin:'-22px -22px 18px',borderRadius:'18px 18px 0 0',background:'#261216'}}>
+              <img src={appImage('images/cookbook-cover-original.png')} alt="Little Red’s Big Cookbook cover artwork" style={{width:'100%',height:'100%',objectFit:'cover',objectPosition:'center 43%',opacity:.66,display:'block'}}/>
+              <div style={{position:'absolute',inset:0,display:'grid',placeItems:'center',padding:14,background:'linear-gradient(0deg,rgba(15,8,10,.82),rgba(15,8,10,.08))'}}>
+                <span style={{fontFamily:'Georgia,serif',fontSize:11,letterSpacing:3,color:'#ffe4b7',textShadow:'0 2px 8px #000'}}>A LITTLE LOVE, A LOT OF FLAVOUR</span>
+              </div>
+            </div>
+            <span style={{display:'inline-flex',alignItems:'center',gap:7,color:'#ffcf9c',fontSize:10,fontWeight:900,letterSpacing:2}}><Share2 size={15}/> PASS A GOOD THING ALONG</span>
+            <h2 id="share-cookbook-title" style={{fontFamily:"'DM Serif Display',Georgia,serif",fontWeight:400,fontSize:31,lineHeight:1.08,margin:'10px 24px 9px',color:'#fff0d8'}}>Good food tastes even better when it’s shared.</h2>
+            <p style={{color:'#e1cfc4',fontFamily:"'DM Serif Display',Georgia,serif",fontStyle:'italic',fontSize:16,lineHeight:1.45,margin:'0 0 17px'}}>“Come on in, make yourself at home, and let’s create something delicious.”</p>
+            <div style={{display:'grid',placeItems:'center',padding:13,background:'linear-gradient(145deg,#fff9eb,#f1dfc4)',border:'1px solid #d5b783',borderRadius:17,width:'fit-content',margin:'0 auto 15px',boxShadow:'0 10px 28px #0008'}}>
+              <img src={shareQrCodeUrl} alt="Scan to open Little Red’s Big Cookbook and AI Helper" width="220" height="220" loading="eager" style={{display:'block',width:220,height:220,maxWidth:'100%',imageRendering:'pixelated'}}/>
+              <span style={{fontFamily:'Georgia,serif',fontSize:10,letterSpacing:2,color:'#5d3427',marginTop:8}}>SCAN · COOK · SHARE</span>
             </div>
             <label htmlFor="cookbook-share-url" style={{display:'block',textAlign:'left',fontSize:11,fontWeight:800,color:'#ffcabd',marginBottom:6}}>COOKBOOK LINK</label>
             <input id="cookbook-share-url" readOnly value={shareCookbookLink} onFocus={event=>event.currentTarget.select()} style={{width:'100%',boxSizing:'border-box',padding:12,borderRadius:9,border:'1px solid #70404a',background:'#09090b',color:'#fff',fontSize:12}}/>
