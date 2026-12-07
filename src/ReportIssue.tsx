@@ -1,0 +1,16 @@
+import { useState } from 'react';
+import { Mail, Send } from 'lucide-react';
+const DEV_EMAIL='littleredsbigcookbook@proton.me';
+export default function ReportIssue(){
+ const [topic,setTopic]=useState('Website issue');const [message,setMessage]=useState('');const [reply,setReply]=useState('');
+ const submit=(e:React.FormEvent)=>{e.preventDefault();if(message.trim().length<8)return;const subject=encodeURIComponent('Little Red’s Big Cookbook — '+topic);const body=encodeURIComponent('Message to the Developer\n\nCategory: '+topic+'\nReply email (optional): '+(reply.trim()||'Not provided')+'\n\n'+message.trim()+'\n\nSent from Little Red’s Big Cookbook.');window.location.href='mailto:'+DEV_EMAIL+'?subject='+subject+'&body='+body;};
+ const field:React.CSSProperties={width:'100%',boxSizing:'border-box',padding:14,borderRadius:12,border:'1px solid #57383a',background:'#171113',color:'#fff',font:'inherit'};
+ return <main style={{maxWidth:760,margin:'0 auto',padding:'36px 18px 70px',color:'#f8eeee'}}><header style={{textAlign:'center',marginBottom:28}}><Mail size={38} color="#e7a6a0"/><small style={{display:'block',letterSpacing:3,color:'#e7a6a0',fontWeight:800,marginTop:12}}>A DIRECT LINE TO THE DEVELOPER</small><h1 style={{fontSize:'clamp(2.3rem,7vw,4rem)',margin:'10px 0'}}>Report an Issue</h1><p style={{color:'#cdbfc0',lineHeight:1.7}}>Found a problem, have an idea, need to raise a concern, or simply want to get in touch? Send a private message directly to the Developer. Every message is considered individually, and the Developer personally decides how to handle it.</p></header>
+ <form onSubmit={submit} style={{display:'grid',gap:15,padding:22,border:'1px solid #57383a',borderRadius:20,background:'linear-gradient(145deg,#241719,#120f11)'}}>
+ <label style={{display:'grid',gap:7}}>What is this about?<select value={topic} onChange={e=>setTopic(e.target.value)} style={field}><option>Website issue</option><option>Recipe or cooking content</option><option>Community concern</option><option>Report a post or member</option><option>Suggestion or idea</option><option>Accessibility issue</option><option>Other message</option></select></label>
+ <label style={{display:'grid',gap:7}}>Your message<textarea required minLength={8} maxLength={5000} value={message} onChange={e=>setMessage(e.target.value)} placeholder="Tell the Developer what happened or what you'd like to share…" style={{...field,minHeight:180,resize:'vertical'}}/></label>
+ <label style={{display:'grid',gap:7}}>Your email (optional, if you'd like a reply)<input type="email" value={reply} onChange={e=>setReply(e.target.value)} placeholder="you@example.com" style={field}/></label>
+ <button type="submit" disabled={message.trim().length<8} style={{display:'inline-flex',alignItems:'center',justifyContent:'center',gap:9,border:0,borderRadius:999,padding:'14px 22px',fontWeight:900,cursor:'pointer',background:'#b52d3a',color:'#fff'}}><Send size={17}/> SEND PRIVATE MESSAGE</button>
+ <p style={{fontSize:12,color:'#cdbfc0',lineHeight:1.6,margin:0}}>This opens your device's email app with your message addressed to the Developer. You can review it and press Send there. No public post is created. Please don't include passwords or sensitive personal information.</p>
+ </form></main>;
+}
