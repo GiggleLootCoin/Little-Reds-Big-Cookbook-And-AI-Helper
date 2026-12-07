@@ -4396,3 +4396,103 @@ body>.winter-atmosphere .winter-atmosphere-shade{
   .cookbook-share-actions{gap:8px!important}
   .cookbook-share-actions>button{min-height:50px!important;padding:10px 4px!important;font-size:11px!important}
 }
+
+
+
+/* LITTLE RED'S BIG COOKBOOK — unified visual system refresh
+   Scoped to interface chrome and reusable surfaces; leaves media and video layers untouched. */
+:root{
+  --paper:#f7f2e9;--paper-deep:#eee4d6;--card:#fffdf8;
+  --ink:#251d1b;--ink-soft:#554641;--muted:#81736b;--line:#e1d4c6;
+  --tomato:#b83e32;--tomato-dark:#812a28;--tomato-light:#e0785d;
+  --olive:#68724f;--olive-pale:#e8eadf;--gold:#c8a36c;--dark:#211719;
+  --shadow:0 16px 42px rgba(48,28,24,.10);
+}
+body{color:var(--ink);background:var(--paper)}
+.app{background:var(--paper)}
+.app button,.app a,.app input,.app select,.app textarea{transition:background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease}
+.app button:focus-visible,.app a:focus-visible,.app input:focus-visible,.app select:focus-visible,.app textarea:focus-visible{outline:3px solid #d6ad70;outline-offset:3px}
+.app header,.app .cookbook-header-controls{
+  background:rgba(35,22,23,.97)!important;color:#fff8ef!important;
+  border-bottom:1px solid rgba(207,166,111,.42)!important;
+  box-shadow:0 8px 24px rgba(25,12,14,.12);
+}
+.app .brand,.app header nav button{color:#f6e9df}
+.app .brand span{color:#ed987c}
+.app header nav button{border:1px solid transparent;border-radius:999px;padding:10px 14px}
+.app header nav button:hover,.app header nav button.on{
+  background:linear-gradient(135deg,#a83c37,#70242d)!important;color:#fff!important;
+  border-color:rgba(218,177,125,.65)!important;box-shadow:0 4px 14px rgba(0,0,0,.2)
+}
+.app .install,.app .redbtn,.app button.primary,.app .signature-primary{
+  border:1px solid #d39b70!important;border-radius:999px!important;
+  background:linear-gradient(135deg,#c64d3d,#8e2b30)!important;color:#fff8ef!important;
+  box-shadow:0 7px 18px rgba(123,39,36,.18)!important;
+  font-weight:800;letter-spacing:.045em
+}
+.app .install:hover,.app .redbtn:hover,.app button.primary:hover,.app .signature-primary:hover{
+  background:linear-gradient(135deg,#d65b47,#a53438)!important;transform:translateY(-1px)
+}
+.app input,.app select,.app textarea{
+  border:1px solid #d9c8b8!important;border-radius:12px!important;
+  background:#fffdf9!important;color:#2a211e!important;
+  min-height:44px;padding:10px 13px
+}
+.app input::placeholder,.app textarea::placeholder{color:#94857b}
+.app .card,.app [class*="recipe-card"],.app [class*="ingredient-card"]{
+  border:1px solid rgba(176,132,102,.25)!important;border-radius:18px!important;
+  box-shadow:0 9px 28px rgba(51,32,25,.09)!important
+}
+.app .card:hover,.app [class*="recipe-card"]:hover,.app [class*="ingredient-card"]:hover{
+  border-color:rgba(184,62,50,.48)!important;box-shadow:0 14px 32px rgba(51,32,25,.13)!important
+}
+.app h1,.app h2,.app h3{ text-wrap:balance }
+.app .feature-main,.app .collection-card,.app .ingredient-art{border-radius:18px}
+.app .feature-main{box-shadow:0 16px 36px rgba(35,23,18,.18)}
+.app .editorial-ribbon{background:linear-gradient(90deg,#76262c,#b84335,#76262c)}
+.app .ingredient-callout{background:linear-gradient(135deg,#eee4d6,#e4d7c6)}
+.app .feature-heading h2,.app .ingredient-copy h2,.app .companion-strip h2{letter-spacing:-.035em}
+.app .side-recipe{transition:background .18s ease,padding .18s ease}
+.app .side-recipe:hover{background:rgba(184,62,50,.055);padding-left:8px}
+.app .opening-slide-controls>button{border-radius:50%;border-color:rgba(255,236,215,.8)}
+.app .opening-slide-controls>button:hover{background:#b83e32}
+.app .signature-copy{background:radial-gradient(ellipse at 0 100%,#642c2b 0,transparent 52%),#211719}
+.app .signature-primary{min-height:50px;padding:0 22px}
+.app .signature-image{background:#30221e}
+.app .signature-overline,.app .signature-bottomline{border-color:rgba(230,204,175,.25)}
+.app .community-hero,.app .kitchen-day-feature{border-radius:20px;overflow:hidden}
+.app .kitchen-match-row>button:last-child,.app .kitchen-timer-actions>button:last-child{
+  border-radius:999px;border-color:rgba(215,168,123,.65)
+}
+.app .cookbook-header-controls .header-actions{gap:9px}
+.app .cookbook-header-controls .header-actions>button{border-radius:999px!important}
+@media(max-width:760px){
+  .app{padding-bottom:max(92px,env(safe-area-inset-bottom))}
+  .app header,.app .cookbook-header-controls{padding-left:14px!important;padding-right:14px!important}
+  .app header nav{gap:3px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+  .app header nav::-webkit-scrollbar{display:none}
+  .app header nav button{flex:0 0 auto;padding:9px 11px;font-size:9px}
+  .app .editorial-feature,.app .collection-preview{padding:42px 17px}
+  .app .feature-heading{align-items:flex-start;flex-direction:column;gap:10px}
+  .app .feature-layout{grid-template-columns:minmax(0,1fr);gap:18px}
+  .app .feature-main{min-height:350px;padding:23px}
+  .app .feature-side{grid-template-rows:none}
+  .app .side-recipe{grid-template-columns:22px 76px minmax(0,1fr);gap:10px}
+  .app .side-recipe img{width:76px;height:66px}
+  .app .ingredient-callout{grid-template-columns:minmax(0,1fr);gap:22px;padding:34px 18px}
+  .app .ingredient-art{height:260px}
+  .app .collection-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .app .signature-cover{grid-template-columns:minmax(0,1fr);min-height:0}
+  .app .signature-copy{padding:36px 22px 30px}
+  .app .signature-copy h1{font-size:clamp(48px,13vw,72px)}
+  .app .signature-image{min-height:300px}
+  .app .signature-bottomline{position:relative;left:auto;right:auto;bottom:auto;padding:14px 20px}
+}
+@media(max-width:390px){
+  .app .collection-grid{grid-template-columns:minmax(0,1fr)}
+  .app header nav button{padding:8px 9px;font-size:8px}
+  .app .signature-actions{gap:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .app button,.app a,.app input,.app select,.app textarea{transition:none!important}
+}
