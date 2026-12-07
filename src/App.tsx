@@ -3129,20 +3129,8 @@ function App() {
                 {handsFree ? 'STOP HANDS-FREE CONVERSATION' : 'START HANDS-FREE CONVERSATION'}
               </button>
               <small className="handsfree-note">When enabled, the microphone listens, reads the reply aloud, then listens again. Tap this off to stop. Keep this page open; your browser may require microphone permission.</small>
-              <div className="assistant-preferences">
-                <label htmlFor="assistant-language">AI reply and spoken language</label>
-                <select id="assistant-language" value={language} onChange={e => setLanguage(e.target.value)}>
-                  <option value="en-GB">English (UK)</option><option value="en-US">English (US)</option><option value="es-ES">Español</option><option value="fr-FR">Français</option><option value="de-DE">Deutsch</option><option value="it-IT">Italiano</option><option value="pt-BR">Português (Brasil)</option><option value="nl-NL">Nederlands</option><option value="pl-PL">Polski</option><option value="ar-SA">العربية</option><option value="hi-IN">हिन्दी</option><option value="zh-CN">中文（普通话）</option><option value="ja-JP">日本語</option><option value="ko-KR">한국어</option><option value="ru-RU">Русский</option><option value="tr-TR">Türkçe</option><option value="is-IS">Íslenska</option><option value="nb-NO">Norsk</option><option value="sv-SE">Svenska</option><option value="el-GR">Ελληνικά</option>
-                </select>
-                <label htmlFor="assistant-voice">Voice selection</label>
-                <select id="assistant-voice" value={selectedVoice} onChange={e => { setSelectedVoice(e.target.value); try { localStorage.setItem('little-red-cookbook-voice-v1', e.target.value); } catch {} }}>
-                  <option value="Aoede">Aoede · warm feminine style</option><option value="Kore">Kore · clear feminine style</option><option value="Leda">Leda · gentle feminine style</option><option value="Zephyr">Zephyr · bright feminine style</option><option value="Charon">Charon · deep masculine style</option><option value="Puck">Puck · lively masculine style</option><option value="Fenrir">Fenrir · bold masculine style</option><option value="Orus">Orus · steady masculine style</option>
-                </select>
-                <small className="voice-device-help">Online neural voices work across supported phones and browsers. No voice packs or device voices are needed. Internet access and the free service allowance are required.</small>
-                <button type="button" className="voice-toggle-action" onClick={previewSelectedVoice}>TEST SELECTED VOICE</button>
-                <small role="status">{speechStatus}</small>
-              </div>
-            </aside>
+              <p className="handsfree-note">Voice and language choices are available in Live Voice. Your AI chat stays focused on the conversation.</p>
+           </aside>
             <section className="chat">
               <div className="chathead">
                 <div><b>● Red’s AI Helper</b><span>General AI · cooking help · photo questions</span></div>
