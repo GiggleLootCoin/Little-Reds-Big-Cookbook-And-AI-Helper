@@ -2201,8 +2201,8 @@ function App() {
       </header>
       {page === 'home' && <CommunityStatsStrip onlineNow={onlineNowCount || 0}/>}
       {shareModalOpen && (
-        <div role="presentation" onClick={event => { if (event.target === event.currentTarget) setShareModalOpen(false); }} style={{position:'fixed',inset:0,zIndex:10020,background:'rgba(0,0,0,.82)',display:'grid',placeItems:'center',padding:16,overflowY:'auto'}}>
-          <section role="dialog" aria-modal="true" aria-labelledby="share-cookbook-title" style={{position:'relative',width:'min(100%,440px)',maxHeight:'92vh',overflowY:'auto',padding:22,borderRadius:18,border:'1px solid #8c3d4b',background:'linear-gradient(160deg,#241317,#0c0b0d 72%)',color:'#fff',boxShadow:'0 20px 70px rgba(0,0,0,.65)',textAlign:'center'}}>
+        <div className="cookbook-share-backdrop" role="presentation" onClick={event => { if (event.target === event.currentTarget) setShareModalOpen(false); }}>
+          <section className="cookbook-share-modal" role="dialog" aria-modal="true" aria-labelledby="share-cookbook-title">
             <button type="button" onClick={() => setShareModalOpen(false)} aria-label="Close share window" style={{position:'absolute',right:12,top:10,border:0,background:'transparent',color:'#fff',fontSize:27,cursor:'pointer'}}>×</button>
             <div style={{position:'relative',overflow:'hidden',height:142,margin:'-22px -22px 18px',borderRadius:'18px 18px 0 0',background:'#261216'}}>
               <img src={appImage('images/cookbook-cover-original.png')} alt="Little Red’s Big Cookbook cover artwork" style={{width:'100%',height:'100%',objectFit:'cover',objectPosition:'center 43%',opacity:.66,display:'block'}}/>
@@ -2220,7 +2220,7 @@ function App() {
             </div>
             <label htmlFor="cookbook-share-url" style={{display:'block',textAlign:'left',fontSize:11,fontWeight:800,color:'#ffcabd',marginBottom:6}}>COOKBOOK LINK</label>
             <input id="cookbook-share-url" readOnly value={shareCookbookLink} onFocus={event=>event.currentTarget.select()} style={{width:'100%',boxSizing:'border-box',padding:12,borderRadius:9,border:'1px solid #70404a',background:'#09090b',color:'#fff',fontSize:12}}/>
-            <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:9,marginTop:12}}>
+            <div className="cookbook-share-actions" style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:9,marginTop:12}}>
               <button type="button" onClick={copyCookbookLink} style={{padding:'12px 9px',border:0,borderRadius:9,background:'#a52d3d',color:'#fff',fontWeight:900,cursor:'pointer'}}><Copy size={15} style={{verticalAlign:'-3px',marginRight:5}}/> COPY LINK</button>
               <button type="button" onClick={openNativeShare} style={{padding:'12px 9px',border:'1px solid #a85a66',borderRadius:9,background:'#24151a',color:'#fff',fontWeight:900,cursor:'pointer'}}><Share2 size={15} style={{verticalAlign:'-3px',marginRight:5}}/> SHARE</button>
             </div>
