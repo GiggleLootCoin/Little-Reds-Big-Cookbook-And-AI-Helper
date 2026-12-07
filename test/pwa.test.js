@@ -6,7 +6,7 @@ test('PWA cache updates do not clear caches belonging to other apps on the same 
   const worker = await readFile(new URL('../public/service-worker.js', import.meta.url), 'utf8');
   const sourceWorker = await readFile(new URL('../service-worker.js', import.meta.url), 'utf8');
   assert.equal(worker, sourceWorker, 'root and deployed service workers must stay identical');
-  assert.ok(worker.includes("const CACHE = 'little-red-cookbook-v163'"));
+  assert.ok(worker.includes("const CACHE = 'little-red-cookbook-v164'"));
   assert.ok(worker.includes('key.startsWith(CACHE_PREFIX) && key !== CACHE'));
   assert.ok(!worker.includes('filter(key => key !== CACHE'));
 });
@@ -66,4 +66,14 @@ test('Laughs content excludes equipment and snacks the creator has explicitly ru
   const laughs = app.slice(start, end).toLowerCase();
   assert.doesNotMatch(laughs, /microwave|crisps|air fryer|air-fryer/);
   assert.ok(laughs.includes('mate') && laughs.includes('right'), 'Laughs should use natural conversational phrasing');
+});
+
+
+test('homepage counters load from Supabase and are positioned before the hero slideshow', async () => {
+  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  const homeCounters = app.indexOf('Little Red’s cookbook community activity');
+  const hero = app.indexOf('Featured cookbook and food photography');
+  assert.ok(homeCounters >= 0 && hero > homeCounters, 'community counters must appear before the homepage slideshow');
+  assert.ok(app.includes("supabase.rpc('cookbook_counter'"), 'counters must use the live Supabase RPC');
+  assert.doesNotMatch(app, /counterapi\.com\/api\//, 'retired CounterAPI endpoints must not be used');
 });
