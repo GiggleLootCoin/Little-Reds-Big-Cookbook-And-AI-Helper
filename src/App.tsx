@@ -1382,6 +1382,23 @@ function App() {
   const [memoryEnabled, setMemoryEnabled] = useState(() => {
     try { return localStorage.getItem('little-red-cookbook-memory-enabled-v1') !== 'false'; } catch { return true; }
   });
+  const [publicVisitCount, setPublicVisitCount] = useState<number | null>(null);
+  const [publicUseCount, setPublicUseCount] = useState<number | null>(null);
+  useEffect(() => {
+    let active = true;
+    const namespace = 'gigglelootcoin.github.io';
+    const visitsUrl = `https://counterapi.com/api/${namespace}/view/little-reds-big-cookbook-visits`;
+    const usesUrl = `https://counterapi.com/api/${namespace}/use/little-reds-big-cookbook-actions`;
+    fetch(visitsUrl, { cache: 'no-store' })
+      .then(response => response.ok ? response.json() : null)
+      .then(data => { if (active && Number.isFinite(Number(data?.value))) setPublicVisitCount(Number(data.value)); })
+      .catch(() => {});
+    fetch(usesUrl + '?readOnly=true', { cache: 'no-store' })
+      .then(response => response.ok ? response.json() : null)
+      .then(data => { if (active && Number.isFinite(Number(data?.value))) setPublicUseCount(Number(data.value)); })
+      .catch(() => {});
+    return () => { active = false; };
+  }, []);
   const handsFreeRef = useRef(false);
   const askLockRef = useRef(false);
   const recognitionRef = useRef<any>(null);
@@ -1687,9 +1704,20 @@ function App() {
     setSelectedVoice('Aoede');
     try { localStorage.setItem('little-red-cookbook-voice-v1', 'Aoede'); } catch {}
   }
+  async function trackCookbookUse() {
+    try {
+      const response = await fetch('https://counterapi.com/api/gigglelootcoin.github.io/use/little-reds-big-cookbook-actions', { cache: 'no-store' });
+      if (!response.ok) return;
+      const data = await response.json();
+      if (Number.isFinite(Number(data?.value))) setPublicUseCount(Number(data.value));
+    } catch {
+      // Analytics must never interrupt the cookbook if the counter service is unavailable.
+    }
+  }
   async function ask(text = input) {
     // AI is available to guests; signing in is optional and never blocks a conversation.
     if (!text.trim() || askLockRef.current) return;
+    void trackCookbookUse();
     if (voice || handsFreeRef.current) unlockVoicePlayback();
     askLockRef.current = true;
     const msgs = [...chat, { role: 'user', content: text.trim() }];
@@ -1965,6 +1993,7 @@ function App() {
         <div
           className="photo"
           onClick={() => {
+            void trackCookbookUse();
             setActive(r);
             setServings(r.servings);
           }}
@@ -2077,6 +2106,7 @@ function App() {
               aria-current={page === n[0] ? 'page' : undefined}
               className={page === n[0] ? 'on' : ''}
               onClick={() => {
+                void trackCookbookUse();
                 setPage(n[0]);
                 setActive(null);
                 window.scrollTo(0, 0);
@@ -2303,7 +2333,7 @@ function App() {
                   <div className="opening-slide-shade"/>
                   <div className="opening-slide-caption">
                     <small>{slide.eyebrow}</small><h2>{slide.title}</h2><p>{slide.copy}</p>
-                    {slide.recipe && <button className="slide-cta" onClick={() => { setActive(slide.recipe); setServings(slide.recipe.servings); }}>VIEW THIS RECIPE <span>↗</span></button>}
+                    {slide.recipe && <button className="slide-cta" onClick={() => { void trackCookbookUse(); setActive(slide.recipe); setServings(slide.recipe.servings); }}>VIEW THIS RECIPE <span>↗</span></button>}
                     {slide.cover && <button className="slide-cta" onClick={() => setPage('book')}>EXPLORE THE COOKBOOK <span>↗</span></button>}
                   </div>
                 </div>
@@ -2392,13 +2422,13 @@ function App() {
           <section className="editorial-feature">
             <div className="feature-heading"><div><small>01 / THE RECIPE SHELF</small><h2>Something good<br/><em>is always cooking.</em></h2></div><button onClick={() => setPage('discover')}>BROWSE EVERY RECIPE <span>↗</span></button></div>
             <div className="feature-layout">
-              <button className="feature-main" onClick={() => {setActive(data[5]);setServings(data[5].servings);}}>
+              <button className="feature-main" onClick={() => {void trackCookbookUse();setActive(data[5]);setServings(data[5].servings);}}>
                 <img src={data[5].image} alt={data[5].name} decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/>
                 <span className="feature-label">RECIPE PICK · {data[5].region.toUpperCase()}</span>
                 <span className="feature-title">{data[5].name}</span>
                 <span className="feature-meta">{data[5].time} MINUTES <i>·</i> {data[5].servings} SERVINGS <b>READ THE RECIPE ↗</b></span>
               </button>
-              <div className="feature-side">{data.slice(0,4).map((r,index) => <button className="side-recipe" key={r.id} onClick={() => {setActive(r);setServings(r.servings);}}><span className="side-number">0{index+1}</span><img src={r.image} alt={r.name} loading="lazy" decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/><span className="side-info"><small>{r.region.toUpperCase()} · {r.time} MIN</small><b>{r.name}</b><i>VIEW RECIPE ↗</i></span></button>)}</div>
+              <div className="feature-side">{data.slice(0,4).map((r,index) => <button className="side-recipe" key={r.id} onClick={() => {void trackCookbookUse();setActive(r);setServings(r.servings);}}><span className="side-number">0{index+1}</span><img src={r.image} alt={r.name} loading="lazy" decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/><span className="side-info"><small>{r.region.toUpperCase()} · {r.time} MIN</small><b>{r.name}</b><i>VIEW RECIPE ↗</i></span></button>)}</div>
             </div>
           </section>
           <section className="ingredient-callout">
@@ -2408,7 +2438,7 @@ function App() {
 
           <section className="collection-preview">
             <div className="feature-heading"><div><small>03 / FOLLOW YOUR APPETITE</small><h2>Choose a craving.<br/><em>Meet your next favourite.</em></h2></div><p>Comforting favourites, fresh flavours and dishes inspired by different cuisines. Pick what sounds good today.</p></div>
-            <div className="collection-grid">{data.slice(6,12).map((r,index) => <button className="collection-card" key={r.id} onClick={() => {setActive(r);setServings(r.servings);}}><div className="collection-image"><img src={r.image} alt={r.name} loading="lazy" decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/><span>0{index+1}</span></div><small>{r.region.toUpperCase()} · {r.time} MIN</small><b>{r.name}</b><i>DISCOVER RECIPE ↗</i></button>)}</div>
+            <div className="collection-grid">{data.slice(6,12).map((r,index) => <button className="collection-card" key={r.id} onClick={() => {void trackCookbookUse();setActive(r);setServings(r.servings);}}><div className="collection-image"><img src={r.image} alt={r.name} loading="lazy" decoding="async" onError={showFoodFallback} referrerPolicy="no-referrer"/><span>0{index+1}</span></div><small>{r.region.toUpperCase()} · {r.time} MIN</small><b>{r.name}</b><i>DISCOVER RECIPE ↗</i></button>)}</div>
           </section>
           <section className="editorial-ribbon"><span>OPTIONAL MUSIC WHILE YOU COOK</span><i>✳</i><span>THE FOOD COMES FIRST</span><i>✳</i><span>MAKE YOURSELF AT HOME</span></section>
           <section className="companion-strip"><div className="companion-mark">✳</div><div><small>06 / A HELPFUL EXTRA HAND</small><h2>A hand in the kitchen. Help with the rest of life, too.</h2><p>Get help with recipe steps, quantities, conversions and substitutions — or ask about anything beyond the kitchen.</p></div><button onClick={() => setPage('assistant')}>MEET YOUR AI COMPANION <span>↗</span></button></section>
@@ -3114,6 +3144,17 @@ function App() {
       )}
       <footer>
         <b>LITTLE RED’S BIG COOKBOOK AND AI HELPER</b>
+        <div aria-label="Live cookbook activity totals" style={{display:'grid',gridTemplateColumns:'repeat(2,minmax(0,1fr))',gap:10,width:'min(100%,420px)',margin:'14px auto',textAlign:'center'}}>
+          <div style={{padding:'14px 10px',border:'1px solid #743744',borderRadius:12,background:'linear-gradient(145deg,#241116,#100d10)'}}>
+            <strong style={{display:'block',fontSize:24,color:'#ff8b91',fontVariantNumeric:'tabular-nums'}}>{publicVisitCount === null ? '—' : publicVisitCount.toLocaleString()}</strong>
+            <span style={{fontSize:10,letterSpacing:1.4,fontWeight:800}}>TOTAL VISITS</span>
+          </div>
+          <div style={{padding:'14px 10px',border:'1px solid #743744',borderRadius:12,background:'linear-gradient(145deg,#241116,#100d10)'}}>
+            <strong style={{display:'block',fontSize:24,color:'#ff8b91',fontVariantNumeric:'tabular-nums'}}>{publicUseCount === null ? '—' : publicUseCount.toLocaleString()}</strong>
+            <span style={{fontSize:10,letterSpacing:1.4,fontWeight:800}}>COOKBOOK ACTIONS</span>
+          </div>
+        </div>
+        <small style={{maxWidth:420,margin:'0 auto',lineHeight:1.5}}>Visits count page openings. Actions count AI Helper questions and selected cookbook explorations. These are aggregate totals, not a count of verified individual people; chat text and account details are not sent to the counter. Counter by <a href="https://counterapi.com/" target="_blank" rel="noopener noreferrer">CounterAPI</a>.</small>
         <span>Created by LittleRedBigSmile</span>
         <span>Good food. Big flavours. Useful ideas. Your kitchen, your way.</span>
         <a href="https://m.youtube.com/channel/UCESaIz5i9XJp1Gk7OV_l28g" target="_blank" rel="noopener noreferrer">About the creator</a>
