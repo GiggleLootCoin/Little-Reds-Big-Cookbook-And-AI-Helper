@@ -359,7 +359,9 @@ test('live web search attempts keyless providers without an app-imposed daily ca
   assert.ok(edge.includes('duckduckgo'));
   assert.ok(edge.includes('wiby'));
   assert.ok(edge.includes('searchmysite'));
-  assert.ok(edge.includes('Promise.allSettled(providers.map'));
+  assert.ok(edge.includes('Promise.allSettled(['));
+  assert.ok(edge.includes("url.searchParams.set('format', 'rss')"));
+  assert.ok(edge.includes("provider: 'bing-rss'"));
   assert.ok(!edge.includes('consumeFreeSearchRequest'));
   assert.ok(!edge.includes('searchDailyCap'));
   assert.ok(!edge.includes('The shared free live-search allowance has been reached'));
