@@ -165,7 +165,7 @@ test('assistant source citations display their titles as clickable links', async
 
 test('assistant explains local storage and third-party AI processing accurately', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
-  assert.ok(app.includes('Your favourites, recipes, ingredient preferences, chat history, saved memories and gallery images are stored locally'));
+  assert.ok(app.includes('Your heart-saved favourites, recipes, chat history, saved memories and gallery images are stored locally'));
   assert.ok(app.includes('your message and relevant recent conversation context are sent to an AI provider'));
   assert.ok(app.includes('Their own terms, privacy policies, retention and data-use practices apply'));
   assert.ok(app.includes('submitted data may be used to improve Google products'));
@@ -202,7 +202,7 @@ test('personal Recipe Box stores user-created recipes locally and supports backu
 
 test('privacy wording does not falsely promise developer-inaccessible cloud storage', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
-  assert.ok(app.includes('Your favourites, recipes, ingredient preferences, chat history, saved memories and gallery images are stored locally'));
+  assert.ok(app.includes('Your heart-saved favourites, recipes, chat history, saved memories and gallery images are stored locally'));
   assert.ok(app.includes('Photo analysis may send the photo and your question to Gemini, Kilo or Vexa'));
   assert.ok(app.includes('Their own terms, privacy policies, retention and data-use practices apply'));
   assert.ok(app.includes('They are not automatically synced to a cloud account or another phone.'));
