@@ -4,6 +4,7 @@ import { api, image as imageTools } from './platform';
 import { supabase } from './supabase';
 import { CommunityHub, CommunityStatsStrip, KitchenStudio } from './CommunityKitchen';
 import YourKitchen from './YourKitchen';
+import TestimonialsAndTruths from './TestimonialsAndTruths';
 import AuthScreen from './AuthScreen';
 import { scaledIngredient, findIngredientMatches } from './recipe-utils.js';
 import {
@@ -925,6 +926,7 @@ const nav = [
   ['community', 'About & Contact'],
   ['kitchen', 'Kitchen Studio'],
   ['your-kitchen', 'Your Kitchen'],
+  ['testimonials', 'Testimonials & Truths'],
   ['tips', 'Tips & How To’s'],
   ['hydration', 'Hydration & Water'],
   ['grow', 'Grow Your Own'],
@@ -2515,6 +2517,8 @@ function App() {
         <KitchenStudio recipes={data} onOpenRecipe={r=>{setActive(r);setServings(r.servings||4);}} onAsk={q=>{setPage('assistant');void ask(q);}}/>
       ) : page === 'your-kitchen' ? (
         <YourKitchen user={authUser} onSignIn={() => setPage('account')} />
+      ) : page === 'testimonials' ? (
+        <TestimonialsAndTruths />
             ) : page === 'grow' ? (
         <main className="content tips-library-page">
           <small>THE LITTLE RED GROWING PATCH</small>
