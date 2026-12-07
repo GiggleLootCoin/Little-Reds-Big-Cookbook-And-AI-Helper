@@ -4,26 +4,27 @@ type Report={id:string;testimonial_id:string;reason:string;created_at:string;pos
 type Story={id:string;display_name:string;category:string;message:string;created_at:string;status:string;moderation_note:string|null};
 type Member={user_id:string;handle:string;display_name:string;is_blocked:boolean;restriction_reason:string};
 type PendingImage={user_id:string;handle:string;display_name:string;image_kind:'banner'|'avatar';image_path:string;previewUrl?:string};
+type DeveloperMessage={id:string;sender_name:string;reply_email:string;topic:string;message:string;created_at:string;status:string};
 const panel:React.CSSProperties={maxWidth:1050,margin:'0 auto',padding:'30px 18px 70px',color:'#f8eeee'};
 const btn:React.CSSProperties={border:0,borderRadius:999,padding:'9px 15px',fontWeight:800,cursor:'pointer',background:'#a82d38',color:'#fff'};
 export default function CommunityModeration({user}:{user:any}){
  const [allowed,setAllowed]=useState(false),[checked,setChecked]=useState(false);
  const [reports,setReports]=useState<Report[]>([]),[stories,setStories]=useState<Story[]>([]),[log,setLog]=useState<any[]>([]);
- const [members,setMembers]=useState<Member[]>([]),[images,setImages]=useState<PendingImage[]>([]);
+ const [members,setMembers]=useState<Member[]>([]),[images,setImages]=useState<PendingImage[]>([]),[inbox,setInbox]=useState<DeveloperMessage[]>([]);
  const [tab,setTab]=useState('Reports'),[notice,setNotice]=useState('Checking moderator access…'),[busy,setBusy]=useState('');
  const load=async()=>{
-  const [r,s,l,m,p]=await Promise.all([
+  const [r,s,l,m,p,d]=await Promise.all([
    supabase.from('community_testimonial_reports').select('*').eq('status','open').order('created_at',{ascending:false}).limit(100),
    supabase.from('community_testimonials').select('id,display_name,category,message,created_at,status,moderation_note').neq('status','published').order('created_at',{ascending:false}).limit(100),
    supabase.from('community_moderation_log').select('*').order('created_at',{ascending:false}).limit(100),
-   supabase.rpc('moderator_list_members'),supabase.rpc('moderator_list_pending_images')
+   supabase.rpc('moderator_list_members'),supabase.rpc('moderator_list_pending_images'),supabase.from('developer_messages').select('*').eq('status','open').order('created_at',{ascending:false}).limit(100)
   ]);
-  if(r.error||s.error||l.error||m.error||p.error){setNotice('Moderation data could not load. Check database permissions and refresh.');return;}
+  if(r.error||s.error||l.error||m.error||p.error||d.error){setNotice('Moderation data could not load. Check database permissions and refresh.');return;}
   const ids=(r.data||[]).map((x:any)=>x.testimonial_id);let posts:any[]=[];
   if(ids.length){const result=await supabase.from('community_testimonials').select('id,message,display_name').in('id',ids);posts=result.data||[];}
   const map=new Map(posts.map((x:any)=>[x.id,x]));
   setReports((r.data||[]).map((x:any)=>({...x,post_message:map.get(x.testimonial_id)?.message||'[Post unavailable]',post_author:map.get(x.testimonial_id)?.display_name||'Unknown'})));
-  setStories(s.data||[]);setLog(l.data||[]);setMembers(m.data||[]);
+  setStories(s.data||[]);setLog(l.data||[]);setMembers(m.data||[]);setInbox(d.data||[]);
   const pending=(p.data||[]) as PendingImage[];
   setImages(await Promise.all(pending.map(async x=>{const {data}=await supabase.storage.from('creator-kitchen-banners').createSignedUrl(x.image_path,600);return {...x,previewUrl:data?.signedUrl||''};})));
   setNotice('');
@@ -64,7 +65,7 @@ export default function CommunityModeration({user}:{user:any}){
  };
  if(!checked)return <main style={panel}><h1>Community Moderation Centre</h1>{notice}</main>;
  if(!allowed)return <main style={panel}><h1>Community Moderation Centre</h1><p>{notice}</p></main>;
- const tabs=['Reports','Image reviews','Member accounts','Hidden posts','Removed/Restorable','Moderation history'];
+ const tabs=['Reports','Developer inbox','Image reviews','Member accounts','Hidden posts','Removed/Restorable','Moderation history'];
  const queued=(status:string)=>stories.filter(x=>x.status===status);
  const tabStyle=(x:string)=>({...btn,background:tab===x?'#a82d38':'#302326',border:'1px solid #68464a'});
  return <main style={panel}>
@@ -74,6 +75,7 @@ export default function CommunityModeration({user}:{user:any}){
   <div style={{display:'flex',gap:9,flexWrap:'wrap',margin:'22px 0'}}>{tabs.map(x=><button key={x} style={tabStyle(x)} onClick={()=>setTab(x)}>{x}</button>)}</div>
   {notice&&<p role="status" style={{padding:12,background:'#281c20',borderRadius:10}}>{notice}</p>}
   {tab==='Reports'&&<section><h2>Open reports ({reports.length})</h2>{reports.length===0?<p>No reports waiting.</p>:reports.map(r=><article key={r.id} style={{padding:16,marginBottom:12,border:'1px solid #56383c',borderRadius:15,background:'#191315'}}><b>Reported post by {r.post_author}</b><p style={{whiteSpace:'pre-wrap'}}>{r.post_message}</p><b>Reason</b><p>{r.reason}</p><small>{new Date(r.created_at).toLocaleString()}</small><div style={{display:'flex',gap:8,marginTop:12}}><button style={btn} disabled={!!busy} onClick={()=>void reportAction(r,'review_report')}>Mark reviewed</button><button style={{...btn,background:'#514044'}} disabled={!!busy} onClick={()=>void reportAction(r,'dismiss_report')}>Dismiss</button></div></article>)}</section>}
+  {tab==='Developer inbox'&&<section><h2>Private messages to the Developer ({inbox.length})</h2>{inbox.length===0?<p>Your inbox is clear.</p>:inbox.map(x=><article key={x.id} style={{padding:16,marginBottom:12,border:'1px solid #56383c',borderRadius:15,background:'#191315'}}><b>{x.topic}</b><p style={{whiteSpace:'pre-wrap',lineHeight:1.6}}>{x.message}</p><small>{x.sender_name} · {x.reply_email||'No reply email supplied'} · {new Date(x.created_at).toLocaleString()}</small><div style={{marginTop:12}}><button style={btn} disabled={!!busy} onClick={async()=>{setBusy(x.id);const {error}=await supabase.from('developer_messages').update({status:'handled',handled_at:new Date().toISOString()}).eq('id',x.id);setNotice(error?'Could not update message: '+error.message:'Message marked handled.');await load();setBusy('');}}>Mark handled</button></div></article>)}</section>}
   {tab==='Image reviews'&&<section><h2>Pending profile images ({images.length})</h2><p>Images stay private until you approve them. Approve only suitable food-related profile images.</p>{images.length===0?<p>No images awaiting review.</p>:images.map(x=><article key={x.user_id+x.image_kind} style={{padding:16,marginBottom:14,border:'1px solid #56383c',borderRadius:15,background:'#191315'}}><b>{x.display_name} · @{x.handle}</b><p>{x.image_kind==='avatar'?'Profile picture':'Kitchen banner'}</p>{x.previewUrl?<img src={x.previewUrl} alt={'Pending '+x.image_kind+' from '+x.handle} style={{display:'block',maxWidth:'100%',maxHeight:280,objectFit:'contain',borderRadius:12,margin:'10px 0'}}/>:<p>Preview unavailable; refresh and retry.</p>}<div style={{display:'flex',gap:8}}><button style={btn} disabled={!!busy||!x.previewUrl} onClick={()=>void reviewImage(x,'approved')}>Approve</button><button style={{...btn,background:'#514044'}} disabled={!!busy} onClick={()=>void reviewImage(x,'rejected')}>Reject</button></div></article>)}</section>}
   {tab==='Member accounts'&&<section><h2>Member accounts ({members.length})</h2><p>Restrictions stop signed-in members from changing profiles, submitting linked community posts, or interacting until you lift the restriction.</p>{members.length===0?<p>No member profiles found.</p>:members.map(x=><article key={x.user_id} style={{padding:16,marginBottom:12,border:'1px solid #56383c',borderRadius:15,background:'#191315'}}><b>{x.display_name} · @{x.handle}</b>{x.is_blocked&&<p style={{color:'#ffb6ae'}}>RESTRICTED · {x.restriction_reason}</p>}{x.user_id!==user.id&&(x.is_blocked?<button style={btn} disabled={!!busy} onClick={()=>void setBlock(x,false)}>Lift restriction</button>:<button style={{...btn,background:'#514044'}} disabled={!!busy} onClick={()=>void setBlock(x,true)}>Temporarily restrict account</button>)}</article>)}</section>}
   {tab==='Hidden posts'&&<section><h2>Hidden posts ({queued('hidden').length})</h2>{queued('hidden').length===0?<p>Nothing in this queue.</p>:queued('hidden').map(s=><article key={s.id} style={{padding:16,marginBottom:12,border:'1px solid #56383c',borderRadius:15,background:'#191315'}}><small>{s.category} · hidden</small><p style={{whiteSpace:'pre-wrap'}}>{s.message}</p><b>{s.display_name}</b>{s.moderation_note&&<p>Note: {s.moderation_note}</p>}<button style={btn} disabled={!!busy} onClick={()=>void postAction(s,'restore')}>Restore post</button> <button style={{...btn,background:'#514044'}} disabled={!!busy} onClick={()=>void postAction(s,'remove')}>Remove from public view</button></article>)}</section>}
