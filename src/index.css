@@ -4496,3 +4496,97 @@ body{color:var(--ink);background:var(--paper)}
 @media(prefers-reduced-motion:reduce){
   .app button,.app a,.app input,.app select,.app textarea{transition:none!important}
 }
+
+
+/* VISIBLE HOME-SCREEN REDESIGN — selectors verified against App.tsx markup. */
+.app .cookbook-cover-header{background:transparent!important;border:0!important;box-shadow:none!important}
+.app .cookbook-cover-masthead{border-radius:0 0 22px 22px;overflow:hidden}
+.app .cookbook-header-controls{
+  margin:12px auto 18px!important;width:calc(100% - 32px)!important;max-width:1240px!important;
+  padding:12px 16px!important;border:1px solid rgba(202,158,105,.55)!important;
+  border-radius:18px!important;background:rgba(28,19,21,.94)!important;
+  box-shadow:0 12px 32px rgba(0,0,0,.22)!important;
+}
+.app .cookbook-header-controls nav{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.app .cookbook-header-controls nav button{
+  border:1px solid rgba(225,193,159,.20)!important;border-radius:999px!important;
+  padding:10px 14px!important;background:rgba(255,255,255,.045)!important;
+  color:#f7e9dc!important;font-size:10px!important;font-weight:800!important;letter-spacing:.06em
+}
+.app .cookbook-header-controls nav button.on{
+  background:linear-gradient(135deg,#bd4a3b,#792b32)!important;border-color:#d6ad7a!important;
+}
+.app .header-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.app .header-actions button{
+  min-height:42px!important;padding:10px 14px!important;border-radius:999px!important;
+  border:1px solid rgba(218,174,125,.5)!important;background:rgba(255,255,255,.07)!important;
+  color:#fff3e8!important;font-size:10px!important;font-weight:900!important;letter-spacing:.045em
+}
+.app .header-actions .install-app-button{background:linear-gradient(135deg,#b94338,#812b32)!important}
+.app .signature-cover{
+  max-width:1240px;margin:26px auto 30px!important;border:1px solid rgba(211,170,122,.42);
+  border-radius:26px!important;overflow:hidden;box-shadow:0 22px 60px rgba(0,0,0,.25)!important;
+}
+.app .signature-copy{padding:clamp(30px,5vw,68px)!important}
+.app .signature-copy h1{letter-spacing:-.055em!important;line-height:.91!important}
+.app .signature-copy p{max-width:42ch;line-height:1.75}
+.app .signature-primary,.app .signature-actions a,.app .signature-actions button{
+  min-height:50px!important;border-radius:999px!important;padding:0 22px!important
+}
+.app .signature-image{min-height:560px!important}
+.app .signature-image img{transition:transform .8s ease}
+.app .signature-image:hover img{transform:scale(1.035)}
+.app .editorial-ribbon{margin:30px 0!important;padding:17px 12px!important;letter-spacing:.14em!important}
+.app .red-welcome-letter{
+  max-width:1000px;margin:54px auto!important;padding:clamp(26px,5vw,58px)!important;
+  border:1px solid rgba(190,145,103,.38)!important;border-radius:24px!important;
+  background:linear-gradient(145deg,rgba(250,242,229,.97),rgba(235,220,200,.96))!important;
+  box-shadow:0 18px 48px rgba(0,0,0,.12)!important;color:#302321!important;
+}
+.app .red-letter-inner{max-width:760px;margin:auto}
+.app .red-letter-inner h2{font-family:Georgia,serif!important;font-size:clamp(38px,6vw,64px)!important;line-height:1.02!important;color:#702b30!important}
+.app .red-letter-inner p{font-size:16px!important;line-height:1.8!important}
+.app .feature-heading{max-width:1180px;margin:0 auto 24px!important;align-items:end!important}
+.app .feature-heading h2{font-family:Georgia,serif!important;font-size:clamp(34px,5vw,58px)!important;line-height:1.04!important}
+.app .feature-layout{max-width:1180px;margin:auto!important;gap:22px!important}
+.app .feature-main{min-height:490px!important;border-radius:22px!important;overflow:hidden!important;box-shadow:0 18px 44px rgba(0,0,0,.22)!important}
+.app .side-recipe{padding:10px!important;border-bottom:1px solid rgba(190,150,115,.24)!important}
+.app .side-recipe img{border-radius:12px!important}
+.app .ingredient-callout{
+  max-width:1180px;margin:64px auto!important;padding:clamp(22px,4vw,48px)!important;
+  border:1px solid rgba(183,132,91,.3)!important;border-radius:24px!important;
+  box-shadow:0 18px 45px rgba(0,0,0,.13)!important;
+}
+.app .ingredient-art{border-radius:18px!important;overflow:hidden!important}
+.app .ingredient-copy h2{font-family:Georgia,serif!important;font-size:clamp(38px,5vw,60px)!important}
+.app .collection-preview{max-width:1180px;margin:64px auto!important}
+.app .collection-card{
+  overflow:hidden!important;border-radius:18px!important;padding:0 0 18px!important;
+  background:rgba(250,244,235,.97)!important;color:#302321!important;
+}
+.app .collection-image{overflow:hidden!important;border-radius:18px 18px 0 0!important}
+.app .collection-image img{transition:transform .5s ease}
+.app .collection-card:hover .collection-image img{transform:scale(1.045)}
+.app .collection-card>small,.app .collection-card>b,.app .collection-card>i{margin-left:16px!important;margin-right:16px!important}
+.app .companion-strip{
+  max-width:1180px;margin:60px auto!important;padding:clamp(24px,4vw,44px)!important;
+  border:1px solid rgba(209,165,115,.5)!important;border-radius:22px!important;
+  background:linear-gradient(125deg,#281a1d,#51272d)!important;
+  box-shadow:0 18px 42px rgba(0,0,0,.2)!important;
+}
+@media(max-width:760px){
+ .app .cookbook-header-controls{width:calc(100% - 20px)!important;padding:10px!important;margin:8px auto 14px!important}
+ .app .cookbook-header-controls nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+ .app .cookbook-header-controls nav::-webkit-scrollbar{display:none}
+ .app .cookbook-header-controls nav button{flex:0 0 auto;padding:9px 11px!important}
+ .app .header-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+ .app .header-actions button{width:100%;min-width:0;padding:9px 5px!important;font-size:9px!important}
+ .app .signature-cover{margin:14px 10px 22px!important;border-radius:19px!important}
+ .app .signature-image{min-height:320px!important}
+ .app .red-welcome-letter{margin:30px 12px!important;padding:25px 19px!important}
+ .app .feature-layout{padding:0 12px!important}
+ .app .feature-main{min-height:350px!important}
+ .app .ingredient-callout{margin:34px 12px!important;padding:22px 17px!important}
+ .app .collection-preview{margin:36px 12px!important}
+ .app .companion-strip{margin:35px 12px!important}
+}
