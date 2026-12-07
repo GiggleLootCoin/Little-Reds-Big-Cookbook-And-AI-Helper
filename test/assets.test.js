@@ -123,10 +123,10 @@ test('recipe cards use matching replacement photos and remove inaccurate old dis
 test('churros recipe uses a still-life photo without the old hand-held image', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const downloader = await readFile(new URL('../scripts/fetch-food-images.mjs', import.meta.url), 'utf8');
-  assert.ok(app.includes("image:appImage('images/food/photo-1702896287488-0a83b9baaab9.webp')"));
-  assert.ok(downloader.includes('photo-1702896287488-0a83b9baaab9'));
-  assert.ok(!app.includes('sweet-churros.jpg'));
-  assert.ok(!downloader.includes("title: 'Mexican churro.jpg'"));
+  assert.ok(app.includes("image:appImage('images/food/sweet-churros.jpg')"));
+  assert.ok(downloader.includes("file: 'sweet-churros.jpg'"));
+  assert.ok(downloader.includes("title: 'Chocolate with churros.jpg'"));
+  assert.ok(!app.includes('photo-1702896287488-0a83b9baaab9'));
 });
 
 test('knowledge sections use distinct local still-life photographs without stock people', async () => {
