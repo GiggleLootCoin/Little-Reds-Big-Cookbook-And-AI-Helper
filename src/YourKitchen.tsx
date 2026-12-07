@@ -10,9 +10,20 @@ type Profile = {
 const panel: React.CSSProperties = { maxWidth: 900, margin: '0 auto', padding: '28px 18px 64px', color: '#f7f0e8' };
 const field: React.CSSProperties = { width: '100%', boxSizing: 'border-box', padding: '13px 14px', borderRadius: 12, border: '1px solid #49302e', background: '#151113', color: '#fff', font: 'inherit', marginTop: 7 };
 const button: React.CSSProperties = { border: 0, borderRadius: 999, padding: '12px 20px', background: '#c92e35', color: '#fff', fontWeight: 800, cursor: 'pointer' };
+const kitchenGreetings = [
+  (name: string) => 'Welcome back to Your Kitchen, ' + name + '! Ready to cook up a little magic?',
+  (name: string) => 'Your Kitchen missed you, ' + name + '! What deliciousness are we making today?',
+  (name: string) => "Look who's back in Your Kitchen, " + name + "! Let's make today tasty.",
+  (name: string) => 'Come on in, ' + name + ' — Your Kitchen is ready for a fresh idea and a bit of fun!',
+  (name: string) => 'Hello again, ' + name + '! Your Kitchen, your creations, your delicious rules.',
+  (name: string) => "There's always room for you in Your Kitchen, " + name + ". What's cooking?",
+  (name: string) => 'Apron at the ready, ' + name + '! Your Kitchen is calling and something lovely is brewing.',
+  (name: string) => 'Back where the good stuff happens, ' + name + ' — welcome to Your Kitchen!'
+];
 
 export default function YourKitchen({ user, onSignIn }: Props) {
   const [profile, setProfile] = useState<Profile | null>(null);
+  const [greetingIndex] = useState(() => Math.floor(Math.random() * kitchenGreetings.length));
   const [handle, setHandle] = useState('');
   const [displayName, setDisplayName] = useState('');
   const [kitchenName, setKitchenName] = useState('');
@@ -40,7 +51,7 @@ export default function YourKitchen({ user, onSignIn }: Props) {
       } else {
         const suggested = String(user.user_metadata?.name || user.email?.split('@')[0] || 'cook').toLowerCase().replace(/[^a-z0-9_]/g,'').slice(0,24);
         setHandle(suggested); setDisplayName(user.user_metadata?.name || '');
-        setKitchenName(user.user_metadata?.name ? user.user_metadata.name + "'s Kitchen" : 'My Kitchen');
+        setKitchenName(user.user_metadata?.name ? user.user_metadata.name + "'s Kitchen" : 'Your Kitchen');
       }
       setNotice('');
     })();
@@ -86,8 +97,8 @@ export default function YourKitchen({ user, onSignIn }: Props) {
 
   return <main style={panel}>
     <p style={{color:'#e6b1a5',fontWeight:800,letterSpacing:2}}>YOUR KITCHEN</p>
-    <h1 style={{fontSize:'clamp(2rem,7vw,3.4rem)',margin:'8px 0'}}>Welcome back to {kitchenName || 'Your Kitchen'}, {displayName || 'Chef'}!</h1>
-    <p style={{color:'#c8b9b1',lineHeight:1.7}}>Build your own little corner of the cookbook. Choose the name visitors will see, tell them about your cooking, and add a food-only banner.</p>
+    <h1 style={{fontSize:'clamp(2rem,7vw,3.4rem)',margin:'8px 0'}}>{kitchenGreetings[greetingIndex](displayName.trim() || 'Chef')}</h1>
+    <p style={{color:'#c8b9b1',lineHeight:1.7}}>Make yourself at home. This is your little corner of the cookbook — show off what you love cooking, share your creations, and make it yours.</p>
     {notice && <p role="status" style={{padding:12,borderRadius:10,background:'#211719',color:'#f4c8b7'}}>{notice}</p>}
     <form onSubmit={save} style={{display:'grid',gap:18}}>
       <section style={{border:'1px solid #49302e',borderRadius:18,overflow:'hidden',background:'#100e10'}}>
