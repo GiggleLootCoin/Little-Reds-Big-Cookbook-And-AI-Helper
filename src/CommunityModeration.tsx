@@ -51,7 +51,7 @@ export default function CommunityModeration({user}:{user:any}){
   await load();setBusy('');
  };
  const reviewImage=async(x:PendingImage,status:'approved'|'rejected')=>{
-  const note=status==='rejected'?(window.prompt('Why is this image being rejected?')||'Please upload a suitable food-related image.'):(window.prompt('Optional review note:')||'');
+  const note=status==='rejected'?(window.prompt('Why is this image being rejected?')||'Please upload an appropriate image that follows the community guidelines.'):(window.prompt('Optional review note:')||'');
   if(status==='rejected'&&!note.trim())return;if(!window.confirm(status==='approved'?'Approve this image for public display?':'Reject this image?'))return;
   setBusy(x.user_id+x.image_kind);const {error}=await supabase.rpc('moderator_review_creator_image',{p_user_id:x.user_id,p_image_kind:x.image_kind,p_status:status,p_note:note});
   setNotice(error?'Image review failed: '+error.message:'Image review saved.');await load();setBusy('');
