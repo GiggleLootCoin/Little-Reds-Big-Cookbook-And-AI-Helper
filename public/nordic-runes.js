@@ -1,164 +1,52 @@
 (() => {
-  const ROOT_ID = 'nordic-runes-language-options';
-  const SCRIPT_TABLES = {
-    elder: {
-      label: 'Elder Futhark · 24 runes',
-      map: { th:'ᚦ', ng:'ᛜ', f:'ᚠ',u:'ᚢ',a:'ᚨ',r:'ᚱ',k:'ᚲ',g:'ᚷ',w:'ᚹ',h:'ᚺ',n:'ᚾ',i:'ᛁ',j:'ᛃ',p:'ᛈ',z:'ᛉ',s:'ᛊ',t:'ᛏ',b:'ᛒ',e:'ᛖ',m:'ᛗ',l:'ᛚ',d:'ᛞ',o:'ᛟ',c:'ᚲ',q:'ᚲ',v:'ᚹ',x:'ᛊ',y:'ᛃ' }
-    },
-    youngerLong: {
-      label: 'Younger Futhark · Long Branch',
-      map: { th:'ᚦ',ng:'ᚴ',f:'ᚠ',v:'ᚢ',u:'ᚢ',w:'ᚢ',y:'ᚢ',o:'ᚢ',a:'ᚬ',r:'ᚱ',k:'ᚴ',g:'ᚴ',h:'ᚼ',n:'ᚾ',i:'ᛁ',e:'ᛁ',s:'ᛋ',t:'ᛏ',d:'ᛏ',b:'ᛒ',p:'ᛒ',m:'ᛘ',l:'ᛚ',z:'ᛦ',x:'ᛋ',c:'ᚴ',q:'ᚴ',j:'ᛁ' }
-    },
-    youngerShort: {
-      label: 'Younger Futhark · Short Twig',
-      map: { th:'ᚦ',ng:'ᚴ',f:'ᚠ',v:'ᚢ',u:'ᚢ',w:'ᚢ',y:'ᚢ',o:'ᚢ',a:'ᚭ',r:'ᚱ',k:'ᚴ',g:'ᚴ',h:'ᚽ',n:'ᚾ',i:'ᛁ',e:'ᛁ',s:'ᛌ',t:'ᛐ',d:'ᛐ',b:'ᛓ',p:'ᛓ',m:'ᛘ',l:'ᛚ',z:'ᛧ',x:'ᛌ',c:'ᚴ',q:'ᚴ',j:'ᛁ' }
-    },
-    futhorc: {
-      label: 'Anglo-Saxon Futhorc · extended',
-      map: { th:'ᚦ',ng:'ᛝ',f:'ᚠ',u:'ᚢ',a:'ᚪ',r:'ᚱ',k:'ᚳ',g:'ᚷ',w:'ᚹ',h:'ᚻ',n:'ᚾ',i:'ᛁ',j:'ᛄ',p:'ᛈ',z:'ᛉ',s:'ᛋ',t:'ᛏ',b:'ᛒ',e:'ᛖ',m:'ᛗ',l:'ᛚ',d:'ᛞ',o:'ᚩ',c:'ᚳ',q:'ᛢ',v:'ᚠ',x:'ᛉ',y:'ᚣ' }
-    }
-  };
-
-  function transliterate(input, key) {
-    const map = SCRIPT_TABLES[key].map;
-    const text = input.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-    let result = '';
-    for (let i = 0; i < text.length; i++) {
-      const pair = text.slice(i, i + 2);
-      if (map[pair]) { result += map[pair]; i++; continue; }
-      result += map[text[i]] || text[i];
-    }
-    return result;
-  }
-
-  function mount() {
-    const toolbar = document.querySelector('.translate-toolbar');
-    const anchor = document.getElementById('google_translate_element');
-    if (!toolbar || !anchor || document.getElementById(ROOT_ID)) return;
-    const panel = document.createElement('section');
-    panel.id = ROOT_ID;
-    panel.setAttribute('aria-label', 'Nordic runic writing options');
-    panel.innerHTML = `
-      <div class="nro-heading"><span aria-hidden="true">ᚠ ᚢ ᚦ</span><div><strong>NORDIC RUNIC WRITING</strong><small>Explore historic Futhark and Futhorc scripts</small></div></div>
-      <label class="nro-label" for="nro-script">Choose a runic writing system</label>
-      <select id="nro-script">
-        <option value="elder">Elder Futhark · 24 runes</option>
-        <option value="youngerLong">Younger Futhark · Long Branch</option>
-        <option value="youngerShort">Younger Futhark · Short Twig</option>
-        <option value="futhorc">Anglo-Saxon Futhorc · extended</option>
-      </select>
-      <label class="nro-label" for="nro-input">Text to write in runes</label>
-      <textarea id="nro-input" rows="2" placeholder="Type or paste a name, phrase, or short passage…"></textarea>
-      <div class="nro-output-wrap"><span>RUNIC VERSION</span><output id="nro-output" aria-live="polite">Your runes will appear here.</output></div>
-      <div class="nro-actions"><button type="button" id="nro-copy">COPY RUNES</button><span id="nro-status" role="status"></span></div>
-      <p class="nro-note">These are writing systems, not modern spoken languages. This tool gives an approximate letter-and-sound transliteration; it does not translate English into Old Norse or reconstruct historically exact spelling. Runes are shown as text and are not available for spoken voice playback.</p>
-    `;
-    panel.innerHTML += '<div class="nro-voice"><label class="nro-label" for="nro-voice-style">Choose a spoken voice</label><select id="nro-voice-style"><option value="oldNorse">Old Norse-style · Icelandic approximation</option><option value="icelandic">Modern Icelandic</option><option value="norwegian">Modern Norwegian</option><option value="swedish">Modern Swedish</option></select><label class="nro-label" for="nro-voice-device">Available voice on this device</label><select id="nro-voice-device"><option value="">Use the device matching voice</option></select><div class="nro-actions"><button type="button" id="nro-speak">SPEAK</button><button type="button" id="nro-pause">PAUSE / RESUME</button><button type="button" id="nro-stop">STOP</button></div><small id="nro-voice-note">Uses speech voices supplied by your Android device or browser.</small></div>';
-    const style = document.createElement('style');
-    style.textContent = `
-      #${ROOT_ID}{margin:12px 0 2px;padding:15px;border:1px solid #69413c;border-radius:13px;background:linear-gradient(145deg,#1b1517,#101114);color:#f6eee8;display:grid;gap:9px}
-      #${ROOT_ID} .nro-heading{display:flex;align-items:center;gap:12px}
-      #${ROOT_ID} .nro-heading>span{font:28px Georgia,serif;color:#ff866d;letter-spacing:3px}
-      #${ROOT_ID} .nro-heading strong{display:block;font-size:11px;letter-spacing:1.5px}
-      #${ROOT_ID} .nro-heading small{display:block;color:#c0aaa2;font-size:11px;margin-top:3px}
-      #${ROOT_ID} .nro-label{font-size:11px;font-weight:700;color:#e7c8bd}
-      #${ROOT_ID} select,#${ROOT_ID} textarea{width:100%;box-sizing:border-box;border:1px solid #574044;border-radius:8px;background:#0b0c0f;color:#fff;padding:10px;font:inherit;font-size:13px}
-      #${ROOT_ID} textarea{resize:vertical;min-height:58px}
-      #${ROOT_ID} .nro-output-wrap{border:1px solid #493236;border-radius:8px;background:#0b0c0f;padding:10px}
-      #${ROOT_ID} .nro-output-wrap>span{display:block;font-size:9px;letter-spacing:1.4px;color:#d98d7d;font-weight:800;margin-bottom:7px}
-      #${ROOT_ID} output{display:block;min-height:32px;overflow-wrap:anywhere;font:24px/1.5 Georgia,serif;color:#fff}
-      #${ROOT_ID} .nro-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-      #${ROOT_ID} button{border:0;border-radius:7px;background:#c8493d;color:white;font-weight:800;font-size:10px;letter-spacing:1px;padding:10px 13px}
-      #${ROOT_ID} #nro-status{font-size:11px;color:#c8b4aa}
-      #${ROOT_ID} .nro-voice{display:grid;gap:8px;border-top:1px solid #493236;padding-top:12px}
-      #${ROOT_ID} #nro-voice-note{font-size:11px;color:#c8b4aa;line-height:1.5}
-      #${ROOT_ID} .nro-note{margin:0;color:#bbaea8;font-size:10px;line-height:1.55}
-    `;
-    document.head.appendChild(style);
-    anchor.insertAdjacentElement('afterend', panel);
-    const selector = panel.querySelector('#nro-script');
-    const input = panel.querySelector('#nro-input');
-    const output = panel.querySelector('#nro-output');
-    const status = panel.querySelector('#nro-status');
-    const update = () => { output.textContent = input.value.trim() ? transliterate(input.value, selector.value) : 'Your runes will appear here.'; status.textContent = ''; };
-    selector.addEventListener('change', update);
-    input.addEventListener('input', update);
-    panel.querySelector('#nro-copy').addEventListener('click', async () => {
-      const value = input.value.trim() ? transliterate(input.value, selector.value) : '';
-      if (!value) { status.textContent = 'Enter some text first.'; return; }
-      try {
-        await navigator.clipboard.writeText(value);
-        status.textContent = 'Runes copied.';
-      } catch {
-        const temp = document.createElement('textarea');
-        temp.value = value; document.body.appendChild(temp); temp.select();
-        const copied = document.execCommand('copy'); temp.remove();
-        status.textContent = copied ? 'Runes copied.' : 'Select the runes above to copy them.';
-      }
-    });
-  }
-
-
-    const styleSelect = panel.querySelector('#nro-voice-style');
-    const deviceSelect = panel.querySelector('#nro-voice-device');
-    const voiceNote = panel.querySelector('#nro-voice-note');
-    const synth = window.speechSynthesis;
-    const voiceLanguages = { oldNorse:'is-IS', icelandic:'is-IS', norwegian:'nb-NO', swedish:'sv-SE' };
-    let matchingVoices = [];
-    function refreshVoices() {
-      if (!synth) return;
-      const lang = voiceLanguages[styleSelect.value].toLowerCase();
-      const prior = deviceSelect.value;
-      matchingVoices = synth.getVoices().filter(v => v.lang && (v.lang.toLowerCase() === lang || v.lang.toLowerCase().startsWith(lang.split('-')[0] + '-')));
-      deviceSelect.innerHTML = '<option value="">Use the device matching voice</option>';
-      matchingVoices.forEach((v, i) => {
-        const option = document.createElement('option');
-        option.value = String(i);
-        option.textContent = v.name + ' · ' + v.lang + (v.default ? ' · default' : '');
-        deviceSelect.appendChild(option);
-      });
-      if (prior && Number(prior) < matchingVoices.length) deviceSelect.value = prior;
-      voiceNote.textContent = matchingVoices.length
-        ? matchingVoices.length + ' matching voice(s) found. Offline playback depends on your Android text-to-speech engine.'
-        : 'No matching voice installed. Add this language in Android text-to-speech settings, then reopen this panel. Internet may be required.';
-    }
-    if (synth) {
-      refreshVoices();
-      if (typeof synth.addEventListener === 'function') synth.addEventListener('voiceschanged', refreshVoices);
-      else synth.onvoiceschanged = refreshVoices;
-    } else {
-      voiceNote.textContent = 'Speech is not supported here. Try opening the cookbook in Chrome on Android.';
-      panel.querySelector('#nro-speak').disabled = true;
-    }
-    styleSelect.addEventListener('change', refreshVoices);
-    panel.querySelector('#nro-speak').addEventListener('click', () => {
-      const textToSpeak = input.value.trim();
-      if (!textToSpeak) { status.textContent = 'Enter text first.'; return; }
-      if (!synth || typeof SpeechSynthesisUtterance === 'undefined') { status.textContent = 'Speech is not supported in this browser.'; return; }
-      const lang = voiceLanguages[styleSelect.value];
-      const utterance = new SpeechSynthesisUtterance(textToSpeak);
-      utterance.lang = lang;
-      const voice = deviceSelect.value !== '' ? matchingVoices[Number(deviceSelect.value)] : matchingVoices.find(v => v.default) || matchingVoices[0];
-      if (voice) utterance.voice = voice;
-      utterance.rate = 0.88;
-      utterance.onstart = () => { status.textContent = 'Speaking with ' + (voice ? voice.name : lang) + '.'; };
-      utterance.onend = () => { status.textContent = 'Finished speaking.'; };
-      utterance.onerror = e => { status.textContent = 'Voice playback unavailable: ' + (e.error || 'try another voice'); };
-      synth.cancel();
-      synth.speak(utterance);
-      if (styleSelect.value === 'oldNorse') status.textContent = 'Old Norse-style approximation using a modern Icelandic voice.';
-    });
-    panel.querySelector('#nro-pause').addEventListener('click', () => {
-      if (!synth) return;
-      if (synth.paused) { synth.resume(); status.textContent = 'Speech resumed.'; }
-      else if (synth.speaking) { synth.pause(); status.textContent = 'Speech paused.'; }
-    });
-    panel.querySelector('#nro-stop').addEventListener('click', () => {
-      if (synth) synth.cancel();
-      status.textContent = 'Speech stopped.';
-    });
-  const observer = new MutationObserver(mount);
-  const start = () => { mount(); observer.observe(document.body, { childList: true, subtree: true }); };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
-  else start();
+ const ID='nordic-runes-language-options';
+ const MAPS={
+ elder:{th:'ᚦ',ng:'ᛜ',f:'ᚠ',u:'ᚢ',a:'ᚨ',r:'ᚱ',k:'ᚲ',g:'ᚷ',w:'ᚹ',h:'ᚺ',n:'ᚾ',i:'ᛁ',j:'ᛃ',p:'ᛈ',z:'ᛉ',s:'ᛊ',t:'ᛏ',b:'ᛒ',e:'ᛖ',m:'ᛗ',l:'ᛚ',d:'ᛞ',o:'ᛟ',c:'ᚲ',q:'ᚲ',v:'ᚹ',x:'ᛊ',y:'ᛃ'},
+ youngerLong:{th:'ᚦ',ng:'ᚴ',f:'ᚠ',v:'ᚢ',u:'ᚢ',w:'ᚢ',y:'ᚢ',o:'ᚢ',a:'ᚬ',r:'ᚱ',k:'ᚴ',g:'ᚴ',h:'ᚼ',n:'ᚾ',i:'ᛁ',e:'ᛁ',s:'ᛋ',t:'ᛏ',d:'ᛏ',b:'ᛒ',p:'ᛒ',m:'ᛘ',l:'ᛚ',z:'ᛦ',x:'ᛋ',c:'ᚴ',q:'ᚴ',j:'ᛁ'},
+ youngerShort:{th:'ᚦ',ng:'ᚴ',f:'ᚠ',v:'ᚢ',u:'ᚢ',w:'ᚢ',y:'ᚢ',o:'ᚢ',a:'ᚭ',r:'ᚱ',k:'ᚴ',g:'ᚴ',h:'ᚽ',n:'ᚾ',i:'ᛁ',e:'ᛁ',s:'ᛌ',t:'ᛐ',d:'ᛐ',b:'ᛓ',p:'ᛓ',m:'ᛘ',l:'ᛚ',z:'ᛧ',x:'ᛌ',c:'ᚴ',q:'ᚴ',j:'ᛁ'},
+ futhorc:{th:'ᚦ',ng:'ᛝ',f:'ᚠ',u:'ᚢ',a:'ᚪ',r:'ᚱ',k:'ᚳ',g:'ᚷ',w:'ᚹ',h:'ᚻ',n:'ᚾ',i:'ᛁ',j:'ᛄ',p:'ᛈ',z:'ᛉ',s:'ᛋ',t:'ᛏ',b:'ᛒ',e:'ᛖ',m:'ᛗ',l:'ᛚ',d:'ᛞ',o:'ᚩ',c:'ᚳ',q:'ᛢ',v:'ᚠ',x:'ᛉ',y:'ᚣ'}
+ };
+ const LANGS={
+ oldNorse:{prefix:['is_IS-','is-'],preferred:['is_IS-bui-medium','is_IS-salka-medium','is_IS-steinn-medium','is_IS-ugla-medium']},
+ icelandic:{prefix:['is_IS-','is-'],preferred:['is_IS-salka-medium','is_IS-bui-medium','is_IS-ugla-medium','is_IS-steinn-medium']},
+ norwegian:{prefix:['no_NO-','no-'],preferred:['no_NO-talesyntese-medium']},
+ swedish:{prefix:['sv_SE-','sv-'],preferred:['sv_SE-lisa-medium','sv_SE-nst-medium']}
+ };
+ const ENGINE='https://esm.sh/@pbji/piper-tts-web@1.0.4?bundle';
+ function convert(value,key){const map=MAPS[key],s=value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();let out='';for(let i=0;i<s.length;i++){const pair=s.slice(i,i+2);if(map[pair]){out+=map[pair];i++;}else out+=map[s[i]]||s[i];}return out;}
+ function mount(){
+  const anchor=document.getElementById('google_translate_element');
+  if(!anchor||document.getElementById(ID))return;
+  const p=document.createElement('section');p.id=ID;p.setAttribute('aria-label','Nordic runic writing and speech');
+  p.innerHTML=[
+   '<div class="nr-head"><span>ᚠ ᚢ ᚦ</span><div><strong>NORDIC RUNIC WRITING & VOICES</strong><small>Historic scripts with built-in Nordic speech</small></div></div>',
+   '<label for="nr-script">Runic writing system</label><select id="nr-script"><option value="elder">Elder Futhark · 24 runes</option><option value="youngerLong">Younger Futhark · Long Branch</option><option value="youngerShort">Younger Futhark · Short Twig</option><option value="futhorc">Anglo-Saxon Futhorc · extended</option></select>',
+   '<label for="nr-input">Text to write and speak</label><textarea id="nr-input" rows="2" placeholder="Type or paste a name, phrase, or short passage…"></textarea>',
+   '<div class="nr-output"><small>RUNIC VERSION</small><output id="nr-result">Your runes will appear here.</output></div>',
+   '<div class="nr-actions"><button id="nr-copy" type="button">COPY RUNES</button><span id="nr-status" role="status"></span></div>',
+   '<div class="nr-voice"><label for="nr-language">Spoken language / pronunciation</label><select id="nr-language"><option value="oldNorse">Old Norse-style · Icelandic approximation</option><option value="icelandic">Modern Icelandic</option><option value="norwegian">Modern Norwegian</option><option value="swedish">Modern Swedish</option></select>',
+   '<label for="nr-voice">Voice</label><select id="nr-voice"><option value="">Best available voice (automatic)</option></select>',
+   '<div class="nr-actions"><button id="nr-speak" type="button">SPEAK</button><button id="nr-pause" type="button">PAUSE / RESUME</button><button id="nr-stop" type="button">STOP</button></div><small id="nr-note">Piper neural voice engine loads automatically. No account or API key required.</small></div>',
+   '<p class="nr-foot">Speech reads the original typed text, not rune characters. Old Norse-style uses a modern Icelandic voice as an approximation, not a reconstructed historical recording. The chosen voice model downloads automatically on first use and is cached by the browser for later use. An internet connection is needed for the first engine/model load; cached voices may work offline where browser storage permits.</p>'
+  ].join('');
+  const css=document.createElement('style');
+  css.textContent='#'+ID+'{margin:12px 0;padding:15px;border:1px solid #69413c;border-radius:13px;background:linear-gradient(145deg,#1b1517,#101114);color:#f6eee8;display:grid;gap:9px}#'+ID+' .nr-head{display:flex;align-items:center;gap:12px}#'+ID+' .nr-head>span{font:28px Georgia;color:#ff866d;letter-spacing:3px}#'+ID+' .nr-head strong{display:block;font-size:11px;letter-spacing:1.3px}#'+ID+' small{color:#c8b4aa;font-size:11px;line-height:1.5}#'+ID+' label{font-size:11px;font-weight:700;color:#e7c8bd}#'+ID+' select,#'+ID+' textarea{width:100%;box-sizing:border-box;border:1px solid #574044;border-radius:8px;background:#0b0c0f;color:#fff;padding:10px;font:inherit;font-size:13px}#'+ID+' textarea{resize:vertical;min-height:58px}#'+ID+' .nr-output{border:1px solid #493236;border-radius:8px;background:#0b0c0f;padding:10px}#'+ID+' .nr-output small{display:block;color:#d98d7d;font-weight:800;letter-spacing:1.3px;margin-bottom:7px}#'+ID+' output{display:block;min-height:32px;overflow-wrap:anywhere;font:24px/1.5 Georgia;color:#fff}#'+ID+' .nr-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}#'+ID+' button{border:0;border-radius:7px;background:#c8493d;color:#fff;font-weight:800;font-size:10px;letter-spacing:1px;padding:10px 13px}#'+ID+' button:disabled{opacity:.55}#'+ID+' .nr-voice{display:grid;gap:8px;border-top:1px solid #493236;padding-top:12px}#'+ID+' .nr-foot{margin:0;color:#bbaea8;font-size:10px;line-height:1.55}';
+  document.head.appendChild(css);anchor.insertAdjacentElement('afterend',p);
+  const $=id=>p.querySelector('#nr-'+id),input=$('input'),result=$('result'),status=$('status'),lang=$('language'),voice=$('voice'),note=$('note');
+  let engine=null,catalog={},audio=null,blobUrl=null,busy=false;
+  const update=()=>{result.textContent=input.value.trim()?convert(input.value,$('script').value):'Your runes will appear here.';status.textContent='';};
+  $('script').addEventListener('change',update);input.addEventListener('input',update);
+  $('copy').addEventListener('click',async()=>{const v=input.value.trim()?convert(input.value,$('script').value):'';if(!v){status.textContent='Enter text first.';return;}try{await navigator.clipboard.writeText(v);status.textContent='Runes copied.';}catch{const t=document.createElement('textarea');t.value=v;document.body.appendChild(t);t.select();const ok=document.execCommand('copy');t.remove();status.textContent=ok?'Runes copied.':'Select the runes above to copy.';}});
+  function ids(){return Array.isArray(catalog)?catalog.map(x=>typeof x==='string'?x:(x.key||x.id||x.voiceId)).filter(Boolean):Object.keys(catalog||{});}
+  function fillVoices(){const cfg=LANGS[lang.value],all=ids(),matches=all.filter(id=>cfg.prefix.some(pre=>id.startsWith(pre))),ordered=[...cfg.preferred.filter(id=>matches.includes(id)),...matches.filter(id=>!cfg.preferred.includes(id)).sort()];voice.innerHTML='';const auto=document.createElement('option');auto.value='';auto.textContent=ordered.length?'Best available voice (automatic)':'No matching voice listed';voice.appendChild(auto);ordered.forEach(id=>{const o=document.createElement('option');o.value=id;o.textContent=id.replace(/_/g,' ').replace(/-/g,' · ');voice.appendChild(o);});}
+  async function load(){if(engine)return engine;note.textContent='Loading speech engine automatically…';const mod=await import(ENGINE);engine=mod;catalog=await engine.voices();fillVoices();return engine;}
+  lang.addEventListener('change',fillVoices);
+  $('speak').addEventListener('click',async()=>{const text=input.value.trim();if(!text){status.textContent='Enter text to hear it spoken.';return;}if(busy)return;busy=true;$('speak').disabled=true;try{const t=await load(),cfg=LANGS[lang.value],available=ids().filter(id=>cfg.prefix.some(pre=>id.startsWith(pre))),chosen=voice.value||cfg.preferred.find(id=>available.includes(id))||available.find(id=>id.includes('medium'))||available[0];if(!chosen)throw new Error('No Piper voice model is listed for this language.');note.textContent='Preparing '+chosen+'… first use automatically loads and caches this voice.';const wav=await t.predict({text,voiceId:chosen},progress=>{if(progress&&progress.loaded!=null&&progress.total)note.textContent='Loading voice model: '+Math.round(progress.loaded/progress.total*100)+'%';});if(audio)audio.pause();if(blobUrl)URL.revokeObjectURL(blobUrl);blobUrl=URL.createObjectURL(wav);audio=new Audio(blobUrl);audio.onended=()=>status.textContent='Finished speaking.';audio.onerror=()=>status.textContent='Audio playback failed. Try again.';await audio.play();status.textContent='Speaking with '+chosen+(lang.value==='oldNorse'?' · Icelandic approximation':'')+'.';note.textContent='Voice ready. Browser storage will keep this voice for later use.';}catch(e){console.error('Nordic Piper voice error',e);status.textContent='Voice could not load: '+(e&&e.message?e.message:'network or storage issue')+'.';note.textContent='Check connection and browser storage, then try again. No API key or manual voice installation is needed.';}finally{busy=false;$('speak').disabled=false;}});
+  $('pause').addEventListener('click',()=>{if(!audio)return;if(audio.paused){audio.play().catch(()=>{});status.textContent='Speech resumed.';}else{audio.pause();status.textContent='Speech paused.';}});
+  $('stop').addEventListener('click',()=>{if(audio){audio.pause();audio.currentTime=0;}status.textContent='Speech stopped.';});
+  load().catch(e=>{console.warn('Piper will initialise when Speak is pressed',e);note.textContent='Speech engine will initialise automatically when SPEAK is pressed.';});
+ }
+ const observer=new MutationObserver(mount);
+ const start=()=>{mount();observer.observe(document.body,{childList:true,subtree:true});};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
