@@ -53,6 +53,7 @@
       <div class="nro-actions"><button type="button" id="nro-copy">COPY RUNES</button><span id="nro-status" role="status"></span></div>
       <p class="nro-note">These are writing systems, not modern spoken languages. This tool gives an approximate letter-and-sound transliteration; it does not translate English into Old Norse or reconstruct historically exact spelling. Runes are shown as text and are not available for spoken voice playback.</p>
     `;
+    panel.innerHTML += '<div class="nro-voice"><label class="nro-label" for="nro-voice-style">Choose a spoken voice</label><select id="nro-voice-style"><option value="oldNorse">Old Norse-style · Icelandic approximation</option><option value="icelandic">Modern Icelandic</option><option value="norwegian">Modern Norwegian</option><option value="swedish">Modern Swedish</option></select><label class="nro-label" for="nro-voice-device">Available voice on this device</label><select id="nro-voice-device"><option value="">Use the device matching voice</option></select><div class="nro-actions"><button type="button" id="nro-speak">SPEAK</button><button type="button" id="nro-pause">PAUSE / RESUME</button><button type="button" id="nro-stop">STOP</button></div><small id="nro-voice-note">Uses speech voices supplied by your Android device or browser.</small></div>';
     const style = document.createElement('style');
     style.textContent = `
       #${ROOT_ID}{margin:12px 0 2px;padding:15px;border:1px solid #69413c;border-radius:13px;background:linear-gradient(145deg,#1b1517,#101114);color:#f6eee8;display:grid;gap:9px}
@@ -69,6 +70,8 @@
       #${ROOT_ID} .nro-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
       #${ROOT_ID} button{border:0;border-radius:7px;background:#c8493d;color:white;font-weight:800;font-size:10px;letter-spacing:1px;padding:10px 13px}
       #${ROOT_ID} #nro-status{font-size:11px;color:#c8b4aa}
+      #${ROOT_ID} .nro-voice{display:grid;gap:8px;border-top:1px solid #493236;padding-top:12px}
+      #${ROOT_ID} #nro-voice-note{font-size:11px;color:#c8b4aa;line-height:1.5}
       #${ROOT_ID} .nro-note{margin:0;color:#bbaea8;font-size:10px;line-height:1.55}
     `;
     document.head.appendChild(style);
@@ -95,6 +98,65 @@
     });
   }
 
+
+    const styleSelect = panel.querySelector('#nro-voice-style');
+    const deviceSelect = panel.querySelector('#nro-voice-device');
+    const voiceNote = panel.querySelector('#nro-voice-note');
+    const synth = window.speechSynthesis;
+    const voiceLanguages = { oldNorse:'is-IS', icelandic:'is-IS', norwegian:'nb-NO', swedish:'sv-SE' };
+    let matchingVoices = [];
+    function refreshVoices() {
+      if (!synth) return;
+      const lang = voiceLanguages[styleSelect.value].toLowerCase();
+      const prior = deviceSelect.value;
+      matchingVoices = synth.getVoices().filter(v => v.lang && (v.lang.toLowerCase() === lang || v.lang.toLowerCase().startsWith(lang.split('-')[0] + '-')));
+      deviceSelect.innerHTML = '<option value="">Use the device matching voice</option>';
+      matchingVoices.forEach((v, i) => {
+        const option = document.createElement('option');
+        option.value = String(i);
+        option.textContent = v.name + ' · ' + v.lang + (v.default ? ' · default' : '');
+        deviceSelect.appendChild(option);
+      });
+      if (prior && Number(prior) < matchingVoices.length) deviceSelect.value = prior;
+      voiceNote.textContent = matchingVoices.length
+        ? matchingVoices.length + ' matching voice(s) found. Offline playback depends on your Android text-to-speech engine.'
+        : 'No matching voice installed. Add this language in Android text-to-speech settings, then reopen this panel. Internet may be required.';
+    }
+    if (synth) {
+      refreshVoices();
+      if (typeof synth.addEventListener === 'function') synth.addEventListener('voiceschanged', refreshVoices);
+      else synth.onvoiceschanged = refreshVoices;
+    } else {
+      voiceNote.textContent = 'Speech is not supported here. Try opening the cookbook in Chrome on Android.';
+      panel.querySelector('#nro-speak').disabled = true;
+    }
+    styleSelect.addEventListener('change', refreshVoices);
+    panel.querySelector('#nro-speak').addEventListener('click', () => {
+      const textToSpeak = input.value.trim();
+      if (!textToSpeak) { status.textContent = 'Enter text first.'; return; }
+      if (!synth || typeof SpeechSynthesisUtterance === 'undefined') { status.textContent = 'Speech is not supported in this browser.'; return; }
+      const lang = voiceLanguages[styleSelect.value];
+      const utterance = new SpeechSynthesisUtterance(textToSpeak);
+      utterance.lang = lang;
+      const voice = deviceSelect.value !== '' ? matchingVoices[Number(deviceSelect.value)] : matchingVoices.find(v => v.default) || matchingVoices[0];
+      if (voice) utterance.voice = voice;
+      utterance.rate = 0.88;
+      utterance.onstart = () => { status.textContent = 'Speaking with ' + (voice ? voice.name : lang) + '.'; };
+      utterance.onend = () => { status.textContent = 'Finished speaking.'; };
+      utterance.onerror = e => { status.textContent = 'Voice playback unavailable: ' + (e.error || 'try another voice'); };
+      synth.cancel();
+      synth.speak(utterance);
+      if (styleSelect.value === 'oldNorse') status.textContent = 'Old Norse-style approximation using a modern Icelandic voice.';
+    });
+    panel.querySelector('#nro-pause').addEventListener('click', () => {
+      if (!synth) return;
+      if (synth.paused) { synth.resume(); status.textContent = 'Speech resumed.'; }
+      else if (synth.speaking) { synth.pause(); status.textContent = 'Speech paused.'; }
+    });
+    panel.querySelector('#nro-stop').addEventListener('click', () => {
+      if (synth) synth.cancel();
+      status.textContent = 'Speech stopped.';
+    });
   const observer = new MutationObserver(mount);
   const start = () => { mount(); observer.observe(document.body, { childList: true, subtree: true }); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
