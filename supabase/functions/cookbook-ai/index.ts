@@ -114,24 +114,57 @@ function parseKeylessSearchHtml(html: string, engine: 'duckduckgo' | 'wiby' | 's
   }
   return results;
 }
+function parseBingRss(xml: string, limit: number) {
+  const results: Array<{ title: string; url: string; snippet: string; engine: string }> = [];
+  const seen = new Set<string>();
+  for (const match of xml.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)) {
+    const block = match[1];
+    const titleMatch = block.match(/<title(?:\s[^>]*)?>([\s\S]*?)<\/title>/i);
+    const linkMatch = block.match(/<link(?:\s[^>]*)?>([\s\S]*?)<\/link>/i);
+    const descMatch = block.match(/<description(?:\s[^>]*)?>([\s\S]*?)<\/description>/i);
+    if (!titleMatch || !linkMatch) continue;
+    const title = cleanSearchHtml(titleMatch[1].replace(/^<!\[CDATA\[|\]\]>$/g, ''));
+    const url = normalizeSearchUrl(cleanSearchHtml(linkMatch[1].replace(/^<!\[CDATA\[|\]\]>$/g, '')));
+    const snippet = descMatch ? cleanSearchHtml(descMatch[1].replace(/^<!\[CDATA\[|\]\]>$/g, '')) : '';
+    if (!title || !url || seen.has(url)) continue;
+    seen.add(url);
+    results.push({ title, url, snippet, engine: 'bing-rss' });
+    if (results.length >= limit) break;
+  }
+  return results;
+}
 async function searchKeylessWeb(query: string) {
   const providers = [
     { name: 'duckduckgo' as const, url: 'https://html.duckduckgo.com/html/' },
     { name: 'wiby' as const, url: 'https://wiby.me/' },
     { name: 'searchmysite' as const, url: 'https://searchmysite.net/search/' },
   ];
-  const attempts = await Promise.allSettled(providers.map(async provider => {
-    const url = new URL(provider.url);
-    url.searchParams.set('q', query);
-    if (provider.name === 'duckduckgo') url.searchParams.set('kl', 'wt-wt');
-    const response = await fetch(url, { headers: { 'Accept': 'text/html,application/xhtml+xml', 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36', 'Accept-Language': 'en-GB,en;q=0.9' }, signal: AbortSignal.timeout(9000) });
-    if (!response.ok) throw new Error('HTTP ' + response.status);
-    const html = await response.text();
-    if (html.length > 2000000) throw new Error('Search response too large');
-    const results = parseKeylessSearchHtml(html, provider.name, 8);
-    if (!results.length) throw new Error('No parseable web results');
-    return { provider: provider.name, results };
-  }));
+  const attempts = await Promise.allSettled([
+    ...providers.map(async provider => {
+      const url = new URL(provider.url);
+      url.searchParams.set('q', query);
+      if (provider.name === 'duckduckgo') url.searchParams.set('kl', 'wt-wt');
+      const response = await fetch(url, { headers: { 'Accept': 'text/html,application/xhtml+xml', 'User-Agent': 'Mozilla/5.0 (compatible; LittleRedsCookbook/1.0)', 'Accept-Language': 'en-GB,en;q=0.9' }, signal: AbortSignal.timeout(9000) });
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      const html = await response.text();
+      if (html.length > 2000000) throw new Error('Search response too large');
+      const results = parseKeylessSearchHtml(html, provider.name, 8);
+      if (!results.length) throw new Error('No parseable web results');
+      return { provider: provider.name, results };
+    }),
+    (async () => {
+      const url = new URL('https://www.bing.com/search');
+      url.searchParams.set('format', 'rss');
+      url.searchParams.set('q', query);
+      const response = await fetch(url, { headers: { 'Accept': 'application/rss+xml,application/xml,text/xml', 'User-Agent': 'Mozilla/5.0 (compatible; LittleRedsCookbook/1.0)' }, signal: AbortSignal.timeout(10000) });
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      const xml = await response.text();
+      if (xml.length > 1500000) throw new Error('Search response too large');
+      const results = parseBingRss(xml, 8);
+      if (!results.length) throw new Error('No parseable RSS results');
+      return { provider: 'bing-rss', results };
+    })()
+  ]);
   const merged: Array<{ title: string; url: string; snippet: string; engine: string }> = [];
   const seen = new Set<string>();
   const providersSucceeded: string[] = [];
