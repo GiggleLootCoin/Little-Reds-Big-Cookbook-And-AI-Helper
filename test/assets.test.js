@@ -171,7 +171,7 @@ test('all 225+ dish inspiration starters can open the AI and request a complete 
   assert.match(app, /setPage\('assistant'\); void ask\('Please turn ' \+ item/);
   assert.match(app, /Please turn ' \+ item \+ ' into a complete, dependable recipe for 4 servings/);
   assert.doesNotMatch(app, /likedIngredients|dislikedIngredients|liked ingredients:|ingredients to avoid:/, 'dish starters must not reintroduce likes or dislikes');
-  assert.match(app, /heart-saved favourites|heart-based favourites|favourites saved with a heart/i);
+  assert.ok(app.includes('Tap the heart on any cookbook recipe to keep it here.'), 'saved recipes use hearts, not likes or dislikes');
   assert.match(app, /Tap any dish to open Red’s AI Helper/);
 });
 
