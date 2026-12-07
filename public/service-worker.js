@@ -35,7 +35,8 @@ self.addEventListener('fetch', event => {
       url.pathname.endsWith('/1796534781944.gif') ||
       url.pathname.endsWith('/icon-192.png') ||
       url.pathname.endsWith('/IMG_b8cfd2e4-ade5-4b7f-ba9d-c5e8f5f345d4.png') ||
-      url.pathname.endsWith('/manifest.json') ||\n      url.pathname.endsWith('/icon-192.png');
+      url.pathname.endsWith('/manifest.json') ||
+      url.pathname.endsWith('/icon-192.png');
 
     if (isNavigation || isAppAsset) {
       try {
