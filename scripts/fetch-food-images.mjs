@@ -35,7 +35,7 @@ const photoIds = [
 // The build downloads each image and its licence metadata together.
 const curatedFoodPhotos = [
   { recipe: 'Indian Vegetable Biryani', file: 'recipe-vegetable-biryani.jpg', title: 'Vegetable Biryani.JPG' },
-  { recipe: 'Cinnamon-Sugar Churros', file: 'sweet-churros.jpg', title: 'Chocolate with churros.jpg' },
+  { recipe: 'Cinnamon-Sugar Churros', file: 'sweet-churros-food.jpg', title: 'Churros.jpeg' },
   { recipe: 'French Crêpes', file: 'sweet-crepes.jpg', title: 'Crêpe, French dessert.jpg' },
   { recipe: 'Turkish-Style Baklava', file: 'sweet-baklava.jpg', title: 'Baklava 1.jpg' },
   { recipe: 'Sicilian Cannoli', file: 'sweet-cannoli.jpg', title: 'Cannoli siciliani.jpg' },
