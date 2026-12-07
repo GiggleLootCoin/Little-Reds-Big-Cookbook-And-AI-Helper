@@ -72,7 +72,18 @@ Creator credit: **LittleRedBigSmile**
 
 YouTube About: https://m.youtube.com/channel/UCESaIz5i9XJp1Gk7OV_l28g
 
-For cookbook questions, issues or suggestions, use the **About** section of my YouTube channel.
+For cookbook questions, issues or suggestions, use **Report an Issue** inside the app. Messages go to the private Developer inbox; include an email only if you would like a reply.
+
+
+## Community moderation and member images
+
+- Only the designated LittleRedBigSmile account can access the moderation centre. The database enforces a single moderator.
+- Members may upload a profile picture and kitchen banner using JPG, PNG or WebP images up to 5 MB. Any appropriate image is welcome; new uploads remain private until reviewed.
+- The moderator can approve or reject pending images, review community reports, temporarily restrict accounts, and lift restrictions.
+- Restricted members can still upload a corrected image for review and send a private message to the Developer. Normal profile edits and community interactions remain blocked until the restriction is lifted.
+- The **Report an Issue** form sends messages to the private in-app Developer inbox; messages are not published on the community wall.
+- Database migrations are versioned in `supabase/migrations` and kept aligned with the connected Supabase project.
+
 
 ## Build and validation
 
