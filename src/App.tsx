@@ -1185,6 +1185,14 @@ const knowledgeSectionImages: Record<string, { src: string; alt: string }> = {
 function App() {
   const [authUser, setAuthUser] = useState<any>(null);
   const [authLoading, setAuthLoading] = useState(true);
+  const [isCommunityModerator, setIsCommunityModerator] = useState(false);
+  useEffect(() => {
+    let alive = true;
+    if (!authUser?.id) { setIsCommunityModerator(false); return () => { alive = false; }; }
+    supabase.from('community_moderators').select('user_id').eq('user_id', authUser.id).maybeSingle()
+      .then(({ data, error }) => { if (alive) setIsCommunityModerator(!!data && !error); });
+    return () => { alive = false; };
+  }, [authUser?.id]);
   useEffect(() => {
     let alive = true;
     supabase.auth.getSession().then(({ data, error }) => {
@@ -2186,6 +2194,7 @@ function App() {
             onClick={() => setSeasonalMotion(value => !value)}
             title={seasonalMotion ? 'Turn off snowfall effects' : 'Turn on snowfall effects'}
           >{seasonalMotion ? '✦ SEASONAL ON' : '✧ SEASONAL OFF'}</button>
+          {isCommunityModerator && <button type="button" className="account-link" onClick={() => { setPage('moderation'); setActive(null); window.scrollTo({top:0,behavior:'smooth'}); }}>MODERATION</button>}
           <button type="button" className="account-link" onClick={() => setPage('account')}>{authUser ? 'MY ACCOUNT' : 'SIGN IN'}</button>
         </div>
         </div>
