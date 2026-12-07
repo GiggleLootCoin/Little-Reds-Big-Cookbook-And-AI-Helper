@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { api, image as imageTools } from './platform';
 import { supabase } from './supabase';
+import { CommunityHub, CommunityStatsStrip, KitchenStudio } from './CommunityKitchen';
 import AuthScreen from './AuthScreen';
 import { scaledIngredient, findIngredientMatches } from './recipe-utils.js';
 import {
@@ -920,7 +921,8 @@ const nav = [
   ['home', 'Home'],
   ['heart', 'Heart of Red'],
   ['budget', 'Budget Kitchen'],
-  ['community', 'About & Contact'],
+  ['community', 'Community Kitchen'],
+  ['kitchen', 'Kitchen Studio'],
   ['tips', 'Tips & How To’s'],
   ['hydration', 'Hydration & Water'],
   ['grow', 'Grow Your Own'],
@@ -1309,6 +1311,7 @@ function App() {
     "Back in the kitchen, where the good stuff happens!"
   ];
   const [welcomeBackLine] = useState(() => welcomeBackLines[Math.floor(Math.random() * welcomeBackLines.length)]);
+  const kitchenDishOfDay = data[(new Date().getUTCFullYear() + new Date().getUTCDate()) % data.length];
   const welcomeName = String(authUser?.user_metadata?.full_name || authUser?.user_metadata?.name || authUser?.user_metadata?.display_name || "there").trim().split(/\s+/)[0] || "there";
   const [heroSlide, setHeroSlide] = useState(0);
   const [page, setPage] = useState('home'),
@@ -2030,11 +2033,7 @@ function App() {
         </div>
         <button
           className="bookmark"
-          onClick={() =>
-            setSaved(s =>
-              s.includes(r.id) ? s.filter(x => x !== r.id) : [...s, r.id]
-            )
-          }
+          onClick={() => setSaved(s => { if (s.includes(r.id)) return s.filter(x => x !== r.id); void supabase.rpc('cookbook_increment_community_counter', { p_key: 'recipes_saved' }); return [...s, r.id]; })}
         >
           {saved.includes(r.id) ? '♥' : '♡'}
         </button>
@@ -2157,29 +2156,7 @@ function App() {
         </div>
         </div>
       </header>
-      {page === 'home' && (
-        <section aria-label="Little Red’s cookbook community activity" style={{position:'relative',zIndex:2,margin:'12px auto 20px',width:'min(100% - 24px,1080px)',padding:'14px clamp(12px,3vw,22px)',border:'1px solid #74404b',borderRadius:18,background:'linear-gradient(115deg,#28131b 0%,#160f14 55%,#20131b 100%)',boxShadow:'0 10px 28px rgba(0,0,0,.2)',color:'#fff'}}>
-          <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:10,marginBottom:10,flexWrap:'wrap'}}>
-            <span style={{fontSize:10,fontWeight:800,letterSpacing:'.16em',color:'#e9a1aa'}}>♥ THE LITTLE RED’S COOKBOOK COMMUNITY</span>
-            <span style={{fontSize:10,color:'#e7cbd0'}}>Growing one visit at a time</span>
-          </div>
-          <div style={{display:'grid',gridTemplateColumns:'repeat(3,minmax(0,1fr))',gap:8,textAlign:'center'}}>
-            <div style={{padding:'9px 4px',border:'1px solid #874b58',borderRadius:12,background:'rgba(255,255,255,.045)'}}>
-              <strong style={{display:'block',fontSize:'clamp(20px,5vw,28px)',lineHeight:1.1,color:'#ffd0d5',fontVariantNumeric:'tabular-nums'}}>{publicVisitCount === null ? '…' : publicVisitCount.toLocaleString()}</strong>
-              <span style={{display:'block',fontSize:9,letterSpacing:'.09em',fontWeight:800,color:'#f0c4cb',marginTop:5}}>TOTAL VISITS</span>
-            </div>
-            <div style={{padding:'9px 4px',border:'1px solid #874b58',borderRadius:12,background:'rgba(255,255,255,.045)'}}>
-              <strong style={{display:'block',fontSize:'clamp(20px,5vw,28px)',lineHeight:1.1,color:'#ffd0d5',fontVariantNumeric:'tabular-nums'}}>{publicUseCount === null ? '…' : publicUseCount.toLocaleString()}</strong>
-              <span style={{display:'block',fontSize:9,letterSpacing:'.09em',fontWeight:800,color:'#f0c4cb',marginTop:5}}>COOKBOOK ACTIONS</span>
-            </div>
-            <div style={{padding:'9px 4px',border:'1px solid #874b58',borderRadius:12,background:'rgba(255,255,255,.045)'}}>
-              <strong style={{display:'block',fontSize:'clamp(20px,5vw,28px)',lineHeight:1.1,color:'#ffd0d5',fontVariantNumeric:'tabular-nums'}}>{onlineNowCount === null ? '…' : onlineNowCount.toLocaleString()}</strong>
-              <span style={{display:'block',fontSize:9,letterSpacing:'.09em',fontWeight:800,color:'#f0c4cb',marginTop:5}}>ONLINE NOW</span>
-            </div>
-          </div>
-          <p style={{textAlign:'center',fontSize:10,lineHeight:1.4,color:'#cdb4ba',margin:'9px 0 0'}}>Live totals. Online now counts connected browser sessions, not verified individual people.</p>
-        </section>
-      )}
+      {page === 'home' && <CommunityStatsStrip onlineNow={onlineNowCount || 0}/>}
       {installModalOpen && (
         <div className="install-modal-backdrop" role="presentation" onClick={(event) => { if (event.target === event.currentTarget) setInstallModalOpen(false); }}>
           <section className="install-modal" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
@@ -2368,6 +2345,10 @@ function App() {
         </main>
       ) : page === 'home' ? (
         <main className="editorial-home">
+           <section className="kitchen-day-feature" aria-label="The Little Red’s Kitchen of the Day">
+             <div className="kitchen-day-photo"><img src={kitchenDishOfDay.image} alt={kitchenDishOfDay.name} loading="eager" onError={showFoodFallback}/><span>FRESH PICK · {new Date().toLocaleDateString(undefined,{weekday:'long'})}</span></div>
+             <div className="kitchen-day-copy"><small>THE LITTLE RED’S KITCHEN OF THE DAY</small><h2>{kitchenDishOfDay.name}</h2><p>{kitchenDishOfDay.intro}</p><div><span>{kitchenDishOfDay.time} MINUTES</span><span>{kitchenDishOfDay.region.toUpperCase()}</span></div><button type="button" onClick={()=>{void trackCookbookUse();setActive(kitchenDishOfDay);setServings(kitchenDishOfDay.servings||4);}}>COOK TODAY’S FEATURE ↗</button></div>
+           </section>
           <section className="opening-slideshow" aria-label="Featured cookbook and food photography">
             <div className="opening-slide-frame">
               {[
@@ -2526,14 +2507,10 @@ function App() {
           <section className="tips-topic tips-special-topic"><h2>Five little money-saving habits</h2><ol><li>Check cupboards, fridge and freezer before shopping.</li><li>Compare unit prices, not just packet prices.</li><li>Choose ingredients that can work in several different dishes.</li><li>Use delicate ingredients first and plan a second use for leftovers.</li><li>Keep a short list of low-cost meals your household genuinely enjoys.</li></ol><p>There is no shame in repeating an affordable favourite. The aim is a kitchen that works in real life.</p></section>
         </main>
       ) : page === 'community' ? (
-        <main className="content information-page">
-          <small>ABOUT THIS PROJECT</small>
-          <h1>A useful little corner<br/><em>of the kitchen.</em></h1>
-          <p className="about-intro">This is a free cookbook and practical AI companion for everyday cooking: recipes with proper quantities and clear steps, ingredient ideas, budget-friendly inspiration, baking and sweets, growing guides and useful kitchen know-how.</p>
-          <section><h2>Created independently</h2><p>I’m LittleRedBigSmile, the person behind this project. I made it to bring useful food ideas and a genuinely helpful companion together in one place. The recipes and tools are here for you to use; you do not need to follow my channel or buy anything to enjoy the cookbook.</p><p><a href="https://m.youtube.com/channel/UCESaIz5i9XJp1Gk7OV_l28g" target="_blank" rel="noopener noreferrer">A little more about the creator ↗</a></p></section>
-          <section><h2>Have an idea or spotted a problem?</h2><p>Tell me what could be clearer, what you would like to cook, or what needs fixing. Your feedback helps me improve the project.</p><p><a href="https://m.youtube.com/channel/UCESaIz5i9XJp1Gk7OV_l28g" target="_blank" rel="noopener noreferrer">Contact LittleRedBigSmile ↗</a></p></section>
-        </main>
-      ) : page === 'grow' ? (
+        <CommunityHub onlineNow={onlineNowCount || 0}/>
+      ) : page === 'kitchen' ? (
+        <KitchenStudio recipes={data} onOpenRecipe={r=>{setActive(r);setServings(r.servings||4);}} onAsk={q=>{setPage('assistant');void ask(q);}}/>
+            ) : page === 'grow' ? (
         <main className="content tips-library-page">
           <small>THE LITTLE RED GROWING PATCH</small>
           <h1>Grow More,<br/><em>Waste Less.</em></h1>
