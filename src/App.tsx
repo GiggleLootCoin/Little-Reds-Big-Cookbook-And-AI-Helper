@@ -1419,17 +1419,23 @@ function App() {
   }, []);
   useEffect(() => {
     let active = true;
-    const namespace = 'gigglelootcoin.github.io';
-    const visitsUrl = `https://counterapi.com/api/${namespace}/view/little-reds-big-cookbook-visits`;
-    const usesUrl = `https://counterapi.com/api/${namespace}/use/little-reds-big-cookbook-actions`;
-    fetch(visitsUrl, { cache: 'no-store' })
-      .then(response => response.ok ? response.json() : null)
-      .then(data => { if (active && Number.isFinite(Number(data?.value))) setPublicVisitCount(Number(data.value)); })
-      .catch(() => {});
-    fetch(usesUrl + '?readOnly=true', { cache: 'no-store' })
-      .then(response => response.ok ? response.json() : null)
-      .then(data => { if (active && Number.isFinite(Number(data?.value))) setPublicUseCount(Number(data.value)); })
-      .catch(() => {});
+    const loadCounters = async () => {
+      let countThisVisit = true;
+      try {
+        countThisVisit = sessionStorage.getItem('little-red-cookbook-visit-counted-v1') !== 'yes';
+        if (countThisVisit) sessionStorage.setItem('little-red-cookbook-visit-counted-v1', 'yes');
+      } catch { /* Count the page opening if session storage is unavailable. */ }
+      const [visitResult, actionResult] = await Promise.all([
+        supabase.rpc('cookbook_counter', { p_key: 'visits', p_increment: countThisVisit }),
+        supabase.rpc('cookbook_counter', { p_key: 'actions', p_increment: false }),
+      ]);
+      if (!active) return;
+      if (!visitResult.error && Number.isFinite(Number(visitResult.data))) setPublicVisitCount(Number(visitResult.data));
+      else console.warn('Could not load cookbook visit total:', visitResult.error?.message || 'No counter value returned');
+      if (!actionResult.error && Number.isFinite(Number(actionResult.data))) setPublicUseCount(Number(actionResult.data));
+      else console.warn('Could not load cookbook action total:', actionResult.error?.message || 'No counter value returned');
+    };
+    void loadCounters();
     return () => { active = false; };
   }, []);
   const handsFreeRef = useRef(false);
@@ -1728,12 +1734,11 @@ function App() {
   }
   async function trackCookbookUse() {
     try {
-      const response = await fetch('https://counterapi.com/api/gigglelootcoin.github.io/use/little-reds-big-cookbook-actions', { cache: 'no-store' });
-      if (!response.ok) return;
-      const data = await response.json();
-      if (Number.isFinite(Number(data?.value))) setPublicUseCount(Number(data.value));
-    } catch {
-      // Analytics must never interrupt the cookbook if the counter service is unavailable.
+      const { data, error } = await supabase.rpc('cookbook_counter', { p_key: 'actions', p_increment: true });
+      if (error) throw error;
+      if (Number.isFinite(Number(data))) setPublicUseCount(Number(data));
+    } catch (error) {
+      console.warn('Cookbook activity count could not be updated:', error);
     }
   }
   async function ask(text = input) {
@@ -2152,6 +2157,29 @@ function App() {
         </div>
         </div>
       </header>
+      {page === 'home' && (
+        <section aria-label="Little Red’s cookbook community activity" style={{position:'relative',zIndex:2,margin:'12px auto 20px',width:'min(100% - 24px,1080px)',padding:'14px clamp(12px,3vw,22px)',border:'1px solid #74404b',borderRadius:18,background:'linear-gradient(115deg,#28131b 0%,#160f14 55%,#20131b 100%)',boxShadow:'0 10px 28px rgba(0,0,0,.2)',color:'#fff'}}>
+          <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:10,marginBottom:10,flexWrap:'wrap'}}>
+            <span style={{fontSize:10,fontWeight:800,letterSpacing:'.16em',color:'#e9a1aa'}}>♥ THE LITTLE RED’S COOKBOOK COMMUNITY</span>
+            <span style={{fontSize:10,color:'#e7cbd0'}}>Growing one visit at a time</span>
+          </div>
+          <div style={{display:'grid',gridTemplateColumns:'repeat(3,minmax(0,1fr))',gap:8,textAlign:'center'}}>
+            <div style={{padding:'9px 4px',border:'1px solid #874b58',borderRadius:12,background:'rgba(255,255,255,.045)'}}>
+              <strong style={{display:'block',fontSize:'clamp(20px,5vw,28px)',lineHeight:1.1,color:'#ffd0d5',fontVariantNumeric:'tabular-nums'}}>{publicVisitCount === null ? '…' : publicVisitCount.toLocaleString()}</strong>
+              <span style={{display:'block',fontSize:9,letterSpacing:'.09em',fontWeight:800,color:'#f0c4cb',marginTop:5}}>TOTAL VISITS</span>
+            </div>
+            <div style={{padding:'9px 4px',border:'1px solid #874b58',borderRadius:12,background:'rgba(255,255,255,.045)'}}>
+              <strong style={{display:'block',fontSize:'clamp(20px,5vw,28px)',lineHeight:1.1,color:'#ffd0d5',fontVariantNumeric:'tabular-nums'}}>{publicUseCount === null ? '…' : publicUseCount.toLocaleString()}</strong>
+              <span style={{display:'block',fontSize:9,letterSpacing:'.09em',fontWeight:800,color:'#f0c4cb',marginTop:5}}>COOKBOOK ACTIONS</span>
+            </div>
+            <div style={{padding:'9px 4px',border:'1px solid #874b58',borderRadius:12,background:'rgba(255,255,255,.045)'}}>
+              <strong style={{display:'block',fontSize:'clamp(20px,5vw,28px)',lineHeight:1.1,color:'#ffd0d5',fontVariantNumeric:'tabular-nums'}}>{onlineNowCount === null ? '…' : onlineNowCount.toLocaleString()}</strong>
+              <span style={{display:'block',fontSize:9,letterSpacing:'.09em',fontWeight:800,color:'#f0c4cb',marginTop:5}}>ONLINE NOW</span>
+            </div>
+          </div>
+          <p style={{textAlign:'center',fontSize:10,lineHeight:1.4,color:'#cdb4ba',margin:'9px 0 0'}}>Live totals. Online now counts connected browser sessions, not verified individual people.</p>
+        </section>
+      )}
       {installModalOpen && (
         <div className="install-modal-backdrop" role="presentation" onClick={(event) => { if (event.target === event.currentTarget) setInstallModalOpen(false); }}>
           <section className="install-modal" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
@@ -2399,31 +2427,6 @@ function App() {
               </div>
             </div>
             <div className="signature-bottomline"><span>REAL FOOD · REAL KITCHENS · ENDLESS POSSIBILITIES</span><span>SCROLL TO EXPLORE ↓</span></div>
-          </section>
-          <section aria-label="Little Red's cookbook community activity" style={{margin:'clamp(22px,4vw,42px) auto',width:'min(100% - 32px,1080px)',padding:'clamp(20px,4vw,34px)',border:'1px solid #74404b',borderRadius:24,background:'radial-gradient(ellipse at top,#3a1822 0%,#1b1015 48%,#100d10 100%)',boxShadow:'0 18px 48px rgba(0,0,0,.18)',color:'#fff'}}>
-            <div style={{textAlign:'center',marginBottom:22}}>
-              <span style={{fontSize:10,fontWeight:800,letterSpacing:'.22em',color:'#e9a1aa'}}>A COMMUNITY GROWING TOGETHER</span>
-              <h2 style={{fontFamily:'Georgia,serif',fontSize:'clamp(25px,4vw,38px)',fontWeight:500,margin:'9px 0 6px'}}>Every visit adds to the story.</h2>
-              <p style={{margin:0,color:'#e7cbd0',fontSize:14}}>Thank you for being part of Little Red’s kitchen.</p>
-            </div>
-            <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(150px,1fr))',gap:12}}>
-              <div style={{padding:'20px 12px',textAlign:'center',border:'1px solid #874b58',borderRadius:16,background:'rgba(255,255,255,.045)'}}>
-                <div aria-hidden="true" style={{fontSize:21,marginBottom:8}}>◉</div>
-                <strong style={{display:'block',fontSize:'clamp(27px,4vw,36px)',lineHeight:1.1,color:'#ffd0d5',fontVariantNumeric:'tabular-nums'}}>{publicVisitCount === null ? '—' : publicVisitCount.toLocaleString()}</strong>
-                <span style={{display:'block',fontSize:10,letterSpacing:'.15em',fontWeight:800,color:'#f0c4cb',marginTop:8}}>TOTAL VISITS</span>
-              </div>
-              <div style={{padding:'20px 12px',textAlign:'center',border:'1px solid #874b58',borderRadius:16,background:'rgba(255,255,255,.045)'}}>
-                <div aria-hidden="true" style={{fontSize:21,marginBottom:8}}>✧</div>
-                <strong style={{display:'block',fontSize:'clamp(27px,4vw,36px)',lineHeight:1.1,color:'#ffd0d5',fontVariantNumeric:'tabular-nums'}}>{publicUseCount === null ? '—' : publicUseCount.toLocaleString()}</strong>
-                <span style={{display:'block',fontSize:10,letterSpacing:'.15em',fontWeight:800,color:'#f0c4cb',marginTop:8}}>COOKBOOK ACTIONS</span>
-              </div>
-              <div style={{padding:'20px 12px',textAlign:'center',border:'1px solid #874b58',borderRadius:16,background:'rgba(255,255,255,.045)'}}>
-                <div aria-hidden="true" style={{fontSize:21,marginBottom:8}}>●</div>
-                <strong style={{display:'block',fontSize:'clamp(27px,4vw,36px)',lineHeight:1.1,color:'#ffd0d5',fontVariantNumeric:'tabular-nums'}}>{onlineNowCount === null ? '—' : onlineNowCount.toLocaleString()}</strong>
-                <span style={{display:'block',fontSize:10,letterSpacing:'.15em',fontWeight:800,color:'#f0c4cb',marginTop:8}}>ONLINE NOW</span>
-              </div>
-            </div>
-            <p style={{textAlign:'center',fontSize:11,lineHeight:1.5,color:'#cdb4ba',margin:'17px 0 0'}}>Visits count page openings. Actions count selected cookbook interactions. Online now counts connected browser sessions, not verified individual people.</p>
           </section>
           <section className="editorial-ribbon"><span>COOK WITH WHAT YOU HAVE</span><i>✳</i><span>FOLLOW YOUR APPETITE</span><i>✳</i><span>MAKE IT YOURS</span></section>
           <section className="red-welcome-letter" aria-labelledby="red-welcome-title">
@@ -3173,21 +3176,6 @@ function App() {
       )}
       <footer>
         <b>LITTLE RED’S BIG COOKBOOK AND AI HELPER</b>
-        <div aria-label="Live cookbook activity totals" style={{display:'grid',gridTemplateColumns:'repeat(3,minmax(0,1fr))',gap:8,width:'min(100%,520px)',margin:'14px auto',textAlign:'center'}}>
-          <div style={{padding:'14px 10px',border:'1px solid #743744',borderRadius:12,background:'linear-gradient(145deg,#241116,#100d10)'}}>
-            <strong style={{display:'block',fontSize:24,color:'#ff8b91',fontVariantNumeric:'tabular-nums'}}>{publicVisitCount === null ? '—' : publicVisitCount.toLocaleString()}</strong>
-            <span style={{fontSize:10,letterSpacing:1.4,fontWeight:800}}>TOTAL VISITS</span>
-          </div>
-          <div style={{padding:'14px 10px',border:'1px solid #743744',borderRadius:12,background:'linear-gradient(145deg,#241116,#100d10)'}}>
-            <strong style={{display:'block',fontSize:24,color:'#ff8b91',fontVariantNumeric:'tabular-nums'}}>{publicUseCount === null ? '—' : publicUseCount.toLocaleString()}</strong>
-            <span style={{fontSize:10,letterSpacing:1.4,fontWeight:800}}>COOKBOOK ACTIONS</span>
-          </div>
-          <div style={{padding:'14px 8px',border:'1px solid #743744',borderRadius:12,background:'linear-gradient(145deg,#241116,#100d10)'}}>
-            <strong style={{display:'block',fontSize:24,color:'#ff8b91',fontVariantNumeric:'tabular-nums'}}>{onlineNowCount === null ? '—' : onlineNowCount.toLocaleString()}</strong>
-            <span style={{fontSize:10,letterSpacing:1.1,fontWeight:800}}>ONLINE NOW</span>
-          </div>
-        </div>
-        <small style={{maxWidth:420,margin:'0 auto',lineHeight:1.5}}>Visits count page openings. Actions count AI Helper questions and selected cookbook explorations. Online now counts connected browser sessions in real time; one person using multiple tabs or devices may count more than once. No names, account details or chat text are shared. Counter by <a href="https://counterapi.com/" target="_blank" rel="noopener noreferrer">CounterAPI</a>.</small>
         <span>Created by LittleRedBigSmile</span>
         <span>Good food. Big flavours. Useful ideas. Your kitchen, your way.</span>
         <a href="https://m.youtube.com/channel/UCESaIz5i9XJp1Gk7OV_l28g" target="_blank" rel="noopener noreferrer">About the creator</a>
