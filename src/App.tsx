@@ -6,6 +6,7 @@ import { CommunityHub, CommunityStatsStrip, KitchenStudio } from './CommunityKit
 import YourKitchen from './YourKitchen';
 import TestimonialsAndTruths from './TestimonialsAndTruths';
 import CommunityModeration from './CommunityModeration';
+import ReportIssue from './ReportIssue';
 import AuthScreen from './AuthScreen';
 import { scaledIngredient, findIngredientMatches } from './recipe-utils.js';
 import {
@@ -928,7 +929,7 @@ const nav = [
   ['kitchen', 'Kitchen Studio'],
   ['your-kitchen', 'Your Kitchen'],
   ['testimonials', 'Testimonials & Truths'],
-  ['moderation', 'Moderation Centre'],
+  ['report-issue', 'Report an Issue'],
   ['tips', 'Tips & How To’s'],
   ['hydration', 'Hydration & Water'],
   ['grow', 'Grow Your Own'],
@@ -2521,6 +2522,8 @@ function App() {
         <YourKitchen user={authUser} onSignIn={() => setPage('account')} />
       ) : page === 'testimonials' ? (
         <TestimonialsAndTruths />
+      ) : page === 'report-issue' ? (
+        <ReportIssue />
       ) : page === 'moderation' ? (
         <CommunityModeration user={authUser} />
             ) : page === 'grow' ? (
