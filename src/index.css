@@ -4309,3 +4309,90 @@ body>.winter-atmosphere .winter-atmosphere-shade{
 
 /* Keep the cookbook video bright and visible behind the share dialog. */
 .cookbook-share-backdrop{background:rgba(0,0,0,.10)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+
+/* Share window visual refresh — premium red, warm gold and a lighter glass finish. */
+.cookbook-share-backdrop{
+  background:rgba(0,0,0,.08)!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  padding:14px!important;
+}
+.cookbook-share-modal{
+  width:min(100%,460px)!important;
+  max-height:calc(100dvh - 28px)!important;
+  padding:22px!important;
+  border:1px solid rgba(226,174,119,.72)!important;
+  border-radius:22px!important;
+  background:linear-gradient(145deg,rgba(35,17,22,.88),rgba(12,11,14,.84))!important;
+  box-shadow:0 18px 55px rgba(0,0,0,.42),0 0 0 1px rgba(255,255,255,.035) inset!important;
+  -webkit-backdrop-filter:blur(7px)!important;
+  backdrop-filter:blur(7px)!important;
+}
+.cookbook-share-modal>div:first-of-type{
+  border-radius:16px 16px 12px 12px!important;
+  box-shadow:0 8px 22px rgba(0,0,0,.22)!important;
+}
+.cookbook-share-modal h2{
+  text-wrap:balance;
+  text-shadow:0 2px 18px rgba(0,0,0,.35);
+}
+.cookbook-share-modal img[alt^="Scan to open"]{
+  width:clamp(132px,38vw,190px)!important;
+  height:clamp(132px,38vw,190px)!important;
+}
+.cookbook-share-modal>div:has(>img[alt^="Scan to open"]){
+  border-radius:18px!important;
+  border:1px solid #e2c99f!important;
+  box-shadow:0 12px 28px rgba(0,0,0,.25)!important;
+}
+.cookbook-share-modal input{
+  border:1px solid rgba(226,174,119,.55)!important;
+  border-radius:11px!important;
+  min-height:46px!important;
+}
+.cookbook-share-actions{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:10px!important;
+  background:linear-gradient(180deg,rgba(17,12,14,.15),rgba(17,12,14,.92) 28%)!important;
+  padding:12px 0 max(10px,env(safe-area-inset-bottom))!important;
+}
+.cookbook-share-actions>button{
+  min-width:0!important;
+  min-height:50px!important;
+  border-radius:12px!important;
+  font-size:12px!important;
+  font-weight:900!important;
+  letter-spacing:.6px!important;
+  box-shadow:0 5px 14px rgba(0,0,0,.2)!important;
+  transition:transform .15s ease,filter .15s ease!important;
+}
+.cookbook-share-actions>button:active{transform:scale(.98)}
+.cookbook-share-actions>button:first-child{
+  background:linear-gradient(135deg,#c74750,#922535)!important;
+  border:1px solid rgba(255,218,188,.28)!important;
+}
+.cookbook-share-actions>button:last-child{
+  background:linear-gradient(135deg,rgba(91,42,49,.94),rgba(37,20,25,.96))!important;
+  border:1px solid rgba(226,174,119,.65)!important;
+}
+@media(max-width:520px){
+  .cookbook-share-backdrop{padding:8px!important}
+  .cookbook-share-modal{
+    width:100%!important;
+    max-height:calc(100dvh - 16px)!important;
+    padding:15px!important;
+    border-radius:18px!important;
+  }
+  .cookbook-share-modal>div:first-of-type{
+    height:92px!important;
+    margin:-15px -15px 13px!important;
+  }
+  .cookbook-share-modal h2{font-size:clamp(22px,6vw,28px)!important;margin:8px 12px!important}
+  .cookbook-share-modal img[alt^="Scan to open"]{
+    width:clamp(128px,37vw,160px)!important;
+    height:clamp(128px,37vw,160px)!important;
+  }
+  .cookbook-share-actions{gap:8px!important}
+  .cookbook-share-actions>button{min-height:50px!important;padding:10px 4px!important;font-size:11px!important}
+}
