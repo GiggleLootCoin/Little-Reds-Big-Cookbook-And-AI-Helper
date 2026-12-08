@@ -1217,9 +1217,9 @@ function App() {
     try { localStorage.setItem('little-red-seasonal-motion', seasonalMotion ? 'on' : 'off'); } catch {}
   }, [seasonalMotion]);
   const [favoriteMusicOpen, setFavoriteMusicOpen] = useState(true);
-  const [favoriteMusicSize, setFavoriteMusicSize] = useState<'tiny' | 'small' | 'large'>('tiny');
-  const [favoriteMusicWidth, setFavoriteMusicWidth] = useState(216);
-  const [favoriteMusicHeight, setFavoriteMusicHeight] = useState(270);
+  const [favoriteMusicSize, setFavoriteMusicSize] = useState<'tiny' | 'small' | 'large'>('small');
+  const [favoriteMusicWidth, setFavoriteMusicWidth] = useState(300);
+  const [favoriteMusicHeight, setFavoriteMusicHeight] = useState(230);
   const [favoriteMusicPosition, setFavoriteMusicPosition] = useState<{ x: number; y: number } | null>(null);
   const [favoriteMusicPrefsReady, setFavoriteMusicPrefsReady] = useState(false);
   const [musicOpen, setMusicOpen] = useState(false);
@@ -1327,8 +1327,8 @@ function App() {
     return () => window.removeEventListener('resize', keepPlayerVisible);
   }, [favoriteMusicWidth, favoriteMusicHeight]);
   function resizeFavoriteMusic(size: 'tiny' | 'small' | 'large') {
-    const width = Math.max(150, Math.min(window.innerWidth - 16, size === 'tiny' ? 180 : size === 'small' ? 240 : 340));
-    const height = Math.max(120, Math.min(window.innerHeight - 16, size === 'tiny' ? 150 : size === 'small' ? 210 : 300));
+    const width = Math.max(150, Math.min(window.innerWidth - 16, size === 'tiny' ? 220 : size === 'small' ? 300 : 340));
+    const height = Math.max(120, Math.min(window.innerHeight - 16, size === 'tiny' ? 165 : size === 'small' ? 230 : 270));
     setFavoriteMusicSize(size);
     setFavoriteMusicWidth(width);
     setFavoriteMusicHeight(height);
@@ -2445,7 +2445,7 @@ function App() {
           onPointerDown={e => { if ((e.target as HTMLElement).closest('button')) return; const rect = e.currentTarget.parentElement!.getBoundingClientRect(); favoriteMusicDrag.current = { pointerId: e.pointerId, startX: e.clientX, startY: e.clientY, originX: rect.left, originY: rect.top }; e.currentTarget.parentElement!.setPointerCapture(e.pointerId); e.preventDefault(); }}
           onKeyDown={e => { if ((e.target as HTMLElement).closest('button')) return; const rect = e.currentTarget.parentElement!.getBoundingClientRect(); const step = e.shiftKey ? 40 : 16; let x = rect.left; let y = rect.top; if (e.key === 'ArrowLeft') x -= step; else if (e.key === 'ArrowRight') x += step; else if (e.key === 'ArrowUp') y -= step; else if (e.key === 'ArrowDown') y += step; else return; e.preventDefault(); setFavoriteMusicPosition({ x: Math.max(0, Math.min(window.innerWidth - rect.width, x)), y: Math.max(0, Math.min(window.innerHeight - rect.height, y)) }); }}
         >
-          <span><b>A FEW INSTRUMENTAL FAVOURITES</b><small>PRESS PLAY WHEN YOU FANCY IT · DRAG TO MOVE</small></span>
+          <span><b>RED’S VIDEO PLAYER</b><small>INSTRUMENTAL FAVOURITES · DRAG TO MOVE</small></span>
           <div className="red-favourite-music-actions">
             <button type="button" onPointerDown={e => e.stopPropagation()} onClick={() => resizeFavoriteMusic('tiny')} aria-label="Make music player tiny">S</button>
             <button type="button" onPointerDown={e => e.stopPropagation()} onClick={() => resizeFavoriteMusic('small')} aria-label="Make music player small">M</button>
@@ -2463,7 +2463,7 @@ function App() {
           referrerPolicy="strict-origin-when-cross-origin"
           allowFullScreen
         />
-        <small className="red-favourite-music-note">Just a small handful of my favourite instrumental background videos. Nothing plays automatically — press play if you fancy listening, or close the player if you would rather not. I have plenty more favourites, with and without lyrics, for anyone who enjoys a bit of music while they cook.</small>
+        
         <div className="red-favourite-music-resize" role="button" tabIndex={0} aria-label="Resize the music window. Use arrow keys when focused." onKeyDown={e => { const step = e.shiftKey ? 40 : 16; let width = favoriteMusicWidth; let height = favoriteMusicHeight; if (e.key === 'ArrowRight') width = Math.min(window.innerWidth - 16, width + step); else if (e.key === 'ArrowLeft') width = Math.max(150, width - step); else if (e.key === 'ArrowDown') height = Math.min(window.innerHeight - 16, height + step); else if (e.key === 'ArrowUp') height = Math.max(120, height - step); else return; e.preventDefault(); setFavoriteMusicWidth(width); setFavoriteMusicHeight(height); setFavoriteMusicPosition(current => current ? { x: Math.max(0, Math.min(window.innerWidth - width, current.x)), y: Math.max(0, Math.min(window.innerHeight - height, current.y)) } : null); }} onPointerDown={e => { e.stopPropagation(); const rect = e.currentTarget.parentElement!.getBoundingClientRect(); favoriteMusicResize.current = { pointerId: e.pointerId, startX: e.clientX, startY: e.clientY, width: rect.width, height: rect.height }; e.currentTarget.parentElement!.setPointerCapture(e.pointerId); e.preventDefault(); }} />
       </section>
       {!favoriteMusicOpen && <button type="button" className="red-favourite-music-toggle" onClick={() => setFavoriteMusicOpen(true)}>♥ MUSIC</button>}
