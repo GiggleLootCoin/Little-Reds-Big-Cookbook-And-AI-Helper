@@ -8,19 +8,27 @@ function visitorId(){
   try { let id=localStorage.getItem('little-red-community-visitor-v1'); if(!id){id='visitor-'+crypto.randomUUID();localStorage.setItem('little-red-community-visitor-v1',id);} return id; }
   catch { return 'visitor-'+Math.random().toString(36).slice(2)+Date.now(); }
 }
-function Counter({value,label,why}:{value:number;label:string;why:string}){
- return <article className="community-stat"><strong>{Number(value||0).toLocaleString()}</strong><b>{label}</b><small>{why}</small></article>;
-}
-export function CommunityStatsStrip({onlineNow=0}:{onlineNow?:number}){
+export function CommunityStatsStrip(){
  const [stats,setStats]=useState<Stats>(zero);
+ const [loved,setLoved]=useState(()=>{try{return localStorage.getItem('little-red-cookbook-loved-v1')==='yes';}catch{return false;}});
+ const [saving,setSaving]=useState(false);
  useEffect(()=>{let alive=true;supabase.rpc('cookbook_community_stats').then(({data,error})=>{if(!alive||error)return;setStats({...zero,...data});});return()=>{alive=false;};},[]);
- return <section className="community-stats-wrap" aria-label="Cookbook community statistics">
-  <div className="community-stats-heading"><span>♥ OUR COMMUNITY</span></div>
-  <div className="community-stats-grid">
-   <Counter value={stats.visits} label="VISITS" why="Times the cookbook has been visited"/>
-   <Counter value={onlineNow} label="HERE NOW" why="People browsing right now"/>
-   <Counter value={stats.recipes_saved} label="RECIPES SAVED" why="Recipes saved for later"/>
-  </div> </section>;
+ const love=async()=>{
+  if(loved||saving)return;
+  setLoved(true);setSaving(true);
+  try{localStorage.setItem('little-red-cookbook-loved-v1','yes');}catch{}
+  setStats(current=>({...current,community_hearts:current.community_hearts+1}));
+  const {error}=await supabase.rpc('cookbook_increment_community_counter',{p_key:'community_hearts'});
+  if(error){setStats(current=>({...current,community_hearts:Math.max(0,current.community_hearts-1)}));setLoved(false);try{localStorage.removeItem('little-red-cookbook-loved-v1');}catch{}}
+  setSaving(false);
+ };
+ return <section className="community-stats-wrap" aria-label="Cookbook views and love">
+  <div className="community-stats-heading"><span>♥ A LITTLE LOVE GOES A LONG WAY</span></div>
+  <div className="community-stats-grid community-stats-two">
+   <article className="community-stat"><b>VIEWED</b><strong>{Number(stats.visits||0).toLocaleString()}</strong><small>Cookbook visits</small></article>
+   <article className="community-stat community-love-stat"><b>LOVED</b><button type="button" className={loved?'community-love-button is-loved':'community-love-button'} onClick={()=>void love()} disabled={loved||saving} aria-pressed={loved} aria-label={loved?'You have loved this cookbook':'Show this cookbook some love'}>{loved?'♥':'♡'}</button><strong>{Number(stats.community_hearts||0).toLocaleString()}</strong><small>{loved?'Thanks for the love!':'Tap the heart to show some love'}</small></article>
+  </div>
+ </section>;
 }
 export function CommunityHub({onlineNow=0,freeNote=''}:{onlineNow?:number;freeNote?:string}){
  const [dishes,setDishes]=useState<Dish[]>([]);
