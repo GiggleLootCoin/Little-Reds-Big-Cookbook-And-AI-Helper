@@ -1352,7 +1352,20 @@ function App() {
     "Back in the kitchen, where the good stuff happens!"
   ];
   const [welcomeBackLine] = useState(() => welcomeBackLines[Math.floor(Math.random() * welcomeBackLines.length)]);
-  const kitchenDishOfDay = data[(new Date().getUTCFullYear() + new Date().getUTCDate()) % data.length];
+  const [dailyDateKey, setDailyDateKey] = useState(() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); });
+  useEffect(() => {
+    const now = new Date();
+    const nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 2).getTime();
+    const timer = window.setTimeout(() => {
+      const d = new Date();
+      setDailyDateKey(d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'));
+    }, Math.max(1000, nextMidnight - now.getTime()));
+    return () => window.clearTimeout(timer);
+  }, [dailyDateKey]);
+  const dailyDateParts = dailyDateKey.split('-').map(Number);
+  const dailyDayNumber = Math.floor(Date.UTC(dailyDateParts[0], dailyDateParts[1] - 1, dailyDateParts[2]) / 86400000);
+  const kitchenDishOfDay = recipeData[((dailyDayNumber % recipeData.length) + recipeData.length) % recipeData.length];
+  const sweetTreatOfDay = sweetTreats[((dailyDayNumber % sweetTreats.length) + sweetTreats.length) % sweetTreats.length];
   const welcomeName = String(authUser?.user_metadata?.full_name || authUser?.user_metadata?.name || authUser?.user_metadata?.display_name || "there").trim().split(/\s+/)[0] || "there";
   const [heroSlide, setHeroSlide] = useState(0);
   const [page, setPage] = useState('home'),
@@ -2468,6 +2481,21 @@ function App() {
              <div className="kitchen-day-photo"><img src={kitchenDishOfDay.image} alt={kitchenDishOfDay.name} loading="eager" onError={showFoodFallback}/><span>FRESH PICK · {new Date().toLocaleDateString(undefined,{weekday:'long'})}</span></div>
              <div className="kitchen-day-copy"><small>THE LITTLE RED’S KITCHEN OF THE DAY</small><h2>{kitchenDishOfDay.name}</h2><p>{kitchenDishOfDay.intro}</p><div><span>{kitchenDishOfDay.time} MINUTES</span><span>{kitchenDishOfDay.region.toUpperCase()}</span></div><button type="button" onClick={()=>{void trackCookbookUse();setActive(kitchenDishOfDay);setServings(kitchenDishOfDay.servings||4);}}>COOK TODAY’S FEATURE ↗</button></div>
            </section>
+          <section className="daily-picks-grid" aria-label="Today's dish and sweet treat">
+            <article className="daily-pick-card daily-dish-card">
+              <div className="daily-pick-photo"><img src={kitchenDishOfDay.image} alt={kitchenDishOfDay.name} loading="eager" onError={showFoodFallback}/><span>MADE FOR TODAY · {dailyDateKey}</span></div>
+              <div className="daily-pick-copy"><small>THE DISH OF THE DAY</small><h2>{kitchenDishOfDay.name}</h2><p>{kitchenDishOfDay.intro}</p><div className="daily-pick-meta"><span><Clock size={14}/> {kitchenDishOfDay.time} MIN</span><span>{kitchenDishOfDay.region}</span></div><button type="button" onClick={()=>{void trackCookbookUse();setActive(kitchenDishOfDay);setServings(kitchenDishOfDay.servings||4);}}>COOK TODAY’S DISH <span>↗</span></button></div>
+            </article>
+            <article className="daily-pick-card daily-sweet-card">
+              <div className="daily-pick-photo"><img src={sweetTreatOfDay.image} alt={sweetTreatOfDay.name} loading="eager" onError={showFoodFallback}/><span>A LITTLE SOMETHING SWEET · {dailyDateKey}</span></div>
+              <div className="daily-pick-copy"><small>THE SWEET TREAT OF THE DAY</small><h2>{sweetTreatOfDay.name}</h2><p>{sweetTreatOfDay.intro}</p><div className="daily-pick-meta"><span><Clock size={14}/> {sweetTreatOfDay.time} MIN</span><span>{sweetTreatOfDay.region}</span></div><button type="button" onClick={()=>{void trackCookbookUse();setActive(sweetTreatOfDay);setServings(sweetTreatOfDay.servings||4);}}>MAKE TODAY’S TREAT <span>↗</span></button></div>
+            </article>
+          </section>
+          <section className="your-kitchen-home-cta">
+            <div className="your-kitchen-cta-icon"><ChefHat size={30}/></div>
+            <div className="your-kitchen-cta-copy"><small>A LITTLE CORNER THAT’S ALL YOURS</small><h2>Your Kitchen</h2><p>Create your own kitchen space, add your profile and banner, and make it yours.</p></div>
+            <button type="button" onClick={()=>{void trackCookbookUse();setPage('your-kitchen');setActive(null);window.scrollTo({top:0,behavior:'smooth'});}}>OPEN YOUR KITCHEN <span>↗</span></button>
+          </section>
           <section className="opening-slideshow" aria-label="Featured cookbook and food photography">
             <div className="opening-slide-frame">
               {[
