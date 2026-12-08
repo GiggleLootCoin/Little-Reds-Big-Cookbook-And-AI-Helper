@@ -1356,6 +1356,7 @@ function App() {
   const welcomeName = String(authUser?.user_metadata?.full_name || authUser?.user_metadata?.name || authUser?.user_metadata?.display_name || "there").trim().split(/\s+/)[0] || "there";
   const [heroSlide, setHeroSlide] = useState(0);
   const [page, setPage] = useState('home'),
+    [menuOpen, setMenuOpen] = useState(false),
     [gallery, setGallery] = useState<GalleryImage[]>([]),
     [galleryReady, setGalleryReady] = useState(false),
     [query, setQuery] = useState(''),
