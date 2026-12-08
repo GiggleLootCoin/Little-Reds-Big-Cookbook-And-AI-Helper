@@ -4814,3 +4814,21 @@ body{color:var(--ink);background:var(--paper)}
 @media(max-width:360px){
   .app .cookbook-header-controls nav button{flex-basis:calc(50% - 5px)!important}
 }
+
+
+/* Premium slide-out navigation: all original destinations remain available. */
+.app .lr-menu-trigger{position:fixed!important;z-index:10020!important;top:max(12px,env(safe-area-inset-top))!important;left:12px!important;width:46px!important;height:46px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;border:1px solid rgba(232,194,151,.48)!important;border-radius:15px!important;background:rgba(20,12,16,.48)!important;color:#fff!important;box-shadow:0 5px 18px rgba(0,0,0,.16)!important;backdrop-filter:blur(7px)!important;-webkit-backdrop-filter:blur(7px)!important;cursor:pointer!important}
+.app .lr-menu-trigger span{display:block;width:19px;height:2px;border-radius:2px;background:#f2d5b3}
+.lr-drawer-scrim{position:fixed;inset:0;z-index:10030;background:rgba(4,3,5,.36);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);display:flex;align-items:stretch;justify-content:flex-start}
+.lr-navigation-drawer{width:min(88vw,370px);height:100%;box-sizing:border-box;overflow-y:auto;padding:calc(18px + env(safe-area-inset-top)) 17px calc(20px + env(safe-area-inset-bottom));background:rgba(25,15,20,.91);border-right:1px solid rgba(226,187,145,.3);box-shadow:18px 0 48px rgba(0,0,0,.28);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:#fff1e4}
+.lr-drawer-heading{display:flex;justify-content:space-between;align-items:center;padding:8px 2px 18px;border-bottom:1px solid rgba(238,202,164,.2)}
+.lr-drawer-heading small{font-size:10px;letter-spacing:3px;color:#d9ad83;font-weight:900}
+.lr-drawer-heading h2{font:28px Georgia,serif;margin:4px 0 0;color:#fff0df}
+.lr-drawer-heading>button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(238,202,164,.3);background:rgba(255,255,255,.06);color:#fff;font-size:27px}
+.lr-drawer-links{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:17px 0}
+.lr-drawer-links button,.lr-drawer-utilities button{min-height:43px;text-align:left;padding:10px 11px;border-radius:11px;border:1px solid rgba(238,202,164,.16);background:rgba(255,255,255,.055);color:#f8eade;font-size:12px;font-weight:650;line-height:1.25}
+.lr-drawer-links button.active{background:linear-gradient(135deg,rgba(166,59,67,.78),rgba(104,38,48,.78));border-color:rgba(235,191,143,.65);color:#fff}
+.lr-drawer-utilities{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding-top:14px;border-top:1px solid rgba(238,202,164,.2)}
+.lr-drawer-utilities button{font-size:10px;letter-spacing:.04em;text-align:center;background:rgba(123,47,56,.34)}
+.app .cookbook-header-controls nav,.app .cookbook-header-controls .header-actions{display:none!important}
+@media(max-width:760px){.app .lr-menu-trigger{top:max(9px,env(safe-area-inset-top))!important;left:9px!important;width:43px!important;height:43px!important}.lr-navigation-drawer{width:min(90vw,360px)}}
