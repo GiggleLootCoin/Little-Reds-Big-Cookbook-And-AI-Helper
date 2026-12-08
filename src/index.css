@@ -5014,3 +5014,18 @@ body>.winter-atmosphere .winter-atmosphere-shade{background:linear-gradient(180d
 .community-stats-three .community-love-button{width:25px!important;height:25px!important;margin:0 auto!important;font-size:20px!important;border:0!important;background:transparent!important}
 .community-stats-three .community-love-stat{gap:1px!important}
 @media(max-width:380px){.community-stats-wrap{width:calc(100% - 20px)!important;padding:8px!important}.community-stats-three{gap:5px!important}.community-stats-three .community-stat{min-height:61px!important;padding:7px 3px!important}.community-stats-three .community-stat>b{font-size:7px!important}.community-stats-three .community-stat>small{font-size:7px!important}}
+
+
+/* Homepage glass-style shortcuts above the community counter. */
+.home-quick-actions{width:min(1120px,calc(100% - 28px));margin:16px auto 9px!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
+.home-quick-actions button{min-width:0!important;min-height:88px!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:5px!important;padding:13px 15px!important;border:1px solid rgba(245,211,179,.42)!important;border-radius:15px!important;background:rgba(35,22,28,.43)!important;color:#fff5eb!important;text-align:left!important;box-shadow:0 5px 18px rgba(0,0,0,.12),inset 0 1px rgba(255,255,255,.08)!important;backdrop-filter:blur(5px)!important;-webkit-backdrop-filter:blur(5px)!important}
+.home-quick-actions button .quick-action-title{display:block!important;font-size:13px!important;font-weight:950!important;letter-spacing:.09em!important;color:#fff7ef!important;line-height:1.2!important}
+.home-quick-actions button>b{font-size:9px!important;letter-spacing:.055em!important;line-height:1.35!important;color:#f2d1b5!important}
+.home-quick-actions button>small{font-size:8px!important;letter-spacing:.08em!important;color:#e4c5b0!important}
+.home-quick-actions .quick-kitchen{border-color:rgba(237,190,147,.52)!important;background:rgba(91,40,47,.48)!important}
+.home-quick-actions .quick-ai{background:rgba(126,43,55,.48)!important}
+.home-quick-actions .quick-chat{background:rgba(39,32,39,.48)!important}
+.community-stats-wrap{background:rgba(22,16,21,.43)!important;border-color:rgba(230,194,160,.28)!important;box-shadow:0 5px 18px rgba(0,0,0,.12),inset 0 1px rgba(255,255,255,.045)!important;backdrop-filter:blur(5px)!important;-webkit-backdrop-filter:blur(5px)!important;margin:8px auto 15px!important}
+.community-stats-three .community-love-button{width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0 auto!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;outline:0!important;color:#ef9aa2!important;font-size:21px!important;line-height:1!important}
+.community-stats-three .community-love-button.is-loved{background:transparent!important;border:0!important;color:#ff7180!important}
+@media(max-width:620px){.home-quick-actions{width:calc(100% - 22px)!important;grid-template-columns:1fr!important;gap:7px!important;margin:10px auto 7px!important}.home-quick-actions button{min-height:0!important;padding:10px 13px!important;gap:3px!important}.home-quick-actions button .quick-action-title{font-size:12px!important}.home-quick-actions button>b{font-size:9px!important}.community-stats-wrap{margin-top:7px!important}}
