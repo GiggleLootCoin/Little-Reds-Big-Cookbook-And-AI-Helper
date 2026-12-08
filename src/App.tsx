@@ -2490,7 +2490,7 @@ function App() {
         <main className="editorial-home">
            <section className="home-quick-actions" aria-label="Quick access">
              <button type="button" className="quick-kitchen" onClick={()=>{void trackCookbookUse();setPage('your-kitchen');setActive(null);window.scrollTo({top:0,behavior:'smooth'});}}><ChefHat size={21}/><span>YOUR KITCHEN</span><b>OPEN YOUR SPACE ↗</b></button>
-             <button type="button" className="quick-ai" onClick={()=>{void trackCookbookUse();setPage('assistant');window.scrollTo({top:0,behavior:'smooth'});}}><WandSparkles size={21}/><span>AI HELPER</span><b>ASK RED ↗</b></button>
+             <button type="button" className="quick-ai" onClick={()=>{void trackCookbookUse();setPage('assistant');window.scrollTo({top:0,behavior:'smooth'});}}><WandSparkles size={21}/><span>AI HELPER</span><b>ASK YOUR AI HELPER ↗</b></button>
              <button type="button" className="quick-chat" onClick={()=>{void trackCookbookUse();startNewChat();window.scrollTo({top:0,behavior:'smooth'});}}><MessageCircle size={21}/><span>LIVE CHAT</span><b>START CHATTING ↗</b></button>
            </section>
           <section className="daily-picks-grid" aria-label="Today's dish and sweet treat">
