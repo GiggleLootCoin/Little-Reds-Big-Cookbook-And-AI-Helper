@@ -2445,7 +2445,7 @@ function App() {
           onPointerDown={e => { if ((e.target as HTMLElement).closest('button')) return; const rect = e.currentTarget.parentElement!.getBoundingClientRect(); favoriteMusicDrag.current = { pointerId: e.pointerId, startX: e.clientX, startY: e.clientY, originX: rect.left, originY: rect.top }; e.currentTarget.parentElement!.setPointerCapture(e.pointerId); e.preventDefault(); }}
           onKeyDown={e => { if ((e.target as HTMLElement).closest('button')) return; const rect = e.currentTarget.parentElement!.getBoundingClientRect(); const step = e.shiftKey ? 40 : 16; let x = rect.left; let y = rect.top; if (e.key === 'ArrowLeft') x -= step; else if (e.key === 'ArrowRight') x += step; else if (e.key === 'ArrowUp') y -= step; else if (e.key === 'ArrowDown') y += step; else return; e.preventDefault(); setFavoriteMusicPosition({ x: Math.max(0, Math.min(window.innerWidth - rect.width, x)), y: Math.max(0, Math.min(window.innerHeight - rect.height, y)) }); }}
         >
-          <span><b>RED’S VIDEO PLAYER</b><small>INSTRUMENTAL FAVOURITES · DRAG TO MOVE</small></span>
+          <span><b>RED’S VIDEO PLAYER</b><small>INSTRUMENTAL FAVOURITES</small><small className="red-favourite-music-hint">Movable · Resizable · Floating video player</small></span>
           <div className="red-favourite-music-actions">
             <button type="button" onPointerDown={e => e.stopPropagation()} onClick={() => resizeFavoriteMusic('tiny')} aria-label="Make music player tiny">S</button>
             <button type="button" onPointerDown={e => e.stopPropagation()} onClick={() => resizeFavoriteMusic('small')} aria-label="Make music player small">M</button>
