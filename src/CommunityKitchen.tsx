@@ -15,14 +15,14 @@ export function CommunityStatsStrip({onlineNow=0}:{onlineNow?:number}){
  const [stats,setStats]=useState<Stats>(zero);
  useEffect(()=>{let alive=true;supabase.rpc('cookbook_community_stats').then(({data,error})=>{if(!alive||error)return;setStats({...zero,...data});});return()=>{alive=false;};},[]);
  return <section className="community-stats-wrap" aria-label="Cookbook community statistics">
-  <div className="community-stats-heading"><span>♥ THE LITTLE RED’S COOKBOOK COMMUNITY</span><small>Every visit, recipe and shared moment counts</small></div>
+  <div className="community-stats-heading"><span>♥ OUR LITTLE RED COMMUNITY</span><small>A growing kitchen, made better together</small></div>
   <div className="community-stats-grid">
-   <Counter value={stats.visits} label="TOTAL VISITS" why="Shows our reach"/>
-   <Counter value={stats.actions} label="COOKBOOK ACTIONS" why="Shows engagement"/>
-   <Counter value={onlineNow} label="ONLINE NOW" why="Live connected sessions"/>
-   <Counter value={stats.recipes_saved} label="RECIPES SAVED" why="Shows usefulness"/>
-   <Counter value={stats.community_hearts} label="COMMUNITY HEARTS" why="Shows appreciation"/>
-   <Counter value={stats.dishes_shared} label="DISHES SHARED" why="Shows participation"/>
+   <Counter value={stats.visits} label="VISITS TO OUR KITCHEN" why="Every visit helps our little community grow"/>
+   <Counter value={stats.actions} label="MOMENTS IN THE KITCHEN" why="Recipes explored, saved and enjoyed"/>
+   <Counter value={onlineNow} label="COOKING ALONG NOW" why="Visitors connected right now"/>
+   <Counter value={stats.recipes_saved} label="RECIPES TUCKED AWAY" why="Ideas saved for another day"/>
+   <Counter value={stats.community_hearts} label="LITTLE RED LOVE" why="Hearts shared by the community"/>
+   <Counter value={stats.dishes_shared} label="DISHES FROM OUR TABLES" why="Meals and kitchen stories shared"/>
   </div>
  </section>;
 }
