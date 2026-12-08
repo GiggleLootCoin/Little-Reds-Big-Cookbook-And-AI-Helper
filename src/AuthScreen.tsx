@@ -250,7 +250,7 @@ export default function AuthScreen({ user, onContinue }: Props) {
         <button type="button" onClick={onContinue} style={primary}>CONTINUE TO THE COOKBOOK</button>
         <button type="button" disabled={busy} onClick={signOut} style={secondary}>{busy?'PLEASE WAIT…':'SIGN OUT'}</button>
       </> : forgotMode ? <>
-        <p style={copy}>Enter the email address for your account and we’ll send a password reset link.</p>
+        <p style={copy}>Enter the email address for your account and a password reset link will be sent to that address.</p>
         <form onSubmit={sendPasswordReset} style={formStyle}>
           <label style={fieldLabel}>Email address<input type="email" value={email} onChange={e=>setEmail(e.target.value)} autoComplete="email" required style={field}/></label>
           <button type="submit" disabled={busy} style={primary}>{busy?'SENDING…':'SEND RESET LINK'}</button>
