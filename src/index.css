@@ -4902,3 +4902,10 @@ body>.winter-atmosphere .winter-atmosphere-shade{background:linear-gradient(180d
 .community-cooks-stat .community-cooks-icons span{display:inline-flex!important;align-items:center!important;justify-content:center!important}
 .community-cooks-stat>b{max-width:100%!important;text-align:center!important;font-size:clamp(8px,2vw,10px)!important;letter-spacing:.025em!important}
 @media(max-width:360px){.community-cooks-stat .community-cooks-icons{font-size:20px!important;min-height:25px!important}.community-cooks-stat>b{font-size:7.5px!important}}
+
+/* Clean, matching black line-art cook portraits with chef hats. */
+.community-cooks-lineart{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;height:48px!important;margin:0 auto 2px!important;color:currentColor!important}
+.community-cooks-lineart svg{display:block!important;width:94px!important;height:48px!important;max-width:100%!important;overflow:visible!important}
+.community-cooks-lineart svg g{stroke:currentColor!important;fill:none!important}
+.community-cooks-stat>b{max-width:100%!important;text-align:center!important;font-size:clamp(8px,2vw,10px)!important;letter-spacing:.025em!important}
+@media(max-width:360px){.community-cooks-lineart{height:43px!important}.community-cooks-lineart svg{width:84px!important;height:43px!important}}
