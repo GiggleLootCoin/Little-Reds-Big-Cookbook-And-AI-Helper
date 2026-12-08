@@ -2706,6 +2706,19 @@ header .brand-mark img{display:block;width:100%;height:100%;object-fit:cover;bor
 .red-favourite-music-resize{position:absolute;right:0;bottom:0;width:36px;height:36px;z-index:3;cursor:nwse-resize;touch-action:none;border-radius:10px 0 10px 0;background:linear-gradient(135deg,transparent 45%,#f1a28b 46%,#f1a28b 51%,transparent 52%,transparent 64%,#f1a28b 65%,#f1a28b 70%,transparent 71%);opacity:.9}
 .red-favourite-music-toggle{position:fixed;z-index:89;top:12px;right:12px;left:auto;bottom:auto;min-height:32px;padding:0 11px;border:1px solid #a94b5b;border-radius:999px;background:linear-gradient(120deg,#e65043,#872538);color:#fff;font-size:8px;font-weight:900;letter-spacing:.05em;box-shadow:0 8px 26px #0009}
 @media(max-width:520px){.red-favourite-music{top:8px;right:8px;left:auto;bottom:auto}.red-favourite-music-toggle{top:8px;right:8px;left:auto;bottom:auto}}
+@media(max-width:520px){
+.red-favourite-music{width:min(340px,calc(100vw - 16px))!important;min-width:0;max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);padding:7px;border-radius:11px}
+.red-favourite-music-heading{align-items:flex-start;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.red-favourite-music-heading>span{flex:1 1 100%;gap:2px}
+.red-favourite-music-heading b{font-size:11px}
+.red-favourite-music-heading small{font-size:8px}
+.red-favourite-music-heading .red-favourite-music-hint{color:#f0c7bb;font-size:8px;font-weight:700}
+.red-favourite-music-actions{width:100%;justify-content:flex-end;gap:4px;flex-wrap:wrap}
+.red-favourite-music-actions button{min-width:30px;height:28px;font-size:10px}
+.red-favourite-music iframe{width:100%;flex:1 1 auto;min-height:100px;aspect-ratio:16/9}
+.red-favourite-music-resize{width:30px;height:30px}
+}
+
 
 
 /* Clear attribution for AI-authored replies, separate from Red's own words. */
