@@ -5330,3 +5330,47 @@ body > .winter-atmosphere .winter-atmosphere-shade {
   }
   .home-quick-actions button>small { font-size:6px !important; }
 }
+
+
+/* Creator portrait: a clean circular cut-out beside the original cookbook cover. */
+.cookbook-cover-masthead .cookbook-header-creator {
+  position:absolute !important;
+  z-index:3 !important;
+  top:50% !important;
+  right:clamp(14px,5.5vw,76px) !important;
+  width:clamp(76px,10.5vw,124px) !important;
+  height:clamp(76px,10.5vw,124px) !important;
+  transform:translateY(-50%) !important;
+  display:block !important;
+  overflow:hidden !important;
+  padding:0 !important;
+  margin:0 !important;
+  border:2px solid rgba(246,222,195,.92) !important;
+  border-radius:50% !important;
+  background:transparent !important;
+  box-shadow:0 5px 20px rgba(0,0,0,.48),0 0 0 4px rgba(28,18,20,.32) !important;
+  line-height:0 !important;
+}
+.cookbook-cover-masthead .cookbook-header-creator img {
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  max-width:none !important;
+  max-height:none !important;
+  padding:0 !important;
+  margin:0 !important;
+  border:0 !important;
+  border-radius:50% !important;
+  object-fit:cover !important;
+  object-position:center 34% !important;
+  background:transparent !important;
+  filter:none !important;
+}
+@media(max-width:620px) {
+  .cookbook-cover-masthead .cookbook-header-creator {
+    right:10px !important;
+    width:clamp(66px,19vw,86px) !important;
+    height:clamp(66px,19vw,86px) !important;
+    border-width:1.5px !important;
+  }
+}
