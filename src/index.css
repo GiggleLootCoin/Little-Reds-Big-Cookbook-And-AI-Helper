@@ -5000,3 +5000,17 @@ body>.winter-atmosphere .winter-atmosphere-shade{background:linear-gradient(180d
 .daily-pick-photo>span{display:none!important}
 .daily-pick-copy>small{display:none!important}
 @media(max-width:650px){.daily-pick-heading{min-height:80px;padding:13px 10px}.daily-pick-heading h2{font-size:20px!important}.daily-pick-photo{height:clamp(185px,58vw,245px)!important}}
+
+
+/* Premium compact community counter strip: remove oversized illustration and visual bulk. */
+.community-stats-wrap{width:calc(100% - 28px)!important;max-width:590px!important;box-sizing:border-box!important;margin:12px auto!important;padding:9px 12px!important;border:1px solid rgba(224,185,145,.3)!important;border-radius:15px!important;background:linear-gradient(115deg,rgba(32,20,25,.96),rgba(20,16,20,.97))!important;box-shadow:0 7px 22px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.035)!important}
+.community-stats-heading{margin:0 0 7px!important;text-align:center!important}
+.community-stats-heading span{font-size:8px!important;letter-spacing:.2em!important;color:#d8b28e!important}
+.community-stats-three{width:100%!important;max-width:none!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}
+.community-stats-three .community-stat{min-height:65px!important;height:auto!important;box-sizing:border-box!important;padding:8px 5px!important;gap:3px!important;border:1px solid rgba(226,190,153,.16)!important;border-radius:10px!important;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018))!important}
+.community-stats-three .community-stat>b{font-size:8px!important;letter-spacing:.09em!important;color:#e7c49f!important}
+.community-stats-three .community-stat>strong{font-size:clamp(17px,3.7vw,22px)!important;font-weight:750!important;line-height:1!important;color:#fff5eb!important}
+.community-stats-three .community-stat>small{font-size:8px!important;line-height:1.2!important;color:#bfb0a9!important}
+.community-stats-three .community-love-button{width:25px!important;height:25px!important;margin:0 auto!important;font-size:20px!important;border:0!important;background:transparent!important}
+.community-stats-three .community-love-stat{gap:1px!important}
+@media(max-width:380px){.community-stats-wrap{width:calc(100% - 20px)!important;padding:8px!important}.community-stats-three{gap:5px!important}.community-stats-three .community-stat{min-height:61px!important;padding:7px 3px!important}.community-stats-three .community-stat>b{font-size:7px!important}.community-stats-three .community-stat>small{font-size:7px!important}}
