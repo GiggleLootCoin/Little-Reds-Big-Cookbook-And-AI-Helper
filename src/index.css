@@ -5445,3 +5445,47 @@ body > .winter-atmosphere .winter-atmosphere-shade {
   .lr-drawer-utilities button{min-height:35px!important;font-size:9px!important}
 }
 
+
+
+/* HOMEPAGE PRIORITY: daily-changing feature photography leads the page. */
+.app .editorial-home > .opening-slideshow {
+  position:relative !important;
+  z-index:2 !important;
+  width:min(1120px,calc(100% - 28px)) !important;
+  margin:10px auto 14px !important;
+}
+.app .editorial-home > .home-quick-actions {
+  margin:12px auto 18px !important;
+}
+.app .editorial-home > .opening-slideshow,
+.app .editorial-home > .daily-picks-grid {
+  background:transparent !important;
+}
+.app .editorial-home > .daily-picks-grid .daily-pick-card {
+  background:linear-gradient(150deg,rgba(37,21,27,.78),rgba(17,12,16,.78)) !important;
+  backdrop-filter:blur(8px) !important;
+  -webkit-backdrop-filter:blur(8px) !important;
+}
+.app .editorial-home > .daily-picks-grid .daily-pick-copy,
+.app .editorial-home > .daily-picks-grid .daily-pick-heading {
+  background-color:transparent !important;
+}
+body > .winter-atmosphere {
+  z-index:0 !important;
+  pointer-events:none !important;
+}
+body > .winter-atmosphere .winter-fireplace-gif {
+  opacity:1 !important;
+}
+@media(max-width:650px) {
+  .app .editorial-home > .opening-slideshow {
+    width:calc(100% - 16px) !important;
+    margin:7px auto 10px !important;
+  }
+  .app .editorial-home > .home-quick-actions {
+    margin:9px auto 14px !important;
+  }
+  .app .editorial-home > .daily-picks-grid .daily-pick-card {
+    background:linear-gradient(150deg,rgba(37,21,27,.72),rgba(17,12,16,.72)) !important;
+  }
+}
