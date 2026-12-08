@@ -1366,6 +1366,16 @@ function App() {
   }, [dailyDateKey]);
   const dailyDateParts = dailyDateKey.split('-').map(Number);
   const dailyDayNumber = Math.floor(Date.UTC(dailyDateParts[0], dailyDateParts[1] - 1, dailyDateParts[2]) / 86400000);
+  // Select a different, repeatable five-photo set for each calendar day.
+  const dailyHeroSlides = [...recipeData]
+    .map((recipe, index) => ({ recipe, score: Math.sin((dailyDayNumber + 1) * 12.9898 + (index + 1) * 78.233) * 43758.5453 }))
+    .sort((a, b) => (a.score - Math.floor(a.score)) - (b.score - Math.floor(b.score)))
+    .slice(0, 5)
+    .map(({ recipe }) => ({
+      image: recipe.image, title: recipe.name,
+      eyebrow: recipe.region.toUpperCase() + ' · DAILY FOOD INSPIRATION',
+      copy: recipe.intro, recipe, cover: false,
+    }));
   const dailySavouryPool = [
     { name: 'Sunday Roast Chicken', image: appImage('images/roast-chicken.webp') },
     { name: 'Homestyle Beef Lasagne', image: appImage('images/lasagne.webp') },
@@ -2492,13 +2502,7 @@ function App() {
         <main className="editorial-home">
           <section className="opening-slideshow" aria-label="Featured cookbook and food photography">
             <div className="opening-slide-frame">
-              {[
-                { image: appImage('images/cookbook-cover-original.png'), title: 'Little Red’s Big Cookbook', eyebrow: 'THE ORIGINAL EDITION', copy: 'A beautiful collection of food, ideas and inspiration by LittleRedBigSmile.', recipe: null, cover: true },
-                { image: appImage('images/food/photo-1739790397103-f1736c44235a.webp'), title: 'Homemade Lasagne', eyebrow: 'COMFORT FOOD · ITALIAN-INSPIRED', copy: 'Layers of pasta, rich tomato sauce and a golden baked top.', recipe: null, cover: false },
-                { image: appImage('images/food/photo-1696177004990-d565c634f935.webp'), title: 'Prawn Pasta', eyebrow: 'FRESHLY PREPARED · SEAFOOD', copy: 'A colourful pasta dish with prawns, ready for a lovely meal.', recipe: null, cover: false },
-                { image: appImage('images/food/photo-1630564510761-a560db92a09b.webp'), title: 'Roast Chicken', eyebrow: 'A FAMILY FAVOURITE', copy: 'Golden roast chicken, photographed as a real finished dish.', recipe: null, cover: false },
-                { image: appImage('images/food/photo-1673021889619-0677506b56ac.webp'), title: 'Homemade Tomato Soup', eyebrow: 'SIMPLE · COMFORTING · BUDGET-FRIENDLY', copy: 'A warming bowl made for dipping, sharing and enjoying.', recipe: null, cover: false }
-              ].map((slide, index) => (
+              {dailyHeroSlides.map((slide, index) => (
                 <div key={index} className={'opening-slide ' + (heroSlide === index ? 'is-active' : '') + (slide.cover ? ' is-cover' : '')} aria-hidden={heroSlide !== index}>
                   {slide.cover && <div className="opening-slide-cover-backdrop" style={{ backgroundImage: `url("${slide.image}")` }} aria-hidden="true"/>}
                   <img src={slide.image} onError={showFoodFallback} alt={slide.cover ? 'Original Little Red’s Big Cookbook cover by LittleRedBigSmile' : ('creator' in slide && slide.creator) ? slide.title + ', photograph of cookbook creator LittleRedBigSmile' : slide.title} className={slide.cover ? 'slide-cover-image' : ''} fetchPriority={index === 0 ? 'high' : 'auto'} decoding="async"/>
@@ -2511,9 +2515,9 @@ function App() {
                 </div>
               ))}
               <div className="opening-slide-controls">
-                <button type="button" aria-label="Previous slide" onClick={() => setHeroSlide(current => (current + 4) % 5)}>‹</button>
-                <div className="opening-slide-dots">{Array.from({length:5}, (_, index) => <button key={index} type="button" aria-label={'Show slide ' + (index + 1)} className={heroSlide === index ? 'active' : ''} onClick={() => setHeroSlide(index)}/>)}</div>
-                <button type="button" aria-label="Next slide" onClick={() => setHeroSlide(current => (current + 1) % 5)}>›</button>
+                <button type="button" aria-label="Previous slide" onClick={() => setHeroSlide(current => (current + dailyHeroSlides.length - 1) % dailyHeroSlides.length)}>‹</button>
+                <div className="opening-slide-dots">{Array.from({length:dailyHeroSlides.length}, (_, index) => <button key={index} type="button" aria-label={'Show slide ' + (index + 1)} className={heroSlide === index ? 'active' : ''} onClick={() => setHeroSlide(index)}/>)}</div>
+                <button type="button" aria-label="Next slide" onClick={() => setHeroSlide(current => (current + 1) % dailyHeroSlides.length)}>›</button>
               </div>
             </div>
           </section>
