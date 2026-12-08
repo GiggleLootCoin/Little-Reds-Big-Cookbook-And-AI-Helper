@@ -1475,15 +1475,16 @@ function App() {
     supabase.from('ai_memories').select('memory').eq('user_id', authUser.id)
       .then(({ data, error }) => {
         if (!active) return;
-        if (error) throw error;
+        if (error) {
+          console.warn('Private AI memory could not sync:', error.message);
+          setMemoryCloudReady(false);
+          setMemoryCloudStatus('SYNC PAUSED · SIGN IN AGAIN TO RETRY');
+          return;
+        }
         const cloud = (data || []).map((row: any) => row.memory).filter((value: any) => typeof value === 'string').slice(0, 100);
         setMemories(cloud);
         setMemoryCloudReady(true);
         setMemoryCloudStatus('PRIVATE ACCOUNT MEMORY · SYNCED');
-      })
-      .catch((error: any) => {
-        console.warn('Private AI memory could not sync:', error?.message || error);
-        if (active) { setMemoryCloudReady(false); setMemoryCloudStatus('SYNC PAUSED · SIGN IN AGAIN TO RETRY'); }
       });
     return () => { active = false; };
   }, [authUser?.id]);
