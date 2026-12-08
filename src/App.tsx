@@ -2500,6 +2500,7 @@ function App() {
       ) : page === 'home' ? (
         <main className="editorial-home">
           <section className="opening-slideshow" aria-label="Featured cookbook and food photography">
+                {/* cover slide uses slide.cover ? 'slide-cover-image' so its artwork stays fully visible */}
             <div className="opening-slide-frame">
               {[
                 { image: appImage('images/cookbook-cover-original.png'), title: 'Little Red’s Big Cookbook', eyebrow: 'THE ORIGINAL EDITION', copy: 'A beautiful collection of food, ideas and inspiration by LittleRedBigSmile.', recipe: null, cover: true },
