@@ -5029,3 +5029,28 @@ body>.winter-atmosphere .winter-atmosphere-shade{background:linear-gradient(180d
 .community-stats-three .community-love-button{width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0 auto!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;outline:0!important;color:#ef9aa2!important;font-size:21px!important;line-height:1!important}
 .community-stats-three .community-love-button.is-loved{background:transparent!important;border:0!important;color:#ff7180!important}
 @media(max-width:620px){.home-quick-actions{width:calc(100% - 22px)!important;grid-template-columns:1fr!important;gap:7px!important;margin:10px auto 7px!important}.home-quick-actions button{min-height:0!important;padding:10px 13px!important;gap:3px!important}.home-quick-actions button .quick-action-title{font-size:12px!important}.home-quick-actions button>b{font-size:9px!important}.community-stats-wrap{margin-top:7px!important}}
+
+
+/* Improve contrast and readability of the homepage welcome text */
+.cookbook-welcome{
+  background:linear-gradient(115deg,#fffdf8 0%,#f7eadb 100%);
+  border-color:#c99b70;
+  border-left:5px solid #a94735;
+}
+.cookbook-welcome-slogan{
+  color:#76291f;
+  text-shadow:none;
+}
+.cookbook-welcome-back{
+  color:#39251d;
+  font-size:14px;
+  font-weight:600;
+  line-height:1.7;
+}
+.cookbook-welcome-back strong{color:#21130f}
+.signature-kicker{
+  color:#ffad8d;
+  font-size:11px;
+  line-height:1.8;
+  text-shadow:0 1px 8px #000;
+}
