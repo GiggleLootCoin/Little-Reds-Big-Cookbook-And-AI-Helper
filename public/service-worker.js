@@ -1,4 +1,4 @@
-const CACHE = 'little-red-cookbook-v166';
+const CACHE = 'little-red-cookbook-v167';
 const CACHE_PREFIX = 'little-red-cookbook-';
 const BASE = new URL('./', self.location.href);
 
@@ -34,9 +34,9 @@ self.addEventListener('fetch', event => {
       url.pathname.includes('/images/') ||
       url.pathname.endsWith('/1796534781944.gif') ||
       url.pathname.endsWith('/icon-192.png') ||
-      url.pathname.endsWith('/IMG_b8cfd2e4-ade5-4b7f-ba9d-c5e8f5f345d4.png') ||
+      url.pathname.endsWith('/icon.svg') ||
       url.pathname.endsWith('/manifest.json') ||
-      url.pathname.endsWith('/icon-192.png');
+      url.pathname.endsWith('/IMG_b8cfd2e4-ade5-4b7f-ba9d-c5e8f5f345d4.png');
 
     if (isNavigation || isAppAsset) {
       try {
@@ -63,4 +63,4 @@ self.addEventListener('fetch', event => {
       return new Response('', { status: 503, statusText: 'Offline and not cached' });
     }
   })());
-}
+});
