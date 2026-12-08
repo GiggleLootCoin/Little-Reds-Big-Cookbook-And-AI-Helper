@@ -2496,12 +2496,14 @@ function App() {
            </section>
           <section className="daily-picks-grid" aria-label="Today's dish and sweet treat">
             <article className="daily-pick-card daily-dish-card">
-              <div className="daily-pick-photo"><img src={kitchenDishOfDay.image} alt={kitchenDishOfDay.name} loading="eager" onError={showFoodFallback}/><span>MADE FOR TODAY · {dailyDateKey}</span></div>
-              <div className="daily-pick-copy"><small>THE DISH OF THE DAY</small><h2>{kitchenDishOfDay.name}</h2><p>{kitchenDishOfDay.intro}</p><div className="daily-pick-meta"><span><Clock size={14}/> {kitchenDishOfDay.time} MIN</span><span>{kitchenDishOfDay.region}</span></div><button type="button" onClick={()=>{void trackCookbookUse();setActive(kitchenDishOfDay);setServings(kitchenDishOfDay.servings||4);}}>COOK TODAY’S DISH <span>↗</span></button></div>
+              <div className="daily-pick-heading dish-heading"><span className="daily-heading-kicker">TODAY’S FEATURE</span><h2>THE DISH OF THE DAY</h2></div>
+              <div className="daily-pick-photo"><img src={kitchenDishOfDay.image} alt={kitchenDishOfDay.name} loading="eager" onError={showFoodFallback}/></div>
+              <div className="daily-pick-copy"><h2>{kitchenDishOfDay.name}</h2><p>{kitchenDishOfDay.intro}</p><div className="daily-pick-meta"><span><Clock size={14}/> {kitchenDishOfDay.time} MIN</span><span>{kitchenDishOfDay.region}</span></div><button type="button" onClick={()=>{void trackCookbookUse();setActive(kitchenDishOfDay);setServings(kitchenDishOfDay.servings||4);}}>COOK TODAY’S DISH <span>↗</span></button></div>
             </article>
             <article className="daily-pick-card daily-sweet-card">
-              <div className="daily-pick-photo"><img src={sweetTreatOfDay.image} alt={sweetTreatOfDay.name} loading="eager" onError={showFoodFallback}/><span>A LITTLE SOMETHING SWEET · {dailyDateKey}</span></div>
-              <div className="daily-pick-copy"><small>THE SWEET TREAT OF THE DAY</small><h2>{sweetTreatOfDay.name}</h2><p>{sweetTreatOfDay.intro}</p><div className="daily-pick-meta"><span><Clock size={14}/> {sweetTreatOfDay.time} MIN</span><span>{sweetTreatOfDay.region}</span></div><button type="button" onClick={()=>{void trackCookbookUse();setActive(sweetTreatOfDay);setServings(sweetTreatOfDay.servings||4);}}>MAKE TODAY’S TREAT <span>↗</span></button></div>
+              <div className="daily-pick-heading sweet-heading"><span className="daily-heading-kicker">A LITTLE SOMETHING SPECIAL</span><h2>THE SWEET TREAT OF THE DAY</h2></div>
+              <div className="daily-pick-photo"><img src={sweetTreatOfDay.image} alt={sweetTreatOfDay.name} loading="eager" onError={showFoodFallback}/></div>
+              <div className="daily-pick-copy"><h2>{sweetTreatOfDay.name}</h2><p>{sweetTreatOfDay.intro}</p><div className="daily-pick-meta"><span><Clock size={14}/> {sweetTreatOfDay.time} MIN</span><span>{sweetTreatOfDay.region}</span></div><button type="button" onClick={()=>{void trackCookbookUse();setActive(sweetTreatOfDay);setServings(sweetTreatOfDay.servings||4);}}>MAKE TODAY’S TREAT <span>↗</span></button></div>
             </article>
           </section>
           <section className="opening-slideshow" aria-label="Featured cookbook and food photography">
