@@ -8,7 +8,7 @@ function visitorId(){
   try { let id=localStorage.getItem('little-red-community-visitor-v1'); if(!id){id='visitor-'+crypto.randomUUID();localStorage.setItem('little-red-community-visitor-v1',id);} return id; }
   catch { return 'visitor-'+Math.random().toString(36).slice(2)+Date.now(); }
 }
-export function CommunityStatsStrip(){
+export function CommunityStatsStrip({onlineNow=0}:{onlineNow?:number}){
  const [stats,setStats]=useState<Stats>(zero);
  const [loved,setLoved]=useState(()=>{try{return localStorage.getItem('little-red-cookbook-loved-v1')==='yes';}catch{return false;}});
  const [saving,setSaving]=useState(false);
