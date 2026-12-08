@@ -2,8 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { supabase } from './supabase';
 
 type Dish = { id:string; author_name:string; title:string; story:string; recipe:any; image_path:string|null; created_at:string; hearts?:number };
-type Stats = { visits:number; actions:number; recipes_saved:number; community_hearts:number; dishes_shared:number };
-const zero:Stats={visits:0,actions:0,recipes_saved:0,community_hearts:0,dishes_shared:0};
+type Stats = { visits:number; users:number; actions:number; recipes_saved:number; community_hearts:number; dishes_shared:number };
+const zero:Stats={visits:0,users:0,actions:0,recipes_saved:0,community_hearts:0,dishes_shared:0};
 function visitorId(){
   try { let id=localStorage.getItem('little-red-community-visitor-v1'); if(!id){id='visitor-'+crypto.randomUUID();localStorage.setItem('little-red-community-visitor-v1',id);} return id; }
   catch { return 'visitor-'+Math.random().toString(36).slice(2)+Date.now(); }
@@ -12,7 +12,7 @@ export function CommunityStatsStrip(){
  const [stats,setStats]=useState<Stats>(zero);
  const [loved,setLoved]=useState(()=>{try{return localStorage.getItem('little-red-cookbook-loved-v1')==='yes';}catch{return false;}});
  const [saving,setSaving]=useState(false);
- useEffect(()=>{let alive=true;supabase.rpc('cookbook_community_stats').then(({data,error})=>{if(!alive||error)return;setStats({...zero,...data});});return()=>{alive=false;};},[]);
+ useEffect(()=>{let alive=true;Promise.all([supabase.rpc('cookbook_community_stats'),supabase.rpc('cookbook_register_user',{p_visitor_id:visitorId()})]).then(([summary,registered])=>{if(!alive)return;if(!summary.error)setStats(current=>({...current,...zero,...summary.data}));if(!registered.error)setStats(current=>({...current,users:Number(registered.data)||0}));});return()=>{alive=false;};},[]);
  const love=async()=>{
   if(loved||saving)return;
   setLoved(true);setSaving(true);
@@ -24,8 +24,9 @@ export function CommunityStatsStrip(){
  };
  return <section className="community-stats-wrap" aria-label="Cookbook views and love">
   <div className="community-stats-heading"><span>♥ A LITTLE LOVE GOES A LONG WAY</span></div>
-  <div className="community-stats-grid community-stats-two">
+  <div className="community-stats-grid community-stats-three">
    <article className="community-stat"><b>VIEWED</b><strong>{Number(stats.visits||0).toLocaleString()}</strong><small>Cookbook visits</small></article>
+   <article className="community-stat"><b>USERS</b><strong>{Number(stats.users||0).toLocaleString()}</strong><small>Unique visitors + members</small></article>
    <article className="community-stat community-love-stat"><b>LOVED</b><button type="button" className={loved?'community-love-button is-loved':'community-love-button'} onClick={()=>void love()} disabled={loved||saving} aria-pressed={loved} aria-label={loved?'You have loved this cookbook':'Show this cookbook some love'}>{loved?'♥':'♡'}</button><strong>{Number(stats.community_hearts||0).toLocaleString()}</strong><small>{loved?'Thanks for the love!':'Tap the heart to show some love'}</small></article>
   </div>
  </section>;
