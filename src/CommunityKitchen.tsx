@@ -26,16 +26,6 @@ export function CommunityStatsStrip({onlineNow=0}:{onlineNow?:number}){
   <div className="community-stats-heading"><span>A LITTLE KITCHEN, A LOT OF LOVE</span></div>
   <div className="community-stats-grid community-stats-three">
    <article className="community-stat community-cooks-stat">
-    <div className="community-cooks-lineart" aria-hidden="true">
-     <svg viewBox="0 0 64 76" role="img" aria-label="Simple line drawing of one chef">
-      <g fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
-       <path d="M23 18c-5-1-7-5-5-9 2-4 7-4 10-1 2-6 10-6 12 0 5-2 10 2 9 7-1 3-3 4-7 4H23Z"/>
-       <circle cx="32" cy="28" r="9"/>
-       <path d="M28.5 28h.2 M35.3 28h.2 M29 32q3 2 6 0"/>
-       <path d="M24 39q8-5 16 0l3 17H21l3-17Z M24 42 14 52l-5-8 M40 42l10 10 5-8 M27 56l-3 14 M37 56l3 14 M24 70h-5 M40 70h5"/>
-      </g>
-     </svg>
-    </div>
     <b>CHEFS IN THE KITCHEN</b><strong>{Number(stats.users||0).toLocaleString()}</strong><small>Current User Count</small>
    </article>
    <article className="community-stat"><b>VISITORS</b><strong>{Number(stats.visits||0).toLocaleString()}</strong><small>Visits to the cookbook</small></article>
