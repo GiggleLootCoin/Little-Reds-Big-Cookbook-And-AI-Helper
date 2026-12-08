@@ -1366,22 +1366,21 @@ function App() {
   }, [dailyDateKey]);
   const dailyDateParts = dailyDateKey.split('-').map(Number);
   const dailyDayNumber = Math.floor(Date.UTC(dailyDateParts[0], dailyDateParts[1] - 1, dailyDateParts[2]) / 86400000);
-  // Select a different, repeatable five-photo set for each calendar day.
-  const dailyHeroSlides = [...recipeData]
-    .map((recipe, index) => ({ recipe, score: Math.sin((dailyDayNumber + 1) * 12.9898 + (index + 1) * 78.233) * 43758.5453 }))
-    .sort((a, b) => (a.score - Math.floor(a.score)) - (b.score - Math.floor(b.score)))
-    .slice(0, 5)
-    .map(({ recipe }) => ({
-      image: recipe.image, title: recipe.name,
-      eyebrow: recipe.region.toUpperCase() + ' · DAILY FOOD INSPIRATION',
-      copy: recipe.intro, recipe, cover: false,
-    }));
-  const dailySavouryPool = [
-    { name: 'Sunday Roast Chicken', image: appImage('images/roast-chicken.webp') },
-    { name: 'Homestyle Beef Lasagne', image: appImage('images/lasagne.webp') },
-    { name: 'Garlic Prawn Pasta', image: appImage('images/prawn-pasta.webp') },
-    { name: 'Tomato Soup and Grilled Cheese', image: appImage('images/tomato-soup.webp') }
-  ].map(item => ({ ...recipeData.find(recipe => recipe.name === item.name)!, image: item.image })).filter(item => item.id);
+  // Keep the original cookbook cover, then reshuffle four dedicated editorial photographs each day.
+  const dailyEditorialPhotos = [
+    { image: appImage('images/food/photo-1739790397103-f1736c44235a.webp'), title: 'Homemade Lasagne', eyebrow: 'COMFORT FOOD · ITALIAN-INSPIRED', copy: 'Layers of pasta, rich tomato sauce and a golden baked top.' },
+    { image: appImage('images/food/photo-1696177004990-d565c634f935.webp'), title: 'Prawn Pasta', eyebrow: 'FRESHLY PREPARED · SEAFOOD', copy: 'A colourful pasta dish with prawns, ready for a lovely meal.' },
+    { image: appImage('images/food/photo-1630564510761-a560db92a09b.webp'), title: 'Roast Chicken', eyebrow: 'A FAMILY FAVOURITE', copy: 'Golden roast chicken, photographed as a real finished dish.' },
+    { image: appImage('images/food/photo-1673021889619-0677506b56ac.webp'), title: 'Homemade Tomato Soup', eyebrow: 'SIMPLE · COMFORTING · BUDGET-FRIENDLY', copy: 'A warming bowl made for dipping, sharing and enjoying.' }
+  ];
+  const dailyEditorialOrder = [...dailyEditorialPhotos].map((slide, index) => ({
+    slide,
+    score: Math.sin((dailyDayNumber + 1) * 12.9898 + (index + 1) * 78.233) * 43758.5453
+  })).sort((a, b) => (a.score - Math.floor(a.score)) - (b.score - Math.floor(b.score)));
+  const dailyHeroSlides = [
+    { image: appImage('images/cookbook-cover-original.png'), title: 'Little Red’s Big Cookbook', eyebrow: 'THE ORIGINAL EDITION', copy: 'A beautiful collection of food, ideas and inspiration by LittleRedBigSmile.', recipe: null, cover: true },
+    ...dailyEditorialOrder.map(({ slide }) => ({ ...slide, recipe: null, cover: false }))
+  ];
   const kitchenDishOfDay = dailySavouryPool[((dailyDayNumber % dailySavouryPool.length) + dailySavouryPool.length) % dailySavouryPool.length];
   const dailySweetPool = [
     { id:'sweet-crepes', image:'https://www.therandomrecipe.com/_next/image?q=75&url=https%3A%2F%2Fd2aq0yf1s46hyj.cloudfront.net%2Ftherandomrecipe%2F132.png&w=1920' },
