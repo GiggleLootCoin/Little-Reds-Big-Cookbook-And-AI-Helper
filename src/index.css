@@ -4896,3 +4896,9 @@ body>.winter-atmosphere .winter-atmosphere-shade{background:linear-gradient(180d
 .community-stats-three .community-stat>small{font-size:9px!important;line-height:1.3!important;text-align:center!important}
 .community-stats-three .community-love-button{width:39px!important;height:39px!important;font-size:31px!important}
 @media(max-width:360px){.community-stats-three{gap:5px!important}.community-stats-three .community-stat{min-height:104px!important;padding:8px 3px!important}.community-stats-three .community-stat>b{font-size:9px!important}.community-stats-three .community-stat>small{font-size:8px!important}}
+
+/* Chef-hat cooks: keep the original counter card design, adding a small friendly pair. */
+.community-cooks-stat .community-cooks-icons{display:flex!important;align-items:center!important;justify-content:center!important;gap:3px!important;min-height:30px!important;margin:0 0 2px!important;font-size:23px!important;line-height:1!important}
+.community-cooks-stat .community-cooks-icons span{display:inline-flex!important;align-items:center!important;justify-content:center!important}
+.community-cooks-stat>b{max-width:100%!important;text-align:center!important;font-size:clamp(8px,2vw,10px)!important;letter-spacing:.025em!important}
+@media(max-width:360px){.community-cooks-stat .community-cooks-icons{font-size:20px!important;min-height:25px!important}.community-cooks-stat>b{font-size:7.5px!important}}
