@@ -67,6 +67,20 @@ test('AI helper sidebar explains local storage and online provider sharing accur
   assert.ok(!app.includes('Your chats and saved memories stay in this browser on this device.'));
 });
 
+test('signed-in AI memory is private, persistent and intent-aware', async () => {
+  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  const platform = await readFile(new URL('../src/platform.ts', import.meta.url), 'utf8');
+  const migration = await readFile(new URL('../supabase/migrations/20261208193000_user_ai_memories.sql', import.meta.url), 'utf8');
+  assert.ok(app.includes("supabase.from('ai_memories').select('memory')"));
+  assert.ok(app.includes("supabase.from('ai_memories').delete()"));
+  assert.ok(app.includes("(?:remember|don't forget)"));
+  assert.ok(app.includes('PRIVATE ACCOUNT MEMORY · SYNCED'));
+  assert.ok(migration.includes('enable row level security'));
+  assert.ok(migration.includes('(select auth.uid()) = user_id'));
+  assert.ok(platform.includes('Interpret meaning rather than matching exact words'));
+  assert.ok(platform.includes('speech-to-text errors'));
+});
+
 test('project documentation accurately describes free live search and image generation', async () => {
   const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8');
   assert.ok(readme.includes('Live web search uses keyless DuckDuckGo, Wiby and Search My Site providers'));
