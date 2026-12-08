@@ -2157,7 +2157,7 @@ function App() {
         aria-controls="lr-navigation-drawer"
         onClick={() => setMenuOpen(value => !value)}
       >
-        <span /><span /><span />
+        <span className="lr-menu-bars" aria-hidden="true"><i/><i/><i/></span><b>MENU</b>
       </button>
       {menuOpen && (
         <div className="lr-drawer-scrim" role="presentation" onClick={event => {
