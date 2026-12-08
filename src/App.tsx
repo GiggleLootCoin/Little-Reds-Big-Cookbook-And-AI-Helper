@@ -2309,6 +2309,9 @@ function App() {
             fetchPriority="high"
             decoding="async"
           />
+          <div className="cookbook-header-creator" aria-label="LittleRedBigSmile, cookbook creator">
+            <img src={redPortrait} alt="LittleRedBigSmile" width="112" height="112" />
+          </div>
         </div>
         <div className="cookbook-header-warmth"><img src={appImage("1796534781944.gif") + '?v=20261208-3'} alt="A cosy fireside scene with cookies and a warm drink" /></div>
         <div className="cookbook-header-controls">
