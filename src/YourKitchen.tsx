@@ -7,8 +7,8 @@ const field:React.CSSProperties={width:'100%',boxSizing:'border-box',padding:'13
 const button:React.CSSProperties={border:0,borderRadius:999,padding:'12px 20px',background:'#c92e35',color:'#fff',fontWeight:800,cursor:'pointer'};
 const greetings=[
  (n:string)=>'Welcome back to Your Kitchen, '+n+'! Ready to cook up a little magic?',
- (n:string)=>'Your Kitchen missed you, '+n+'! What deliciousness are we making today?',
- (n:string)=>"Look who's back in Your Kitchen, "+n+"! Let's make today tasty.",
+ (n:string)=>'Your Kitchen missed you, '+n+'! What deliciousness shall I help you make today?',
+ (n:string)=>"Look who's back in Your Kitchen, "+n+"! Ready to make today tasty?",
  (n:string)=>'Come on in, '+n+' — Your Kitchen is ready for a fresh idea and a bit of fun!',
  (n:string)=>'Hello again, '+n+'! Your Kitchen, your creations, your delicious rules.',
  (n:string)=>"There's always room for you in Your Kitchen, "+n+". What's cooking?",
@@ -48,7 +48,7 @@ export default function YourKitchen({user,onSignIn}:Props){
    setNotice((banner&&bannerStatus==='pending')||(avatar&&avatarStatus==='pending')?'Your details are saved. New profile images are private and awaiting the moderator’s review.':'Your kitchen details are saved.');
    if(bannerPath){const {data:s}=await supabase.storage.from('creator-kitchen-banners').createSignedUrl(bannerPath,1800);if(s?.signedUrl)setPreview(s.signedUrl);}
    if(avatarPath){const {data:s}=await supabase.storage.from('creator-kitchen-banners').createSignedUrl(avatarPath,1800);if(s?.signedUrl)setAvatarPreview(s.signedUrl);}
-  }catch(e:any){setNotice(e?.message||'We could not save your kitchen just now.');}finally{setBusy(false);}
+  }catch(e:any){setNotice(e?.message||'Your kitchen could not be saved just now.');}finally{setBusy(false);}
  };
  if(!user)return <main style={panel}><p style={{color:'#e6b1a5',fontWeight:800}}>YOUR KITCHEN</p><h1>Make this kitchen yours.</h1><p>Sign in to create and manage your own kitchen homepage.</p><button style={button} onClick={onSignIn}>SIGN IN / JOIN</button></main>;
  return <main style={panel}>
