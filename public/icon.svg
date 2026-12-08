@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512" role="img" aria-labelledby="title description">
-<title id="title">Little Red’s Big Cookbook And AI Helper</title>
-<desc id="description">Original cookbook cover artwork by LittleRedBigSmile, scaled to fit.</desc>
-<rect width="512" height="512" rx="64" fill="#08090b"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title description">
+<title id="title">Little Red’s Big Cookbook</title>
+<desc id="description">The original cookbook cover artwork, used as the app icon without browser lettering or grey graphics.</desc>
+<rect width="512" height="512" fill="#08090b"/>
 <image href="./images/cookbook-cover-original.png" xlink:href="./images/cookbook-cover-original.png" x="0" y="0" width="512" height="512" preserveAspectRatio="xMidYMid meet"/>
 </svg>
