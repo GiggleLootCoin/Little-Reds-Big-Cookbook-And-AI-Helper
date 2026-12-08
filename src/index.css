@@ -4948,3 +4948,27 @@ body>.winter-atmosphere .winter-atmosphere-shade{background:linear-gradient(180d
 @media(max-height:620px){.app .lr-navigation-drawer{max-height:calc(100dvh - 12px)!important}.lr-drawer-heading{padding-bottom:9px!important}.lr-drawer-links{gap:7px!important;padding:9px 2px!important}.lr-drawer-links button{min-height:46px!important}.lr-drawer-utilities{padding-top:9px!important}}
 .community-cooks-lineart{height:58px!important;margin:0 auto 3px!important}
 .community-cooks-lineart svg{width:50px!important;height:58px!important}
+
+
+/* Daily food features: two generous photo-led cards with a clear Your Kitchen doorway. */
+.daily-picks-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;width:min(1120px,calc(100% - 32px));margin:22px auto 18px}
+.daily-pick-card{min-width:0;overflow:hidden;border:1px solid rgba(230,190,151,.34);border-radius:22px;background:linear-gradient(150deg,rgba(37,21,27,.97),rgba(17,12,16,.97));box-shadow:0 14px 38px rgba(0,0,0,.22)}
+.daily-pick-photo{height:clamp(170px,24vw,270px);position:relative;overflow:hidden;background:#24191c}
+.daily-pick-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.daily-pick-photo>span{position:absolute;left:12px;right:12px;bottom:12px;width:max-content;max-width:calc(100% - 24px);padding:7px 10px;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:rgba(14,9,12,.78);color:#fff2e4;font-size:9px;font-weight:900;letter-spacing:.09em;backdrop-filter:blur(7px)}
+.daily-pick-copy{padding:18px 19px 20px}
+.daily-pick-copy>small,.your-kitchen-cta-copy>small{display:block;color:#e7b98f;font-size:10px;font-weight:900;letter-spacing:.15em;line-height:1.5}
+.daily-pick-copy h2{margin:7px 0 8px;color:#fff4e9;font:clamp(21px,3vw,29px)/1.12 Georgia,serif}
+.daily-pick-copy p{min-height:42px;margin:0;color:#d5c6bd;font-size:13px;line-height:1.55}
+.daily-pick-meta{display:flex;flex-wrap:wrap;gap:13px;margin:13px 0;color:#e9c8a7;font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.daily-pick-meta span{display:inline-flex;align-items:center;gap:5px}
+.daily-pick-copy>button,.your-kitchen-home-cta>button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 17px;border:1px solid rgba(255,225,191,.62);border-radius:13px;background:linear-gradient(135deg,#c83a43,#84232e);color:#fff;font-size:11px;font-weight:950;letter-spacing:.08em;box-shadow:0 7px 20px rgba(115,24,35,.28);cursor:pointer;touch-action:manipulation}
+.daily-pick-copy>button:active,.your-kitchen-home-cta>button:active{transform:translateY(1px);filter:brightness(1.1)}
+.your-kitchen-home-cta{display:flex;align-items:center;gap:17px;width:min(1084px,calc(100% - 32px));box-sizing:border-box;margin:18px auto 28px;padding:19px 22px;border:1px solid rgba(239,192,145,.52);border-radius:21px;background:linear-gradient(112deg,rgba(91,27,39,.97),rgba(31,18,25,.98) 62%,rgba(19,14,18,.98));box-shadow:0 13px 34px rgba(0,0,0,.22)}
+.your-kitchen-cta-icon{flex:0 0 58px;width:58px;height:58px;display:grid;place-items:center;border:1px solid rgba(255,222,183,.5);border-radius:17px;background:rgba(255,255,255,.08);color:#ffdfba}
+.your-kitchen-cta-copy{flex:1;min-width:0}
+.your-kitchen-cta-copy h2{margin:3px 0 4px;color:#fff3e7;font:clamp(23px,4vw,31px)/1.1 Georgia,serif}
+.your-kitchen-cta-copy p{margin:0;color:#e0cbc0;font-size:12px;line-height:1.5}
+.your-kitchen-home-cta>button{flex:0 0 auto;min-width:174px}
+@media(max-width:650px){.daily-picks-grid{grid-template-columns:1fr;gap:13px;width:calc(100% - 22px);margin:16px auto}.daily-pick-card{border-radius:17px}.daily-pick-photo{height:clamp(190px,58vw,260px)}.daily-pick-copy{padding:15px}.daily-pick-copy p{min-height:0}.your-kitchen-home-cta{width:calc(100% - 22px);padding:15px;gap:12px;flex-wrap:wrap;border-radius:17px}.your-kitchen-cta-icon{width:48px;height:48px;flex-basis:48px;border-radius:14px}.your-kitchen-cta-copy{flex:1 1 calc(100% - 65px)}.your-kitchen-cta-copy p{font-size:11px}.your-kitchen-home-cta>button{width:100%;min-width:0;min-height:50px}}
+@media(min-width:651px) and (max-width:900px){.daily-picks-grid{gap:12px;width:calc(100% - 24px)}.daily-pick-copy{padding:14px}.daily-pick-copy h2{font-size:22px}.your-kitchen-home-cta{width:calc(100% - 24px)}}
