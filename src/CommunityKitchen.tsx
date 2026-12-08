@@ -30,9 +30,9 @@ export function CommunityStatsStrip({onlineNow=0}:{onlineNow?:number}){
      <svg viewBox="0 0 104 54" role="img">
       <g fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
        <path d="M8 19c-5-1-5-8 1-9 0-7 11-9 14-2 5-4 12 0 11 6 5 3 3 10-3 10H10c-4 0-5-3-2-5Z M10 24l2 11q10 7 20 0l2-11 M13 39q8-4 16 0l5 12H8Z"/>
-       <path d="M16 27q4 3 8 0 M18 31h1 M24 31h1 M18 35q4 3 8 0 M13 39l-3 12 M29 39l4 12"/>
+       <path d="M16 27q4 3 8 0 M17.5 31a1 1 0 1 0 2 0a1 1 0 1 0 -2 0 M23.5 31a1 1 0 1 0 2 0a1 1 0 1 0 -2 0 M18 35q4 3 8 0 M13 39l-3 12 M29 39l4 12"/>
        <path d="M59 19c-5-1-5-8 1-9 0-7 11-9 14-2 5-4 12 0 11 6 5 3 3 10-3 10H61c-4 0-5-3-2-5Z M61 24l2 11q10 7 20 0l2-11 M64 39q8-4 16 0l5 12H59Z"/>
-       <path d="M64 27q5 4 10 0 M66 31h1 M73 31h1 M67 35q4 3 8 0 M63 39l-4 12 M81 39l4 12"/>
+       <path d="M64 27q5 4 10 0 M65.5 31a1 1 0 1 0 2 0a1 1 0 1 0 -2 0 M72.5 31a1 1 0 1 0 2 0a1 1 0 1 0 -2 0 M67 35q4 3 8 0 M63 39l-4 12 M81 39l4 12"/>
        <path d="M62 26q-7 3-7 13 M82 26q7 3 7 13"/>
       </g>
      </svg>
