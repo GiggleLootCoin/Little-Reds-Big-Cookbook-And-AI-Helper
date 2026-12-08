@@ -2565,23 +2565,10 @@ function App() {
         </main>
       ) : page === 'home' ? (
         <main className="editorial-home">
-           <section className="home-quick-actions" aria-label="Main cookbook shortcuts">
-             <button type="button" className="quick-kitchen" onClick={()=>{void trackCookbookUse();setPage('your-kitchen');setActive(null);window.scrollTo({top:0,behavior:'smooth'});}}><span className="quick-action-title">YOUR KITCHEN</span><b>THE PLACE TO BE YOU AND SHARE WHAT YOU DO!</b><small>(IF YOU’D LIKE)</small></button>
-             <button type="button" className="quick-ai" onClick={()=>{void trackCookbookUse();setPage('assistant');window.scrollTo({top:0,behavior:'smooth'});}}><span className="quick-action-title">AI HELPER</span><b>ASK YOUR AI HELPER ↗</b></button>
-             <button type="button" className="quick-chat" onClick={()=>{void trackCookbookUse();startNewChat();window.scrollTo({top:0,behavior:'smooth'});}}><span className="quick-action-title">LIVE CHAT</span><b>HANDS-FREE AI HELPER ↗</b></button>
-           </section>
           <section className="opening-slideshow" aria-label="Featured cookbook and food photography">
                 {/* cover slide uses slide.cover ? 'slide-cover-image' so its artwork stays fully visible */}
             <div className="opening-slide-frame">
-              {[
-                { image: appImage('images/cookbook-cover-original.png'), title: 'Little Red’s Big Cookbook', eyebrow: 'THE ORIGINAL EDITION', copy: 'A beautiful collection of food, ideas and inspiration by LittleRedBigSmile.', recipe: null, cover: true },
-                { image: appImage('images/food/photo-1739790397103-f1736c44235a.webp'), title: 'Homemade Lasagne', eyebrow: 'COMFORT FOOD · ITALIAN-INSPIRED', copy: 'Layers of pasta, rich tomato sauce and a golden baked top.', recipe: null, cover: false },
-                { image: appImage('images/food/photo-1696177004990-d565c634f935.webp'), title: 'Prawn Pasta', eyebrow: 'FRESHLY PREPARED · SEAFOOD', copy: 'A colourful pasta dish with prawns, ready for a lovely meal.', recipe: null, cover: false },
-                { image: appImage('images/food/photo-1630564510761-a560db92a09b.webp'), title: 'Roast Chicken', eyebrow: 'A FAMILY FAVOURITE', copy: 'Golden roast chicken, photographed as a real finished dish.', recipe: null, cover: false },
-                { image: appImage('images/food/photo-1673021889619-0677506b56ac.webp'), title: 'Homemade Tomato Soup', eyebrow: 'SIMPLE · COMFORTING · BUDGET-FRIENDLY', copy: 'A warming bowl made for dipping, sharing and enjoying.', recipe: null, cover: false }
-              ].map((slide, index) => ({ slide, index, score: slide.cover ? -9999 : (Math.sin((dailyDayNumber + 1) * 12.9898 + index * 78.233) * 43758.5453) % 1 }))
-                .sort((a, b) => a.score - b.score)
-                .map(({ slide }, index) => (
+              {dailyHeroSlides.map((slide, index) => (
 
                 <div key={index} className={'opening-slide ' + (heroSlide === index ? 'is-active' : '') + (slide.cover ? ' is-cover' : '')} aria-hidden={heroSlide !== index}>
                   {slide.cover && <div className="opening-slide-cover-backdrop" style={{ backgroundImage: `url("${slide.image}")` }} aria-hidden="true"/>}
@@ -2602,7 +2589,12 @@ function App() {
             </div>
           </section>
 
-           <CommunityStatsStrip onlineNow={onlineNowCount || 0}/>
+
+           <section className="home-quick-actions" aria-label="Main cookbook shortcuts">
+             <button type="button" className="quick-kitchen" onClick={()=>{void trackCookbookUse();setPage('your-kitchen');setActive(null);window.scrollTo({top:0,behavior:'smooth'});}}><span className="quick-action-title">YOUR KITCHEN</span><b>THE PLACE TO BE YOU AND SHARE WHAT YOU DO!</b><small>(IF YOU’D LIKE)</small></button>
+             <button type="button" className="quick-ai" onClick={()=>{void trackCookbookUse();setPage('assistant');window.scrollTo({top:0,behavior:'smooth'});}}><span className="quick-action-title">AI HELPER</span><b>ASK YOUR AI HELPER ↗</b></button>
+             <button type="button" className="quick-chat" onClick={()=>{void trackCookbookUse();startNewChat();window.scrollTo({top:0,behavior:'smooth'});}}><span className="quick-action-title">LIVE CHAT</span><b>HANDS-FREE AI HELPER ↗</b></button>
+           </section>           <CommunityStatsStrip onlineNow={onlineNowCount || 0}/>
           <section className="daily-picks-grid" aria-label="Today's dish and sweet treat">
             <article className="daily-pick-card daily-dish-card">
               <div className="daily-pick-heading dish-heading"><span className="daily-heading-kicker">TODAY’S FEATURE</span><h2>THE DISH OF THE DAY</h2></div>
