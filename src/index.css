@@ -5066,3 +5066,18 @@ body>.winter-atmosphere .winter-atmosphere-shade{background:linear-gradient(180d
 .community-stats-three .community-stat>strong{font-size:17px!important}
 .community-stats-three .community-stat>small{font-size:7px!important}
 .community-stats-three .community-love-button{font-size:17px!important}
+
+
+/* Keep the three main shortcuts in one compact row, including on phones */
+.home-quick-actions{width:min(1120px,calc(100% - 24px))!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;margin:9px auto 14px!important}
+.home-quick-actions button{min-width:0!important;min-height:74px!important;padding:9px 8px!important;align-items:center!important;justify-content:center!important;text-align:center!important;gap:4px!important;border-radius:13px!important}
+.home-quick-actions button .quick-action-title{font-size:12px!important;line-height:1.15!important;letter-spacing:.055em!important}
+.home-quick-actions button>b{font-size:8px!important;line-height:1.25!important;letter-spacing:.015em!important;overflow-wrap:anywhere!important}
+.home-quick-actions button>small{font-size:7px!important;line-height:1.1!important}
+@media(max-width:620px){
+ .home-quick-actions{width:calc(100% - 16px)!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;margin:8px auto 12px!important}
+ .home-quick-actions button{min-height:68px!important;padding:8px 5px!important;gap:4px!important}
+ .home-quick-actions button .quick-action-title{font-size:10px!important;letter-spacing:.025em!important}
+ .home-quick-actions button>b{font-size:7px!important;line-height:1.2!important;letter-spacing:0!important}
+ .home-quick-actions button>small{font-size:6px!important}
+}
