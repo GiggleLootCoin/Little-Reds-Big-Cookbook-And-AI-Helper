@@ -1461,6 +1461,32 @@ function App() {
   const [memoryEnabled, setMemoryEnabled] = useState(() => {
     try { return localStorage.getItem('little-red-cookbook-memory-enabled-v1') !== 'false'; } catch { return true; }
   });
+  const [memoryCloudReady, setMemoryCloudReady] = useState(false);
+  const [memoryCloudStatus, setMemoryCloudStatus] = useState('ON THIS DEVICE');
+  useEffect(() => {
+    let active = true;
+    setMemoryCloudReady(false);
+    if (!authUser?.id) {
+      setMemoryCloudStatus('ON THIS DEVICE · SIGN IN TO SYNC');
+      return () => { active = false; };
+    }
+    setMemoryCloudStatus('SYNCING YOUR PRIVATE MEMORY…');
+    supabase.from('ai_memories').select('memory').eq('user_id', authUser.id)
+      .then(({ data, error }) => {
+        if (!active) return;
+        if (error) throw error;
+        const cloud = (data || []).map((row: any) => row.memory).filter((value: any) => typeof value === 'string').slice(0, 100);
+        setMemories(cloud);
+        setMemoryCloudReady(true);
+        setMemoryCloudStatus('PRIVATE ACCOUNT MEMORY · SYNCED');
+      })
+      .catch((error: any) => {
+        console.warn('Private AI memory could not sync:', error?.message || error);
+        if (active) { setMemoryCloudReady(true); setMemoryCloudStatus('SYNC PAUSED · DEVICE COPY KEPT'); }
+      });
+    return () => { active = false; };
+  }, [authUser?.id]);
+
   const [publicVisitCount, setPublicVisitCount] = useState<number | null>(null);
   const [publicUseCount, setPublicUseCount] = useState<number | null>(null);
   const [onlineNowCount, setOnlineNowCount] = useState<number | null>(null);
@@ -1563,6 +1589,15 @@ function App() {
   useEffect(() => {
     try { localStorage.setItem('little-red-cookbook-memories-v1', JSON.stringify(memories)); } catch {}
   }, [memories]);
+  useEffect(() => {
+    if (!authUser?.id || !memoryCloudReady || !memories.length) return;
+    const rows = memories.map(memory => ({ user_id: authUser.id, memory }));
+    supabase.from('ai_memories').upsert(rows, { onConflict: 'user_id,memory', ignoreDuplicates: true })
+      .then(({ error }) => {
+        if (error) { console.warn('AI memory sync failed:', error.message); setMemoryCloudStatus('SYNC PAUSED · DEVICE COPY KEPT'); }
+        else setMemoryCloudStatus('PRIVATE ACCOUNT MEMORY · SYNCED');
+      });
+  }, [memories, authUser?.id, memoryCloudReady]);
   useEffect(() => {
     try {
       localStorage.setItem('little-red-cookbook-memory-enabled-v1', String(memoryEnabled));
@@ -1769,18 +1804,27 @@ function App() {
     const title = window.prompt('Rename this conversation', session.title || 'Conversation');
     if (title?.trim()) setChatSessions(current => current.map((item: any) => item.id === session.id ? { ...item, title: title.trim().slice(0,72) } : item));
   }
+  function saveMemoryValue(rawValue: string) {
+    const value = rawValue.trim().slice(0, 500);
+    if (!value) return;
+    setMemories(current => current.some(item => item.toLowerCase() === value.toLowerCase()) ? current : [value, ...current].slice(0,100));
+    if (authUser?.id) {
+      supabase.from('ai_memories').upsert({ user_id: authUser.id, memory: value }, { onConflict: 'user_id,memory', ignoreDuplicates: true })
+        .then(({ error }) => { if (error) { console.warn('AI memory could not be saved to the account:', error.message); setMemoryCloudStatus('SYNC PAUSED · DEVICE COPY KEPT'); } });
+    }
+  }
   function saveMemory() {
     const value = memoryDraft.trim();
     if (!value) return;
-    if (memories.some(item => item.toLowerCase() === value.toLowerCase())) {
-      setMemoryDraft('');
-      return;
-    }
-    setMemories(current => [value, ...current].slice(0,100));
+    saveMemoryValue(value);
     setMemoryDraft('');
   }
   function removeMemory(value: string) {
     setMemories(current => current.filter(item => item !== value));
+    if (authUser?.id) {
+      supabase.from('ai_memories').delete().eq('user_id', authUser.id).eq('memory', value)
+        .then(({ error }) => { if (error) { console.warn('AI memory deletion could not sync:', error.message); setMemoryCloudStatus('SYNC PAUSED · DEVICE COPY KEPT'); } });
+    }
   }
   function clearSavedFavourites() {
     if (!window.confirm('Remove all cookbook favourites saved on this device? Your own recipes will not be deleted.')) return;
@@ -1791,8 +1835,12 @@ function App() {
     setMyRecipes([]);
   }
   function clearSavedMemories() {
-    if (!window.confirm('Delete all saved memories from this browser on this device?')) return;
+    if (!window.confirm('Delete all saved memories from this browser and your signed-in account? This cannot be undone.')) return;
     setMemories([]);
+    if (authUser?.id) {
+      supabase.from('ai_memories').delete().eq('user_id', authUser.id)
+        .then(({ error }) => { if (error) { console.warn('Cloud memories could not be cleared:', error.message); setMemoryCloudStatus('SYNC PAUSED · DEVICE COPY KEPT'); } });
+    }
   }
   async function clearGalleryImages() {
     if (!window.confirm('Delete every image saved in My Gallery on this device? This cannot be undone.')) return;
@@ -1829,6 +1877,8 @@ function App() {
     if (voice || handsFreeRef.current) unlockVoicePlayback();
     askLockRef.current = true;
     const msgs = [...chat, { role: 'user', content: text.trim() }];
+    const explicitMemory = text.trim().match(/^(?:please\s+)?(?:remember|don't forget)(?:\s+that)?\s+(.{3,500})$/i);
+    if (explicitMemory?.[1]) saveMemoryValue(explicitMemory[1]);
     setChat(msgs);
     setInput('');
     setBusy(true);
@@ -3173,7 +3223,7 @@ function App() {
                 <Sparkles />
               </div>
               <h3>Red’s AI Helper</h3>
-              <p>Everyday help · general AI · kitchen know-how</p><p style={{fontSize:11,lineHeight:1.55,color:'#c6b9b0',marginTop:6}}>Saved chat history and memories are stored in this browser on this device. Online replies send your message and relevant recent context to an AI provider; if one fails, another may be tried. Don’t include passwords or private account details.</p>
+              <p>Everyday help · general AI · kitchen know-how</p><p style={{fontSize:11,lineHeight:1.55,color:'#c6b9b0',marginTop:6}}>Guest chat history stays on this device. If signed in, saved AI memories sync privately to your account. Online replies send your message and relevant recent context to an AI provider; if one fails, another may be tried. Don’t include passwords or private account details.</p>
               <section className="memory-history-panel" style={{margin:'18px 0',padding:14,border:'1px solid #59383c',borderRadius:12,background:'#111114'}}>
                 <h4 style={{marginTop:0}}>CHAT HISTORY</h4>
                 <button type="button" className="voice-toggle-action" onClick={startNewChat}><Plus size={15}/> START A NEW CHAT</button>
@@ -3199,7 +3249,8 @@ function App() {
                   {!chatSessions.length && <small style={{color:'#bbaaa2'}}>Your conversations will appear here as you chat.</small>}
                 </div>
                 <h4 style={{marginTop:20}}>SAVED MEMORY</h4>
-                <p style={{fontSize:11,lineHeight:1.6,color:'#c6b9b0'}}>Save useful details you want Red’s AI Helper to use in future chats. Nothing is added automatically.</p>
+                <p style={{fontSize:11,lineHeight:1.6,color:'#c6b9b0'}}>Your Helper can remember details you explicitly ask it to remember. Say “Remember that…” in chat, or add a note below. Sign in to keep private memories synced across devices; guests keep them on this device.</p>
+                <small style={{display:'block',margin:'0 0 9px',color:'#ffb3a7',fontSize:10,fontWeight:800}}>{memoryCloudStatus}</small>
                 <label style={{display:'flex',alignItems:'center',gap:8,fontSize:11,color:'#f4d8ce'}}><input type="checkbox" checked={memoryEnabled} onChange={e=>setMemoryEnabled(e.target.checked)}/> USE SAVED MEMORIES IN NEW QUESTIONS</label>
                 <textarea value={memoryDraft} onChange={e=>setMemoryDraft(e.target.value)} rows={2} maxLength={500} placeholder="Add a detail to remember…" style={{width:'100%',marginTop:10,padding:10,borderRadius:8,background:'#090a0c',color:'#fff',border:'1px solid #493337',font:'inherit'}}/>
                 <button type="button" className="voice-toggle-action" onClick={saveMemory} disabled={!memoryDraft.trim()}>SAVE MEMORY</button>
