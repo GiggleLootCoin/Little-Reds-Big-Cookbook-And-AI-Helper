@@ -1381,6 +1381,7 @@ function App() {
     { image: appImage('images/cookbook-cover-original.png'), title: 'Little Red’s Big Cookbook', eyebrow: 'THE ORIGINAL EDITION', copy: 'A beautiful collection of food, ideas and inspiration by LittleRedBigSmile.', recipe: null, cover: true },
     ...dailyEditorialOrder.map(({ slide }) => ({ ...slide, recipe: null, cover: false }))
   ];
+  const dailySavouryPool = recipeData;
   const kitchenDishOfDay = dailySavouryPool[((dailyDayNumber % dailySavouryPool.length) + dailySavouryPool.length) % dailySavouryPool.length];
   const dailySweetPool = [
     { id:'sweet-crepes', image:'https://www.therandomrecipe.com/_next/image?q=75&url=https%3A%2F%2Fd2aq0yf1s46hyj.cloudfront.net%2Ftherandomrecipe%2F132.png&w=1920' },
