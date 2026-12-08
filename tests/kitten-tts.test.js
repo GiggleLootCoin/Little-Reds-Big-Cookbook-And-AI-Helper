@@ -98,11 +98,11 @@ test('the favourite music player starts on open and supports touch movement, res
   const cssSource = await readFile(new URL('../src/index.css', import.meta.url), 'utf8');
   assert.ok(appSource.includes('PLcbzv8SnAXwg'));
   assert.ok(appSource.includes('autoplay=0&mute=0&controls=1'));
-  assert.ok(appSource.includes('A FEW INSTRUMENTAL FAVOURITES'));
+  assert.ok(appSource.includes('RED’S VIDEO PLAYER'));
   assert.ok(appSource.includes("title: 'A Few Instrumental Favourites', id: 'PLcbzv8SnAXwg'"));
   assert.ok(!appSource.includes("title: 'Red’s Original Music', id: 'PLcbzv8SnAXwg'"));
-  assert.ok(appSource.includes('Nothing plays automatically'));
-  assert.ok(appSource.includes('with and without lyrics'));
+  assert.ok(!appSource.includes('Just a small handful of my favourite instrumental background videos'));
+  assert.ok(appSource.includes('INSTRUMENTAL FAVOURITES · DRAG TO MOVE'));
   assert.ok(!appSource.includes("func: 'playVideo'"));
   assert.ok(!appSource.includes("func: 'unMute'"));
   assert.ok(appSource.includes('enablejsapi=1'));
