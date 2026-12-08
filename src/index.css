@@ -4717,3 +4717,100 @@ body{color:var(--ink);background:var(--paper)}
   .app .kitchen-day-feature,.app .companion-strip{backdrop-filter:blur(2px)!important;-webkit-backdrop-filter:blur(2px)!important}
   .app .feature-main,.app .side-recipe,.app .collection-card{background:rgba(15,10,14,.44)!important}
 }
+
+
+/* RED'S REQUESTED HEADER + GLASS CLEAN-UP — keep every control visible and let the cover artwork stand alone. */
+.app>header.cookbook-cover-header,
+.app header.cookbook-cover-header{
+  position:relative!important;top:auto!important;
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  height:auto!important;min-height:0!important;max-height:none!important;
+  overflow:visible!important;
+  background:transparent!important;background-color:transparent!important;
+  border:0!important;border-bottom:0!important;box-shadow:none!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+.app .cookbook-cover-masthead{
+  position:relative!important;isolation:isolate!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;height:auto!important;min-height:0!important;
+  max-height:none!important;aspect-ratio:auto!important;
+  padding:10px 12px 4px!important;margin:0!important;
+  overflow:visible!important;background:transparent!important;background-color:transparent!important;
+  border:0!important;box-shadow:none!important;
+}
+.app .cookbook-cover-masthead:before,
+.app .cookbook-cover-masthead:after{display:none!important;content:none!important}
+.app .cookbook-cover-masthead>img{
+  display:block!important;width:auto!important;height:auto!important;
+  max-width:min(94vw,560px)!important;max-height:clamp(150px,34vw,310px)!important;
+  object-fit:contain!important;object-position:center!important;
+  padding:0!important;margin:0 auto!important;
+  background:transparent!important;border:0!important;border-radius:0!important;
+  box-shadow:none!important;filter:drop-shadow(0 8px 15px rgba(0,0,0,.28))!important;
+}
+.app .cookbook-header-controls{
+  position:relative!important;display:flex!important;flex-direction:column!important;
+  align-items:stretch!important;justify-content:center!important;
+  width:calc(100% - 24px)!important;max-width:1280px!important;
+  height:auto!important;min-height:0!important;max-height:none!important;
+  margin:8px auto 14px!important;padding:10px!important;gap:10px!important;
+  overflow:visible!important;
+  background:rgba(13,9,12,.34)!important;
+  border:1px solid rgba(226,188,145,.22)!important;border-radius:18px!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.10)!important;
+  backdrop-filter:blur(3px)!important;-webkit-backdrop-filter:blur(3px)!important;
+}
+.app .cookbook-header-controls nav{
+  display:flex!important;flex:0 1 auto!important;flex-wrap:wrap!important;
+  align-items:center!important;justify-content:center!important;
+  width:100%!important;max-width:none!important;min-width:0!important;
+  gap:6px!important;margin:0!important;padding:0!important;
+  overflow:visible!important;
+}
+.app .cookbook-header-controls nav button{
+  display:inline-flex!important;flex:0 1 auto!important;align-items:center!important;
+  justify-content:center!important;min-width:0!important;max-width:100%!important;
+  min-height:40px!important;padding:9px 12px!important;
+  white-space:normal!important;overflow:visible!important;
+  font-size:clamp(9px,1.05vw,11px)!important;line-height:1.2!important;
+}
+.app .cookbook-header-controls .header-actions{
+  display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr))!important;
+  align-items:stretch!important;justify-content:stretch!important;
+  width:100%!important;min-width:0!important;max-width:none!important;
+  gap:8px!important;margin:0!important;padding:0!important;
+  overflow:visible!important;
+}
+.app .cookbook-header-controls .header-actions>button{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;min-width:0!important;min-height:42px!important;
+  margin:0!important;padding:9px 8px!important;
+  white-space:normal!important;overflow-wrap:anywhere!important;
+  font-size:clamp(9px,1vw,11px)!important;line-height:1.2!important;
+}
+@media(max-width:760px){
+  .app .cookbook-cover-masthead{padding:8px 8px 2px!important}
+  .app .cookbook-cover-masthead>img{
+    max-width:min(92vw,430px)!important;
+    max-height:clamp(145px,48vw,225px)!important;
+  }
+  .app .cookbook-header-controls{
+    width:calc(100% - 16px)!important;margin:7px auto 12px!important;
+    padding:9px!important;gap:9px!important;border-radius:15px!important;
+  }
+  .app .cookbook-header-controls nav{justify-content:center!important;gap:5px!important}
+  .app .cookbook-header-controls nav button{
+    flex:1 1 calc(33.333% - 6px)!important;min-height:38px!important;
+    padding:8px 5px!important;font-size:9px!important;
+  }
+  .app .cookbook-header-controls .header-actions{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important;
+  }
+  .app .cookbook-header-controls .header-actions>button{
+    min-height:42px!important;padding:8px 5px!important;font-size:9px!important;
+  }
+}
+@media(max-width:360px){
+  .app .cookbook-header-controls nav button{flex-basis:calc(50% - 5px)!important}
+}
