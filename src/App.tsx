@@ -1379,7 +1379,7 @@ function App() {
   ].map(item => ({ ...sweetTreats.find(treat => treat.id === item.id)!, image:item.image })).filter(item => item.id);
   const sweetTreatOfDay = dailySweetPool[((dailyDayNumber % dailySweetPool.length) + dailySweetPool.length) % dailySweetPool.length];
   const welcomeName = String(authUser?.user_metadata?.full_name || authUser?.user_metadata?.name || authUser?.user_metadata?.display_name || "there").trim().split(/\s+/)[0] || "there";
-  const [heroSlide, setHeroSlide] = useState(0);
+  const [heroSlide, setHeroSlide] = useState(() => { const now = new Date(); const day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000); return ((day % 5) + 5) % 5; });
   const [page, setPage] = useState('home'),
     [menuOpen, setMenuOpen] = useState(false),
     [gallery, setGallery] = useState<GalleryImage[]>([]),
@@ -1539,7 +1539,7 @@ function App() {
     } catch { return false; }
   }
   useEffect(() => {
-    const timer = window.setInterval(() => setHeroSlide(current => (current + 1) % 7), 6500);
+    const timer = window.setInterval(() => setHeroSlide(current => (current + 1) % 5), 6500);
     return () => window.clearInterval(timer);
   }, []);
   useEffect(() => {
@@ -2488,24 +2488,6 @@ function App() {
         </main>
       ) : page === 'home' ? (
         <main className="editorial-home">
-           <section className="home-quick-actions" aria-label="Main cookbook shortcuts">
-             <button type="button" className="quick-kitchen" onClick={()=>{void trackCookbookUse();setPage('your-kitchen');setActive(null);window.scrollTo({top:0,behavior:'smooth'});}}><span className="quick-action-title">YOUR KITCHEN</span><b>THE PLACE TO BE YOU AND SHARE WHAT YOU DO!</b><small>(IF YOU’D LIKE)</small></button>
-             <button type="button" className="quick-ai" onClick={()=>{void trackCookbookUse();setPage('assistant');window.scrollTo({top:0,behavior:'smooth'});}}><span className="quick-action-title">AI HELPER</span><b>ASK YOUR AI HELPER ↗</b></button>
-             <button type="button" className="quick-chat" onClick={()=>{void trackCookbookUse();startNewChat();window.scrollTo({top:0,behavior:'smooth'});}}><span className="quick-action-title">LIVE CHAT</span><b>HANDS-FREE AI HELPER ↗</b></button>
-           </section>
-           <CommunityStatsStrip onlineNow={onlineNowCount || 0}/>
-          <section className="daily-picks-grid" aria-label="Today's dish and sweet treat">
-            <article className="daily-pick-card daily-dish-card">
-              <div className="daily-pick-heading dish-heading"><span className="daily-heading-kicker">TODAY’S FEATURE</span><h2>THE DISH OF THE DAY</h2></div>
-              <div className="daily-pick-photo"><img src={kitchenDishOfDay.image} alt={kitchenDishOfDay.name} loading="eager" onError={showFoodFallback}/></div>
-              <div className="daily-pick-copy"><h2>{kitchenDishOfDay.name}</h2><p>{kitchenDishOfDay.intro}</p><div className="daily-pick-meta"><span><Clock size={14}/> {kitchenDishOfDay.time} MIN</span><span>{kitchenDishOfDay.region}</span></div><button type="button" onClick={()=>{void trackCookbookUse();setActive(kitchenDishOfDay);setServings(kitchenDishOfDay.servings||4);}}>COOK TODAY’S DISH <span>↗</span></button></div>
-            </article>
-            <article className="daily-pick-card daily-sweet-card">
-              <div className="daily-pick-heading sweet-heading"><span className="daily-heading-kicker">A LITTLE SOMETHING SPECIAL</span><h2>THE SWEET TREAT OF THE DAY</h2></div>
-              <div className="daily-pick-photo"><img src={sweetTreatOfDay.image} alt={sweetTreatOfDay.name} loading="eager" onError={showFoodFallback}/></div>
-              <div className="daily-pick-copy"><h2>{sweetTreatOfDay.name}</h2><p>{sweetTreatOfDay.intro}</p><div className="daily-pick-meta"><span><Clock size={14}/> {sweetTreatOfDay.time} MIN</span><span>{sweetTreatOfDay.region}</span></div><button type="button" onClick={()=>{void trackCookbookUse();setActive(sweetTreatOfDay);setServings(sweetTreatOfDay.servings||4);}}>MAKE TODAY’S TREAT <span>↗</span></button></div>
-            </article>
-          </section>
           <section className="opening-slideshow" aria-label="Featured cookbook and food photography">
             <div className="opening-slide-frame">
               {[
@@ -2532,6 +2514,24 @@ function App() {
                 <button type="button" aria-label="Next slide" onClick={() => setHeroSlide(current => (current + 1) % 5)}>›</button>
               </div>
             </div>
+          </section>
+           <section className="home-quick-actions" aria-label="Main cookbook shortcuts">
+             <button type="button" className="quick-kitchen" onClick={()=>{void trackCookbookUse();setPage('your-kitchen');setActive(null);window.scrollTo({top:0,behavior:'smooth'});}}><span className="quick-action-title">YOUR KITCHEN</span><b>THE PLACE TO BE YOU AND SHARE WHAT YOU DO!</b><small>(IF YOU’D LIKE)</small></button>
+             <button type="button" className="quick-ai" onClick={()=>{void trackCookbookUse();setPage('assistant');window.scrollTo({top:0,behavior:'smooth'});}}><span className="quick-action-title">AI HELPER</span><b>ASK YOUR AI HELPER ↗</b></button>
+             <button type="button" className="quick-chat" onClick={()=>{void trackCookbookUse();startNewChat();window.scrollTo({top:0,behavior:'smooth'});}}><span className="quick-action-title">LIVE CHAT</span><b>HANDS-FREE AI HELPER ↗</b></button>
+           </section>
+           <CommunityStatsStrip onlineNow={onlineNowCount || 0}/>
+          <section className="daily-picks-grid" aria-label="Today's dish and sweet treat">
+            <article className="daily-pick-card daily-dish-card">
+              <div className="daily-pick-heading dish-heading"><span className="daily-heading-kicker">TODAY’S FEATURE</span><h2>THE DISH OF THE DAY</h2></div>
+              <div className="daily-pick-photo"><img src={kitchenDishOfDay.image} alt={kitchenDishOfDay.name} loading="eager" onError={showFoodFallback}/></div>
+              <div className="daily-pick-copy"><h2>{kitchenDishOfDay.name}</h2><p>{kitchenDishOfDay.intro}</p><div className="daily-pick-meta"><span><Clock size={14}/> {kitchenDishOfDay.time} MIN</span><span>{kitchenDishOfDay.region}</span></div><button type="button" onClick={()=>{void trackCookbookUse();setActive(kitchenDishOfDay);setServings(kitchenDishOfDay.servings||4);}}>COOK TODAY’S DISH <span>↗</span></button></div>
+            </article>
+            <article className="daily-pick-card daily-sweet-card">
+              <div className="daily-pick-heading sweet-heading"><span className="daily-heading-kicker">A LITTLE SOMETHING SPECIAL</span><h2>THE SWEET TREAT OF THE DAY</h2></div>
+              <div className="daily-pick-photo"><img src={sweetTreatOfDay.image} alt={sweetTreatOfDay.name} loading="eager" onError={showFoodFallback}/></div>
+              <div className="daily-pick-copy"><h2>{sweetTreatOfDay.name}</h2><p>{sweetTreatOfDay.intro}</p><div className="daily-pick-meta"><span><Clock size={14}/> {sweetTreatOfDay.time} MIN</span><span>{sweetTreatOfDay.region}</span></div><button type="button" onClick={()=>{void trackCookbookUse();setActive(sweetTreatOfDay);setServings(sweetTreatOfDay.servings||4);}}>MAKE TODAY’S TREAT <span>↗</span></button></div>
+            </article>
           </section>
           <section className="signature-cover">
             <div className="signature-copy">
