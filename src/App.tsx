@@ -1364,8 +1364,19 @@ function App() {
   }, [dailyDateKey]);
   const dailyDateParts = dailyDateKey.split('-').map(Number);
   const dailyDayNumber = Math.floor(Date.UTC(dailyDateParts[0], dailyDateParts[1] - 1, dailyDateParts[2]) / 86400000);
-  const kitchenDishOfDay = recipeData[((dailyDayNumber % recipeData.length) + recipeData.length) % recipeData.length];
-  const sweetTreatOfDay = sweetTreats[((dailyDayNumber % sweetTreats.length) + sweetTreats.length) % sweetTreats.length];
+  const dailySavouryPool = [
+    { name: 'Sunday Roast Chicken', image: appImage('images/roast-chicken.webp') },
+    { name: 'Homestyle Beef Lasagne', image: appImage('images/lasagne.webp') },
+    { name: 'Garlic Prawn Pasta', image: appImage('images/prawn-pasta.webp') },
+    { name: 'Tomato Soup and Grilled Cheese', image: appImage('images/tomato-soup.webp') }
+  ].map(item => ({ ...recipeData.find(recipe => recipe.name === item.name)!, image: item.image })).filter(item => item.id);
+  const kitchenDishOfDay = dailySavouryPool[((dailyDayNumber % dailySavouryPool.length) + dailySavouryPool.length) % dailySavouryPool.length];
+  const dailySweetPool = [
+    { id:'sweet-crepes', image:'https://www.therandomrecipe.com/_next/image?q=75&url=https%3A%2F%2Fd2aq0yf1s46hyj.cloudfront.net%2Ftherandomrecipe%2F132.png&w=1920' },
+    { id:'sweet-baklava', image:'https://static.wixstatic.com/media/99649a_8eb4888b2cb84741bcf6bbf9eadaa055~mv2.jpg/v1/fill/w_980%2Ch_722%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/99649a_8eb4888b2cb84741bcf6bbf9eadaa055~mv2.jpg' },
+    { id:'sweet-welsh-cakes', image:'https://www.einfachbacken.de/sites/einfachbacken.de/files/2024-06/welsh_cakes_1.jpg' }
+  ].map(item => ({ ...sweetTreats.find(treat => treat.id === item.id)!, image:item.image })).filter(item => item.id);
+  const sweetTreatOfDay = dailySweetPool[((dailyDayNumber % dailySweetPool.length) + dailySweetPool.length) % dailySweetPool.length];
   const welcomeName = String(authUser?.user_metadata?.full_name || authUser?.user_metadata?.name || authUser?.user_metadata?.display_name || "there").trim().split(/\s+/)[0] || "there";
   const [heroSlide, setHeroSlide] = useState(0);
   const [page, setPage] = useState('home'),
@@ -2477,9 +2488,10 @@ function App() {
         </main>
       ) : page === 'home' ? (
         <main className="editorial-home">
-           <section className="kitchen-day-feature" aria-label="The Little Red’s Kitchen of the Day">
-             <div className="kitchen-day-photo"><img src={kitchenDishOfDay.image} alt={kitchenDishOfDay.name} loading="eager" onError={showFoodFallback}/><span>FRESH PICK · {new Date().toLocaleDateString(undefined,{weekday:'long'})}</span></div>
-             <div className="kitchen-day-copy"><small>THE LITTLE RED’S KITCHEN OF THE DAY</small><h2>{kitchenDishOfDay.name}</h2><p>{kitchenDishOfDay.intro}</p><div><span>{kitchenDishOfDay.time} MINUTES</span><span>{kitchenDishOfDay.region.toUpperCase()}</span></div><button type="button" onClick={()=>{void trackCookbookUse();setActive(kitchenDishOfDay);setServings(kitchenDishOfDay.servings||4);}}>COOK TODAY’S FEATURE ↗</button></div>
+           <section className="home-quick-actions" aria-label="Quick access">
+             <button type="button" className="quick-kitchen" onClick={()=>{void trackCookbookUse();setPage('your-kitchen');setActive(null);window.scrollTo({top:0,behavior:'smooth'});}}><ChefHat size={21}/><span>YOUR KITCHEN</span><b>OPEN YOUR SPACE ↗</b></button>
+             <button type="button" className="quick-ai" onClick={()=>{void trackCookbookUse();setPage('assistant');window.scrollTo({top:0,behavior:'smooth'});}}><WandSparkles size={21}/><span>AI HELPER</span><b>ASK RED ↗</b></button>
+             <button type="button" className="quick-chat" onClick={()=>{void trackCookbookUse();startNewChat();window.scrollTo({top:0,behavior:'smooth'});}}><MessageCircle size={21}/><span>LIVE CHAT</span><b>START CHATTING ↗</b></button>
            </section>
           <section className="daily-picks-grid" aria-label="Today's dish and sweet treat">
             <article className="daily-pick-card daily-dish-card">
@@ -2490,11 +2502,6 @@ function App() {
               <div className="daily-pick-photo"><img src={sweetTreatOfDay.image} alt={sweetTreatOfDay.name} loading="eager" onError={showFoodFallback}/><span>A LITTLE SOMETHING SWEET · {dailyDateKey}</span></div>
               <div className="daily-pick-copy"><small>THE SWEET TREAT OF THE DAY</small><h2>{sweetTreatOfDay.name}</h2><p>{sweetTreatOfDay.intro}</p><div className="daily-pick-meta"><span><Clock size={14}/> {sweetTreatOfDay.time} MIN</span><span>{sweetTreatOfDay.region}</span></div><button type="button" onClick={()=>{void trackCookbookUse();setActive(sweetTreatOfDay);setServings(sweetTreatOfDay.servings||4);}}>MAKE TODAY’S TREAT <span>↗</span></button></div>
             </article>
-          </section>
-          <section className="your-kitchen-home-cta">
-            <div className="your-kitchen-cta-icon"><ChefHat size={30}/></div>
-            <div className="your-kitchen-cta-copy"><small>A LITTLE CORNER THAT’S ALL YOURS</small><h2>Your Kitchen</h2><p>Create your own kitchen space, add your profile and banner, and make it yours.</p></div>
-            <button type="button" onClick={()=>{void trackCookbookUse();setPage('your-kitchen');setActive(null);window.scrollTo({top:0,behavior:'smooth'});}}>OPEN YOUR KITCHEN <span>↗</span></button>
           </section>
           <section className="opening-slideshow" aria-label="Featured cookbook and food photography">
             <div className="opening-slide-frame">
