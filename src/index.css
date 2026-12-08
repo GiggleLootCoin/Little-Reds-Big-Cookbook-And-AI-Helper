@@ -5081,3 +5081,16 @@ body>.winter-atmosphere .winter-atmosphere-shade{background:linear-gradient(180d
  .home-quick-actions button>b{font-size:7px!important;line-height:1.2!important;letter-spacing:0!important}
  .home-quick-actions button>small{font-size:6px!important}
 }
+
+/* Personal creator portrait and cosy fireside artwork */
+.cookbook-header-warmth{width:min(100%,1120px);height:clamp(82px,15vw,150px);margin:0 auto;overflow:hidden;background:#211619}
+.cookbook-header-warmth img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 56%;opacity:.94}
+.heart-of-red-portrait{max-width:440px;margin:26px auto 34px;padding:10px;border:1px solid rgba(201,155,112,.55);border-radius:20px;background:linear-gradient(145deg,rgba(83,40,47,.78),rgba(22,16,20,.82));box-shadow:0 14px 34px rgba(0,0,0,.22);text-align:center}
+.heart-of-red-portrait img{display:block;width:100%;height:auto;max-height:560px;object-fit:contain;object-position:center;border-radius:12px;background:#211d1b}
+.heart-of-red-portrait figcaption{padding:12px 6px 4px;color:#f2d4b6;font:italic 14px Georgia,serif}
+.home-fireside-finale{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:clamp(16px,3vw,34px);margin:34px auto 12px;padding:clamp(12px,2vw,20px);max-width:1120px;border:1px solid rgba(211,171,132,.32);border-radius:20px;background:rgba(29,19,22,.58);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);overflow:hidden}
+.home-fireside-finale img{display:block;width:100%;height:clamp(150px,24vw,230px);object-fit:cover;border-radius:13px}
+.home-fireside-finale span{font-size:9px;letter-spacing:.18em;font-weight:900;color:#e7bc94}
+.home-fireside-finale h2{margin:9px 0;font:clamp(24px,4vw,38px) Georgia,serif;color:#fff2df}
+.home-fireside-finale p{margin:0;color:#ead5c7;line-height:1.6}
+@media(max-width:620px){.cookbook-header-warmth{height:92px}.home-fireside-finale{grid-template-columns:1fr;gap:12px;margin:22px 10px}.home-fireside-finale img{height:175px}.heart-of-red-portrait{max-width:calc(100% - 20px)}}
