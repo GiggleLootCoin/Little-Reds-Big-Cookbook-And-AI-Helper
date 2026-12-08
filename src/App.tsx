@@ -1463,14 +1463,21 @@ function App() {
   });
   const [memoryCloudReady, setMemoryCloudReady] = useState(false);
   const [memoryCloudStatus, setMemoryCloudStatus] = useState('ON THIS DEVICE');
+  const lastMemoryUserIdRef = useRef<string | null>(null);
   useEffect(() => {
     let active = true;
+    if (authLoading) return () => { active = false; };
     setMemoryCloudReady(false);
-    setMemories([]);
     if (!authUser?.id) {
+      if (lastMemoryUserIdRef.current) {
+        setMemories([]);
+        lastMemoryUserIdRef.current = null;
+      }
       setMemoryCloudStatus('ON THIS DEVICE · SIGN IN TO SYNC');
       return () => { active = false; };
     }
+    lastMemoryUserIdRef.current = authUser.id;
+    setMemories([]);
     setMemoryCloudStatus('SYNCING YOUR PRIVATE MEMORY…');
     supabase.from('ai_memories').select('memory').eq('user_id', authUser.id)
       .then(({ data, error }) => {
@@ -1487,7 +1494,7 @@ function App() {
         setMemoryCloudStatus('PRIVATE ACCOUNT MEMORY · SYNCED');
       });
     return () => { active = false; };
-  }, [authUser?.id]);
+  }, [authUser?.id, authLoading]);
 
   const [publicVisitCount, setPublicVisitCount] = useState<number | null>(null);
   const [publicUseCount, setPublicUseCount] = useState<number | null>(null);
