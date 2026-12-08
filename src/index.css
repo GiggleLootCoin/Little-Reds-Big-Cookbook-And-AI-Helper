@@ -5116,3 +5116,64 @@ body>.winter-atmosphere .winter-atmosphere-shade{background:linear-gradient(180d
   padding: 10px clamp(14px, 5vw, 62px) !important;
   background: transparent !important;
 }
+
+
+/* Fireplace artwork: show the complete original animation without stretching or cropping.
+   The softly blurred duplicate fills the screen behind it on every device. */
+.winter-atmosphere {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  overflow: hidden !important;
+  display: grid !important;
+  place-items: center !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+  background: #100c0d !important;
+}
+.winter-atmosphere img.winter-fireplace-backdrop {
+  position: absolute !important;
+  inset: -4% !important;
+  width: 108% !important;
+  height: 108% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+  filter: blur(24px) brightness(.38) saturate(.9) !important;
+  transform: scale(1.04) !important;
+  opacity: .82 !important;
+}
+.winter-atmosphere img.winter-fireplace-gif {
+  position: relative !important;
+  inset: auto !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  filter: brightness(.88) saturate(1.06) !important;
+  opacity: 1 !important;
+}
+.winter-atmosphere-shade {
+  position: absolute !important;
+  inset: 0 !important;
+  background: rgba(10,7,10,.12) !important;
+  pointer-events: none !important;
+}
+@media (max-aspect-ratio: 3/4) {
+  .winter-atmosphere img.winter-fireplace-gif {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+  }
+}
