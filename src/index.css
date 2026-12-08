@@ -5094,3 +5094,16 @@ body>.winter-atmosphere .winter-atmosphere-shade{background:linear-gradient(180d
 .home-fireside-finale h2{margin:9px 0;font:clamp(24px,4vw,38px) Georgia,serif;color:#fff2df}
 .home-fireside-finale p{margin:0;color:#ead5c7;line-height:1.6}
 @media(max-width:620px){.cookbook-header-warmth{height:92px}.home-fireside-finale{grid-template-columns:1fr;gap:12px;margin:22px 10px}.home-fireside-finale img{height:175px}.heart-of-red-portrait{max-width:calc(100% - 20px)}}
+
+
+/* RESTORE FULL-SCREEN BACKGROUND ARTWORK AND DAILY SLIDE FIT */
+.winter-atmosphere{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;overflow:hidden!important;pointer-events:none!important;z-index:0!important}
+.winter-atmosphere img.winter-fireplace-backdrop{position:absolute!important;inset:-3%!important;width:106%!important;height:106%!important;display:block!important;object-fit:cover!important;object-position:center center!important;filter:blur(22px) brightness(.42) saturate(.9)!important;transform:scale(1.04)!important;opacity:.72!important}
+.winter-atmosphere img.winter-fireplace-gif{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:block!important;object-fit:cover!important;object-position:center center!important;max-width:none!important;max-height:none!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;filter:brightness(.82) saturate(1.08)!important;opacity:1!important}
+.winter-atmosphere-shade{position:absolute!important;inset:0!important;background:rgba(10,7,10,.16)!important}
+.winter-snowfall{position:fixed!important;inset:0!important;z-index:1!important;pointer-events:none!important}
+.opening-slide-frame{height:clamp(290px,43vw,570px)!important;min-height:290px!important}
+.opening-slide{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:opacity .65s ease,visibility .65s ease!important}
+.opening-slide.is-active{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+.opening-slide>img:not(.slide-cover-image){object-fit:cover!important;object-position:center center!important}
+@media(max-width:650px){.opening-slide-frame{height:clamp(270px,72vw,430px)!important;min-height:270px!important}}
