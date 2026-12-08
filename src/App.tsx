@@ -2507,7 +2507,7 @@ function App() {
                 { image: appImage('images/food/photo-1696177004990-d565c634f935.webp'), title: 'Prawn Pasta', eyebrow: 'FRESHLY PREPARED · SEAFOOD', copy: 'A colourful pasta dish with prawns, ready for a lovely meal.', recipe: null, cover: false },
                 { image: appImage('images/food/photo-1630564510761-a560db92a09b.webp'), title: 'Roast Chicken', eyebrow: 'A FAMILY FAVOURITE', copy: 'Golden roast chicken, photographed as a real finished dish.', recipe: null, cover: false },
                 { image: appImage('images/food/photo-1673021889619-0677506b56ac.webp'), title: 'Homemade Tomato Soup', eyebrow: 'SIMPLE · COMFORTING · BUDGET-FRIENDLY', copy: 'A warming bowl made for dipping, sharing and enjoying.', recipe: null, cover: false }
-              ].map((slide, index) => ({ slide, index, score: slide.cover ? -1 : (Math.sin((dailyDayNumber + 1) * 12.9898 + index * 78.233) * 43758.5453) % 1 }))
+              ].map((slide, index) => ({ slide, index, score: slide.cover ? -9999 : (Math.sin((dailyDayNumber + 1) * 12.9898 + index * 78.233) * 43758.5453) % 1 }))
                 .sort((a, b) => a.score - b.score)
                 .map(({ slide }, index) => (
 
