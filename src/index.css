@@ -4886,3 +4886,13 @@ body>.winter-atmosphere .winter-atmosphere-shade{background:linear-gradient(180d
 .community-love-button:disabled{cursor:default!important;opacity:1!important}
 .community-stats-two .community-stat>small{font-size:9px!important;line-height:1.3!important;text-align:center!important}
 @media(max-width:360px){.community-stats-two{gap:7px!important}.community-stats-two .community-stat{min-height:102px!important;padding:8px 5px!important}}
+
+
+/* Three compact community counters: visits, unique users and love. */
+.community-stats-three{grid-template-columns:repeat(3,minmax(0,1fr))!important;max-width:560px!important;margin:0 auto!important;gap:10px!important}
+.community-stats-three .community-stat{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;min-width:0!important;min-height:112px!important;padding:10px 6px!important}
+.community-stats-three .community-stat>b{font-size:10px!important;letter-spacing:.1em!important}
+.community-stats-three .community-stat>strong{font-size:clamp(19px,4.4vw,28px)!important;line-height:1.05!important}
+.community-stats-three .community-stat>small{font-size:9px!important;line-height:1.3!important;text-align:center!important}
+.community-stats-three .community-love-button{width:39px!important;height:39px!important;font-size:31px!important}
+@media(max-width:360px){.community-stats-three{gap:5px!important}.community-stats-three .community-stat{min-height:104px!important;padding:8px 3px!important}.community-stats-three .community-stat>b{font-size:9px!important}.community-stats-three .community-stat>small{font-size:8px!important}}
