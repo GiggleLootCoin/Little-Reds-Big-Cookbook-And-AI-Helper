@@ -1879,7 +1879,13 @@ function App() {
     askLockRef.current = true;
     const msgs = [...chat, { role: 'user', content: text.trim() }];
     const explicitMemory = text.trim().match(/^(?:please\s+)?(?:remember|don't forget)(?:\s+that)?\s+(.{3,500})$/i);
-    if (explicitMemory?.[1]) saveMemoryValue(explicitMemory[1]);
+    if (explicitMemory?.[1]) {
+      saveMemoryValue(explicitMemory[1]);
+    } else if (memoryEnabled) {
+      const preference = text.trim().match(/^(?:I\s+(?:prefer|like|love|dislike|don't like|do not like|usually prefer|always prefer)\b.{2,220}|my\s+(?:favourite|favorite)\s+.{2,220})$/i);
+      const sensitive = /\b(?:allerg(?:y|ic|ies)|diagnos(?:is|ed)|medicat(?:ion|ions)|medical|disabilit(?:y|ies)|relig(?:ion|ious)|politic(?:s|al)|sexual|password|bank account|credit card|home address|phone number|trauma|mental health)\b/i;
+      if (preference?.[0] && !sensitive.test(preference[0])) saveMemoryValue(preference[0]);
+    }
     setChat(msgs);
     setInput('');
     setBusy(true);
@@ -3250,7 +3256,7 @@ function App() {
                   {!chatSessions.length && <small style={{color:'#bbaaa2'}}>Your conversations will appear here as you chat.</small>}
                 </div>
                 <h4 style={{marginTop:20}}>SAVED MEMORY</h4>
-                <p style={{fontSize:11,lineHeight:1.6,color:'#c6b9b0'}}>Your Helper can remember details you explicitly ask it to remember. Say “Remember that…” in chat, or add a note below. Sign in to keep private memories synced across devices; guests keep them on this device.</p>
+                <p style={{fontSize:11,lineHeight:1.6,color:'#c6b9b0'}}>When memory is enabled, your Helper can learn stable, non-sensitive preferences you clearly share, such as foods you enjoy or how you like answers. Say “Remember that…” for anything specific, or add a note below. Sign in to sync private memories across devices; guests keep them on this device.</p>
                 <small style={{display:'block',margin:'0 0 9px',color:'#ffb3a7',fontSize:10,fontWeight:800}}>{memoryCloudStatus}</small>
                 <label style={{display:'flex',alignItems:'center',gap:8,fontSize:11,color:'#f4d8ce'}}><input type="checkbox" checked={memoryEnabled} onChange={e=>setMemoryEnabled(e.target.checked)}/> USE SAVED MEMORIES IN NEW QUESTIONS</label>
                 <textarea value={memoryDraft} onChange={e=>setMemoryDraft(e.target.value)} rows={2} maxLength={500} placeholder="Add a detail to remember…" style={{width:'100%',marginTop:10,padding:10,borderRadius:8,background:'#090a0c',color:'#fff',border:'1px solid #493337',font:'inherit'}}/>
