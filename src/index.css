@@ -5054,3 +5054,15 @@ body>.winter-atmosphere .winter-atmosphere-shade{background:linear-gradient(180d
   line-height:1.8;
   text-shadow:0 1px 8px #000;
 }
+
+
+/* Compact community counters directly beneath the homepage feature header */
+.community-stats-wrap{width:min(510px,calc(100% - 28px))!important;max-width:510px!important;margin:7px auto 10px!important;padding:6px 9px!important;border-radius:11px!important}
+.community-stats-heading{margin:0 0 4px!important}
+.community-stats-heading span{font-size:7px!important;letter-spacing:.16em!important}
+.community-stats-three{gap:5px!important}
+.community-stats-three .community-stat{min-height:47px!important;padding:5px 4px!important;gap:2px!important;border-radius:8px!important}
+.community-stats-three .community-stat>b{font-size:7px!important;letter-spacing:.06em!important}
+.community-stats-three .community-stat>strong{font-size:17px!important}
+.community-stats-three .community-stat>small{font-size:7px!important}
+.community-stats-three .community-love-button{font-size:17px!important}
