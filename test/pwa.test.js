@@ -6,7 +6,7 @@ test('PWA cache updates do not clear caches belonging to other apps on the same 
   const worker = await readFile(new URL('../public/service-worker.js', import.meta.url), 'utf8');
   const sourceWorker = await readFile(new URL('../service-worker.js', import.meta.url), 'utf8');
   assert.equal(worker, sourceWorker, 'root and deployed service workers must stay identical');
-  assert.ok(worker.includes("const CACHE = 'little-red-cookbook-v167'"));
+  assert.ok(worker.includes("const CACHE = 'little-red-cookbook-v168'"));
   assert.ok(worker.includes('key.startsWith(CACHE_PREFIX) && key !== CACHE'));
   assert.ok(!worker.includes('filter(key => key !== CACHE'));
 });
@@ -36,6 +36,17 @@ test('installable manifest uses the original cookbook cover with an Android-safe
   assert.ok(html.includes('rel="manifest"'));
   assert.ok(html.includes('rel="icon" type="image/png" href="./images/cookbook-cover-original.png"'));
   assert.ok(html.includes('rel="apple-touch-icon" href="./images/cookbook-cover-original.png'));
+});
+
+test('homepage primary shortcuts appear before the slideshow and stay in a three-column layout', async () => {
+  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  const css = await readFile(new URL('../src/index.css', import.meta.url), 'utf8');
+  const home = app.slice(app.indexOf('<main className="editorial-home">'));
+  assert.ok(home.indexOf('className="home-quick-actions"') < home.indexOf('className="opening-slideshow"'));
+  assert.ok(home.includes('YOUR KITCHEN'));
+  assert.ok(home.includes('AI HELPER'));
+  assert.ok(home.includes('LIVE CHAT'));
+  assert.ok(css.includes('grid-template-columns:repeat(3,minmax(0,1fr)) !important'));
 });
 
 test('fireside redesign keeps the original GIF behind transparent page shells and the uploaded cover in the masthead', async () => {
