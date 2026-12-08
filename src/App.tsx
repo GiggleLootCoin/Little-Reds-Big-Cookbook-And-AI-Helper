@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import redPortrait from '../20260724_184533.jpg';
 import { api, image as imageTools } from './platform';
 import { supabase } from './supabase';
 import { CommunityHub, CommunityStatsStrip, KitchenStudio } from './CommunityKitchen';
@@ -2234,6 +2235,7 @@ function App() {
             decoding="async"
           />
         </div>
+        <div className="cookbook-header-warmth"><img src={appImage("1796534781944.gif")} alt="A cosy fireside scene with cookies and a warm drink" /></div>
         <div className="cookbook-header-controls">
         <nav role="tablist" aria-label="Main cookbook sections">
           {nav.map(n => (
@@ -2631,11 +2633,13 @@ function App() {
           </section>
           <section className="editorial-ribbon"><span>OPTIONAL MUSIC WHILE YOU COOK</span><i>✳</i><span>THE FOOD COMES FIRST</span><i>✳</i><span>MAKE YOURSELF AT HOME</span></section>
           <section className="companion-strip"><div className="companion-mark">✳</div><div><small>06 / A HELPFUL EXTRA HAND</small><h2>A hand in the kitchen. Help with the rest of life, too.</h2><p>Get help with recipe steps, quantities, conversions and substitutions — or ask about anything beyond the kitchen.</p></div><button onClick={() => setPage('assistant')}>MEET YOUR AI COMPANION <span>↗</span></button></section>
+          <section className="home-fireside-finale"><img src={appImage("1796534781944.gif")} alt="A cosy fireside scene with cookies and a warm drink" /><div><span>A LITTLE WARMTH FROM MY KITCHEN</span><h2>Make yourself at home.</h2><p>There’s always room for one more at the table.</p></div></section>
         </main>
       ) : page === 'heart' ? (
         <main className="content information-page">
           <small>THE HEART OF LITTLE RED’S BIG COOKBOOK</small>
           <h1>A little heart.<br/><em>A lot of love.</em></h1>
+          <figure className="heart-of-red-portrait"><img src={redPortrait} alt="LittleRedBigSmile, creator of Little Red’s Big Cookbook" /><figcaption>A personal hello from me to you · LittleRedBigSmile</figcaption></figure>
           <section>
             <h2>More than ingredients and instructions</h2>
             <p>This cookbook is here to make everyday life a little easier, brighter and more delicious. It is a place to learn without feeling judged, experiment without needing expensive ingredients, and enjoy food without turning every meal into a test.</p>
