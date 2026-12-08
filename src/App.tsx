@@ -34,6 +34,7 @@ import {
   Check,
   Share2,
   QrCode,
+  MessageCircle,
 } from 'lucide-react';
 
 
