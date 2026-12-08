@@ -2271,7 +2271,6 @@ function App() {
         </div>
         </div>
       </header>
-      {page === 'home' && <CommunityStatsStrip onlineNow={onlineNowCount || 0}/>}
       {shareModalOpen && (
         <div className="cookbook-share-backdrop" role="presentation" onClick={event => { if (event.target === event.currentTarget) setShareModalOpen(false); }}>
           <section className="cookbook-share-modal" role="dialog" aria-modal="true" aria-labelledby="share-cookbook-title">
@@ -2489,11 +2488,12 @@ function App() {
         </main>
       ) : page === 'home' ? (
         <main className="editorial-home">
-           <section className="home-quick-actions" aria-label="Quick access">
-             <button type="button" className="quick-kitchen" onClick={()=>{void trackCookbookUse();setPage('your-kitchen');setActive(null);window.scrollTo({top:0,behavior:'smooth'});}}><ChefHat size={21}/><span>YOUR KITCHEN</span><b>OPEN YOUR SPACE ↗</b></button>
-             <button type="button" className="quick-ai" onClick={()=>{void trackCookbookUse();setPage('assistant');window.scrollTo({top:0,behavior:'smooth'});}}><WandSparkles size={21}/><span>AI HELPER</span><b>ASK YOUR AI HELPER ↗</b></button>
-             <button type="button" className="quick-chat" onClick={()=>{void trackCookbookUse();startNewChat();window.scrollTo({top:0,behavior:'smooth'});}}><MessageCircle size={21}/><span>LIVE CHAT</span><b>START CHATTING ↗</b></button>
+           <section className="home-quick-actions" aria-label="Main cookbook shortcuts">
+             <button type="button" className="quick-kitchen" onClick={()=>{void trackCookbookUse();setPage('your-kitchen');setActive(null);window.scrollTo({top:0,behavior:'smooth'});}}><span className="quick-action-title">YOUR KITCHEN</span><b>THE PLACE TO BE YOU AND SHARE WHAT YOU DO!</b><small>(IF YOU’D LIKE)</small></button>
+             <button type="button" className="quick-ai" onClick={()=>{void trackCookbookUse();setPage('assistant');window.scrollTo({top:0,behavior:'smooth'});}}><span className="quick-action-title">AI HELPER</span><b>ASK YOUR AI HELPER ↗</b></button>
+             <button type="button" className="quick-chat" onClick={()=>{void trackCookbookUse();startNewChat();window.scrollTo({top:0,behavior:'smooth'});}}><span className="quick-action-title">LIVE CHAT</span><b>HANDS-FREE AI HELPER ↗</b></button>
            </section>
+           <CommunityStatsStrip onlineNow={onlineNowCount || 0}/>
           <section className="daily-picks-grid" aria-label="Today's dish and sweet treat">
             <article className="daily-pick-card daily-dish-card">
               <div className="daily-pick-heading dish-heading"><span className="daily-heading-kicker">TODAY’S FEATURE</span><h2>THE DISH OF THE DAY</h2></div>
