@@ -5374,3 +5374,61 @@ body > .winter-atmosphere .winter-atmosphere-shade {
     border-width:1.5px !important;
   }
 }
+
+/* Compact full-menu layout: fit the complete navigation grid on a phone screen. */
+.app .lr-navigation-drawer{
+  overflow-y:auto!important;
+  overscroll-behavior:contain!important;
+  scrollbar-width:thin!important;
+  scrollbar-color:rgba(226,187,145,.55) transparent!important;
+}
+.app .lr-drawer-links{
+  flex:0 0 auto!important;
+  min-height:0!important;
+  overflow:visible!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:7px!important;
+  padding:12px 1px!important;
+}
+.app .lr-drawer-links button{
+  min-height:43px!important;
+  padding:8px 7px!important;
+  justify-content:center!important;
+  text-align:center!important;
+  font-size:11px!important;
+  line-height:1.18!important;
+  overflow-wrap:break-word!important;
+  hyphens:auto!important;
+}
+.app .lr-drawer-utilities{
+  flex:0 0 auto!important;
+  gap:7px!important;
+  padding:10px 1px 2px!important;
+}
+.app .lr-drawer-utilities button{
+  min-height:43px!important;
+  padding:8px 6px!important;
+  font-size:10px!important;
+  line-height:1.18!important;
+}
+@media(max-width:420px){
+  .app .lr-navigation-drawer{
+    max-height:calc(100dvh - 12px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;
+    padding:12px 10px 10px!important;
+  }
+  .lr-drawer-heading{padding-bottom:9px!important}
+  .lr-drawer-heading h2{font-size:23px!important}
+  .lr-drawer-links{gap:6px!important;padding:9px 0!important}
+  .lr-drawer-links button{min-height:40px!important;padding:7px 4px!important;font-size:10px!important}
+  .lr-drawer-utilities{gap:6px!important;padding-top:8px!important}
+  .lr-drawer-utilities button{min-height:40px!important;font-size:9px!important}
+}
+@media(max-height:620px){
+  .app .lr-navigation-drawer{max-height:calc(100dvh - 8px)!important;padding-top:9px!important;padding-bottom:8px!important}
+  .lr-drawer-heading{padding-bottom:7px!important}
+  .lr-drawer-links{gap:5px!important;padding:7px 0!important}
+  .lr-drawer-links button{min-height:35px!important;padding:5px 3px!important;font-size:9px!important}
+  .lr-drawer-utilities{gap:5px!important;padding-top:7px!important}
+  .lr-drawer-utilities button{min-height:35px!important;font-size:9px!important}
+}
+
