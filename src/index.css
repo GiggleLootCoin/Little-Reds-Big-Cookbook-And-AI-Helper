@@ -5107,3 +5107,12 @@ body>.winter-atmosphere .winter-atmosphere-shade{background:linear-gradient(180d
 .opening-slide.is-active{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
 .opening-slide>img:not(.slide-cover-image){object-fit:cover!important;object-position:center center!important}
 @media(max-width:650px){.opening-slide-frame{height:clamp(270px,72vw,430px)!important;min-height:270px!important}}
+
+
+/* Preserve the original cookbook cover's complete, uncropped artwork in the slideshow. */
+.opening-slide.is-cover > img.slide-cover-image {
+  object-fit: contain !important;
+  object-position: center center !important;
+  padding: 10px clamp(14px, 5vw, 62px) !important;
+  background: transparent !important;
+}
