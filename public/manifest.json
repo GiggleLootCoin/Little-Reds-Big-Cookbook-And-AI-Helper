@@ -1,16 +1,21 @@
 {
-  "id": "/Little-Reds-Big-Cookbook-And-AI-Helper/",
   "name": "Little Red’s Big Cookbook And AI Helper",
   "short_name": "Red’s Cookbook",
   "description": "Ingredient-led recipes and a built-in AI companion by LittleRedBigSmile.",
-  "start_url": "/Little-Reds-Big-Cookbook-And-AI-Helper/",
-  "scope": "/Little-Reds-Big-Cookbook-And-AI-Helper/",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui"],
   "background_color": "#100b10",
   "theme_color": "#17151b",
   "orientation": "any",
   "icons": [
+    {
+      "src": "./images/cookbook-cover-original.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    },
     {
       "src": "./icon-192.png",
       "sizes": "192x192",
@@ -18,9 +23,9 @@
       "purpose": "any"
     },
     {
-      "src": "./images/cookbook-app-icon.jpg",
+      "src": "./images/cookbook-app-icon.svg",
       "sizes": "512x512",
-      "type": "image/jpeg",
+      "type": "image/svg+xml",
       "purpose": "any"
     },
     {
@@ -28,12 +33,6 @@
       "sizes": "512x512",
       "type": "image/svg+xml",
       "purpose": "maskable"
-    },
-    {
-      "src": "./images/cookbook-app-icon.svg",
-      "sizes": "1024x1024",
-      "type": "image/svg+xml",
-      "purpose": "any"
     }
   ]
 }
