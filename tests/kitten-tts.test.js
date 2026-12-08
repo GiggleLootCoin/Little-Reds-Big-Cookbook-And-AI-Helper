@@ -124,7 +124,7 @@ test('the favourite music player starts on open and supports touch movement, res
   assert.ok(cssSource.includes('.red-favourite-music-resize'));
   assert.ok(cssSource.includes('z-index:9999'));
   assert.ok(cssSource.includes('min-width:150px'));
-  assert.ok(cssSource.includes('min-height:120px'));
+  assert.ok(cssSource.includes('min-height:150px'));
   assert.ok(appSource.includes('OPTIONAL MUSIC WHILE YOU COOK'));
   assert.ok(!appSource.includes('SUPPORT MY CREATIVE WORK'));
   assert.ok(appSource.includes('setFavoriteMusicOpen(false)'));
