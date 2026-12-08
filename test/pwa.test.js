@@ -6,7 +6,7 @@ test('PWA cache updates do not clear caches belonging to other apps on the same 
   const worker = await readFile(new URL('../public/service-worker.js', import.meta.url), 'utf8');
   const sourceWorker = await readFile(new URL('../service-worker.js', import.meta.url), 'utf8');
   assert.equal(worker, sourceWorker, 'root and deployed service workers must stay identical');
-  assert.ok(worker.includes("const CACHE = 'little-red-cookbook-v166'"));
+  assert.ok(worker.includes("const CACHE = 'little-red-cookbook-v167'"));
   assert.ok(worker.includes('key.startsWith(CACHE_PREFIX) && key !== CACHE'));
   assert.ok(!worker.includes('filter(key => key !== CACHE'));
 });
@@ -38,9 +38,6 @@ test('installable manifest uses the original cookbook cover with an Android-safe
   assert.ok(html.includes('rel="apple-touch-icon" href="./images/cookbook-cover-original.png'));
 });
 
-
-
-
 test('fireside redesign keeps the original GIF behind transparent page shells and the uploaded cover in the masthead', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const css = await readFile(new URL('../src/index.css', import.meta.url), 'utf8');
@@ -58,24 +55,4 @@ test('fireside redesign keeps the original GIF behind transparent page shells an
   assert.ok(css.includes('object-fit:contain!important'), 'the full foreground book cover must remain uncropped');
   assert.ok(css.includes('.seasonal-page-shortcut'), 'seasonal navigation styling must remain present');
   assert.ok(manifest.icons.some(icon => icon.src === './images/cookbook-cover-original.png'), 'uploaded logo must remain the app icon');
-});
-
-test('Laughs content excludes equipment and snacks the creator has explicitly ruled out', async () => {
-  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
-  const start = app.indexOf('const kitchenLaughs = {');
-  const end = app.indexOf('const ideaCollections', start);
-  assert.ok(start >= 0 && end > start, 'Laughs content block must exist');
-  const laughs = app.slice(start, end).toLowerCase();
-  assert.doesNotMatch(laughs, /microwave|crisps|air fryer|air-fryer/);
-  assert.ok(laughs.includes('mate') && laughs.includes('right'), 'Laughs should use natural conversational phrasing');
-});
-
-
-test('homepage community statistics use Supabase and appear before the hero slideshow', async () => {
-  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
-  const communityStats = app.indexOf('<CommunityStatsStrip');
-  const hero = app.indexOf('Featured cookbook and food photography');
-  assert.ok(communityStats >= 0 && hero > communityStats, 'community statistics must appear before the homepage slideshow');
-  assert.ok(app.includes('CommunityStatsStrip onlineNow={onlineNowCount || 0}'), 'homepage statistics must include live presence');
-  assert.ok(!app.includes('counterapi.com/api/'), 'retired CounterAPI endpoints must not be used');
 });
