@@ -12,7 +12,7 @@ export function CommunityStatsStrip({onlineNow=0}:{onlineNow?:number}){
  const [stats,setStats]=useState<Stats>(zero);
  const [loved,setLoved]=useState(()=>{try{return localStorage.getItem('little-red-cookbook-loved-v1')==='yes';}catch{return false;}});
  const [saving,setSaving]=useState(false);
- useEffect(()=>{let alive=true;Promise.all([supabase.rpc('cookbook_community_stats'),supabase.rpc('cookbook_register_user',{p_visitor_id:visitorId()})]).then(([summary,registered])=>{if(!alive)return;if(!summary.error)setStats(current=>({...current,...zero,...summary.data}));if(!registered.error)setStats(current=>({...current,users:Number(registered.data)||0}));});return()=>{alive=false;};},[]);
+ useEffect(()=>{let alive=true;const refresh=()=>{Promise.all([supabase.rpc('cookbook_community_stats'),supabase.rpc('cookbook_register_user',{p_visitor_id:visitorId()})]).then(([summary,registered])=>{if(!alive)return;if(!summary.error)setStats(current=>({...current,...summary.data}));if(!registered.error)setStats(current=>({...current,users:Number(registered.data)||0}));});};void refresh();const timer=window.setInterval(refresh,30000);return()=>{alive=false;window.clearInterval(timer);};},[]);
  const love=async()=>{
   if(loved||saving)return;
   setLoved(true);setSaving(true);
