@@ -2149,6 +2149,52 @@ function App() {
           </div>
         </>
       )}
+      <button
+        type="button"
+        className="lr-menu-trigger"
+        aria-label={menuOpen ? "Close cookbook menu" : "Open cookbook menu"}
+        aria-expanded={menuOpen}
+        aria-controls="lr-navigation-drawer"
+        onClick={() => setMenuOpen(value => !value)}
+      >
+        <span /><span /><span />
+      </button>
+      {menuOpen && (
+        <div className="lr-drawer-scrim" role="presentation" onClick={event => {
+          if (event.target === event.currentTarget) setMenuOpen(false);
+        }}>
+          <nav id="lr-navigation-drawer" className="lr-navigation-drawer" aria-label="All cookbook buttons" role="dialog" aria-modal="true">
+            <div className="lr-drawer-heading">
+              <div><small>LITTLE RED’S BIG COOKBOOK</small><h2>Where to?</h2></div>
+              <button type="button" aria-label="Close menu" onClick={() => setMenuOpen(false)}>×</button>
+            </div>
+            <div className="lr-drawer-links">
+              {nav.map(n => (
+                <button
+                  key={n[0]}
+                  type="button"
+                  className={page === n[0] ? 'active' : ''}
+                  aria-current={page === n[0] ? 'page' : undefined}
+                  onClick={() => {
+                    void trackCookbookUse();
+                    setPage(n[0]);
+                    setActive(null);
+                    setMenuOpen(false);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                >{n[1]}</button>
+              ))}
+            </div>
+            <div className="lr-drawer-utilities">
+              <button type="button" onClick={() => { setShareStatus(''); setShareModalOpen(true); setMenuOpen(false); }}>SHARE · QR CODE</button>
+              <button type="button" onClick={() => { setMenuOpen(false); handleInstall(); }}>INSTALL APP</button>
+              <button type="button" aria-pressed={seasonalMotion} onClick={() => setSeasonalMotion(value => !value)}>{seasonalMotion ? 'SEASONAL EFFECTS ON' : 'SEASONAL EFFECTS OFF'}</button>
+              {isCommunityModerator && <button type="button" onClick={() => { setPage('moderation'); setActive(null); setMenuOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>MODERATION</button>}
+              <button type="button" onClick={() => { setPage('account'); setMenuOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>{authUser ? 'MY ACCOUNT' : 'SIGN IN'}</button>
+            </div>
+          </nav>
+        </div>
+      )}
       <header className="cookbook-cover-header">
         <div
           className="cookbook-cover-masthead"
