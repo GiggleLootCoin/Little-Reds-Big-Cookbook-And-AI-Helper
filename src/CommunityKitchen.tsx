@@ -27,13 +27,12 @@ export function CommunityStatsStrip({onlineNow=0}:{onlineNow?:number}){
   <div className="community-stats-grid community-stats-three">
    <article className="community-stat community-cooks-stat">
     <div className="community-cooks-lineart" aria-hidden="true">
-     <svg viewBox="0 0 104 54" role="img">
-      <g fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-       <path d="M8 19c-5-1-5-8 1-9 0-7 11-9 14-2 5-4 12 0 11 6 5 3 3 10-3 10H10c-4 0-5-3-2-5Z M10 24l2 11q10 7 20 0l2-11 M13 39q8-4 16 0l5 12H8Z"/>
-       <path d="M16 27q4 3 8 0 M17.5 31a1 1 0 1 0 2 0a1 1 0 1 0 -2 0 M23.5 31a1 1 0 1 0 2 0a1 1 0 1 0 -2 0 M18 35q4 3 8 0 M13 39l-3 12 M29 39l4 12"/>
-       <path d="M59 19c-5-1-5-8 1-9 0-7 11-9 14-2 5-4 12 0 11 6 5 3 3 10-3 10H61c-4 0-5-3-2-5Z M61 24l2 11q10 7 20 0l2-11 M64 39q8-4 16 0l5 12H59Z"/>
-       <path d="M64 27q5 4 10 0 M65.5 31a1 1 0 1 0 2 0a1 1 0 1 0 -2 0 M72.5 31a1 1 0 1 0 2 0a1 1 0 1 0 -2 0 M67 35q4 3 8 0 M63 39l-4 12 M81 39l4 12"/>
-       <path d="M62 26q-7 3-7 13 M82 26q7 3 7 13"/>
+     <svg viewBox="0 0 64 76" role="img" aria-label="Simple line drawing of one chef">
+      <g fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+       <path d="M23 18c-5-1-7-5-5-9 2-4 7-4 10-1 2-6 10-6 12 0 5-2 10 2 9 7-1 3-3 4-7 4H23Z"/>
+       <circle cx="32" cy="28" r="9"/>
+       <path d="M28.5 28h.2 M35.3 28h.2 M29 32q3 2 6 0"/>
+       <path d="M24 39q8-5 16 0l3 17H21l3-17Z M24 42 14 52l-5-8 M40 42l10 10 5-8 M27 56l-3 14 M37 56l3 14 M24 70h-5 M40 70h5"/>
       </g>
      </svg>
     </div>
