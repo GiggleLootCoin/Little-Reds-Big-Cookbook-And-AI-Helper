@@ -1242,6 +1242,8 @@ function App() {
   }, []);
   const handleInstall = async () => {
     if (!installPrompt) {
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || (navigator as any).standalone === true;
+      if (isStandalone) { setInstallStatus('The cookbook is already installed on this device.'); return; }
       setInstallModalOpen(true);
       return;
     }
@@ -2390,14 +2392,9 @@ function App() {
             {installPrompt ? (
               <button type="button" className="install-modal-primary" onClick={() => { setInstallModalOpen(false); void handleInstall(); }}>INSTALL THE COOKBOOK</button>
             ) : (
-              <div className="install-modal-steps">
-                <b>On Android</b>
-                <ol>
-                  <li>Open this page in Chrome or Brave.</li>
-                  <li>Tap the browser’s three-dot menu (⋮).</li>
-                  <li>Choose <b>Install app</b> or <b>Add to Home screen</b>, then confirm.</li>
-                </ol>
-                <p className="install-modal-note">If “Install app” is shown, that opens your phone’s real installation confirmation. The cookbook app icon is used as its home-screen icon.</p>
+              <div className="install-modal-steps" role="status">
+                <b>Native installation is not ready in this browser yet.</b>
+                <p className="install-modal-note">The cookbook is being checked for Android installation support. Open this page in Chrome, allow it to finish loading, then tap INSTALL APP again. When Chrome offers installation, this button opens the real Android install confirmation — not browser save instructions.</p>
               </div>
             )}
             <button type="button" className="install-modal-secondary" onClick={() => setInstallModalOpen(false)}>CLOSE</button>
