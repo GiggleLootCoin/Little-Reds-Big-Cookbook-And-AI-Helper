@@ -37,9 +37,12 @@ class StartupErrorBoundary extends Component<{ children: ReactNode }, { error: E
 
 const root = document.getElementById('root');
 if (root) {
-  createRoot(root).render(
-    <StrictMode><StartupErrorBoundary><App /></StartupErrorBoundary></StrictMode>
-  );
+  // Let the illustrated loading scene play before the app and welcome gate appear.
+  window.setTimeout(() => {
+    createRoot(root).render(
+      <StrictMode><StartupErrorBoundary><App /></StartupErrorBoundary></StrictMode>
+    );
+  }, 2100);
 }
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
   window.addEventListener('load', () => {
