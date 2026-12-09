@@ -1192,10 +1192,7 @@ function App() {
   const [isCommunityModerator, setIsCommunityModerator] = useState(false);
   useEffect(() => {
     if (authLoading) return;
-    if (authUser) { setWelcomeGateOpen(false); return; }
-    try { if (sessionStorage.getItem('little-red-welcome-choice') === 'guest') return; } catch {}
-    const timer = window.setTimeout(() => setWelcomeGateOpen(true), 350);
-    return () => window.clearTimeout(timer);
+    setWelcomeGateOpen(!authUser);
   }, [authLoading, authUser]);
   useEffect(() => {
     let alive = true;
