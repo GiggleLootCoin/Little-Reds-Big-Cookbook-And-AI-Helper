@@ -24,7 +24,8 @@ test('installable manifest uses the original cookbook cover with an Android-safe
   assert.ok(manifest.icons.some(icon => icon.sizes === '1024x1024' && icon.src === './images/cookbook-cover-original.png'));
   assert.ok(manifest.icons.some(icon => icon.sizes === '512x512' && icon.src === './images/cookbook-app-icon-maskable.svg'));
   assert.equal(manifest.icons.length, 4);
-  assert.ok(manifest.icons.some(icon => icon.src === './icon-192.png' && icon.sizes === '192x192' && icon.type === 'image/png' && icon.purpose === 'any'), 'Android must have a correctly sized 192px PNG icon');
+  assert.ok(manifest.icons.some(icon => icon.src === './images/cookbook-app-icon-192.svg' && icon.sizes === '192x192' && icon.type === 'image/svg+xml' && icon.purpose === 'any'), 'Android must have a 192px cookbook-only icon');
+  assert.ok(!manifest.icons.some(icon => /icon-192\\.png/.test(icon.src)), 'generic G icon must not be offered to Android');
   assert.ok(manifest.icons.some(icon => icon.src === './images/cookbook-app-icon.svg' && icon.sizes === '512x512' && icon.purpose === 'any'), 'Android must have a 512px standard app icon');
   const maskable = await readFile(new URL('../public/images/cookbook-app-icon-maskable.svg', import.meta.url), 'utf8');
   assert.ok(maskable.includes('./cookbook-cover-original.png'), 'maskable icon must use the latest locally bundled creator artwork');
