@@ -55,7 +55,7 @@ export default function YourKitchen({user,onSignIn}:Props){
  return <main style={panel}>
   <p style={{color:'#e6b1a5',fontWeight:800,letterSpacing:2}}>YOUR KITCHEN</p><h1 style={{fontSize:'clamp(2rem,7vw,3.4rem)',margin:'8px 0'}}>{greetings[greetingIndex](displayName.trim()||'Chef')}</h1>
   <p style={{color:'#c8b9b1',lineHeight:1.7}}>Make yourself at home. This is your little corner of the cookbook — show off what you love cooking, share your creations, and make it yours.</p>
-  <KitchenSocialFeed displayName={displayName}/>
+  <KitchenSocialFeed displayName={displayName} userId={user.id}/>
   {notice&&<p role="status" style={{padding:12,borderRadius:10,background:'#211719',color:'#f4c8b7'}}>{notice}</p>}
   <form onSubmit={save} style={{display:'grid',gap:18}}>
    <section style={{border:'1px solid #49302e',borderRadius:18,padding:16,background:'#100e10'}}>
