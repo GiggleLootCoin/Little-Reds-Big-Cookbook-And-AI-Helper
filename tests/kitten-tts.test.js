@@ -27,6 +27,15 @@ test('spoken replies use cloud neural TTS and never download voice packs', () =>
   assert.ok(app.includes('if (handsFreeRef.current) window.setTimeout(() => mic(), 900)'));
 });
 
+test('spoken replies remove Markdown markers, symbols, emoji and URLs before neural TTS', () => {
+  assert.ok(app.includes('function makeSpeechFriendly(raw: string)'));
+  assert.ok(app.includes('.replace(/^\\\\s{0,3}#{1,6}\\\\s*/gm, \'\')'));
+  assert.ok(app.includes('.replace(/[^\\\\p{L}\\\\p{M}\\\\p{N}\\\\s.,!?;:\\'"’“”()–—-]/gu, \' \')'));
+  assert.ok(app.includes('const clean = makeSpeechFriendly(text).slice(0, 4200)'));
+  assert.ok(app.includes('.replace(/\\\\bhttps?:\\\\/\\\\/\\\\S+/gi, \' \')'));
+  assert.ok(app.includes('.replace(/\\\\[([^\\\\]]+)\\\\]\\\\([^)]*\\\\)/g, \'$1\')'));
+});
+
 test('cloud speech supports language selection and translated page reading', () => {
   assert.ok(app.includes('googleTranslateElementInit'));
   assert.ok(app.includes("pageLanguage:'en'"));
