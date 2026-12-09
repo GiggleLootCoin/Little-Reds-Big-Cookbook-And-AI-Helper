@@ -15,7 +15,7 @@ export default function PublicKitchenProfile({handle,user}:{handle:string;user:a
     (async()=>{
       const {data,error}=await supabase.from('creator_profiles')
         .select('id,handle,display_name,kitchen_name,bio,banner_image_path,banner_moderation_status,avatar_image_path,avatar_moderation_status')
-        .eq('handle',handle.toLowerCase()).maybeSingle();
+        .eq('handle',handle.toLowerCase()).eq('visibility','public').eq('moderation_status','approved').maybeSingle();
       if(!alive)return;
       if(error){setError('This kitchen could not be loaded just now. Please try again.');}
       else if(!data){setError('This kitchen could not be found. Check the shared link and try again.');}
