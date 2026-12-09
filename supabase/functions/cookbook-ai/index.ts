@@ -231,26 +231,40 @@ function makeContents(messages: any[]) {
   })).filter((m) => m.parts[0].text.trim());
 }
 
-const rateBuckets = new Map<string, { startedAt: number; count: number }>();
-function rateLimitExceeded(req: Request) {
-  const ip = req.headers.get("cf-connecting-ip") ||
+async function rateLimitExceeded(req: Request): Promise<boolean> {
+  const supabaseUrl = Deno.env.get("SUPABASE_URL");
+  const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  if (!supabaseUrl || !serviceKey) {
+    console.error("cookbook-ai: persistent rate-limit service is not configured");
+    throw new Error("The AI safety service is temporarily unavailable. Please try again shortly.");
+  }
+
+  // Prefer proxy-provided client IP headers. If none are present, use one shared
+  // fallback bucket rather than failing open and allowing unlimited requests.
+  const ip = req.headers.get("cf-connecting-ip")?.trim() ||
+    req.headers.get("x-real-ip")?.trim() ||
     req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    req.headers.get("x-real-ip") || "";
-  if (!ip) return false;
-  const now = Date.now();
-  let bucket = rateBuckets.get(ip);
-  if (!bucket || now - bucket.startedAt >= 60_000) {
-    rateBuckets.set(ip, { startedAt: now, count: 1 });
-    bucket = rateBuckets.get(ip)!;
-  } else {
-    bucket.count += 1;
+    "unknown-client";
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(ip));
+  const key = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
+
+  const response = await fetch(new URL("/rest/v1/rpc/consume_ai_rate_limit", supabaseUrl), {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "apikey": serviceKey,
+      "Authorization": "Bearer " + serviceKey,
+    },
+    body: JSON.stringify({ p_key: key, p_limit: 20, p_window_seconds: 60 }),
+    signal: AbortSignal.timeout(5000),
+  });
+  if (!response.ok) {
+    console.error("cookbook-ai: persistent rate-limit check failed with HTTP " + response.status);
+    throw new Error("The AI safety service is temporarily unavailable. Please try again shortly.");
   }
-  if (rateBuckets.size > 2000) {
-    for (const [key, value] of rateBuckets) {
-      if (now - value.startedAt >= 60_000) rateBuckets.delete(key);
-    }
-  }
-  return bucket.count > 20;
+  const allowed = await response.json().catch(() => null);
+  if (typeof allowed !== "boolean") throw new Error("The AI safety service returned an invalid response.");
+  return !allowed;
 }
 
 const VEXA_IMAGE_API = "https://vexa-ai.pages.dev/image";
@@ -425,7 +439,7 @@ Deno.serve(async (req: Request) => {
     });
   }
   if (req.method !== "POST") return reply({ error: "Use POST for this endpoint." }, 405);
-  if (rateLimitExceeded(req)) return reply({ error: "Too many requests from this connection. Please wait a minute and try again." }, 429);
+  if (await rateLimitExceeded(req)) return reply({ error: "Too many requests from this connection. Please wait a minute and try again." }, 429);
 
   try {
     const body = await req.json().catch(() => ({}));
