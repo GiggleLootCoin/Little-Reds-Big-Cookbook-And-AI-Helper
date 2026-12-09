@@ -10,16 +10,21 @@ function visitorId(){
 }
 export function CommunityStatsStrip({onlineNow=0}:{onlineNow?:number}){
  const [stats,setStats]=useState<Stats>(zero);
- const [loved,setLoved]=useState(()=>{try{return localStorage.getItem('little-red-cookbook-loved-v1')==='yes';}catch{return false;}});
+ const [loved,setLoved]=useState(false);
+ const [loveIdentity,setLoveIdentity]=useState('guest-'+visitorId());
  const [saving,setSaving]=useState(false);
  useEffect(()=>{let alive=true;const refresh=()=>{Promise.all([supabase.rpc('cookbook_community_stats'),supabase.rpc('cookbook_register_user',{p_visitor_id:visitorId()})]).then(([summary,registered])=>{if(!alive)return;if(!summary.error)setStats(current=>({...current,...summary.data}));if(!registered.error)setStats(current=>({...current,users:Number(registered.data)||0}));});};void refresh();const timer=window.setInterval(refresh,30000);return()=>{alive=false;window.clearInterval(timer);};},[]);
+ useEffect(()=>{let alive=true;void supabase.auth.getUser().then(({data})=>{if(!alive)return;const identity=data.user?.id?'user-'+data.user.id:'guest-'+visitorId();setLoveIdentity(identity);try{setLoved(localStorage.getItem('little-red-cookbook-loved-v2:'+identity)==='yes');}catch{setLoved(false);}});const {data:listener}=supabase.auth.onAuthStateChange((_event,session)=>{const identity=session?.user?.id?'user-'+session.user.id:'guest-'+visitorId();setLoveIdentity(identity);try{setLoved(localStorage.getItem('little-red-cookbook-loved-v2:'+identity)==='yes');}catch{setLoved(false);}});return()=>{alive=false;listener.subscription.unsubscribe();};},[]);
  const love=async()=>{
   if(loved||saving)return;
-  setLoved(true);setSaving(true);
-  try{localStorage.setItem('little-red-cookbook-loved-v1','yes');}catch{}
-  setStats(current=>({...current,community_hearts:current.community_hearts+1}));
-  const {error}=await supabase.rpc('cookbook_increment_community_counter',{p_key:'community_hearts'});
-  if(error){setStats(current=>({...current,community_hearts:Math.max(0,current.community_hearts-1)}));setLoved(false);try{localStorage.removeItem('little-red-cookbook-loved-v1');}catch{}}
+  setSaving(true);
+  const storageKey='little-red-cookbook-loved-v2:'+loveIdentity;
+  try{localStorage.setItem(storageKey,'yes');}catch{}
+  setLoved(true);
+  const {data,error}=await supabase.rpc('cookbook_increment_community_counter',{p_key:'community_hearts'});
+  if(error){setLoved(false);try{localStorage.removeItem(storageKey);}catch{}}
+  else if(typeof data==='number')setStats(current=>({...current,community_hearts:Number(data)}));
+  else setStats(current=>({...current,community_hearts:current.community_hearts+1}));
   setSaving(false);
  };
  return <section className="community-stats-wrap" aria-label="Cookbook views and love">
