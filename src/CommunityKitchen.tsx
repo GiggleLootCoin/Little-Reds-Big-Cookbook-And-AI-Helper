@@ -67,11 +67,11 @@ export function CommunityHub({onlineNow=0,freeNote=''}:{onlineNow?:number;freeNo
     const upload=await supabase.storage.from('community-dishes').upload(image_path,photo,{contentType:photo.type,upsert:false});
     if(upload.error)throw upload.error;
    }
-   const result=await supabase.from('community_dishes').insert({author_id:visitor,author_name:name.trim().slice(0,48),title:title.trim().slice(0,100),story:story.trim().slice(0,1200),recipe:{},image_path});
+   const result=await supabase.from('community_dishes').insert({author_id:visitor,author_name:name.trim().slice(0,48),title:title.trim().slice(0,100),story:story.trim().slice(0,1200),recipe:{},image_path,moderation_status:'pending'});
    if(result.error)throw result.error;
    await supabase.rpc('cookbook_increment_community_counter',{p_key:'dishes_shared'});
    try{localStorage.setItem('little-red-community-name-v1',name.trim());}catch{}
-   setTitle('');setStory('');setPhoto(null);setNotice('Your dish has been shared with the community.');await load();
+   setTitle('');setStory('');setPhoto(null);setNotice('Your dish has been submitted for review. It will appear in the community only after approval.');await load();
   }catch(err:any){setNotice(err?.message||'Your dish could not be shared. Please try again.');}
   finally{setBusy(false);}
  };
