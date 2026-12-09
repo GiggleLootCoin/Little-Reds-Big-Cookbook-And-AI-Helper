@@ -38,15 +38,21 @@ test('installable manifest uses the original cookbook cover with an Android-safe
   assert.ok(html.includes('rel="apple-touch-icon" href="./images/cookbook-cover-original.png'));
 });
 
-test('homepage slideshow stays at the top before the three-column primary shortcuts', async () => {
+test('three primary actions and compact community counters appear above the homepage slideshow', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const css = await readFile(new URL('../src/index.css', import.meta.url), 'utf8');
   const home = app.slice(app.indexOf('<main className="editorial-home">'));
-  assert.ok(home.indexOf('className="opening-slideshow"') < home.indexOf('className="home-quick-actions"'));
+  const actions = home.indexOf('className="home-quick-actions"');
+  const counters = home.indexOf('<CommunityStatsStrip');
+  const slideshow = home.indexOf('className="opening-slideshow"');
+  assert.ok(actions >= 0 && counters > actions && slideshow > counters,
+    'primary actions must come first, counters second, and the slideshow third');
   assert.ok(home.includes('YOUR KITCHEN'));
   assert.ok(home.includes('AI HELPER'));
   assert.ok(home.includes('LIVE CHAT'));
   assert.ok(css.includes('grid-template-columns:repeat(3,minmax(0,1fr)) !important'));
+  assert.ok(css.includes('min-height:64px !important'));
+  assert.ok(css.includes('.community-stats-wrap'));
 });
 
 test('fireside redesign keeps the original GIF behind transparent page shells and the uploaded cover in the masthead', async () => {
