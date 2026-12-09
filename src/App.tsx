@@ -2568,6 +2568,24 @@ function App() {
         </main>
       ) : page === 'home' ? (
         <main className="editorial-home">
+          <section className="home-quick-actions" aria-label="Main cookbook shortcuts">
+            <button type="button" className="quick-kitchen" onClick={()=>{void trackCookbookUse();setPage('your-kitchen');setActive(null);window.scrollTo({top:0,behavior:'smooth'});}}>
+              <ChefHat aria-hidden="true" />
+              <span className="quick-action-title">YOUR KITCHEN</span>
+              <b>YOUR SPACE TO SHARE</b>
+            </button>
+            <button type="button" className="quick-ai" onClick={()=>{void trackCookbookUse();setPage('assistant');window.scrollTo({top:0,behavior:'smooth'});}}>
+              <Sparkles aria-hidden="true" />
+              <span className="quick-action-title">AI HELPER</span>
+              <b>ASK YOUR AI HELPER</b>
+            </button>
+            <button type="button" className="quick-chat" onClick={()=>{void trackCookbookUse();startNewChat();window.scrollTo({top:0,behavior:'smooth'});}}>
+              <Mic aria-hidden="true" />
+              <span className="quick-action-title">LIVE CHAT</span>
+              <b>HANDS-FREE AI HELPER</b>
+            </button>
+          </section>
+          <CommunityStatsStrip onlineNow={onlineNowCount || 0}/>
           <section className="opening-slideshow" aria-label="Featured cookbook and food photography">
                 {/* cover slide uses slide.cover ? 'slide-cover-image' so its artwork stays fully visible */}
             <div className="opening-slide-frame">
@@ -2599,11 +2617,7 @@ function App() {
           </section>
 
 
-           <section className="home-quick-actions" aria-label="Main cookbook shortcuts">
-             <button type="button" className="quick-kitchen" onClick={()=>{void trackCookbookUse();setPage('your-kitchen');setActive(null);window.scrollTo({top:0,behavior:'smooth'});}}><span className="quick-action-title">YOUR KITCHEN</span><b>THE PLACE TO BE YOU AND SHARE WHAT YOU DO!</b><small>(IF YOU’D LIKE)</small></button>
-             <button type="button" className="quick-ai" onClick={()=>{void trackCookbookUse();setPage('assistant');window.scrollTo({top:0,behavior:'smooth'});}}><span className="quick-action-title">AI HELPER</span><b>ASK YOUR AI HELPER ↗</b></button>
-             <button type="button" className="quick-chat" onClick={()=>{void trackCookbookUse();startNewChat();window.scrollTo({top:0,behavior:'smooth'});}}><span className="quick-action-title">LIVE CHAT</span><b>HANDS-FREE AI HELPER ↗</b></button>
-           </section>           <CommunityStatsStrip onlineNow={onlineNowCount || 0}/>
+
           <section className="daily-picks-grid" aria-label="Today's dish and sweet treat">
             <article className="daily-pick-card daily-dish-card">
               <div className="daily-pick-heading dish-heading"><span className="daily-heading-kicker">TODAY’S FEATURE</span><h2>THE DISH OF THE DAY</h2></div>
