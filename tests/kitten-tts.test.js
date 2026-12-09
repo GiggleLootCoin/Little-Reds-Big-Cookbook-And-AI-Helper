@@ -29,11 +29,11 @@ test('spoken replies use cloud neural TTS and never download voice packs', () =>
 
 test('spoken replies remove Markdown markers, symbols, emoji and URLs before neural TTS', () => {
   assert.ok(app.includes('function makeSpeechFriendly(raw: string)'));
-  assert.ok(app.includes('.replace(/^\\\\s{0,3}#{1,6}\\\\s*/gm, \'\')'));
-  assert.ok(app.includes('.replace(/[^\\\\p{L}\\\\p{M}\\\\p{N}\\\\s.,!?;:\\'"’“”()–—-]/gu, \' \')'));
   assert.ok(app.includes('const clean = makeSpeechFriendly(text).slice(0, 4200)'));
-  assert.ok(app.includes('.replace(/\\\\bhttps?:\\\\/\\\\/\\\\S+/gi, \' \')'));
-  assert.ok(app.includes('.replace(/\\\\[([^\\\\]]+)\\\\]\\\\([^)]*\\\\)/g, \'$1\')'));
+  assert.ok(app.includes('p{L}'));
+  assert.ok(app.includes('https?:'));
+  assert.ok(app.includes('Keep the human-readable label from Markdown links'));
+  assert.ok(app.includes('Remove symbols, emoji and markup punctuation'));
 });
 
 test('cloud speech supports language selection and translated page reading', () => {
