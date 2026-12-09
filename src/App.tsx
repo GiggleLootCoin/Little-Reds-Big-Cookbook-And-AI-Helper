@@ -5,6 +5,7 @@ import { api, image as imageTools } from './platform';
 import { supabase } from './supabase';
 import { CommunityHub, CommunityStatsStrip, KitchenStudio } from './CommunityKitchen';
 import YourKitchen from './YourKitchen';
+import PublicKitchenProfile from './PublicKitchenProfile';
 import TestimonialsAndTruths from './TestimonialsAndTruths';
 import CommunityModeration from './CommunityModeration';
 import ReportIssue from './ReportIssue';
@@ -1393,7 +1394,7 @@ function App() {
   const sweetTreatOfDay = dailySweetPool[((dailyDayNumber % dailySweetPool.length) + dailySweetPool.length) % dailySweetPool.length];
   const welcomeName = String(authUser?.user_metadata?.full_name || authUser?.user_metadata?.name || authUser?.user_metadata?.display_name || "there").trim().split(/\s+/)[0] || "there";
   const [heroSlide, setHeroSlide] = useState(() => { const now = new Date(); const day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000); return ((day % 5) + 5) % 5; });
-  const [page, setPage] = useState('home'),
+  const [page, setPage] = useState(() => new URLSearchParams(window.location.search).has('kitchen') ? 'public-kitchen' : 'home'),
     [menuOpen, setMenuOpen] = useState(false),
     [gallery, setGallery] = useState<GalleryImage[]>([]),
     [galleryReady, setGalleryReady] = useState(false),
@@ -2769,6 +2770,8 @@ function App() {
         <KitchenStudio recipes={data} onOpenRecipe={r=>{setActive(r);setServings(r.servings||4);}} onAsk={q=>{setPage('assistant');void ask(q);}}/>
       ) : page === 'your-kitchen' ? (
         <YourKitchen user={authUser} onSignIn={() => setPage('account')} />
+      ) : page === 'public-kitchen' ? (
+        <PublicKitchenProfile handle={new URLSearchParams(window.location.search).get('kitchen') || ''} user={authUser} />
       ) : page === 'testimonials' ? (
         <TestimonialsAndTruths />
       ) : page === 'report-issue' ? (
