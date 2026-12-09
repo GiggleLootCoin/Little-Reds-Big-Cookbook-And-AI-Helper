@@ -296,7 +296,7 @@ test('all promised cookbook areas are reachable and have real content behind the
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   for (const [id, label] of [
     ["heart", "Heart of Red"], ["budget", "Budget Kitchen"],
-    ["community", "About & Contact"],
+    ["community", "Community Homepage"],
     ["laughs", "The Laughs"], ["tips", "Tips & How To’s"],
     ["assistant", "AI Helper"], ["live", "Live Voice"],
     ["saved", "My Recipe Box"], ["gallery", "Gallery"]
