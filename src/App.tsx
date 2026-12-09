@@ -2445,7 +2445,7 @@ function App() {
           onPointerDown={e => { if ((e.target as HTMLElement).closest('button')) return; const rect = e.currentTarget.parentElement!.getBoundingClientRect(); favoriteMusicDrag.current = { pointerId: e.pointerId, startX: e.clientX, startY: e.clientY, originX: rect.left, originY: rect.top }; e.currentTarget.parentElement!.setPointerCapture(e.pointerId); e.preventDefault(); }}
           onKeyDown={e => { if ((e.target as HTMLElement).closest('button')) return; const rect = e.currentTarget.parentElement!.getBoundingClientRect(); const step = e.shiftKey ? 40 : 16; let x = rect.left; let y = rect.top; if (e.key === 'ArrowLeft') x -= step; else if (e.key === 'ArrowRight') x += step; else if (e.key === 'ArrowUp') y -= step; else if (e.key === 'ArrowDown') y += step; else return; e.preventDefault(); setFavoriteMusicPosition({ x: Math.max(0, Math.min(window.innerWidth - rect.width, x)), y: Math.max(0, Math.min(window.innerHeight - rect.height, y)) }); }}
         >
-          <span><b>RED’S VIDEO PLAYER</b><small>INSTRUMENTAL FAVOURITES</small><small className="red-favourite-music-hint">Movable · Resizable · Floating video player</small></span>
+          <span><b>RED’S VIDEO PLAYER</b><small>INSTRUMENTAL FAVOURITES · DRAG TO MOVE</small><small className="red-favourite-music-hint">Movable · Resizable · Floating video player</small></span>
           <div className="red-favourite-music-actions">
             <button type="button" onPointerDown={e => e.stopPropagation()} onClick={() => resizeFavoriteMusic('tiny')} aria-label="Make music player tiny">S</button>
             <button type="button" onPointerDown={e => e.stopPropagation()} onClick={() => resizeFavoriteMusic('small')} aria-label="Make music player small">M</button>
@@ -2568,11 +2568,17 @@ function App() {
           <section className="opening-slideshow" aria-label="Featured cookbook and food photography">
                 {/* cover slide uses slide.cover ? 'slide-cover-image' so its artwork stays fully visible */}
             <div className="opening-slide-frame">
-              {dailyHeroSlides.map((slide, index) => (
+              {[
+                { image: appImage('images/cookbook-cover-original.png'), title: 'Little Red’s Big Cookbook', eyebrow: 'THE ORIGINAL EDITION', copy: 'A beautiful collection of food, ideas and inspiration by LittleRedBigSmile.', cover: true, recipe: null },
+                { image: appImage('images/food/photo-1739790397103-f1736c44235a.webp'), title: 'Homemade Lasagne', eyebrow: 'COMFORT FOOD · ITALIAN-INSPIRED', copy: 'Layers of pasta, rich tomato sauce and a golden baked top.', cover: false, recipe: null },
+                { image: appImage('images/food/photo-1696177004990-d565c634f935.webp'), title: 'Prawn Pasta', eyebrow: 'FRESHLY PREPARED · SEAFOOD', copy: 'A colourful pasta dish with prawns, ready for a lovely meal.', cover: false, recipe: null },
+                { image: appImage('images/food/photo-1630564510761-a560db92a09b.webp'), title: 'Roast Chicken', eyebrow: 'A FAMILY FAVOURITE', copy: 'Golden roast chicken, photographed as a real finished dish.', cover: false, recipe: null },
+                { image: appImage('images/food/photo-1673021889619-0677506b56ac.webp'), title: 'Homemade Tomato Soup', eyebrow: 'SIMPLE · COMFORTING · BUDGET-FRIENDLY', copy: 'A warming bowl made for dipping, sharing and enjoying.', cover: false, recipe: null }
+              ].map((slide, index) => ({ slide, index, score: index === 0 ? -1 : Math.sin((dailyDayNumber + 1) * 12.9898 + index * 78.233) * 43758.5453 })).sort((a, b) => (a.score - Math.floor(a.score)) - (b.score - Math.floor(b.score))).map(({ slide }, index) => (
 
                 <div key={index} className={'opening-slide ' + (heroSlide === index ? 'is-active' : '') + (slide.cover ? ' is-cover' : '')} aria-hidden={heroSlide !== index}>
                   {slide.cover && <div className="opening-slide-cover-backdrop" style={{ backgroundImage: `url("${slide.image}")` }} aria-hidden="true"/>}
-                  <img src={slide.image} onError={showFoodFallback} alt={slide.cover ? 'Original Little Red’s Big Cookbook cover by LittleRedBigSmile' : ('creator' in slide && slide.creator) ? slide.title + ', photograph of cookbook creator LittleRedBigSmile' : slide.title} className={slide.cover ? 'slide-cover-image' : ''} fetchPriority={index === 0 ? 'high' : 'auto'} decoding="async"/>
+                  <img src={slide.image} onError={showFoodFallback} alt={slide.cover ? 'Original Little Red’s Big Cookbook cover by LittleRedBigSmile' : slide.title} className={slide.cover ? 'slide-cover-image' : ''} fetchPriority={index === 0 ? 'high' : 'auto'} decoding="async"/>
                   <div className="opening-slide-shade"/>
                   <div className="opening-slide-caption">
                     <small>{slide.eyebrow}</small><h2>{slide.title}</h2><p>{slide.copy}</p>
