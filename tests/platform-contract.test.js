@@ -395,17 +395,17 @@ test('live web search attempts keyless providers without an app-imposed daily ca
   assert.ok(!edge.includes('The shared free live-search allowance has been reached'));
 });
 
-test('new account passwords use privacy-preserving breached-password screening', async () => {
+test('sign-up and password recovery do not impose a custom password minimum or depend on a failing external safety check', async () => {
   const auth = await readFile(new URL('../src/AuthScreen.tsx', import.meta.url), 'utf8');
-  const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
-  assert.ok(auth.includes("crypto.subtle.digest('SHA-1'"));
-  assert.ok(auth.includes("payload: { prefix: hash.slice(0, 5) }"));
-  assert.ok(auth.includes('data.rows.some'));
-  assert.ok(auth.includes('password.length < 12'));
-  assert.ok(auth.includes("minLength={mode === 'signup' ? 12 : undefined}"));
-  assert.ok(!auth.includes('suffix: hash.slice(5)'));
-  assert.ok(edge.includes('api.pwnedpasswords.com/range/'));
-  assert.ok(edge.includes('return reply({ ok: true, rows });'));
+  assert.ok(!auth.includes('password.length < 12'));
+  assert.ok(!auth.includes('newPassword.length < 12'));
+  assert.ok(!auth.includes('minLength={12}'));
+  assert.ok(!auth.includes("minLength={mode === 'signup' ? 12 : undefined}"));
+  assert.ok(!auth.includes('await checkPasswordAgainstBreaches(password)'));
+  assert.ok(!auth.includes('await checkPasswordAgainstBreaches(newPassword)'));
+  assert.ok(auth.includes('supabase.auth.signUp({'));
+  assert.ok(auth.includes('supabase.auth.signInWithPassword({'));
+  assert.ok(auth.includes('supabase.auth.updateUser({ password: newPassword })'));
 });
 test('photo analysis has timed Gemini, free Kilo vision and Vexa fallbacks', () => {
   assert.ok(platform.includes('async function askKiloImage'));
@@ -436,15 +436,7 @@ test('image generation explains Vexa rate limits and free alternatives', async (
 });
 
 
-test('account creation and password recovery both screen new passwords against known breaches', async () => {
-  const auth = await readFile(new URL('../src/AuthScreen.tsx', import.meta.url), 'utf8');
-  assert.ok(auth.includes('async function checkPasswordAgainstBreaches(value: string)'));
-  const signup = auth.slice(auth.indexOf("if (mode === 'signup')"), auth.indexOf("} else {", auth.indexOf("if (mode === 'signup')")));
-  assert.ok(signup.includes('await checkPasswordAgainstBreaches(password)'));
-  const recovery = auth.slice(auth.indexOf('async function updatePassword'), auth.indexOf('async function signOut'));
-  assert.ok(recovery.includes('await checkPasswordAgainstBreaches(newPassword)'));
-  assert.ok(recovery.indexOf('await checkPasswordAgainstBreaches(newPassword)') < recovery.indexOf('supabase.auth.updateUser({ password: newPassword })'));
-});
+
 
 test('member profile edits use authenticated row ownership and private avatar storage', async () => {
   const auth = await readFile(new URL('../src/AuthScreen.tsx', import.meta.url), 'utf8');
