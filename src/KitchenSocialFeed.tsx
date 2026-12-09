@@ -1,13 +1,14 @@
 import {useEffect,useState} from 'react';
 import {supabase} from './supabase';
 type Post={id:string;visitor_id:string;author_name:string;body:string;media_path:string|null;media_type:string|null;created_at:string;hearts:number;comments:CommentRow[]};
-type CommentRow={id:string;post_id:string;author_name:string;body:string;created_at:string};
+type CommentRow={id:string;post_id:string;visitor_id:string;owner_user_id:string|null;author_name:string;body:string;created_at:string;updated_at:string};
 function visitor(){try{let v=localStorage.getItem('lr-kitchen-social-id');if(!v){v='kitchen-'+crypto.randomUUID();localStorage.setItem('lr-kitchen-social-id',v);}return v;}catch{return 'kitchen-'+Date.now()+Math.random().toString(36).slice(2);}}
 const field:React.CSSProperties={width:'100%',boxSizing:'border-box',padding:12,borderRadius:10,border:'1px solid #49302e',background:'#151113',color:'#fff',font:'inherit',marginTop:7};
 const btn:React.CSSProperties={border:0,borderRadius:999,padding:'11px 18px',background:'#c92e35',color:'#fff',fontWeight:800,cursor:'pointer'};
-export default function KitchenSocialFeed({displayName=''}:{displayName?:string}){
+export default function KitchenSocialFeed({displayName='',userId}:{displayName?:string;userId:string}){
  const [posts,setPosts]=useState<Post[]>([]),[name,setName]=useState(displayName),[body,setBody]=useState(''),[file,setFile]=useState<File|null>(null),[busy,setBusy]=useState(false),[notice,setNotice]=useState('');
  const [drafts,setDrafts]=useState<Record<string,string>>({}),[commenter,setCommenter]=useState<Record<string,string>>({});
+ const [editingCommentId,setEditingCommentId]=useState<string|null>(null),[editDraft,setEditDraft]=useState(''),[commentBusy,setCommentBusy]=useState(false);
  const [id]=useState(visitor);
  const load=async()=>{
   const [p,h,c]=await Promise.all([supabase.from('kitchen_posts').select('*').order('created_at',{ascending:false}).limit(60),supabase.from('kitchen_post_hearts').select('post_id'),supabase.from('kitchen_post_comments').select('*').order('created_at').limit(500)]);
@@ -32,7 +33,9 @@ export default function KitchenSocialFeed({displayName=''}:{displayName?:string}
   }catch(e:any){setNotice(e.message||'Could not share this post.');}finally{setBusy(false);}
  };
  const heart=async(postId:string)=>{const r=await supabase.from('kitchen_post_hearts').insert({post_id:postId,visitor_id:id});if(r.error){setNotice(r.error.code==='23505'?'You have already sent this post a heart.':r.error.message);return;}await load();};
- const comment=async(postId:string)=>{const text=(drafts[postId]||'').trim();if(!text)return;const r=await supabase.from('kitchen_post_comments').insert({post_id:postId,visitor_id:id,author_name:(commenter[postId]||name||displayName||'Kitchen friend').trim().slice(0,48),body:text});if(r.error){setNotice(r.error.message);return;}setDrafts(v=>({...v,[postId]:''}));await load();};
+ const comment=async(postId:string)=>{const text=(drafts[postId]||'').trim();if(!text)return;if(!userId){setNotice('Please sign in to comment.');return;}setCommentBusy(true);const r=await supabase.from('kitchen_post_comments').insert({post_id:postId,visitor_id:id,owner_user_id:userId,author_name:(commenter[postId]||name||displayName||'Kitchen friend').trim().slice(0,48),body:text});setCommentBusy(false);if(r.error){setNotice(r.error.message);return;}setDrafts(v=>({...v,[postId]:''}));await load();};
+ const saveComment=async(commentId:string)=>{const text=editDraft.trim();if(!text){setNotice('A comment cannot be empty.');return;}setCommentBusy(true);const r=await supabase.from('kitchen_post_comments').update({body:text}).eq('id',commentId).eq('owner_user_id',userId).select('id').maybeSingle();setCommentBusy(false);if(r.error||!r.data){setNotice(r.error?.message||'That comment could not be updated. Refresh and try again.');return;}setEditingCommentId(null);setEditDraft('');setNotice('Comment updated.');await load();};
+ const deleteComment=async(commentId:string)=>{if(!window.confirm('Delete this comment? This cannot be undone.'))return;setCommentBusy(true);const r=await supabase.from('kitchen_post_comments').delete().eq('id',commentId).eq('owner_user_id',userId).select('id').maybeSingle();setCommentBusy(false);if(r.error||!r.data){setNotice(r.error?.message||'That comment could not be deleted. Refresh and try again.');return;}if(editingCommentId===commentId)setEditingCommentId(null);setNotice('Comment deleted.');await load();};
  const url=(path:string)=>supabase.storage.from('kitchen-social').getPublicUrl(path).data.publicUrl;
  return <section style={{margin:'28px 0',display:'grid',gap:16}}>
   <div style={{border:'1px solid #633238',borderRadius:18,padding:18,background:'linear-gradient(145deg,#1b1115,#100e10)'}}>
@@ -54,10 +57,10 @@ export default function KitchenSocialFeed({displayName=''}:{displayName?:string}
    {p.media_path&&p.media_type==='image'&&<img src={url(p.media_path)} alt={'Shared by '+p.author_name} loading="lazy" style={{width:'100%',maxHeight:520,objectFit:'contain',background:'#080708'}}/>}
    {p.media_path&&p.media_type==='video'&&<video src={url(p.media_path)} controls playsInline preload="metadata" style={{width:'100%',maxHeight:520,background:'#080708'}}/>}
    <div style={{padding:14,display:'grid',gap:10}}><button type="button" style={{...btn,justifySelf:'start'}} onClick={()=>void heart(p.id)}>♥ SEND A HEART · {p.hearts}</button>
-    <b>Comments ({p.comments.length})</b>{p.comments.map(c=><p key={c.id} style={{background:'#1b1518',padding:10,borderRadius:9,margin:0}}><b>{c.author_name}</b><br/>{c.body}<small style={{display:'block',color:'#bda9a3'}}>{new Date(c.created_at).toLocaleString()}</small></p>)}
+    <b>Comments ({p.comments.length})</b>{p.comments.map(c=><div key={c.id} style={{background:'#1b1518',padding:10,borderRadius:9,margin:0}}><b>{c.author_name}</b>{editingCommentId===c.id?<><textarea aria-label="Edit your comment" style={field} rows={3} maxLength={1200} value={editDraft} onChange={e=>setEditDraft(e.target.value)}/><div style={{display:'flex',gap:8,flexWrap:'wrap',marginTop:8}}><button type="button" style={btn} disabled={commentBusy} onClick={()=>void saveComment(c.id)}>{commentBusy?'SAVING…':'SAVE EDIT'}</button><button type="button" style={{...btn,background:'#514247'}} onClick={()=>{setEditingCommentId(null);setEditDraft('');}}>CANCEL</button></div></>:<><p style={{whiteSpace:'pre-wrap',margin:'6px 0'}}>{c.body}</p>{c.owner_user_id===userId&&<div style={{display:'flex',gap:8,flexWrap:'wrap',marginTop:8}}><button type="button" style={{...btn,padding:'7px 12px',fontSize:12}} disabled={commentBusy} onClick={()=>{setEditingCommentId(c.id);setEditDraft(c.body);}}>EDIT</button><button type="button" style={{...btn,padding:'7px 12px',fontSize:12,background:'#514247'}} disabled={commentBusy} onClick={()=>void deleteComment(c.id)}>DELETE</button></div>}</>}<small style={{display:'block',color:'#bda9a3',marginTop:6}}>{new Date(c.created_at).toLocaleString()}{c.updated_at&&c.updated_at!==c.created_at?' · edited':''}</small></div>)}
     <input style={field} value={commenter[p.id]||''} onChange={e=>setCommenter(v=>({...v,[p.id]:e.target.value}))} placeholder="Your name"/>
     <textarea style={field} rows={2} maxLength={1200} value={drafts[p.id]||''} onChange={e=>setDrafts(v=>({...v,[p.id]:e.target.value}))} placeholder="Write a comment…"/>
-    <button type="button" style={{...btn,justifySelf:'start'}} onClick={()=>void comment(p.id)}>POST COMMENT</button>
+    <button type="button" style={{...btn,justifySelf:'start'}} disabled={commentBusy} onClick={()=>void comment(p.id)}>{commentBusy?'POSTING…':'POST COMMENT'}</button>
    </div>
   </article>)}
  </section>;
