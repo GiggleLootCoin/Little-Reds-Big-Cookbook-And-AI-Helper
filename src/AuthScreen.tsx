@@ -226,6 +226,7 @@ export default function AuthScreen({ user, onContinue }: Props) {
   return <main style={{minHeight:'100vh',padding:'28px 18px',boxSizing:'border-box',display:'grid',placeItems:'center',background:'radial-gradient(ellipse at 20% 10%,#301219,#08090b 65%)',color:'#f7eee9',fontFamily:'system-ui,sans-serif'}}>
     <section style={{width:'min(100%,480px)',boxSizing:'border-box',padding:26,border:'1px solid #63303b',borderTop:'4px solid #d64b55',borderRadius:18,background:'#151114',boxShadow:'0 22px 70px #0009'}}>
       <p style={{fontSize:11,letterSpacing:3,color:'#f18a91',fontWeight:800}}>LITTLE RED’S BIG COOKBOOK</p>
+      <p style={{fontSize:10,letterSpacing:1.5,color:'#d9a2a8',fontWeight:700,margin:'-4px 0 10px'}}>CREATED BY LittleRedBigSmile aka Red</p>
       <h1 style={{fontFamily:'Georgia,serif',fontWeight:400,fontSize:34,lineHeight:1.08,margin:'10px 0'}}>Your kitchen.<br/><em>Your account.</em></h1>
       {recoveryMode ? <>
         <p style={copy}>Choose a new password for your cookbook account.</p>
@@ -280,7 +281,7 @@ export default function AuthScreen({ user, onContinue }: Props) {
       </>}
       {message && <p role="status" style={{color:'#a8e2b5',lineHeight:1.5}}>{message}</p>}
       {error && <p role="alert" style={{color:'#ff9da5',lineHeight:1.5,overflowWrap:'anywhere'}}>{error}</p>}
-      <button type="button" onClick={onContinue} style={{...secondary,marginTop:12}}>BACK TO PUBLIC COOKBOOK</button>
+      <button type="button" onClick={onContinue} style={{...secondary,marginTop:12}}>{!user && !recoveryMode ? 'CONTINUE AS GUEST' : 'BACK TO PUBLIC COOKBOOK'}</button>
       {!user && !recoveryMode && !forgotMode && <p style={{fontSize:11,color:'#96878a',lineHeight:1.5,marginTop:18}}>New account passwords are checked against a public breach list using a partial hash. Your password itself is not sent to that service.</p>}
     </section>
   </main>;
