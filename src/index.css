@@ -2707,7 +2707,7 @@ header .brand-mark img{display:block;width:100%;height:100%;object-fit:cover;bor
 .red-favourite-music-toggle{position:fixed;z-index:89;top:12px;right:12px;left:auto;bottom:auto;min-height:32px;padding:0 11px;border:1px solid #a94b5b;border-radius:999px;background:linear-gradient(120deg,#e65043,#872538);color:#fff;font-size:8px;font-weight:900;letter-spacing:.05em;box-shadow:0 8px 26px #0009}
 @media(max-width:520px){.red-favourite-music{top:8px;right:8px;left:auto;bottom:auto}.red-favourite-music-toggle{top:8px;right:8px;left:auto;bottom:auto}}
 @media(max-width:520px){
-.red-favourite-music{width:min(380px,calc(100vw - 16px))!important;height:min(300px,calc(100dvh - 16px))!important;min-width:0;min-height:220px;max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);padding:7px;border-radius:11px}
+.red-favourite-music{min-width:0;min-height:0;max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);padding:7px;border-radius:11px}
 .red-favourite-music-heading{align-items:flex-start;flex-wrap:wrap;gap:6px;margin-bottom:6px}
 .red-favourite-music-heading>span{flex:1 1 100%;gap:2px}
 .red-favourite-music-heading b{font-size:11px}
@@ -2715,7 +2715,7 @@ header .brand-mark img{display:block;width:100%;height:100%;object-fit:cover;bor
 .red-favourite-music-heading .red-favourite-music-hint{color:#f0c7bb;font-size:8px;font-weight:700}
 .red-favourite-music-actions{width:100%;justify-content:flex-end;gap:4px;flex-wrap:wrap}
 .red-favourite-music-actions button{min-width:30px;height:28px;font-size:10px}
-.red-favourite-music iframe{width:100%;height:auto;flex:1 1 0;min-height:140px;aspect-ratio:16/9}
+.red-favourite-music iframe{width:100%;height:auto;flex:1 1 0;min-height:0;aspect-ratio:16/9}
 .red-favourite-music-resize{width:30px;height:30px}
 }
 
@@ -5641,3 +5641,16 @@ body > .winter-atmosphere .winter-fireplace-gif {
     font-size:7px !important;
   }
 }
+
+
+/* The tiny preset must stay tiny on Android: let the video area shrink with the floating window. */
+.red-favourite-music.size-tiny{min-width:0!important;min-height:0!important;padding:5px;border-radius:9px}
+.red-favourite-music.size-tiny .red-favourite-music-heading{gap:3px;margin-bottom:3px;align-items:center}
+.red-favourite-music.size-tiny .red-favourite-music-heading>span{flex:1 1 auto;gap:0}
+.red-favourite-music.size-tiny .red-favourite-music-heading b{font-size:8px;letter-spacing:.03em}
+.red-favourite-music.size-tiny .red-favourite-music-heading small{display:none}
+.red-favourite-music.size-tiny .red-favourite-music-actions{width:auto;flex-wrap:nowrap;gap:2px}
+.red-favourite-music.size-tiny .red-favourite-music-actions button{min-width:20px;height:22px;padding:0 3px;font-size:8px}
+.red-favourite-music.size-tiny iframe{flex:1 1 0;min-width:0;min-height:0;height:auto;aspect-ratio:16/9}
+.red-favourite-music.size-tiny .red-favourite-music-resize{width:22px;height:22px}
+@media(max-width:520px){.red-favourite-music.size-tiny .red-favourite-music-heading>span{flex:1 1 auto}.red-favourite-music.size-tiny .red-favourite-music-actions{width:auto;justify-content:flex-end}.red-favourite-music.size-tiny iframe{min-height:0}}
