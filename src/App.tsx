@@ -2461,7 +2461,7 @@ function App() {
         <iframe
           ref={favoriteMusicFrame}
           title="Red’s favourite instrumental background music playlist"
-          src={'https://www.youtube-nocookie.com/embed?listType=playlist&list=PLcbzv8SnAXwg&autoplay=0&mute=0&controls=1&playsinline=1&rel=0&modestbranding=1&origin=' + encodeURIComponent(window.location.origin)}
+          src={'https://www.youtube-nocookie.com/embed?listType=playlist&list=PLcbzv8SnAXwg&autoplay=0&mute=0&controls=1&playsinline=1&rel=0&modestbranding=1&enablejsapi=1&origin=' + encodeURIComponent(window.location.origin)}
           allow="autoplay; encrypted-media; picture-in-picture; web-share"
           referrerPolicy="strict-origin-when-cross-origin"
           allowFullScreen
