@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { supabase } from './supabase';
 import KitchenSocialFeed from './KitchenSocialFeed';
 type Props={user:any;onSignIn:()=>void};
-type Profile={id:string;handle:string;display_name:string;kitchen_name:string|null;bio:string|null;banner_image_path:string|null;banner_moderation_status:string;avatar_image_path:string|null;avatar_moderation_status:string};
+type Profile={id:string;handle:string;display_name:string;kitchen_name:string|null;bio:string|null;banner_image_path:string|null;banner_moderation_status:string;avatar_image_path:string|null;avatar_moderation_status:string;visibility:'private'|'public';moderation_status:'pending'|'approved'|'rejected'};
 const panel:React.CSSProperties={maxWidth:1080,margin:'0 auto',padding:'18px 14px 64px',color:'#f7f0e8'};
 const field:React.CSSProperties={width:'100%',boxSizing:'border-box',padding:'13px 14px',borderRadius:12,border:'1px solid #49302e',background:'#151113',color:'#fff',font:'inherit',marginTop:7};
 const button:React.CSSProperties={border:0,borderRadius:999,padding:'12px 20px',background:'#c92e35',color:'#fff',fontWeight:800,cursor:'pointer'};
@@ -39,7 +39,7 @@ const valid=(f:File)=>['image/jpeg','image/png','image/webp'].includes(f.type)&&
 const ext=(f:File)=>f.type==='image/png'?'png':f.type==='image/webp'?'webp':'jpg';
 export default function YourKitchen({user,onSignIn}:Props){
  const [profile,setProfile]=useState<Profile|null>(null),[greetingIndex]=useState(()=>Math.floor(Math.random()*greetings.length));
- const [handle,setHandle]=useState(''),[displayName,setDisplayName]=useState(''),[kitchenName,setKitchenName]=useState(''),[bio,setBio]=useState('');
+ const [handle,setHandle]=useState(''),[displayName,setDisplayName]=useState(''),[kitchenName,setKitchenName]=useState(''),[bio,setBio]=useState(''),[visibility,setVisibility]=useState<'private'|'public'>('private');
  const [banner,setBanner]=useState<File|null>(null),[avatar,setAvatar]=useState<File|null>(null),[preview,setPreview]=useState(''),[avatarPreview,setAvatarPreview]=useState('');
  const [busy,setBusy]=useState(false),[notice,setNotice]=useState('Loading your kitchen…');
  const [editingProfile,setEditingProfile]=useState(false);
@@ -47,12 +47,12 @@ export default function YourKitchen({user,onSignIn}:Props){
  useEffect(()=>{const refresh=()=>setToday(new Date());window.addEventListener('focus',refresh);const timer=window.setInterval(refresh,60*60*1000);return()=>{window.removeEventListener('focus',refresh);window.clearInterval(timer);};},[]);
  const tenure=user?.created_at?kitchenTenure(user.created_at,today):null;
  useEffect(()=>{if(!user?.id)return;let alive=true;(async()=>{
-  const {data,error}=await supabase.from('creator_profiles').select('id,handle,display_name,kitchen_name,bio,banner_image_path,banner_moderation_status,avatar_image_path,avatar_moderation_status').eq('id',user.id).maybeSingle();
+  const {data,error}=await supabase.from('creator_profiles').select('id,handle,display_name,kitchen_name,bio,banner_image_path,banner_moderation_status,avatar_image_path,avatar_moderation_status,visibility,moderation_status').eq('id',user.id).maybeSingle();
   if(!alive)return;if(error){setNotice('Could not load your kitchen profile: '+error.message);return;}
-  if(data){const p=data as Profile;setProfile(p);setEditingProfile(false);setHandle(p.handle||'');setDisplayName(p.display_name||'');setKitchenName(p.kitchen_name||p.display_name||'');setBio(p.bio||'');
+  if(data){const p=data as Profile;setProfile(p);setEditingProfile(false);setHandle(p.handle||'');setDisplayName(p.display_name||'');setKitchenName(p.kitchen_name||p.display_name||'');setBio(p.bio||'');setVisibility(p.visibility||'private');
    if(p.banner_image_path){const {data:s}=await supabase.storage.from('creator-kitchen-banners').createSignedUrl(p.banner_image_path,1800);if(alive&&s?.signedUrl)setPreview(s.signedUrl);}
    if(p.avatar_image_path){const {data:s}=await supabase.storage.from('creator-kitchen-banners').createSignedUrl(p.avatar_image_path,1800);if(alive&&s?.signedUrl)setAvatarPreview(s.signedUrl);}
-  }else{setEditingProfile(true);const n=String(user.user_metadata?.name||user.email?.split('@')[0]||'cook').toLowerCase().replace(/[^a-z0-9_]/g,'').slice(0,24);setHandle(n);setDisplayName(user.user_metadata?.name||'');setKitchenName(user.user_metadata?.name?user.user_metadata.name+"'s Kitchen":'Your Kitchen');}
+  }else{setEditingProfile(true);const n=String(user.user_metadata?.name||user.email?.split('@')[0]||'cook').toLowerCase().replace(/[^a-z0-9_]/g,'').slice(0,24);setHandle(n);setDisplayName(user.user_metadata?.name||'');setKitchenName(user.user_metadata?.name?user.user_metadata.name+"'s Kitchen":'Your Kitchen');setVisibility('private');}
   setNotice('');
  })();return()=>{alive=false;};},[user?.id]);
  const save=async(e:React.FormEvent)=>{e.preventDefault();if(!user?.id)return;
@@ -66,10 +66,10 @@ export default function YourKitchen({user,onSignIn}:Props){
    let avatarPath=profile?.avatar_image_path||null,avatarStatus=profile?.avatar_moderation_status||'none';
    if(banner){const path=user.id+'/banner-'+crypto.randomUUID()+'.'+ext(banner);const up=await supabase.storage.from('creator-kitchen-banners').upload(path,banner,{contentType:banner.type,upsert:false});if(up.error)throw up.error;bannerPath=path;bannerStatus='pending';}
    if(avatar){const path=user.id+'/avatar-'+crypto.randomUUID()+'.'+ext(avatar);const up=await supabase.storage.from('creator-kitchen-banners').upload(path,avatar,{contentType:avatar.type,upsert:false});if(up.error)throw up.error;avatarPath=path;avatarStatus='pending';}
-   const payload={id:user.id,handle:handle.trim(),display_name:displayName.trim(),kitchen_name:kitchenName.trim(),bio:bio.trim(),banner_image_path:bannerPath,banner_moderation_status:bannerStatus,avatar_image_path:avatarPath,avatar_moderation_status:avatarStatus};
+   const payload={id:user.id,handle:handle.trim(),display_name:displayName.trim(),kitchen_name:kitchenName.trim(),bio:bio.trim(),banner_image_path:bannerPath,banner_moderation_status:bannerStatus,avatar_image_path:avatarPath,avatar_moderation_status:avatarStatus,visibility,moderation_status:'pending'};
    const {data,error}=await supabase.from('creator_profiles').upsert(payload).select('id,handle,display_name,kitchen_name,bio,banner_image_path,banner_moderation_status,avatar_image_path,avatar_moderation_status').single();
    if(error)throw error;setProfile(data as Profile);setEditingProfile(false);setBanner(null);setAvatar(null);
-   setNotice((banner&&bannerStatus==='pending')||(avatar&&avatarStatus==='pending')?'Your details are saved. New profile images are private and awaiting the moderator’s review.':'Your kitchen details are saved.');
+   setNotice(visibility==='public'?'Your profile has been submitted for approval. It will become publicly viewable only after review.':'Your profile is private. Only you can view your kitchen homepage.');
    if(bannerPath){const {data:s}=await supabase.storage.from('creator-kitchen-banners').createSignedUrl(bannerPath,1800);if(s?.signedUrl)setPreview(s.signedUrl);}
    if(avatarPath){const {data:s}=await supabase.storage.from('creator-kitchen-banners').createSignedUrl(avatarPath,1800);if(s?.signedUrl)setAvatarPreview(s.signedUrl);}
   }catch(e:any){setNotice(e?.message||'Your kitchen could not be saved just now.');}finally{setBusy(false);}
@@ -120,7 +120,7 @@ export default function YourKitchen({user,onSignIn}:Props){
    <div className="yk-actions">
     <button type="button" className="yk-action primary" onClick={()=>document.getElementById('yk-create-post')?.scrollIntoView({behavior:'smooth',block:'start'})}>＋ Create a post</button>
     <button type="button" className="yk-action" onClick={()=>{setEditingProfile(v=>!v);setTimeout(()=>document.getElementById('yk-profile-editor')?.scrollIntoView({behavior:'smooth',block:'start'}),50);}}>{editingProfile?'Close profile editor':'Edit profile'}</button>
-    <button type="button" className="yk-action" disabled={!profile?.id} title={!profile?.id?'Save your profile before sharing it.':'Share your public kitchen'} onClick={async()=>{const shareUrl=new URL(window.location.href);shareUrl.search='';shareUrl.searchParams.set('kitchen',handle);const url=shareUrl.toString();try{if(navigator.share)await navigator.share({title:kitchenName||'My Kitchen',text:'Visit my kitchen on Little Red’s Big Cookbook',url});else if(navigator.clipboard){await navigator.clipboard.writeText(url);setNotice('Your kitchen link has been copied.');}}catch(e:any){if(e?.name!=='AbortError')setNotice('Could not share your kitchen link on this device.');}}}>↗ Share</button>
+    <button type="button" className="yk-action" disabled={!profile?.id||visibility!=='public'||profile?.moderation_status!=='approved'} title={!profile?.id?'Save your profile first.':visibility!=='public'?'Make your profile public first.':profile?.moderation_status!=='approved'?'Your profile must be approved before sharing.':'Share your public kitchen'} onClick={async()=>{const shareUrl=new URL(window.location.href);shareUrl.search='';shareUrl.searchParams.set('kitchen',handle);const url=shareUrl.toString();try{if(navigator.share)await navigator.share({title:kitchenName||'My Kitchen',text:'Visit my kitchen on Little Red’s Big Cookbook',url});else if(navigator.clipboard){await navigator.clipboard.writeText(url);setNotice('Your kitchen link has been copied.');}}catch(e:any){if(e?.name!=='AbortError')setNotice('Could not share your kitchen link on this device.');}}}>↗ Share</button>
    </div>
    <nav className="yk-nav" aria-label="Your Kitchen navigation">
     <a href="#yk-posts">POSTS</a><a href="#yk-about">ABOUT</a><a href="#yk-profile-editor" onClick={()=>setEditingProfile(true)}>PROFILE SETTINGS</a>
@@ -144,6 +144,7 @@ export default function YourKitchen({user,onSignIn}:Props){
   {notice&&<p role="status" style={{padding:12,borderRadius:10,background:'#211719',color:'#f4c8b7'}}>{notice}</p>}
   {editingProfile&&<form id="yk-profile-editor" onSubmit={save} className="yk-editor" style={{display:'grid',gap:18,marginTop:22}}>
    <div className="yk-section-heading" style={{margin:'0 0 2px'}}><h2>Edit your profile</h2><span style={{color:'#c8b9b1',fontSize:12}}>Only you can change these details.</span></div>
+   <label style={{display:'grid',gap:7,color:'#f0d7d0',fontWeight:800}}>YOUR KITCHEN VISIBILITY<select value={visibility} onChange={e=>setVisibility(e.target.value as 'private'|'public')} style={field}><option value="private">PRIVATE · Only you can view your kitchen</option><option value="public">MAKE PUBLIC · Submit your profile for approval</option></select><small style={{color:'#c8b9b1',fontWeight:400}}>Your profile and shared posts stay private until you choose public. Public profiles require approval before anyone else can view them.</small>{profile?.visibility==='public'&&<small style={{color:'#e6b1a5'}}>Review status: {profile.moderation_status||'pending'}</small>}</label>
    <div className="yk-editor-grid">
     <section style={{border:'1px solid #49302e',borderRadius:16,padding:14,background:'#100e10'}}>
      <h3 style={{marginTop:0}}>Profile picture</h3><div style={{display:'flex',alignItems:'center',gap:14,flexWrap:'wrap'}}>
