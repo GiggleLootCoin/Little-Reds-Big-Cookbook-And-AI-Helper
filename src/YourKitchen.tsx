@@ -91,7 +91,7 @@ export default function YourKitchen({user,onSignIn}:Props){
    <div className="yk-actions">
     <button type="button" className="yk-action primary" onClick={()=>document.getElementById('yk-create-post')?.scrollIntoView({behavior:'smooth',block:'start'})}>＋ Create a post</button>
     <button type="button" className="yk-action" onClick={()=>{setEditingProfile(v=>!v);setTimeout(()=>document.getElementById('yk-profile-editor')?.scrollIntoView({behavior:'smooth',block:'start'}),50);}}>{editingProfile?'Close profile editor':'Edit profile'}</button>
-    <button type="button" className="yk-action" onClick={async()=>{const url=window.location.href;try{if(navigator.share)await navigator.share({title:kitchenName||'My Kitchen',text:'Visit my kitchen on Little Red’s Big Cookbook',url});else if(navigator.clipboard){await navigator.clipboard.writeText(url);setNotice('Your kitchen link has been copied.');}}catch(e:any){if(e?.name!=='AbortError')setNotice('Could not share your kitchen link on this device.');}}}>↗ Share</button>
+    <button type="button" className="yk-action" onClick={async()=>{const shareUrl=new URL(window.location.href);shareUrl.search='';shareUrl.searchParams.set('kitchen',handle);const url=shareUrl.toString();try{if(navigator.share)await navigator.share({title:kitchenName||'My Kitchen',text:'Visit my kitchen on Little Red’s Big Cookbook',url});else if(navigator.clipboard){await navigator.clipboard.writeText(url);setNotice('Your kitchen link has been copied.');}}catch(e:any){if(e?.name!=='AbortError')setNotice('Could not share your kitchen link on this device.');}}}>↗ Share</button>
    </div>
    <nav className="yk-nav" aria-label="Your Kitchen navigation">
     <a href="#yk-posts">POSTS</a><a href="#yk-about">ABOUT</a><a href="#yk-profile-editor" onClick={()=>setEditingProfile(true)}>PROFILE SETTINGS</a>
@@ -99,7 +99,7 @@ export default function YourKitchen({user,onSignIn}:Props){
   </div>
 
   <div id="yk-posts" className="yk-section-heading"><h2>Your posts</h2><span style={{color:'#c8b9b1',fontSize:12}}>Your space. Your creations.</span></div>
-  <div id="yk-create-post"><KitchenSocialFeed displayName={displayName} userId={user.id}/></div>
+  <div id="yk-create-post"><KitchenSocialFeed displayName={displayName} userId={user.id} ownerUserId={user.id}/></div>
   <section id="yk-about" className="yk-editor" style={{marginTop:22}}>
    <h2 style={{margin:'0 0 8px'}}>About this kitchen</h2>
    <p style={{margin:0,color:'#c8b9b1',lineHeight:1.65}}>{bio.trim()||'Add a little introduction so visitors can get to know you and what you love to cook.'}</p>
