@@ -1685,9 +1685,30 @@ function App() {
     unlockVoicePlayback();
     void speakReply('Hello! This is a preview of your selected cloud neural voice. You can change the voice at any time.', language, true);
   }
+  function makeSpeechFriendly(raw: string) {
+    return String(raw || '')
+      // Omit code blocks and URLs rather than reading their punctuation aloud.
+      .replace(/```[\\s\\S]*?```/g, ' ')
+      .replace(/\\bhttps?:\\/\\/\\S+/gi, ' ')
+      // Keep the human-readable label from Markdown links.
+      .replace(/\\[([^\\]]+)\\]\\([^)]*\\)/g, '$1')
+      .replace(/^\\s{0,3}#{1,6}\\s*/gm, '')
+      .replace(/^\\s*>\\s?/gm, '')
+      .replace(/^\\s*(?:[-*+]\\s+|\\d+[.)]\\s+)/gm, '')
+      .replace(/\\*\\*(.*?)\\*\\*/g, '$1')
+      .replace(/__(.*?)__/g, '$1')
+      .replace(/[*_~`]/g, '')
+      .replace(/<[^>]*>/g, ' ')
+      // Remove symbols, emoji and markup punctuation; retain words, numbers,
+      // whitespace and ordinary sentence punctuation for natural phrasing.
+      .replace(/[^\\p{L}\\p{M}\\p{N}\\s.,!?;:'"’“”()–—-]/gu, ' ')
+      .replace(/\\s+/g, ' ')
+      .trim();
+  }
+
   async function speakReply(text: string, locale = language, preview = false) {
     if (!voice && !handsFreeRef.current && !preview) return;
-    const clean = String(text || '').trim().slice(0, 4200);
+    const clean = makeSpeechFriendly(text).slice(0, 4200);
     if (!clean) return;
     const requestId = ++speechRequestRef.current;
     stopVoicePlayback();
