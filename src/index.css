@@ -5673,3 +5673,46 @@ body > .winter-atmosphere .winter-fireplace-gif {
 .app .editorial-home > .community-stats-wrap .community-stat strong{font-size:clamp(14px,2vw,18px)!important;line-height:1.05!important;margin:1px 0!important}
 .app .editorial-home > .community-stats-wrap .community-stat small{font-size:7px!important;line-height:1.1!important}
 .app .editorial-home > .community-stats-wrap .community-love-button{font-size:16px!important;line-height:1!important;margin:0 auto!important}
+
+
+/* Community homepage layout repair — standalone feed section, responsive cards and forms. */
+.community-page{width:100%;max-width:1120px!important;box-sizing:border-box;margin:0 auto;padding:clamp(18px,3.5vw,38px) clamp(12px,3vw,26px) 56px!important;overflow:hidden}
+.community-page>*{min-width:0;box-sizing:border-box}
+.community-page .community-hero{width:100%;margin:0 auto 18px;padding:clamp(24px,5vw,48px);min-height:0;box-sizing:border-box}
+.community-page .community-stats-wrap{width:100%;max-width:100%;margin:14px 0 20px!important;box-sizing:border-box}
+.community-page .community-milestones,.community-page .community-share,.community-page .community-feed{width:100%;margin:18px 0;padding:clamp(15px,3vw,26px);box-sizing:border-box}
+.community-page .community-milestone-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.community-page .community-milestone-grid article{min-width:0;overflow-wrap:anywhere}
+.community-page .community-share form{width:100%;max-width:760px;box-sizing:border-box}
+.community-page .community-share input,.community-page .community-share textarea{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+.community-page .community-dish-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;width:100%}
+.community-page .community-dish-card{min-width:0;overflow:hidden;border-radius:14px}
+.community-page .community-dish-card img{display:block;width:100%;max-height:280px;object-fit:cover}
+.community-page .community-dish-card>div{min-width:0;padding:14px;overflow-wrap:anywhere}
+.community-feed-shell{width:min(1120px,100%);box-sizing:border-box;margin:22px auto 56px;padding:0 clamp(12px,3vw,26px)}
+.community-feed-heading{margin:0 0 18px;padding:clamp(18px,3vw,28px);border:1px solid rgba(215,166,145,.24);border-radius:18px;background:linear-gradient(145deg,#21171c,#100e11);color:#f7eee7}
+.community-feed-heading small{color:#efb6bd;font-size:9px;font-weight:900;letter-spacing:.17em}
+.community-feed-heading h2{margin:9px 0;color:#fff0e5;font:500 clamp(26px,4vw,38px)/1.1 Georgia,serif}
+.community-feed-heading p{margin:0;color:#d7c6c1;font-size:13px;line-height:1.65}
+.community-feed-shell .kitchen-social-feed{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+@media(max-width:680px){
+ .community-page{padding:12px 10px 38px!important}
+ .community-page .community-hero{padding:23px 18px;border-radius:15px}
+ .community-page .community-hero h1{font-size:clamp(35px,10vw,48px)}
+ .community-page .community-milestone-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .community-page .community-milestone-grid article{padding:11px}
+ .community-page .community-stats-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .community-page .community-stat{padding:9px 4px}
+ .community-page .community-stat b{font-size:8px;letter-spacing:.02em}
+ .community-page .community-stat strong{font-size:clamp(18px,5vw,24px)}
+ .community-page .community-stat small{font-size:9px;line-height:1.35}
+ .community-page .community-dish-grid{grid-template-columns:1fr}
+ .community-feed-shell{margin:16px auto 36px;padding:0 10px}
+ .community-feed-heading{padding:18px;border-radius:14px}
+}
+@media(max-width:360px){
+ .community-page .community-milestone-grid{grid-template-columns:1fr}
+ .community-page .community-stats-grid{gap:4px}
+ .community-page .community-stat b{font-size:7px}
+ .community-page .community-stat small{font-size:8px}
+}
