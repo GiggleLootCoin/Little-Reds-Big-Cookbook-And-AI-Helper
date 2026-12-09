@@ -30,6 +30,8 @@ alter table public.kitchen_post_comments enable row level security;
 grant select,insert on public.kitchen_posts to anon,authenticated;
 grant select,insert on public.kitchen_post_hearts to anon,authenticated;
 grant select,insert on public.kitchen_post_comments to anon,authenticated;
+-- Authenticated members may edit or delete only their own comments after the ownership migration.
+grant update,delete on public.kitchen_post_comments to authenticated;
 drop policy if exists "Anyone can read kitchen posts" on public.kitchen_posts;
 create policy "Anyone can read kitchen posts" on public.kitchen_posts for select to anon,authenticated using (true);
 drop policy if exists "Visitors can create kitchen posts" on public.kitchen_posts;
