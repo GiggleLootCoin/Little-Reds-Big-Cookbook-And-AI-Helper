@@ -1328,8 +1328,9 @@ function App() {
     return () => window.removeEventListener('resize', keepPlayerVisible);
   }, [favoriteMusicWidth, favoriteMusicHeight]);
   function resizeFavoriteMusic(size: 'tiny' | 'small' | 'large') {
-    const width = Math.max(200, Math.min(window.innerWidth - 16, size === 'tiny' ? 240 : size === 'small' ? 320 : 380));
-    const height = Math.max(190, Math.min(window.innerHeight - 16, size === 'tiny' ? 210 : size === 'small' ? 270 : 330));
+    // Tiny must remain genuinely compact on narrow Android screens; CSS must not force it back to the default size.
+    const width = Math.max(size === 'tiny' ? 160 : 200, Math.min(window.innerWidth - 16, size === 'tiny' ? 190 : size === 'small' ? 320 : 380));
+    const height = Math.max(size === 'tiny' ? 120 : 190, Math.min(window.innerHeight - 16, size === 'tiny' ? 140 : size === 'small' ? 270 : 330));
     setFavoriteMusicSize(size);
     setFavoriteMusicWidth(width);
     setFavoriteMusicHeight(height);
