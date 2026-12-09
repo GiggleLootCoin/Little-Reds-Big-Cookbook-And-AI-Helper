@@ -6,6 +6,7 @@ import { supabase } from './supabase';
 import { CommunityHub, CommunityStatsStrip, KitchenStudio } from './CommunityKitchen';
 import YourKitchen from './YourKitchen';
 import PublicKitchenProfile from './PublicKitchenProfile';
+import KitchenSocialFeed from './KitchenSocialFeed';
 import TestimonialsAndTruths from './TestimonialsAndTruths';
 import CommunityModeration from './CommunityModeration';
 import ReportIssue from './ReportIssue';
@@ -932,9 +933,9 @@ const nav = [
   ['live', 'Live Voice'],
   ['heart', 'Heart of Red'],
   ['budget', 'Budget Kitchen'],
-  ['community', 'About & Contact'],
-  ['kitchen', 'Kitchen Studio'],
+  ['community', 'Community Homepage'],
   ['your-kitchen', 'Your Kitchen'],
+  ['kitchen', 'Kitchen Studio'],
   ['testimonials', 'Testimonials & Truths'],
   ['report-issue', 'Report an Issue'],
   ['tips', 'Tips & How To’s'],
@@ -2787,7 +2788,7 @@ function App() {
           <section className="tips-topic tips-special-topic"><h2>Five little money-saving habits</h2><ol><li>Check cupboards, fridge and freezer before shopping.</li><li>Compare unit prices, not just packet prices.</li><li>Choose ingredients that can work in several different dishes.</li><li>Use delicate ingredients first and plan a second use for leftovers.</li><li>Keep a short list of low-cost meals your household genuinely enjoys.</li></ol><p>There is no shame in repeating an affordable favourite. The aim is a kitchen that works in real life.</p></section>
         </main>
       ) : page === 'community' ? (
-        <CommunityHub onlineNow={onlineNowCount || 0} freeNote="The recipes and tools are here for you to use; you do not need to follow my channel or buy anything to enjoy the cookbook."/>
+        <><CommunityHub onlineNow={onlineNowCount || 0} freeNote="The recipes and tools are here for you to use; you do not need to follow my channel or buy anything to enjoy the cookbook."/><section className="content" style={{paddingTop:0}}><header className="community-hero"><small>THE COMMUNITY HOMEPAGE</small><h2>What everyone is creating</h2><p>Only posts their creators have chosen to make public and that have been approved appear here.</p></header><KitchenSocialFeed displayName={authUser?.user_metadata?.name||''} userId={authUser?.id||''} readOnly/></section></>
       ) : page === 'kitchen' ? (
         <KitchenStudio recipes={data} onOpenRecipe={r=>{setActive(r);setServings(r.servings||4);}} onAsk={q=>{setPage('assistant');void ask(q);}}/>
       ) : page === 'your-kitchen' ? (
