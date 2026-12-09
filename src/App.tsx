@@ -1188,7 +1188,15 @@ const knowledgeSectionImages: Record<string, { src: string; alt: string }> = {
 function App() {
   const [authUser, setAuthUser] = useState<any>(null);
   const [authLoading, setAuthLoading] = useState(true);
+  const [welcomeGateOpen, setWelcomeGateOpen] = useState(false);
   const [isCommunityModerator, setIsCommunityModerator] = useState(false);
+  useEffect(() => {
+    if (authLoading) return;
+    if (authUser) { setWelcomeGateOpen(false); return; }
+    try { if (sessionStorage.getItem('little-red-welcome-choice') === 'guest') return; } catch {}
+    const timer = window.setTimeout(() => setWelcomeGateOpen(true), 350);
+    return () => window.clearTimeout(timer);
+  }, [authLoading, authUser]);
   useEffect(() => {
     let alive = true;
     if (!authUser?.id) { setIsCommunityModerator(false); return () => { alive = false; }; }
@@ -3416,7 +3424,17 @@ function App() {
           </main>
       )}
       <a className="creator-channel-footer" href="https://m.youtube.com/channel/UCESaIz5i9XJp1Gk7OV_l28g" target="_blank" rel="noopener noreferrer">LittleRedBigSmile · Creator channel ↗</a>
-<footer>
+{welcomeGateOpen && !authUser && (
+        <div className="welcome-gate-overlay" role="presentation">
+          <div className="welcome-gate-card" role="dialog" aria-modal="true" aria-label="Welcome to Little Red's Big Cookbook">
+            <AuthScreen user={null} onContinue={() => {
+              try { sessionStorage.setItem('little-red-welcome-choice', 'guest'); } catch {}
+              setWelcomeGateOpen(false);
+            }} />
+          </div>
+        </div>
+      )}
+      <footer>
         <b>LITTLE RED’S BIG COOKBOOK AND AI HELPER</b>
         <span>Created by LittleRedBigSmile</span>
         <span>Good food. Big flavours. Useful ideas. Your kitchen, your way.</span>
