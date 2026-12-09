@@ -5656,3 +5656,20 @@ body > .winter-atmosphere .winter-fireplace-gif {
 @media(max-width:520px){.red-favourite-music.size-tiny .red-favourite-music-heading>span{flex:1 1 auto}.red-favourite-music.size-tiny .red-favourite-music-actions{width:auto;justify-content:flex-end}.red-favourite-music.size-tiny iframe{min-height:0}}
 
 .welcome-gate-overlay{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:14px;background:rgba(5,4,6,.84);backdrop-filter:blur(12px);overflow-y:auto}.welcome-gate-card{width:min(100%,520px);max-height:calc(100svh - 28px);overflow-y:auto;border-radius:20px;box-shadow:0 30px 100px #000d}.welcome-gate-card>main{min-height:0!important;padding:12px!important;background:transparent!important}.welcome-gate-card>main>section{max-height:none;margin:auto}
+
+
+/* Homepage counters: small, clear and first in the page flow. */
+.app .editorial-home > .community-stats-wrap{
+ width:min(620px,calc(100% - 24px))!important;
+ max-width:620px!important;
+ margin:0 auto 9px!important;
+ padding:5px 9px!important;
+ border-radius:11px!important;
+}
+.app .editorial-home > .community-stats-wrap .community-stats-heading{margin:0 0 3px!important}
+.app .editorial-home > .community-stats-wrap .community-stats-grid{gap:5px!important}
+.app .editorial-home > .community-stats-wrap .community-stat{padding:4px 3px!important}
+.app .editorial-home > .community-stats-wrap .community-stat b{font-size:7px!important;line-height:1.1!important}
+.app .editorial-home > .community-stats-wrap .community-stat strong{font-size:clamp(14px,2vw,18px)!important;line-height:1.05!important;margin:1px 0!important}
+.app .editorial-home > .community-stats-wrap .community-stat small{font-size:7px!important;line-height:1.1!important}
+.app .editorial-home > .community-stats-wrap .community-love-button{font-size:16px!important;line-height:1!important;margin:0 auto!important}
