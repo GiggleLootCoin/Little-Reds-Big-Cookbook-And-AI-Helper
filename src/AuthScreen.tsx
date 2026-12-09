@@ -82,8 +82,6 @@ export default function AuthScreen({ user, onContinue }: Props) {
     try {
       if (mode === 'signup') {
         if (!USERNAME_RULE.test(username.trim())) throw new Error('Choose a username of 3–20 characters using letters, numbers or underscores.');
-        if (password.length < 12) throw new Error('Please use a password with at least 12 characters.');
-        await checkPasswordAgainstBreaches(password);
         const { data, error } = await supabase.auth.signUp({
           email: email.trim(),
           password,
@@ -182,10 +180,8 @@ export default function AuthScreen({ user, onContinue }: Props) {
 
   async function updatePassword(event: React.FormEvent) {
     event.preventDefault();
-    if (newPassword.length < 12) { setError('Please use a password with at least 12 characters.'); return; }
     setBusy(true); setError(''); setMessage('');
     try {
-      await checkPasswordAgainstBreaches(newPassword);
       const { error } = await supabase.auth.updateUser({ password: newPassword });
       if (error) throw error;
       setNewPassword('');
@@ -231,7 +227,7 @@ export default function AuthScreen({ user, onContinue }: Props) {
       {recoveryMode ? <>
         <p style={copy}>Choose a new password for your cookbook account.</p>
         <form onSubmit={updatePassword} style={formStyle}>
-          <label style={fieldLabel}>New password<input type="password" value={newPassword} onChange={e=>setNewPassword(e.target.value)} minLength={12} autoComplete="new-password" required style={field}/></label>
+          <label style={fieldLabel}>New password<input type="password" value={newPassword} onChange={e=>setNewPassword(e.target.value)} autoComplete="new-password" required style={field}/></label>
           <button type="submit" disabled={busy} style={primary}>{busy?'PLEASE WAIT…':'SAVE NEW PASSWORD'}</button>
         </form>
       </> : user ? <>
@@ -271,7 +267,7 @@ export default function AuthScreen({ user, onContinue }: Props) {
           <label style={fieldLabel}>Email address<input type="email" value={email} onChange={e=>setEmail(e.target.value)} autoComplete="email" required style={field}/></label>
           <label style={fieldLabel}>Password
             <span style={{position:'relative',display:'block'}}>
-              <input type={showPassword?'text':'password'} value={password} onChange={e=>setPassword(e.target.value)} autoComplete={mode==='signup'?'new-password':'current-password'} minLength={mode === 'signup' ? 12 : undefined} required style={{...field,paddingRight:54}}/>
+              <input type={showPassword?'text':'password'} value={password} onChange={e=>setPassword(e.target.value)} autoComplete={mode==='signup'?'new-password':'current-password'} required style={{...field,paddingRight:54}}/>
               <button type="button" onClick={()=>setShowPassword(v=>!v)} aria-label={showPassword?'Hide password':'Show password'} aria-pressed={showPassword} style={{position:'absolute',right:6,top:'50%',transform:'translateY(-50%)',border:0,background:'transparent',color:'#f18a91',padding:9,cursor:'pointer',fontSize:18,lineHeight:1}}>◉</button>
             </span>
           </label>
@@ -282,7 +278,7 @@ export default function AuthScreen({ user, onContinue }: Props) {
       {message && <p role="status" style={{color:'#a8e2b5',lineHeight:1.5}}>{message}</p>}
       {error && <p role="alert" style={{color:'#ff9da5',lineHeight:1.5,overflowWrap:'anywhere'}}>{error}</p>}
       <button type="button" onClick={onContinue} style={{...secondary,marginTop:12}}>{!user && !recoveryMode ? 'CONTINUE AS GUEST' : 'BACK TO PUBLIC COOKBOOK'}</button>
-      {!user && !recoveryMode && !forgotMode && <p style={{fontSize:11,color:'#96878a',lineHeight:1.5,marginTop:18}}>New account passwords are checked against a public breach list using a partial hash. Your password itself is not sent to that service.</p>}
+      {!user && !recoveryMode && !forgotMode && <p style={{fontSize:11,color:'#96878a',lineHeight:1.5,marginTop:18}}>Use a password you can remember and keep private. Your password is handled securely by the account provider.</p>}
     </section>
   </main>;
 }
