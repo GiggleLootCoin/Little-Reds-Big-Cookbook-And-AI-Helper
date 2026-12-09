@@ -38,11 +38,11 @@ test('installable manifest uses the original cookbook cover with an Android-safe
   assert.ok(html.includes('rel="apple-touch-icon" href="./images/cookbook-cover-original.png'));
 });
 
-test('homepage primary shortcuts appear before the slideshow and stay in a three-column layout', async () => {
+test('homepage slideshow stays at the top before the three-column primary shortcuts', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const css = await readFile(new URL('../src/index.css', import.meta.url), 'utf8');
   const home = app.slice(app.indexOf('<main className="editorial-home">'));
-  assert.ok(home.indexOf('className="home-quick-actions"') < home.indexOf('className="opening-slideshow"'));
+  assert.ok(home.indexOf('className="opening-slideshow"') < home.indexOf('className="home-quick-actions"'));
   assert.ok(home.includes('YOUR KITCHEN'));
   assert.ok(home.includes('AI HELPER'));
   assert.ok(home.includes('LIVE CHAT'));
