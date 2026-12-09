@@ -6117,3 +6117,68 @@ body > .winter-atmosphere .winter-fireplace-gif {
  .community-share form>label{grid-column:1/-1}
  .community-share-note{padding:18px}
 }
+
+
+/* Match the premium Community Homepage styles to the actual CommunityKitchen markup. */
+.app .community-page .community-hero.community-hero-premium{
+ display:grid!important;grid-template-columns:minmax(0,1.25fr) minmax(230px,.75fr)!important;
+ grid-template-rows:auto 1fr auto auto!important;align-items:center!important;gap:18px 28px!important;
+ min-height:390px!important;padding:clamp(26px,4.8vw,58px)!important;
+ border:1px solid rgba(230,185,151,.3)!important;border-radius:22px!important;
+ background:radial-gradient(ellipse at 80% 45%,rgba(142,56,63,.42),transparent 43%),linear-gradient(118deg,#28151c 0%,#160f14 54%,#29151b 100%)!important;
+ box-shadow:0 24px 65px rgba(0,0,0,.28)!important;overflow:hidden!important;position:relative!important;
+}
+.app .community-hero-topline{grid-column:1/-1;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;padding-bottom:15px;border-bottom:1px solid rgba(230,185,151,.17)}
+.app .community-hero-mark{color:#e9c1aa!important;font-size:9px!important;font-weight:900!important;letter-spacing:.18em!important}
+.app .community-hero-live{display:inline-flex;align-items:center;gap:8px;color:#d7b8aa;font-size:8px;font-weight:900;letter-spacing:.16em}
+.app .community-hero-live i{width:7px;height:7px;border-radius:50%;background:#d99a85;box-shadow:0 0 12px #d99a85}
+.app .community-hero-premium .community-hero-copy{grid-column:1;grid-row:2;max-width:680px;position:relative;z-index:2}
+.app .community-hero-premium .community-hero-copy>small{color:#e6b9a2!important;font-size:9px!important;font-weight:900;letter-spacing:.2em!important}
+.app .community-hero-premium .community-hero-copy h1{margin:20px 0 17px!important;color:#fff3e7!important;font:500 clamp(42px,6.6vw,76px)/.99 Georgia,serif!important;letter-spacing:-.045em!important}
+.app .community-hero-premium .community-hero-copy h1 em{color:#e5aa9d!important;font-style:italic}
+.app .community-hero-premium .community-hero-copy>p{max-width:570px;color:#e0cbc4!important;font-size:14px!important;line-height:1.85!important}
+.app .community-hero-premium .community-hero-actions{display:flex!important;align-items:center!important;gap:11px!important;flex-wrap:wrap!important;margin-top:24px!important}
+.app .community-hero-premium .community-hero-actions a{display:inline-flex;align-items:center;justify-content:center;gap:13px;padding:13px 17px!important;border:1px solid #d89b88!important;border-radius:4px!important;background:linear-gradient(120deg,#a33b45,#702631)!important;color:#fff8f0!important;text-decoration:none!important;font-size:8px!important;font-weight:900!important;letter-spacing:.13em!important;box-shadow:0 9px 24px rgba(0,0,0,.25)}
+.app .community-hero-premium .community-hero-actions a+a{background:rgba(255,255,255,.035)!important;border-color:rgba(230,185,151,.35)!important}
+.app .community-hero-premium .community-hero-art{grid-column:2;grid-row:2;position:relative!important;justify-self:center!important;align-self:center!important;width:min(100%,310px)!important;aspect-ratio:1!important;min-height:0!important;display:grid!important;place-items:center!important;overflow:visible!important}
+.app .community-hero-premium .community-art-ring{position:absolute!important;inset:8%!important;border:1px solid rgba(230,182,150,.28)!important;border-radius:50%!important;transform:rotate(-24deg) scaleY(.72)!important}
+.app .community-hero-premium .community-art-ring-two{inset:18%!important;transform:rotate(48deg) scaleY(.78)!important;border-style:dashed!important;border-color:rgba(229,160,153,.32)!important}
+.app .community-hero-premium .community-art-heart{position:relative!important;z-index:2!important;display:grid;place-items:center;width:48%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 25%,#8e3d48,#351820 72%);border:1px solid rgba(241,195,158,.58);box-shadow:0 0 0 12px rgba(217,155,131,.045),0 0 55px rgba(195,91,95,.28);color:#f0b4a7!important;font-size:clamp(42px,6vw,64px)!important;text-shadow:0 0 20px rgba(255,193,174,.35)}
+.app .community-hero-premium .community-art-spark{position:absolute!important;color:#e8bb91!important;font-style:normal!important;font-size:24px!important}
+.app .community-hero-premium .community-art-spark-one{top:15%;right:18%}
+.app .community-hero-premium .community-art-spark-two{bottom:18%;left:15%;font-size:18px!important}
+.app .community-hero-premium .community-art-caption{position:absolute;bottom:8%;color:#d9b7a8;font-size:8px;font-weight:900;letter-spacing:.2em}
+.app .community-hero-premium .community-hero-notes{grid-column:1/-1;grid-row:3;display:flex!important;flex-wrap:wrap!important;gap:8px!important;margin:0!important;padding-top:15px;border-top:1px solid rgba(230,185,151,.15)}
+.app .community-hero-premium .community-hero-notes span{padding:8px 11px;border:1px solid rgba(237,188,164,.2);border-radius:30px;background:rgba(255,255,255,.035);color:#e9cbbd;font-size:8px;font-weight:900;letter-spacing:.12em}
+.app .community-hero-premium .community-hero-note{grid-column:1/-1;grid-row:4;margin:0!important;color:#d4bdb5!important;font-size:10px!important;line-height:1.5}
+.app .community-page .community-section-kicker{display:flex!important;align-items:center!important;gap:12px!important;margin-bottom:12px}
+.app .community-page .community-section-kicker>span{display:grid;place-items:center;width:27px;height:27px;border:1px solid rgba(230,185,151,.4);border-radius:50%;color:#efb8a6;font-size:9px;font-weight:900}
+.app .community-page .community-section-kicker>small{color:#efb8a6!important;font-size:8px!important;font-weight:900!important;letter-spacing:.2em!important}
+.app .community-page .community-milestones,.app .community-page .community-share,.app .community-page .community-feed,.app .community-page .community-creators{margin:23px 0!important;padding:clamp(19px,3vw,32px)!important;border:1px solid rgba(218,173,149,.2)!important;border-radius:16px!important;background:linear-gradient(145deg,rgba(37,25,30,.98),rgba(17,14,17,.98))!important;box-shadow:0 15px 40px rgba(0,0,0,.16)!important}
+.app .community-page .community-milestones>h2,.app .community-page .community-share>h2,.app .community-page .community-feed>h2,.app .community-page .community-creators>h2{margin:8px 0 18px!important;color:#fff0e6!important;font:500 clamp(26px,4vw,40px)/1.08 Georgia,serif!important;letter-spacing:-.025em}
+.app .community-page .community-share>p,.app .community-page .community-creators>p{max-width:760px;color:#d4c1ba!important;font-size:12px!important;line-height:1.75!important}
+.app .community-page .community-share form{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;padding:20px!important;border:1px solid rgba(224,174,153,.18)!important;border-radius:12px!important;background:rgba(255,255,255,.025)!important}
+.app .community-page .community-share form>label{display:grid!important;gap:8px!important;min-width:0!important;color:#f1d9ce!important;font-size:11px!important;font-weight:800!important}
+.app .community-page .community-share form>label:nth-child(3),.app .community-page .community-share form>.community-photo-picker,.app .community-page .community-share form>button,.app .community-page .community-share form>[role=status]{grid-column:1/-1!important}
+.app .community-page .community-share form input:not([type=file]),.app .community-page .community-share form textarea{width:100%!important;min-width:0!important;box-sizing:border-box!important;border:1px solid rgba(221,173,157,.28)!important;border-radius:8px!important;background:#130f12!important;color:#fff2e9!important;padding:13px!important;font-size:13px!important}
+.app .community-page .community-share form textarea{min-height:100px!important}
+.app .community-page .community-share form .redbtn{justify-self:start!important;min-width:190px!important;padding:14px 22px!important;border:1px solid #d89b88!important;border-radius:4px!important;background:linear-gradient(120deg,#a33b45,#702631)!important;color:#fff8f0!important;font-size:10px!important;font-weight:900!important;letter-spacing:.1em!important}
+.app .community-page .community-dish-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px!important}
+.app .community-page .community-dish-card{min-width:0!important;overflow:hidden!important;border:1px solid rgba(224,174,153,.2)!important;border-radius:12px!important;background:linear-gradient(145deg,#251a1f,#151114)!important;box-shadow:0 12px 30px rgba(0,0,0,.2)!important}
+.app .community-page .community-dish-card img{display:block;width:100%;aspect-ratio:16/10;max-height:none!important;object-fit:cover}
+.app .community-page .community-dish-card>div{padding:18px!important}
+.app .community-page .community-dish-card h3{color:#fff0e5!important;font:500 24px/1.12 Georgia,serif!important}
+.app .community-page .community-dish-card p{color:#d7c4bc!important;font-size:12px!important;line-height:1.7!important}
+.app .community-page .community-dish-card button{margin-top:14px!important;padding:10px 14px!important;border:1px solid rgba(225,157,151,.55)!important;border-radius:3px!important;background:rgba(132,44,56,.2)!important;color:#f2c4bb!important;font-size:9px!important;font-weight:900!important;letter-spacing:.1em!important}
+@media(max-width:700px){
+ .app .community-page .community-hero.community-hero-premium{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto auto!important;min-height:0!important;padding:24px 18px!important;gap:16px!important}
+ .app .community-page .community-hero-topline{align-items:flex-start!important;flex-direction:column!important}
+ .app .community-page .community-hero-premium .community-hero-copy{grid-column:1!important;grid-row:2!important}
+ .app .community-page .community-hero-premium .community-hero-copy h1{font-size:clamp(41px,11vw,58px)!important}
+ .app .community-page .community-hero-premium .community-hero-art{grid-column:1!important;grid-row:3!important;width:min(68vw,230px)!important;margin:0 auto!important}
+ .app .community-page .community-hero-premium .community-hero-notes{grid-column:1!important;grid-row:4!important;gap:7px!important}
+ .app .community-page .community-hero-premium .community-hero-note{grid-column:1!important;grid-row:5!important}
+ .app .community-page .community-share form{grid-template-columns:1fr!important;padding:15px!important}
+ .app .community-page .community-share form>label{grid-column:1/-1!important}
+ .app .community-page .community-dish-grid{grid-template-columns:1fr!important}
+}
