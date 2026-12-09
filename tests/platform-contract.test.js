@@ -70,7 +70,7 @@ test('AI helper sidebar explains local storage and online provider sharing accur
 test('signed-in AI memory is private, persistent and intent-aware', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const platform = await readFile(new URL('../src/platform.ts', import.meta.url), 'utf8');
-  const migration = await readFile(new URL('../supabase/migrations/20261208193000_user_ai_memories.sql', import.meta.url), 'utf8');
+  const migration = await readFile(new URL('../supabase/migrations/20261208205340_user_ai_memories.sql', import.meta.url), 'utf8');
   assert.ok(app.includes("supabase.from('ai_memories').select('memory')"));
   assert.ok(app.includes("supabase.from('ai_memories').delete()"));
   assert.ok(app.includes("(?:remember|don't forget)"));
@@ -81,6 +81,20 @@ test('signed-in AI memory is private, persistent and intent-aware', async () => 
   assert.ok(platform.includes('speech-to-text errors'));
 });
 
+test('public creator kitchens have direct share routes and creator-scoped feeds', async () => {
+  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  const profile = await readFile(new URL('../src/PublicKitchenProfile.tsx', import.meta.url), 'utf8');
+  const kitchen = await readFile(new URL('../src/YourKitchen.tsx', import.meta.url), 'utf8');
+  const feed = await readFile(new URL('../src/KitchenSocialFeed.tsx', import.meta.url), 'utf8');
+  assert.ok(app.includes("new URLSearchParams(window.location.search).has('kitchen')"));
+  assert.ok(app.includes('<PublicKitchenProfile'));
+  assert.ok(kitchen.includes("searchParams.set('kitchen',handle)"));
+  assert.ok(kitchen.includes('ownerUserId={user.id}'));
+  assert.ok(profile.includes(".eq('handle',handle.toLowerCase())"));
+  assert.ok(profile.includes('ownerUserId={profile.id}'));
+  assert.ok(feed.includes(".eq('owner_user_id',ownerUserId)"));
+  assert.ok(feed.includes('owner_user_id:userId||null'));
+});
 test('project documentation accurately describes free live search and image generation', async () => {
   const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8');
   assert.ok(readme.includes('Live web search uses keyless DuckDuckGo, Wiby and Search My Site providers'));
