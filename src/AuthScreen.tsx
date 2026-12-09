@@ -62,20 +62,6 @@ export default function AuthScreen({ user, onContinue }: Props) {
     return () => { active = false; };
   }, [user?.id]);
 
-  async function checkPasswordAgainstBreaches(value: string) {
-    const digest = await crypto.subtle.digest('SHA-1', new TextEncoder().encode(value));
-    const hash = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('').toUpperCase();
-    const { data, error } = await supabase.functions.invoke('cookbook-ai', {
-      body: { route: '/api/check-password', payload: { prefix: hash.slice(0, 5) } },
-    });
-    if (error || !data?.ok || !Array.isArray(data.rows)) throw new Error(data?.error || 'I could not complete the password safety check. Please try again.');
-    const compromised = data.rows.some((row: string) => {
-      const [suffix, count] = String(row).split(':');
-      return suffix?.toUpperCase() === hash.slice(5) && Number(count) > 0;
-    });
-    if (compromised) throw new Error('This password appears in known data breaches. Please choose a different password.');
-  }
-
   async function submit(event: React.FormEvent) {
     event.preventDefault();
     setBusy(true); setMessage(''); setError('');
