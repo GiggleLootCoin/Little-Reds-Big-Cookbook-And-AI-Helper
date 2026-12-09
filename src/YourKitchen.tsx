@@ -66,7 +66,7 @@ export default function YourKitchen({user,onSignIn}:Props){
    .yk-handle{color:#c9b8b8;font-size:14px}
    .yk-bio{color:#e0d2d0;line-height:1.55;margin:10px 0 0;max-width:720px;white-space:pre-wrap}
    .yk-actions{display:flex;gap:9px;flex-wrap:wrap;padding:0 24px 22px 158px}
-   .yk-action{border:1px solid rgba(255,255,255,.17);border-radius:999px;padding:10px 17px;background:#30242a;color:#fff;font:700 13px inherit;cursor:pointer}
+   .yk-action{border:1px solid rgba(255,255,255,.17);border-radius:999px;padding:10px 17px;background:#30242a;color:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
    .yk-action.primary{background:#c92e35;border-color:#d9575e}
    .yk-nav{display:flex;gap:8px;overflow-x:auto;border-top:1px solid #ffffff18;padding:0 18px}
    .yk-nav a{white-space:nowrap;text-decoration:none;color:#e5d6d4;font-size:13px;font-weight:800;padding:15px 13px;border-bottom:3px solid #c92e35}
