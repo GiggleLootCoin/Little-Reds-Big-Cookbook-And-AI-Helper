@@ -5725,3 +5725,45 @@ body > .winter-atmosphere .winter-fireplace-gif {
 .community-feed-shell>section article img,.community-feed-shell>section article video{display:block;max-width:100%;height:auto;object-fit:contain}
 .community-feed-shell>section input,.community-feed-shell>section textarea,.community-feed-shell>section select{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
 .community-feed-shell>section form button,.community-feed-shell>section article button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+
+
+/* Community page: neutralise the site-wide sticky navigation header styles
+   on the two content headers inside the community page. */
+.app .community-page>header.community-hero,
+.app .community-feed-shell>header.community-feed-heading{
+  position:relative!important;
+  inset:auto!important;
+  top:auto!important;
+  z-index:1!important;
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  flex:none!important;
+  align-items:initial!important;
+  justify-content:initial!important;
+  gap:0!important;
+  margin:0 0 18px!important;
+  box-sizing:border-box!important;
+  white-space:normal!important;
+  overflow:visible!important;
+}
+.app .community-page>header.community-hero{
+  padding:clamp(24px,5vw,48px)!important;
+}
+.app .community-feed-shell>header.community-feed-heading{
+  padding:clamp(18px,3vw,28px)!important;
+}
+.app .community-page>header.community-hero h1,
+.app .community-page>header.community-hero p,
+.app .community-feed-shell>header.community-feed-heading h2,
+.app .community-feed-shell>header.community-feed-heading p{
+  max-width:100%!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+}
+@media(max-width:680px){
+  .app .community-page>header.community-hero{padding:23px 18px!important}
+  .app .community-feed-shell>header.community-feed-heading{padding:18px!important}
+}
