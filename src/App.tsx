@@ -2304,6 +2304,7 @@ function App() {
               <button type="button" aria-pressed={seasonalMotion} onClick={() => setSeasonalMotion(value => !value)}>{seasonalMotion ? 'SEASONAL EFFECTS ON' : 'SEASONAL EFFECTS OFF'}</button>
               {isCommunityModerator && <button type="button" onClick={() => { setPage('moderation'); setActive(null); setMenuOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>MODERATION</button>}
               <button type="button" onClick={() => { setPage('account'); setMenuOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>{authUser ? 'MY ACCOUNT' : 'SIGN IN'}</button>
+              {authUser && <button type="button" onClick={async () => { const { error } = await supabase.auth.signOut(); if (error) { console.error('Sign out failed:', error.message); alert('Could not sign out. Please try again.'); return; } setMenuOpen(false); setPage('home'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>SIGN OUT</button>}
             </div>
           </nav>
         </div>
@@ -2360,6 +2361,7 @@ function App() {
           >{seasonalMotion ? '✦ SEASONAL ON' : '✧ SEASONAL OFF'}</button>
           {isCommunityModerator && <button type="button" className="account-link" onClick={() => { setPage('moderation'); setActive(null); window.scrollTo({top:0,behavior:'smooth'}); }}>MODERATION</button>}
           <button type="button" className="account-link" onClick={() => setPage('account')}>{authUser ? 'MY ACCOUNT' : 'SIGN IN'}</button>
+          {authUser && <button type="button" className="account-link" onClick={async () => { const { error } = await supabase.auth.signOut(); if (error) { console.error('Sign out failed:', error.message); alert('Could not sign out. Please try again.'); return; } setPage('home'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>SIGN OUT</button>}
         </div>
         </div>
       </header>
