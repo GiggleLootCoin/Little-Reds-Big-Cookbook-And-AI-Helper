@@ -1957,10 +1957,22 @@ function App() {
     }
   }
   function chooseCameraPhoto(event: React.ChangeEvent<HTMLInputElement>) {
-    const file = event.target.files?.[0];
-    if (!file) return;    if (!file.type.startsWith('image/')) { alert('Please choose an image from your camera or gallery.'); return; }
+    const picker = event.currentTarget;
+    const file = picker.files?.[0];
+    // Clear the picker so choosing the same photo again still fires onChange.
+    picker.value = '';
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      alert('Please choose an image from your camera or gallery.');
+      return;
+    }
+    if (file.size > 25 * 1024 * 1024) {
+      alert('That photo is larger than 25 MB. Please choose a smaller image.');
+      return;
+    }
     if (cameraPreview) URL.revokeObjectURL(cameraPreview);
-    setCameraFile(file); setCameraPreview(URL.createObjectURL(file));
+    setCameraFile(file);
+    setCameraPreview(URL.createObjectURL(file));
   }
   function clearCameraPhoto() {
     if (cameraPreview) URL.revokeObjectURL(cameraPreview);
@@ -3317,10 +3329,16 @@ function App() {
               <section className="photo-question" aria-label="Ask about a photo" style={{margin:'16px 0',padding:16,border:'1px solid #59313b',borderRadius:14,background:'#171315',display:'grid',gap:12}}>
                 <div style={{display:'flex',alignItems:'center',gap:9,fontWeight:800}}><Camera size={18}/> ASK ABOUT A PHOTO</div>
                 <p style={{margin:0,fontSize:13,opacity:.8}}>Choose a photo from your phone or take a new one. Ask me to identify ingredients, read a label, or explain what is shown. Your photo is used to answer your question. Avoid sharing anything private or sensitive.</p>
-                <label htmlFor="companion-photo" className="redbtn" style={{justifySelf:'start',cursor:'pointer'}}>
-                  <ImagePlus size={16}/> {cameraFile ? 'CHANGE PHOTO' : 'CHOOSE / TAKE PHOTO'}
-                </label>
-                <input id="companion-photo" type="file" accept="image/*" onChange={chooseCameraPhoto} style={{position:'absolute',width:1,height:1,opacity:0,pointerEvents:'none'}} />
+                <div style={{display:'flex',gap:10,flexWrap:'wrap',alignItems:'center'}}>
+                  <label htmlFor="companion-upload-photo" className="redbtn" style={{justifySelf:'start',cursor:'pointer',display:'inline-flex',alignItems:'center',gap:8}}>
+                    <ImagePlus size={17}/> {cameraFile ? 'CHOOSE ANOTHER IMAGE' : 'UPLOAD IMAGE'}
+                  </label>
+                  <label htmlFor="companion-camera-photo" className="redbtn" style={{justifySelf:'start',cursor:'pointer',display:'inline-flex',alignItems:'center',gap:8}}>
+                    <Camera size={17}/> TAKE PHOTO
+                  </label>
+                </div>
+                <input id="companion-upload-photo" type="file" accept="image/*" onChange={chooseCameraPhoto} aria-label="Upload an image from your phone" style={{position:'absolute',width:1,height:1,opacity:0,pointerEvents:'none'}} />
+                <input id="companion-camera-photo" type="file" accept="image/*" capture="environment" onChange={chooseCameraPhoto} aria-label="Take a photo with your camera" style={{position:'absolute',width:1,height:1,opacity:0,pointerEvents:'none'}} />
                 {cameraPreview && <div style={{display:'grid',gap:10}}>
                   <img src={cameraPreview} alt="Selected photo preview" style={{width:'100%',maxHeight:260,objectFit:'contain',borderRadius:10,background:'#08090b'}}/>
                   <textarea value={cameraQuestion} onChange={e=>setCameraQuestion(e.target.value)} rows={2} maxLength={2000} aria-label="Question about this photo" style={{width:'100%',padding:12,borderRadius:9,background:'#08090b',color:'#fff',border:'1px solid #59313b',font:'inherit'}}/>
