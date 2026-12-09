@@ -461,7 +461,7 @@ Deno.serve(async (req: Request) => {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            contents: [{ parts: [{ text, speechMetadata: { style: "Warm, natural, conversational delivery. Read this transcript verbatim without adding an introduction or commentary." } }] }],
+            contents: [{ parts: [{ text, speechMetadata: { style: "Warm, genuinely human conversational delivery with natural pacing, expressive but restrained intonation, gentle pauses, and clear pronunciation. Avoid robotic or monotone delivery. Read only the supplied words; never announce punctuation, symbols, Markdown, formatting, URLs, or markup. Do not add an introduction or commentary." } }] }],
             generationConfig: {
               responseModalities: ["AUDIO"],
               speechConfig: { languageCode: languageCode(language), voiceConfig: { prebuiltVoiceConfig: { voiceName: voice } } },
