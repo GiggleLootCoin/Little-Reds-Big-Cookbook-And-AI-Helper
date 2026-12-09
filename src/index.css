@@ -5716,3 +5716,12 @@ body > .winter-atmosphere .winter-fireplace-gif {
  .community-page .community-stat b{font-size:7px}
  .community-page .community-stat small{font-size:8px}
 }
+
+/* Align the embedded community creator feed with the page grid. */
+.community-feed-shell>section{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:0!important;width:100%;min-width:0}
+.community-feed-shell>section>h2{margin:0;padding:0 2px;color:#fff0e5;font:500 clamp(24px,4vw,34px)/1.1 Georgia,serif}
+.community-feed-shell>section>article,.community-feed-shell>section>div{width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+.community-feed-shell>section article p,.community-feed-shell>section article a{overflow-wrap:anywhere;word-break:break-word}
+.community-feed-shell>section article img,.community-feed-shell>section article video{display:block;max-width:100%;height:auto;object-fit:contain}
+.community-feed-shell>section input,.community-feed-shell>section textarea,.community-feed-shell>section select{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+.community-feed-shell>section form button,.community-feed-shell>section article button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
