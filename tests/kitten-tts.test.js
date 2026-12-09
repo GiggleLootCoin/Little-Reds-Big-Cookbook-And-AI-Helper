@@ -184,6 +184,6 @@ test('cookbook copy stays focused and the comedy section uses the new original m
   assert.ok(!appSource.includes('SUPPORT MY CREATIVE WORK'));
   assert.ok(!appSource.includes('VISIT THE CREATOR’S SHOP'));
   assert.ok(appSource.includes('The recipes and tools are here for you to use; you do not need to follow my channel or buy anything'));
-  assert.ok(appSource.includes('About & Contact'));
+  assert.ok(appSource.includes('Community Homepage'));
   assert.equal((appSource.match(/https:\/\/youtube\.com\/@little-red-big-smile/g) || []).length <= 3, true);
 });
