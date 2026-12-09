@@ -402,15 +402,13 @@ test('photo analysis has timed Gemini, free Kilo vision and Vexa fallbacks', () 
 });
 
 
-test('cloud neural voice falls back to Android speech when cloud playback fails', async () => {
+test('cloud voice failure never silently switches to a different Android speaker', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const voice = app.slice(app.indexOf('async function speakReply('), app.indexOf('function readTranslatedPage()'));
-  assert.ok(voice.includes('window.speechSynthesis'));
-  assert.ok(voice.includes('new SpeechUtterance(clean)'));
-  assert.ok(voice.includes('speechEngine.speak(utterance)'));
-  assert.ok(voice.includes('Cloud voice unavailable; trying your Android built-in voice'));
+  assert.ok(voice.includes('Your selected voice is temporarily unavailable'));
+  assert.ok(voice.includes('rather than switching speakers'));
+  assert.doesNotMatch(voice, /window\\.speechSynthesis|new SpeechUtterance\\(clean\\)|speechEngine\\.speak\\(utterance\\)/);
   assert.ok(voice.includes('if (handsFreeRef.current) window.setTimeout(() => mic(), 900)'));
-  assert.ok(voice.includes('if (handsFreeRef.current) window.setTimeout(() => mic(), 500)'));
 });
 
 
