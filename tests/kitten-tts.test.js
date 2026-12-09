@@ -23,7 +23,7 @@ test('spoken replies use cloud neural TTS and never download voice packs', () =>
   assert.ok(app.includes('rather than switching speakers'));
   assert.doesNotMatch(app, /window\.speechSynthesis|new SpeechUtterance\(clean\)|speechEngine\.speak\(utterance\)/);
   assert.ok(app.includes('Spoken reply finished.'));
-  assert.ok(app.includes('Your written reply is still available'));
+  assert.ok(app.includes('The written reply is still here'));
   assert.ok(app.includes('if (handsFreeRef.current) window.setTimeout(() => mic(), 900)'));
 });
 
