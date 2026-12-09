@@ -1688,21 +1688,21 @@ function App() {
   function makeSpeechFriendly(raw: string) {
     return String(raw || '')
       // Omit code blocks and URLs rather than reading their punctuation aloud.
-      .replace(/```[\\s\\S]*?```/g, ' ')
-      .replace(/\\bhttps?:\\/\\/\\S+/gi, ' ')
+      .replace(/```[\s\S]*?```/g, ' ')
+      .replace(/\bhttps?:\/\/\S+/gi, ' ')
       // Keep the human-readable label from Markdown links.
-      .replace(/\\[([^\\]]+)\\]\\([^)]*\\)/g, '$1')
-      .replace(/^\\s{0,3}#{1,6}\\s*/gm, '')
-      .replace(/^\\s*>\\s?/gm, '')
-      .replace(/^\\s*(?:[-*+]\\s+|\\d+[.)]\\s+)/gm, '')
-      .replace(/\\*\\*(.*?)\\*\\*/g, '$1')
+      .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+      .replace(/^\s{0,3}#{1,6}\s*/gm, '')
+      .replace(/^\s*>\s?/gm, '')
+      .replace(/^\s*(?:[-*+]\s+|\d+[.)]\s+)/gm, '')
+      .replace(/\*\*(.*?)\*\*/g, '$1')
       .replace(/__(.*?)__/g, '$1')
       .replace(/[*_~`]/g, '')
       .replace(/<[^>]*>/g, ' ')
       // Remove symbols, emoji and markup punctuation; retain words, numbers,
       // whitespace and ordinary sentence punctuation for natural phrasing.
-      .replace(/[^\\p{L}\\p{M}\\p{N}\\s.,!?;:'"’“”()–—-]/gu, ' ')
-      .replace(/\\s+/g, ' ')
+      .replace(/[^\p{L}\p{M}\p{N}\s.,!?;:'"’“”()–—-]/gu, ' ')
+      .replace(/\s+/g, ' ')
       .trim();
   }
 
