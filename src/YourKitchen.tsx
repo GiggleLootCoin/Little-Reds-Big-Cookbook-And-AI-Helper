@@ -128,8 +128,8 @@ export default function YourKitchen({user,onSignIn}:Props){
   </div>
 
   {tenure&&<section className="yk-tenure" aria-label="Your time in the cookbook community">
-   <div className="yk-tenure-copy"><small>YOUR COOKBOOK JOURNEY</small><h2>{plural(tenure.days,'day')} in Your Kitchen</h2>
-    <p>{tenure.years>0?plural(tenure.years,'year')+' · ':''}{plural(tenure.months,'month')}{tenure.extraDays>0?' · '+plural(tenure.extraDays,'day'):''} as part of our kitchen community</p>
+   <div className="yk-tenure-copy"><small>TIME SPENT IN YOUR KITCHEN</small><h2>{plural(tenure.days,'day')} in Your Kitchen</h2>
+    <p>{tenure.years>0?plural(tenure.years,'year')+' · ':''}{plural(tenure.months,'month')}{tenure.extraDays>0?' · '+plural(tenure.extraDays,'day'):''} spent in Your Kitchen</p>
     <span>First joined {tenure.joined.toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'})}</span>
    </div>
    <div className="yk-tenure-number" aria-hidden="true">{tenure.days.toLocaleString()}<small>DAYS</small></div>
