@@ -2608,7 +2608,7 @@ function App() {
             <div className="signature-copy">
               
               <div className="cookbook-welcome">
-                <p className="cookbook-welcome-slogan">Hey Good Lookin! Let’s Get To Cooking!</p>
+                <p className="cookbook-welcome-slogan">Hey Good Lookin! Let’s Get To Cookin!</p>
                 <p className="cookbook-welcome-back">Welcome back, <strong>{welcomeName}</strong>! {welcomeBackLine}</p>
               </div>
               <div className="signature-overline"><span>THE LITTLE RED EDITION</span><b>NO. 01</b></div>
