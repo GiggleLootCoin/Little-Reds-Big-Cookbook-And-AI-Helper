@@ -38,6 +38,9 @@
       #boot-status .table-art{position:relative;width:min(100%,390px);margin:2px auto 0;overflow:hidden;border-radius:15px;border:1px solid rgba(245,184,117,.48);box-shadow:0 10px 38px rgba(0,0,0,.48),0 0 34px rgba(242,143,66,.16);animation:table-art-breathe 5s ease-in-out infinite;transform-origin:center}
       #boot-status .table-art img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
       #boot-status .heart-sparkles{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;filter:drop-shadow(0 0 5px rgba(255,205,117,.9))}
+      #boot-status .heart-outline,#boot-status .heart-glow{fill:none;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+      #boot-status .heart-outline{stroke:#ffd477;stroke-width:2.8;opacity:.9;stroke-dasharray:1120;stroke-dashoffset:1120;filter:drop-shadow(0 0 5px #ffc45c);animation:heart-draw 4.8s ease-in-out infinite,heart-pulse 2.4s ease-in-out infinite}
+      #boot-status .heart-glow{stroke:#fff0bd;stroke-width:1.1;opacity:0;stroke-dasharray:1120;stroke-dashoffset:1120;filter:drop-shadow(0 0 9px #ffd477);animation:heart-glimmer 4.8s ease-in-out infinite}
       #boot-status .heart-sparkles text{fill:#ffe0a0;font:700 19px Georgia,serif;text-anchor:middle;dominant-baseline:middle}
       #boot-status .heart-sparkles text:nth-of-type(2){font-size:15px;fill:#fff0c7}
       #boot-status .heart-sparkles text:nth-of-type(3){font-size:12px;fill:#f6bd65}
@@ -46,6 +49,9 @@
       #boot-status .loading-dots{display:inline-block;min-width:2.2em;text-align:left}
       #boot-status .loading-dots:after{content:"";animation:table-dots 1.5s steps(4,end) infinite}
       @keyframes table-art-breathe{0%,100%{transform:scale(.985);filter:brightness(.94)}50%{transform:scale(1.015);filter:brightness(1.08)}}
+      @keyframes heart-draw{0%{stroke-dashoffset:1120;opacity:.12}38%,72%{stroke-dashoffset:0;opacity:.95}100%{stroke-dashoffset:-1120;opacity:.12}}
+      @keyframes heart-pulse{0%,100%{transform:scale(1);transform-origin:195px 190px}50%{transform:scale(1.035);transform-origin:195px 190px}}
+      @keyframes heart-glimmer{0%,30%,100%{stroke-dashoffset:1120;opacity:0}55%,72%{stroke-dashoffset:0;opacity:.8}90%{stroke-dashoffset:-1120;opacity:0}}
       @keyframes table-art-shimmer{0%,18%{transform:translateX(-75%) rotate(8deg)}75%,100%{transform:translateX(75%) rotate(8deg)}}
       @keyframes table-dots{0%{content:""}25%{content:"."}50%{content:".."}75%,100%{content:"..."}}
       @media(prefers-reduced-motion:reduce){#boot-status .table-art,#boot-status .table-art:after,#boot-status .loading-dots:after{animation:none!important}#boot-status .heart-sparkles{display:none!important}}
@@ -59,6 +65,8 @@
           <img src="https://cdn.pika.art/v2/creation/uploads/d96890e2-c0f5-45ac-a560-016c982544b1/aa7d8a5b339b47478b652088a6e214b4.jpg" alt="A cinematic candlelit table with roses, heart details and glowing golden Setting the Table lettering"/>
           <svg class="heart-sparkles" viewBox="0 0 390 390" aria-hidden="true" focusable="false">
             <defs><path id="gold-heart-orbit" d="M195 326 C158 294 55 226 55 148 C55 72 145 55 195 126 C245 55 335 72 335 148 C335 226 232 294 195 326 Z"/></defs>
+            <path class="heart-outline" d="M195 326 C158 294 55 226 55 148 C55 72 145 55 195 126 C245 55 335 72 335 148 C335 226 232 294 195 326 Z"/>
+            <path class="heart-glow" d="M195 326 C158 294 55 226 55 148 C55 72 145 55 195 126 C245 55 335 72 335 148 C335 226 232 294 195 326 Z"/>
             <text>✦<animateMotion dur="5.2s" repeatCount="indefinite"><mpath href="#gold-heart-orbit"/></animateMotion></text>
             <text>✧<animateMotion dur="5.2s" begin="-1.3s" repeatCount="indefinite"><mpath href="#gold-heart-orbit"/></animateMotion></text>
             <text>✦<animateMotion dur="5.2s" begin="-2.6s" repeatCount="indefinite"><mpath href="#gold-heart-orbit"/></animateMotion></text>
