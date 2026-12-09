@@ -1719,40 +1719,10 @@ function App() {
       source.start(0);
      } catch (error: any) {
       if (requestId !== speechRequestRef.current) return;
-      // Keep spoken replies audible when the cloud TTS endpoint or Web Audio playback
-      // is unavailable. Android Chrome/Samsung Internet provide this built-in voice.
-      const SpeechUtterance = (window as any).SpeechSynthesisUtterance;
-      const speechEngine = window.speechSynthesis;
-      if (SpeechUtterance && speechEngine) {
-        try {
-          speechEngine.cancel();
-          const utterance = new SpeechUtterance(clean);
-          utterance.lang = locale || 'en-GB';
-          utterance.rate = 1;
-          utterance.pitch = 1;
-          const voices = speechEngine.getVoices?.() || [];
-          const preferred = voices.find((item: SpeechSynthesisVoice) => item.lang?.toLowerCase() === utterance.lang.toLowerCase())
-            || voices.find((item: SpeechSynthesisVoice) => item.lang?.toLowerCase().startsWith((utterance.lang || 'en').split('-')[0].toLowerCase()));
-          if (preferred) utterance.voice = preferred;
-          utterance.onstart = () => { setVoiceSpeaking(true); setSpeechStatus('Speaking aloud using your Android browser voice.'); };
-          utterance.onend = () => {
-            if (requestId !== speechRequestRef.current) return;
-            setVoiceSpeaking(false); setPageAudioBusy(false); setSpeechStatus('Spoken reply finished.');
-            if (handsFreeRef.current) window.setTimeout(() => mic(), 500);
-          };
-          utterance.onerror = () => {
-            if (requestId !== speechRequestRef.current) return;
-            setVoiceSpeaking(false); setPageAudioBusy(false);
-            setSpeechStatus('Voice playback failed. Check your Android media volume and browser sound permissions.');
-            if (handsFreeRef.current) window.setTimeout(() => mic(), 900);
-          };
-          speechEngine.speak(utterance);
-          setSpeechStatus('Cloud voice unavailable; trying your Android built-in voice…');
-          return;
-        } catch { /* report the cloud failure below */ }
-      }
+      // Never silently switch to the device's unrelated speech voice. Keep the
+      // visitor's chosen cloud voice consistent throughout the conversation.
       setVoiceSpeaking(false); setPageAudioBusy(false);
-      setSpeechStatus(String(error?.message || 'Spoken audio is unavailable. Your written reply is still available.'));
+      setSpeechStatus('Your selected voice is temporarily unavailable. The written reply is still here; the app will keep your chosen voice rather than switching speakers.');
       if (handsFreeRef.current) window.setTimeout(() => mic(), 900);
     }
   }
