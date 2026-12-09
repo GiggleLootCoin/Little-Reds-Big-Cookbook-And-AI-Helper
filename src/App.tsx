@@ -2472,7 +2472,7 @@ function App() {
         <iframe title={activeMusicPlaylist.title + ' playlist'} src={'https://www.youtube-nocookie.com/embed/videoseries?list=' + activeMusicPlaylist.id} allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
         <a className="global-music-songlist" href={activeMusicPlaylist.url} target="_blank" rel="noopener noreferrer">VIEW SONGS & CHOOSE A TRACK ↗</a>
       </div>}
-      <button type="button" className="global-music-toggle" aria-expanded={musicOpen} onClick={() => { if (!musicReady) setMusicReady(true); setMusicOpen(current => !current); }}>♫ {musicOpen ? 'HIDE PLAYER' : 'MUSIC PLAYER'}</button>
+      <button type="button" className="global-music-toggle" aria-expanded={musicOpen} onClick={() => { setMusicReady(true); setMusicOpen(true); setFavoriteMusicOpen(true); }}>♫ OPEN MUSIC PLAYER</button>
       <div className="always-ai" role="region" aria-label="Quick access to Red’s AI Helper">
         <div className="always-ai-label"><Sparkles size={17}/><span><b>RED’S AI HELPER</b><small>Recipes · cooking help · everyday answers · creative ideas</small></span></div>
         <form className="always-ai-form" onSubmit={e => { e.preventDefault(); const question = dockInput.trim(); if (!question || busy) return; setDockInput(''); setActive(null); setPage('assistant'); ask(question); }}>
