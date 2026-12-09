@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { supabase } from './supabase';
+import KitchenSocialFeed from './KitchenSocialFeed';
 type Props={user:any;onSignIn:()=>void};
 type Profile={id:string;handle:string;display_name:string;kitchen_name:string|null;bio:string|null;banner_image_path:string|null;banner_moderation_status:string;avatar_image_path:string|null;avatar_moderation_status:string};
 const panel:React.CSSProperties={maxWidth:900,margin:'0 auto',padding:'28px 18px 64px',color:'#f7f0e8'};
@@ -54,6 +55,7 @@ export default function YourKitchen({user,onSignIn}:Props){
  return <main style={panel}>
   <p style={{color:'#e6b1a5',fontWeight:800,letterSpacing:2}}>YOUR KITCHEN</p><h1 style={{fontSize:'clamp(2rem,7vw,3.4rem)',margin:'8px 0'}}>{greetings[greetingIndex](displayName.trim()||'Chef')}</h1>
   <p style={{color:'#c8b9b1',lineHeight:1.7}}>Make yourself at home. This is your little corner of the cookbook — show off what you love cooking, share your creations, and make it yours.</p>
+  <KitchenSocialFeed displayName={displayName}/>
   {notice&&<p role="status" style={{padding:12,borderRadius:10,background:'#211719',color:'#f4c8b7'}}>{notice}</p>}
   <form onSubmit={save} style={{display:'grid',gap:18}}>
    <section style={{border:'1px solid #49302e',borderRadius:18,padding:16,background:'#100e10'}}>
