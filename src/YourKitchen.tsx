@@ -16,6 +16,25 @@ const greetings=[
  (n:string)=>'Apron at the ready, '+n+'! Your Kitchen is calling and something lovely is brewing.',
  (n:string)=>'Back where the good stuff happens, '+n+' — welcome to Your Kitchen!'
 ];
+function kitchenTenure(createdAt:string, today:Date){
+ const start=new Date(createdAt);
+ if(Number.isNaN(start.getTime()))return null;
+ const first=new Date(start.getFullYear(),start.getMonth(),start.getDate());
+ const current=new Date(today.getFullYear(),today.getMonth(),today.getDate());
+ if(current<first)return {days:1,years:0,months:0,extraDays:0,joined:first};
+ const days=Math.floor((current.getTime()-first.getTime())/86400000)+1;
+ let years=current.getFullYear()-first.getFullYear();
+ let months=current.getMonth()-first.getMonth();
+ let extraDays=current.getDate()-first.getDate();
+ if(extraDays<0){
+  months-=1;
+  const previousMonthDays=new Date(current.getFullYear(),current.getMonth(),0).getDate();
+  extraDays+=previousMonthDays;
+ }
+ if(months<0){years-=1;months+=12;}
+ return {days,years,months,extraDays,joined:first};
+}
+function plural(value:number,word:string){return value+' '+word+(value===1?'':'s');}
 const valid=(f:File)=>['image/jpeg','image/png','image/webp'].includes(f.type)&&f.size<=5*1024*1024;
 const ext=(f:File)=>f.type==='image/png'?'png':f.type==='image/webp'?'webp':'jpg';
 export default function YourKitchen({user,onSignIn}:Props){
@@ -24,6 +43,9 @@ export default function YourKitchen({user,onSignIn}:Props){
  const [banner,setBanner]=useState<File|null>(null),[avatar,setAvatar]=useState<File|null>(null),[preview,setPreview]=useState(''),[avatarPreview,setAvatarPreview]=useState('');
  const [busy,setBusy]=useState(false),[notice,setNotice]=useState('Loading your kitchen…');
  const [editingProfile,setEditingProfile]=useState(false);
+ const [today,setToday]=useState(()=>new Date());
+ useEffect(()=>{const refresh=()=>setToday(new Date());window.addEventListener('focus',refresh);const timer=window.setInterval(refresh,60*60*1000);return()=>{window.removeEventListener('focus',refresh);window.clearInterval(timer);};},[]);
+ const tenure=user?.created_at?kitchenTenure(user.created_at,today):null;
  useEffect(()=>{if(!user?.id)return;let alive=true;(async()=>{
   const {data,error}=await supabase.from('creator_profiles').select('id,handle,display_name,kitchen_name,bio,banner_image_path,banner_moderation_status,avatar_image_path,avatar_moderation_status').eq('id',user.id).maybeSingle();
   if(!alive)return;if(error){setNotice('Could not load your kitchen profile: '+error.message);return;}
@@ -55,6 +77,13 @@ export default function YourKitchen({user,onSignIn}:Props){
  if(!user)return <main style={panel}><p style={{color:'#e6b1a5',fontWeight:800}}>YOUR KITCHEN</p><h1>Make this kitchen yours.</h1><p>Sign in to create and manage your own kitchen homepage.</p><button style={button} onClick={onSignIn}>SIGN IN / JOIN</button></main>;
  return <main style={panel} className="your-kitchen-page">
   <style>{`
+   .yk-tenure{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:18px 0 24px;padding:18px 20px;border:1px solid rgba(226,177,135,.38);border-radius:18px;background:linear-gradient(115deg,rgba(55,31,34,.94),rgba(19,15,18,.96));box-shadow:0 12px 30px rgba(0,0,0,.22)}
+   .yk-tenure-copy small{font-size:9px;letter-spacing:.17em;font-weight:900;color:#e8b4a2}
+   .yk-tenure-copy h2{margin:7px 0 4px;font:500 clamp(22px,4vw,30px)/1.1 Georgia,serif;color:#fff0e5}
+   .yk-tenure-copy p{margin:0 0 7px;color:#e4c9c0;font-size:13px}
+   .yk-tenure-copy span{color:#bfaeaa;font-size:11px}
+   .yk-tenure-number{flex:0 0 auto;min-width:82px;text-align:center;color:#ffe1d2;font:500 34px/1 Georgia,serif;font-variant-numeric:tabular-nums}
+   .yk-tenure-number small{display:block;margin-top:5px;color:#d7aaa2;font:800 9px/1 system-ui,sans-serif;letter-spacing:.18em}
    .yk-channel{overflow:hidden;border:1px solid rgba(255,255,255,.12);border-radius:22px;background:rgba(16,13,16,.92);box-shadow:0 18px 50px rgba(0,0,0,.32)}
    .yk-cover{position:relative;height:clamp(150px,27vw,270px);background:linear-gradient(115deg,#351b24,#171116 62%,#4b2228);background-size:cover;background-position:center;isolation:isolate}
    .yk-cover:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,6,9,.9),rgba(8,6,9,.05) 75%);z-index:-0}
@@ -74,7 +103,7 @@ export default function YourKitchen({user,onSignIn}:Props){
    .yk-section-heading h2{font-size:22px;margin:0}
    .yk-editor{border:1px solid #49302e;border-radius:18px;padding:16px;background:rgba(16,14,16,.96)}
    .yk-editor-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-   @media(max-width:620px){.yk-profile-row{align-items:flex-end;gap:12px;padding:0 14px 16px;margin-top:-42px}.yk-avatar{width:86px;height:86px;flex-basis:86px;border-width:3px}.yk-identity h1{font-size:23px}.yk-handle{font-size:12px}.yk-actions{padding:0 14px 16px;gap:7px}.yk-action{padding:9px 13px;font-size:12px}.yk-editor-grid{grid-template-columns:1fr}.yk-cover{height:145px}.yk-nav{padding:0 8px}}
+   @media(max-width:620px){.yk-profile-row{align-items:flex-end;gap:12px;padding:0 14px 16px;margin-top:-42px}.yk-avatar{width:86px;height:86px;flex-basis:86px;border-width:3px}.yk-identity h1{font-size:23px}.yk-handle{font-size:12px}.yk-actions{padding:0 14px 16px;gap:7px}.yk-action{padding:9px 13px;font-size:12px}.yk-editor-grid{grid-template-columns:1fr}.yk-cover{height:145px}.yk-nav{padding:0 8px}.yk-tenure{padding:14px;gap:10px}.yk-tenure-number{min-width:62px;font-size:27px}.yk-tenure-copy p{font-size:12px}}
   `}</style>
   <div className="yk-channel">
    <div className="yk-cover" style={preview?{backgroundImage:`url("${preview}")`}:{}}>
@@ -98,6 +127,13 @@ export default function YourKitchen({user,onSignIn}:Props){
    </nav>
   </div>
 
+  {tenure&&<section className="yk-tenure" aria-label="Your time in the cookbook community">
+   <div className="yk-tenure-copy"><small>YOUR COOKBOOK JOURNEY</small><h2>{plural(tenure.days,'day')} in this kitchen</h2>
+    <p>{tenure.years>0?plural(tenure.years,'year')+' · ':''}{plural(tenure.months,'month')}{tenure.extraDays>0?' · '+plural(tenure.extraDays,'day'):''} as part of our kitchen community</p>
+    <span>First joined {tenure.joined.toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'})}</span>
+   </div>
+   <div className="yk-tenure-number" aria-hidden="true">{tenure.days.toLocaleString()}<small>DAYS</small></div>
+  </section>}
   <div id="yk-posts" className="yk-section-heading"><h2>Your posts</h2><span style={{color:'#c8b9b1',fontSize:12}}>Your space. Your creations.</span></div>
   <div id="yk-create-post"><KitchenSocialFeed displayName={displayName} userId={user.id} ownerUserId={user.id}/></div>
   <section id="yk-about" className="yk-editor" style={{marginTop:22}}>
