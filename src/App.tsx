@@ -1218,8 +1218,8 @@ function App() {
   }, [seasonalMotion]);
   const [favoriteMusicOpen, setFavoriteMusicOpen] = useState(true);
   const [favoriteMusicSize, setFavoriteMusicSize] = useState<'tiny' | 'small' | 'large'>('small');
-  const [favoriteMusicWidth, setFavoriteMusicWidth] = useState(300);
-  const [favoriteMusicHeight, setFavoriteMusicHeight] = useState(230);
+  const [favoriteMusicWidth, setFavoriteMusicWidth] = useState(340);
+  const [favoriteMusicHeight, setFavoriteMusicHeight] = useState(290);
   const [favoriteMusicPosition, setFavoriteMusicPosition] = useState<{ x: number; y: number } | null>(null);
   const [favoriteMusicPrefsReady, setFavoriteMusicPrefsReady] = useState(false);
   const [musicOpen, setMusicOpen] = useState(false);
@@ -1327,8 +1327,8 @@ function App() {
     return () => window.removeEventListener('resize', keepPlayerVisible);
   }, [favoriteMusicWidth, favoriteMusicHeight]);
   function resizeFavoriteMusic(size: 'tiny' | 'small' | 'large') {
-    const width = Math.max(150, Math.min(window.innerWidth - 16, size === 'tiny' ? 220 : size === 'small' ? 300 : 340));
-    const height = Math.max(120, Math.min(window.innerHeight - 16, size === 'tiny' ? 165 : size === 'small' ? 230 : 270));
+    const width = Math.max(200, Math.min(window.innerWidth - 16, size === 'tiny' ? 240 : size === 'small' ? 320 : 380));
+    const height = Math.max(190, Math.min(window.innerHeight - 16, size === 'tiny' ? 210 : size === 'small' ? 270 : 330));
     setFavoriteMusicSize(size);
     setFavoriteMusicWidth(width);
     setFavoriteMusicHeight(height);
@@ -2461,7 +2461,7 @@ function App() {
         <iframe
           ref={favoriteMusicFrame}
           title="Red’s favourite instrumental background music playlist"
-          src={'https://www.youtube-nocookie.com/embed/videoseries?list=PLcbzv8SnAXwg&autoplay=0&mute=0&controls=1&playsinline=1&rel=0&enablejsapi=1&origin=' + encodeURIComponent(window.location.origin)}
+          src={'https://www.youtube-nocookie.com/embed?listType=playlist&list=PLcbzv8SnAXwg&autoplay=0&mute=0&controls=1&playsinline=1&rel=0&modestbranding=1&origin=' + encodeURIComponent(window.location.origin)}
           allow="autoplay; encrypted-media; picture-in-picture; web-share"
           referrerPolicy="strict-origin-when-cross-origin"
           allowFullScreen
