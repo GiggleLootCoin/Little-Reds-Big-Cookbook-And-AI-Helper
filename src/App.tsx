@@ -2762,7 +2762,7 @@ function App() {
       ) : page === 'heart' ? (
         <main className="content information-page">
           <small>THE HEART OF LITTLE RED’S BIG COOKBOOK</small>
-          <h1>A little heart.<br/><em>A lot of love.</em></h1>
+          <h1>A lot of heart.<br/><em>A lot of love.</em></h1>
           <figure className="heart-of-red-portrait"><img src={redPortrait} alt="LittleRedBigSmile, creator of Little Red’s Big Cookbook" /><figcaption>A personal hello from me to you · LittleRedBigSmile</figcaption></figure>
           <section>
             <h2>More than ingredients and instructions</h2>
