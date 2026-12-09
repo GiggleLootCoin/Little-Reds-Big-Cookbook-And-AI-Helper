@@ -1188,12 +1188,8 @@ const knowledgeSectionImages: Record<string, { src: string; alt: string }> = {
 function App() {
   const [authUser, setAuthUser] = useState<any>(null);
   const [authLoading, setAuthLoading] = useState(true);
-  const [welcomeGateOpen, setWelcomeGateOpen] = useState(false);
+  const [guestMode, setGuestMode] = useState(false);
   const [isCommunityModerator, setIsCommunityModerator] = useState(false);
-  useEffect(() => {
-    if (authLoading) return;
-    setWelcomeGateOpen(!authUser);
-  }, [authLoading, authUser]);
   useEffect(() => {
     let alive = true;
     if (!authUser?.id) { setIsCommunityModerator(false); return () => { alive = false; }; }
@@ -2211,11 +2207,29 @@ function App() {
       </article>
     );
   }
-  // The AI assistant, hands-free voice, saved recipes and local gallery are guest-accessible.
-  // Signing in is only needed when someone deliberately opens the account page.
+  // Keep the original animated loading artwork visible while the saved session is checked.
+  // Once loading ends, show sign-in/sign-up immediately unless the visitor chooses Guest.
   const protectedPages: string[] = [];
-  if (authLoading && (protectedPages.includes(page) || page === 'account')) {
-    return <main style={{minHeight:'100vh',display:'grid',placeItems:'center',background:'#08090b',color:'#f5f0e9'}}>Checking your secure session…</main>;
+  if (authLoading) {
+    return <main id="boot-status"><div>
+      <small>LITTLE RED’S BIG COOKBOOK</small>
+      <div className="table-art">
+        <img src="https://cdn.pika.art/v2/creation/uploads/d96890e2-c0f5-45ac-a560-016c982544b1/aa7d8a5b339b47478b652088a6e214b4.jpg" alt="A cinematic candlelit table with roses, heart details and glowing golden Setting the Table lettering"/>
+        <svg className="heart-sparkles" viewBox="0 0 390 390" aria-hidden="true" focusable="false">
+          <defs><path id="gold-heart-orbit" d="M195 326 C158 294 55 226 55 148 C55 72 145 55 195 126 C245 55 335 72 335 148 C335 226 232 294 195 326 Z"/></defs>
+          <text>✦<animateMotion dur="5.2s" repeatCount="indefinite"><mpath href="#gold-heart-orbit"/></animateMotion></text>
+          <text>✧<animateMotion dur="5.2s" begin="-1.3s" repeatCount="indefinite"><mpath href="#gold-heart-orbit"/></animateMotion></text>
+          <text>✦<animateMotion dur="5.2s" begin="-2.6s" repeatCount="indefinite"><mpath href="#gold-heart-orbit"/></animateMotion></text>
+          <text>✧<animateMotion dur="5.2s" begin="-3.9s" repeatCount="indefinite"><mpath href="#gold-heart-orbit"/></animateMotion></text>
+        </svg>
+      </div>
+      <small className="welcome">WELCOME!</small>
+      <h1>Setting the table<span className="loading-dots" aria-hidden="true"></span></h1>
+      <p>Your cookbook is getting everything ready. Just a moment…</p>
+    </div></main>;
+  }
+  if (!authUser && !guestMode) {
+    return <AuthScreen user={null} onContinue={() => setGuestMode(true)} />;
   }
   if (page === 'account' || (protectedPages.includes(page) && !authUser)) {
     return <AuthScreen user={authUser} onContinue={() => setPage('home')} />;
@@ -3423,16 +3437,7 @@ function App() {
           </main>
       )}
       <a className="creator-channel-footer" href="https://m.youtube.com/channel/UCESaIz5i9XJp1Gk7OV_l28g" target="_blank" rel="noopener noreferrer">LittleRedBigSmile · Creator channel ↗</a>
-{welcomeGateOpen && !authUser && (
-        <div className="welcome-gate-overlay" role="presentation">
-          <div className="welcome-gate-card" role="dialog" aria-modal="true" aria-label="Welcome to Little Red's Big Cookbook">
-            <AuthScreen user={null} onContinue={() => {
-              try { sessionStorage.setItem('little-red-welcome-choice', 'guest'); } catch {}
-              setWelcomeGateOpen(false);
-            }} />
-          </div>
-        </div>
-      )}
+
       <footer>
         <b>LITTLE RED’S BIG COOKBOOK AND AI HELPER</b>
         <span>Created by LittleRedBigSmile</span>
