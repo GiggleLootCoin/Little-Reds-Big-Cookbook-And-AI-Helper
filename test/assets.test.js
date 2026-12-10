@@ -92,7 +92,7 @@ test('homepage slideshow has four unique photographs separate from recipe cards 
   const dailySelection = app.match(/const dailyEditorialPhotos = Array\.from\(\{ length: 4 \}[\s\S]*?\n  \}\);/);
   assert.ok(map && pool && dailySelection, 'homepage slideshow and knowledge photo map must exist');
   const sectionIds = [...map[0].matchAll(/src: 'images\/food\/(photo-[^']+)\.webp'/g)].map(match => match[1]);
-  const poolIds = [...pool[1].matchAll(/id: '(photo-[^']+)'/g)].map(match => match[1]);
+  const poolIds = [...pool[1].matchAll(/images\/food\/(photo-[^'"]+)\.webp/g)].map(match => match[1]);
   assert.ok(poolIds.length >= 5, 'daily slideshow must have a pool of at least five distinct curated photographs');
   assert.equal(new Set(poolIds).size, poolIds.length, 'daily slideshow photo pool must not contain duplicates');
   assert.match(dailySelection[0], /length: 4/, 'four food photographs must be selected for each day');
