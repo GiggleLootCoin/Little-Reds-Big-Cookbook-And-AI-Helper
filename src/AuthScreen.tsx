@@ -4,6 +4,7 @@ import { supabase } from './supabase';
 type Props = { user: any; onContinue: () => void };
 const AVATAR_BUCKET = 'cookbook-avatars';
 const USERNAME_RULE = /^[A-Za-z0-9_]{3,20}$/;
+const BIRTHDAY_MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'].map((label,index)=>({label,value:String(index+1)}));
 
 export default function AuthScreen({ user, onContinue }: Props) {
   const [mode, setMode] = useState<'signin'|'signup'>('signin');
@@ -14,6 +15,8 @@ export default function AuthScreen({ user, onContinue }: Props) {
   const [displayName, setDisplayName] = useState('');
   const [username, setUsername] = useState('');
   const [emailOptIn, setEmailOptIn] = useState(false);
+  const [birthdayMonth, setBirthdayMonth] = useState('');
+  const [birthdayDay, setBirthdayDay] = useState('');
   const [avatarUrl, setAvatarUrl] = useState('');
   const [avatarPath, setAvatarPath] = useState('');
   const [avatarPreview, setAvatarPreview] = useState('');
@@ -34,7 +37,10 @@ export default function AuthScreen({ user, onContinue }: Props) {
     setEmail(user.email || '');
     setDisplayName(String(user.user_metadata?.display_name || user.user_metadata?.full_name || user.user_metadata?.name || ''));
     setUsername(String(user.user_metadata?.username || ''));
-    setEmailOptIn(user.user_metadata?.email_opt_in === true || user.user_metadata?.email_opt_in === 'true');
+    const optedIn = user.user_metadata?.email_opt_in === true || user.user_metadata?.email_opt_in === 'true';
+    setEmailOptIn(optedIn);
+    setBirthdayMonth(optedIn ? String(user.user_metadata?.birthday_month || '') : '');
+    setBirthdayDay(optedIn ? String(user.user_metadata?.birthday_day || '') : '');
     setAvatarUrl('');
     setAvatarPath('');
     void (async () => {
@@ -74,7 +80,7 @@ export default function AuthScreen({ user, onContinue }: Props) {
           email: email.trim(),
           password,
           options: {
-            data: { display_name: displayName.trim(), username: username.trim(), email_opt_in: emailOptIn },
+            data: { display_name: displayName.trim(), username: username.trim(), email_opt_in: emailOptIn, birthday_month: emailOptIn ? (birthdayMonth || null) : null, birthday_day: emailOptIn ? (birthdayDay || null) : null },
             emailRedirectTo: 'https://gigglelootcoin.github.io/Little-Reds-Big-Cookbook-And-AI-Helper/',
           },
         });
@@ -133,7 +139,7 @@ export default function AuthScreen({ user, onContinue }: Props) {
       if (profileError) throw profileError;
 
       const { error: metadataError } = await supabase.auth.updateUser({
-        data: { username: cleanUsername, display_name: displayName.trim(), avatar_url: nextAvatarPath, email_opt_in: emailOptIn },
+        data: { username: cleanUsername, display_name: displayName.trim(), avatar_url: nextAvatarPath, email_opt_in: emailOptIn, birthday_month: emailOptIn ? (birthdayMonth || null) : null, birthday_day: emailOptIn ? (birthdayDay || null) : null },
       });
       if (metadataError) { metadataSaveFailed = true; console.warn('Profile saved, but auth metadata did not refresh:', metadataError.message); }
 
@@ -232,6 +238,14 @@ export default function AuthScreen({ user, onContinue }: Props) {
           <label style={fieldLabel}>Username<input value={username} onChange={e=>setUsername(e.target.value)} minLength={3} maxLength={20} pattern="[A-Za-z0-9_]{3,20}" autoCapitalize="none" autoCorrect="off" required style={field}/><small style={{color:'#a99598',fontWeight:400}}>3–20 letters, numbers or underscores. Each username is unique.</small></label>
           <label style={fieldLabel}>Email address<input value={user.email || ''} readOnly style={{...field,opacity:.7}}/></label>
           <label style={{display:'flex',alignItems:'flex-start',gap:10,color:'#eadbdd',fontSize:13,lineHeight:1.5}}><input type="checkbox" checked={emailOptIn} onChange={e=>setEmailOptIn(e.target.checked)} style={{width:18,height:18,marginTop:2,accentColor:'#c92e35',flexShrink:0}}/><span><b>Optional email updates</b><small style={{display:'block',color:'#a99598',fontWeight:400}}>Receive occasional welcome notes, important updates, special announcements, birthday greetings and app-milestone thank-yous. You can switch this off anytime.</small></span></label>
+{emailOptIn && <div style={{display:'grid',gap:8,padding:'10px 12px',border:'1px solid #4c272d',borderRadius:10,background:'#110b0d'}}>
+              <b style={{fontSize:13,color:'#eadbdd'}}>Birthday card (optional)</b>
+              <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:10}}>
+                <label style={fieldLabel}>Month<select value={birthdayMonth} onChange={e=>{const value=e.target.value;setBirthdayMonth(value);if(!value||(birthdayDay&&Number(birthdayDay)>new Date(2024,Number(value),0).getDate()))setBirthdayDay('');}} style={field}><option value="">Choose month</option>{BIRTHDAY_MONTHS.map(month=><option key={month.value} value={month.value}>{month.label}</option>)}</select></label>
+                <label style={fieldLabel}>Day<select value={birthdayDay} onChange={e=>setBirthdayDay(e.target.value)} disabled={!birthdayMonth} style={{...field,opacity:birthdayMonth?1:0.55}}><option value="">Choose day</option>{Array.from({length:birthdayMonth?new Date(2024,Number(birthdayMonth),0).getDate():31},(_,index)=>index+1).map(day=><option key={day} value={String(day)}>{day}</option>)}</select></label>
+              </div>
+              <small style={{color:'#a99598'}}>Only the month and day are saved. No birth year is collected.</small>
+            </div>}
           <button type="submit" disabled={profileBusy} style={{...primary,opacity:profileBusy ? 0.65 : 1}}>{profileBusy?'SAVING…':'SAVE MY PROFILE'}</button>
         </form>}
         <button type="button" onClick={onContinue} style={primary}>CONTINUE TO THE COOKBOOK</button>
@@ -254,6 +268,14 @@ export default function AuthScreen({ user, onContinue }: Props) {
             <label style={fieldLabel}>Display name<input value={displayName} onChange={e=>setDisplayName(e.target.value)} autoComplete="name" maxLength={50} required style={field}/></label>
             <label style={fieldLabel}>Choose a username<input value={username} onChange={e=>setUsername(e.target.value)} minLength={3} maxLength={20} pattern="[A-Za-z0-9_]{3,20}" autoCapitalize="none" autoCorrect="off" required style={field}/><small style={{color:'#a99598',fontWeight:400}}>3–20 letters, numbers or underscores.</small></label>
             <label style={{display:'flex',alignItems:'flex-start',gap:10,color:'#eadbdd',fontSize:13,lineHeight:1.5}}><input type="checkbox" checked={emailOptIn} onChange={e=>setEmailOptIn(e.target.checked)} style={{width:18,height:18,marginTop:2,accentColor:'#c92e35',flexShrink:0}}/><span><b>Optional email updates</b><small style={{display:'block',color:'#a99598',fontWeight:400}}>Yes, send me occasional welcome notes, important updates, special announcements, birthday greetings and app-milestone thank-yous from Red at Little Red's Big Cookbook And AI Helper. No spam. You can change this anytime.</small></span></label>
+{emailOptIn && <div style={{display:'grid',gap:8,padding:'10px 12px',border:'1px solid #4c272d',borderRadius:10,background:'#110b0d'}}>
+              <b style={{fontSize:13,color:'#eadbdd'}}>Birthday card (optional)</b>
+              <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:10}}>
+                <label style={fieldLabel}>Month<select value={birthdayMonth} onChange={e=>{const value=e.target.value;setBirthdayMonth(value);if(!value||(birthdayDay&&Number(birthdayDay)>new Date(2024,Number(value),0).getDate()))setBirthdayDay('');}} style={field}><option value="">Choose month</option>{BIRTHDAY_MONTHS.map(month=><option key={month.value} value={month.value}>{month.label}</option>)}</select></label>
+                <label style={fieldLabel}>Day<select value={birthdayDay} onChange={e=>setBirthdayDay(e.target.value)} disabled={!birthdayMonth} style={{...field,opacity:birthdayMonth?1:0.55}}><option value="">Choose day</option>{Array.from({length:birthdayMonth?new Date(2024,Number(birthdayMonth),0).getDate():31},(_,index)=>index+1).map(day=><option key={day} value={String(day)}>{day}</option>)}</select></label>
+              </div>
+              <small style={{color:'#a99598'}}>Only the month and day are saved. No birth year is collected.</small>
+            </div>}
           </>}
           <label style={fieldLabel}>Email address<input type="email" value={email} onChange={e=>setEmail(e.target.value)} autoComplete="email" required style={field}/></label>
           <label style={fieldLabel}>Password
