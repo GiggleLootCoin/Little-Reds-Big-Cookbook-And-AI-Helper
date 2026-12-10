@@ -7,23 +7,21 @@ const platform = await readFile(new URL('../src/platform.ts', import.meta.url), 
 const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
 const packageJson = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
 
-test('spoken replies use cloud neural TTS and never download voice packs', () => {
-  assert.equal(packageJson.dependencies['@mintplex-labs/piper-tts-web'], undefined);
-  assert.ok(app.includes("api.post('/api/tts'"));
-  assert.ok(app.includes('Cloud neural voices are ready'));
-  assert.ok(app.includes('Nothing is installed or stored as a voice pack on your phone'));
-  assert.ok(app.includes('Aoede · warm feminine style'));
-  assert.ok(app.includes('Charon · deep masculine style'));
+test('spoken replies use local Piper neural TTS and store the voice model on-device', () => {
+  assert.ok(app.includes("import { downloadPiperVoice, isPiperVoiceReady, PIPER_VOICE_ID, PIPER_VOICE_LABEL, synthesizePiperSpeech } from './piper-voice';"));
+  assert.ok(app.includes('synthesizePiperSpeech(clean'));
+  assert.ok(app.includes('Piper offline voice is ready on this device.'));
+  assert.ok(app.includes('DOWNLOAD OFFLINE VOICE · ABOUT 63 MB'));
+  assert.ok(app.includes('One-time download: about 63 MB.'));
+  assert.ok(app.includes('PIPER_VOICE_LABEL'));
+  assert.ok(app.includes('PIPER_VOICE_ID'));
+  assert.ok(!app.includes("api.post('/api/tts'"));
   assert.ok(platform.includes("route: '/api/tts'"));
   assert.ok(edge.includes('gemini-3.8-flash-lite-tts'));
   assert.ok(edge.includes('responseModalities: ["AUDIO"]'));
   assert.ok(edge.includes('audioBase64: btoa(binary)'));
-  assert.doesNotMatch(app, /piper-voice-worker|Piper neural|INSTALL SELECTED NEURAL VOICE|engine\.download\(/i);
-  assert.ok(app.includes('Your selected voice is temporarily unavailable'));
-  assert.ok(app.includes('rather than switching speakers'));
+  assert.ok(app.includes('The offline Piper voice could not start'));
   assert.doesNotMatch(app, /window\.speechSynthesis|new SpeechUtterance\(clean\)|speechEngine\.speak\(utterance\)/);
-  assert.ok(app.includes('Spoken reply finished.'));
-  assert.ok(app.includes('The written reply is still here'));
   assert.ok(app.includes('if (handsFreeRef.current) window.setTimeout(() => mic(), 900)'));
 });
 
@@ -36,7 +34,7 @@ test('spoken replies remove Markdown markers, symbols, emoji and URLs before neu
   assert.ok(app.includes('Remove symbols, emoji and markup punctuation'));
 });
 
-test('cloud speech supports language selection and translated page reading', () => {
+test('conversation languages and translated page reading include Elder and Younger Futhark', () => {
   assert.ok(app.includes('googleTranslateElementInit'));
   assert.ok(app.includes("pageLanguage:'en'"));
   for (const language of ['es','fr','de','it','pt','ar','hi','zh-CN','ja','ko','ru','nl','pl','tr']) {
@@ -46,6 +44,11 @@ test('cloud speech supports language selection and translated page reading', () 
   assert.ok(app.includes('readTranslatedPage'));
   assert.ok(app.includes('speakReply(textToRead, locale, true)'));
   assert.ok(app.includes('setLanguage(locale)'));
+  assert.ok(app.includes('runic-elder'));
+  assert.ok(app.includes('runic-younger'));
+  assert.ok(app.includes("startsWith('runic-')"));
+  assert.ok(platform.includes('Elder Futhark runes'));
+  assert.ok(platform.includes('Younger Futhark runes'));
 });
 
 test('Android hands-free start uses the tap gesture and reports microphone state clearly', () => {
@@ -61,23 +64,23 @@ test('Android hands-free start uses the tap gesture and reports microphone state
   assert.ok(!handsFreeStart.includes('window.setTimeout(() => mic(), 250)'));
 });
 
-test('hands-free mode resumes listening after cloud speech playback finishes', () => {
+test('hands-free mode resumes listening after local Piper speech playback finishes', () => {
   assert.ok(app.includes('voiceAudioContextRef'));
   assert.ok(app.includes('unlockVoicePlayback()'));
-  assert.ok(app.includes('context.decodeAudioData(bytes.buffer.slice(0))'));
+  assert.ok(app.includes('context.decodeAudioData(await audioBlob.arrayBuffer())'));
   assert.ok(app.includes('source.onended = () => {'));
   assert.ok(app.includes('if (handsFreeRef.current) window.setTimeout(() => mic(), 500)'));
   assert.ok(app.includes('source.start(0)'));
   assert.ok(app.includes('source.onended = () => {'));
   assert.doesNotMatch(app, /utterance\.onend|speechEngine\.speak\(utterance\)/);
-  assert.ok(app.includes('Spoken reply finished.'));
-  assert.ok(app.includes('if (handsFreeRef.current) window.setTimeout(() => mic(), 900)'), 'hands-free listening must recover after a cloud voice error');
+  assert.ok(app.includes('Piper offline voice is ready on this device.'));
+  assert.ok(app.includes('if (handsFreeRef.current) window.setTimeout(() => mic(), 900)'), 'hands-free listening must recover after an offline voice error');
 
   assert.ok(app.includes('stopSpokenAudio'));
   assert.ok(app.includes('speechRequestRef.current += 1'));
 });
 
-test('the cloud voice endpoint validates input and returns playable WAV audio', () => {
+test('the optional cloud voice endpoint remains validated but is not used by the app', () => {
   assert.ok(edge.includes('const allowedVoices = new Set'));
   assert.ok(edge.includes('cleanText(payload.text, 4200)'));
   assert.ok(edge.includes('write(0, "RIFF")'));
@@ -165,7 +168,9 @@ test('creator voice stays singular and AI replies are clearly attributed', async
   assert.ok(!appSource.includes('We\'ve all <em>been there.</em>'));
   assert.ok(appSource.includes('FreeWebImage'));
   assert.ok(!appSource.includes('Image generation is currently unavailable in the free-only build'));
-  assert.ok(appSource.includes("setSelectedVoice('Aoede')"));
+  assert.ok(appSource.includes('setSelectedVoice(PIPER_VOICE_ID)'));
+  assert.ok(appSource.includes('PIPER_VOICE_LABEL'));
+  assert.ok(!appSource.includes('Aoede · warm feminine style'));
   assert.ok(!appSource.includes('en_GB-jenny_dioco-medium'));
   assert.ok(!appSource.includes('Search the web for the latest guidance on storing cooked rice'));
   assert.ok(appSource.includes('Explain safe ways to store and reheat cooked rice.'));
