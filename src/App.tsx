@@ -1377,17 +1377,19 @@ function App() {
   const dailySavouryPool = recipeData;
   const dailyDishIndex = ((dailyDayNumber % dailySavouryPool.length) + dailySavouryPool.length) % dailySavouryPool.length;
   const kitchenDishOfDay = dailySavouryPool[dailyDishIndex];
-  const dailyEditorialPhotoPool = [
-    { image: appImage('images/food/photo-1540420773420-3366772f4999.webp'), title: 'Fresh ingredients, beautifully arranged', eyebrow: 'A FRESH START', copy: 'Good food begins with simple ingredients.' },
-    { image: appImage('images/food/photo-1739790397103-f1736c44235a.webp'), title: 'The pleasure of making something delicious', eyebrow: 'MADE WITH CARE', copy: 'A little inspiration for your next kitchen adventure.' },
-    { image: appImage('images/food/photo-1696177004990-d565c634f935.webp'), title: 'Colour and flavour on the table', eyebrow: 'COLOUR YOUR TABLE', copy: 'Explore ingredients, flavours and ideas from around the world.' },
-    { image: appImage('images/food/photo-1630564510761-a560db92a09b.webp'), title: 'A table full of possibilities', eyebrow: 'GATHER AROUND', copy: 'There is always something new to discover.' },
-    { image: appImage('images/food/photo-1673021889619-0677506b56ac.webp'), title: 'Everyday ingredients, endless ideas', eyebrow: 'THE EVERYDAY MADE SPECIAL', copy: 'Make the most of what is already in your kitchen.' }
-  ];
-  const dailyEditorialPhotos = Array.from({ length: 4 }, (_, offset) => {
-    const photo = dailyEditorialPhotoPool[(dailyDayNumber + offset) % dailyEditorialPhotoPool.length];
-    return { ...photo, recipe: null };
-  });
+  // Build the homepage slideshow from the locally bundled, high-resolution finished-dish
+  // photographs. Four new dishes are shown each day; the 24-photo rotation avoids repeating
+  // yesterday's images and never relies on third-party image hosts at viewing time.
+  const dailyEditorialPhotoPool = recipeData.slice(0, Math.floor(recipeData.length / 4) * 4).map(recipe => ({
+    image: recipe.image,
+    title: recipe.name,
+    eyebrow: 'TODAY’S FOOD INSPIRATION',
+    copy: recipe.intro || 'A little inspiration for your next kitchen adventure.',
+    recipe: null
+  }));
+  const dailyEditorialBatchCount = Math.floor(dailyEditorialPhotoPool.length / 4);
+  const dailyEditorialBatch = ((dailyDayNumber % dailyEditorialBatchCount) + dailyEditorialBatchCount) % dailyEditorialBatchCount;
+  const dailyEditorialPhotos = dailyEditorialPhotoPool.slice(dailyEditorialBatch * 4, dailyEditorialBatch * 4 + 4);
   const dailyHeroSlides = [
     { image: appImage('images/cookbook-cover-original.png'), title: 'Little Red’s Big Cookbook', eyebrow: 'THE ORIGINAL EDITION', copy: 'A beautiful collection of food, ideas and inspiration by LittleRedBigSmile.', recipe: null, cover: true },
     ...dailyEditorialPhotos.map(slide => ({ ...slide, cover: false }))
