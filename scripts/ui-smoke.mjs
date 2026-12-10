@@ -34,7 +34,13 @@ try {
 
   const response = await page.goto(baseUrl, { waitUntil: 'domcontentloaded', timeout: 60000 });
   assert.ok(response?.ok(), 'The mobile homepage did not return HTTP 200.');
-  await page.waitForTimeout(3500);
+  await page.waitForFunction(() => {
+    const text = document.body?.innerText || '';
+    return ['Your Kitchen', 'AI Helper', 'Live Chat'].every(label => text.includes(label));
+  }, { timeout: 30000 }).catch(async () => {
+    const visibleText = await page.locator('body').innerText().catch(() => '');
+    throw new Error('Primary navigation did not finish rendering within 30 seconds. Visible page text: ' + visibleText.slice(0, 1200));
+  });
 
   const bodyText = await page.locator('body').innerText();
   for (const label of ['Your Kitchen', 'AI Helper', 'Live Chat']) {
