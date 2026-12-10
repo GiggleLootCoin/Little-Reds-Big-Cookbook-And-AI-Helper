@@ -27,7 +27,19 @@ KNOWN_PLAYLISTS = [
 MUSIC_WORDS = (
     "music", "song", "love", "instrument", "beat", "frequency", "healing",
     "relax", "sleep", "meditation", "ambient", "sound", "432", "528",
+    "r&b", "hip-hop", "hip hop", "rap", "pop", "jazz", "soul", "acoustic",
+    "guitar", "piano", "vocal", "single", "album", "mix", "lo-fi", "lofi",
 )
+MOOD_TAGS = {
+    "PLcbzv8SnAXwg": ["background", "chill", "study", "relaxation", "calm"],
+    "PLKPBHrxHnFNo": ["christmas", "holiday", "festive"],
+    "PLJjpSU2JUfak": ["complete music catalogue", "all songs"],
+    "PLdsayy-nZWw8": ["sleep", "relaxation", "calm", "meditation", "healing", "reflection", "unwind", "comfort"],
+    "PLJFApLzOaNXQ": ["instrumental", "focus", "study", "work", "background", "creative", "concentration"],
+    "PLP6Bh2QOhlDM": ["love", "romance", "relationships", "heartbreak", "emotional", "sad", "lonely", "longing"],
+    "PLAtRpLhnm8E0": ["official music videos", "visual", "watch"],
+    "PLKD_3QTvF2Xk": ["celebration", "appreciation", "community", "birthday", "shout-out"],
+}
 
 
 def run_ytdlp(url: str) -> dict:
@@ -143,6 +155,9 @@ def main() -> None:
             "kind": known["kind"],
             "items": current.get("items", []),
         }
+
+    for playlist in playlist_map.values():
+        playlist["moodTags"] = MOOD_TAGS.get(playlist["id"], [])
 
     candidates = []
     for playlist in playlist_map.values():
