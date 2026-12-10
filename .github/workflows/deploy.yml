@@ -2,6 +2,7 @@ name: Build and validate cookbook
 # Optional live smoke checks run only on workflow_dispatch or a one-off [live-smoke] commit. [live-smoke] The Vexa image check uses its free per-IP rate limit; ordinary pushes never spend it.
 # Manual verification is intentionally opt-in; this [live-smoke] pass rechecks live AI, search, photo analysis and the free image fallback.
 # Run static validation on every push; live provider checks are manual to protect free quotas.
+# When Gemini is temporarily overloaded, the browser client cools it down and tries Vexa then Kilo; the live matrix checks those free fallbacks separately.
 on:
   push:
     branches: [main]
