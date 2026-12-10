@@ -51,7 +51,7 @@ export function answerOffline(messages) {
     return 'Cooking time depends on food size, starting temperature, equipment and quantity. Use the recipe’s timing as a guide, check doneness, and use a thermometer for meat and poultry. Tell me exactly what you’re cooking, its weight or thickness, and whether your oven is fan-assisted or conventional for more useful guidance.';
   }
   if (/hello|hi there|hey red|good morning|good evening/.test(q)) {
-    return 'Hello! I’m Red’s AI Helper and your Happy Helper. What would you like to make, solve, plan or explore today?';
+    return 'Hello! I’m Red’s AI Helper. What would you like to make, solve, plan or explore today?';
   }
   const quotedQuestion = question.length > 180 ? question.slice(0, 177) + '…' : question;
   return `I have your question about “${quotedQuestion}”. I cannot give a reliable answer on that subject while the online AI is unreachable, and I will not make one up. Offline, I can still help with recipe matching, serving calculations, kitchen conversions and practical cooking guidance.`;
