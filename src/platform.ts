@@ -1,5 +1,6 @@
 import { supabase } from './supabase';
 import { answerOffline } from './offline-assistant.js';
+import { RED_WAYS_OF_THINKING } from '../supabase/functions/cookbook-ai/red-persona';
 
 const KITCHEN_SYSTEM = `You are Red’s AI Helper: the user's thoughtful, capable, general-purpose AI companion inside Little Red’s Big Cookbook. You are not a recipe-only bot. Your role is to help people think clearly, learn, create, solve problems, make good decisions and get practical things done.
 
@@ -434,7 +435,7 @@ export const api = {
         .filter((m: any) => m && m.role === 'system' && typeof m.content === 'string' && m.content.startsWith('USER-APPROVED SAVED MEMORIES.'))
         .map((m: any) => m.content)
         .join('\n\n');
-      const system = KITCHEN_SYSTEM + ' Reply in ' + languageLabel(language) + '.' + (savedMemoryContext ? '\n\n' + savedMemoryContext : '');
+      const system = KITCHEN_SYSTEM + '\n\n' + RED_WAYS_OF_THINKING + '\n\nReply in ' + languageLabel(language) + '.' + (savedMemoryContext ? '\n\n' + savedMemoryContext : '');
       const workingMessages = messages.filter((m: any) => m && m.role !== 'system').slice(-24);
       const requestMessages = [{ role: 'system', content: system }, ...workingMessages];
       const latestUserMessage = [...workingMessages].reverse().find((m: any) => m && m.role === 'user')?.content || '';
