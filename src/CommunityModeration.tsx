@@ -29,7 +29,7 @@ export default function CommunityModeration({user}:{user:any}){
   setStories(s.data||[]);setLog(l.data||[]);setMembers(m.data||[]);setInbox(d.data||[]);setComments(c.data||[]);
   const approval=await supabase.rpc('moderator_list_pending_kitchen_content');if(!approval.error){
    const posts=approval.data?.posts||[],dishes=approval.data?.dishes||[];
-   const postPaths=posts.map((x:any)=>x.media_path).filter(Boolean),dishPaths=dishes.map((x:any)=>x.image_path).filter(Boolean);
+   const postPaths=posts.map((x:any)=>x.media_path).filter((path:any):path is string=>Boolean(path)),dishPaths=dishes.map((x:any)=>x.image_path).filter((path:any):path is string=>Boolean);
    let postSigned:any[]=[],dishSigned:any[]=[];
    if(postPaths.length){const signed=await supabase.storage.from('kitchen-social').createSignedUrls(postPaths,600);postSigned=signed.data||[];}
    if(dishPaths.length){const signed=await supabase.storage.from('community-dishes').createSignedUrls(dishPaths,600);dishSigned=signed.data||[];}
