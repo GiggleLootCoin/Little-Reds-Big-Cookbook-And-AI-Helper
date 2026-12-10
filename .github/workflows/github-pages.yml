@@ -6,6 +6,10 @@ name: Build and publish permanent cookbook site
 on:
   push:
     branches: [main]
+  workflow_run:
+    workflows: ['Sync public creator library']
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
     inputs:
       run_live_smoke:
@@ -20,11 +24,14 @@ concurrency:
   cancel-in-progress: true
 jobs:
   build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - name: Check out cookbook
         uses: actions/checkout@v4
+        with:
+          ref: main
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
