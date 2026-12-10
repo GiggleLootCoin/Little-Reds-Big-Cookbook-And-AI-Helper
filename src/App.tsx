@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import redPortrait from '../20260724_184533.jpg';
 import { api, image as imageTools } from './platform';
 import { supabase } from './supabase';
+import { downloadPiperVoice, isPiperVoiceReady, PIPER_VOICE_ID, PIPER_VOICE_LABEL, synthesizePiperSpeech } from './piper-voice';
 import { CommunityHub, CommunityStatsStrip, KitchenStudio } from './CommunityKitchen';
 import YourKitchen from './YourKitchen';
 import PublicKitchenProfile from './PublicKitchenProfile';
@@ -1452,8 +1453,10 @@ function App() {
     [listening, setListening] = useState(false),
     [handsFree, setHandsFree] = useState(false),
     [language, setLanguage] = useState(() => { try { return localStorage.getItem('little-red-cookbook-language-v1') || 'en-GB'; } catch { return 'en-GB'; } }),
-    [speechStatus, setSpeechStatus] = useState('Cloud voice service ready. No downloads required.'),
-    [selectedVoice, setSelectedVoice] = useState(() => { try { const saved = localStorage.getItem('little-red-cookbook-voice-v1') || ''; const allowed = ['Aoede','Kore','Leda','Zephyr','Charon','Puck','Fenrir','Orus']; const selected = allowed.includes(saved) ? saved : 'Aoede'; if (!saved || !allowed.includes(saved)) localStorage.setItem('little-red-cookbook-voice-v1', 'Aoede'); return selected; } catch { return 'Aoede'; } }),
+    [speechStatus, setSpeechStatus] = useState('Checking offline Piper voice…'),
+    [selectedVoice, setSelectedVoice] = useState(PIPER_VOICE_ID),
+    [voiceModelReady, setVoiceModelReady] = useState(false),
+    [voiceModelProgress, setVoiceModelProgress] = useState(0),
     [imagePrompt, setImagePrompt] = useState(''),
     [generatedImage, setGeneratedImage] = useState(''),
     [imageBusy, setImageBusy] = useState(false),
@@ -1472,6 +1475,17 @@ function App() {
           'Hello! I’m Red’s AI Helper. Ask me about ingredients, recipes, quantities, cooking, everyday questions, ideas or anything you’re curious about.',
       },
     ]; });
+  useEffect(() => {
+    let active = true;
+    isPiperVoiceReady().then(ready => {
+      if (!active) return;
+      setVoiceModelReady(ready);
+      setSpeechStatus(ready ? 'Piper offline voice is ready on this device.' : 'One-time offline voice download available (about 61 MB).');
+    }).catch(() => {
+      if (active) setSpeechStatus('Offline voice storage is not available in this browser.');
+    });
+    return () => { active = false; };
+  }, []);
   const [chatSessions, setChatSessions] = useState<any[]>(() => {
     try {
       const value = JSON.parse(localStorage.getItem('little-red-cookbook-chat-history-v2') || '[]');
@@ -1740,40 +1754,53 @@ function App() {
     if (!voice && !handsFreeRef.current && !preview) return;
     const clean = makeSpeechFriendly(text).slice(0, 4200);
     if (!clean) return;
+    if (String(locale || language).startsWith('runic-')) {
+      setSpeechStatus('Runic text is displayed in writing. Spoken replies are available in English (UK) for now.');
+      if (handsFreeRef.current) window.setTimeout(() => mic(), 900);
+      return;
+    }
+    if (!String(locale || language).toLowerCase().startsWith('en')) {
+      setSpeechStatus('The installed Piper voice currently speaks English (UK). Text replies remain available in your selected language.');
+      if (handsFreeRef.current) window.setTimeout(() => mic(), 900);
+      return;
+    }
     const requestId = ++speechRequestRef.current;
     stopVoicePlayback();
-    setVoiceSpeaking(true); setSpeechStatus('Creating your spoken reply with the online neural voice service…');
+    setVoiceSpeaking(true);
+    setSpeechStatus(voiceModelReady ? 'Preparing the offline Piper voice engine…' : 'Downloading the offline Piper voice pack…');
     try {
-      const response = await api.post('/api/tts', { text: clean, voice: selectedVoice, language: locale || 'en-GB' });
+      const audioBlob = await synthesizePiperSpeech(clean, progress => {
+        if (requestId !== speechRequestRef.current) return;
+        setVoiceModelProgress(progress.percent);
+        if (progress.total) setSpeechStatus('Downloading offline voice: ' + progress.percent + '%');
+      });
       if (requestId !== speechRequestRef.current) return;
-      const encoded = String(response?.data?.audioBase64 || '');
-      if (!encoded) throw new Error(response?.data?.error || 'The voice service returned no audio.');
-      const binary = atob(encoded);
-      const bytes = new Uint8Array(binary.length);
-      for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+      setVoiceModelReady(true);
       const AudioContextClass = window.AudioContext || (window as any).webkitAudioContext;
-      if (!AudioContextClass) throw new Error('This browser cannot play the online neural audio. Try an up-to-date version of Chrome or Samsung Internet.');
+      if (!AudioContextClass) throw new Error('This browser cannot play local neural audio. Try current Chrome or Samsung Internet.');
       const context = voiceAudioContextRef.current || new AudioContextClass();
       voiceAudioContextRef.current = context;
       if (context.state === 'suspended') await context.resume();
-      const audioBuffer = await context.decodeAudioData(bytes.buffer.slice(0));
+      const audioBuffer = await context.decodeAudioData(await audioBlob.arrayBuffer());
       if (requestId !== speechRequestRef.current) return;
       const source = context.createBufferSource();
       source.buffer = audioBuffer;
       source.connect(context.destination);
       voiceAudioSourceRef.current = source;
+      setSpeechStatus('Speaking with Piper offline voice…');
       source.onended = () => {
         if (voiceAudioSourceRef.current === source) voiceAudioSourceRef.current = null;
-        setVoiceSpeaking(false); setPageAudioBusy(false); setSpeechStatus('Spoken reply finished.');
+        setVoiceSpeaking(false);
+        setPageAudioBusy(false);
+        setSpeechStatus('Piper offline voice is ready on this device.');
         if (handsFreeRef.current) window.setTimeout(() => mic(), 500);
       };
       source.start(0);
-     } catch (error: any) {
+    } catch (error: any) {
       if (requestId !== speechRequestRef.current) return;
-      // Never silently switch to the device's unrelated speech voice. Keep the
-      // visitor's chosen cloud voice consistent throughout the conversation.
-      setVoiceSpeaking(false); setPageAudioBusy(false);
-      setSpeechStatus('Your selected voice is temporarily unavailable. The written reply is still here; the app will keep your chosen voice rather than switching speakers.');
+      setVoiceSpeaking(false);
+      setPageAudioBusy(false);
+      setSpeechStatus(error?.message || 'The offline Piper voice could not start. Your written reply is still available; retry when connected to Wi-Fi.');
       if (handsFreeRef.current) window.setTimeout(() => mic(), 900);
     }
   }
@@ -1786,7 +1813,7 @@ function App() {
     const locale = code === 'pt' ? 'pt-BR' : code === 'zh-CN' ? 'zh-CN' : code === 'en' ? 'en-GB' : code;
     unlockVoicePlayback();
     setLanguage(locale); setPageAudioBusy(true);
-    setTranslationStatus('Reading this page with the selected online neural voice.');
+    setTranslationStatus('Reading this page with the installed Piper neural voice where English speech is supported.');
     speakReply(textToRead, locale, true);
   }
   const filtered = useMemo(
@@ -1890,7 +1917,7 @@ function App() {
   }
   function resetSavedVoice() {
     if (!window.confirm('Reset the saved neural voice choice to Aoede, warm feminine style?')) return;
-    setSelectedVoice('Aoede');
+    setSelectedVoice(PIPER_VOICE_ID);
     try { localStorage.setItem('little-red-cookbook-voice-v1', 'Aoede'); } catch {}
   }
   async function trackCookbookUse() {
@@ -3287,14 +3314,31 @@ function App() {
             <div className="live-voice-actions"><button type="button" className="live-voice-start" onClick={() => toggleHandsFree(!handsFree)}>{handsFree ? 'END VOICE SESSION' : 'START HANDS-FREE CHAT'}</button><button type="button" className="live-voice-secondary" onClick={stopSpokenAudio}>STOP SPEAKING</button></div>
             <small className="live-voice-hint">Keep this screen open. The first start may ask for microphone permission. You can stop the session at any time.</small>
           </div>
-          <section className="live-voice-settings"><div><small>MAKE IT SOUND RIGHT</small><h2>Your voice & language</h2><p>Choose a cloud-generated neural voice. Speech is created by the online service, so there are no voice-pack downloads and no dependence on the voices installed on your phone.</p></div>
+          <section className="live-voice-settings"><div><small>MAKE IT SOUND RIGHT</small><h2>Your voice & language</h2><p>Choose Piper’s offline neural voice. The first use downloads a one-time voice pack (about 61 MB) and stores it on this device. After that, spoken replies are generated locally, without a per-message cloud TTS quota or dependence on voices installed on your phone. AI replies and live web search still need internet. The installed voice currently speaks English (UK); text replies support the other conversation languages.</p></div>
             <div className="live-voice-fields">
-              <label htmlFor="live-language">Conversation language<select id="live-language" value={language} onChange={e => setLanguage(e.target.value)}><option value="en-GB">English · United Kingdom</option><option value="en-US">English · United States</option><option value="es-ES">Spanish</option><option value="fr-FR">French</option><option value="de-DE">German</option><option value="it-IT">Italian</option><option value="pt-BR">Portuguese · Brazil</option><option value="nl-NL">Dutch</option><option value="pl-PL">Polish</option><option value="ar-SA">Arabic</option><option value="hi-IN">Hindi</option><option value="zh-CN">Chinese · Mandarin</option><option value="ja-JP">Japanese</option><option value="ko-KR">Korean</option><option value="ru-RU">Russian</option><option value="tr-TR">Turkish</option><option value="el-GR">Greek</option><option value="is-IS">Icelandic</option><option value="no-NO">Norwegian</option><option value="sv-SE">Swedish</option><option value="da-DK">Danish</option><option value="fi-FI">Finnish</option><option value="fo-FO">Faroese</option></select></label>
+              <label htmlFor="live-language">Conversation language<select id="live-language" value={language} onChange={e => setLanguage(e.target.value)}><option value="en-GB">English · United Kingdom</option><option value="runic-elder">Elder Futhark · runes</option><option value="runic-younger">Younger Futhark · runes</option><option value="en-US">English · United States</option><option value="es-ES">Spanish</option><option value="fr-FR">French</option><option value="de-DE">German</option><option value="it-IT">Italian</option><option value="pt-BR">Portuguese · Brazil</option><option value="nl-NL">Dutch</option><option value="pl-PL">Polish</option><option value="ar-SA">Arabic</option><option value="hi-IN">Hindi</option><option value="zh-CN">Chinese · Mandarin</option><option value="ja-JP">Japanese</option><option value="ko-KR">Korean</option><option value="ru-RU">Russian</option><option value="tr-TR">Turkish</option><option value="el-GR">Greek</option><option value="is-IS">Icelandic</option><option value="no-NO">Norwegian</option><option value="sv-SE">Swedish</option><option value="da-DK">Danish</option><option value="fi-FI">Finnish</option><option value="fo-FO">Faroese</option></select></label>
               <label htmlFor="live-voice">Voice selection<select id="live-voice" value={selectedVoice} onChange={e => { setSelectedVoice(e.target.value); try { localStorage.setItem('little-red-cookbook-voice-v1',e.target.value); } catch {} }}>
-                <option value="Aoede">Aoede · warm feminine style</option><option value="Kore">Kore · clear feminine style</option><option value="Leda">Leda · gentle feminine style</option><option value="Zephyr">Zephyr · bright feminine style</option><option value="Charon">Charon · deep masculine style</option><option value="Puck">Puck · lively masculine style</option><option value="Fenrir">Fenrir · bold masculine style</option><option value="Orus">Orus · steady masculine style</option>
+                <option value={PIPER_VOICE_ID}>{PIPER_VOICE_LABEL}</option>
               </select></label>
-              <small className="voice-device-help">Cloud neural speech is generated when you ask it to speak. Nothing is installed or stored as a voice pack on your phone. An internet connection is required; free Google AI Studio usage limits apply.</small>
-              <div className="live-voice-buttons"><button type="button" onClick={previewSelectedVoice}>TEST VOICE NOW</button><button type="button" onClick={() => setVoice(current => !current)}>{voice ? 'SPOKEN REPLIES ON' : 'SPOKEN REPLIES OFF'}</button></div>
+              <small className="voice-device-help">One-time download: about 61 MB. The voice pack is stored on this device and spoken replies are generated locally. The current Piper pack speaks English (UK); other selected languages remain available for text replies. Runic writing is shown visually, not spoken.</small>
+              <div className="live-voice-buttons">
+                <button type="button" onClick={async () => {
+                  try {
+                    setSpeechStatus('Preparing offline Piper voice download…');
+                    await downloadPiperVoice(progress => {
+                      setVoiceModelProgress(progress.percent);
+                      if (progress.total) setSpeechStatus('Downloading offline voice: ' + progress.percent + '%');
+                    });
+                    setVoiceModelReady(true);
+                    setSpeechStatus('Piper offline voice is ready on this device.');
+                  } catch (error: any) {
+                    setSpeechStatus(error?.message || 'The offline voice could not be downloaded. Please retry on Wi-Fi.');
+                  }
+                }} disabled={voiceModelReady}>{voiceModelReady ? 'OFFLINE VOICE READY' : 'DOWNLOAD OFFLINE VOICE · ABOUT 61 MB'}</button>
+                <button type="button" onClick={previewSelectedVoice}>TEST VOICE NOW</button>
+                <button type="button" onClick={() => setVoice(current => !current)}>{voice ? 'SPOKEN REPLIES ON' : 'SPOKEN REPLIES OFF'}</button>
+              </div>
+              {!voiceModelReady && voiceModelProgress > 0 && <small>Voice download progress: {voiceModelProgress}%</small>}
               <small role="status">{speechStatus}</small>
             </div>
           </section>
