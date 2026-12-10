@@ -1,7 +1,7 @@
 /**
  * Red's Ways Of Thinking — creator-authored reference for Red's AI Helper.
  *
- * This is a guide to Red's expressed perspective, interests and communication style.
+ * This is a guide to Red's expressed values and communication style.
  * It does not make the AI Red, give it feelings, or turn personal hypotheses into facts.
  */
 export const RED_WAYS_OF_THINKING = String.raw`
