@@ -13,6 +13,7 @@ export default function AuthScreen({ user, onContinue }: Props) {
   const [showPassword, setShowPassword] = useState(false);
   const [displayName, setDisplayName] = useState('');
   const [username, setUsername] = useState('');
+  const [emailOptIn, setEmailOptIn] = useState(false);
   const [avatarUrl, setAvatarUrl] = useState('');
   const [avatarPath, setAvatarPath] = useState('');
   const [avatarPreview, setAvatarPreview] = useState('');
@@ -33,6 +34,7 @@ export default function AuthScreen({ user, onContinue }: Props) {
     setEmail(user.email || '');
     setDisplayName(String(user.user_metadata?.display_name || user.user_metadata?.full_name || user.user_metadata?.name || ''));
     setUsername(String(user.user_metadata?.username || ''));
+    setEmailOptIn(user.user_metadata?.email_opt_in === true || user.user_metadata?.email_opt_in === 'true');
     setAvatarUrl('');
     setAvatarPath('');
     void (async () => {
@@ -72,7 +74,7 @@ export default function AuthScreen({ user, onContinue }: Props) {
           email: email.trim(),
           password,
           options: {
-            data: { display_name: displayName.trim(), username: username.trim() },
+            data: { display_name: displayName.trim(), username: username.trim(), email_opt_in: emailOptIn },
             emailRedirectTo: 'https://gigglelootcoin.github.io/Little-Reds-Big-Cookbook-And-AI-Helper/',
           },
         });
@@ -130,7 +132,7 @@ export default function AuthScreen({ user, onContinue }: Props) {
       if (profileError) throw profileError;
 
       const { error: metadataError } = await supabase.auth.updateUser({
-        data: { username: cleanUsername, display_name: displayName.trim(), avatar_url: nextAvatarPath },
+        data: { username: cleanUsername, display_name: displayName.trim(), avatar_url: nextAvatarPath, email_opt_in: emailOptIn },
       });
       if (metadataError) console.warn('Profile saved, but auth display metadata did not refresh:', metadataError.message);
 
@@ -228,6 +230,7 @@ export default function AuthScreen({ user, onContinue }: Props) {
           <label style={fieldLabel}>Display name<input value={displayName} onChange={e=>setDisplayName(e.target.value)} maxLength={50} autoComplete="name" style={field}/></label>
           <label style={fieldLabel}>Username<input value={username} onChange={e=>setUsername(e.target.value)} minLength={3} maxLength={20} pattern="[A-Za-z0-9_]{3,20}" autoCapitalize="none" autoCorrect="off" required style={field}/><small style={{color:'#a99598',fontWeight:400}}>3–20 letters, numbers or underscores. Each username is unique.</small></label>
           <label style={fieldLabel}>Email address<input value={user.email || ''} readOnly style={{...field,opacity:.7}}/></label>
+          <label style={{display:'flex',alignItems:'flex-start',gap:10,color:'#eadbdd',fontSize:13,lineHeight:1.5}}><input type="checkbox" checked={emailOptIn} onChange={e=>setEmailOptIn(e.target.checked)} style={{width:18,height:18,marginTop:2,accentColor:'#c92e35',flexShrink:0}}/><span><b>Optional email updates</b><small style={{display:'block',color:'#a99598',fontWeight:400}}>Receive occasional welcome notes, important updates, special announcements, birthday greetings and app-milestone thank-yous. You can switch this off anytime.</small></span></label>
           <button type="submit" disabled={profileBusy} style={{...primary,opacity:profileBusy ? 0.65 : 1}}>{profileBusy?'SAVING…':'SAVE MY PROFILE'}</button>
         </form>}
         <button type="button" onClick={onContinue} style={primary}>CONTINUE TO THE COOKBOOK</button>
@@ -249,6 +252,7 @@ export default function AuthScreen({ user, onContinue }: Props) {
           {mode==='signup' && <>
             <label style={fieldLabel}>Display name<input value={displayName} onChange={e=>setDisplayName(e.target.value)} autoComplete="name" maxLength={50} required style={field}/></label>
             <label style={fieldLabel}>Choose a username<input value={username} onChange={e=>setUsername(e.target.value)} minLength={3} maxLength={20} pattern="[A-Za-z0-9_]{3,20}" autoCapitalize="none" autoCorrect="off" required style={field}/><small style={{color:'#a99598',fontWeight:400}}>3–20 letters, numbers or underscores.</small></label>
+            <label style={{display:'flex',alignItems:'flex-start',gap:10,color:'#eadbdd',fontSize:13,lineHeight:1.5}}><input type="checkbox" checked={emailOptIn} onChange={e=>setEmailOptIn(e.target.checked)} style={{width:18,height:18,marginTop:2,accentColor:'#c92e35',flexShrink:0}}/><span><b>Optional email updates</b><small style={{display:'block',color:'#a99598',fontWeight:400}}>Yes, send me occasional welcome notes, important updates, special announcements, birthday greetings and app-milestone thank-yous from Red at Little Red's Big Cookbook And AI Helper. No spam. You can change this anytime.</small></span></label>
           </>}
           <label style={fieldLabel}>Email address<input type="email" value={email} onChange={e=>setEmail(e.target.value)} autoComplete="email" required style={field}/></label>
           <label style={fieldLabel}>Password
