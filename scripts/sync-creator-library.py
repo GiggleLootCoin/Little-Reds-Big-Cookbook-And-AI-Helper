@@ -42,13 +42,15 @@ MOOD_TAGS = {
 }
 
 
-def run_ytdlp(url: str) -> dict:
+def run_ytdlp(url: str, flat: bool = True) -> dict:
     base = [
-        "yt-dlp", "--flat-playlist", "--dump-single-json", "--skip-download",
+        "yt-dlp", "--dump-single-json", "--skip-download",
         "--no-warnings", "--no-progress", "--ignore-errors",
         "--socket-timeout", "30", "--retries", "3", "--extractor-retries", "3",
         "--js-runtimes", "node",
     ]
+    if flat:
+        base.insert(1, "--flat-playlist")
     attempts = [[], ["--extractor-args", "youtube:player_client=tv"]]
     errors = []
     for extra in attempts:
@@ -103,7 +105,13 @@ def normalise_video(entry: dict, playlist_id: str | None = None, playlist_title:
     }
     description = entry.get("description")
     if description:
-        item["description"] = str(description)[:1800]
+        item["description"] = str(description)[:1200]
+    tags = entry.get("tags")
+    if tags:
+        item["tags"] = [str(tag)[:80] for tag in tags[:20]]
+    categories = entry.get("categories")
+    if categories:
+        item["categories"] = [str(category)[:80] for category in categories[:10]]
     if playlist_id:
         item["playlistId"] = playlist_id
     if playlist_title:
@@ -115,7 +123,13 @@ def main() -> None:
     previous = json.loads(OUTPUT.read_text(encoding="utf-8")) if OUTPUT.exists() else {}
     warnings: list[str] = []
 
-    uploads = run_ytdlp(UPLOADS_URL)
+    details_complete = True
+    try:
+        uploads = run_ytdlp(UPLOADS_URL, flat=False)
+    except Exception as exc:
+        details_complete = False
+        warnings.append("Full video descriptions unavailable; using flat public metadata: " + str(exc)[:220])
+        uploads = run_ytdlp(UPLOADS_URL, flat=True)
     raw_videos = [normalise_video(x) for x in (uploads.get("entries") or [])]
     videos = [x for x in raw_videos if x]
     if not videos:
@@ -169,13 +183,24 @@ def main() -> None:
         try:
             data = run_ytdlp(playlist["url"])
             entries = [normalise_video(x, playlist["id"], playlist["title"]) for x in (data.get("entries") or [])]
-            playlist["items"] = [x for x in entries if x]
+            enriched = []
+            for item in entries:
+                if not item:
+                    continue
+                full = by_id.get(item["id"])
+                if full:
+                    for field in ("description", "tags", "categories", "duration", "uploadDate", "thumbnail"):
+                        if full.get(field) is not None:
+                            item[field] = full[field]
+                enriched.append(item)
+            playlist["items"] = enriched
         except Exception as exc:
             warnings.append(f"Playlist {playlist['title'][:80]} could not be indexed: {str(exc)[:180]}")
 
     playlists = sorted(playlist_map.values(), key=lambda x: x["title"].casefold())
     music_count = sum(len(p.get("items") or []) for p in playlists if p.get("kind") == "music")
     videos_complete = isinstance(reported_videos, int) and len(videos) >= reported_videos
+    descriptions_indexed = sum(1 for video in videos if video.get("description"))
 
     output = {
         "schemaVersion": 1,
@@ -197,13 +222,15 @@ def main() -> None:
             "videosIndexed": len(videos),
             "videosReported": reported_videos,
             "videosComplete": videos_complete,
+            "descriptionsIndexed": descriptions_indexed,
+            "descriptionsComplete": details_complete and descriptions_indexed == len(videos),
             "playlistsIndexed": len(playlists),
             "playlistsReported": reported_playlists,
             "playlistsComplete": playlist_page_ok,
             "musicTracksIndexed": music_count,
             "transcriptsIndexed": 0,
             "syncWarnings": warnings[:30],
-            "note": "Metadata index only. Video captions/transcripts are not downloaded in this sync and are not claimed as indexed.",
+            "note": "Public video metadata and available descriptions are indexed. Video captions/transcripts are not downloaded in this sync and are not claimed as indexed.",
         },
         "playlists": playlists,
         "videos": list(by_id.values()),
@@ -216,6 +243,7 @@ def main() -> None:
         f"{len(videos)} videos, {len(playlists)} playlists,",
         f"{music_count} music-playlist entries.",
         f"Channel list complete: {videos_complete}.",
+        f"Descriptions indexed: {descriptions_indexed}/{len(videos)}.",
     )
 
 
