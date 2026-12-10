@@ -7,7 +7,7 @@ on:
   push:
     branches: [main]
   workflow_run:
-    workflows: ['Sync public creator library']
+    workflows: ['Sync public creator library', 'Sync offline Piper voice model']
     types: [completed]
     branches: [main]
   workflow_dispatch:
