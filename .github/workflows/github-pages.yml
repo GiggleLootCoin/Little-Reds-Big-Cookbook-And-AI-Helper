@@ -187,6 +187,10 @@ jobs:
             ((data.mimeType === 'image/png' && image.subarray(0,4).toString('hex') === '89504e47') ||
              (data.mimeType === 'image/jpeg' && image.subarray(0,3).toString('hex') === 'ffd8ff') ||
              (data.mimeType === 'image/webp' && image.subarray(8,12).toString('ascii') === 'WEBP'));
+          if ([429, 502, 504].includes(response.status) && data.externalUrl === 'https://freewebimage.com/') {
+            console.warn('The free in-app image provider is temporarily unavailable. The API returned the verified FreeWebImage alternative for the user.');
+            process.exit(0);
+          }
           if (!response.ok || data.done !== true || !validImage) {
             console.error('In-app image generation unavailable:', response.status, data.error || 'No valid generated image returned.');
             process.exit(1);
