@@ -3,6 +3,7 @@ name: Build and validate cookbook
 # Manual verification is intentionally opt-in; this [live-smoke] pass rechecks live AI, search, photo analysis and the free image fallback.
 # Run static validation on every push; live provider checks are manual to protect free quotas.
 # When Gemini is temporarily overloaded, the browser client cools it down and tries Vexa then Kilo; the live matrix checks those free fallbacks separately.
+# Live provider requests have bounded timeouts so a stalled third-party stream cannot hold up validation indefinitely.
 on:
   push:
     branches: [main]
