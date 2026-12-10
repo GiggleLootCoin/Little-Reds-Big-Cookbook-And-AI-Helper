@@ -1,6 +1,7 @@
 name: Build and publish permanent cookbook site
 # Build and upload in one job; deploy only after the artifact-producing job has fully completed.
 # A one-off commit carrying [full-smoke] [live-smoke] [image-smoke] [horde-smoke] runs the optional live integrations. Provider failures are blocking; free-quota HTTP 429 responses are reported as deferred.
+# Re-run the complete matrix after a provider-fallback change so the deployed edge function and published client are checked together.
 # Use [horde-smoke] to verify the opt-in volunteer queue and its explicit free external fallback; [image-smoke] separately verifies the built-in image generator.
 on:
   push:
