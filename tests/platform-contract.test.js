@@ -433,6 +433,8 @@ test('image generation explains Vexa rate limits and free alternatives', async (
   assert.ok(edge.includes('rate-limited this connection'));
   assert.ok(edge.includes('providerUrl: "https://vexa-ai.pages.dev/"'));
   assert.ok(edge.includes('externalUrl: "https://freewebimage.com/"'));
+  assert.ok(edge.includes('The free community image queue is busy'));
+  assert.ok(edge.includes('communityUrl: "https://aihorde.net/generate/image"'));
   assert.ok(app.includes('https://freewebimage.com/'));
 });
 
