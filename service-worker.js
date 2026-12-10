@@ -1,4 +1,4 @@
-const CACHE = 'little-red-cookbook-v173';
+const CACHE = 'little-red-cookbook-v174';
 const CACHE_PREFIX = 'little-red-cookbook-';
 const BASE = new URL('./', self.location.href);
 
@@ -30,7 +30,8 @@ self.addEventListener('fetch', event => {
     const isNavigation = request.mode === 'navigate';
     const isFreshAsset = url.pathname.includes('/assets/') || url.pathname.includes('/images/') ||
       url.pathname.endsWith('/manifest.json') || url.pathname.endsWith('/service-worker.js') ||
-      url.pathname.endsWith('/icon-192.png');
+      url.pathname.endsWith('/icon-192.png') ||
+      url.pathname.endsWith('/1796534781944.gif');
     if (isNavigation || isFreshAsset) {
       try {
         const fresh = await fetch(request, { cache: 'no-cache' });
