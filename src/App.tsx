@@ -1402,7 +1402,7 @@ function App() {
     { image: appImage('images/food/photo-1484723091739-30a097e8f929.webp'), title: 'A fresh take on a favourite', eyebrow: 'TODAY’S FOOD INSPIRATION', copy: 'A little inspiration for the next lovely thing you make.', recipe: null },
     { image: appImage('images/food/photo-1525351484163-7529414344d8.webp'), title: 'A little kitchen inspiration', eyebrow: 'TODAY’S FOOD INSPIRATION', copy: 'A little inspiration for the next lovely thing you make.', recipe: null },
     { image: appImage('images/food/photo-1509440159596-0249088772ff.webp'), title: 'Lovely things start with good food', eyebrow: 'TODAY’S FOOD INSPIRATION', copy: 'A little inspiration for the next lovely thing you make.', recipe: null },
-    { image: appImage('images/food/photo-1515003197210-e0cd7184f8b5.webp'), title: 'Bring a little flavour to the day', eyebrow: 'TODAY’S FOOD INSPIRATION', copy: 'A little inspiration for the next lovely thing you make.', recipe: null },
+    { image: appImage('images/food/photo-1513104890138-7c749659a591.webp'), title: 'Bring a little flavour to the day', eyebrow: 'TODAY’S FOOD INSPIRATION', copy: 'A little inspiration for the next lovely thing you make.', recipe: null },
     { image: appImage('images/food/photo-1547592180-85f173990554.webp'), title: 'A table worth gathering around', eyebrow: 'TODAY’S FOOD INSPIRATION', copy: 'A little inspiration for the next lovely thing you make.', recipe: null },
     { image: appImage('images/food/photo-1511690743698-d9d85f2fbf38.webp'), title: 'Your next delicious idea', eyebrow: 'TODAY’S FOOD INSPIRATION', copy: 'A little inspiration for the next lovely thing you make.', recipe: null }
   ];
