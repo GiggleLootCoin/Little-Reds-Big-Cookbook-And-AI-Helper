@@ -19,13 +19,13 @@ try {
   const response = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 90000 });
   assert.ok(response?.ok(), 'Production site did not return HTTP 200.');
   await page.waitForTimeout(3500);
-  await page.getByRole('button', { name: 'Live Chat' }).click();
+  await page.getByRole('button', { name: /Live Chat/ }).click();
   await page.getByRole('button', { name: /DOWNLOAD OFFLINE VOICE/ }).waitFor({ state: 'visible', timeout: 30000 });
   await page.getByRole('button', { name: /DOWNLOAD OFFLINE VOICE/ }).click();
 
   await page.waitForFunction(
     () => document.body.innerText.includes('Piper offline voice is ready on this device.'),
-    { timeout: 240000 }
+    null, { timeout: 240000 }
   );
   const readyButton = page.getByRole('button', { name: 'OFFLINE VOICE READY' });
   await readyButton.waitFor({ state: 'visible', timeout: 30000 });
@@ -33,7 +33,7 @@ try {
   await page.getByRole('button', { name: 'TEST VOICE NOW' }).click();
   await page.waitForFunction(
     () => document.body.innerText.includes('Speaking with Piper offline voice'),
-    { timeout: 90000 }
+    null, { timeout: 90000 }
   );
   await page.waitForFunction(
     () => document.body.innerText.includes('Piper offline voice is ready on this device.'),
