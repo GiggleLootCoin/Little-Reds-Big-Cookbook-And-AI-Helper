@@ -1480,7 +1480,7 @@ function App() {
     isPiperVoiceReady().then(ready => {
       if (!active) return;
       setVoiceModelReady(ready);
-      setSpeechStatus(ready ? 'Piper offline voice is ready on this device.' : 'One-time offline voice download available (about 61 MB).');
+      setSpeechStatus(ready ? 'Piper offline voice is ready on this device.' : 'One-time offline voice download available (about 63 MB).');
     }).catch(() => {
       if (active) setSpeechStatus('Offline voice storage is not available in this browser.');
     });
@@ -1678,7 +1678,7 @@ function App() {
     }
   }, [chatSessions]);
   useEffect(() => {
-    setSpeechStatus('Cloud neural voices are ready. Speech is generated online; no voice packs are downloaded or stored on this device.');
+    setSpeechStatus('Audio playback is ready. The Piper voice pack downloads once on first use.');
     return () => {
       speechRequestRef.current += 1;
       stopVoicePlayback();
@@ -1916,9 +1916,9 @@ function App() {
     } catch { alert('The gallery could not be cleared. Please try again.'); }
   }
   function resetSavedVoice() {
-    if (!window.confirm('Reset the saved neural voice choice to Aoede, warm feminine style?')) return;
+    if (!window.confirm('Reset the saved voice choice to Cori, Piper English (UK)?')) return;
     setSelectedVoice(PIPER_VOICE_ID);
-    try { localStorage.setItem('little-red-cookbook-voice-v1', 'Aoede'); } catch {}
+    try { localStorage.setItem('little-red-cookbook-voice-v1', PIPER_VOICE_ID); } catch {}
   }
   async function trackCookbookUse() {
     try {
@@ -3235,7 +3235,7 @@ function App() {
           </section>
           <section><h2>01 · The cookbook</h2><p><b>Browse Recipes:</b> explore the recipe collection, search by dish or ingredient, filter by region, and save recipes you love with the heart button. Open any recipe to read the ingredients, detailed method and chef’s notes. Adjust serving sizes and use the AI to calculate quantities.</p><p><b>Ingredients:</b> enter what you already have, separated by commas. The ingredient finder looks for matching recipes; if you want more ideas beyond the current collection, ask the AI Helper.</p><p><b>Explore:</b> discover regional food traditions and open recipes from different cuisines. <b>Cookbook:</b> browse the collection in a print-friendly layout and use your Android browser’s print menu to save a PDF.</p></section>
           <section><h2>02 · Red’s AI Helper</h2><p>Open <b>AI Helper</b> to ask general questions, learn something, explore ideas, work through problems, get cooking help, calculate or scale ingredients, suggest substitutions, and request explanations. It is not limited to food.</p><p>Red’s AI Helper can search the live web through DuckDuckGo, Wiby and Search My Site, with no app-imposed daily cap. The free search providers may apply their own rate limits or temporary blocks, and the assistant will say when current results cannot be verified. For photos, choose or take a picture, write what you want to know, then tap <b>Analyse Photo</b>. The AI Creative Studio tries its built-in Vexa service, but that provider is currently failing upstream. If it cannot create the image, open FreeWebImage from the studio; your prompt is carried across. FreeWebImage currently offers one free generation each day without signing up, plus two more after three short ads. Download images you want to keep because unshared results are stored there for 24 hours. Paid image generation inside this app is disabled. Photo analysis and the rest of the AI Helper remain available.</p></section>
-          <section className="about-live-guide"><h2>03 · Live Chat — hands-free AI helper</h2><p>Open <b>Live Chat</b>, choose a cloud neural voice and conversation language, then tap <b>Start Hands-Free Chat</b>. Allow microphone access when Android asks. Speak after the status says Listening. Red’s AI Helper’s reply is spoken aloud; when it finishes, the microphone opens again for your next turn. Tap <b>Stop Speaking</b> to cancel the current spoken reply, or <b>End Voice Session</b> to stop listening and speaking.</p><p><b>Spoken replies:</b> Cloud neural voices are generated on demand by the online service. Nothing is downloaded or installed on this device. An internet connection is required, and free service limits apply.</p><p><b>Important:</b> the app listens while you speak, then pauses to speak its reply before listening again. Keep the page open and the screen awake for the most reliable session. Chrome on Android is the best first browser to try.</p><button type="button" className="about-open-live" onClick={() => setPage('live')}>OPEN LIVE CHAT ↗</button></section>
+          <section className="about-live-guide"><h2>03 · Live Chat — hands-free AI helper</h2><p>Open <b>Live Chat</b>, choose the Piper offline voice and conversation language, then tap <b>Start Hands-Free Chat</b>. Allow microphone access when Android asks. Speak after the status says Listening. Red’s AI Helper’s reply is spoken aloud; when it finishes, the microphone opens again for your next turn. Tap <b>Stop Speaking</b> to cancel the current spoken reply, or <b>End Voice Session</b> to stop listening and speaking.</p><p><b>Spoken replies:</b> The Cori English (UK) Piper voice pack downloads once (about 63 MB) and is stored on this device. Spoken replies are then generated locally, without a per-message cloud TTS quota. The small speech runtime is loaded from free public CDNs when needed; AI replies and web search still require internet.</p><p><b>Important:</b> the app listens while you speak, then pauses to speak its reply before listening again. Keep the page open and the screen awake for the most reliable session. Chrome on Android is the best first browser to try.</p><button type="button" className="about-open-live" onClick={() => setPage('live')}>OPEN LIVE CHAT ↗</button></section>
           <section><h2>04 · Your personal spaces</h2><p><b>My Recipe Box:</b> save your own recipes with ingredients, steps, notes and collections. Edit or delete your entries and download a JSON backup. Favourites from the main cookbook appear here too.</p><p><b>My Gallery:</b> find images you have successfully created, download them or remove them. <b>Chat History:</b> search, reopen, rename and delete conversations. <b>Saved Memory:</b> manually add useful details, switch memory use on or off, and remove individual saved items.</p></section>
           <section><h2>05 · Voice, access and device tips</h2><p>Turn spoken replies on or off. Choose a voice from the list and test it before using it. If the microphone does not start, check the site’s microphone permission, close other apps using the microphone, or try Chrome.</p><p>The app is a responsive Progressive Web App. In a supported Android browser, open the browser menu and choose <b>Install app</b> or <b>Add to Home screen</b>. Some pages and recipes may remain available offline, but AI and media tools need an internet connection.</p></section>
           <section><h2>06 · Privacy in plain English</h2><p>Heart-saved favourites, recipes, chat history and gallery images are stored locally in this browser on this device. Signed-in saved memories sync privately to that account; guest memories remain on this device. These items are not all synced across devices, so keep a backup of anything important.</p><p>When you ask Red’s AI Helper a question, your message and relevant recent conversation context are sent to an AI provider. If that provider fails, the app may try another. Photo analysis may send the photo and your question to Gemini, Kilo or Vexa until one returns a usable answer. Image creation first sends your prompt to Vexa AI’s no-key image service. That service is currently failing upstream. If you choose the FreeWebImage fallback, your prompt is sent to that separate provider; its free service currently allows one generation per day, with extra generations unlocked by watching ads, and unshared images are deleted after 24 hours. Translation is handled by Google when you use it. Live Chat uses your browser’s speech-recognition service to turn microphone audio into text; depending on the browser, its provider may process that audio. The resulting transcript is then sent to the AI provider, with the same fallback behaviour if needed. The free Gemini API tier currently states that submitted data may be used to improve Google products; provider policies can change, so check their current terms before sharing anything sensitive.</p><p>These are third-party services. Their own terms, privacy policies, retention and data-use practices apply; LittleRedBigSmile cannot control what those providers do with requests after they receive them. Do not submit passwords, payment details, confidential material or private photographs unless you are comfortable sharing them with the relevant provider.</p><p>Your saved Gallery is stored on this device, not uploaded to a public gallery. For allergens, read the full packaging label and recipe ingredient list; follow the cooking and storage steps shown.</p></section>
@@ -3320,7 +3320,7 @@ function App() {
               <label htmlFor="live-voice">Voice selection<select id="live-voice" value={selectedVoice} onChange={e => { setSelectedVoice(e.target.value); try { localStorage.setItem('little-red-cookbook-voice-v1',e.target.value); } catch {} }}>
                 <option value={PIPER_VOICE_ID}>{PIPER_VOICE_LABEL}</option>
               </select></label>
-              <small className="voice-device-help">One-time download: about 61 MB. The voice pack is stored on this device and spoken replies are generated locally. The current Piper pack speaks English (UK); other selected languages remain available for text replies. Runic writing is shown visually, not spoken.</small>
+              <small className="voice-device-help">One-time download: about 63 MB. The voice pack is stored on this device and spoken replies are generated locally. The current Piper pack speaks English (UK); other selected languages remain available for text replies. Runic writing is shown visually, not spoken.</small>
               <div className="live-voice-buttons">
                 <button type="button" onClick={async () => {
                   try {
@@ -3334,7 +3334,7 @@ function App() {
                   } catch (error: any) {
                     setSpeechStatus(error?.message || 'The offline voice could not be downloaded. Please retry on Wi-Fi.');
                   }
-                }} disabled={voiceModelReady}>{voiceModelReady ? 'OFFLINE VOICE READY' : 'DOWNLOAD OFFLINE VOICE · ABOUT 61 MB'}</button>
+                }} disabled={voiceModelReady}>{voiceModelReady ? 'OFFLINE VOICE READY' : 'DOWNLOAD OFFLINE VOICE · ABOUT 63 MB'}</button>
                 <button type="button" onClick={previewSelectedVoice}>TEST VOICE NOW</button>
                 <button type="button" onClick={() => setVoice(current => !current)}>{voice ? 'SPOKEN REPLIES ON' : 'SPOKEN REPLIES OFF'}</button>
               </div>
