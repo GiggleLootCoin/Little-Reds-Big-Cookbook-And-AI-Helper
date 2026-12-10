@@ -1378,15 +1378,15 @@ function App() {
   const dailyDishIndex = ((dailyDayNumber % dailySavouryPool.length) + dailySavouryPool.length) % dailySavouryPool.length;
   const kitchenDishOfDay = dailySavouryPool[dailyDishIndex];
   const dailyEditorialPhotoPool = [
-    { id: 'photo-1540420773420-3366772f4999', title: 'Fresh ingredients, beautifully arranged', eyebrow: 'A FRESH START', copy: 'Good food begins with simple ingredients.' },
-    { id: 'photo-1739790397103-f1736c44235a', title: 'The pleasure of making something delicious', eyebrow: 'MADE WITH CARE', copy: 'A little inspiration for your next kitchen adventure.' },
-    { id: 'photo-1696177004990-d565c634f935', title: 'Colour and flavour on the table', eyebrow: 'COLOUR YOUR TABLE', copy: 'Explore ingredients, flavours and ideas from around the world.' },
-    { id: 'photo-1630564510761-a560db92a09b', title: 'A table full of possibilities', eyebrow: 'GATHER AROUND', copy: 'There is always something new to discover.' },
-    { id: 'photo-1673021889619-0677506b56ac', title: 'Everyday ingredients, endless ideas', eyebrow: 'THE EVERYDAY MADE SPECIAL', copy: 'Make the most of what is already in your kitchen.' }
+    { image: appImage('images/food/photo-1540420773420-3366772f4999.webp'), title: 'Fresh ingredients, beautifully arranged', eyebrow: 'A FRESH START', copy: 'Good food begins with simple ingredients.' },
+    { image: appImage('images/food/photo-1739790397103-f1736c44235a.webp'), title: 'The pleasure of making something delicious', eyebrow: 'MADE WITH CARE', copy: 'A little inspiration for your next kitchen adventure.' },
+    { image: appImage('images/food/photo-1696177004990-d565c634f935.webp'), title: 'Colour and flavour on the table', eyebrow: 'COLOUR YOUR TABLE', copy: 'Explore ingredients, flavours and ideas from around the world.' },
+    { image: appImage('images/food/photo-1630564510761-a560db92a09b.webp'), title: 'A table full of possibilities', eyebrow: 'GATHER AROUND', copy: 'There is always something new to discover.' },
+    { image: appImage('images/food/photo-1673021889619-0677506b56ac.webp'), title: 'Everyday ingredients, endless ideas', eyebrow: 'THE EVERYDAY MADE SPECIAL', copy: 'Make the most of what is already in your kitchen.' }
   ];
   const dailyEditorialPhotos = Array.from({ length: 4 }, (_, offset) => {
     const photo = dailyEditorialPhotoPool[(dailyDayNumber + offset) % dailyEditorialPhotoPool.length];
-    return { image: appImage('images/food/' + photo.id + '.webp'), title: photo.title, eyebrow: photo.eyebrow, copy: photo.copy, recipe: null };
+    return { ...photo, recipe: null };
   });
   const dailyHeroSlides = [
     { image: appImage('images/cookbook-cover-original.png'), title: 'Little Red’s Big Cookbook', eyebrow: 'THE ORIGINAL EDITION', copy: 'A beautiful collection of food, ideas and inspiration by LittleRedBigSmile.', recipe: null, cover: true },
