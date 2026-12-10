@@ -127,6 +127,10 @@ jobs:
             signal: AbortSignal.timeout(50000)
           });
           const data = await response.json().catch(() => ({}));
+          if (response.status === 502 && /Gemini returned HTTP 503/i.test(data.error || '')) {
+            console.warn('Gemini is temporarily overloaded. The app will cool down Gemini and continue through its free Vexa/Kilo providers, which are checked in the next step.');
+            process.exit(0);
+          }
           if (!response.ok || typeof data.answer !== 'string' || !data.answer.trim()) {
             console.error('Guest cookbook AI did not return a real answer:', response.status, data);
             process.exit(1);
