@@ -364,12 +364,14 @@ async function askHostedAI(messages: Array<{ role: string; content: string }>, l
     if (winner) {
       const { name, result } = winner;
       const finalSources = needsLiveSearch ? [...liveSources, ...result.sources.filter(source => !liveSources.some(found => found.url === source.url))] : result.sources;
-      const sourceText = finalSources.length
-        ? '\n\nSources\n' + finalSources.map((source, index) => (index + 1) + '. [' + source.title + '](' + source.url + ')').join('\n')
+      const latestUserMessage = [...messages].reverse().find(message => message.role === 'user')?.content || '';
+      const explicitlyRequestsSources = /\b(source(?:s)?|citation(?:s)?|reference(?:s)?|link(?:s)?|url(?:s)?|website(?:s)?)\b/i.test(latestUserMessage);
+      const sourceText = explicitlyRequestsSources && finalSources.length
+        ? '\n\nRelevant sources\n' + finalSources.map((source, index) => (index + 1) + '. [' + source.title + '](' + source.url + ')').join('\n')
         : '';
       return {
         answer: (searchFailed ? 'Live web search could not be completed, so this reply is not checked against current sources. ' : '') + result.answer + sourceText,
-        sources: finalSources.map(({ title, url }) => ({ title, url })),
+        sources: explicitlyRequestsSources ? finalSources.map(({ title, url }) => ({ title, url })) : [],
         mode: searchFailed ? 'search-unavailable-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-') : needsLiveSearch ? 'live-web-search-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-') : name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
       };
     }
