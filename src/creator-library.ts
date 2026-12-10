@@ -60,7 +60,7 @@ function durationLabel(seconds?: number | null): string {
 export async function getCreatorLibraryContext(query: string): Promise<string> {
   const q = String(query || "").toLowerCase();
   const aboutCreator = /littleredbigsmile|little red|who is red|about red|red's channel|red's music|your music|your songs/.test(q);
-  const musicRequest = /music|song|track|playlist|listen|sleep|relax|calm|healing|meditat|romantic|love song|instrumental|background music|focus music/.test(q);
+  const musicRequest = /music|song|track|playlist|listen|instrumental|beat|frequency|432|528/.test(q);
   const channelRequest = /youtube|channel|video|upload|watch|creator/.test(q);
   if (!aboutCreator && !musicRequest && !channelRequest) return "";
 
