@@ -1,0 +1,39 @@
+name: Sync offline Piper voice model
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sync-piper-model.yml'
+      - 'scripts/sync-piper-model.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: offline-piper-model-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out cookbook
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download and verify Piper voice model
+        run: python scripts/sync-piper-model.py
+      - name: Commit verified offline voice files
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add public/models
+          if git diff --cached --quiet; then
+            echo 'Piper voice model files are already current.'
+          else
+            git commit -m 'Add verified Piper offline voice model'
+            git fetch origin main
+            git rebase origin/main
+            git push origin HEAD:main
+          fi
