@@ -1,4 +1,4 @@
-const CACHE = 'little-red-cookbook-v177';
+const CACHE = 'little-red-cookbook-v178';
 const CACHE_PREFIX = 'little-red-cookbook-';
 const BASE = new URL('./', self.location.href);
 
@@ -24,6 +24,12 @@ self.addEventListener('fetch', event => {
   const request = event.request;
   const url = new URL(request.url);
   if (request.method !== 'GET' || url.origin !== self.location.origin) return;
+
+  // Large offline voice models are stored in OPFS by the Piper loader; avoid a second Cache Storage copy.
+  if (url.pathname.includes('/models/')) {
+    event.respondWith(fetch(request, { cache: 'no-store' }));
+    return;
+  }
 
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
