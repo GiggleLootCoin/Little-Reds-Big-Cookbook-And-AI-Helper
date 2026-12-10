@@ -1,7 +1,7 @@
-import { HF_BASE } from "./fixtures";
+import { MODEL_CACHE_BASE } from "./fixtures";
 
 export async function writeBlob(url: string, blob: Blob): Promise<void> {
-  if (!url.startsWith(HF_BASE)) return;
+  if (!url.startsWith(MODEL_CACHE_BASE)) return;
   try {
     const root = await navigator.storage.getDirectory();
     const dir = await root.getDirectoryHandle("piper", { create: true });
@@ -16,7 +16,7 @@ export async function writeBlob(url: string, blob: Blob): Promise<void> {
 }
 
 export async function removeBlob(url: string): Promise<void> {
-  if (!url.startsWith(HF_BASE)) return;
+  if (!url.startsWith(MODEL_CACHE_BASE)) return;
   try {
     const root = await navigator.storage.getDirectory();
     const dir = await root.getDirectoryHandle("piper");
@@ -30,7 +30,7 @@ export async function removeBlob(url: string): Promise<void> {
 }
 
 export async function readBlob(url: string): Promise<Blob | undefined> {
-  if (!url.startsWith(HF_BASE)) return undefined;
+  if (!url.startsWith(MODEL_CACHE_BASE)) return undefined;
   try {
     const root = await navigator.storage.getDirectory();
     const dir = await root.getDirectoryHandle("piper", { create: true });
