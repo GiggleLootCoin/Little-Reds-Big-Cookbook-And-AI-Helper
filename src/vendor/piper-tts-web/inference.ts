@@ -1,5 +1,6 @@
 import { InferenceConfig, ProgressCallback, VoiceId } from "./types";
-import { HF_BASE, ONNX_BASE, PATH_MAP, WASM_BASE } from './fixtures';
+const ORT_MODULE_URL = "https://esm.sh/onnxruntime-web@1.22.0";
+import { MODEL_CACHE_BASE, ONNX_BASE, PATH_MAP, WASM_BASE } from './fixtures';
 import { readBlob, writeBlob } from './opfs';
 import { fetchBlob } from './http.js';
 import { pcm2wav } from './audio';
@@ -51,8 +52,8 @@ export class TtsSession {
   waitReady: Promise<void> | boolean = false;
   #createPiperPhonemize?: (moduleArg?: {}) => any;
   #modelConfig?: any;
-  #ort?: typeof import("onnxruntime-web");
-  #ortSession?: import("onnxruntime-web").InferenceSession
+  #ort?: any;
+  #ortSession?: any
   #progressCallback?: ProgressCallback;
   #wasmPaths: {
     onnxWasm: string
@@ -100,7 +101,7 @@ export class TtsSession {
     try {
       const { createPiperPhonemize } = await import("./piper.js");
       this.#createPiperPhonemize = createPiperPhonemize;
-      const ortModule = await import("onnxruntime-web");
+      const ortModule = await import(/* @vite-ignore */ ORT_MODULE_URL);
       this.#ort = ortModule.default || ortModule;
 
       this.#ort.env.allowLocalModels = allowLocalModels ?? true;
@@ -115,12 +116,12 @@ export class TtsSession {
       }
 
       this.#logger?.(`Loading model config for voice: ${this.voiceId}`);
-      const modelConfigBlob = await getBlob(`${HF_BASE}/${path}.json`);
+      const modelConfigBlob = await getBlob(`${MODEL_CACHE_BASE}/${path}.json`);
       this.#modelConfig = JSON.parse(await modelConfigBlob.text());
 
       this.#logger?.(`Loading model for voice: ${this.voiceId}`);
       const modelBlob = await getBlob(
-        `${HF_BASE}/${path}`,
+        `${MODEL_CACHE_BASE}/${path}`,
         this.#progressCallback
       );
       this.#ortSession = await this.#ort.InferenceSession.create(
