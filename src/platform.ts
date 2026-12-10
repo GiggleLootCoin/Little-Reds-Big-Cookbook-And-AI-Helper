@@ -259,7 +259,7 @@ async function askSupabaseGemini(messages: Array<{ role: string; content: string
     signal,
   });
   const result = await response.json().catch(() => ({}));
-  if (response.status === 429) markGeminiCooldown(String(result?.error || result?.detail || ''));
+  if (response.status === 429 || response.status >= 500) markGeminiCooldown(String(result?.error || result?.detail || ''));
   if (!response.ok || typeof result?.answer !== 'string' || !result.answer.trim()) {
     const detail = result?.detail ? ' ' + String(result.detail).slice(0, 180) : '';
     throw new Error((result?.error || 'Supabase Gemini returned HTTP ' + response.status + '.') + detail);
