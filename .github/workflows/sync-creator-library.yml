@@ -41,5 +41,7 @@ jobs:
             echo 'The public creator catalogue has no changes.'
           else
             git commit -m 'Sync public creator library'
-            git push
+            git fetch origin main
+            git rebase origin/main
+            git push origin HEAD:main
           fi
