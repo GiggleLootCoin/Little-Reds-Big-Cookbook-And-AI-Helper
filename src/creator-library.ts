@@ -25,6 +25,8 @@ type CreatorLibrary = {
     videosIndexed?: number;
     videosReported?: number | null;
     videosComplete?: boolean;
+    descriptionsIndexed?: number;
+    descriptionsComplete?: boolean;
     playlistsIndexed?: number;
     musicTracksIndexed?: number;
     transcriptsIndexed?: number;
@@ -91,7 +93,7 @@ export async function getCreatorLibraryContext(query: string): Promise<string> {
   if (!selected.length && (aboutCreator || channelRequest)) selected = playlists.slice(0, 8);
   selected = [...new Map(selected.map(p => [p.id, p])).values()].slice(0, 6);
 
-  const stopWords = new Set(['the','and','for','from','with','that','this','song','songs','music','track','tracks','playlist','recommend','recommendation','please','can','you','your','red','little','big','smile','a','an','of','me','my','to','i','want','need','something','about']);
+  const stopWords = new Set(['the','and','for','from','with','that','this','song','songs','music','track','tracks','playlist','recommend','recommendation','please','can','you','your','red','little','big','smile','littleredbigsmile','a','an','of','me','my','to','i','want','need','something','about','who','what','where','when','why','how','is','are','was','were','tell','show']);
   const tokens = q.split(/[^a-z0-9]+/).filter(token => token.length > 2 && !stopWords.has(token));
   const trackCandidates = selected.flatMap(playlist =>
     (playlist.items || []).map(item => ({ ...item, playlistTitle: playlist.title, playlistUrl: playlist.url }))
@@ -108,7 +110,7 @@ export async function getCreatorLibraryContext(query: string): Promise<string> {
     .slice(0, 10)
     .map(({ item }) => {
       const duration = durationLabel(item.duration);
-      return `- ${item.title}${duration ? ` (${duration})` : ""} — ${item.url} [playlist: ${item.playlistTitle}]`;
+      return '- ' + item.title + (duration ? ' (' + duration + ')' : '') + ' — ' + item.url + ' [playlist: ' + item.playlistTitle + ']' + (item.description ? ' — ' + item.description.slice(0, 240) : '');
     });
 
   const lines = [
@@ -118,7 +120,7 @@ export async function getCreatorLibraryContext(query: string): Promise<string> {
     `Public project: ${profile.project || "Little Red's Big Cookbook And AI Helper"}`,
     `Public description: ${profile.description || "Public YouTube channel and independent music catalogue."}`,
     `Channel: ${library.channel?.url || "https://m.youtube.com/channel/UCESaIz5i9XJp1Gk7OV_l28g"}`,
-    `Index coverage: ${coverage.videosIndexed || 0} videos indexed; ${coverage.videosReported ?? "total unknown"} reported; full video coverage: ${coverage.videosComplete ? "verified" : "not yet verified"}; ${coverage.musicTracksIndexed || 0} tracks in indexed music playlists; transcripts indexed: ${coverage.transcriptsIndexed || 0}.`,
+    `Index coverage: ${coverage.videosIndexed || 0} videos indexed; ${coverage.videosReported ?? "total unknown"} reported; full video coverage: ${coverage.videosComplete ? "verified" : "not yet verified"}; ${coverage.descriptionsIndexed || 0} descriptions indexed; descriptions complete: ${coverage.descriptionsComplete ? "yes" : "not yet verified"}; ${coverage.musicTracksIndexed || 0} tracks in indexed music playlists; transcripts indexed: ${coverage.transcriptsIndexed || 0}.`,
   ];
 
   if (selected.length) {
@@ -133,8 +135,17 @@ export async function getCreatorLibraryContext(query: string): Promise<string> {
   }
 
   if (channelRequest && videos.length) {
-    lines.push("Recent public channel videos:");
-    videos.slice(0, 6).forEach(video => lines.push(`- ${video.title} — ${video.url}`));
+    const videoScored = videos.map(video => {
+      const title = (video.title || "").toLowerCase();
+      const description = (video.description || "").toLowerCase();
+      const score = tokens.reduce((total, token) => total + (title.includes(token) ? 4 : description.includes(token) ? 1 : 0), 0);
+      return { video, score };
+    }).sort((a, b) => b.score - a.score);
+    const relevant = videoScored.some(x => x.score > 0)
+      ? videoScored.filter(x => x.score > 0).slice(0, 6)
+      : videos.slice(0, 6).map(video => ({ video, score: 0 }));
+    lines.push("Relevant or recent public channel videos:");
+    relevant.forEach(({ video }) => lines.push('- ' + video.title + ' — ' + video.url + (video.description ? ' — ' + video.description.slice(0, 240) : '')));
   }
   if (coverage.note) lines.push(`Coverage note: ${coverage.note}`);
   return lines.join("\n");
