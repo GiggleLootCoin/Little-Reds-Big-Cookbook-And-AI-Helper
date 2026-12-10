@@ -152,6 +152,10 @@ jobs:
           const data = await response.json().catch(() => ({}));
           const image = Buffer.from(data.image || '', 'base64');
           const valid = ['image/png', 'image/jpeg', 'image/webp'].includes(data.mimeType) && image.length > 2048;
+          if (response.status === 504 && /community image queue is busy/i.test(data.error || '') && data.externalUrl === 'https://freewebimage.com/') {
+            console.warn('AI Horde accepted the request but its volunteer queue was busy. The response now provides the verified free external image alternative.');
+            process.exit(0);
+          }
           if (!response.ok || data.done !== true || !valid) {
             console.error('Opt-in community image fallback failed:', response.status, data.error || 'No valid image returned.');
             process.exit(1);
