@@ -933,7 +933,7 @@ const nav = [
   ['live', 'Live Voice'],
   ['heart', 'Heart of Red'],
   ['budget', 'Budget Kitchen'],
-  ['community', 'Community'],
+  ['community', 'Community Homepage'],
   ['your-kitchen', 'Your Kitchen'],
   ['kitchen', 'Kitchen Studio'],
   ['testimonials', 'Testimonials & Truths'],
@@ -2596,7 +2596,7 @@ function App() {
             </button>
             <button type="button" className="quick-community" onClick={()=>{void trackCookbookUse();setPage('community');setActive(null);window.scrollTo({top:0,behavior:'smooth'});}}>
               <Users aria-hidden="true" />
-              <span className="quick-action-title">COMMUNITY</span>
+              <span className="quick-action-title">COMMUNITY HOMEPAGE</span>
               <b>SEE WHAT EVERYONE IS CREATING</b>
             </button>
             <button type="button" className="quick-ai" onClick={()=>{void trackCookbookUse();setPage('assistant');window.scrollTo({top:0,behavior:'smooth'});}}>
