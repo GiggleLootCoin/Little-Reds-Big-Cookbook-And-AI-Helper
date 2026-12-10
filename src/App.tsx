@@ -1380,28 +1380,47 @@ function App() {
   // Build the homepage slideshow from the locally bundled, high-resolution finished-dish
   // photographs. Four new dishes are shown each day; the 24-photo rotation avoids repeating
   // yesterday's images and never relies on third-party image hosts at viewing time.
-  const dailyEditorialPhotoPool = recipeData.slice(0, Math.floor(recipeData.length / 4) * 4).map(recipe => ({
-    image: recipe.image,
-    title: recipe.name,
-    eyebrow: 'TODAY’S FOOD INSPIRATION',
-    copy: recipe.intro || 'A little inspiration for your next kitchen adventure.',
-    recipe: null
-  }));
-  const dailyEditorialBatchCount = Math.floor(dailyEditorialPhotoPool.length / 4);
-  const dailyEditorialBatch = ((dailyDayNumber % dailyEditorialBatchCount) + dailyEditorialBatchCount) % dailyEditorialBatchCount;
-  const dailyEditorialPhotos = dailyEditorialPhotoPool.slice(dailyEditorialBatch * 4, dailyEditorialBatch * 4 + 4);
+  const dailyEditorialPhotoPool = [
+    { image: appImage('images/food/photo-1540420773420-3366772f4999.webp'), title: 'Fresh ideas, full of flavour', eyebrow: 'TODAY’S FOOD INSPIRATION', copy: 'A little inspiration for the next lovely thing you make.', recipe: null },
+    { image: appImage('images/food/photo-1739790397103-f1736c44235a.webp'), title: 'Something lovely for the table', eyebrow: 'TODAY’S FOOD INSPIRATION', copy: 'A little inspiration for the next lovely thing you make.', recipe: null },
+    { image: appImage('images/food/photo-1696177004990-d565c634f935.webp'), title: 'A little colour, a lot of flavour', eyebrow: 'TODAY’S FOOD INSPIRATION', copy: 'A little inspiration for the next lovely thing you make.', recipe: null },
+    { image: appImage('images/food/photo-1630564510761-a560db92a09b.webp'), title: 'Good food, beautifully made', eyebrow: 'TODAY’S FOOD INSPIRATION', copy: 'A little inspiration for the next lovely thing you make.', recipe: null },
+    { image: appImage('images/food/photo-1673021889619-0677506b56ac.webp'), title: 'A plate full of possibility', eyebrow: 'TODAY’S FOOD INSPIRATION', copy: 'A little inspiration for the next lovely thing you make.', recipe: null },
+    { image: appImage('images/food/photo-1540189549336-e6e99c3679fe.webp'), title: 'Comfort food, made special', eyebrow: 'TODAY’S FOOD INSPIRATION', copy: 'A little inspiration for the next lovely thing you make.', recipe: null },
+    { image: appImage('images/food/photo-1565299624946-b28f40a0ae38.webp'), title: 'A fresh idea for today', eyebrow: 'TODAY’S FOOD INSPIRATION', copy: 'A little inspiration for the next lovely thing you make.', recipe: null },
+    { image: appImage('images/food/photo-1565299507177-b0ac66763828.webp'), title: 'Big flavour, little fuss', eyebrow: 'TODAY’S FOOD INSPIRATION', copy: 'A little inspiration for the next lovely thing you make.', recipe: null },
+    { image: appImage('images/food/photo-1555939594-58d7cb561ad1.webp'), title: 'Gather round for something lovely', eyebrow: 'TODAY’S FOOD INSPIRATION', copy: 'A little inspiration for the next lovely thing you make.', recipe: null },
+    { image: appImage('images/food/photo-1551183053-bf91a1d81141.webp'), title: 'Fresh from the kitchen', eyebrow: 'TODAY’S FOOD INSPIRATION', copy: 'A little inspiration for the next lovely thing you make.', recipe: null },
+    { image: appImage('images/food/photo-1476224203421-9ac39bcb3327.webp'), title: 'A new favourite in the making', eyebrow: 'TODAY’S FOOD INSPIRATION', copy: 'A little inspiration for the next lovely thing you make.', recipe: null },
+    { image: appImage('images/food/photo-1490645935967-10de6ba17061.webp'), title: 'Colour and crunch on your plate', eyebrow: 'TODAY’S FOOD INSPIRATION', copy: 'A little inspiration for the next lovely thing you make.', recipe: null },
+    { image: appImage('images/food/photo-1512621776951-a57141f2eefd.webp'), title: 'A delicious little inspiration', eyebrow: 'TODAY’S FOOD INSPIRATION', copy: 'A little inspiration for the next lovely thing you make.', recipe: null },
+    { image: appImage('images/food/photo-1546069901-ba9599a7e63c.webp'), title: 'Everyday food, elevated', eyebrow: 'TODAY’S FOOD INSPIRATION', copy: 'A little inspiration for the next lovely thing you make.', recipe: null },
+    { image: appImage('images/food/photo-1504674900247-0877df9cc836.webp'), title: 'Something worth slowing down for', eyebrow: 'TODAY’S FOOD INSPIRATION', copy: 'A little inspiration for the next lovely thing you make.', recipe: null },
+    { image: appImage('images/food/photo-1498837167922-ddd27525d352.webp'), title: 'A bright idea for your kitchen', eyebrow: 'TODAY’S FOOD INSPIRATION', copy: 'A little inspiration for the next lovely thing you make.', recipe: null },
+    { image: appImage('images/food/photo-1543353071-873f17a7a088.webp'), title: 'Golden moments, good food', eyebrow: 'TODAY’S FOOD INSPIRATION', copy: 'A little inspiration for the next lovely thing you make.', recipe: null },
+    { image: appImage('images/food/photo-1565958011703-44f9829ba187.webp'), title: 'Make room for something lovely', eyebrow: 'TODAY’S FOOD INSPIRATION', copy: 'A little inspiration for the next lovely thing you make.', recipe: null },
+    { image: appImage('images/food/photo-1484723091739-30a097e8f929.webp'), title: 'A fresh take on a favourite', eyebrow: 'TODAY’S FOOD INSPIRATION', copy: 'A little inspiration for the next lovely thing you make.', recipe: null },
+    { image: appImage('images/food/photo-1525351484163-7529414344d8.webp'), title: 'A little kitchen inspiration', eyebrow: 'TODAY’S FOOD INSPIRATION', copy: 'A little inspiration for the next lovely thing you make.', recipe: null },
+    { image: appImage('images/food/photo-1509440159596-0249088772ff.webp'), title: 'Lovely things start with good food', eyebrow: 'TODAY’S FOOD INSPIRATION', copy: 'A little inspiration for the next lovely thing you make.', recipe: null },
+    { image: appImage('images/food/photo-1515003197210-e0cd7184f8b5.webp'), title: 'Bring a little flavour to the day', eyebrow: 'TODAY’S FOOD INSPIRATION', copy: 'A little inspiration for the next lovely thing you make.', recipe: null },
+    { image: appImage('images/food/photo-1547592180-85f173990554.webp'), title: 'A table worth gathering around', eyebrow: 'TODAY’S FOOD INSPIRATION', copy: 'A little inspiration for the next lovely thing you make.', recipe: null },
+    { image: appImage('images/food/photo-1511690743698-d9d85f2fbf38.webp'), title: 'Your next delicious idea', eyebrow: 'TODAY’S FOOD INSPIRATION', copy: 'A little inspiration for the next lovely thing you make.', recipe: null }
+  ];
+  // Six non-overlapping sets mean all four featured food photographs change each day.
+  const dailyEditorialBatchOffset = ((dailyDayNumber % Math.floor(dailyEditorialPhotoPool.length / 4)) * 4) - dailyDayNumber;
+  const dailyEditorialPhotos = Array.from({ length: 4 }, (_, offset) => {
+    const index = ((dailyDayNumber + offset + dailyEditorialBatchOffset) % dailyEditorialPhotoPool.length + dailyEditorialPhotoPool.length) % dailyEditorialPhotoPool.length;
+    return dailyEditorialPhotoPool[index];
+  });
   const dailyHeroSlides = [
     { image: appImage('images/cookbook-cover-original.png'), title: 'Little Red’s Big Cookbook', eyebrow: 'THE ORIGINAL EDITION', copy: 'A beautiful collection of food, ideas and inspiration by LittleRedBigSmile.', recipe: null, cover: true },
     ...dailyEditorialPhotos.map(slide => ({ ...slide, cover: false }))
   ];
-  const dailySweetPool = [
-    { id:'sweet-crepes', image:'https://www.therandomrecipe.com/_next/image?q=75&url=https%3A%2F%2Fd2aq0yf1s46hyj.cloudfront.net%2Ftherandomrecipe%2F132.png&w=1920' },
-    { id:'sweet-baklava', image:'https://static.wixstatic.com/media/99649a_8eb4888b2cb84741bcf6bbf9eadaa055~mv2.jpg/v1/fill/w_980%2Ch_722%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/99649a_8eb4888b2cb84741bcf6bbf9eadaa055~mv2.jpg' },
-    { id:'sweet-welsh-cakes', image:'https://www.einfachbacken.de/sites/einfachbacken.de/files/2024-06/welsh_cakes_1.jpg' }
-  ].map(item => ({ ...sweetTreats.find(treat => treat.id === item.id)!, image:item.image })).filter(item => item.id);
+  const dailySweetPool = sweetTreats.filter(item => ['sweet-crepes','sweet-baklava','sweet-welsh-cakes'].includes(item.id));
   const sweetTreatOfDay = dailySweetPool[((dailyDayNumber % dailySweetPool.length) + dailySweetPool.length) % dailySweetPool.length];
   const welcomeName = String(authUser?.user_metadata?.full_name || authUser?.user_metadata?.name || authUser?.user_metadata?.display_name || "there").trim().split(/\s+/)[0] || "there";
   const [heroSlide, setHeroSlide] = useState(0);
+  useEffect(() => { setHeroSlide(0); }, [dailyDayNumber]);
   const [page, setPage] = useState(() => new URLSearchParams(window.location.search).has('kitchen') ? 'public-kitchen' : 'home'),
     [menuOpen, setMenuOpen] = useState(false),
     [gallery, setGallery] = useState<GalleryImage[]>([]),
@@ -2627,7 +2646,7 @@ function App() {
 
                 <div key={index} className={'opening-slide ' + (heroSlide === index ? 'is-active' : '') + (slide.cover ? ' is-cover' : '')} aria-hidden={heroSlide !== index}>
                   {slide.cover && <div className="opening-slide-cover-backdrop" style={{ backgroundImage: `url("${slide.image}")` }} aria-hidden="true"/>}
-                  <img src={slide.image} onError={showFoodFallback} alt={slide.cover ? 'Original Little Red’s Big Cookbook cover by LittleRedBigSmile' : slide.title} className={slide.cover ? 'slide-cover-image' : ''} fetchPriority={index === 0 ? 'high' : 'auto'} decoding="async"/>
+                  <img src={slide.image} onError={showFoodFallback} alt={slide.cover ? 'Original Little Red’s Big Cookbook cover by LittleRedBigSmile' : slide.title} className={slide.cover ? 'slide-cover-image' : ''} fetchPriority={index === 0 || heroSlide === index ? 'high' : 'auto'} loading={heroSlide === index ? 'eager' : 'lazy'} decoding="async"/>
                   <div className="opening-slide-shade"/>
                   <div className="opening-slide-caption">
                     <small>{slide.eyebrow}</small><h2>{slide.title}</h2><p>{slide.copy}</p>
@@ -2673,7 +2692,7 @@ function App() {
                <div className="signature-actions">
                 <button className="signature-primary" onClick={() => setPage('discover')}>OPEN THE COOKBOOK <span>↗</span></button>
                 <button className="signature-link" onClick={() => setPage('ingredients')}>I’VE GOT INGREDIENTS <span>→</span></button>
-                <button className="signature-save-link" onClick={() => setPage('about')}>SAVE TO MY HOME SCREEN <span>↓</span></button>
+                <button className="signature-save-link" onClick={handleInstall}>SAVE TO MY HOME SCREEN <span>↓</span></button>
               </div>
               <button className="home-book-preview" type="button" onClick={() => setPage('book')} aria-label="Open the full cookbook">
                 <img src={appImage('images/cookbook-cover-original.png')} alt="The original Little Red’s Big Cookbook cover by LittleRedBigSmile" loading="lazy" decoding="async"/>
