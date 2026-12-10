@@ -100,6 +100,10 @@ jobs:
             signal: AbortSignal.timeout(65000)
           });
           const data = await response.json().catch(() => ({}));
+          if (response.status === 502 && /Gemini returned HTTP 503/i.test(data.error || '')) {
+            console.warn('Gemini is temporarily overloaded. The app will cool down Gemini and use its free Vexa/Kilo conversation fallbacks.');
+            process.exit(0);
+          }
           if (!response.ok || data.mode !== 'gemini' || typeof data.answer !== 'string' || data.answer.trim().length < 5) {
             console.error('Guest AI conversation test failed:', response.status, data.error || 'No Gemini answer returned.');
             process.exit(1);
