@@ -50,7 +50,7 @@ export function CommunityHub({onlineNow=0,freeNote=''}:{onlineNow?:number;freeNo
    supabase.from('community_dish_hearts').select('dish_id'),
    supabase.rpc('cookbook_community_stats')
   ]);
-  const dishRows=rows||[],paths=dishRows.map((d:any)=>d.image_path).filter(Boolean);let signedData:any[]=[];
+  const dishRows=rows||[],paths=dishRows.map((d:any)=>d.image_path).filter((path:any):path is string=>Boolean(path));let signedData:any[]=[];
   if(paths.length){const signed=await supabase.storage.from('community-dishes').createSignedUrls(paths,3600);if(signed.error)setNotice('Community photos could not be opened: '+signed.error.message);signedData=signed.data||[];}
   const imageUrls:Record<string,string>={};signedData.forEach((x:any)=>{if(x.path&&x.signedUrl)imageUrls[x.path]=x.signedUrl;});
   const heartMap:Record<string,number>={};(counts||[]).forEach((h:any)=>heartMap[h.dish_id]=(heartMap[h.dish_id]||0)+1);
