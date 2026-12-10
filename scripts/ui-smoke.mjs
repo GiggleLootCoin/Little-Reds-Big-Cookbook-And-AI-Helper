@@ -1,0 +1,85 @@
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { mkdir } from 'node:fs/promises';
+import { chromium } from 'playwright';
+
+const baseUrl = 'http://127.0.0.1:4173/';
+const server = spawn('npm', ['run', 'preview', '--', '--host', '127.0.0.1', '--port', '4173', '--strictPort'], {
+  stdio: 'ignore',
+  env: { ...process.env, CI: 'true' }
+});
+
+let browser;
+try {
+  let ready = false;
+  for (let attempt = 0; attempt < 40; attempt++) {
+    try {
+      const response = await fetch(baseUrl);
+      if (response.ok) { ready = true; break; }
+    } catch {}
+    await new Promise(resolve => setTimeout(resolve, 500));
+  }
+  assert.ok(ready, 'Vite preview server did not become ready.');
+
+  browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+  const context = await browser.newContext({
+    viewport: { width: 360, height: 800 },
+    deviceScaleFactor: 1,
+    isMobile: true,
+    hasTouch: true
+  });
+  const page = await context.newPage();
+  const pageErrors = [];
+  page.on('pageerror', error => pageErrors.push(error.message));
+
+  const response = await page.goto(baseUrl, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  assert.ok(response?.ok(), 'The mobile homepage did not return HTTP 200.');
+  await page.waitForTimeout(3500);
+
+  const bodyText = await page.locator('body').innerText();
+  for (const label of ['Your Kitchen', 'AI Helper', 'Live Chat']) {
+    assert.ok(bodyText.includes(label), 'Missing primary navigation label: ' + label);
+  }
+  assert.ok(!bodyText.includes('Just a little bit of food for thought from Red'), 'The repeated canned opener is still visible.');
+
+  const dimensions = await page.evaluate(() => ({
+    viewportWidth: document.documentElement.clientWidth,
+    pageWidth: document.documentElement.scrollWidth
+  }));
+  assert.ok(
+    dimensions.pageWidth <= dimensions.viewportWidth + 2,
+    'Mobile layout has horizontal overflow: ' + JSON.stringify(dimensions)
+  );
+
+  const manifestHref = await page.locator('link[rel="manifest"]').getAttribute('href');
+  assert.ok(manifestHref, 'The PWA manifest link is missing.');
+  const manifestUrl = new URL(manifestHref, baseUrl).toString();
+  const manifestResponse = await context.request.get(manifestUrl);
+  assert.ok(manifestResponse.ok(), 'The PWA manifest could not be loaded.');
+  const manifest = await manifestResponse.json();
+  assert.equal(manifest.display, 'standalone', 'PWA display mode should be standalone.');
+  const coverIcon = (manifest.icons || []).find(icon =>
+    String(icon.src).includes('cookbook-cover-original.png')
+  );
+  assert.ok(coverIcon, 'The cookbook-cover app icon is missing from the PWA manifest.');
+  const iconResponse = await context.request.get(new URL(coverIcon.src, manifestUrl).toString());
+  assert.ok(iconResponse.ok(), 'The cookbook-cover app icon URL is broken.');
+
+  const serviceWorkerCount = await page.evaluate(async () => {
+    if (!('serviceWorker' in navigator)) return 0;
+    return (await navigator.serviceWorker.getRegistrations()).length;
+  });
+  await mkdir('artifacts', { recursive: true });
+  await page.screenshot({ path: 'artifacts/mobile-home.png', fullPage: true });
+  assert.deepEqual(pageErrors, [], 'The page raised JavaScript errors.');
+  console.log(JSON.stringify({
+    mobileViewport: dimensions,
+    manifest: manifest.display,
+    cookbookIcon: coverIcon.src,
+    serviceWorkerRegistrations: serviceWorkerCount,
+    screenshot: 'artifacts/mobile-home.png'
+  }));
+} finally {
+  if (browser) await browser.close();
+  server.kill('SIGTERM');
+}
