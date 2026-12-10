@@ -307,9 +307,10 @@ async function generateHordeImage(prompt: string): Promise<Response> {
   }
   if (!completed) {
     return reply({
-      error: "The free community image queue is busy. Your request was accepted but did not finish within 85 seconds. Try again later or use the FreeWebImage alternative.",
+      error: "The free community image queue is busy. Your request was accepted but did not finish within 85 seconds. You can try again later or use the free external image generator.",
       requestId,
-      externalUrl: "https://aihorde.net/generate/image",
+      externalUrl: "https://freewebimage.com/",
+      communityUrl: "https://aihorde.net/generate/image",
     }, 504);
   }
   const statusResponse = await fetch(base + "/generate/status/" + encodeURIComponent(requestId), {
