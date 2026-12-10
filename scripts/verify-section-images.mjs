@@ -8,7 +8,11 @@ const photoList = downloader.match(/const photoIds = \[([\s\S]*?)\];/);
 const localImageRefs = [...new Set([...app.matchAll(/images\/food\/[^'"\s)]+/g)].map(match => match[0]))];
 const sectionBlock = app.match(/const knowledgeSectionImages:[\s\S]*?\n};/);
 const slideshowBlock = app.match(/const dailyEditorialPhotoPool = \[([\s\S]*?)\n  \];/);
-const dailySelectionBlock = app.match(/const dailyEditorialPhotos = Array\.from\(\{ length: 4 \}[\s\S]*?\n  \}\););
+const dailySelectionStart = app.indexOf('const dailyEditorialPhotos = Array.from({ length: 4 }');
+const dailySelectionEnd = dailySelectionStart >= 0 ? app.indexOf('\n  });', dailySelectionStart) : -1;
+const dailySelectionBlock = dailySelectionStart >= 0 && dailySelectionEnd >= 0
+  ? app.slice(dailySelectionStart, dailySelectionEnd + 6)
+  : '';
 const failures = [];
 
 if (!sectionBlock) failures.push('The knowledge section image map is missing');
