@@ -131,10 +131,16 @@ function markGeminiCooldown(detail: string) {
 }
 
 async function authHeaders() {
-  // Guest access is intentional: signing in is optional, never required for AI.
-  // Supabase's publishable key identifies the public app; provider API keys
-  // remain server-side. Provider quotas can still apply to guest requests.
-  return { apikey: SUPABASE_ANON_KEY };
+  // Guest access remains open. When a member is signed in, include the session
+  // token so server-side creator-only context can be gated to the verified owner.
+  const headers: Record<string, string> = { apikey: SUPABASE_ANON_KEY };
+  try {
+    const { data: { session } } = await supabase.auth.getSession();
+    if (session?.access_token) headers.Authorization = 'Bearer ' + session.access_token;
+  } catch {
+    // Guests and expired sessions continue through the public path.
+  }
+  return headers;
 }
 
 // Always attempt the private Gemini gateway first. A cached health-check result can
