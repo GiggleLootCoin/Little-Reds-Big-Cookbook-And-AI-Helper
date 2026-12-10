@@ -8,6 +8,12 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      run_live_smoke:
+        description: 'Run live provider checks that may use free quotas'
+        required: false
+        default: false
+        type: boolean
 permissions:
   contents: read
 jobs:
@@ -24,7 +30,7 @@ jobs:
       - run: npx tsc --noEmit
       - run: npm run build
       - name: Verify guest AI search is accepted
-        if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[live-smoke]')
+        if: (github.event_name == 'workflow_dispatch' && inputs.run_live_smoke) || contains(github.event.head_commit.message, '[live-smoke]')
         run: |
           node --input-type=module <<'NODE'
           const response = await fetch('https://rdwatjuozsvykkzpoqdw.supabase.co/functions/v1/cookbook-ai', {
@@ -49,7 +55,7 @@ jobs:
           console.log('Guest keyless web search returned live citable sources:', data.results.length);
           NODE
       - name: Verify live Supabase authentication configuration and safe validation
-        if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[live-smoke]')
+        if: (github.event_name == 'workflow_dispatch' && inputs.run_live_smoke) || contains(github.event.head_commit.message, '[live-smoke]')
         run: |
           node --input-type=module <<'NODE'
           const base = 'https://rdwatjuozsvykkzpoqdw.supabase.co';
@@ -108,7 +114,7 @@ jobs:
           console.log('Supabase Auth public settings probe completed. No account was created and no email was sent.');
           NODE
       - name: Verify a real guest AI conversation reply
-        if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[live-smoke]')
+        if: (github.event_name == 'workflow_dispatch' && inputs.run_live_smoke) || contains(github.event.head_commit.message, '[live-smoke]')
         run: |
           node --input-type=module <<'NODE'
           const response = await fetch('https://rdwatjuozsvykkzpoqdw.supabase.co/functions/v1/cookbook-ai', {
@@ -140,7 +146,7 @@ jobs:
           console.log('Guest cookbook AI returned a real answer:', data.answer.slice(0, 180));
           NODE
       - name: Report live Gemini and free-fallback configuration
-        if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[live-smoke]')
+        if: (github.event_name == 'workflow_dispatch' && inputs.run_live_smoke) || contains(github.event.head_commit.message, '[live-smoke]')
         run: |
           node --input-type=module <<'NODE'
           const response = await fetch('https://rdwatjuozsvykkzpoqdw.supabase.co/functions/v1/cookbook-ai?health=1&probe=1', { signal: AbortSignal.timeout(50000) });
@@ -156,7 +162,7 @@ jobs:
           }
           NODE
       - name: Verify guest photo analysis reaches validation
-        if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[live-smoke]')
+        if: (github.event_name == 'workflow_dispatch' && inputs.run_live_smoke) || contains(github.event.head_commit.message, '[live-smoke]')
         run: |
           node --input-type=module <<'NODE'
           const response = await fetch('https://rdwatjuozsvykkzpoqdw.supabase.co/functions/v1/cookbook-ai', {
@@ -176,7 +182,7 @@ jobs:
           console.log('Guest photo analysis returned a real answer:', data.answer.slice(0, 160));
           NODE
       - name: Smoke-test free AI reply providers
-        if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[live-smoke]')
+        if: (github.event_name == 'workflow_dispatch' && inputs.run_live_smoke) || contains(github.event.head_commit.message, '[live-smoke]')
         run: |
           node --input-type=module <<'NODE'
           const prompt = 'Reply with exactly the words LIVE_AI_OK';
@@ -226,7 +232,7 @@ jobs:
           process.exit(1);
           NODE
       - name: Verify FreeWebImage free external image generator
-        if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[live-smoke]')
+        if: (github.event_name == 'workflow_dispatch' && inputs.run_live_smoke) || contains(github.event.head_commit.message, '[live-smoke]')
         run: |
           node --input-type=module <<'NODE'
           const url = new URL('https://freewebimage.com/');
@@ -242,7 +248,7 @@ jobs:
           console.log('FreeWebImage fallback is reachable and confirms a no-sign-up free daily image generation. Prompt, model and size are carried in the link.');
           NODE
       - name: Check free multimodal photo-analysis provider
-        if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[live-smoke]')
+        if: (github.event_name == 'workflow_dispatch' && inputs.run_live_smoke) || contains(github.event.head_commit.message, '[live-smoke]')
         run: |
           node --input-type=module <<'NODE'
           const imageResponse = await fetch('https://upload.wikimedia.org/wikipedia/commons/3/3f/JPEG_example_flower.jpg', { signal: AbortSignal.timeout(15000) });
