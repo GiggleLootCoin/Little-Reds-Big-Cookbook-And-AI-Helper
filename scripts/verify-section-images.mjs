@@ -7,7 +7,8 @@ const downloader = await readFile(join(root, 'scripts', 'fetch-food-images.mjs')
 const photoList = downloader.match(/const photoIds = \[([\s\S]*?)\];/);
 const localImageRefs = [...new Set([...app.matchAll(/images\/food\/[^'"\s)]+/g)].map(match => match[0]))];
 const sectionBlock = app.match(/const knowledgeSectionImages:[\s\S]*?\n};/);
-const slideshowBlock = app.match(/aria-label="Featured cookbook and food photography"[\s\S]*?\]\.map/);
+const slideshowBlock = app.match(/const dailyEditorialPhotoPool = \[([\s\S]*?)\n  \];/);
+const dailySelectionBlock = app.match(/const dailyEditorialPhotos = Array\.from\(\{ length: 4 \}[\s\S]*?\n  \}\););
 const failures = [];
 
 if (!sectionBlock) failures.push('The knowledge section image map is missing');
@@ -17,7 +18,7 @@ const sectionPhotos = sectionBlock
   ? [...sectionBlock[0].matchAll(/src: 'images\/food\/(photo-[^']+\.webp)'/g)].map(match => match[1])
   : [];
 const slidePhotos = slideshowBlock
-  ? [...slideshowBlock[0].matchAll(/images\/food\/(photo-[^'"]+\.webp)/g)].map(match => match[1])
+  ? [...slideshowBlock[1].matchAll(/images\/food\/(photo-[^'"]+\.webp)/g)].map(match => match[1])
   : [];
 
 if (sectionPhotos.length !== 16) failures.push('Expected 16 section photographs; found ' + sectionPhotos.length);
