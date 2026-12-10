@@ -26,7 +26,7 @@ if (new Set(sectionPhotos).size !== sectionPhotos.length) failures.push('Knowled
 if (slidePhotos.length < 5) failures.push('Expected at least five curated photographs in the daily slideshow pool; found ' + slidePhotos.length);
 if (new Set(slidePhotos).size !== slidePhotos.length) failures.push('The homepage slideshow pool repeats one or more photographs');
 if (dailySelectionBlock && !/length: 4/.test(dailySelectionBlock[0])) failures.push('The homepage slideshow must select four photographs per day');
-if (dailySelectionBlock && !/dailyDayNumber \\+ offset/.test(dailySelectionBlock[0])) failures.push('The homepage slideshow must rotate photographs by date');
+if (dailySelectionBlock && !dailySelectionBlock[0].includes('dailyDayNumber + offset')) failures.push('The homepage slideshow must rotate photographs by date');
 if (slidePhotos.some(photo => sectionPhotos.includes(photo))) failures.push('A slideshow photograph is repeated in the knowledge section image set');
 
 for (const retired of [
