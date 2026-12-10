@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastSyncedAt": "2026-12-10T22:17:41.714254+00:00",
+  "lastSyncedAt": "2026-12-10T22:53:07.832150+00:00",
   "source": "Public YouTube metadata via yt-dlp; no video files downloaded",
   "channel": {
     "id": "UCESaIz5i9XJp1Gk7OV_l28g",
@@ -18,13 +18,17 @@
     "videosIndexed": 1658,
     "videosReported": 1658,
     "videosComplete": true,
+    "descriptionsIndexed": 0,
+    "descriptionsComplete": false,
     "playlistsIndexed": 12,
     "playlistsReported": 12,
     "playlistsComplete": true,
     "musicTracksIndexed": 820,
     "transcriptsIndexed": 0,
-    "syncWarnings": [],
-    "note": "Metadata index only. Video captions/transcripts are not downloaded in this sync and are not claimed as indexed."
+    "syncWarnings": [
+      "Full video descriptions unavailable; using flat public metadata: Command '['yt-dlp', '--dump-single-json', '--skip-download', '--no-warnings', '--no-progress', '--ignore-errors', '--socket-timeout', '30', '--retries', '3', '--extractor-retries', '3', '--js-runtimes', 'node', 'https://"
+    ],
+    "note": "Public video metadata and available descriptions are indexed. Video captions/transcripts are not downloaded in this sync and are not claimed as indexed."
   },
   "playlists": [
     {
@@ -63,6 +67,13 @@
           "playlistId": "PLcbzv8SnAXwg",
           "playlistTitle": "Background Music Playlist"
         }
+      ],
+      "moodTags": [
+        "background",
+        "chill",
+        "study",
+        "relaxation",
+        "calm"
       ]
     },
     {
@@ -411,6 +422,11 @@
           "playlistId": "PLKPBHrxHnFNo",
           "playlistTitle": "Christmas Songs🎄💃 🎁 🎶"
         }
+      ],
+      "moodTags": [
+        "christmas",
+        "holiday",
+        "festive"
       ]
     },
     {
@@ -5549,6 +5565,10 @@
           "playlistId": "PLJjpSU2JUfak",
           "playlistTitle": "Every Song By LittleRedBigSmile (Complete Collection)"
         }
+      ],
+      "moodTags": [
+        "complete music catalogue",
+        "all songs"
       ]
     },
     {
@@ -5563,7 +5583,7 @@
           "url": "https://www.youtube.com/watch?v=QoeWAj28zeQ",
           "duration": 30601,
           "uploadDate": null,
-          "thumbnail": "https://i.ytimg.com/vi/QoeWAj28zeQ/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBqLzl_8DDgjB3KPYBhjg6gQg4KgB&rs=AOn4CLBhZOycD1hlndt4wV5dimEVr4CW8g",
+          "thumbnail": "https://i.ytimg.com/vi/QoeWAj28zeQ/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLB7YfBuswRASebxjMkVfryjbMgbFg",
           "playlistId": "PLdsayy-nZWw8",
           "playlistTitle": "Healing Frequencies By LittleRedBigSmile"
         },
@@ -5573,7 +5593,7 @@
           "url": "https://www.youtube.com/watch?v=6SRYWONyk8U",
           "duration": 28801,
           "uploadDate": null,
-          "thumbnail": "https://i.ytimg.com/vi/6SRYWONyk8U/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBqLzl_8DDgiKvuPXBhjg6gQg4KgB&rs=AOn4CLAP78K0iQzounK7jyWLTr8sTkg8eA",
+          "thumbnail": "https://i.ytimg.com/vi/6SRYWONyk8U/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCVUeDgeCpqtkgq4Lp7oPgvAmpUnA",
           "playlistId": "PLdsayy-nZWw8",
           "playlistTitle": "Healing Frequencies By LittleRedBigSmile"
         },
@@ -5593,7 +5613,7 @@
           "url": "https://www.youtube.com/watch?v=W87e4UNq-HE",
           "duration": 242,
           "uploadDate": null,
-          "thumbnail": "https://i.ytimg.com/vi/W87e4UNq-HE/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBqLzl_8DDgjs_bHRBhjg6gQg4KgB&rs=AOn4CLBccVj5VL3Qmj03upgUa-P6n8qoQw",
+          "thumbnail": "https://i.ytimg.com/vi/W87e4UNq-HE/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCfC5run8BXjhY-ecly2M3y_U9iTw",
           "playlistId": "PLdsayy-nZWw8",
           "playlistTitle": "Healing Frequencies By LittleRedBigSmile"
         },
@@ -5603,7 +5623,7 @@
           "url": "https://www.youtube.com/watch?v=asKGymot0ZM",
           "duration": 200,
           "uploadDate": null,
-          "thumbnail": "https://i.ytimg.com/vi/asKGymot0ZM/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBqLzl_8DDgiUh7LRBhjg6gQg4KgB&rs=AOn4CLBVpjvgmQmiVEPVCZxw0xY9ifjmuA",
+          "thumbnail": "https://i.ytimg.com/vi/asKGymot0ZM/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLApoJhQNg13uFvKh2ZJVhdE3kuC_Q",
           "playlistId": "PLdsayy-nZWw8",
           "playlistTitle": "Healing Frequencies By LittleRedBigSmile"
         },
@@ -5613,7 +5633,7 @@
           "url": "https://www.youtube.com/watch?v=g_xowXVxHm0",
           "duration": 192,
           "uploadDate": null,
-          "thumbnail": "https://i.ytimg.com/vi/g_xowXVxHm0/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBqLzl_8DDgiwi7LRBhjg6gQg4KgB&rs=AOn4CLDqDMdo-TPOdqQv23HjeAMVdYReIQ",
+          "thumbnail": "https://i.ytimg.com/vi/g_xowXVxHm0/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBGDrKQqdUN6qXrPrf77g2X4WF20g",
           "playlistId": "PLdsayy-nZWw8",
           "playlistTitle": "Healing Frequencies By LittleRedBigSmile"
         },
@@ -5623,7 +5643,7 @@
           "url": "https://www.youtube.com/watch?v=Lj_m4kSJNeU",
           "duration": 179,
           "uploadDate": null,
-          "thumbnail": "https://i.ytimg.com/vi/Lj_m4kSJNeU/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBqLzl_8DDgjNjrLRBhjg6gQg4KgB&rs=AOn4CLDnM-mJ8tbiHX-tTaTvK1FV3rRXxA",
+          "thumbnail": "https://i.ytimg.com/vi/Lj_m4kSJNeU/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCY3W6dsJm4zVKTuLbM49QahzY7NA",
           "playlistId": "PLdsayy-nZWw8",
           "playlistTitle": "Healing Frequencies By LittleRedBigSmile"
         },
@@ -5633,10 +5653,20 @@
           "url": "https://www.youtube.com/watch?v=0NjBKKiEITQ",
           "duration": 60,
           "uploadDate": null,
-          "thumbnail": "https://i.ytimg.com/vi/0NjBKKiEITQ/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBqLzl_8DDgiI1PDLBhjg6gQg4KgB&rs=AOn4CLD6sTKKqjYM3n2pDnQfx13KFioNDQ",
+          "thumbnail": "https://i.ytimg.com/vi/0NjBKKiEITQ/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCa3sSoJURy58_rwNqirUWP1cug6Q",
           "playlistId": "PLdsayy-nZWw8",
           "playlistTitle": "Healing Frequencies By LittleRedBigSmile"
         }
+      ],
+      "moodTags": [
+        "sleep",
+        "relaxation",
+        "calm",
+        "meditation",
+        "healing",
+        "reflection",
+        "unwind",
+        "comfort"
       ]
     },
     {
@@ -6835,6 +6865,15 @@
           "playlistId": "PLJFApLzOaNXQ",
           "playlistTitle": "Instrumentals & Beats By LittleRedBigSmile"
         }
+      ],
+      "moodTags": [
+        "instrumental",
+        "focus",
+        "study",
+        "work",
+        "background",
+        "creative",
+        "concentration"
       ]
     },
     {
@@ -7533,6 +7572,16 @@
           "playlistId": "PLP6Bh2QOhlDM",
           "playlistTitle": "Love Songs By LittleRedBigSmile"
         }
+      ],
+      "moodTags": [
+        "love",
+        "romance",
+        "relationships",
+        "heartbreak",
+        "emotional",
+        "sad",
+        "lonely",
+        "longing"
       ]
     },
     {
@@ -7991,6 +8040,11 @@
           "playlistId": "PLAtRpLhnm8E0",
           "playlistTitle": "Official Music Videos By LittleRedBigSmile (Complete Collection)"
         }
+      ],
+      "moodTags": [
+        "official music videos",
+        "visual",
+        "watch"
       ]
     },
     {
@@ -7998,7 +8052,8 @@
       "title": "Playlist 4 Me",
       "url": "https://www.youtube.com/playlist?list=PLGkgG0B3j2Y4",
       "kind": "unclassified",
-      "items": []
+      "items": [],
+      "moodTags": []
     },
     {
       "id": "PLL6ycCI-V4bw",
@@ -9056,7 +9111,8 @@
           "playlistId": "PLL6ycCI-V4bw",
           "playlistTitle": "Puff On This! 🌬🔥♡ Playlist ♡ By LittleRedBigSmile"
         }
-      ]
+      ],
+      "moodTags": []
     },
     {
       "id": "PLKD_3QTvF2Xk",
@@ -9090,7 +9146,7 @@
           "url": "https://www.youtube.com/watch?v=mgjmOKmncqs",
           "duration": 182,
           "uploadDate": null,
-          "thumbnail": "https://i.ytimg.com/vi/mgjmOKmncqs/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBqLzl_8DDgjC67rRBhjg6gQg4KgB&rs=AOn4CLCmof3lYdBFHuA4nubFtA2rR3gRLw&usqp=CCA",
+          "thumbnail": "https://i.ytimg.com/vi/mgjmOKmncqs/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDIFhWVUmNcJYpLftzgR3p6xFV4kQ",
           "playlistId": "PLKD_3QTvF2Xk",
           "playlistTitle": "Shout Out Songs By LittleRedBigSmile"
         },
@@ -9100,7 +9156,7 @@
           "url": "https://www.youtube.com/watch?v=5YokzNOmjHs",
           "duration": 185,
           "uploadDate": null,
-          "thumbnail": "https://i.ytimg.com/vi/5YokzNOmjHs/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBqLzl_8DDgjXn4LQBhjg6gQg4KgB&rs=AOn4CLBEZl1h2g1itIcnGmbje5UYUtcbOg&usqp=CCA",
+          "thumbnail": "https://i.ytimg.com/vi/5YokzNOmjHs/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLALIUAWErFohP4KxkR817GVmU5_7Q",
           "playlistId": "PLKD_3QTvF2Xk",
           "playlistTitle": "Shout Out Songs By LittleRedBigSmile"
         },
@@ -9150,7 +9206,7 @@
           "url": "https://www.youtube.com/watch?v=8GHUfDXeJXk",
           "duration": 204,
           "uploadDate": null,
-          "thumbnail": "https://i.ytimg.com/vi/8GHUfDXeJXk/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBqLzl_8DDgiC0ICbBhjg6gQg4KgB&rs=AOn4CLBEk2dzEWXr4_ubp79xfEcug7uu3Q&usqp=CCA",
+          "thumbnail": "https://i.ytimg.com/vi/8GHUfDXeJXk/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDknPEhI-g2YW7FzEFb-nHnE7YypA",
           "playlistId": "PLKD_3QTvF2Xk",
           "playlistTitle": "Shout Out Songs By LittleRedBigSmile"
         },
@@ -9160,7 +9216,7 @@
           "url": "https://www.youtube.com/watch?v=ktwb9pqXNQU",
           "duration": 250,
           "uploadDate": null,
-          "thumbnail": "https://i.ytimg.com/vi/ktwb9pqXNQU/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBqLzl_8DDgjKkN6rBhjg6gQg4KgB&rs=AOn4CLA1qPMZSkcQyTXI4tjL4irybfZ2dQ&usqp=CCA",
+          "thumbnail": "https://i.ytimg.com/vi/ktwb9pqXNQU/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCgE6BBUZDyiGCHd6bieX96f_CIpA",
           "playlistId": "PLKD_3QTvF2Xk",
           "playlistTitle": "Shout Out Songs By LittleRedBigSmile"
         },
@@ -9170,7 +9226,7 @@
           "url": "https://www.youtube.com/watch?v=A3ee3IWdFt0",
           "duration": 137,
           "uploadDate": null,
-          "thumbnail": "https://i.ytimg.com/vi/A3ee3IWdFt0/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGABwAcABBvABAfgBzgWAAtAFigIMCAAQARhkIGQoZDAPovOX_wMOCPPBuLoGGODqBCDgqAE=&rs=AOn4CLC5k5Q_1n-IeuFfzssI8n_sM_V3Mg&usqp=CCA",
+          "thumbnail": "https://i.ytimg.com/vi/A3ee3IWdFt0/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGABwAcABBvABAfgBzgWAAtAFigIMCAAQARhkIGQoZDAP&rs=AOn4CLCD_mq9aGwD1Z0YvstqdQ0KEMkmbQ",
           "playlistId": "PLKD_3QTvF2Xk",
           "playlistTitle": "Shout Out Songs By LittleRedBigSmile"
         },
@@ -9180,7 +9236,7 @@
           "url": "https://www.youtube.com/watch?v=HWZtBrJCb2I",
           "duration": 149,
           "uploadDate": null,
-          "thumbnail": "https://i.ytimg.com/vi/HWZtBrJCb2I/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBqLzl_8DDgiCvLLRBhjg6gQg4KgB&rs=AOn4CLASdTxbCGjjkGPOU433stDYW8G1Rg&usqp=CCA",
+          "thumbnail": "https://i.ytimg.com/vi/HWZtBrJCb2I/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDLAJ8BoFyezlv0v0wBqiCzlSs8gA",
           "playlistId": "PLKD_3QTvF2Xk",
           "playlistTitle": "Shout Out Songs By LittleRedBigSmile"
         },
@@ -9190,7 +9246,7 @@
           "url": "https://www.youtube.com/watch?v=QUFfnu_aRLI",
           "duration": 178,
           "uploadDate": null,
-          "thumbnail": "https://i.ytimg.com/vi/QUFfnu_aRLI/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBqLzl_8DDgj58faXBhjg6gQg4KgB&rs=AOn4CLCcohGJ-uwaQyUgfMLG1u_b1DqODw&usqp=CCA",
+          "thumbnail": "https://i.ytimg.com/vi/QUFfnu_aRLI/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBGtBoNeS5HuqXupeA2X75qBwxKQg",
           "playlistId": "PLKD_3QTvF2Xk",
           "playlistTitle": "Shout Out Songs By LittleRedBigSmile"
         },
@@ -9200,7 +9256,7 @@
           "url": "https://www.youtube.com/watch?v=6Qey4ckoQDg",
           "duration": 197,
           "uploadDate": null,
-          "thumbnail": "https://i.ytimg.com/vi/6Qey4ckoQDg/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBqLzl_8DDgik-dqbBhjg6gQg4KgB&rs=AOn4CLAqmwqOSXLth3uQwIB5w6-67QIMOQ&usqp=CCA",
+          "thumbnail": "https://i.ytimg.com/vi/6Qey4ckoQDg/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCfvaY12zULGmvMdwJUcJODgytg3g",
           "playlistId": "PLKD_3QTvF2Xk",
           "playlistTitle": "Shout Out Songs By LittleRedBigSmile"
         },
@@ -9210,7 +9266,7 @@
           "url": "https://www.youtube.com/watch?v=56vSVWaRGAg",
           "duration": 263,
           "uploadDate": null,
-          "thumbnail": "https://i.ytimg.com/vi/56vSVWaRGAg/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBqLzl_8DDgiKvPiWBhjg6gQg4KgB&rs=AOn4CLAIUFGIui7ZWH5X9q52nkUR2aw4dg&usqp=CCA",
+          "thumbnail": "https://i.ytimg.com/vi/56vSVWaRGAg/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAinyJA9NcWGajrhSkfd2YGlr3P1w",
           "playlistId": "PLKD_3QTvF2Xk",
           "playlistTitle": "Shout Out Songs By LittleRedBigSmile"
         },
@@ -9230,7 +9286,7 @@
           "url": "https://www.youtube.com/watch?v=QYIwzy6xvOs",
           "duration": 201,
           "uploadDate": null,
-          "thumbnail": "https://i.ytimg.com/vi/QYIwzy6xvOs/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBqLzl_8DDgjxk6KkBhjg6gQg4KgB&rs=AOn4CLAQoSBcZQJiGDQ2bq1RULouZ43umw&usqp=CCA",
+          "thumbnail": "https://i.ytimg.com/vi/QYIwzy6xvOs/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBmfurh1j66ozqq5bEgr7p26EZomQ",
           "playlistId": "PLKD_3QTvF2Xk",
           "playlistTitle": "Shout Out Songs By LittleRedBigSmile"
         },
@@ -9240,7 +9296,7 @@
           "url": "https://www.youtube.com/watch?v=XpuPYi75AWA",
           "duration": 166,
           "uploadDate": null,
-          "thumbnail": "https://i.ytimg.com/vi/XpuPYi75AWA/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBqLzl_8DDgjVleScBhjg6gQg4KgB&rs=AOn4CLBon3ac_xOhJ9gzYwnwF4KkxlhZ6A&usqp=CCA",
+          "thumbnail": "https://i.ytimg.com/vi/XpuPYi75AWA/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCCbBAEMbbn9nyXYi7MgNLwK31Kig",
           "playlistId": "PLKD_3QTvF2Xk",
           "playlistTitle": "Shout Out Songs By LittleRedBigSmile"
         },
@@ -9250,7 +9306,7 @@
           "url": "https://www.youtube.com/watch?v=YtghcZmW4U0",
           "duration": 165,
           "uploadDate": null,
-          "thumbnail": "https://i.ytimg.com/vi/YtghcZmW4U0/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBqLzl_8DDgjVwISrBhjg6gQg4KgB&rs=AOn4CLDH7Z_kLT-2jKbD2j5eE72gGOjCRQ&usqp=CCA",
+          "thumbnail": "https://i.ytimg.com/vi/YtghcZmW4U0/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAbHwl8pgDNnfrCSc-oRFDcDZrnBA",
           "playlistId": "PLKD_3QTvF2Xk",
           "playlistTitle": "Shout Out Songs By LittleRedBigSmile"
         },
@@ -9260,7 +9316,7 @@
           "url": "https://www.youtube.com/watch?v=QZESxoF9S3Y",
           "duration": 187,
           "uploadDate": null,
-          "thumbnail": "https://i.ytimg.com/vi/QZESxoF9S3Y/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBqLzl_8DDgi1op6kBhjg6gQg4KgB&rs=AOn4CLCU7_xpRITwn1xbQ7l5hSPVmtwYcw&usqp=CCA",
+          "thumbnail": "https://i.ytimg.com/vi/QZESxoF9S3Y/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCF1k5KBe56g3EqTgtgKp6L4D3HJA",
           "playlistId": "PLKD_3QTvF2Xk",
           "playlistTitle": "Shout Out Songs By LittleRedBigSmile"
         },
@@ -9280,7 +9336,7 @@
           "url": "https://www.youtube.com/watch?v=ah5MHvxt7bc",
           "duration": 241,
           "uploadDate": null,
-          "thumbnail": "https://i.ytimg.com/vi/ah5MHvxt7bc/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBqLzl_8DDgjk1LrRBhjg6gQg4KgB&rs=AOn4CLB7_wtiSU0ZXAY49ka4hIcQL78fjQ&usqp=CCA",
+          "thumbnail": "https://i.ytimg.com/vi/ah5MHvxt7bc/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAjmQnbCC0etAk4r--2oHi0uXc0-A",
           "playlistId": "PLKD_3QTvF2Xk",
           "playlistTitle": "Shout Out Songs By LittleRedBigSmile"
         },
@@ -9290,7 +9346,7 @@
           "url": "https://www.youtube.com/watch?v=SkEKZa1DuOs",
           "duration": 231,
           "uploadDate": null,
-          "thumbnail": "https://i.ytimg.com/vi/SkEKZa1DuOs/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBqLzl_8DDgjS1LrRBhjg6gQg4KgB&rs=AOn4CLDVUunbmYNoMYHMra5KfjtX2B3N0w&usqp=CCA",
+          "thumbnail": "https://i.ytimg.com/vi/SkEKZa1DuOs/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDHxp2RPyyyQnYYldBhLiSr9K7UoQ",
           "playlistId": "PLKD_3QTvF2Xk",
           "playlistTitle": "Shout Out Songs By LittleRedBigSmile"
         },
@@ -9300,7 +9356,7 @@
           "url": "https://www.youtube.com/watch?v=9h8oEadL3Sk",
           "duration": 122,
           "uploadDate": null,
-          "thumbnail": "https://i.ytimg.com/vi/9h8oEadL3Sk/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgnIFsocjAPovOX_wMOCNfTpcQGGODqBCDgqAE=&rs=AOn4CLCGb4CSTQYHnjMZWPEi0FTVpYQIXg&usqp=CCA",
+          "thumbnail": "https://i.ytimg.com/vi/9h8oEadL3Sk/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_gmAAtAFigIMCAAQARgnIFsocjAP&rs=AOn4CLC4ZfCkO7NBVDQJhBy3x54feKB2-A",
           "playlistId": "PLKD_3QTvF2Xk",
           "playlistTitle": "Shout Out Songs By LittleRedBigSmile"
         },
@@ -9320,7 +9376,7 @@
           "url": "https://www.youtube.com/watch?v=uhFzgtpL49A",
           "duration": 160,
           "uploadDate": null,
-          "thumbnail": "https://i.ytimg.com/vi/uhFzgtpL49A/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBqLzl_8DDgiJorLRBhjg6gQg4KgB&rs=AOn4CLAqOJiV57sgrYtOJ2H4c6prfQXM1Q&usqp=CCA",
+          "thumbnail": "https://i.ytimg.com/vi/uhFzgtpL49A/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLB8QtGbq4ovmTwIXz31b-YSioTJog",
           "playlistId": "PLKD_3QTvF2Xk",
           "playlistTitle": "Shout Out Songs By LittleRedBigSmile"
         },
@@ -9330,7 +9386,7 @@
           "url": "https://www.youtube.com/watch?v=D8wLw2GChMU",
           "duration": 183,
           "uploadDate": null,
-          "thumbnail": "https://i.ytimg.com/vi/D8wLw2GChMU/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBqLzl_8DDgjixfjPBhjg6gQg4KgB&rs=AOn4CLDJKwuA8PtfxEwwagWXMlvneSKO2A&usqp=CCA",
+          "thumbnail": "https://i.ytimg.com/vi/D8wLw2GChMU/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDWNKsiBONqBMowZUkKTHx-_9DcFQ",
           "playlistId": "PLKD_3QTvF2Xk",
           "playlistTitle": "Shout Out Songs By LittleRedBigSmile"
         },
@@ -9340,7 +9396,7 @@
           "url": "https://www.youtube.com/watch?v=V_sfW-rJJMI",
           "duration": 209,
           "uploadDate": null,
-          "thumbnail": "https://i.ytimg.com/vi/V_sfW-rJJMI/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBqLzl_8DDgj-27LRBhjg6gQg4KgB&rs=AOn4CLBZNjsOxM-iQGkO2GcyqHkr8Wcm0g&usqp=CCA",
+          "thumbnail": "https://i.ytimg.com/vi/V_sfW-rJJMI/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAWwiN9KIH78IpkU3iY6PdtiXq3Bg",
           "playlistId": "PLKD_3QTvF2Xk",
           "playlistTitle": "Shout Out Songs By LittleRedBigSmile"
         },
@@ -9350,10 +9406,17 @@
           "url": "https://www.youtube.com/watch?v=hSh2ub8rihI",
           "duration": 199,
           "uploadDate": null,
-          "thumbnail": "https://i.ytimg.com/vi/hSh2ub8rihI/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBqLzl_8DDgjE-LHRBhjg6gQg4KgB&rs=AOn4CLA34GhM9VVIjm2x-xxdRulgBKki3w&usqp=CCA",
+          "thumbnail": "https://i.ytimg.com/vi/hSh2ub8rihI/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAWFrTHDdG8B_AtyQx85cI7vl-M6A",
           "playlistId": "PLKD_3QTvF2Xk",
           "playlistTitle": "Shout Out Songs By LittleRedBigSmile"
         }
+      ],
+      "moodTags": [
+        "celebration",
+        "appreciation",
+        "community",
+        "birthday",
+        "shout-out"
       ]
     },
     {
@@ -9361,14 +9424,16 @@
       "title": "Top Tracks By LittleRedBigSmile",
       "url": "https://www.youtube.com/playlist?list=PLOQXvoKxhAso",
       "kind": "unclassified",
-      "items": []
+      "items": [],
+      "moodTags": []
     },
     {
       "id": "PLe22wXAvnKTA",
       "title": "YT Family",
       "url": "https://www.youtube.com/playlist?list=PLe22wXAvnKTA",
       "kind": "unclassified",
-      "items": []
+      "items": [],
+      "moodTags": []
     }
   ],
   "videos": [
