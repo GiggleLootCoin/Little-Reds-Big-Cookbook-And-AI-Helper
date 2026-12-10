@@ -368,8 +368,9 @@ async function generateVexaImage(prompt: string, req: Request, fastFallback = fa
       const result: any = await response.json().catch(() => ({}));
       if (response.status === 429) {
         return reply({
-          error: "Vexa’s free image service has temporarily rate-limited this connection. No payment was made. Please wait before trying again, or use one of the free alternatives below.",
-          externalUrl: "https://vexa-ai.pages.dev/",
+          error: "Vexa’s free image service has temporarily rate-limited this connection. No payment was made. Please wait before trying again, or use the free external image generator.",
+          externalUrl: "https://freewebimage.com/",
+          providerUrl: "https://vexa-ai.pages.dev/",
         }, 429);
       }
       if (!response.ok || result?.success !== true || typeof result?.proxy_url !== "string") {
@@ -416,8 +417,9 @@ async function generateVexaImage(prompt: string, req: Request, fastFallback = fa
     }
   }
   return reply({
-    error: "The free Vexa image service could not complete this request. It may be temporarily busy or its upstream image models may be unavailable. Try again later, or open Vexa or FreeWebImage directly.",
-    externalUrl: "https://vexa-ai.pages.dev/",
+    error: "The free Vexa image service could not complete this request. It may be temporarily busy or its upstream image models may be unavailable. Try again later, or use the free external image generator.",
+    externalUrl: "https://freewebimage.com/",
+    providerUrl: "https://vexa-ai.pages.dev/",
     details: failures.slice(0, 2),
   }, 502);
 }
