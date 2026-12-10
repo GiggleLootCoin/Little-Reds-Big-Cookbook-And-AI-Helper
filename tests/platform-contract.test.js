@@ -431,7 +431,8 @@ test('image generation explains Vexa rate limits and free alternatives', async (
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   assert.ok(edge.includes('response.status === 429'));
   assert.ok(edge.includes('rate-limited this connection'));
-  assert.ok(edge.includes('externalUrl: "https://vexa-ai.pages.dev/"'));
+  assert.ok(edge.includes('providerUrl: "https://vexa-ai.pages.dev/"'));
+  assert.ok(edge.includes('externalUrl: "https://freewebimage.com/"'));
   assert.ok(app.includes('https://freewebimage.com/'));
 });
 
