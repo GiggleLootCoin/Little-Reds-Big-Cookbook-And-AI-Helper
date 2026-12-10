@@ -19,11 +19,12 @@ type ProgressHandler = (progress: PiperDownloadProgress) => void;
 let sessionPromise: Promise<TtsSession> | null = null;
 let downloadPromise: Promise<void> | null = null;
 
-async function getPiperDirectory(create = true): Promise<FileSystemDirectoryHandle> {
-  if (!("storage" in navigator) || !("getDirectory" in navigator.storage)) {
+async function getPiperDirectory(create = true): Promise<any> {
+  const storage = navigator.storage as any;
+  if (!storage || typeof storage.getDirectory !== "function") {
     throw new Error("This browser does not support on-device voice storage. Open the cookbook in current Chrome on Android.");
   }
-  const root = await navigator.storage.getDirectory();
+  const root = await storage.getDirectory();
   return await root.getDirectoryHandle("piper", { create });
 }
 
