@@ -14,6 +14,7 @@ type CreatorPlaylist = {
   title: string;
   url: string;
   kind?: string;
+  moodTags?: string[];
   items?: CreatorVideo[];
 };
 
@@ -72,16 +73,26 @@ export async function getCreatorLibraryContext(query: string): Promise<string> {
   const coverage = library.coverage || {};
 
   const preferredIds: string[] = [];
-  if (/sleep|relax|calm|healing|meditat|rest|unwind/.test(q)) preferredIds.push("PLdsayy-nZWw8");
-  if (/love|romantic|relationship/.test(q)) preferredIds.push("PLP6Bh2QOhlDM");
-  if (/instrumental|background|focus|study|work/.test(q)) preferredIds.push("PLJFApLzOaNXQ");
+  if (/sleep|relax|calm|healing|meditat|rest|unwind|comfort/.test(q)) preferredIds.push("PLdsayy-nZWw8");
+  if (/love|romantic|relationship|heartbreak|sad|lonely/.test(q)) preferredIds.push("PLP6Bh2QOhlDM");
+  if (/instrumental|background|focus|study|work|concentration/.test(q)) preferredIds.push("PLJFApLzOaNXQ");
+  if (/christmas|holiday|festive/.test(q)) preferredIds.push("PLKPBHrxHnFNo");
+  if (/celebrat|appreciat|birthday|shout.?out/.test(q)) preferredIds.push("PLKD_3QTvF2Xk");
   if (/puff on this|puff/.test(q)) preferredIds.push("PLL6ycCI-V4bw");
 
-  let selected = playlists.filter(p => preferredIds.includes(p.id));
-  if (!selected.length && musicRequest) selected = playlists.filter(p => p.kind === "music").slice(0, 5);
+  const moodMatches = playlists.filter(p =>
+    p.kind === "music" && (p.moodTags || []).some(tag => q.includes(tag.toLowerCase()))
+  );
+  let selected = [...moodMatches, ...playlists.filter(p => preferredIds.includes(p.id))];
+  if (!selected.length && musicRequest) {
+    const completeCatalogue = playlists.find(p => p.id === "PLJjpSU2JUfak");
+    selected = completeCatalogue ? [completeCatalogue] : playlists.filter(p => p.kind === "music").slice(0, 5);
+  }
   if (!selected.length && (aboutCreator || channelRequest)) selected = playlists.slice(0, 8);
+  selected = [...new Map(selected.map(p => [p.id, p])).values()].slice(0, 6);
 
-  const tokens = q.split(/[^a-z0-9]+/).filter(token => token.length > 2);
+  const stopWords = new Set(['the','and','for','from','with','that','this','song','songs','music','track','tracks','playlist','recommend','recommendation','please','can','you','your','red','little','big','smile','a','an','of','me','my','to','i','want','need','something','about']);
+  const tokens = q.split(/[^a-z0-9]+/).filter(token => token.length > 2 && !stopWords.has(token));
   const trackCandidates = selected.flatMap(playlist =>
     (playlist.items || []).map(item => ({ ...item, playlistTitle: playlist.title, playlistUrl: playlist.url }))
   );
@@ -112,7 +123,7 @@ export async function getCreatorLibraryContext(query: string): Promise<string> {
 
   if (selected.length) {
     lines.push("Relevant verified playlists:");
-    selected.forEach(p => lines.push(`- ${p.title} — ${p.url}`));
+    selected.forEach(p => lines.push('- ' + p.title + (p.moodTags?.length ? ' [mood tags: ' + p.moodTags.join(', ') + ']' : '') + ' — ' + p.url));
   }
   if (tracks.length) {
     lines.push("Verified individual tracks:");
