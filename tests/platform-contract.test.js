@@ -54,9 +54,11 @@ test('live search uses keyless providers and preserves source URLs', async () =>
   assert.ok(platform.includes('not checked against current sources'));
 });
 
-test('live search source titles and URLs are preserved as clickable citations', () => {
+test('live-search links are opt-in rather than appended to ordinary answers', () => {
   assert.ok(platform.includes('const finalSources = needsLiveSearch ? [...liveSources, ...result.sources.filter(source => !liveSources.some(found => found.url === source.url))] : result.sources'));
-  assert.ok(platform.includes('sources: finalSources.map'));
+  assert.ok(platform.includes('const explicitlyRequestsSources ='));
+  assert.ok(platform.includes('explicitlyRequestsSources && finalSources.length'));
+  assert.ok(platform.includes('sources: explicitlyRequestsSources ? finalSources.map'));
   assert.ok(platform.includes("'](' + source.url + ')'"));
 });
 
