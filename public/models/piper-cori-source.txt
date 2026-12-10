@@ -1,0 +1,6 @@
+Voice: en_GB-cori-medium (Piper, English UK)
+Source archive: https://github.com/Community-Access/quill/releases/download/assets-v1/piper-voice-en_GB-cori-medium.zip
+Archive SHA-256: e804e7720914817496a5e9bdd6f43b4ef65694cc1ff498e19f55d459ed07a506
+Model file: en_GB-cori-medium.onnx
+Model configuration: en_GB-cori-medium.onnx.json
+No audio/video content is included; this is a public neural voice model.
