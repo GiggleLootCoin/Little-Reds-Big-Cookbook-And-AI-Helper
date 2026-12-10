@@ -105,7 +105,7 @@ export class TtsSession {
       this.#ort = ortModule.default || ortModule;
 
       this.#ort.env.allowLocalModels = allowLocalModels ?? true;
-      this.#ort.env.wasm.numThreads = navigator.hardwareConcurrency;
+      this.#ort.env.wasm.numThreads = Math.min(navigator.hardwareConcurrency || 2, 4);
       
       // Apply fallback strategy for WASM paths
       await this.#setupWasmPaths(fallbackStrategy);
