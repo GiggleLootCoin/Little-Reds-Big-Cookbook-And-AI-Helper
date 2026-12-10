@@ -255,7 +255,7 @@ async function rateLimitExceeded(req: Request): Promise<boolean> {
       "apikey": serviceKey,
       "Authorization": "Bearer " + serviceKey,
     },
-    body: JSON.stringify({ p_key: key, p_limit: 20, p_window_seconds: 60 }),
+    body: JSON.stringify({ p_key: key, p_limit: 60, p_window_seconds: 60 }),
     signal: AbortSignal.timeout(5000),
   });
   if (!response.ok) {
