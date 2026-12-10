@@ -1696,7 +1696,7 @@ function App() {
         const code = select.value || 'en';
         const locale = code === 'pt' ? 'pt-BR' : code === 'zh-CN' ? 'zh-CN' : code === 'en' ? 'en-GB' : code;
         setLanguage(locale);
-        setTranslationStatus(code === 'en' ? 'Page language set to English.' : 'Page translated. Spoken reading uses the selected online neural voice.');
+        setTranslationStatus(code === 'en' ? 'Page language set to English.' : 'Page translated. Spoken reading uses the installed Piper voice when English (UK) is selected.');
       });
     };
     (window as any).googleTranslateElementInit = () => {
@@ -3404,7 +3404,7 @@ function App() {
                 'Keep saved recipes and chat history privately on this device',
                 'Ask naturally for recipes, calculations, image ideas and everyday help—no separate AI installation is required',
                 'Speak hands-free and read answers aloud',
-                'Use online neural voices that work across supported devices without downloading voice packs',
+                'Use the Piper offline neural voice after a one-time download; speech is generated on this device',
                 'Chat in English and a growing range of other languages',
                 'Use browser speech input and spoken replies where your phone supports them',
                 'Keep saved recipes and chat history on this device',
