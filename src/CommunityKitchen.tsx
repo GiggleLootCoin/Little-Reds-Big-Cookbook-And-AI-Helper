@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { supabase } from './supabase';
 
-type Dish = { id:string; author_name:string; title:string; story:string; recipe:any; image_path:string|null; created_at:string; hearts?:number };
+type Dish = { id:string; author_name:string; title:string; story:string; recipe:any; image_path:string|null; image_url?:string|null; created_at:string; hearts?:number };
 type Stats = { visits:number; users:number; actions:number; recipes_saved:number; community_hearts:number; dishes_shared:number };
 const zero:Stats={visits:0,users:0,actions:0,recipes_saved:0,community_hearts:0,dishes_shared:0};
 function visitorId(){
@@ -50,8 +50,11 @@ export function CommunityHub({onlineNow=0,freeNote=''}:{onlineNow?:number;freeNo
    supabase.from('community_dish_hearts').select('dish_id'),
    supabase.rpc('cookbook_community_stats')
   ]);
+  const dishRows=rows||[],paths=dishRows.map((d:any)=>d.image_path).filter(Boolean);let signedData:any[]=[];
+  if(paths.length){const signed=await supabase.storage.from('community-dishes').createSignedUrls(paths,3600);if(signed.error)setNotice('Community photos could not be opened: '+signed.error.message);signedData=signed.data||[];}
+  const imageUrls:Record<string,string>={};signedData.forEach((x:any)=>{if(x.path&&x.signedUrl)imageUrls[x.path]=x.signedUrl;});
   const heartMap:Record<string,number>={};(counts||[]).forEach((h:any)=>heartMap[h.dish_id]=(heartMap[h.dish_id]||0)+1);
-  setDishes((rows||[]).map((d:any)=>({...d,hearts:heartMap[d.id]||0})));
+  setDishes(dishRows.map((d:any)=>({...d,image_url:d.image_path?imageUrls[d.image_path]||null:null,hearts:heartMap[d.id]||0})));
   if(summary)setStats({...zero,...summary});
  };
  useEffect(()=>{void load();},[]);
@@ -89,7 +92,7 @@ export function CommunityHub({onlineNow=0,freeNote=''}:{onlineNow?:number;freeNo
    <div className="community-share-form-wrap"><form onSubmit={share}><label>Your display name<input value={name} maxLength={48} onChange={e=>setName(e.target.value)} required placeholder="What name would you like displayed?"/></label><label>Post title<input value={title} maxLength={100} onChange={e=>setTitle(e.target.value)} required placeholder="What would you like to share?"/></label><label>Your story or tip<textarea value={story} maxLength={1200} onChange={e=>setStory(e.target.value)} rows={3} placeholder="Tell us the story behind your post..."/></label><label className="community-photo-picker">Add an image (optional)<input type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" onChange={e=>setPhoto(e.target.files?.[0]||null)}/><small>{photo?photo.name:'JPG, PNG, WebP, GIF or AVIF · up to 5 MB'}</small></label><button className="redbtn" disabled={busy}>{busy?'SHARING…':'SHARE MY POST ♥'}</button>{notice&&<p role="status">{notice}</p>}</form><aside className="community-share-note"><span>♥</span><b>Made with A Whole Lot of Heart.</b><p>Share what you’re proud of. Keep your kitchen private if you prefer; public submissions are reviewed before they appear here.</p></aside></div>
   </section>
   <section className="community-milestones community-creators"><div className="community-section-kicker"><span>04</span><small>MORE VOICES AT THE TABLE</small></div><h2>Creator collections & partnerships</h2><p>Room for specialist collections, guest cooks and food creators to bring their own knowledge to the table. Any sponsored feature will be clearly labelled, and optional paid collections can sit alongside useful free recipes and tools.</p><a href="https://m.youtube.com/channel/UCESaIz5i9XJp1Gk7OV_l28g" target="_blank" rel="noopener noreferrer">Creator enquiries · LittleRedBigSmile ↗</a></section>
-  <section className="community-feed" id="community-feed"><div className="community-section-kicker"><span>02</span><small>THE COMMUNITY GALLERY</small></div><div><small>MADE BY THE COMMUNITY</small><h2>From the community</h2></div>{dishes.length?<div className="community-dish-grid">{dishes.map(d=>{const url=d.image_path?supabase.storage.from('community-dishes').getPublicUrl(d.image_path).data.publicUrl:'';return <article className="community-dish-card" key={d.id}>{url&&<img src={url} alt={d.title} loading="lazy"/>}<div><small>{new Date(d.created_at).toLocaleDateString()}</small><h3>{d.title}</h3><p>{d.story}</p><span>Shared by {d.author_name}</span><button type="button" onClick={()=>void heart(d.id)}>♥ SEND A HEART · {d.hearts||0}</button></div></article>})}</div>:<p>Be the first to share something with the community.</p>}</section>
+  <section className="community-feed" id="community-feed"><div className="community-section-kicker"><span>02</span><small>THE COMMUNITY GALLERY</small></div><div><small>MADE BY THE COMMUNITY</small><h2>From the community</h2></div>{dishes.length?<div className="community-dish-grid">{dishes.map(d=>{const url=d.image_url||'';return <article className="community-dish-card" key={d.id}>{url&&<img src={url} alt={d.title} loading="lazy"/>}<div><small>{new Date(d.created_at).toLocaleDateString()}</small><h3>{d.title}</h3><p>{d.story}</p><span>Shared by {d.author_name}</span><button type="button" onClick={()=>void heart(d.id)}>♥ SEND A HEART · {d.hearts||0}</button></div></article>})}</div>:<p>Be the first to share something with the community.</p>}</section>
  </main>;
 }
 export function KitchenStudio({recipes,onOpenRecipe,onAsk}:{recipes:any[];onOpenRecipe:(r:any)=>void;onAsk:(q:string)=>void}){
