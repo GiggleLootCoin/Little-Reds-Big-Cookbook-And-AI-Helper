@@ -11,7 +11,7 @@ const slideshowBlock = app.match(/aria-label="Featured cookbook and food photogr
 const failures = [];
 
 if (!sectionBlock) failures.push('The knowledge section image map is missing');
-if (!slideshowBlock) failures.push('The homepage slideshow is missing');
+if (!slideshowBlock || !dailySelectionBlock) failures.push('The daily homepage slideshow is missing');
 
 const sectionPhotos = sectionBlock
   ? [...sectionBlock[0].matchAll(/src: 'images\/food\/(photo-[^']+\.webp)'/g)].map(match => match[1])
@@ -22,8 +22,10 @@ const slidePhotos = slideshowBlock
 
 if (sectionPhotos.length !== 16) failures.push('Expected 16 section photographs; found ' + sectionPhotos.length);
 if (new Set(sectionPhotos).size !== sectionPhotos.length) failures.push('Knowledge sections reuse one or more photographs');
-if (slidePhotos.length !== 4) failures.push('Expected four distinct slideshow photographs; found ' + slidePhotos.length);
-if (new Set(slidePhotos).size !== slidePhotos.length) failures.push('The homepage slideshow repeats one or more photographs');
+if (slidePhotos.length < 5) failures.push('Expected at least five curated photographs in the daily slideshow pool; found ' + slidePhotos.length);
+if (new Set(slidePhotos).size !== slidePhotos.length) failures.push('The homepage slideshow pool repeats one or more photographs');
+if (dailySelectionBlock && !/length: 4/.test(dailySelectionBlock[0])) failures.push('The homepage slideshow must select four photographs per day');
+if (dailySelectionBlock && !/dailyDayNumber \\+ offset/.test(dailySelectionBlock[0])) failures.push('The homepage slideshow must rotate photographs by date');
 if (slidePhotos.some(photo => sectionPhotos.includes(photo))) failures.push('A slideshow photograph is repeated in the knowledge section image set');
 
 for (const retired of [
@@ -151,4 +153,4 @@ if (failures.length) {
   console.error('Cookbook image verification failed:\n' + failures.join('\n'));
   process.exit(1);
 }
-console.log('Verified ' + localImageRefs.length + ' local food photographs, 16 unique knowledge-section photographs, four separate slideshow photographs, no known people-photo references, and both Android app icons.');
+console.log('Verified ' + localImageRefs.length + ' local food photographs, 16 unique knowledge-section photographs, a five-photo daily slideshow pool with four rotating selections, no known people-photo references, and both Android app icons.');
