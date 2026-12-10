@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "lastSyncedAt": null,
+  "source": "Public YouTube metadata only",
+  "channel": {
+    "id": "UCESaIz5i9XJp1Gk7OV_l28g",
+    "name": "LittleRedBigSmile",
+    "url": "https://m.youtube.com/channel/UCESaIz5i9XJp1Gk7OV_l28g",
+    "uploadsPlaylistId": "UUESaIz5i9XJp1Gk7OV_l28g"
+  },
+  "publicProfile": {
+    "creatorName": "LittleRedBigSmile",
+    "project": "Little Red's Big Cookbook And AI Helper",
+    "description": "Public creator channel associated with the cookbook app and independent music. This library contains public YouTube metadata only."
+  },
+  "coverage": {
+    "videosIndexed": 0,
+    "videosReported": null,
+    "videosComplete": false,
+    "playlistsIndexed": 4,
+    "musicTracksIndexed": 0,
+    "playlistsComplete": false,
+    "transcriptsIndexed": 0,
+    "note": "Initial verified playlist seed only. Automated public-channel metadata sync has not run yet."
+  },
+  "playlists": [
+    {
+      "id": "PLP6Bh2QOhlDM",
+      "title": "Love Songs",
+      "url": "https://www.youtube.com/playlist?list=PLP6Bh2QOhlDM",
+      "kind": "music",
+      "items": []
+    },
+    {
+      "id": "PLL6ycCI-V4bw",
+      "title": "Puff On This!",
+      "url": "https://www.youtube.com/playlist?list=PLL6ycCI-V4bw",
+      "kind": "unclassified",
+      "items": []
+    },
+    {
+      "id": "PLJFApLzOaNXQ",
+      "title": "Instrumentals & Beats",
+      "url": "https://www.youtube.com/playlist?list=PLJFApLzOaNXQ",
+      "kind": "music",
+      "items": []
+    },
+    {
+      "id": "PLdsayy-nZWw8",
+      "title": "Healing Frequencies By LittleRedBigSmile",
+      "url": "https://www.youtube.com/playlist?list=PLdsayy-nZWw8",
+      "kind": "music",
+      "items": []
+    }
+  ],
+  "videos": []
+}
