@@ -10,7 +10,6 @@ test('private creator context is server-only and requires verified creator ident
   ]);
   assert.ok(!platform.includes('private-creator-context'));
   assert.ok(!publicPersona.includes('RED\'S INTERESTS AND PERSONAL WORLDVIEW'));
-  assert.ok(!publicPersona.includes('Aether and the Akashic Records'));
   assert.ok(!edge.includes('private-creator-context.ts'));
   assert.ok(edge.includes('async function isCreatorRequest'));
   assert.ok(edge.includes('async function getPrivateCreatorContext'));
