@@ -195,7 +195,8 @@ test('assistant source citations display their titles as clickable links', async
 
 test('assistant explains local storage and third-party AI processing accurately', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
-  assert.ok(app.includes('Your heart-saved favourites, recipes, chat history, saved memories and gallery images are stored locally'));
+  assert.ok(app.includes('Heart-saved favourites, recipes, chat history and gallery images are stored locally'));
+  assert.ok(app.includes('Signed-in saved memories sync privately to that account; guest memories remain on this device.'));
   assert.ok(app.includes('your message and relevant recent conversation context are sent to an AI provider'));
   assert.ok(app.includes('Their own terms, privacy policies, retention and data-use practices apply'));
   assert.ok(app.includes('submitted data may be used to improve Google products'));
@@ -235,7 +236,7 @@ test('privacy wording does not falsely promise developer-inaccessible cloud stor
   assert.ok(app.includes('Your heart-saved favourites, recipes, chat history, saved memories and gallery images are stored locally'));
   assert.ok(app.includes('Photo analysis may send the photo and your question to Gemini, Kilo or Vexa'));
   assert.ok(app.includes('Their own terms, privacy policies, retention and data-use practices apply'));
-  assert.ok(app.includes('They are not automatically synced to a cloud account or another phone.'));
+  assert.ok(app.includes('These items are not all synced across devices, so keep a backup of anything important.'));
 });
 
 test('new page and card animations respect reduced-motion preferences', async () => {
@@ -300,7 +301,7 @@ test('all promised cookbook areas are reachable and have real content behind the
     ["heart", "Heart of Red"], ["budget", "Budget Kitchen"],
     ["community", "Community Homepage"],
     ["laughs", "The Laughs"], ["tips", "Tips & How To’s"],
-    ["assistant", "AI Helper"], ["live", "Live Voice"],
+    ["assistant", "AI Helper"], ["live", "Live Chat"],
     ["saved", "My Recipe Box"], ["gallery", "Gallery"]
   ]) {
     assert.ok(app.includes("['" + id + "', '" + label + "']"), 'Missing navigation item: ' + label);
