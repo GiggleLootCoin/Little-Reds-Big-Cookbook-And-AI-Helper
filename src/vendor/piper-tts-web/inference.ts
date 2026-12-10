@@ -1,6 +1,6 @@
 import { InferenceConfig, ProgressCallback, VoiceId } from "./types";
+import { MODEL_CACHE_BASE, ONNX_BASE, PATH_MAP, WASM_BASE } from "./fixtures";
 const ORT_MODULE_URL = "https://esm.sh/onnxruntime-web@1.22.0";
-import { MODEL_CACHE_BASE, ONNX_BASE, PATH_MAP, WASM_BASE } from './fixtures';
 import { readBlob, writeBlob } from './opfs';
 import { fetchBlob } from './http.js';
 import { pcm2wav } from './audio';
