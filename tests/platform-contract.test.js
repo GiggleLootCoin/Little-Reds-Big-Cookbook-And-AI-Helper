@@ -346,6 +346,7 @@ test('AI providers are tried sequentially and Gemini quota errors trigger a cool
   assert.ok(platform.includes('function markGeminiCooldown'));
   assert.ok(platform.includes('retryDelay'));
   assert.ok(platform.includes('if (!geminiCoolingDown()) providers.push'));
+  assert.ok(platform.includes('response.status === 429 || response.status >= 500'));
 });
 
 test('cookbook section and inspiration counts agree with the actual content', async () => {
