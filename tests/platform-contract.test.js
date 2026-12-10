@@ -281,7 +281,7 @@ test('public product copy uses the approved title and does not compare the voice
   assert.ok(app.includes('CREATED WITH LOVE BY <b>LittleRedBigSmile</b>'));
   assert.ok(app.includes('There’s no day-by-day meal plan here.'));
   assert.doesNotMatch(app, /ChatGPT Live/i);
-  assert.ok(readme.includes('Cloud neural voice playback'));
+  assert.ok(readme.includes('Piper neural voice playback'));
   assert.ok(readme.toLowerCase().includes('browser speech recognition'));
   assert.doesNotMatch(readme, /device speech synthesis|KittenTTS/i);
 });
@@ -421,11 +421,11 @@ test('photo analysis has timed Gemini, free Kilo vision and Vexa fallbacks', () 
 });
 
 
-test('cloud voice failure never silently switches to a different Android speaker', async () => {
+test('offline Piper voice failure never silently switches to Android text-to-speech', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const voice = app.slice(app.indexOf('async function speakReply('), app.indexOf('function readTranslatedPage()'));
-  assert.ok(voice.includes('Your selected voice is temporarily unavailable'));
-  assert.ok(voice.includes('rather than switching speakers'));
+  assert.ok(voice.includes('The offline Piper voice could not start'));
+  assert.ok(voice.includes('Piper offline voice'));
   assert.doesNotMatch(voice, /window\\.speechSynthesis|new SpeechUtterance\\(clean\\)|speechEngine\\.speak\\(utterance\\)/);
   assert.ok(voice.includes('if (handsFreeRef.current) window.setTimeout(() => mic(), 900)'));
 });
