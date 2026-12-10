@@ -48,11 +48,12 @@ test('original cookbook cover stays intact in the responsive header and is used 
 });
 test('homepage uses the creator-supplied cookbook cover, never a food photo as the book cover', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  const slideData = app.slice(app.indexOf('const dailyHeroSlides = ['), app.indexOf('const dailySweetPool = ['));
   const homeStart = app.indexOf('aria-label="Featured cookbook and food photography"');
   assert.ok(homeStart >= 0, 'homepage cover feature must be present');
   const homeSection = app.slice(homeStart, homeStart + 2200);
-  assert.match(homeSection, /appImage\('images\/cookbook-cover-original\.png'\)/, 'homepage slideshow must include the original cookbook cover artwork');
-  assert.match(homeSection, /cover: true/, 'original cover slide must be explicitly identified as the cover');
+  assert.match(slideData, /appImage\('images\/cookbook-cover-original\.png'\)/, 'homepage slideshow data must include the original cookbook cover artwork');
+  assert.match(slideData, /cover: true/, 'original cover slide must be explicitly identified as the cover');
   assert.match(homeSection, /slide\.cover \? 'slide-cover-image'/, 'original cover must use the dedicated contain-fit cover styling');
 });
 
@@ -87,15 +88,18 @@ test('homepage slideshow has four unique photographs separate from recipe cards 
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const downloader = await readFile(new URL('../scripts/fetch-food-images.mjs', import.meta.url), 'utf8');
   const map = app.match(/const knowledgeSectionImages:[\s\S]*?\n};/);
-  const slideshow = app.match(/aria-label="Featured cookbook and food photography"[\s\S]*?\]\.map/);
-  assert.ok(map && slideshow, 'homepage slideshow and knowledge photo map must exist');
+  const pool = app.match(/const dailyEditorialPhotoPool = \[([\s\S]*?)\n  \];/);
+  const dailySelection = app.match(/const dailyEditorialPhotos = Array\.from\(\{ length: 4 \}[\s\S]*?\n  \}\);/);
+  assert.ok(map && pool && dailySelection, 'homepage slideshow and knowledge photo map must exist');
   const sectionIds = [...map[0].matchAll(/src: 'images\/food\/(photo-[^']+)\.webp'/g)].map(match => match[1]);
-  const slideIds = [...slideshow[0].matchAll(/images\/food\/(photo-[^'"]+)\.webp/g)].map(match => match[1]);
-  assert.equal(slideIds.length, 4, 'homepage must have four food photographs plus the original cover');
-  assert.equal(new Set(slideIds).size, 4, 'slideshow photographs must all be different');
-  assert.ok(slideIds.every(id => !sectionIds.includes(id)), 'slideshow photographs must not repeat section photographs');
-  for (const id of slideIds) assert.ok(downloader.includes(id), 'slideshow photograph must be bundled locally: ' + id);
-  assert.doesNotMatch(slideshow[0], /images\/lasagne\.webp|images\/prawn-pasta\.webp|images\/roast-chicken\.webp|images\/tomato-soup\.webp/, 'slideshow must not reuse the recipe-card image copies');
+  const poolIds = [...pool[1].matchAll(/id: '(photo-[^']+)'/g)].map(match => match[1]);
+  assert.ok(poolIds.length >= 5, 'daily slideshow must have a pool of at least five distinct curated photographs');
+  assert.equal(new Set(poolIds).size, poolIds.length, 'daily slideshow photo pool must not contain duplicates');
+  assert.match(dailySelection[0], /length: 4/, 'four food photographs must be selected for each day');
+  assert.match(dailySelection[0], /dailyDayNumber \+ offset/, 'the selected slideshow images must rotate by date');
+  assert.ok(poolIds.every(id => !sectionIds.includes(id)), 'slideshow photographs must not repeat knowledge-section photographs');
+  for (const id of poolIds) assert.ok(downloader.includes(id), 'slideshow photograph must be bundled locally: ' + id);
+  assert.doesNotMatch(pool[1], /photo-1702896287488|photo-1572015124294|photo-1519699788450|photo-1687020835955|photo-1764397557799/, 'slideshow must not reuse recipe-card image copies');
 });
 
 test('recipe cards use matching replacement photos and remove inaccurate old dishes', async () => {
