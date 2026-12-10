@@ -1372,23 +1372,19 @@ function App() {
   }, [dailyDateKey]);
   const dailyDateParts = dailyDateKey.split('-').map(Number);
   const dailyDayNumber = Math.floor(Date.UTC(dailyDateParts[0], dailyDateParts[1] - 1, dailyDateParts[2]) / 86400000);
-  // Keep the original cookbook cover, then reshuffle four dedicated editorial photographs each day.
-  const dailyEditorialPhotos = [
-    { image: appImage('images/food/photo-1739790397103-f1736c44235a.webp'), title: 'Homemade Lasagne', eyebrow: 'COMFORT FOOD · ITALIAN-INSPIRED', copy: 'Layers of pasta, rich tomato sauce and a golden baked top.' },
-    { image: appImage('images/food/photo-1696177004990-d565c634f935.webp'), title: 'Prawn Pasta', eyebrow: 'FRESHLY PREPARED · SEAFOOD', copy: 'A colourful pasta dish with prawns, ready for a lovely meal.' },
-    { image: appImage('images/food/photo-1630564510761-a560db92a09b.webp'), title: 'Roast Chicken', eyebrow: 'A FAMILY FAVOURITE', copy: 'Golden roast chicken, photographed as a real finished dish.' },
-    { image: appImage('images/food/photo-1673021889619-0677506b56ac.webp'), title: 'Homemade Tomato Soup', eyebrow: 'SIMPLE · COMFORTING · BUDGET-FRIENDLY', copy: 'A warming bowl made for dipping, sharing and enjoying.' }
-  ];
-  const dailyEditorialOrder = [...dailyEditorialPhotos].map((slide, index) => ({
-    slide,
-    score: Math.sin((dailyDayNumber + 1) * 12.9898 + (index + 1) * 78.233) * 43758.5453
-  })).sort((a, b) => (a.score - Math.floor(a.score)) - (b.score - Math.floor(b.score)));
+  // Choose a fresh, repeatable set of four recipe-led slides for each local calendar day.
+  const dailySavouryPool = recipeData;
+  const dailyDishIndex = ((dailyDayNumber % dailySavouryPool.length) + dailySavouryPool.length) % dailySavouryPool.length;
+  const kitchenDishOfDay = dailySavouryPool[dailyDishIndex];
+  const dailyEditorialPhotos = Array.from({ length: Math.min(4, Math.max(0, dailySavouryPool.length - 1)) }, (_, offset) => {
+    const index = (dailyDishIndex + offset + 1) % dailySavouryPool.length;
+    const recipe = dailySavouryPool[index];
+    return { image: recipe.image, title: recipe.name, eyebrow: recipe.region ? 'FROM THE COOKBOOK · ' + String(recipe.region).toUpperCase() : 'TODAY’S KITCHEN INSPIRATION', copy: recipe.intro || 'A delicious idea to explore in the kitchen.', recipe };
+  });
   const dailyHeroSlides = [
     { image: appImage('images/cookbook-cover-original.png'), title: 'Little Red’s Big Cookbook', eyebrow: 'THE ORIGINAL EDITION', copy: 'A beautiful collection of food, ideas and inspiration by LittleRedBigSmile.', recipe: null, cover: true },
-    ...dailyEditorialOrder.map(({ slide }) => ({ ...slide, recipe: null, cover: false }))
+    ...dailyEditorialPhotos.map(slide => ({ ...slide, cover: false }))
   ];
-  const dailySavouryPool = recipeData;
-  const kitchenDishOfDay = dailySavouryPool[((dailyDayNumber % dailySavouryPool.length) + dailySavouryPool.length) % dailySavouryPool.length];
   const dailySweetPool = [
     { id:'sweet-crepes', image:'https://www.therandomrecipe.com/_next/image?q=75&url=https%3A%2F%2Fd2aq0yf1s46hyj.cloudfront.net%2Ftherandomrecipe%2F132.png&w=1920' },
     { id:'sweet-baklava', image:'https://static.wixstatic.com/media/99649a_8eb4888b2cb84741bcf6bbf9eadaa055~mv2.jpg/v1/fill/w_980%2Ch_722%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/99649a_8eb4888b2cb84741bcf6bbf9eadaa055~mv2.jpg' },
@@ -1396,7 +1392,7 @@ function App() {
   ].map(item => ({ ...sweetTreats.find(treat => treat.id === item.id)!, image:item.image })).filter(item => item.id);
   const sweetTreatOfDay = dailySweetPool[((dailyDayNumber % dailySweetPool.length) + dailySweetPool.length) % dailySweetPool.length];
   const welcomeName = String(authUser?.user_metadata?.full_name || authUser?.user_metadata?.name || authUser?.user_metadata?.display_name || "there").trim().split(/\s+/)[0] || "there";
-  const [heroSlide, setHeroSlide] = useState(() => { const now = new Date(); const day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000); return ((day % 5) + 5) % 5; });
+  const [heroSlide, setHeroSlide] = useState(0);
   const [page, setPage] = useState(() => new URLSearchParams(window.location.search).has('kitchen') ? 'public-kitchen' : 'home'),
     [menuOpen, setMenuOpen] = useState(false),
     [gallery, setGallery] = useState<GalleryImage[]>([]),
@@ -2618,13 +2614,7 @@ function App() {
           <section className="opening-slideshow" aria-label="Featured cookbook and food photography">
                 {/* cover slide uses slide.cover ? 'slide-cover-image' so its artwork stays fully visible */}
             <div className="opening-slide-frame">
-              {[
-                { image: appImage('images/cookbook-cover-original.png'), title: 'Little Red’s Big Cookbook', eyebrow: 'THE ORIGINAL EDITION', copy: 'A beautiful collection of food, ideas and inspiration by LittleRedBigSmile.', cover: true, recipe: null },
-                { image: appImage('images/food/photo-1739790397103-f1736c44235a.webp'), title: 'Homemade Lasagne', eyebrow: 'COMFORT FOOD · ITALIAN-INSPIRED', copy: 'Layers of pasta, rich tomato sauce and a golden baked top.', cover: false, recipe: null },
-                { image: appImage('images/food/photo-1696177004990-d565c634f935.webp'), title: 'Prawn Pasta', eyebrow: 'FRESHLY PREPARED · SEAFOOD', copy: 'A colourful pasta dish with prawns, ready for a lovely meal.', cover: false, recipe: null },
-                { image: appImage('images/food/photo-1630564510761-a560db92a09b.webp'), title: 'Roast Chicken', eyebrow: 'A FAMILY FAVOURITE', copy: 'Golden roast chicken, photographed as a real finished dish.', cover: false, recipe: null },
-                { image: appImage('images/food/photo-1673021889619-0677506b56ac.webp'), title: 'Homemade Tomato Soup', eyebrow: 'SIMPLE · COMFORTING · BUDGET-FRIENDLY', copy: 'A warming bowl made for dipping, sharing and enjoying.', cover: false, recipe: null }
-              ].map((slide, index) => ({ slide, index, score: index === 0 ? -1 : Math.sin((dailyDayNumber + 1) * 12.9898 + index * 78.233) * 43758.5453 })).sort((a, b) => (a.score - Math.floor(a.score)) - (b.score - Math.floor(b.score))).map(({ slide }, index) => (
+              {dailyHeroSlides.map((slide, index) => (
 
                 <div key={index} className={'opening-slide ' + (heroSlide === index ? 'is-active' : '') + (slide.cover ? ' is-cover' : '')} aria-hidden={heroSlide !== index}>
                   {slide.cover && <div className="opening-slide-cover-backdrop" style={{ backgroundImage: `url("${slide.image}")` }} aria-hidden="true"/>}
@@ -2632,7 +2622,7 @@ function App() {
                   <div className="opening-slide-shade"/>
                   <div className="opening-slide-caption">
                     <small>{slide.eyebrow}</small><h2>{slide.title}</h2><p>{slide.copy}</p>
-                    {slide.recipe && <button className="slide-cta" onClick={() => { void trackCookbookUse(); setActive(slide.recipe); setServings(slide.recipe.servings); }}>VIEW THIS RECIPE <span>↗</span></button>}
+                    {slide.recipe && <button className="slide-cta" onClick={() => { void trackCookbookUse(); setActive(slide.recipe); setServings(slide.recipe.servings || 4); }}>VIEW THIS RECIPE <span>↗</span></button>}
                     {slide.cover && <button className="slide-cta" onClick={() => setPage('book')}>EXPLORE THE COOKBOOK <span>↗</span></button>}
                   </div>
                 </div>
