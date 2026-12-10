@@ -110,6 +110,7 @@ export default function AuthScreen({ user, onContinue }: Props) {
 
     setProfileBusy(true); setError(''); setMessage('');
     let uploadedPath = '';
+    let metadataSaveFailed = false;
     try {
       let nextAvatarPath = avatarRemoved ? null : (avatarPath || null);
       if (selectedAvatar) {
@@ -134,7 +135,7 @@ export default function AuthScreen({ user, onContinue }: Props) {
       const { error: metadataError } = await supabase.auth.updateUser({
         data: { username: cleanUsername, display_name: displayName.trim(), avatar_url: nextAvatarPath, email_opt_in: emailOptIn },
       });
-      if (metadataError) console.warn('Profile saved, but auth display metadata did not refresh:', metadataError.message);
+      if (metadataError) { metadataSaveFailed = true; console.warn('Profile saved, but auth metadata did not refresh:', metadataError.message); }
 
       if ((avatarRemoved || selectedAvatar) && avatarPath) await supabase.storage.from(AVATAR_BUCKET).remove([avatarPath]);
       setAvatarPath(nextAvatarPath || '');
@@ -145,7 +146,7 @@ export default function AuthScreen({ user, onContinue }: Props) {
       setAvatarPreview('');
       setSelectedAvatar(null);
       setAvatarRemoved(false);
-      setMessage('Your profile has been saved.');
+      setMessage(metadataSaveFailed ? 'Your profile was saved, but your email preference could not be updated. Please save again.' : 'Your profile has been saved.');
     } catch (e: any) {
       if (uploadedPath) await supabase.storage.from(AVATAR_BUCKET).remove([uploadedPath]);
       if (e?.code === '23505') setError('That username is already taken. Try another one.');
