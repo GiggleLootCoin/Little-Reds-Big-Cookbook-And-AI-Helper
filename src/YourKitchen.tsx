@@ -105,6 +105,7 @@ export default function YourKitchen({user,onSignIn}:Props){
    .yk-editor-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
    @media(max-width:620px){.yk-profile-row{align-items:flex-end;gap:12px;padding:0 14px 16px;margin-top:-42px}.yk-avatar{width:86px;height:86px;flex-basis:86px;border-width:3px}.yk-identity h1{font-size:23px}.yk-handle{font-size:12px}.yk-actions{padding:0 14px 16px;gap:7px}.yk-action{padding:9px 13px;font-size:12px}.yk-editor-grid{grid-template-columns:1fr}.yk-cover{height:145px}.yk-nav{padding:0 8px}.yk-tenure{padding:14px;gap:10px}.yk-tenure-number{min-width:62px;font-size:27px}.yk-tenure-copy p{font-size:12px}}
   `}</style>
+  <p style={{margin:"0 0 16px",textAlign:"center",color:"#e4c9c0",fontSize:14,fontWeight:700,letterSpacing:".02em"}}>The Place To Be You And Share What You Do! (If You’d Like)</p>
   <div className="yk-channel">
    <div className="yk-cover" style={preview?{backgroundImage:`url("${preview}")`}:{}}>
     {!preview&&<div style={{position:'absolute',inset:0,display:'grid',placeItems:'center',color:'#f0c9ba',fontWeight:900,letterSpacing:'.2em',fontSize:12}}>YOUR CREATOR SPACE</div>}
