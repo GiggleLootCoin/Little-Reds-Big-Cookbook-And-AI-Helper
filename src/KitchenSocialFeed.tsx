@@ -16,7 +16,7 @@ export default function KitchenSocialFeed({displayName='',userId,ownerUserId,rea
  const load=async()=>{
   let postQuery=supabase.from('kitchen_posts').select('*').order('created_at',{ascending:false}).limit(60);if(ownerUserId)postQuery=postQuery.eq('owner_user_id',ownerUserId);if(readOnly)postQuery=postQuery.eq('visibility','public').eq('moderation_status','approved');const [p,h,c]=await Promise.all([postQuery,supabase.from('kitchen_post_hearts').select('post_id'),supabase.from('kitchen_post_comments').select('*').order('created_at').limit(500)]);
   if(p.error){setNotice('Could not load posts: '+p.error.message);return;}
-  const rows=p.data||[],paths=rows.map((x:any)=>x.media_path).filter(Boolean);let signedData:any[]=[];
+  const rows=p.data||[],paths=rows.map((x:any)=>x.media_path).filter((path:any):path is string=>Boolean(path));let signedData:any[]=[];
   if(paths.length){const signed=await supabase.storage.from('kitchen-social').createSignedUrls(paths,3600);if(signed.error)setNotice('Post media could not be opened: '+signed.error.message);signedData=signed.data||[];}
   const mediaUrls:Record<string,string>={};signedData.forEach((x:any)=>{if(x.path&&x.signedUrl)mediaUrls[x.path]=x.signedUrl;});
   const counts:Record<string,number>={};(h.data||[]).forEach((x:any)=>counts[x.post_id]=(counts[x.post_id]||0)+1);
