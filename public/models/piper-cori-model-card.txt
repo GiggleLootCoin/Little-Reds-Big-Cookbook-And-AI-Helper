@@ -1,0 +1,15 @@
+Piper voice model: en_GB-cori-medium
+Language: en_GB (English, Great Britain)
+Speakers: 1
+Quality: medium
+Sample rate: 22,050 Hz
+
+Voice/model source:
+- Piper voices repository: https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_GB/cori/medium
+- The model repository is identified as MIT-licensed.
+- The Cori voice is associated with Cori Samuel, a LibriVox volunteer reader. The source model card identifies the underlying Hi-Fi Multi-Speaker English TTS Dataset (OpenSLR 109) and its CC BY 4.0 licence; the recordings are derived from public-domain LibriVox audiobooks.
+
+Attribution:
+"Voice model: Piper en_GB-cori-medium (Cori), from rhasspy/piper-voices. Dataset: Hi-Fi Multi-Speaker English TTS Dataset (NVIDIA Corporation, OpenSLR 109), CC BY 4.0; voice recordings associated with Cori Samuel's public-domain LibriVox reading."
+
+This app obtains the model through a SHA-256-verified GitHub release mirror and serves the model from its own GitHub Pages site. It does not download voice models from Hugging Face at runtime.
