@@ -1,0 +1,112 @@
+/* Premium finish layer — additive, phone-first refinements. */
+:root {
+  color-scheme: dark;
+  --lr-ink: #fff5ed;
+  --lr-muted: #d8c3b7;
+  --lr-line: rgba(231, 190, 157, .28);
+  --lr-glass: rgba(24, 15, 20, .72);
+  --lr-glass-strong: rgba(20, 12, 17, .92);
+  --lr-red: #a93649;
+  --lr-red-bright: #d45b63;
+  --lr-gold: #e5bd91;
+}
+.cookbook-welcome {
+  color: var(--lr-ink) !important;
+  background: linear-gradient(145deg, rgba(55, 25, 32, .82), rgba(15, 11, 15, .78)) !important;
+  border: 1px solid rgba(226, 180, 143, .42) !important;
+  border-left: 3px solid #c45a59 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 16px 42px rgba(0,0,0,.2), inset 0 1px rgba(255,255,255,.06) !important;
+  backdrop-filter: blur(9px) saturate(1.12);
+  -webkit-backdrop-filter: blur(9px) saturate(1.12);
+}
+.cookbook-welcome-slogan,
+.cookbook-welcome-back,
+.cookbook-welcome-back strong {
+  color: #fff0e4 !important;
+  text-shadow: 0 1px 12px rgba(0,0,0,.28) !important;
+}
+.home-quick-actions button {
+  min-height: 78px !important;
+  border: 1px solid rgba(236, 197, 164, .4) !important;
+  background: linear-gradient(145deg, rgba(75, 37, 45, .62), rgba(24, 17, 23, .68)) !important;
+  box-shadow: 0 8px 22px rgba(0,0,0,.18), inset 0 1px rgba(255,255,255,.08) !important;
+  transition: transform .18s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease !important;
+}
+.home-quick-actions .quick-ai {
+  background: linear-gradient(145deg, rgba(133, 42, 57, .7), rgba(42, 19, 27, .72)) !important;
+}
+.home-quick-actions .quick-chat {
+  background: linear-gradient(145deg, rgba(65, 48, 58, .72), rgba(24, 18, 25, .72)) !important;
+}
+.home-quick-actions button .quick-action-title {
+  color: #fff8f0 !important;
+  text-shadow: 0 1px 8px rgba(0,0,0,.28);
+}
+.home-quick-actions button > b {
+  color: #f0d8c4 !important;
+}
+.community-stats-wrap {
+  border-color: rgba(226, 188, 153, .3) !important;
+  background: rgba(18, 13, 18, .55) !important;
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+}
+.ai-food-for-thought { display: none !important; }
+button, a, input, select, textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+button:focus-visible, a:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid #f0c79e !important;
+  outline-offset: 3px !important;
+}
+button:not(:disabled) {
+  transition: filter .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+@media (hover: hover) and (pointer: fine) {
+  .home-quick-actions button:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255, 218, 183, .7) !important;
+    box-shadow: 0 12px 28px rgba(0,0,0,.25), inset 0 1px rgba(255,255,255,.1) !important;
+  }
+}
+@media (max-width: 620px) {
+  .home-quick-actions {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+    width: calc(100% - 16px) !important;
+  }
+  .home-quick-actions button {
+    min-height: 76px !important;
+    padding: 9px 5px !important;
+    border-radius: 12px !important;
+  }
+  .home-quick-actions button .quick-action-title {
+    font-size: clamp(9px, 2.7vw, 11px) !important;
+    letter-spacing: .015em !important;
+  }
+  .home-quick-actions button > b {
+    font-size: clamp(7px, 2vw, 8px) !important;
+    line-height: 1.25 !important;
+  }
+  .cookbook-welcome {
+    margin-inline: 10px !important;
+    padding: 15px !important;
+  }
+}
+@media (max-width: 350px) {
+  .home-quick-actions { gap: 4px !important; width: calc(100% - 12px) !important; }
+  .home-quick-actions button { min-height: 72px !important; padding-inline: 3px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
