@@ -233,7 +233,8 @@ test('personal Recipe Box stores user-created recipes locally and supports backu
 
 test('privacy wording does not falsely promise developer-inaccessible cloud storage', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
-  assert.ok(app.includes('Your heart-saved favourites, recipes, chat history, saved memories and gallery images are stored locally'));
+  assert.ok(app.includes('Heart-saved favourites, recipes, chat history and gallery images are stored locally'));
+  assert.ok(app.includes('Signed-in saved memories sync privately to that account; guest memories remain on this device.'));
   assert.ok(app.includes('Photo analysis may send the photo and your question to Gemini, Kilo or Vexa'));
   assert.ok(app.includes('Their own terms, privacy policies, retention and data-use practices apply'));
   assert.ok(app.includes('These items are not all synced across devices, so keep a backup of anything important.'));
