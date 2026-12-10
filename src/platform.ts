@@ -158,6 +158,7 @@ const LANGUAGE_NAMES: Record<string, string> = {
   hi: 'Hindi', 'hi-IN': 'Hindi', zh: 'Mandarin Chinese', 'zh-CN': 'Mandarin Chinese',
   ja: 'Japanese', 'ja-JP': 'Japanese', 'ko-KR': 'Korean', 'ru-RU': 'Russian',
   'tr-TR': 'Turkish', 'sv-SE': 'Swedish', 'el-GR': 'Greek',
+  'is-IS': 'Icelandic', 'no-NO': 'Norwegian', 'da-DK': 'Danish', 'fi-FI': 'Finnish', 'fo-FO': 'Faroese',
   'runic-elder': 'Elder Futhark runes (historical writing system; write in runes and include transliteration or an English gloss when needed)',
   'runic-younger': 'Younger Futhark runes (historical writing system; write in runes and include transliteration or an English gloss when needed)',
 };
