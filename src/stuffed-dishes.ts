@@ -1,4 +1,4 @@
-import { appImage } from './recipe-image';
+const appImage = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
 
 export const stuffedDishes = [
   {
