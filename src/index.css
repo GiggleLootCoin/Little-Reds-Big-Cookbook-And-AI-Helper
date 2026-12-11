@@ -6442,3 +6442,163 @@ body{background:transparent!important}
  .editorial-home>.home-quick-actions{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(prefers-reduced-motion:reduce){.editorial-home .opening-slide-frame>img{animation:none}}
+
+
+/* 2026-12-11 RESPONSIVE REBUILD — shared layout rules for the whole cookbook */
+:root{
+  --lr-page-max:1440px;
+  --lr-gutter:clamp(14px,3vw,42px);
+  --lr-glass:rgba(20,14,18,.78);
+  --lr-glass-strong:rgba(17,12,16,.91);
+  --lr-stroke:rgba(231,190,157,.24);
+  --lr-focus:#f0bd8d;
+}
+html{min-width:320px;scroll-padding-top:100px;scroll-behavior:smooth}
+body{
+  min-width:320px!important;
+  overflow-x:clip!important;
+  background:#100b0e!important;
+  color:#fff2e9!important;
+}
+#root{min-height:100svh;isolation:isolate}
+body> .winter-atmosphere{
+  position:fixed!important;inset:0!important;
+  width:100vw!important;height:100vh!important;height:100dvh!important;
+  display:block!important;overflow:hidden!important;
+  z-index:0!important;pointer-events:none!important;
+  background:#100b0e!important;
+}
+body>.winter-atmosphere img.winter-fireplace-backdrop{
+  position:absolute!important;inset:-2%!important;
+  width:104%!important;height:104%!important;
+  max-width:none!important;max-height:none!important;
+  object-fit:cover!important;object-position:center center!important;
+  filter:blur(25px) brightness(.48) saturate(.9)!important;
+  opacity:.76!important;transform:scale(1.035)!important;
+}
+body>.winter-atmosphere img.winter-fireplace-gif{
+  position:absolute!important;inset:0!important;
+  display:block!important;width:100%!important;height:100%!important;
+  max-width:100%!important;max-height:100%!important;
+  object-fit:contain!important;object-position:center center!important;
+  padding:0!important;margin:0!important;border:0!important;border-radius:0!important;
+  box-shadow:none!important;background:transparent!important;
+  filter:brightness(1) saturate(1.08)!important;opacity:1!important;
+}
+body>.winter-atmosphere .winter-atmosphere-shade{
+  position:absolute!important;inset:0!important;
+  background:linear-gradient(180deg,rgba(8,5,8,.04),rgba(8,5,8,.13) 72%,rgba(8,5,8,.22))!important;
+  pointer-events:none!important;
+}
+.app{
+  position:relative!important;z-index:1!important;isolation:isolate!important;
+  width:100%!important;max-width:none!important;min-height:100svh!important;
+  padding-bottom:clamp(76px,9vw,118px)!important;
+  overflow:clip!important;background:transparent!important;
+}
+.app main,.app section,.app article,.app aside{min-width:0}
+.app main.content,.app main.detail,.app main.places-page{
+  width:min(var(--lr-page-max),calc(100% - 2 * var(--lr-gutter)))!important;
+  margin-inline:auto!important;box-sizing:border-box!important;
+  background:rgba(13,10,13,.68)!important;
+  border:1px solid rgba(231,190,157,.12)!important;
+  border-radius:clamp(13px,1.5vw,22px)!important;
+  box-shadow:0 16px 48px rgba(0,0,0,.18)!important;
+  backdrop-filter:blur(9px)!important;-webkit-backdrop-filter:blur(9px)!important;
+}
+.app main.content{padding:clamp(20px,3.4vw,48px)!important}
+.app .grid,.app .collection-grid,.app .daily-picks-grid{
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr))!important;
+  gap:clamp(12px,1.6vw,22px)!important;
+}
+.app .card,.app .collection-card,.app .place-card,.app .gallery-card{
+  min-width:0!important;max-width:100%!important;overflow:hidden!important;
+}
+.app img,.app video,.app iframe{max-width:100%}
+.app input,.app textarea,.app select,.app button{max-width:100%;font:inherit}
+.app input,.app textarea,.app select{min-width:0}
+.app button,.app a{touch-action:manipulation}
+.app .cookbook-cover-header,.app header{max-width:100%;box-sizing:border-box}
+.app .cookbook-header-controls{max-width:100%;box-sizing:border-box}
+.app .cookbook-header-controls nav{overscroll-behavior-x:contain;scrollbar-width:thin}
+.app [role=dialog],.app dialog,.app .modal,.app .install-modal,.app .cookbook-share-modal{
+  box-sizing:border-box!important;max-width:min(100vw - 24px,760px)!important;
+  max-height:min(88svh,900px)!important;overflow:auto!important;
+  overscroll-behavior:contain!important;
+}
+.app :focus-visible{outline:2px solid var(--lr-focus)!important;outline-offset:3px!important}
+.app .editorial-home,.app .content,.app .detail,.app .places-page{
+  background:rgba(12,9,12,.28)!important;
+}
+.app .editorial-home>.home-quick-actions,
+.app .editorial-home .opening-slideshow,
+.app .editorial-home .signature-cover,
+.app .editorial-home .daily-picks-grid,
+.app .editorial-home .red-welcome-letter,
+.app .editorial-home .editorial-feature,
+.app .editorial-home .collection-preview,
+.app .editorial-home .ingredient-callout,
+.app .editorial-home .companion-strip{
+  max-width:var(--lr-page-max)!important;
+}
+.app .card,.app .collection-card,.app .daily-pick-card,.app .feature-main,
+.app .side-recipe,.app .book-recipe,.app .tips-topic,.app .tips-guide,
+.app .information-page>section,.app .information-page>article{
+  background:linear-gradient(145deg,rgba(37,25,31,.86),rgba(16,12,16,.86))!important;
+  border-color:var(--lr-stroke)!important;
+  backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
+}
+.app .cardbody p,.app .content>p,.app .information-page p{overflow-wrap:anywhere}
+.app .chatlayout,.app .columns,.app .feature-layout{min-width:0}
+.app .chatlayout>*{min-width:0}
+.app table{display:block;max-width:100%;overflow-x:auto}
+@media(min-width:1500px){
+  .app .editorial-home{padding-inline:max(0px,calc((100vw - 1480px)/2))}
+}
+@media(max-width:900px){
+  .app .grid,.app .collection-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .app main.content{padding:clamp(16px,3vw,26px)!important}
+  .app .chatlayout{grid-template-columns:minmax(0,1fr)!important}
+}
+@media(max-width:620px){
+  html{scroll-padding-top:75px}
+  .app{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
+  .app main.content,.app main.detail,.app main.places-page{
+    width:calc(100% - 16px)!important;border-radius:14px!important;
+    margin:8px auto!important;padding:17px 13px!important;
+  }
+  .app .grid,.app .collection-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+  .app .photo{height:clamp(118px,35vw,178px)!important}
+  .app .cardbody{padding:11px!important}
+  .app .cardbody h3{font-size:clamp(15px,4vw,19px)!important;overflow-wrap:anywhere}
+  .app .cardbody p{font-size:10px!important;line-height:1.55!important}
+  .app .opening-slide-frame{height:clamp(250px,72vw,390px)!important;min-height:250px!important}
+  .app .opening-slide-caption{left:10px!important;right:10px!important;max-width:none!important}
+  .app .signature-cover{grid-template-columns:minmax(0,1fr)!important}
+  .app .signature-copy,.app .signature-image{min-width:0!important}
+  .app .signature-image{min-height:250px!important}
+  .app .feature-layout,.app .ingredient-callout{grid-template-columns:minmax(0,1fr)!important}
+  .app .columns{grid-template-columns:minmax(0,1fr)!important}
+  .app .filters{display:grid!important;grid-template-columns:minmax(0,1fr)!important}
+  .app .filters>div{min-width:0!important;width:100%!important}
+  .app .chat form{display:flex;flex-wrap:wrap}
+  .app .chat form input{flex:1 1 180px;min-width:0}
+  .app .chat form button{flex:0 0 auto}
+  .app .book-toolbar{flex-wrap:wrap}
+  .app .home-quick-actions{min-width:0}
+  .app .community-stats-wrap{max-width:calc(100% - 18px)!important}
+  body>.winter-atmosphere img.winter-fireplace-gif{
+    width:100%!important;height:100%!important;object-fit:contain!important;
+    object-position:center center!important;
+  }
+}
+@media(max-width:370px){
+  .app .grid,.app .collection-grid{grid-template-columns:minmax(0,1fr)!important}
+  .app .photo{height:clamp(170px,58vw,230px)!important}
+  .app .editorial-home>.home-quick-actions{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  body>.winter-atmosphere img{animation:none!important}
+  .app *{scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
