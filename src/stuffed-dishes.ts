@@ -7,7 +7,7 @@ export const stuffedDishes = [
     region: 'United States',
     time: 35,
     servings: 4,
-    image: appImage('images/food/stuffed-blue-cheese-burger.jpg'),
+    image: appImage('images/food/stuffed-blue-cheese-burger.webp'),
     intro: 'A deeply seared, juicy burger hiding a rich, tangy blue-cheese centre, finished with caramelised onions and a glossy mustard sauce.',
     chefTip: 'Keep the cheese in the middle and seal every edge. Chill the formed patties for 10 minutes before cooking, and never press them down in the pan.',
     ingredients: [
