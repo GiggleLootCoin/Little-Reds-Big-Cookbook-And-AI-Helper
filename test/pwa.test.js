@@ -31,8 +31,8 @@ test('installable manifest uses the original cookbook cover with an Android-safe
   assert.ok(latestLogo.length > 1000000, 'the creator-uploaded high-resolution image asset must remain bundled in the public directory');
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
   assert.ok(html.includes('rel="manifest"'));
-  assert.match(html, /rel="icon" type="image\\/png"[^>]*href="\\.\\/images\\/cookbook-cover-original\\.png\\?v=20261211-cover-icon"/);
-  assert.match(html, /rel="apple-touch-icon"[^>]*href="\\.\\/images\\/cookbook-cover-original\\.png\\?v=20261211-cover-icon"/);
+  assert.ok(html.includes('rel="icon" type="image/png" sizes="1024x1024" href="./images/cookbook-cover-original.png?v=20261211-cover-icon"'));
+  assert.ok(html.includes('rel="apple-touch-icon" sizes="1024x1024" href="./images/cookbook-cover-original.png?v=20261211-cover-icon"'));
 });
 
 test('three primary actions and compact community counters appear above the homepage slideshow', async () => {
