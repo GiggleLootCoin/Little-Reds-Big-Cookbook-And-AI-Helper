@@ -125,9 +125,9 @@ let geminiCooldownUntil = 0;
 function geminiCoolingDown() {
   return Date.now() < geminiCooldownUntil;
 }
-function markGeminiCooldown(detail: string) {
+function markGeminiCooldown(detail: string, fallbackMs = 10 * 60 * 1000) {
   const retry = detail.match(/"retryDelay"\s*:\s*"([0-9.]+)s"/i);
-  const delayMs = retry ? Number(retry[1]) * 1000 : 10 * 60 * 1000;
+  const delayMs = retry ? Number(retry[1]) * 1000 : fallbackMs;
   geminiCooldownUntil = Math.max(geminiCooldownUntil, Date.now() + Math.min(delayMs, 24 * 60 * 60 * 1000));
 }
 
