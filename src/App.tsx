@@ -13,6 +13,7 @@ import CommunityModeration from './CommunityModeration';
 import ReportIssue from './ReportIssue';
 import AuthScreen from './AuthScreen';
 import { scaledIngredient, findIngredientMatches } from './recipe-utils.js';
+import { stuffedDishes } from './stuffed-dishes';
 import {
   ChefHat,
   Search,
@@ -920,7 +921,7 @@ const sweetTreats = [
 
 const seenRecipeIds = new Set<string>();
 const seenRecipeNames = new Set<string>();
-const data = [...recipeData, ...sweetTreats].filter((recipe) => {
+const data = [...recipeData, ...sweetTreats, ...stuffedDishes].filter((recipe) => {
   const id = String(recipe.id || '').trim().toLowerCase();
   const name = String(recipe.name || '').trim().toLowerCase().replace(/[^a-z0-9]+/g, ' ');
   if (!id || !name || seenRecipeIds.has(id) || seenRecipeNames.has(name)) return false;
@@ -944,6 +945,7 @@ const nav = [
   ['grow', 'Grow Your Own'],
   ['laughs', 'The Laughs'],
   ['discover', 'Recipes'],
+  ['stuffed', 'Stuffed & Filled'],
   ['holidays', 'Seasonal Meals'],
   ['sweets', 'Baking & Sweets'],
 
@@ -1827,6 +1829,7 @@ function App() {
     [region, query]
   );
   const matches = useMemo(() => findIngredientMatches(data, ingredients), [ingredients]);
+  const stuffedRecipeCollection = useMemo(() => data.filter(r => Array.isArray(r.tags) && r.tags.includes('stuffed')), []);
   function startNewChat() {
     const id = 'chat-' + Date.now() + '-' + Math.random().toString(36).slice(2,7);
     setActiveChatId(id);
@@ -3071,6 +3074,18 @@ function App() {
           </div>
           <section className="hydration-truth"><h2>Popular “hacks” that are not enough on their own</h2><ul><li><b>Charcoal from a barbecue:</b> not a safe drinking-water filter. Commercial activated-carbon cartridges are engineered and tested; random charcoal is not.</li><li><b>Sand, gravel and stones:</b> can trap dirt, not reliably disinfect water.</li><li><b>Boiling longer:</b> does not remove heavy metals, salt or chemicals and can concentrate some contaminants as water evaporates.</li><li><b>Clear water:</b> can still contain invisible pathogens or chemicals.</li><li><b>Adding lemon, vinegar or essential oils:</b> does not make unsafe water reliably safe.</li><li><b>Freezing:</b> does not reliably disinfect water.</li></ul></section>
           <section className="hydration-links"><h2>Further reading &amp; source notes</h2><p>Water treatment depends on the source and the contaminant. These original research and public-information pages provide additional detail on the methods described above:</p><ul><li><a href="https://www.cdc.gov/water-emergency/about/" target="_blank" rel="noopener noreferrer">CDC: How to Make Water Safe in an Emergency</a></li><li><a href="https://www.cdc.gov/global-water-sanitation-hygiene/about/about-household-water-treatment.html" target="_blank" rel="noopener noreferrer">CDC: Household Water Treatment</a></li><li><a href="https://www.epa.gov/ground-water-and-drinking-water/emergency-disinfection-drinking-water" target="_blank" rel="noopener noreferrer">US EPA: Emergency Disinfection of Drinking Water</a></li><li><a href="https://www.dwi.gov.uk/" target="_blank" rel="noopener noreferrer">UK Drinking Water Inspectorate: drinking-water advice</a></li></ul><p className="hydration-note">The key distinction is the contaminant: boiling can address many biological hazards, while dissolved chemicals, fuel, salt and metals need different treatment. No single kitchen method removes everything.</p></section>
+        </main>
+      ) : page === 'stuffed' ? (
+        <main className="content stuffed-dishes-page">
+          <small>THE STUFFED & FILLED COLLECTION</small>
+          <h1>A little surprise in every bite.</h1>
+          <p>From savoury centres and generous fillings to sweet little parcels and molten middles, this collection celebrates dishes with something lovely tucked inside.</p>
+          <section className="feature-panel" style={{ margin: '1.25rem 0 1.5rem', padding: '1.25rem', borderRadius: '18px' }}>
+            <h2>Something savoury. Something sweet. Always something inside.</h2>
+            <p>Explore stuffed burgers, filled vegetables, mushrooms, pastry parcels and desserts. Every recipe includes ingredients, clear steps and a little kitchen tip.</p>
+          </section>
+          <div className="preference-result-count">{stuffedRecipeCollection.length} stuffed and filled recipes in the collection.</div>
+          <div className="grid">{stuffedRecipeCollection.map(card)}</div>
         </main>
       ) : page === 'discover' ? (
         <main className="content">
