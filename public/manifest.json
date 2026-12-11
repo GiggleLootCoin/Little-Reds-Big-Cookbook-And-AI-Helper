@@ -11,13 +11,13 @@
   "orientation": "any",
   "icons": [
     {
-      "src": "./images/cookbook-cover-original.png",
+      "src": "./images/cookbook-cover-original.png?v=20261211-cover-icon",
       "sizes": "1024x1024",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./images/cookbook-cover-original.png",
+      "src": "./images/cookbook-cover-original.png?v=20261211-cover-icon",
       "sizes": "1024x1024",
       "type": "image/png",
       "purpose": "maskable"
