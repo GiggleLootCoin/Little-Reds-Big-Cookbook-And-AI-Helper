@@ -1,9 +1,13 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { mkdir } from 'node:fs/promises';
+import { mkdir, stat, readFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
 
 const baseUrl = 'http://127.0.0.1:4173/';
+const builtIconPath = new URL('../dist/images/cookbook-cover-original.png', import.meta.url);
+const builtIcon = await readFile(builtIconPath);
+assert.ok((await stat(builtIconPath)).size > 100000, 'The production build did not copy the original cookbook-cover PNG into dist/images.');
+assert.equal(builtIcon.toString('hex', 0, 8), '89504e470d0a1a0a', 'The production cookbook-cover asset is not a valid PNG.');
 const server = spawn('npm', ['run', 'preview', '--', '--host', '127.0.0.1', '--port', '4173', '--strictPort'], {
   stdio: 'ignore',
   env: { ...process.env, CI: 'true' }
@@ -99,7 +103,9 @@ try {
     String(icon.src).includes('cookbook-cover-original.png')
   );
   assert.ok(coverIcon, 'The cookbook-cover app icon is missing from the PWA manifest.');
-  const iconResponse = await context.request.get(new URL(coverIcon.src, manifestUrl).toString());
+  const iconUrl = new URL(coverIcon.src, manifestUrl);
+  assert.equal(iconUrl.pathname.endsWith('/images/cookbook-cover-original.png'), true, 'The PWA icon must resolve to the published cookbook-cover PNG path.');
+  const iconResponse = await context.request.get(iconUrl.toString());
   assert.ok(iconResponse.ok(), 'The cookbook-cover app icon URL is broken.');
   assert.match(iconResponse.headers()['content-type'] || '', /image\/png/i, 'Android must receive the real PNG cookbook cover, not an SVG wrapper or HTML fallback.');
   const iconBytes = await iconResponse.body();
