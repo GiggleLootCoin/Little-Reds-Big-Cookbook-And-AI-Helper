@@ -221,8 +221,8 @@ export default function AuthScreen({ user, onContinue }: Props) {
 
   const visibleAvatar = avatarPreview || (avatarRemoved ? '' : avatarUrl);
 
-  return <main style={{minHeight:'100svh',padding:'max(24px, env(safe-area-inset-top)) 18px max(24px, env(safe-area-inset-bottom))',boxSizing:'border-box',display:'grid',placeItems:'start center',overflowY:'auto',background:'radial-gradient(ellipse at 20% 10%,#301219,#08090b 65%)',color:'#f7eee9',fontFamily:'system-ui,sans-serif'}}>
-    <section style={{width:'min(100%,480px)',boxSizing:'border-box',padding:26,border:'1px solid #63303b',borderTop:'4px solid #d64b55',borderRadius:18,background:'#151114',boxShadow:'0 22px 70px #0009'}}>
+  return <main className="auth-screen" style={{minHeight:'100svh',padding:'max(24px, env(safe-area-inset-top)) 18px max(24px, env(safe-area-inset-bottom))',boxSizing:'border-box',display:'grid',placeItems:'start center',overflowY:'auto',background:'radial-gradient(ellipse at 20% 10%,#301219,#08090b 65%)',color:'#f7eee9',fontFamily:'system-ui,sans-serif'}}>
+    <section className="auth-card" style={{width:'min(100%,480px)',boxSizing:'border-box',padding:26,border:'1px solid #63303b',borderTop:'4px solid #d64b55',borderRadius:18,background:'#151114',boxShadow:'0 22px 70px #0009'}}>
       <p style={{fontSize:11,letterSpacing:3,color:'#f18a91',fontWeight:800}}>LITTLE RED’S BIG COOKBOOK</p>
       <p style={{fontSize:10,letterSpacing:1.5,color:'#d9a2a8',fontWeight:700,margin:'-4px 0 10px'}}>CREATED BY LittleRedBigSmile aka Red</p>
       <h1 style={{fontFamily:'Georgia,serif',fontWeight:400,fontSize:34,lineHeight:1.08,margin:'10px 0'}}>Your kitchen.<br/><em>Your account.</em></h1>
