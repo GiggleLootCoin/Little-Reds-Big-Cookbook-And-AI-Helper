@@ -189,7 +189,7 @@ async function downloadCuratedFoodPhotos() {
         // as a high-resolution fallback; never fall back to a tiny preview.
         const imageUrls = [info.url, info.thumburl].filter((value, index, all) => value && all.indexOf(value) === index);
         for (const imageUrl of imageUrls) {
-          for (let attempt = 1; attempt <= 5; attempt += 1) {
+          for (let attempt = 1; attempt <= 8; attempt += 1) {
             try {
               imageResponse = await fetch(imageUrl, {
                 headers: { 'User-Agent': userAgent, Accept: 'image/avif,image/webp,image/apng,image/*,*/*;q=0.8' },
@@ -199,7 +199,7 @@ async function downloadCuratedFoodPhotos() {
               if (imageResponse.ok && type.startsWith('image/')) break;
               lastImageError = new Error('HTTP ' + imageResponse.status + '; ' + (type || 'no content type'));
             } catch (error) { lastImageError = error; }
-            if (attempt < 5) await new Promise(resolve => setTimeout(resolve, attempt * 3500));
+            if (attempt < 8) await new Promise(resolve => setTimeout(resolve, attempt * 5000));
           }
           if (imageResponse && imageResponse.ok && (imageResponse.headers.get('content-type') || '').toLowerCase().startsWith('image/')) break;
         }
@@ -228,7 +228,8 @@ async function downloadCuratedFoodPhotos() {
     }
   }
 
-  await Promise.all(Array.from({ length: 4 }, () => worker()));
+  // Serialize Commons image transfers to avoid triggering HTTP 429 rate limits in CI.
+  await worker();
   if (credits.length !== curatedFoodPhotos.length) throw new Error('Not every recipe photo received source and licence metadata.');
 
   const rows = credits.map(item =>
