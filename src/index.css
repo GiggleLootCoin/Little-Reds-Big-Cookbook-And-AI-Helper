@@ -6602,3 +6602,39 @@ body>.winter-atmosphere .winter-atmosphere-shade{
   body>.winter-atmosphere img{animation:none!important}
   .app *{scroll-behavior:auto!important;transition-duration:.01ms!important}
 }
+
+
+/* Sign-in and account screens use the same responsive cookbook design language. */
+.auth-screen{
+  min-height:100svh!important;min-height:100dvh!important;
+  padding:clamp(18px,4vw,42px) max(14px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))!important;
+  place-items:center!important;overflow-x:hidden!important;
+  background:radial-gradient(ellipse at 50% 0%,rgba(111,43,57,.55),transparent 54%),rgba(8,7,10,.82)!important;
+  backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+}
+.auth-card{
+  width:min(100%,520px)!important;max-width:520px!important;
+  padding:clamp(18px,4vw,34px)!important;
+  border:1px solid rgba(231,190,157,.34)!important;border-top:3px solid #d65b62!important;
+  border-radius:clamp(14px,2.5vw,22px)!important;
+  background:linear-gradient(150deg,rgba(32,20,27,.97),rgba(13,11,15,.97))!important;
+  box-shadow:0 24px 80px rgba(0,0,0,.58)!important;
+}
+.auth-card input:not([type=checkbox]):not([type=file]),.auth-card select{
+  width:100%!important;min-width:0!important;min-height:48px!important;
+  box-sizing:border-box!important;font-size:16px!important;
+}
+.auth-card button{min-height:44px;touch-action:manipulation}
+.auth-card form{min-width:0}
+.auth-card label{min-width:0}
+.auth-card p,.auth-card small{overflow-wrap:anywhere}
+@media(max-width:520px){
+ .auth-screen{padding:12px max(10px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))!important}
+ .auth-card{padding:19px 16px!important;border-radius:15px!important}
+ .auth-card h1{font-size:clamp(28px,8vw,36px)!important}
+ .auth-card form{gap:11px!important}
+}
+@media(max-height:620px) and (orientation:landscape){
+ .auth-screen{place-items:start center!important}
+ .auth-card{margin:8px auto!important}
+}
