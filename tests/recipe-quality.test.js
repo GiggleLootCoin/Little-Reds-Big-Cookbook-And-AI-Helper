@@ -76,6 +76,30 @@ test('every cookbook recipe has unique data, a method and its own declared photo
 });
 
 
+test('every stuffed recipe has a unique local dish photograph', () => {
+  const source = readFileSync(new URL('../src/stuffed-dishes.ts', import.meta.url), 'utf8');
+  const recipes = [...source.matchAll(/id: '([^']+)'[\\s\\S]*?image: appImage\\('images\\/food\\/([^']+)'\\)/g)];
+  assert.equal(recipes.length, 5, 'all stuffed recipes must have photographs');
+  assert.equal(new Set(recipes.map(match => match[1])).size, recipes.length, 'stuffed recipe IDs must be unique');
+  assert.equal(new Set(recipes.map(match => match[2])).size, recipes.length, 'stuffed recipe photographs must be unique');
+  const downloader = readFileSync(new URL('../scripts/fetch-food-images.mjs', import.meta.url), 'utf8');
+  for (const match of recipes) {
+    const image = match[2];
+    if (image === 'stuffed-blue-cheese-burger.webp') {
+      assert.ok(existsSync(new URL('../public/images/food/' + image, import.meta.url)), 'blue-cheese burger photo must exist');
+    } else {
+      assert.ok(downloader.includes("file: '" + image + "'"), image + ' must be in the licensed photo manifest');
+    }
+  }
+});
+
+test('daily dish features rotate through the full savoury and sweet collections', () => {
+  const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  assert.ok(app.includes('const dailySavouryPool = [...recipeData, ...stuffedDishes];'));
+  assert.ok(app.includes('const dailySweetPool = sweetTreats;'));
+  assert.ok(app.includes('dailySavouryPool[dailyDishIndex]'));
+  assert.ok(app.includes('dailyDayNumber % dailySweetPool.length'));
+});
 test('ingredient finder uses whole words rather than accidental partial matches', () => {
   const recipes = [
     { id: 'eggplant', name: 'Aubergine Bake', tags: ['aubergine'], ingredients: ['1 aubergine'] },
