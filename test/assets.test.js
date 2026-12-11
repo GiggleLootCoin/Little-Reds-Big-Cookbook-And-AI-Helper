@@ -42,7 +42,11 @@ test('original cookbook cover stays intact in the responsive header and is used 
   assert.ok(css.includes('background-image:none!important'));
   assert.ok(css.includes('winter-atmosphere iframe'));
   assert.ok(manifest.includes('./images/cookbook-cover-original.png'));
-  assert.ok(html.includes('rel="icon" type="image/png" href="./images/cookbook-cover-original.png"'));
+  assert.match(html, /rel="icon" type="image\/png"[^>]*href="\.\/images\/cookbook-cover-original\.png\?v=20261211-cover-icon"/);
+  const icons = JSON.parse(manifest).icons;
+  assert.ok(icons.some(icon => icon.src.includes('cookbook-cover-original.png') && icon.type === 'image/png' && icon.purpose === 'any'));
+  assert.ok(icons.some(icon => icon.src.includes('cookbook-cover-original.png') && icon.type === 'image/png' && icon.purpose === 'maskable'));
+  assert.ok(!icons.some(icon => icon.type === 'image/svg+xml'), 'Android install icons must not depend on external images inside SVG wrappers');
   assert.ok(cookbookCover.length > 1000000, 'original creator cookbook cover must be bundled as the app icon');
   assert.ok((app.match(/https:\/\/m\.youtube\.com\/channel\/UCESaIz5i9XJp1Gk7OV_l28g/g) || []).length >= 4, 'all creator links use the updated channel');
 });
