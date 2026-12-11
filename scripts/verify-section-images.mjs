@@ -3,9 +3,10 @@ import { join } from 'node:path';
 
 const root = process.cwd();
 const app = await readFile(join(root, 'src', 'App.tsx'), 'utf8');
+const stuffed = await readFile(join(root, 'src', 'stuffed-dishes.ts'), 'utf8');
 const downloader = await readFile(join(root, 'scripts', 'fetch-food-images.mjs'), 'utf8');
 const photoList = downloader.match(/const photoIds = \[([\s\S]*?)\];/);
-const localImageRefs = [...new Set([...app.matchAll(/images\/food\/[^'"\s)]+/g)].map(match => match[0]))];
+const localImageRefs = [...new Set([...app, ...stuffed].flatMap(source => [...source.matchAll(/images\/food\/[^'"\\s)]+/g)].map(match => match[0])))];
 const sectionBlock = app.match(/const knowledgeSectionImages:[\s\S]*?\n};/);
 const slideshowBlock = app.match(/const dailyEditorialPhotoPool = \[([\s\S]*?)\n  \];/);
 const dailySelectionStart = app.indexOf('const dailyEditorialPhotos = Array.from({ length: 4 }');
