@@ -55,6 +55,10 @@ const photoIds = [
 const curatedFoodPhotos = [
   { recipe: 'Indian Vegetable Biryani', file: 'recipe-vegetable-biryani.jpg', title: 'Vegetable Biryani.JPG' },
   { recipe: 'Cinnamon-Sugar Churros', file: 'sweet-churros-food.jpg', title: 'Churros.jpeg' },
+  { recipe: 'Herby Rice-Stuffed Peppers', file: 'stuffed-peppers.jpg', title: 'Stuffed Peppers.jpg' },
+  { recipe: 'Garlic, Herb & Cheese-Stuffed Mushrooms', file: 'stuffed-mushrooms.jpg', title: 'Stuffed mushrooms baked in pan.jpg' },
+  { recipe: 'Cinnamon Apple Dumplings', file: 'stuffed-apple-dumplings.jpg', title: 'Apple dumpling, ready to bake.jpg' },
+  { recipe: 'Chocolate Molten-Centre Cakes', file: 'stuffed-molten-chocolate-cakes.jpg', title: 'Chocolate lava cake.jpg' },
   { recipe: 'French Crêpes', file: 'sweet-crepes.jpg', title: 'Crêpe, French dessert.jpg' },
   { recipe: 'Turkish-Style Baklava', file: 'sweet-baklava.jpg', title: 'Baklava 1.jpg' },
   { recipe: 'Sicilian Cannoli', file: 'sweet-cannoli.jpg', title: 'Cannoli siciliani.jpg' },
