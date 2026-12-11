@@ -55,29 +55,27 @@ try {
   // Wait for the auth screen's React handlers to settle on slower mobile CI runners.
   await page.waitForTimeout(500);
   await guestButton.click();
-  const guestModeReached = await page.waitForFunction(() => {
-    const text = document.body?.innerText || '';
-    return !text.includes('CONTINUE AS GUEST') &&
-      ['Your Kitchen', 'AI Helper', 'Live Chat'].every(label => text.includes(label));
-  }, { timeout: 15000 }).then(() => true).catch(() => false);
-  if (!guestModeReached) {
-    // Re-resolve and retry once in case the initial tap landed during a React hydration update.
-    const retryButton = page.getByRole('button', { name: /continue as guest/i });
-    if (await retryButton.isVisible().catch(() => false)) await retryButton.click();
-  }
+  // On narrow screens the primary destinations are intentionally inside the MENU drawer,
+  // so checking the entire page text for hidden desktop navigation is incorrect.
   await page.waitForFunction(() => {
-    const text = document.body?.innerText || '';
-    return !text.includes('CONTINUE AS GUEST') &&
-      ['Your Kitchen', 'AI Helper', 'Live Chat'].every(label => text.includes(label));
+    const app = document.querySelector('.app');
+    const menu = document.querySelector('.lr-menu-trigger');
+    return !!app && !!menu && !document.body.innerText.includes('CONTINUE AS GUEST');
   }, { timeout: 30000 }).catch(async () => {
     const visibleText = await page.locator('body').innerText().catch(() => '');
-    throw new Error('Guest entry or primary navigation did not finish rendering. Visible page text: ' + visibleText.slice(0, 1200));
+    throw new Error('Guest entry did not render the cookbook app. Visible page text: ' + visibleText.slice(0, 1200));
   });
 
-  const bodyText = await page.locator('body').innerText();
+  const menuButton = page.getByRole('button', { name: /open cookbook menu/i });
+  await menuButton.click();
+  const drawer = page.getByRole('dialog', { name: 'All cookbook buttons' });
+  await drawer.waitFor({ state: 'visible', timeout: 5000 });
   for (const label of ['Your Kitchen', 'AI Helper', 'Live Chat']) {
-    assert.ok(bodyText.includes(label), 'Missing primary navigation label: ' + label);
+    assert.ok(await drawer.getByRole('button', { name: new RegExp(label, 'i') }).isVisible(), 'Missing mobile menu destination: ' + label);
   }
+  await drawer.getByRole('button', { name: /^AI Helper$/i }).click();
+  await page.waitForTimeout(250);
+  assert.ok(await page.locator('.app').isVisible(), 'The app shell disappeared after mobile navigation.');
   assert.ok(!bodyText.includes('Just a little bit of food for thought from Red'), 'The repeated canned opener is still visible.');
 
   const dimensions = await page.evaluate(() => ({
