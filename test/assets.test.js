@@ -42,7 +42,7 @@ test('original cookbook cover stays intact in the responsive header and is used 
   assert.ok(css.includes('background-image:none!important'));
   assert.ok(css.includes('winter-atmosphere iframe'));
   assert.ok(manifest.includes('./images/cookbook-cover-original.png'));
-  assert.match(html, /rel="icon" type="image\/png"[^>]*href="\.\/images\/cookbook-cover-original\.png\?v=20261211-cover-icon"/);
+  assert.match(html, /rel="icon" type="image\/png"[^>]*href="\.\/images\/cookbook-cover-original\.png\?v=20261211-cover-icon-final"/);
   const icons = JSON.parse(manifest).icons;
   assert.ok(icons.some(icon => icon.src.includes('cookbook-cover-original.png') && icon.type === 'image/png' && icon.purpose === 'any'));
   assert.ok(icons.some(icon => icon.src.includes('cookbook-cover-original.png') && icon.type === 'image/png' && icon.purpose === 'maskable'));
