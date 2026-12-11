@@ -19,24 +19,20 @@ test('installable manifest uses the original cookbook cover with an Android-safe
   assert.equal(manifest.start_url, './');
   assert.equal(manifest.scope, './');
   assert.equal(manifest.display, 'standalone');
-  assert.ok(manifest.icons.some(icon => icon.src === './images/cookbook-cover-original.png' && icon.type === 'image/png' && icon.purpose === 'any'));
-  assert.ok(manifest.icons.some(icon => icon.src === './images/cookbook-app-icon-maskable.svg' && icon.type === 'image/svg+xml' && icon.purpose === 'maskable'));
-  assert.ok(manifest.icons.some(icon => icon.sizes === '1024x1024' && icon.src === './images/cookbook-cover-original.png'));
-  assert.ok(manifest.icons.some(icon => icon.sizes === '512x512' && icon.src === './images/cookbook-app-icon-maskable.svg'));
-  assert.equal(manifest.icons.length, 4);
-  assert.ok(manifest.icons.some(icon => icon.src === './images/cookbook-app-icon-192.svg' && icon.sizes === '192x192' && icon.type === 'image/svg+xml' && icon.purpose === 'any'), 'Android must have a 192px cookbook-only icon');
+  assert.ok(manifest.icons.some(icon => icon.src.includes('./images/cookbook-cover-original.png') && icon.type === 'image/png' && icon.purpose === 'any'));
+  assert.ok(manifest.icons.some(icon => icon.src.includes('./images/cookbook-cover-original.png') && icon.type === 'image/png' && icon.purpose === 'maskable'));
+  assert.ok(manifest.icons.every(icon => icon.sizes === '1024x1024' && icon.type === 'image/png'), 'Android install icons must use the actual bundled PNG dimensions');
+  assert.equal(manifest.icons.length, 2);
   assert.ok(!manifest.icons.some(icon => /icon-192\\.png/.test(icon.src)), 'generic G icon must not be offered to Android');
-  assert.ok(manifest.icons.some(icon => icon.src === './images/cookbook-app-icon.svg' && icon.sizes === '512x512' && icon.purpose === 'any'), 'Android must have a 512px standard app icon');
-  const maskable = await readFile(new URL('../public/images/cookbook-app-icon-maskable.svg', import.meta.url), 'utf8');
-  assert.ok(maskable.includes('./cookbook-cover-original.png'), 'maskable icon must use the latest locally bundled creator artwork');
+  assert.ok(!manifest.icons.some(icon => icon.type === 'image/svg+xml'), 'Android icons must not depend on externally referenced SVG artwork');
   const cookbookCover = await readFile(new URL('../public/images/cookbook-cover-original.png', import.meta.url));
   const latestLogo = await readFile(new URL('../public/images/file_0000000007ac81fd9fc36bdc2d708095.png', import.meta.url));
   assert.ok(cookbookCover.length > 1000, 'the original cookbook cover artwork must be bundled');
   assert.ok(latestLogo.length > 1000000, 'the creator-uploaded high-resolution image asset must remain bundled in the public directory');
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
   assert.ok(html.includes('rel="manifest"'));
-  assert.ok(html.includes('rel="icon" type="image/png" href="./images/cookbook-cover-original.png"'));
-  assert.ok(html.includes('rel="apple-touch-icon" href="./images/cookbook-cover-original.png'));
+  assert.match(html, /rel="icon" type="image\\/png"[^>]*href="\\.\\/images\\/cookbook-cover-original\\.png\\?v=20261211-cover-icon"/);
+  assert.match(html, /rel="apple-touch-icon"[^>]*href="\\.\\/images\\/cookbook-cover-original\\.png\\?v=20261211-cover-icon"/);
 });
 
 test('three primary actions and compact community counters appear above the homepage slideshow', async () => {
@@ -72,5 +68,5 @@ test('fireside redesign keeps the original GIF behind transparent page shells an
   assert.ok(css.includes('.cookbook-cover-masthead>img'), 'the original cover must be fitted inside the masthead');
   assert.ok(css.includes('object-fit:contain!important'), 'the full foreground book cover must remain uncropped');
   assert.ok(css.includes('.seasonal-page-shortcut'), 'seasonal navigation styling must remain present');
-  assert.ok(manifest.icons.some(icon => icon.src === './images/cookbook-cover-original.png'), 'uploaded logo must remain the app icon');
+  assert.ok(manifest.icons.some(icon => icon.src.includes('./images/cookbook-cover-original.png')), 'uploaded logo must remain the app icon');
 });
