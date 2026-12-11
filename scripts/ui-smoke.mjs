@@ -106,8 +106,9 @@ try {
   const iconUrl = new URL(coverIcon.src, manifestUrl);
   assert.equal(iconUrl.pathname.endsWith('/cookbook-cover-original.png'), true, 'The PWA icon must resolve to the published cookbook-cover PNG path.');
   const iconResponse = await context.request.get(iconUrl.toString());
-  assert.ok(iconResponse.ok(), 'The cookbook-cover app icon URL is broken.');
-  assert.match(iconResponse.headers()['content-type'] || '', /image\/png/i, 'Android must receive the real PNG cookbook cover, not an SVG wrapper or HTML fallback.');
+  console.log('PWA icon diagnostic:', JSON.stringify({ manifestUrl, iconUrl: iconUrl.toString(), status: iconResponse.status(), contentType: iconResponse.headers()['content-type'] }));
+  assert.ok(iconResponse.ok(), 'The cookbook-cover app icon URL is broken: ' + iconUrl.toString());
+  assert.match(iconResponse.headers()['content-type'] || '', /image\/png/i, 'Android must receive the real PNG cookbook cover, not an SVG wrapper or HTML fallback. URL=' + iconUrl.toString());
   const iconBytes = await iconResponse.body();
   assert.equal(iconBytes.toString('hex', 0, 8), '89504e470d0a1a0a', 'The installed app icon is not a valid PNG file.');
   assert.equal(iconBytes.readUInt32BE(16), 1024, 'The cookbook cover icon width is not 1024 pixels.');
