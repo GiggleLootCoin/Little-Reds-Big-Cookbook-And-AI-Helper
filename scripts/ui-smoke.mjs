@@ -34,6 +34,11 @@ try {
 
   const response = await page.goto(baseUrl, { waitUntil: 'domcontentloaded', timeout: 60000 });
   assert.ok(response?.ok(), 'The mobile homepage did not return HTTP 200.');
+  // The public cookbook now opens behind an optional sign-in screen. The smoke test
+  // must take the same guest path a first-time visitor can use before checking navigation.
+  const guestButton = page.getByRole('button', { name: /continue as guest/i });
+  await guestButton.waitFor({ state: 'visible', timeout: 15000 });
+  await guestButton.click();
   await page.waitForFunction(() => {
     const text = document.body?.innerText || '';
     return ['Your Kitchen', 'AI Helper', 'Live Chat'].every(label => text.includes(label));
