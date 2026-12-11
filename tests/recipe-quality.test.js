@@ -80,11 +80,11 @@ test('every stuffed recipe has a unique local dish photograph', () => {
   const source = readFileSync(new URL('../src/stuffed-dishes.ts', import.meta.url), 'utf8');
   const recipes = source.split("id: '").slice(1).map(block => ({ id: block.split("'")[0], image: block.split("image: appImage('images/food/")[1]?.split("'")[0] })).filter(recipe => recipe.image);
   assert.equal(recipes.length, 5, 'all stuffed recipes must have photographs');
-  assert.equal(new Set(recipes.map(match => match[1])).size, recipes.length, 'stuffed recipe IDs must be unique');
-  assert.equal(new Set(recipes.map(match => match[2])).size, recipes.length, 'stuffed recipe photographs must be unique');
+  assert.equal(new Set(recipes.map(match => match.id)).size, recipes.length, 'stuffed recipe IDs must be unique');
+  assert.equal(new Set(recipes.map(match => match.image)).size, recipes.length, 'stuffed recipe photographs must be unique');
   const downloader = readFileSync(new URL('../scripts/fetch-food-images.mjs', import.meta.url), 'utf8');
   for (const match of recipes) {
-    const image = match[2];
+    const image = match.image;
     if (image === 'stuffed-blue-cheese-burger.webp') {
       assert.ok(existsSync(new URL('../public/images/food/' + image, import.meta.url)), 'blue-cheese burger photo must exist');
     } else {
