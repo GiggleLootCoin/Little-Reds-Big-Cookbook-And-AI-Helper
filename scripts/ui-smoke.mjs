@@ -38,6 +38,20 @@ try {
   // must take the same guest path a first-time visitor can use before checking navigation.
   const guestButton = page.getByRole('button', { name: /continue as guest/i });
   await guestButton.waitFor({ state: 'visible', timeout: 15000 });
+  for (const label of ['SIGN IN SECURELY', 'CREATE ACCOUNT', 'FORGOT YOUR PASSWORD?']) {
+    assert.ok((await page.locator('body').innerText()).includes(label), 'The mobile sign-in screen is missing: ' + label);
+  }
+  const authDimensions = await page.evaluate(() => ({
+    viewportHeight: document.documentElement.clientHeight,
+    pageHeight: document.documentElement.scrollHeight,
+    viewportWidth: document.documentElement.clientWidth,
+    pageWidth: document.documentElement.scrollWidth
+  }));
+  assert.ok(authDimensions.pageWidth <= authDimensions.viewportWidth + 2, 'The sign-in screen has horizontal overflow: ' + JSON.stringify(authDimensions));
+  await page.getByRole('button', { name: /^CREATE ACCOUNT$/i }).click();
+  await page.getByLabel('Choose a username').waitFor({ state: 'visible', timeout: 5000 });
+  await page.getByRole('button', { name: /^SIGN IN$/i }).click();
+  await page.getByLabel('Email address').waitFor({ state: 'visible', timeout: 5000 });
   // Wait for the auth screen's React handlers to settle on slower mobile CI runners.
   await page.waitForTimeout(500);
   await guestButton.click();
@@ -88,6 +102,11 @@ try {
   assert.ok(coverIcon, 'The cookbook-cover app icon is missing from the PWA manifest.');
   const iconResponse = await context.request.get(new URL(coverIcon.src, manifestUrl).toString());
   assert.ok(iconResponse.ok(), 'The cookbook-cover app icon URL is broken.');
+  assert.match(iconResponse.headers()['content-type'] || '', /image\/png/i, 'Android must receive the real PNG cookbook cover, not an SVG wrapper or HTML fallback.');
+  const iconBytes = await iconResponse.body();
+  assert.equal(iconBytes.toString('hex', 0, 8), '89504e470d0a1a0a', 'The installed app icon is not a valid PNG file.');
+  assert.equal(iconBytes.readUInt32BE(16), 1024, 'The cookbook cover icon width is not 1024 pixels.');
+  assert.equal(iconBytes.readUInt32BE(20), 1024, 'The cookbook cover icon height is not 1024 pixels.');
 
   const serviceWorkerCount = await page.evaluate(async () => {
     if (!('serviceWorker' in navigator)) return 0;
