@@ -77,7 +77,7 @@ export default function AuthScreen({ user, onContinue }: Props) {
       if (mode === 'signup') {
         if (!USERNAME_RULE.test(username.trim())) throw new Error('Choose a username of 3–20 characters using letters, numbers or underscores.');
         const { data, error } = await supabase.auth.signUp({
-          email: email.trim(),
+          email: email.trim().toLowerCase(),
           password,
           options: {
             data: { display_name: displayName.trim(), username: username.trim(), email_opt_in: emailOptIn, birthday_month: emailOptIn ? (birthdayMonth || null) : null, birthday_day: emailOptIn ? (birthdayDay || null) : null },
@@ -164,7 +164,7 @@ export default function AuthScreen({ user, onContinue }: Props) {
     event.preventDefault();
     setBusy(true); setError(''); setMessage('');
     try {
-      const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+      const { error } = await supabase.auth.resetPasswordForEmail(email.trim().toLowerCase(), {
         redirectTo: 'https://gigglelootcoin.github.io/Little-Reds-Big-Cookbook-And-AI-Helper/',
       });
       if (error) throw error;
@@ -188,10 +188,17 @@ export default function AuthScreen({ user, onContinue }: Props) {
   }
 
   async function signOut() {
+    if (busy) return;
     setBusy(true); setError(''); setMessage('');
-    const { error } = await supabase.auth.signOut();
-    if (error) setError(error.message);
-    setBusy(false);
+    try {
+      const { error } = await supabase.auth.signOut();
+      if (error) throw error;
+      setMessage('You have been signed out safely.');
+    } catch (e: any) {
+      setError(e?.message || 'I could not sign you out. Please try again.');
+    } finally {
+      setBusy(false);
+    }
   }
 
   function chooseAvatar(file?: File) {
@@ -214,7 +221,7 @@ export default function AuthScreen({ user, onContinue }: Props) {
 
   const visibleAvatar = avatarPreview || (avatarRemoved ? '' : avatarUrl);
 
-  return <main style={{minHeight:'100vh',padding:'28px 18px',boxSizing:'border-box',display:'grid',placeItems:'center',background:'radial-gradient(ellipse at 20% 10%,#301219,#08090b 65%)',color:'#f7eee9',fontFamily:'system-ui,sans-serif'}}>
+  return <main style={{minHeight:'100svh',padding:'max(24px, env(safe-area-inset-top)) 18px max(24px, env(safe-area-inset-bottom))',boxSizing:'border-box',display:'grid',placeItems:'start center',overflowY:'auto',background:'radial-gradient(ellipse at 20% 10%,#301219,#08090b 65%)',color:'#f7eee9',fontFamily:'system-ui,sans-serif'}}>
     <section style={{width:'min(100%,480px)',boxSizing:'border-box',padding:26,border:'1px solid #63303b',borderTop:'4px solid #d64b55',borderRadius:18,background:'#151114',boxShadow:'0 22px 70px #0009'}}>
       <p style={{fontSize:11,letterSpacing:3,color:'#f18a91',fontWeight:800}}>LITTLE RED’S BIG COOKBOOK</p>
       <p style={{fontSize:10,letterSpacing:1.5,color:'#d9a2a8',fontWeight:700,margin:'-4px 0 10px'}}>CREATED BY LittleRedBigSmile aka Red</p>
