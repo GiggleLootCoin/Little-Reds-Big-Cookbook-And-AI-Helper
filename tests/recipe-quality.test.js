@@ -78,7 +78,7 @@ test('every cookbook recipe has unique data, a method and its own declared photo
 
 test('every stuffed recipe has a unique local dish photograph', () => {
   const source = readFileSync(new URL('../src/stuffed-dishes.ts', import.meta.url), 'utf8');
-  const recipes = [...source.matchAll(/id: '([^']+)'[\\s\\S]*?image: appImage\\('images\\/food\\/([^']+)'\\)/g)];
+  const recipes = source.split("id: '").slice(1).map(block => ({ id: block.split("'")[0], image: block.split("image: appImage('images/food/")[1]?.split("'")[0] })).filter(recipe => recipe.image);
   assert.equal(recipes.length, 5, 'all stuffed recipes must have photographs');
   assert.equal(new Set(recipes.map(match => match[1])).size, recipes.length, 'stuffed recipe IDs must be unique');
   assert.equal(new Set(recipes.map(match => match[2])).size, recipes.length, 'stuffed recipe photographs must be unique');
