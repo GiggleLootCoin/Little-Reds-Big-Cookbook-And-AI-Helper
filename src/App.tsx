@@ -1634,6 +1634,7 @@ function App() {
   const handsFreeRef = useRef(false);
   const askLockRef = useRef(false);
   const recognitionRef = useRef<any>(null);
+  const micNetworkRetriesRef = useRef(0);
   const voiceAudioContextRef = useRef<AudioContext | null>(null);
   const voiceAudioSourceRef = useRef<AudioBufferSourceNode | null>(null);
   const speechRequestRef = useRef(0);
@@ -2185,6 +2186,7 @@ function App() {
     recognitionRef.current = rec;
     let heardSpeech = false;
     let canRetry = true;
+    let retryDelay = 700;
     rec.lang = language;
     rec.continuous = false;
     rec.interimResults = false;
@@ -2196,6 +2198,7 @@ function App() {
       const transcript = String(e.results?.[0]?.[0]?.transcript || '').trim();
       if (transcript) {
         heardSpeech = true;
+        micNetworkRetriesRef.current = 0;
         setSpeechStatus('I heard you. Preparing your spoken reply…');
         setInput(transcript);
         ask(transcript);
@@ -2213,6 +2216,19 @@ function App() {
           : 'Microphone permission is blocked. Allow microphone access for this site in Android browser settings, then start hands-free conversation again.';
         setSpeechStatus(message);
         setChat(current => [...current, { role: 'assistant', content: message }]);
+      } else if (error === 'network') {
+        micNetworkRetriesRef.current += 1;
+        retryDelay = Math.min(1800 * micNetworkRetriesRef.current, 8000);
+        canRetry = micNetworkRetriesRef.current <= 5;
+        const message = canRetry
+          ? 'Live voice connection interrupted. Reconnecting automatically… (' + micNetworkRetriesRef.current + '/5)'
+          : 'Live voice could not reconnect after five attempts. Check your internet connection, then tap Start Hands-Free Chat to try again.';
+        setSpeechStatus(message);
+        if (!canRetry) {
+          handsFreeRef.current = false;
+          setHandsFree(false);
+          setChat(current => [...current, { role: 'assistant', content: message }]);
+        }
       } else if (error && error !== 'no-speech') {
         canRetry = false;
         const message = 'Voice input stopped unexpectedly (' + error + '). Check your connection and microphone permission, then restart Live Chat.';
@@ -2223,7 +2239,7 @@ function App() {
     rec.onend = () => {
       setListening(false);
       if (recognitionRef.current === rec) recognitionRef.current = null;
-      if (handsFreeRef.current && !heardSpeech && !busy && canRetry) window.setTimeout(() => mic(), 700);
+      if (handsFreeRef.current && !heardSpeech && !busy && canRetry) window.setTimeout(() => { if (handsFreeRef.current && !listening && !busy) mic(); }, retryDelay);
     };
     try { rec.start(); }
     catch {
