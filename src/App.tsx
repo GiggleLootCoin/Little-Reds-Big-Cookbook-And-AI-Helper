@@ -1405,9 +1405,9 @@ function App() {
   }, [dailyDateKey]);
   const dailyDateParts = dailyDateKey.split('-').map(Number);
   const dailyDayNumber = Math.floor(Date.UTC(dailyDateParts[0], dailyDateParts[1] - 1, dailyDateParts[2]) / 86400000);
-  // The Dish of the Day follows the cookbook; the hero gallery uses its own curated,
-  // people-free photographs and rotates the selection daily so it stays visually distinct.
-  const dailySavouryPool = recipeData;
+  // Daily features draw from the complete savoury cookbook, including stuffed dishes.
+  // Each recipe appears once per full rotation and the date selects the same dish for everyone.
+  const dailySavouryPool = [...recipeData, ...stuffedDishes];
   const dailyDishIndex = ((dailyDayNumber % dailySavouryPool.length) + dailySavouryPool.length) % dailySavouryPool.length;
   const kitchenDishOfDay = dailySavouryPool[dailyDishIndex];
   // Build the homepage slideshow from the locally bundled, high-resolution finished-dish
@@ -1449,7 +1449,8 @@ function App() {
     { image: appImage('images/cookbook-cover-original.png'), title: 'Little Red’s Big Cookbook', eyebrow: 'THE ORIGINAL EDITION', copy: 'A beautiful collection of food, ideas and inspiration by LittleRedBigSmile.', recipe: null, cover: true },
     ...dailyEditorialPhotos.map(slide => ({ ...slide, cover: false }))
   ];
-  const dailySweetPool = sweetTreats.filter(item => ['sweet-crepes','sweet-baklava','sweet-welsh-cakes'].includes(item.id));
+  // Rotate through every published sweet recipe before the sequence restarts.
+  const dailySweetPool = sweetTreats;
   const sweetTreatOfDay = dailySweetPool[((dailyDayNumber % dailySweetPool.length) + dailySweetPool.length) % dailySweetPool.length];
   const welcomeName = String(authUser?.user_metadata?.full_name || authUser?.user_metadata?.name || authUser?.user_metadata?.display_name || "there").trim().split(/\s+/)[0] || "there";
   const [heroSlide, setHeroSlide] = useState(0);
