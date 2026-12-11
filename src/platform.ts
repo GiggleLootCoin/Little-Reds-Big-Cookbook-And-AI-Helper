@@ -270,7 +270,12 @@ async function askSupabaseGemini(messages: Array<{ role: string; content: string
     signal,
   });
   const result = await response.json().catch(() => ({}));
-  if (response.status === 429 || response.status >= 500) markGeminiCooldown(String(result?.error || result?.detail || ''));
+  const providerDetail = String(result?.error || result?.detail || '');
+  if (response.status === 429) markGeminiCooldown(providerDetail, 10 * 60 * 1000);
+  else if ([500, 502, 503, 504].includes(response.status)) {
+    const configurationFailure = /GEMINI_API_KEY|missing.{0,20}(?:api|secret).{0,10}key|not configured|configuration/i.test(providerDetail);
+    markGeminiCooldown(providerDetail, configurationFailure ? 15 * 60 * 1000 : 60 * 1000);
+  } else if ([401, 403].includes(response.status)) markGeminiCooldown(providerDetail, 15 * 60 * 1000);
   if (!response.ok || typeof result?.answer !== 'string' || !result.answer.trim()) {
     const detail = result?.detail ? ' ' + String(result.detail).slice(0, 180) : '';
     throw new Error((result?.error || 'Supabase Gemini returned HTTP ' + response.status + '.') + detail);
