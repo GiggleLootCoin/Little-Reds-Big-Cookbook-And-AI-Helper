@@ -104,7 +104,7 @@ try {
   );
   assert.ok(coverIcon, 'The cookbook-cover app icon is missing from the PWA manifest.');
   const iconUrl = new URL(coverIcon.src, manifestUrl);
-  assert.equal(iconUrl.pathname.endsWith('/images/cookbook-cover-original.png'), true, 'The PWA icon must resolve to the published cookbook-cover PNG path.');
+  assert.equal(iconUrl.pathname.endsWith('/cookbook-cover-original.png'), true, 'The PWA icon must resolve to the published cookbook-cover PNG path.');
   const iconResponse = await context.request.get(iconUrl.toString());
   assert.ok(iconResponse.ok(), 'The cookbook-cover app icon URL is broken.');
   assert.match(iconResponse.headers()['content-type'] || '', /image\/png/i, 'Android must receive the real PNG cookbook cover, not an SVG wrapper or HTML fallback.');
