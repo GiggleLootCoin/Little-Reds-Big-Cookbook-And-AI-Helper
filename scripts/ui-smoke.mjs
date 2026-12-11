@@ -76,7 +76,8 @@ try {
   await drawer.getByRole('button', { name: /^AI Helper$/i }).click();
   await page.waitForTimeout(250);
   assert.ok(await page.locator('.app').isVisible(), 'The app shell disappeared after mobile navigation.');
-  assert.ok(!bodyText.includes('Just a little bit of food for thought from Red'), 'The repeated canned opener is still visible.');
+  const appText = await page.locator('body').innerText();
+  assert.ok(!appText.includes('Just a little bit of food for thought from Red'), 'The repeated canned opener is still visible.');
 
   const dimensions = await page.evaluate(() => ({
     viewportWidth: document.documentElement.clientWidth,
