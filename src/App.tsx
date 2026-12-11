@@ -1205,17 +1205,45 @@ function App() {
   }, [authUser?.id]);
   useEffect(() => {
     let alive = true;
-    supabase.auth.getSession().then(({ data, error }) => {
+    let authEventObserved = false;
+    let restoreFinished = false;
+    const finishLoading = () => {
+      if (alive && !restoreFinished) {
+        restoreFinished = true;
+        setAuthLoading(false);
+      }
+    };
+    // Subscribe before restoring the saved session. Otherwise a fast sign-in event
+    // can be overwritten by an older getSession() result that resolves afterwards.
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      authEventObserved = true;
       if (!alive) return;
+      setAuthUser(session?.user ?? null);
+      finishLoading();
+    });
+    const safetyTimer = window.setTimeout(() => {
+      // Never leave the visitor trapped on the loading screen if session storage
+      // or the auth service stalls. A late session result can still sign them in.
+      finishLoading();
+    }, 10000);
+    void supabase.auth.getSession().then(({ data, error }) => {
+      if (!alive || authEventObserved) return;
       if (error) console.warn('Could not restore Supabase session:', error.message);
       setAuthUser(data.session?.user ?? null);
-      setAuthLoading(false);
+    }).catch(error => {
+      if (alive && !authEventObserved) {
+        console.warn('Supabase session restore failed:', error);
+        setAuthUser(null);
+      }
+    }).finally(() => {
+      finishLoading();
+      window.clearTimeout(safetyTimer);
     });
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      setAuthUser(session?.user ?? null);
-      setAuthLoading(false);
-    });
-    return () => { alive = false; subscription.unsubscribe(); };
+    return () => {
+      alive = false;
+      window.clearTimeout(safetyTimer);
+      subscription.unsubscribe();
+    };
   }, []);
   const [seasonalMotion, setSeasonalMotion] = useState<boolean>(() => {
     try { return localStorage.getItem('little-red-seasonal-motion') !== 'off'; }
