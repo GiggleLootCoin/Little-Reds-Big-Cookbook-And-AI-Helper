@@ -17,6 +17,12 @@
       "purpose": "any"
     },
     {
+      "src": "./images/cookbook-cover-original.png?v=20261211-original-cover",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
       "src": "./images/cookbook-app-icon-192.svg?v=20261211-responsive-icon",
       "sizes": "192x192",
       "type": "image/svg+xml",
