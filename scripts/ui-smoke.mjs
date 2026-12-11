@@ -38,13 +38,26 @@ try {
   // must take the same guest path a first-time visitor can use before checking navigation.
   const guestButton = page.getByRole('button', { name: /continue as guest/i });
   await guestButton.waitFor({ state: 'visible', timeout: 15000 });
+  // Wait for the auth screen's React handlers to settle on slower mobile CI runners.
+  await page.waitForTimeout(500);
   await guestButton.click();
+  const guestModeReached = await page.waitForFunction(() => {
+    const text = document.body?.innerText || '';
+    return !text.includes('CONTINUE AS GUEST') &&
+      ['Your Kitchen', 'AI Helper', 'Live Chat'].every(label => text.includes(label));
+  }, { timeout: 15000 }).then(() => true).catch(() => false);
+  if (!guestModeReached) {
+    // Re-resolve and retry once in case the initial tap landed during a React hydration update.
+    const retryButton = page.getByRole('button', { name: /continue as guest/i });
+    if (await retryButton.isVisible().catch(() => false)) await retryButton.click();
+  }
   await page.waitForFunction(() => {
     const text = document.body?.innerText || '';
-    return ['Your Kitchen', 'AI Helper', 'Live Chat'].every(label => text.includes(label));
+    return !text.includes('CONTINUE AS GUEST') &&
+      ['Your Kitchen', 'AI Helper', 'Live Chat'].every(label => text.includes(label));
   }, { timeout: 30000 }).catch(async () => {
     const visibleText = await page.locator('body').innerText().catch(() => '');
-    throw new Error('Primary navigation did not finish rendering within 30 seconds. Visible page text: ' + visibleText.slice(0, 1200));
+    throw new Error('Guest entry or primary navigation did not finish rendering. Visible page text: ' + visibleText.slice(0, 1200));
   });
 
   const bodyText = await page.locator('body').innerText();
