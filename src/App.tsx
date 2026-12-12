@@ -1853,12 +1853,30 @@ function App() {
         const utterance = new SpeechSynthesisUtterance(clean);
         utterance.lang = locale || 'en-GB';
         utterance.rate = 0.98;
-        utterance.onend = () => finishSpeech('Spoken reply complete.');
+        let nativeStarted = false;
+        let fallbackStarted = false;
+        const startTimer = window.setTimeout(() => {
+          if (requestId !== speechRequestRef.current || nativeStarted || fallbackStarted) return;
+          fallbackStarted = true;
+          try { speech.cancel(); } catch {}
+          void playPiperFallback();
+        }, 8000);
+        utterance.onstart = () => {
+          nativeStarted = true;
+          window.clearTimeout(startTimer);
+          setSpeechStatus('Speaking with your device voice…');
+        };
+        utterance.onend = () => {
+          window.clearTimeout(startTimer);
+          finishSpeech('Spoken reply complete.');
+        };
         utterance.onerror = event => {
-          if (requestId !== speechRequestRef.current || event.error === 'canceled' || event.error === 'interrupted') return;
+          window.clearTimeout(startTimer);
+          if (requestId !== speechRequestRef.current || event.error === 'canceled' || event.error === 'interrupted' || fallbackStarted) return;
+          fallbackStarted = true;
           void playPiperFallback();
         };
-        setSpeechStatus('Speaking with your device voice…');
+        setSpeechStatus('Starting your device voice…');
         speech.speak(utterance);
         return;
       }
