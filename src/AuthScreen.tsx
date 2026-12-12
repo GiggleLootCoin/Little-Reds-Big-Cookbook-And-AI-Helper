@@ -1,10 +1,27 @@
 import { useEffect, useState } from 'react';
 import { supabase } from './supabase';
+import { api } from './platform';
 
 type Props = { user: any; onContinue: () => void };
 const AVATAR_BUCKET = 'cookbook-avatars';
 const USERNAME_RULE = /^[A-Za-z0-9_]{3,20}$/;
 const BIRTHDAY_MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'].map((label,index)=>({label,value:String(index+1)}));
+
+async function isCompromisedPassword(value: string): Promise<boolean> {
+  if (!globalThis.crypto?.subtle) {
+    throw new Error('Secure password checking is not available in this browser. Please use a supported browser.');
+  }
+  const digest = await crypto.subtle.digest('SHA-1', new TextEncoder().encode(value));
+  const hash = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('').toUpperCase();
+  const prefix = hash.slice(0, 5);
+  const suffix = hash.slice(5);
+  const { data } = await api.post('/api/check-password', { prefix });
+  if (data?.ok !== true || !Array.isArray(data.rows)) {
+    throw new Error('The password safety check could not be completed. Please try again.');
+  }
+  return data.rows.some((row: unknown) => String(row).trim().split(':')[0].toUpperCase() === suffix);
+}
+
 
 export default function AuthScreen({ user, onContinue }: Props) {
   const [mode, setMode] = useState<'signin'|'signup'>('signin');
@@ -76,6 +93,9 @@ export default function AuthScreen({ user, onContinue }: Props) {
     try {
       if (mode === 'signup') {
         if (!USERNAME_RULE.test(username.trim())) throw new Error('Choose a username of 3–20 characters using letters, numbers or underscores.');
+        setMessage('Checking this password against known breaches without sending the password itself…');
+        if (await isCompromisedPassword(password)) throw new Error('This password has appeared in known data breaches. Please choose a different password.');
+        setMessage('Password safety check passed. Creating your account…');
         const { data, error } = await supabase.auth.signUp({
           email: email.trim().toLowerCase(),
           password,
@@ -177,6 +197,7 @@ export default function AuthScreen({ user, onContinue }: Props) {
     event.preventDefault();
     setBusy(true); setError(''); setMessage('');
     try {
+      if (await isCompromisedPassword(newPassword)) throw new Error('This password has appeared in known data breaches. Please choose a different password.');
       const { error } = await supabase.auth.updateUser({ password: newPassword });
       if (error) throw error;
       setNewPassword('');
@@ -298,7 +319,7 @@ export default function AuthScreen({ user, onContinue }: Props) {
       {message && <p role="status" style={{color:'#a8e2b5',lineHeight:1.5}}>{message}</p>}
       {error && <p role="alert" style={{color:'#ff9da5',lineHeight:1.5,overflowWrap:'anywhere'}}>{error}</p>}
       <button type="button" onClick={onContinue} style={{...secondary,marginTop:12}}>{!user && !recoveryMode ? 'CONTINUE AS GUEST' : 'BACK TO PUBLIC COOKBOOK'}</button>
-      {!user && !recoveryMode && !forgotMode && <p style={{fontSize:11,color:'#96878a',lineHeight:1.5,marginTop:18}}>Use a password you can remember and keep private. Your password is handled securely by the account provider.</p>}
+      {!user && !recoveryMode && !forgotMode && <p style={{fontSize:11,color:'#96878a',lineHeight:1.5,marginTop:18}}>Choose a strong, unique password. New and reset passwords are checked against known breaches using a privacy-preserving hash prefix; the password itself is never sent to the check service.</p>}
     </section>
   </main>;
 }

@@ -523,3 +523,27 @@ test('Piper voice smoke test enters as guest and verifies actual Web Audio playb
   assert.ok(workflow.includes('npm run build'));
   assert.ok(smoke.includes('http://127.0.0.1:4174/'));
 });
+ 
+test('signup and password recovery reject known breached passwords using hash-prefix privacy', async () => {
+  const auth = await readFile(new URL('../src/AuthScreen.tsx', import.meta.url), 'utf8');
+  const platform = await readFile(new URL('../src/platform.ts', import.meta.url), 'utf8');
+  const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
+  assert.ok(auth.includes("crypto.subtle.digest('SHA-1'"));
+  assert.ok(auth.includes("api.post('/api/check-password', { prefix })"));
+  assert.ok(auth.includes('isCompromisedPassword(password)'));
+  assert.ok(auth.includes('isCompromisedPassword(newPassword)'));
+  assert.ok(auth.includes('This password has appeared in known data breaches.'));
+  assert.ok(platform.includes("path === '/api/check-password'"));
+  assert.ok(edge.includes('api.pwnedpasswords.com/range/'));
+  assert.ok(!auth.includes("payload: { password"));
+});
+
+test('private visitor identifiers and public counter writes are restricted to server-side RPCs', async () => {
+  const migration = await readFile(new URL('../supabase/migrations/20261212032000_harden_public_cookbook_counters_and_visitors.sql', import.meta.url), 'utf8');
+  assert.ok(migration.includes('REVOKE ALL ON TABLE private.cookbook_visitors FROM PUBLIC, anon, authenticated'));
+  assert.ok(migration.includes('SECURITY DEFINER'));
+  assert.ok(migration.includes('REVOKE INSERT, UPDATE, DELETE ON TABLE private.cookbook_counters'));
+  assert.ok(migration.includes("moderation_status = 'pending'"));
+  assert.ok(migration.includes('public.cookbook_register_user'));
+  assert.ok(migration.includes('public.cookbook_increment_community_counter'));
+});

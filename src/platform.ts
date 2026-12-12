@@ -433,14 +433,19 @@ async function generateSupabaseImage(prompt: string, signal: AbortSignal, onProg
 
 export const api = {
   async post(path: string, payload: any): Promise<{ data: any }> {
-    if (path === '/api/tts') {
+    if (path === '/api/tts' || path === '/api/check-password') {
       const response = await fetch(SUPABASE_URL + '/functions/v1/cookbook-ai', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', ...(await authHeaders()) },
-        body: JSON.stringify({ route: '/api/tts', payload }),
+        body: JSON.stringify({ route: path, payload }),
       });
       const result = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(result?.error || 'The online voice service is temporarily unavailable.');
+      if (!response.ok) {
+        const fallback = path === '/api/tts'
+          ? 'The online voice service is temporarily unavailable.'
+          : 'The password safety check is temporarily unavailable. Please try again.';
+        throw new Error(result?.error || fallback);
+      }
       return { data: result };
     }
     if (path === '/api/ask') {
