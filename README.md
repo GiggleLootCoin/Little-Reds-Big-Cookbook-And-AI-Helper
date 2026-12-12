@@ -48,7 +48,7 @@ Photo analysis uses the Supabase function and Gemini. Image creation first tries
 
 Spoken replies use online neural TTS when available, with the phone or browser's built-in speech engine as a fallback where supported. No voice pack download or separate app installation is required. Online neural voices need internet access and are subject to provider availability, free quotas and data-use terms. The built-in speech fallback uses only voices already exposed by the visitor's browser or device; availability and sound quality vary by device and language.
 The page translation control loads Google’s website translation service and offers commonly used languages. Translation requires an internet connection and is subject to the translation provider’s availability. The Listen in This Language control uses the selected online neural voice or the built-in browser voice where supported. Elder and Younger Futhark selections are written visually and are not spoken. Embedded third-party media, including YouTube audio, is not automatically translated or dubbed.
-The AI request includes the selected conversation language. The installed Piper voice currently speaks English (UK); other conversation languages remain available for text replies, and additional offline voice packs can be added separately.
+The AI request includes the selected conversation language. Online neural voices and the built-in browser voice support only the languages exposed by their providers or device; some languages may remain text-only.
 ## Privacy and local storage
 
 - Favourites, personal recipes, liked/avoided ingredient preferences, chat history, voice choice and gallery copies are stored in the browser on the current device. They do not automatically synchronise between devices. Guest AI memories are also local; signed-in AI memories sync to a private account table protected by row-level security.
@@ -113,4 +113,4 @@ Release verification is run through the repository's opt-in free-provider smoke 
 
 ### Live Chat voice choices
 
-Live Chat keeps Piper Cori as its offline English (UK) voice and offers 30 optional Gemini neural voice presets. Gemini cloud speech sends reply text to Google for audio generation; free-tier quotas and provider data-use terms apply, and a key attached to paid billing can incur charges. Cori remains the local, offline option. If online speech generation is unavailable, the app may use a voice already built into the visitor's browser or device. It does not require a voice download.
+Live Chat offers 30 online Gemini neural voice presets and a built-in phone/browser speech option. Gemini cloud speech sends reply text to Google for audio generation; free-tier quotas and provider data-use terms apply, and a key attached to paid billing can incur charges. If online speech generation is unavailable, the app may use a voice already built into the visitor's browser or device. No voice pack download is required.
