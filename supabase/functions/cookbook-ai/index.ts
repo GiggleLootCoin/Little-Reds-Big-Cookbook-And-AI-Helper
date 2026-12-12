@@ -527,6 +527,7 @@ Deno.serve(async (req: Request) => {
       if (!key) return reply({ error: "The cloud voice service is not configured." }, 503);
       const ttsModels = ["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"];
       let response: Response | null = null;
+      let raw = "";
       let activeTtsModel = "";
       let requestFailure = "";
       for (const model of ttsModels) {
@@ -546,8 +547,8 @@ Deno.serve(async (req: Request) => {
               signal: AbortSignal.timeout(40000),
             },
           );
-          const attemptRaw = await attempt.text();
-          response = new Response(attemptRaw, { status: attempt.status, headers: attempt.headers });
+          raw = await attempt.text();
+          response = attempt;
           activeTtsModel = model;
           if (attempt.ok) break;
           requestFailure = "HTTP " + attempt.status;
@@ -562,7 +563,6 @@ Deno.serve(async (req: Request) => {
       if (!response) {
         return reply({ error: "The online neural voice service could not be reached. Your written reply is still available. " + requestFailure }, 503);
       }
-      const raw = await response.text();
       if (!response.ok) {
         if (response.status === 429) {
           return reply({
