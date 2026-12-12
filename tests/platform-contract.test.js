@@ -539,7 +539,7 @@ test('signup and password recovery reject known breached passwords using hash-pr
 });
 
 test('private visitor identifiers and public counter writes are restricted to server-side RPCs', async () => {
-  const migration = await readFile(new URL('../supabase/migrations/20261212032000_harden_public_cookbook_counters_and_visitors.sql', import.meta.url), 'utf8');
+  const migration = await readFile(new URL('../supabase/migrations/20261212031655_20261212032000_harden_public_cookbook_counters_and_visitors.sql', import.meta.url), 'utf8');
   assert.ok(migration.includes('REVOKE ALL ON TABLE private.cookbook_visitors FROM PUBLIC, anon, authenticated'));
   assert.ok(migration.includes('SECURITY DEFINER'));
   assert.ok(migration.includes('REVOKE INSERT, UPDATE, DELETE ON TABLE private.cookbook_counters'));
