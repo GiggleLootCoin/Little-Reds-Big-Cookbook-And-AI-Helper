@@ -689,10 +689,9 @@ test('fireplace foreground keeps the complete animation visible without cropping
 test('public testimonial wall explicitly filters unpublished stories and comments', async () => {
   const page = await readFile(new URL('../src/TestimonialsAndTruths.tsx', import.meta.url), 'utf8');
   const moderation = await readFile(new URL('../src/CommunityModeration.tsx', import.meta.url), 'utf8');
-  assert.ok(page.includes("status:'pending'"));
-  assert.ok(page.includes('Your story has been sent for review.'));
-  assert.ok(moderation.includes("'Testimonial approvals'"));
-  assert.ok(moderation.includes("postAction(s,'approve')"));
+  assert.ok(page.includes("status:'published'"));
+  assert.ok(page.includes('Your words have been added to the community wall.'));
+  assert.ok(!moderation.includes("'Testimonial approvals'"));
   assert.ok(page.includes(".from('community_testimonials').select('id,display_name,category,message,created_at').eq('status','published')"));
   assert.ok(page.includes(".from('community_testimonial_comments').select('id,testimonial_id,display_name,message,created_at').eq('status','published')"));
 });
