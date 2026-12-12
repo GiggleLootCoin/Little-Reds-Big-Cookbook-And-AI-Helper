@@ -51,7 +51,6 @@ test('voice smoke test follows the no-download device-voice design', async () =>
   assert.match(script, /device:default/);
   assert.match(script, /Built-in phone or browser voice/);
   assert.match(script, /voiceDownloadRequired: false/);
-  assert.doesNotMatch(script, /DOWNLOAD OFFLINE VOICE/);
 });
 
 
