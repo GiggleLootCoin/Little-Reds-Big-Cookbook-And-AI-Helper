@@ -337,7 +337,8 @@ test('AI chat and main navigation do not require an account for guest use', asyn
 test('Gemini gateway preserves the cookbook system prompt and reports keyless search health', async () => {
   const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
   assert.ok(edge.includes('gemini-3.8-flash'), 'The current primary Gemini reasoning model must be used.');
-  assert.ok(edge.includes('thinkingLevel: "HIGH"'), 'The primary model must use high reasoning effort.');
+  assert.ok(edge.includes('thinkingLevel: opts.thinkingLevel ?? "LOW"'), 'Everyday chat must default to fast low-latency reasoning.');
+  assert.ok(edge.includes('deepReasoning ? "HIGH" : mediumReasoning ? "MEDIUM" : "LOW"'), 'Complex requests must retain adaptive medium/high reasoning.');
   assert.ok(edge.includes('const systemMessage = incomingMessages.find'));
   assert.ok(edge.includes('cleanText(systemMessage?.content, 12000)'));
   assert.ok(!edge.includes('google_search'));
@@ -526,7 +527,8 @@ test('Live Chat defaults to the original Aoede neural voice and keeps device spe
   assert.ok(edge.includes('voiceConfig: { voice }'), 'The chosen voice must be sent to the TTS service.');
   assert.ok(!edge.includes('prebuiltVoiceConfig'), 'The obsolete prebuiltVoiceConfig shape must not be sent.');
   assert.ok(edge.includes('ip + ":" + route'), 'TTS requests must have a separate rate-limit bucket.');
-  assert.ok(edge.includes('thinkingLevel: "HIGH"'), 'The primary AI must use high reasoning effort.');
+  assert.ok(edge.includes('thinkingLevel: opts.thinkingLevel ?? "LOW"'), 'Everyday chat must default to fast low-latency reasoning.');
+  assert.ok(edge.includes('deepReasoning ? "HIGH" : mediumReasoning ? "MEDIUM" : "LOW"'), 'Complex requests must retain adaptive medium/high reasoning.');
   assert.ok(edge.includes('gemini-3.8-flash:generateContent'), 'The primary AI must use the current stronger reasoning model.');
 });
 
