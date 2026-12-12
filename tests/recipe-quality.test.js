@@ -230,7 +230,8 @@ test('daily dish is savoury-only and sweet treat rotation stays separate', async
 
 test('food photo resolver repairs legacy image paths instead of leaving blank cards', async () => {
   const resolver = readFileSync(new URL('../src/food-images.ts', import.meta.url), 'utf8');
-  assert.ok(resolver.includes('https://images.unsplash.com/'));
+  assert.ok(resolver.includes('return basePath + cleanPath;'));
+  assert.ok(!resolver.includes('images.unsplash.com'));
   assert.ok(resolver.includes("'recipe-roast-chicken.jpg': 'images/roast-chicken.webp'"));
   assert.ok(resolver.includes("'recipe-tomato-soup.jpg': 'images/tomato-soup.webp'"));
   assert.ok(resolver.includes("'stuffed-peppers.jpg'"));
