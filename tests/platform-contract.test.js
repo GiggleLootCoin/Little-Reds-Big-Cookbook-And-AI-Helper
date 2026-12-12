@@ -770,8 +770,8 @@ test('floating video player has a genuinely compact touch-size preset', async ()
 test('guest visits are associated with sign-ins without double-counting the same session', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const migration = await readFile(new URL('../supabase/migrations/20261212233951_associate_guest_visits_without_double_counting_login.sql', import.meta.url), 'utf8');
-  assert.ok(app.includes("little-red-cookbook-visit-session-v1:' + (user?.id || 'guest')"));
-  assert.ok(app.includes('}, [authLoading, user?.id]);'));
+  assert.ok(app.includes("little-red-cookbook-visit-session-v1:' + (authUser?.id || 'guest')"));
+  assert.ok(app.includes('}, [authLoading, authUser?.id]);'));
   assert.ok(migration.includes('user_id IS DISTINCT FROM EXCLUDED.user_id'));
 });
 
