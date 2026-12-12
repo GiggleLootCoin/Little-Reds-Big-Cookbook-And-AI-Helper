@@ -463,7 +463,7 @@ test('member profile edits use authenticated row ownership and private avatar st
   const auth = await readFile(new URL('../src/AuthScreen.tsx', import.meta.url), 'utf8');
   assert.ok(auth.includes("supabase.from('profiles')"));
   assert.ok(auth.includes("supabase.storage.from(AVATAR_BUCKET).upload(uploadedPath"));
-  assert.ok(auth.includes('createSignedUrl(nextAvatarPath, 3600)'));
+  assert.ok(auth.includes('createSignedUrl(nextAvatarPath, 604800)'));
   assert.ok(auth.includes('username: cleanUsername'));
 });
 
@@ -739,7 +739,7 @@ test('failed community and creator media saves clean up unused uploads', async (
 });
 
 test('page visits are deduplicated by a browser session identifier', async () => {
-  const migration = await readFile(new URL('../supabase/migrations/20261212233000_deduplicate_page_visits_by_browser_session.sql', import.meta.url), 'utf8');
+  const migration = await readFile(new URL('../supabase/migrations/20261212231743_deduplicate_page_visits_by_browser_session.sql', import.meta.url), 'utf8');
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   assert.ok(migration.includes('ON CONFLICT (session_id) DO NOTHING'));
   assert.ok(migration.includes("p_key = 'visits' AND p_increment"));
