@@ -47,7 +47,11 @@ const photoIds = [
   "photo-1509440159596-0249088772ff",
   "photo-1513104890138-7c749659a591",
   "photo-1547592180-85f173990554",
-  "photo-1511690743698-d9d85f2fbf38"
+  "photo-1511690743698-d9d85f2fbf38",
+  "photo-1771962525063-bffd5f4b0b25",
+  "photo-1483918793747-5adbf82956c4",
+  "photo-1769279412284-eb8b20e8ec47",
+  "photo-1758705206938-a196ac3ae3bb"
 ];
 
 // Exact recipe-to-photograph matches from Wikimedia Commons.
@@ -264,6 +268,10 @@ async function downloadCuratedFoodPhotos() {
     '<li>Pickled vegetables in jars: Monika Grabkowska — <a href="https://unsplash.com/photos/three-pickled-vegetables-in-glass-mason-jars-selective-focus-photography-S3g2H4Acw4g" rel="noreferrer">Unsplash</a></li>' +
     '<li>Garden and regrowing: Seiya Maeda — <a href="https://unsplash.com/photos/a-close-up-of-a-plant-growing-in-a-pot-JRE0_SFiLuw" rel="noreferrer">Unsplash</a></li>' +
     '<li>Seasonal countryside: Benjamin Davies — <a href="https://unsplash.com/photos/landscape-photography-of-field-Zm2n2O7Fph4" rel="noreferrer">Unsplash</a></li>' +
+    '<li>Strawberry and lemon iced tea: Blake Wisz — <a href="https://unsplash.com/photos/two-glasses-of-iced-tea-with-strawberries-and-lemon-eyOM6BAaCNE" rel="noreferrer">Unsplash</a></li>' +
+    '<li>Fresh fruit smoothie: Brooke Lark — <a href="https://unsplash.com/photos/tilt-shift-lens-photography-of-fruits-in-drinking-glass-qdyBKWSzpSI" rel="noreferrer">Unsplash</a></li>' +
+    '<li>Hot chocolate with whipped cream and cinnamon: Emy Abreu — <a href="https://unsplash.com/photos/a-mug-of-hot-chocolate-with-whipped-cream-and-cinnamon-HZZ6OQmYWbE" rel="noreferrer">Unsplash</a></li>' +
+    '<li>Lemon and mint iced tea: Elena Leya — <a href="https://unsplash.com/photos/glass-of-iced-tea-with-lemon-and-mint-fDWtPLCPgKU" rel="noreferrer">Unsplash</a></li>' +
     '<li>Fresh herbs and spices: Markus McKay — <a href="https://unsplash.com/photos/fresh-herbs-and-spices-arranged-for-cooking-0hr7hCq_vqQ" rel="noreferrer">Unsplash</a></li>' +
     '<li>Herbs and red chillies: Mila — <a href="https://unsplash.com/photos/bowl-of-fresh-herbs-and-red-chili-peppers-meALIOhWhJs" rel="noreferrer">Unsplash</a></li>' +
     '<li>Fresh green leaves: micheile henderson — <a href="https://unsplash.com/photos/a-bowl-filled-with-green-leaves-on-top-of-a-table-XDXqlmTl2kY" rel="noreferrer">Unsplash</a></li>' +
