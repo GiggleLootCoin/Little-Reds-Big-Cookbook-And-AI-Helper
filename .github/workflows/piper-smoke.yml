@@ -25,5 +25,5 @@ jobs:
         run: npm install --no-save playwright@1.55.0
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
-      - name: Test built-in device voice without downloads
+      - name: Verify neural preset and automatic device fallback without downloads
         run: node scripts/piper-smoke.mjs
