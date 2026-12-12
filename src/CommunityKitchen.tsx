@@ -110,7 +110,7 @@ export function CommunityHub({onlineNow=0,freeNote=''}:{onlineNow?:number;freeNo
  const heart=async(id:string)=>{
   const {error}=await supabase.from('community_dish_hearts').insert({dish_id:id,visitor_id:visitor});
   if(error){setNotice(error.code==='23505'?'You have already sent this dish a heart.':'Could not add your heart just now.');return;}
-  await supabase.rpc('cookbook_increment_community_counter',{p_key:'community_hearts'});await load();
+  await load();
  };
  const milestones=[{n:10,kind:'registered_members',label:'First 10 members'},{n:100,label:'First 100 visits'},{n:100,kind:'show_love',label:'100 hearts of support'},{n:100,kind:'dishes_shared',label:'100 posts submitted'},{n:500,kind:'community_hearts',label:'500 community hearts'}];
  return <main className="content community-page">
