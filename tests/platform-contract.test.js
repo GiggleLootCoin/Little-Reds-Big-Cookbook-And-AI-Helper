@@ -551,10 +551,13 @@ test('private visitor identifiers and public counter writes are restricted to se
  
 test('photo-analysis provider smoke test uses a local fixture and always attempts the fallback', async () => {
   const workflow = await readFile(new URL('../.github/workflows/deploy.yml', import.meta.url), 'utf8');
-  assert.ok(workflow.includes("readFile('tests/fixtures/photo-analysis-test.png')"));
-  assert.ok(!workflow.includes('upload.wikimedia.org/wikipedia/commons'));
-  assert.ok(workflow.includes("catch (error)"));
-  assert.ok(workflow.includes("https://vexa-ai.pages.dev/chat"));
-  assert.ok(workflow.includes('Free photo-analysis provider checks failed'));
-  assert.ok(workflow.includes('answer = vexaAnswer'));
+  const start = workflow.indexOf('- name: Check free multimodal photo-analysis provider');
+  const nextStep = workflow.indexOf('\\n      - name:', start + 10);
+  const step = workflow.slice(start, nextStep >= 0 ? nextStep : undefined);
+  assert.ok(step.includes("readFile('tests/fixtures/photo-analysis-test.png')"));
+  assert.ok(!step.includes('upload.wikimedia.org/wikipedia/commons'));
+  assert.ok(step.includes("catch (error)"));
+  assert.ok(step.includes("https://vexa-ai.pages.dev/chat"));
+  assert.ok(step.includes('Free photo-analysis provider checks failed'));
+  assert.ok(step.includes('answer = vexaAnswer'));
 });
