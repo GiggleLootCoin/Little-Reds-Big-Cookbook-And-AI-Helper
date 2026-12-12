@@ -549,19 +549,17 @@ test('private visitor identifiers and public counter writes are restricted to se
   assert.ok(migration.includes('public.cookbook_increment_community_counter'));
 });
  
-test('photo-analysis provider smoke test uses a local fixture and always attempts the fallback', async () => {
+test('photo-analysis smoke test checks the actual Supabase image endpoint', async () => {
   const workflow = await readFile(new URL('../.github/workflows/deploy.yml', import.meta.url), 'utf8');
-  const start = workflow.indexOf('- name: Check free multimodal photo-analysis provider');
+  const start = workflow.indexOf('- name: Verify guest photo analysis reaches validation');
   const nextStep = workflow.indexOf(String.fromCharCode(10) + '      - name:', start + 10);
   const step = workflow.slice(start, nextStep >= 0 ? nextStep : undefined);
-  assert.ok(step.includes("readFile('tests/fixtures/photo-analysis-test.png')"));
-  assert.ok(!step.includes('upload.wikimedia.org/wikipedia/commons'));
-  assert.ok(step.includes("catch (error)"));
-  assert.ok(step.includes("https://vexa-ai.pages.dev/chat"));
-  assert.ok(step.includes('Free photo-analysis provider checks failed'));
-  assert.ok(step.includes('answer = vexaAnswer'));
+  assert.ok(step.includes("route: '/api/ask-image'"));
+  assert.ok(step.includes("mimeType: 'image/jpeg'"));
+  assert.ok(step.includes("typeof data.answer === 'string'"));
+  assert.ok(step.includes('Guest photo analysis returned a real answer'));
+  assert.ok(!workflow.includes('Check free multimodal photo-analysis provider'));
 });
- 
 test('public heart counts use aggregate RPCs and never read visitor IDs from heart tables', async () => {
   const community = await readFile(new URL('../src/CommunityKitchen.tsx', import.meta.url), 'utf8');
   const testimonials = await readFile(new URL('../src/TestimonialsAndTruths.tsx', import.meta.url), 'utf8');
