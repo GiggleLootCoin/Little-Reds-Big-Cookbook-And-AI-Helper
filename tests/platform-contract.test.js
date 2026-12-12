@@ -538,7 +538,11 @@ test('built-in device voice smoke test enters as guest without requiring downloa
   assert.ok(smoke.includes('Spoken reply complete.'));
   assert.ok(smoke.includes('__spokenVoiceCalls'));
   assert.ok(smoke.includes('voiceDownloadRequired: false'));
-  assert.ok(smoke.includes('voiceOptions.length, 31'));
+  assert.ok(smoke.includes('voiceOptions.length, 30'));
+  assert.ok(smoke.includes("voiceSelect.selectOption('gemini:Aoede')"));
+  assert.ok(smoke.includes('Aoede.*Original default voice'));
+  assert.ok(smoke.includes('Simulated neural voice outage for fallback test.'));
+  assert.ok(smoke.includes('option[value="device:default"]'));
   assert.ok(workflow.includes('npm run build'));
   assert.ok(smoke.includes('http://127.0.0.1:4174/'));
 });
