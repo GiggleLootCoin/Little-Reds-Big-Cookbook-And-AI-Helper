@@ -659,7 +659,7 @@ test('Dish of the Day excludes desserts and sweet bakes', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   assert.ok(app.includes("'molten-lava-cake', 'molten_lava_cake'"));
   assert.ok(app.includes('const dessertNamePattern ='));
-  assert.ok(app.includes("const recipeLabel = String(recipe.name || recipe.title || recipe.id || '')"));
+  assert.ok(app.includes("const recipeLabel = String(recipe.name || recipe.id || '')"));
   assert.ok(app.includes('!dessertNamePattern.test(recipeLabel)'));
   assert.ok(app.includes('const dailySweetPool = sweetTreats'));
 });
