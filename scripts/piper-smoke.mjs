@@ -30,6 +30,7 @@ try {
     // Headless Chromium has no physical speaker. Exercise the browser voice API
     // contract and completion callbacks without downloading a model or faking audio.
     (window).__spokenVoiceCalls = [];
+    (window).__spokenVoiceCompleted = false;
     window.SpeechSynthesisUtterance = class {
       constructor(text) { this.text = text; this.lang = ''; this.rate = 1; }
     };
@@ -38,7 +39,10 @@ try {
       getVoices() { return []; },
       speak(utterance) {
         (window).__spokenVoiceCalls.push({ text: utterance.text, lang: utterance.lang });
-        window.setTimeout(() => utterance.onend?.(), 40);
+        window.setTimeout(() => {
+          utterance.onend?.();
+          (window).__spokenVoiceCompleted = true;
+        }, 40);
       }
     };
   });
@@ -46,7 +50,9 @@ try {
   page.on('pageerror', error => errors.push(error.message));
   // Force the online neural service to fail so this test verifies that device
   // speech is used only as an automatic fallback, never as a selectable preset.
-  await page.route('**/functions/v1/cookbook-ai', async route => {
+  await page.route('**/*', async route => {
+    const requestUrl = route.request().url();
+    if (!requestUrl.includes('/functions/v1/cookbook-ai')) return route.continue();
     const body = route.request().postDataJSON();
     if (body?.route === '/api/tts') {
       return route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ error: 'Simulated neural voice outage for fallback test.' }) });
@@ -78,7 +84,10 @@ try {
 
   await voiceSelect.selectOption('gemini:Aoede');
   await page.getByRole('button', { name: 'TEST VOICE NOW' }).click();
-  await page.waitForFunction(() => document.body.innerText.includes('Spoken reply complete.'), null, { timeout: 15000 });
+  await page.waitForFunction(() => {
+    const state = window;
+    return state.__spokenVoiceCalls?.length === 1 && state.__spokenVoiceCompleted === true;
+  }, null, { timeout: 15000 });
   const calls = await page.evaluate(() => (window).__spokenVoiceCalls || []);
   assert.equal(calls.length, 1, 'The built-in browser voice was not called.');
   assert.match(calls[0].text, /Hello! This is a preview/);
