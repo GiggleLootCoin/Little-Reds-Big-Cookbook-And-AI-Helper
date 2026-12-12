@@ -96,7 +96,7 @@ const recipeData = [
     servings: 4,
     image: appImage('images/food/recipe-pie.jpg'),
     intro: 'Rich beef and vegetable filling under buttery golden mash.',
-    chefTip: "For a crisp top, let the filling stop bubbling before you spread on the mash. Rough the surface with a fork so the ridges turn golden.",
+    chefTip: "For a golden top, let the filling stop bubbling before you spread on the mash. Rough the surface with a fork so the ridges turn golden.",
     ingredients: [
       '500 g beef mince',
       '1 onion, finely diced',
@@ -126,8 +126,8 @@ const recipeData = [
     time: 60,
     servings: 4,
     image: appImage('images/food/photo-1764397557799-258db31fe6a4.webp'),
-    intro: 'Crisp battered white fish with chunky chips and lemon.',
-    chefTip: "Keep the batter very cold and the fish dry. Fry in small batches so the oil temperature stays steady and the coating stays crisp.",
+    intro: 'Golden battered white fish with chunky chips and lemon.',
+    chefTip: "Keep the batter very cold and the fish dry. Fry in small batches so the oil temperature stays steady and the coating stays light and golden.",
     ingredients: [
       "4 skinless white fish fillets (about 150 g each)",
       "150 g plain flour, plus 2 tbsp for dusting",
@@ -143,8 +143,8 @@ const recipeData = [
       "Put the chips in a pan of cold salted water. Bring to a gentle boil and cook for 7–8 minutes until the outside is just beginning to soften but the centres still hold. Drain carefully, roughen the edges by shaking the colander gently and leave to steam-dry until completely dry.",
       "Heat the deep-frying oil to 140°C, following the fryer fill line; if using a saucepan, never fill it more than one-third full. Fry the chips in small batches for 5–7 minutes until pale and tender but not coloured. Lift out and drain on a rack. Keep batches separate so they do not steam.",
       "Just before frying the fish, whisk the flour and baking powder together. Gradually whisk in the very cold sparkling water until you have a smooth coating batter. Keep the batter cold.",
-      "Raise the oil to 180°C. Fry the chips again in batches for 2–4 minutes until crisp and golden. Drain on a rack and season lightly. Keep warm in a low oven while you cook the fish.",
-      "Pat the fish completely dry and season. Dust lightly with the reserved flour, then dip in the batter. Fry at 180°C in small batches for about 5–8 minutes, depending on thickness, until crisp and the centre reaches 63°C. Lift out carefully, drain on a rack and serve immediately with the chips and lemon. Never leave hot oil unattended or add water to it.",
+      "Raise the oil to 180°C. Fry the chips again in batches for 2–4 minutes until golden and cooked through. Drain on a rack and season lightly. Keep warm in a low oven while you cook the fish.",
+      "Pat the fish completely dry and season. Dust lightly with the reserved flour, then dip in the batter. Fry at 180°C in small batches for about 5–8 minutes, depending on thickness, until golden and the centre reaches 63°C. Lift out carefully, drain on a rack and serve immediately with the chips and lemon. Never leave hot oil unattended or add water to it.",
     ],
     tags: ['fish', 'potato', 'flour', 'lemon'],
   },
@@ -214,7 +214,7 @@ const recipeData = [
     time: 25,
     servings: 4,
     image: appImage('images/food/recipe-carbonara.jpg'),
-    intro: 'Silky pasta with egg, cheese, pepper and crisp pancetta.',
+    intro: 'Silky pasta with egg, cheese, pepper and well-browned pancetta.',
     chefTip: "Take the pan off the heat before adding the egg mixture. A little hot pasta water at a time makes the sauce silky rather than scrambled.",
     ingredients: [
       '400 g spaghetti',
@@ -226,7 +226,7 @@ const recipeData = [
     ],
     steps: [
       'Bring a large pan of salted water to the boil. Cook the spaghetti until just al dente, following the packet timing.',
-      'Fry the pancetta over medium heat for 5–7 minutes until golden and crisp. Remove the pan from the heat.',
+      'Fry the pancetta over medium heat for 5–7 minutes until golden and well browned. Remove the pan from the heat.',
       'Whisk the eggs with finely grated Parmesan and plenty of black pepper until combined.',
       'Reserve at least 150 ml pasta water. Drain the spaghetti and add it to the pancetta pan off the heat. Toss, then add the egg mixture while stirring continuously. Add pasta water a splash at a time until glossy and creamy; do not return to direct heat or the eggs may scramble.',
     ],
@@ -446,7 +446,7 @@ const recipeData = [
     servings: 6,
     image: appImage('images/food/recipe-apple-crumble.jpg'),
     intro: 'Tender cinnamon apples beneath a buttery golden crumble.',
-    chefTip: "Use cold butter and rub it in lightly. Stop when you have coarse crumbs; compacting the topping makes it heavy instead of crisp.",
+    chefTip: "Use cold butter and rub it in lightly. Stop when you have coarse crumbs; compacting the topping makes it heavy instead of light and crumbly.",
     ingredients: [
       "5 medium cooking apples (about 750 g), peeled, cored and sliced",
       "2 tbsp caster sugar",
@@ -641,7 +641,7 @@ const recipeData = [
     time: 110,
     servings: 4,
     image: appImage('images/food/recipe-roast-chicken.jpg'),
-    intro: 'Golden roast chicken with crisp-edged seasonal vegetables.',
+    intro: 'Golden roast chicken with golden-edged seasonal vegetables.',
     chefTip: "Dry the skin thoroughly before roasting and use a thermometer at the thickest part of the thigh. Resting is essential before carving.",
     ingredients: [
       "1 whole chicken (about 1.5 kg)",
@@ -670,7 +670,7 @@ const recipeData = [
     time: 35,
     servings: 4,
     image: appImage('images/food/recipe-tomato-soup.jpg'),
-    intro: 'A velvety tomato soup with a crisp, cheesy toasted sandwich.',
+    intro: 'A velvety tomato soup with a golden, cheesy toasted sandwich.',
     chefTip: "Cook the onion gently without browning it. For the smoothest soup, blend carefully in batches and keep the lid vented for hot steam.",
     ingredients: [
       "1 onion, finely chopped",
@@ -688,7 +688,7 @@ const recipeData = [
       "Soften the finely chopped onion in the olive oil over medium-low heat for 6–8 minutes. Add the garlic and cook for 30 seconds without browning.",
       "Add the chopped tomatoes and vegetable stock. Bring to a simmer and cook uncovered for 15–20 minutes.",
       "Blend until smooth, taking care with the hot liquid. Taste, season with salt and black pepper, and add the optional sugar only if the tomatoes taste sharp.",
-      "Butter the bread on the outsides and divide the grated cheddar between the slices. Cook in a frying pan over medium-low heat for 3–4 minutes per side, pressing lightly, until the bread is crisp and the cheese has melted.",
+      "Butter the bread on the outsides and divide the grated cheddar between the slices. Cook in a frying pan over medium-low heat for 3–4 minutes per side, pressing lightly, until the bread is golden and toasted and the cheese has melted.",
       "Ladle the soup into warm bowls and serve with the grilled cheese.",
     ],
     tags: ['tomato', 'onion', 'garlic', 'cheese', 'bread']
@@ -847,7 +847,7 @@ const recipeData = [
     time: 50,
     servings: 4,
     image: appImage('images/food/recipe-roasted-vegetables.jpg'),
-    intro: 'Colourful seasonal vegetables with crisp edges and fragrant herbs.',
+    intro: 'Colourful seasonal vegetables with golden edges and fragrant herbs.',
     chefTip: "Give the vegetables room on the tray. If they are crowded they steam instead of roasting and caramelising.",
     ingredients: [
       '500 g potatoes, cut into bite-sized chunks',
@@ -928,7 +928,7 @@ const ideaCollections = [
 {title:'50+ Baking & Sweets Ideas',intro:'Affordable oven bakes, griddle treats, biscuits and celebration favourites.',items:[
 'Banana bread','Apple crumble','Rhubarb crumble','Bread and butter pudding','Rice pudding','Jam sponge pudding','Sticky toffee pudding','Chocolate self-saucing pudding','Lemon drizzle cake','Victoria sponge','Chocolate traybake','Vanilla cupcakes','Fairy cakes','Carrot cake','Apple cake','Yoghurt cake','Orange drizzle cake','Cinnamon rolls','Chelsea buns','Hot cross buns','Soda bread','Irish potato farls','Homemade flatbreads','Focaccia','No-knead bread','Cheese scones','Fruit scones','Welsh cakes','Scottish shortbread','Oat biscuits','Flapjacks','Jam tarts','Treacle tart','Bakewell tart','Apple pie','Cherry pie','Custard tart','Portuguese-style custard tarts','Mini fruit galettes','Pancakes','American-style pancakes','Crêpes','Dutch baby pancake','Churros','Doughnuts','Baked doughnuts','Coconut macaroons','Chocolate brownies','Blondies','Rocky road','Peanut butter cookies','Chocolate chip cookies','Ginger biscuits','Anzac biscuits','Muffins','Blueberry muffins','Cornbread','Savoury cheese muffins','Spinach and feta pie','Vegetable pasties','Cheese and onion pasties','Homemade sausage rolls','Mini quiches','Baked samosas','Pita bread','Garlic naan','Pretzels','Baked potato wedges','Granola bars','Oat and raisin cookies','Pineapple upside-down cake']
 },
-{title:'20+ Chilled, Creamy & Frozen Treats',intro:'Not everything delicious needs an oven. Ask Red’s AI Helper for a version that fits your ingredients and budget.',items:[
+{title:'20+ Chilled, Creamy & Frozen Treats',intro:'Not everything delicious needs an oven. Ask Your AI Helper for a version that fits your ingredients and budget.',items:[
 'Vanilla ice cream','No-churn condensed-milk ice cream','Banana nice cream','Strawberry frozen yoghurt','Mango frozen yoghurt','Chocolate frozen yoghurt bark','Berry yoghurt parfait','Honey and fruit yoghurt pots','Overnight oats','Chia pudding','Chocolate chia pudding','Vanilla rice pudding','Creamy baked custard','Stovetop egg custard','Crème caramel','Panna cotta','Chocolate mousse','Lemon mousse','Fruit fool','Eton mess','Banoffee dessert cups','Trifle','Jelly and custard','Lemon posset','Chocolate pots de crème','Semolina pudding','Tapioca pudding','Coconut milk pudding','Homemade fruit sorbet','Frozen fruit pops','Peanut butter yoghurt dip','Apple and cinnamon yoghurt bowls']
 },
 {title:'55+ No-Bake Dishes, Cheesecakes & Treats',intro:'No oven needed. A mix of savoury plates, fridge desserts, cheesecakes, fudge, bars and quick treats. Some recipes need chilling or a little hob time; each can be made with simple equipment.',items:[
@@ -943,7 +943,7 @@ const ideaCollections = [
 const internationalHolidayIdeas = [{name:'British Christmas roast and sides',region:'Britain',image:'recipe-roast-chicken.jpg'},{name:'Jamaican rice and peas',region:'Jamaica',image:'recipe-rice-and-peas.jpg'},{name:'West African jollof rice',region:'West Africa',image:'recipe-jollof-rice.jpg'},{name:'Indian vegetable biryani',region:'India',image:'recipe-vegetable-biryani.jpg'},{name:'Turkish-style baklava',region:'Türkiye',image:'sweet-baklava.jpg'},{name:'Brazilian brigadeiros',region:'Brazil',image:'sweet-brigadeiros.jpg'},{name:'Indian coconut ladoo',region:'India',image:'sweet-coconut-ladoo.jpg'},{name:'Scottish shortbread',region:'Scotland',image:'sweet-shortbread.jpg'}];
 const sweetTreats = [
 {id:'sweet-crepes',name:'French Crêpes',region:'France',time:25,servings:4,image:appImage('images/food/sweet-crepes.jpg'),intro:'Thin, tender French pancakes for lemon and sugar, fruit or chocolate.',chefTip:'Rest the batter for 15 minutes if possible. Use a well-heated non-stick pan and a thin layer of batter.',ingredients:['125 g plain flour','2 eggs','300 ml milk','1 tbsp melted butter, plus a little for the pan','1 tsp sugar (optional)','Pinch of salt','Lemon wedges and sugar, or your favourite filling'],steps:['Put the flour and salt in a bowl. Make a well and add the eggs.','Whisk while gradually pouring in the milk until smooth and about the thickness of single cream. Stir in the melted butter. Rest for 15 minutes if possible.','Warm a lightly buttered non-stick frying pan over medium heat. Pour in a small ladle of batter and swirl into a thin layer.','Cook for 60–90 seconds until the edges lift and the underside is lightly golden. Loosen, turn carefully and cook the other side for 30–45 seconds.','Repeat with the remaining batter. Serve with lemon and sugar, fresh fruit or a filling you enjoy.'],tags:['flour','egg','milk','butter','lemon'],fact:'Crêpes are especially associated with Brittany in north-western France. La Chandeleur is a French celebration traditionally linked with making and eating crêpes.'},
-{id:'sweet-baklava',name:'Easy Turkish-Style Baklava',region:'Türkiye',time:55,servings:8,image:appImage('images/food/sweet-baklava.jpg'),intro:'Crisp filo layers with chopped nuts and a fragrant lemon syrup.',chefTip:'Keep unused filo covered with a clean, slightly damp tea towel. Pour cooled syrup over hot baklava, or hot syrup over cooled pastry.',ingredients:['200 g filo pastry, thawed if frozen','150 g chopped pistachios or walnuts','100 g melted butter','100 g sugar','100 ml water','1 tbsp lemon juice','1 tsp honey (optional)'],steps:['Heat the oven to 180°C conventional / 160°C fan. Lightly butter a small baking tin, about 20 cm square.','Unroll the filo. Cut sheets to fit and keep the stack covered. Brush the tin with butter, add a sheet of filo and brush lightly with butter. Repeat with about half the sheets.','Scatter the chopped nuts evenly over the pastry. Layer the remaining filo on top, brushing each sheet with butter.','With a sharp knife, cut into small diamonds or squares before baking. Bake for 30–35 minutes until deeply golden and crisp.','Simmer the sugar and water for 5 minutes. Remove from the heat and stir in the lemon juice and honey.','Pour the syrup evenly over the hot pastry. Leave to cool completely so the syrup can soak in, then separate the pieces and serve.'],tags:['filo','pistachio','walnut','butter','lemon','honey'],fact:'Baklava has a long history across the former Ottoman Empire. Recipes vary by region, nut, shape and syrup.'},
+{id:'sweet-baklava',name:'Easy Turkish-Style Baklava',region:'Türkiye',time:55,servings:8,image:appImage('images/food/sweet-baklava.jpg'),intro:'Crisp filo layers with chopped nuts and a fragrant lemon syrup.',chefTip:'Keep unused filo covered with a clean, slightly damp tea towel. Pour cooled syrup over hot baklava, or hot syrup over cooled pastry.',ingredients:['200 g filo pastry, thawed if frozen','150 g chopped pistachios or walnuts','100 g melted butter','100 g sugar','100 ml water','1 tbsp lemon juice','1 tsp honey (optional)'],steps:['Heat the oven to 180°C conventional / 160°C fan. Lightly butter a small baking tin, about 20 cm square.','Unroll the filo. Cut sheets to fit and keep the stack covered. Brush the tin with butter, add a sheet of filo and brush lightly with butter. Repeat with about half the sheets.','Scatter the chopped nuts evenly over the pastry. Layer the remaining filo on top, brushing each sheet with butter.','With a sharp knife, cut into small diamonds or squares before baking. Bake for 30–35 minutes until deeply golden and well browned.','Simmer the sugar and water for 5 minutes. Remove from the heat and stir in the lemon juice and honey.','Pour the syrup evenly over the hot pastry. Leave to cool completely so the syrup can soak in, then separate the pieces and serve.'],tags:['filo','pistachio','walnut','butter','lemon','honey'],fact:'Baklava has a long history across the former Ottoman Empire. Recipes vary by region, nut, shape and syrup.'},
 {id:'sweet-churros',name:'Cinnamon-Sugar Churros',region:'Spain / Mexico',time:35,servings:4,image:appImage('images/food/sweet-churros-food.jpg'),intro:'Golden ridged dough sticks rolled in cinnamon sugar, lovely with chocolate dip.',chefTip:'Use a sturdy piping bag and star nozzle. Never pipe directly over hot oil.',ingredients:['150 ml water','40 g butter','1 tbsp sugar','Pinch of salt','125 g plain flour','1 egg','Oil for frying','3 tbsp caster sugar','1 tsp ground cinnamon','100 g chocolate and 100 ml milk for an optional dip'],steps:['Stir the water, butter, 1 tbsp sugar and salt in a saucepan. Bring just to a boil, then remove from the heat.','Add the flour all at once and stir firmly until a smooth dough forms and pulls away from the sides. Cool for 5 minutes, then beat in the egg until combined.','Spoon into a sturdy piping bag fitted with a large star nozzle. Mix the caster sugar and cinnamon in a shallow bowl.','Heat frying oil in a deep, heavy pan, never more than one-third full, to 170–175°C. Use a thermometer and never leave it unattended.','Pipe short lengths onto a clean tray, then lower carefully into the oil in small batches. Fry for 3–4 minutes, turning, until golden and cooked through. Drain on a rack or kitchen paper.','While warm, roll in cinnamon sugar. For a dip, gently warm the chocolate with the milk, stirring until smooth. Serve straight away.'],tags:['flour','butter','egg','cinnamon','chocolate'],fact:'Churros are enjoyed in Spain and across Latin America, but their shape, thickness and favourite accompaniments differ from place to place.'},
 {id:'sweet-cannoli',name:'Traditional Sicilian Cannoli',region:'Sicily, Italy',time:60,servings:8,image:appImage('images/food/sweet-cannoli.jpg'),intro:'Crisp fried pastry tubes filled with sweet ricotta, chocolate chips and pistachio.',chefTip:'Drain the ricotta until thick and dry. Wrap the pastry firmly around metal cannoli tubes and seal the edge with a little beaten egg.',ingredients:['250 g plain flour','25 g caster sugar','25 g cold butter, cubed','1 egg yolk','75 ml water, added gradually','1 tsp vinegar','Pinch of salt','1 egg white, lightly beaten, to seal','Neutral oil for deep-frying','300 g ricotta, well drained','75 g icing sugar','40 g mini chocolate chips','25 g chopped pistachios','½ tsp vanilla extract','Icing sugar, to dust'],steps:['Mix the flour, caster sugar and salt in a bowl. Rub in the cold butter until the mixture resembles fine breadcrumbs.','Add the egg yolk, vinegar and most of the water. Mix to a firm dough, adding the remaining water a little at a time only if needed. Knead briefly until smooth, wrap and chill for 30 minutes.','Roll the dough very thinly on a lightly floured surface. Cut circles about 10 cm wide, then wrap each around a lightly oiled metal cannoli tube. Brush one edge with egg white and press firmly to seal.','Heat oil in a deep, heavy pan, never more than one-third full, to 170–175°C. Fry the shells in small batches for about 1–2 minutes until blistered and golden. Use metal tongs, keep the tubes away from the pan sides and never leave hot oil unattended. Drain on a rack and allow to cool before carefully sliding off the tubes.','Beat the drained ricotta with the icing sugar and vanilla until smooth. Fold in the chocolate chips. Keep the filling chilled until needed.','Pipe the ricotta filling into both ends of each completely cooled shell. Dip the ends in chopped pistachios, dust with icing sugar and serve soon after filling so the shells stay crisp.'],tags:['flour','ricotta','icing sugar','chocolate','pistachio'],fact:'Traditional Sicilian cannoli are fried pastry tubes filled with sweetened ricotta. The word cannoli is the plural of cannolo, meaning a little tube.'}
 ,{id:'sweet-welsh-cakes',name:'Welsh Cakes',region:'Wales',time:25,servings:8,image:appImage('images/food/sweet-welsh-cakes.jpg'),intro:'Soft little griddle cakes with sultanas and a light sugar finish. No oven needed.',chefTip:'Keep the heat medium-low so the centres cook before the outside gets too dark. They are lovely warm, with no filling needed.',ingredients:['225 g self-raising flour','½ tsp mixed spice (optional)','75 g cold butter or baking spread','50 g caster sugar, plus a little to dust','50 g sultanas','1 egg','1–2 tbsp milk, only if needed'],steps:['Tip the flour and mixed spice into a bowl. Rub in the butter until the mixture looks like fine crumbs.','Stir in the sugar and sultanas. Add the egg and mix to a soft dough, adding a splash of milk only if it feels dry.','Roll out on a lightly floured surface to about 1 cm thick. Cut into rounds with a glass or cutter.','Warm a lightly greased heavy frying pan or flat griddle over medium-low heat. Cook in batches for about 3–4 minutes on each side until golden and cooked through.','Dust lightly with sugar and serve warm or cooled.'],tags:['flour','butter','sugar','sultanas','egg'],fact:'Welsh cakes are traditionally cooked on a bakestone or griddle rather than baked in an oven. A heavy frying pan works well at home.'}
@@ -2835,7 +2835,7 @@ function App() {
       <div className="always-ai" role="region" aria-label="Quick access to Red’s AI Helper">
         <div className="always-ai-label"><Sparkles size={17}/><span><b>RED’S AI HELPER</b><small>Recipes · cooking help · everyday answers · creative ideas</small></span></div>
         <form className="always-ai-form" onSubmit={e => { e.preventDefault(); const question = dockInput.trim(); if (!question || busy) return; setDockInput(''); setActive(null); setPage('assistant'); ask(question); }}>
-          <input aria-label="Ask Red’s AI Helper" value={dockInput} onChange={e => setDockInput(e.target.value)} placeholder="Ask Red’s AI Helper anything…" />
+          <input aria-label="Ask Your AI Helper" value={dockInput} onChange={e => setDockInput(e.target.value)} placeholder="Ask Your AI Helper anything…" />
           <button type="button" className="always-ai-mic" onClick={() => { setActive(null); setPage('assistant'); mic(); }} disabled={busy || listening} aria-label="Speak to Red’s AI"><Mic size={19}/></button>
           <button type="submit" className="always-ai-send" disabled={busy || !dockInput.trim()} aria-label="Send question to Red’s AI"><Send size={18}/><span>ASK</span></button>
         </form>
@@ -3033,7 +3033,7 @@ function App() {
               <section className="power-one-teaser" aria-labelledby="power-one-title">
                 <p className="red-letter-kicker">A THOUGHT FROM RED · MINDFULNESS OVER MINDLESSNESS</p>
                 <h3 id="power-one-title">The Power of 1</h3>
-                <p>One thought. One feeling. One choice. One action. One life at a time. Small changes begin with the choices we make each day — and the ripple of one kind thought or action can travel further than we ever see.</p>
+                <p>One thought. One feeling. One choice. One action. One life at a time. Small changes begin with the choices made each day — and the ripple of one kind thought or action can travel further than we ever see.</p>
                 <button type="button" className="red-letter-cta" onClick={() => setPage('heart')}>READ THE HEART BEHIND IT <span>↗</span></button>
               </section>
               <p className="red-letter-mantra-teaser">A little reminder: cook with care, be kind to yourself, and leave room for love.</p>
@@ -3632,7 +3632,7 @@ function App() {
       ) : (
         <main className="content chatpage">
           <small>YOUR EVERYDAY AI COMPANION</small>
-          <h1>Ask Red’s AI Helper.</h1>
+          <h1>Ask Your AI Helper.</h1>
           <p>
             Ask me about cooking, everyday life, ideas, technology, learning or anything you’re curious about. I can explain and explore subjects, and I can search the live web using free keyless providers when they are available. There is no app-imposed daily search cap, but free search providers may apply their own rate limits or temporary blocks. I’ll tell you clearly when current results cannot be verified.
           </p>
