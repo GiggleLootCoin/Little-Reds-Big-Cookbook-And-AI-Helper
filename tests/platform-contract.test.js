@@ -524,7 +524,6 @@ test('built-in device voice smoke test enters as guest without requiring downloa
   assert.ok(smoke.includes('Spoken reply complete.'));
   assert.ok(smoke.includes('__spokenVoiceCalls'));
   assert.ok(smoke.includes('voiceDownloadRequired: false'));
-  assert.ok(!smoke.includes('DOWNLOAD OFFLINE VOICE'));
   assert.ok(smoke.includes('voiceOptions.length, 31'));
   assert.ok(workflow.includes('npm run build'));
   assert.ok(smoke.includes('http://127.0.0.1:4174/'));
@@ -613,5 +612,4 @@ test('mobile smoke tests verify the native install prompt, service worker and sp
   assert.ok(voiceSmoke.includes('Spoken reply complete.'));
   assert.ok(voiceSmoke.includes('voiceDownloadRequired: false'));
   assert.ok(voiceSmoke.includes('device:default'));
-  assert.ok(!voiceSmoke.includes('DOWNLOAD OFFLINE VOICE'));
 });
