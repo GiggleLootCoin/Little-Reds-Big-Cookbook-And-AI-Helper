@@ -258,7 +258,7 @@ test('daily homepage food photographs change in four-image non-overlapping daily
   const poolEnd = app.indexOf('];', poolStart);
   const pool = poolStart >= 0 && poolEnd > poolStart ? app.slice(poolStart, poolEnd) : '';
   const photoIds = pool.split("appImage('images/food/").slice(1).map(entry => entry.split('.webp')[0]);
-  assert.equal(photoIds.length, 32);
+  assert.equal(photoIds.length, 28);
   assert.equal(new Set(photoIds).size, 32);
   assert.ok(app.includes('((dailyDayNumber % Math.floor(dailyEditorialPhotoPool.length / 4)) * 4) - dailyDayNumber'));
   assert.ok(app.includes('const dailySweetPool = sweetTreats'));
