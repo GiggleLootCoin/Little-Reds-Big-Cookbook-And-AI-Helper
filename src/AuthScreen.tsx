@@ -74,7 +74,7 @@ export default function AuthScreen({ user, onContinue }: Props) {
           const path = data.avatar_url || '';
           setAvatarPath(path);
           if (path) {
-            const { data: signed } = await supabase.storage.from(AVATAR_BUCKET).createSignedUrl(path, 3600);
+            const { data: signed } = await supabase.storage.from(AVATAR_BUCKET).createSignedUrl(path, 604800);
             if (active) setAvatarUrl(signed?.signedUrl || '');
           }
         }
@@ -167,7 +167,7 @@ export default function AuthScreen({ user, onContinue }: Props) {
       if ((avatarRemoved || selectedAvatar) && avatarPath) await supabase.storage.from(AVATAR_BUCKET).remove([avatarPath]);
       setAvatarPath(nextAvatarPath || '');
       if (nextAvatarPath) {
-        const { data: signed } = await supabase.storage.from(AVATAR_BUCKET).createSignedUrl(nextAvatarPath, 3600);
+        const { data: signed } = await supabase.storage.from(AVATAR_BUCKET).createSignedUrl(nextAvatarPath, 604800);
         setAvatarUrl(signed?.signedUrl || '');
       } else setAvatarUrl('');
       setAvatarPreview('');
