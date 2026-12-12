@@ -587,7 +587,7 @@ test('heart table visitor and supporter identifiers are hidden behind aggregate-
 });
  
 test('public counter and visitor RPCs are invoker wrappers over private hardened functions', async () => {
-  const migration = await readFile(new URL('../supabase/migrations/20261212034500_harden_private_function_execution_and_rls_policies.sql', import.meta.url), 'utf8');
+  const migration = await readFile(new URL('../supabase/migrations/20261212032932_20261212034500_harden_private_function_execution_and_rls_policies.sql', import.meta.url), 'utf8');
   for (const fn of ['cookbook_register_user','cookbook_counter','cookbook_increment_community_counter']) {
     assert.ok(migration.includes('private.' + fn));
     assert.ok(migration.includes('public.' + fn));
