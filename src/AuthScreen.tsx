@@ -93,6 +93,7 @@ export default function AuthScreen({ user, onContinue }: Props) {
     try {
       if (mode === 'signup') {
         if (!USERNAME_RULE.test(username.trim())) throw new Error('Choose a username of 3–20 characters using letters, numbers or underscores.');
+        if (password.length < 8) throw new Error('Choose a password with at least 8 characters.');
         setMessage('Checking this password against known breaches without sending the password itself…');
         if (await isCompromisedPassword(password)) throw new Error('This password has appeared in known data breaches. Please choose a different password.');
         setMessage('Password safety check passed. Creating your account…');
@@ -197,6 +198,7 @@ export default function AuthScreen({ user, onContinue }: Props) {
     event.preventDefault();
     setBusy(true); setError(''); setMessage('');
     try {
+      if (newPassword.length < 8) throw new Error('Choose a password with at least 8 characters.');
       if (await isCompromisedPassword(newPassword)) throw new Error('This password has appeared in known data breaches. Please choose a different password.');
       const { error } = await supabase.auth.updateUser({ password: newPassword });
       if (error) throw error;
@@ -250,7 +252,7 @@ export default function AuthScreen({ user, onContinue }: Props) {
       {recoveryMode ? <>
         <p style={copy}>Choose a new password for your cookbook account.</p>
         <form onSubmit={updatePassword} style={formStyle}>
-          <label style={fieldLabel}>New password<input type="password" value={newPassword} onChange={e=>setNewPassword(e.target.value)} autoComplete="new-password" required style={field}/></label>
+          <label style={fieldLabel}>New password<input type="password" value={newPassword} onChange={e=>setNewPassword(e.target.value)} autoComplete="new-password" minLength={8} required style={field}/></label>
           <button type="submit" disabled={busy} style={primary}>{busy?'PLEASE WAIT…':'SAVE NEW PASSWORD'}</button>
         </form>
       </> : user ? <>
@@ -308,7 +310,7 @@ export default function AuthScreen({ user, onContinue }: Props) {
           <label style={fieldLabel}>Email address<input type="email" value={email} onChange={e=>setEmail(e.target.value)} autoComplete="email" required style={field}/></label>
           <label style={fieldLabel}>Password
             <span style={{position:'relative',display:'block'}}>
-              <input type={showPassword?'text':'password'} value={password} onChange={e=>setPassword(e.target.value)} autoComplete={mode==='signup'?'new-password':'current-password'} required style={{...field,paddingRight:54}}/>
+              <input type={showPassword?'text':'password'} value={password} onChange={e=>setPassword(e.target.value)} autoComplete={mode==='signup'?'new-password':'current-password'} minLength={mode==='signup'?8:undefined} required style={{...field,paddingRight:54}}/>
               <button type="button" onClick={()=>setShowPassword(v=>!v)} aria-label={showPassword?'Hide password':'Show password'} aria-pressed={showPassword} style={{position:'absolute',right:6,top:'50%',transform:'translateY(-50%)',border:0,background:'transparent',color:'#f18a91',padding:9,cursor:'pointer',fontSize:18,lineHeight:1}}>◉</button>
             </span>
           </label>
@@ -319,7 +321,7 @@ export default function AuthScreen({ user, onContinue }: Props) {
       {message && <p role="status" style={{color:'#a8e2b5',lineHeight:1.5}}>{message}</p>}
       {error && <p role="alert" style={{color:'#ff9da5',lineHeight:1.5,overflowWrap:'anywhere'}}>{error}</p>}
       <button type="button" onClick={onContinue} style={{...secondary,marginTop:12}}>{!user && !recoveryMode ? 'CONTINUE AS GUEST' : 'BACK TO PUBLIC COOKBOOK'}</button>
-      {!user && !recoveryMode && !forgotMode && <p style={{fontSize:11,color:'#96878a',lineHeight:1.5,marginTop:18}}>Choose a strong, unique password. New and reset passwords are checked against known breaches using a privacy-preserving hash prefix; the password itself is never sent to the check service.</p>}
+      {!user && !recoveryMode && !forgotMode && <p style={{fontSize:11,color:'#96878a',lineHeight:1.5,marginTop:18}}>Choose a strong, unique password of at least 8 characters. New and reset passwords are checked against known breaches using a privacy-preserving hash prefix; the password itself is never sent to the check service.</p>}
     </section>
   </main>;
 }
