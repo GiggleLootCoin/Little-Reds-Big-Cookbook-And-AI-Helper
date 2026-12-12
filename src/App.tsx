@@ -125,6 +125,7 @@ const recipeData = [
     region: 'British',
     time: 60,
     servings: 4,
+    image: appImage('images/food/photo-1764397557799-258db31fe6a4.webp'),
     intro: 'Crisp battered white fish with chunky chips and lemon.',
     chefTip: "Keep the batter very cold and the fish dry. Fry in small batches so the oil temperature stays steady and the coating stays crisp.",
     ingredients: [
@@ -299,6 +300,7 @@ const recipeData = [
     region: 'China',
     time: 15,
     servings: 2,
+    image: appImage('images/food/photo-1687020835955-59528e8c91dd.webp'),
     intro: 'A quick wok meal with chilled rice, egg and vegetables.',
     chefTip: "Cold, separated rice is the secret. Break up clumps before it hits the wok and cook in batches if your pan is small.",
     ingredients: [
@@ -730,6 +732,7 @@ const recipeData = [
     region: 'Italy',
     time: 25,
     servings: 4,
+    image: appImage('images/food/photo-1572015124294-488267231e35.webp'),
     intro: 'Juicy prawns tossed with spaghetti, garlic, lemon and parsley.',
     chefTip: "Prawns cook quickly and turn rubbery if left too long. Have the pasta ready and finish everything together with lemon and pasta water.",
     ingredients: [
@@ -751,6 +754,7 @@ const recipeData = [
     region: 'British',
     time: 150,
     servings: 6,
+    image: appImage('images/food/photo-1519699788450-ad34386a3bfc.webp'),
     intro: 'Tender beef, carrots and potatoes in a rich, savoury gravy.',
     chefTip: "A gentle simmer is the secret. Keep the bubbles lazy, not fierce, and give the stew time for the beef to become properly tender.",
     ingredients: [
@@ -1476,10 +1480,6 @@ function App() {
     { image: appImage('images/food/photo-1513104890138-7c749659a591.webp'), title: 'Bring a little flavour to the day', eyebrow: 'TODAY’S FOOD INSPIRATION', copy: 'A little inspiration for the next lovely thing you make.', recipe: null },
     { image: appImage('images/food/photo-1547592180-85f173990554.webp'), title: 'A table worth gathering around', eyebrow: 'TODAY’S FOOD INSPIRATION', copy: 'A little inspiration for the next lovely thing you make.', recipe: null },
     { image: appImage('images/food/photo-1511690743698-d9d85f2fbf38.webp'), title: 'Your next delicious idea', eyebrow: 'TODAY’S FOOD INSPIRATION', copy: 'A little inspiration for the next lovely thing you make.', recipe: null }
-    { image: appImage('images/food/photo-1572015124294-488267231e35.webp'), title: 'A fresh plate to brighten the day', eyebrow: 'TODAY’S FOOD INSPIRATION', copy: 'A little inspiration for the next lovely thing you make.', recipe: null },
-    { image: appImage('images/food/photo-1519699788450-ad34386a3bfc.webp'), title: 'Something good to gather around', eyebrow: 'TODAY’S FOOD INSPIRATION', copy: 'A little inspiration for the next lovely thing you make.', recipe: null },
-    { image: appImage('images/food/photo-1687020835955-59528e8c91dd.webp'), title: 'A little inspiration from the pantry', eyebrow: 'TODAY’S FOOD INSPIRATION', copy: 'A little inspiration for the next lovely thing you make.', recipe: null },
-    { image: appImage('images/food/photo-1764397557799-258db31fe6a4.webp'), title: 'Comfort served with care', eyebrow: 'TODAY’S FOOD INSPIRATION', copy: 'A little inspiration for the next lovely thing you make.', recipe: null },
     { image: appImage('images/food/photo-1771962525063-bffd5f4b0b25.webp'), title: 'A bright, refreshing idea', eyebrow: 'TODAY’S FOOD INSPIRATION', copy: 'A little inspiration for the next lovely thing you make.', recipe: null },
     { image: appImage('images/food/photo-1483918793747-5adbf82956c4.webp'), title: 'Fruit, colour and a fresh start', eyebrow: 'TODAY’S FOOD INSPIRATION', copy: 'A little inspiration for the next lovely thing you make.', recipe: null },
     { image: appImage('images/food/photo-1769279412284-eb8b20e8ec47.webp'), title: 'A cosy cup for a slower moment', eyebrow: 'TODAY’S FOOD INSPIRATION', copy: 'A little inspiration for the next lovely thing you make.', recipe: null },
