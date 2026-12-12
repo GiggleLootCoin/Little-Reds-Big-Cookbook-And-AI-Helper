@@ -16,13 +16,12 @@ export function CommunityStatsStrip({onlineNow=0}:{onlineNow?:number}){
  const [saving,setSaving]=useState(false);
  useEffect(()=>{
   let alive=true;
-  const refresh=async(register=false)=>{
-   if(register)await supabase.rpc('cookbook_register_user',{p_visitor_id:visitorId()});
+  const refresh=async()=>{
    const [summary,audience]=await Promise.all([supabase.rpc('cookbook_community_stats'),supabase.rpc('cookbook_audience_stats')]);
    if(!alive)return;
    if(!summary.error||!audience.error)setStats(current=>({...current,...(summary.data||{}),...(audience.data||{})}));
   };
-  void refresh(true);const timer=window.setInterval(()=>void refresh(false),30000);
+  void refresh();const timer=window.setInterval(()=>void refresh(),30000);
   return()=>{alive=false;window.clearInterval(timer);};
  },[]);
  useEffect(()=>{let alive=true;void supabase.auth.getUser().then(({data})=>{if(!alive)return;const identity=data.user?.id?'user-'+data.user.id:'guest-'+visitorId();setLoveIdentity(identity);try{setLoved(localStorage.getItem('little-red-cookbook-loved-v2:'+identity)==='yes');}catch{setLoved(false);}});const {data:listener}=supabase.auth.onAuthStateChange((_event,session)=>{const identity=session?.user?.id?'user-'+session.user.id:'guest-'+visitorId();setLoveIdentity(identity);try{setLoved(localStorage.getItem('little-red-cookbook-loved-v2:'+identity)==='yes');}catch{setLoved(false);}});return()=>{alive=false;listener.subscription.unsubscribe();};},[]);
