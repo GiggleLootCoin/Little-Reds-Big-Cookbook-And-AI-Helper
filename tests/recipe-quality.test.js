@@ -222,6 +222,8 @@ test('AI Helper describes the live search that is actually implemented', () => {
 test('daily dish is savoury-only and sweet treat rotation stays separate', async () => {
   const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
   assert.ok(app.includes('const dessertNamePattern ='));
-  assert.ok(app.includes('!dessertNamePattern.test(String(recipe.name || \'\'))'));
+  assert.ok(app.includes("const recipeLabel = String(recipe.name || recipe.title || recipe.id || '')"));
+  assert.ok(app.includes('!dessertNamePattern.test(recipeLabel)'));
+  assert.ok(app.includes("'molten-lava-cake'"));
   assert.ok(app.includes('const dailySweetPool = sweetTreats'));
 });
