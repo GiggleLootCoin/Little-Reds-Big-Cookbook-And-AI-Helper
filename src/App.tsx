@@ -1924,7 +1924,7 @@ function App() {
         setVoiceSpeaking(false);
         setPageAudioBusy(false);
         console.warn('Online neural voice unavailable; trying the built-in browser voice.', error);
-        setSpeechStatus('Online neural voice unavailable. Trying a voice already built into your phone or browser…');
+        setSpeechStatus('Online neural voice temporarily unavailable. Using your phone or browser voice as a fallback; your selected neural voice will be restored automatically when available…');
         if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
           speechPlaybackActiveRef.current = false;
           setVoiceSpeaking(false); setPageAudioBusy(false);
