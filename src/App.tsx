@@ -1801,9 +1801,7 @@ function App() {
       setVoiceSpeaking(false);
       setPageAudioBusy(false);
       setSpeechStatus(status);
-      if (handsFreeRef.current) window.setTimeout(() => {
-        if (requestId === speechRequestRef.current && handsFreeRef.current) mic();
-      }, 500);
+      if (handsFreeRef.current) window.setTimeout(() => mic(), 500);
     };
 
     const playPiperFallback = async () => {
@@ -1842,7 +1840,7 @@ function App() {
       }
     };
 
-    // Use the selected offline neural voice only. Never silently switch to a robotic system voice.
+    // Piper offline voice is the selected neural speech engine. Never silently switch to a robotic system voice.
     await playPiperFallback();
   }
   function readTranslatedPage() {
@@ -3385,7 +3383,7 @@ function App() {
             <div className="live-voice-actions"><button type="button" className="live-voice-start" onClick={() => toggleHandsFree(!handsFree)}>{handsFree ? 'END VOICE SESSION' : 'START HANDS-FREE CHAT'}</button><button type="button" className="live-voice-secondary" onClick={stopSpokenAudio}>STOP SPEAKING</button></div>
             <small className="live-voice-hint">Keep this screen open. The first start may ask for microphone permission. You can stop the session at any time.</small>
           </div>
-          <section className="live-voice-settings"><div><small>MAKE IT SOUND RIGHT</small><h2>Your voice & language</h2><p>Choose Piper’s offline neural voice. The first use downloads a one-time voice pack (about 61 MB) and stores it on this device. After that, spoken replies are generated locally, without a per-message cloud TTS quota or dependence on voices installed on your phone. AI replies and live web search still need internet. The installed voice currently speaks English (UK); text replies support the other conversation languages.</p></div>
+          <section className="live-voice-settings"><div><small>MAKE IT SOUND RIGHT</small><h2>Your voice & language</h2><p>Choose Piper’s offline neural voice. One-time download: about 63 MB. The voice pack is stored on this device. After that, spoken replies are generated locally, without a per-message cloud TTS quota or dependence on voices installed on your phone. AI replies and live web search still need internet. The installed voice currently speaks English (UK); text replies support the other conversation languages.</p></div>
             <div className="live-voice-fields">
               <label htmlFor="live-language">Conversation language<select id="live-language" value={language} onChange={e => setLanguage(e.target.value)}><option value="en-GB">English · United Kingdom</option><option value="runic-elder">Elder Futhark · runes</option><option value="runic-younger">Younger Futhark · runes</option><option value="en-US">English · United States</option><option value="es-ES">Spanish</option><option value="fr-FR">French</option><option value="de-DE">German</option><option value="it-IT">Italian</option><option value="pt-BR">Portuguese · Brazil</option><option value="nl-NL">Dutch</option><option value="pl-PL">Polish</option><option value="ar-SA">Arabic</option><option value="hi-IN">Hindi</option><option value="zh-CN">Chinese · Mandarin</option><option value="ja-JP">Japanese</option><option value="ko-KR">Korean</option><option value="ru-RU">Russian</option><option value="tr-TR">Turkish</option><option value="el-GR">Greek</option><option value="is-IS">Icelandic</option><option value="no-NO">Norwegian</option><option value="sv-SE">Swedish</option><option value="da-DK">Danish</option><option value="fi-FI">Finnish</option><option value="fo-FO">Faroese</option></select></label>
               <label htmlFor="live-voice">Voice selection<select id="live-voice" value={selectedVoice} onChange={e => { setSelectedVoice(e.target.value); try { localStorage.setItem('little-red-cookbook-voice-v1',e.target.value); } catch {} }}>
