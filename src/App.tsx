@@ -1479,13 +1479,13 @@ function App() {
     { image: appImage('images/food/photo-1509440159596-0249088772ff.webp'), title: 'Lovely things start with good food', eyebrow: 'TODAY’S FOOD INSPIRATION', copy: 'A little inspiration for the next lovely thing you make.', recipe: null },
     { image: appImage('images/food/photo-1513104890138-7c749659a591.webp'), title: 'Bring a little flavour to the day', eyebrow: 'TODAY’S FOOD INSPIRATION', copy: 'A little inspiration for the next lovely thing you make.', recipe: null },
     { image: appImage('images/food/photo-1547592180-85f173990554.webp'), title: 'A table worth gathering around', eyebrow: 'TODAY’S FOOD INSPIRATION', copy: 'A little inspiration for the next lovely thing you make.', recipe: null },
-    { image: appImage('images/food/photo-1511690743698-d9d85f2fbf38.webp'), title: 'Your next delicious idea', eyebrow: 'TODAY’S FOOD INSPIRATION', copy: 'A little inspiration for the next lovely thing you make.', recipe: null }
+    { image: appImage('images/food/photo-1511690743698-d9d85f2fbf38.webp'), title: 'Your next delicious idea', eyebrow: 'TODAY’S FOOD INSPIRATION', copy: 'A little inspiration for the next lovely thing you make.', recipe: null },
     { image: appImage('images/food/photo-1771962525063-bffd5f4b0b25.webp'), title: 'A bright, refreshing idea', eyebrow: 'TODAY’S FOOD INSPIRATION', copy: 'A little inspiration for the next lovely thing you make.', recipe: null },
     { image: appImage('images/food/photo-1483918793747-5adbf82956c4.webp'), title: 'Fruit, colour and a fresh start', eyebrow: 'TODAY’S FOOD INSPIRATION', copy: 'A little inspiration for the next lovely thing you make.', recipe: null },
     { image: appImage('images/food/photo-1769279412284-eb8b20e8ec47.webp'), title: 'A cosy cup for a slower moment', eyebrow: 'TODAY’S FOOD INSPIRATION', copy: 'A little inspiration for the next lovely thing you make.', recipe: null },
     { image: appImage('images/food/photo-1758705206938-a196ac3ae3bb.webp'), title: 'A fresh sip for the table', eyebrow: 'TODAY’S FOOD INSPIRATION', copy: 'A little inspiration for the next lovely thing you make.', recipe: null },
   ];
-  // Eight non-overlapping sets mean all four featured food photographs change each day.
+  // Seven non-overlapping sets mean all four featured food photographs change each day.
   const dailyEditorialBatchOffset = ((dailyDayNumber % Math.floor(dailyEditorialPhotoPool.length / 4)) * 4) - dailyDayNumber;
   const dailyEditorialPhotos = Array.from({ length: 4 }, (_, offset) => {
     const index = ((dailyDayNumber + offset + dailyEditorialBatchOffset) % dailyEditorialPhotoPool.length + dailyEditorialPhotoPool.length) % dailyEditorialPhotoPool.length;
