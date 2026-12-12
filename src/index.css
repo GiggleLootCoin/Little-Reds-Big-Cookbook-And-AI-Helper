@@ -6893,3 +6893,23 @@ body>.winter-atmosphere img.winter-fireplace-gif{
   border:0!important;border-radius:0!important;
   box-shadow:none!important;
 }
+
+/* 2026-12-12 — fireplace: preserve the full foreground frame; blurred cover fills any side gaps. */
+body>.winter-atmosphere{isolation:isolate!important;background:#120d10!important}
+body>.winter-atmosphere img.winter-fireplace-backdrop{
+  z-index:0!important;position:absolute!important;inset:-3%!important;
+  width:106%!important;height:106%!important;max-width:none!important;max-height:none!important;
+  object-fit:cover!important;object-position:center center!important;
+  transform:scale(1.04)!important;filter:blur(22px) brightness(.42) saturate(.9)!important;
+  opacity:.9!important;
+}
+body>.winter-atmosphere img.winter-fireplace-gif{
+  z-index:1!important;position:absolute!important;inset:0!important;
+  width:100vw!important;height:100vh!important;height:100dvh!important;
+  max-width:none!important;max-height:none!important;
+  object-fit:contain!important;object-position:center center!important;
+  transform:none!important;filter:brightness(.92) saturate(1.04)!important;
+  background:transparent!important;border:0!important;border-radius:0!important;
+  box-shadow:none!important;margin:0!important;padding:0!important;
+}
+body>.winter-atmosphere .winter-atmosphere-shade{z-index:2!important;pointer-events:none!important}
