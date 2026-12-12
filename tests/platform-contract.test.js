@@ -664,3 +664,37 @@ test('Dish of the Day excludes desserts and sweet bakes', async () => {
   assert.ok(app.includes('!dessertNamePattern.test(recipeLabel)'));
   assert.ok(app.includes('const dailySweetPool = sweetTreats'));
 });
+
+test('cookbook language keeps the creator-neutral AI Helper wording and avoids excluded terms', async () => {
+  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  assert.ok(!/Ask Red/i.test(app));
+  assert.ok(!/\\b(?:microwave|air[\\s-]?fryer|crisp(?:y|ing)?)\\b/i.test(app));
+});
+
+test('fireplace foreground keeps the complete animation visible without cropping', async () => {
+  const css = await readFile(new URL('../src/index.css', import.meta.url), 'utf8');
+  const marker = '.winter-atmosphere img.winter-fireplace-gif{';
+  const start = css.lastIndexOf(marker);
+  assert.notEqual(start, -1);
+  const rule = css.slice(start, css.indexOf('}', start));
+  assert.ok(rule.includes('object-fit:contain!important'));
+});
+
+test('public testimonial wall explicitly filters unpublished stories and comments', async () => {
+  const page = await readFile(new URL('../src/TestimonialsAndTruths.tsx', import.meta.url), 'utf8');
+  assert.ok(page.includes(".from('community_testimonials').select('id,display_name,category,message,created_at').eq('status','published')"));
+  assert.ok(page.includes(".from('community_testimonial_comments').select('id,testimonial_id,display_name,message,created_at').eq('status','published')"));
+});
+
+test('social media upload choices match the supported storage MIME types', async () => {
+  const feed = await readFile(new URL('../src/KitchenSocialFeed.tsx', import.meta.url), 'utf8');
+  assert.ok(feed.includes("['image/jpeg','image/png','image/webp','image/gif','image/avif','video/mp4','video/webm','video/quicktime']"));
+  assert.ok(feed.includes("'video/quicktime':'mov'"));
+});
+
+test('AI keeps the cookbook alcohol-free by default but can answer explicit alcohol requests', async () => {
+  const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
+  assert.ok(edge.includes('All curated recipes, daily dishes, beverage sections, default suggestions, meal plans and unsolicited recommendations must be alcohol-free.'));
+  assert.ok(edge.includes('unless the visitor explicitly asks for alcohol-related help'));
+  assert.ok(edge.includes('answer the actual question neutrally, accurately and safely'));
+});
