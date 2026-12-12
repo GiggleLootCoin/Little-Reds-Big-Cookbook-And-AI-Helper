@@ -61,3 +61,4 @@ self.addEventListener('fetch', event => {
     }
   })());
 });
+// Full verification batch: navigation, layout, offline speech and free-provider smoke checks.
