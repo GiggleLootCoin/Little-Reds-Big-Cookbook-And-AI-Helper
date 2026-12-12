@@ -16,13 +16,14 @@ export async function fetchBlob(url: string, callback?: ProgressCallback): Promi
   }
 
   const reader = res.body.getReader();
-  const chunks: Uint8Array[] = [];
+  const chunks: ArrayBuffer[] = [];
   let receivedLength = 0;
   while (true) {
     const { done, value } = await reader.read();
     if (done) break;
     if (!value) continue;
-    chunks.push(value);
+    const ownedChunk = value.slice();
+    chunks.push(ownedChunk.buffer as ArrayBuffer);
     receivedLength += value.byteLength;
     callback?.({ url, total: contentLength, loaded: receivedLength });
   }
