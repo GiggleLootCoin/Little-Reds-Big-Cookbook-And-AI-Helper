@@ -1,5 +1,6 @@
 import {useEffect,useState} from 'react';
 import {supabase} from './supabase';
+import {foodImage} from './food-images';
 type Post={id:string;visitor_id:string;author_name:string;body:string;media_path:string|null;media_url:string|null;media_type:string|null;link_url:string|null;link_title:string|null;visibility:'private'|'public';moderation_status:'pending'|'approved'|'rejected';created_at:string;hearts:number;comments:CommentRow[]};
 type CommentRow={id:string;post_id:string;visitor_id:string;owner_user_id:string|null;author_name:string;body:string;created_at:string;updated_at:string};
 function visitor(){try{let v=localStorage.getItem('lr-kitchen-social-id');if(!v){v='kitchen-'+crypto.randomUUID();localStorage.setItem('lr-kitchen-social-id',v);}return v;}catch{return 'kitchen-'+Date.now()+Math.random().toString(36).slice(2);}}
@@ -11,8 +12,9 @@ const btn:React.CSSProperties={border:0,borderRadius:999,padding:'11px 18px',bac
 export default function KitchenSocialFeed({displayName='',userId,ownerUserId,readOnly=false,onSignIn}:{displayName?:string;userId:string;ownerUserId?:string;readOnly?:boolean;onSignIn?:()=>void}){
  const [posts,setPosts]=useState<Post[]>([]),[heartedPostIds,setHeartedPostIds]=useState<string[]>([]),[name,setName]=useState(displayName),[body,setBody]=useState(''),[linkUrl,setLinkUrl]=useState(''),[linkTitle,setLinkTitle]=useState(''),[visibility,setVisibility]=useState<'private'|'public'>('private'),[file,setFile]=useState<File|null>(null),[busy,setBusy]=useState(false),[notice,setNotice]=useState('');
  const [drafts,setDrafts]=useState<Record<string,string>>({}),[commenter,setCommenter]=useState<Record<string,string>>({});
- const [editingCommentId,setEditingCommentId]=useState<string|null>(null),[editDraft,setEditDraft]=useState(''),[commentBusy,setCommentBusy]=useState(false);
+ const [editingCommentId,setEditingCommentId]=useState<string|null>(null),[editDraft,setEditDraft]=useState(''),[commentBusy,setCommentBusy]=useState(false),[filePreview,setFilePreview]=useState('');
  const [id]=useState(visitor);
+ useEffect(()=>{if(!file){setFilePreview('');return;}const url=URL.createObjectURL(file);setFilePreview(url);return()=>URL.revokeObjectURL(url);},[file]);
  useEffect(()=>{try{const saved=JSON.parse(localStorage.getItem('lr-kitchen-social-hearted:'+id)||'[]');if(Array.isArray(saved))setHeartedPostIds(saved.filter((x:any)=>typeof x==='string'));}catch{setHeartedPostIds([]);}},[id]);
   const load=async()=>{
    let postQuery=supabase.from('kitchen_posts').select('*').order('created_at',{ascending:false}).limit(60);
@@ -64,13 +66,19 @@ export default function KitchenSocialFeed({displayName='',userId,ownerUserId,rea
     <label style={{display:'grid',gap:5,color:'#f0d7d0',fontSize:13,fontWeight:800}}>ADD A LINK · ANY WEBSITE, CREATOR PAGE OR MEDIA<input type="url" inputMode="url" value={linkUrl} onChange={e=>setLinkUrl(e.target.value)} placeholder="Paste any website or media link" style={field}/></label>
     {linkUrl.trim()&&<input value={linkTitle} onChange={e=>setLinkTitle(e.target.value)} maxLength={120} placeholder="Link title (optional)" style={field}/> }
     <label style={{display:'grid',gap:6,color:'#f0d7d0',fontSize:13,fontWeight:800}}>POST VISIBILITY<select value={visibility} onChange={e=>setVisibility(e.target.value as 'private'|'public')} style={field}><option value="private">PRIVATE · Only you can see this post</option><option value="public">MAKE PUBLIC · Submit for approval</option></select><small style={{color:'#c8b9b1',fontWeight:400}}>Public posts stay hidden until approved. You decide what to share.</small></label>
-    <label style={{display:'block',padding:12,border:'1px dashed #a94a50',borderRadius:10}}>ADD PHOTO OR VIDEO<input type="file" accept="image/*,video/mp4,video/webm,video/quicktime" onChange={e=>setFile(e.target.files?.[0]||null)} style={{display:'block',marginTop:8,maxWidth:'100%'}}/><small>Images and videos up to 50 MB</small></label>
-    {file&&<p>{file.name} <button type="button" style={btn} onClick={()=>setFile(null)}>REMOVE</button></p>}
+    <label className="social-upload-control"> <span>ADD A PHOTO OR VIDEO</span><small>Bring your post to life with a photo or short video · up to 50 MB</small><input type="file" accept="image/*,video/mp4,video/webm,video/quicktime" onChange={e=>setFile(e.target.files?.[0]||null)}/></label>
+    {file&&<div className="social-upload-preview">{filePreview&&file.type.startsWith('image/')?<img src={filePreview} alt="Preview of your selected post image"/>:filePreview&&file.type.startsWith('video/')?<video src={filePreview} controls playsInline/>:null}<div><b>{file.name}</b><small>{(file.size/1024/1024).toFixed(1)} MB</small><button type="button" onClick={()=>setFile(null)}>REMOVE</button></div></div>}
     <button disabled={busy} style={btn}>{busy?'SHARING…':'SHARE WITH THE KITCHEN ♥'}</button>
    </form>
    {notice&&<p role="status" style={{color:'#f4c8b7'}}>{notice}</p>}
   </div>}
   <div className="social-feed-title"><small>{readOnly?"THE COMMUNITY FEED":"YOUR PERSONAL FEED"}</small><h2>{readOnly?"Community posts":"Around Your Kitchen"}</h2><p>{readOnly?"A place to discover what members are sharing. Leave a heart or join the conversation.":"Your posts, shared moments and conversations in one place."}</p></div>
+  {readOnly&&<div className="community-feed-gallery" aria-label="A glimpse of the community table">
+   <div className="community-gallery-tile community-gallery-main"><img src={foodImage('images/food/recipe-pie.jpg')} alt="Homemade cottage pie" loading="lazy"/><span>GOOD FOOD</span></div>
+   <div className="community-gallery-tile"><img src={foodImage('images/food/recipe-jollof-rice.jpg')} alt="Jollof rice" loading="lazy"/><span>SHARED IDEAS</span></div>
+   <div className="community-gallery-tile"><img src={foodImage('images/food/recipe-roast-chicken.jpg')} alt="Roast chicken dinner" loading="lazy"/><span>REAL MOMENTS</span></div>
+  </div>}
+
   {!posts.length&&<p className="social-empty-state">{readOnly?"No approved public posts just yet. Check back soon, or share something from Your Kitchen.":"No posts yet. Be the first to share something."}</p>}
   {posts.map(p=><article className="social-post-card" key={p.id} style={{border:'1px solid #49302e',borderRadius:16,overflow:'hidden',background:'#100e10'}}>
    <div className="social-post-author" style={{padding:14}}><span className="social-avatar" aria-hidden="true">{(p.author_name||"C").trim().charAt(0).toUpperCase()}</span><div className="social-author-copy"><b>{p.author_name}</b><small style={{display:'block',color:'#bda9a3'}}>{new Date(p.created_at).toLocaleString()}</small></div>{!readOnly&&<div style={{display:'flex',gap:7,alignItems:'center',flexWrap:'wrap',marginTop:8}}><small style={{padding:'4px 9px',borderRadius:99,background:p.visibility==='private'?'#342a30':'#3c3020',color:p.visibility==='private'?'#e9c6d6':'#f2d7a5',fontWeight:800}}>{p.visibility==='private'?'PRIVATE':p.moderation_status==='approved'?'PUBLIC · APPROVED':p.moderation_status==='rejected'?'NOT APPROVED':'AWAITING REVIEW'}</small><button type="button" style={{...btn,padding:'6px 11px',fontSize:11,background:p.visibility==='private'?'#8d3b46':'#514247'}} onClick={async()=>{const next=p.visibility==='private'?'public':'private';const result=await supabase.from('kitchen_posts').update({visibility:next,moderation_status:'pending'}).eq('id',p.id).eq('owner_user_id',userId).select('id').maybeSingle();if(result.error||!result.data){setNotice(result.error?.message||'Could not update post visibility.');return;}setNotice(next==='public'?'Submitted for approval. It will appear publicly only after review.':'This post is now private.');await load();}}>{p.visibility==='private'?'MAKE PUBLIC':'MAKE PRIVATE'}</button></div>}{p.body&&<p className="social-post-body" style={{whiteSpace:'pre-wrap',lineHeight:1.6}}>{p.body}</p>}</div>
