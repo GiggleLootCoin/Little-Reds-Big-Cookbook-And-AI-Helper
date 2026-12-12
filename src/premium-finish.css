@@ -391,3 +391,17 @@ body>.winter-atmosphere .winter-atmosphere-shade{
 @media(prefers-reduced-motion:reduce){
   .community-live-indicator i{box-shadow:none!important}
 }
+
+
+/* Love Shown is the combined total of all community hearts and the main love button. */
+.community-stats-six .community-love-stat{justify-content:center!important;gap:7px!important}
+.community-stats-six .community-love-stat>b{margin:0 0 1px!important}
+.community-stats-six .community-love-stat>strong{order:2!important;font-size:clamp(27px,3.8vw,34px)!important}
+.community-stats-six .community-love-stat>.community-love-button{order:3!important;margin:0!important;padding:6px 10px!important}
+.community-stats-six .community-love-stat>small{order:4!important;margin-top:1px!important}
+.community-stats-extra{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+@media(max-width:620px){
+ .community-stats-six .community-love-stat{gap:6px!important}
+ .community-stats-six .community-love-stat>strong{font-size:27px!important}
+ .community-stats-six .community-love-stat>.community-love-button{padding:5px 8px!important}
+}
