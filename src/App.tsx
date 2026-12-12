@@ -1453,8 +1453,8 @@ function App() {
   const dailyDishIndex = ((dailyDayNumber % dailySavouryPool.length) + dailySavouryPool.length) % dailySavouryPool.length;
   const kitchenDishOfDay = dailySavouryPool[dailyDishIndex];
   // Build the homepage slideshow from the locally bundled, high-resolution finished-dish
-  // photographs. Four new photographs are shown each day; the 32-photo rotation provides
-  // eight non-overlapping daily sets and never relies on third-party image hosts at viewing time.
+  // photographs. Four new photographs are shown each day; the 28-photo rotation provides
+  // seven non-overlapping daily sets and never relies on third-party image hosts at viewing time.
   const dailyEditorialPhotoPool = [
     { image: appImage('images/food/photo-1540420773420-3366772f4999.webp'), title: 'Fresh ideas, full of flavour', eyebrow: 'TODAY’S FOOD INSPIRATION', copy: 'A little inspiration for the next lovely thing you make.', recipe: null },
     { image: appImage('images/food/photo-1739790397103-f1736c44235a.webp'), title: 'Something lovely for the table', eyebrow: 'TODAY’S FOOD INSPIRATION', copy: 'A little inspiration for the next lovely thing you make.', recipe: null },
