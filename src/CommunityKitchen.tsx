@@ -88,8 +88,9 @@ export function CommunityHub({onlineNow=0,freeNote=''}:{onlineNow?:number;freeNo
  const share=async(e:any)=>{
   e.preventDefault();if(!title.trim()||!name.trim()){setNotice('Add your name and a post title first.');return;}
   setBusy(true);setNotice('');
+  let image_path:string|null=null;
+  let postSaved=false;
   try{
-   let image_path:string|null=null;
    if(photo){
     if(!['image/jpeg','image/png','image/webp','image/gif','image/avif'].includes(photo.type)||photo.size>5*1024*1024)throw new Error('Choose a JPG, PNG, WebP, GIF or AVIF image under 5 MB.');
     const ext=({'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif','image/avif':'avif'} as Record<string,string>)[photo.type];
@@ -99,10 +100,11 @@ export function CommunityHub({onlineNow=0,freeNote=''}:{onlineNow?:number;freeNo
    }
    const result=await supabase.from('community_dishes').insert({author_id:visitor,author_name:name.trim().slice(0,48),title:title.trim().slice(0,100),story:story.trim().slice(0,1200),recipe:{},image_path,moderation_status:'pending'});
    if(result.error)throw result.error;
+   postSaved=true;
    await supabase.rpc('cookbook_increment_community_counter',{p_key:'dishes_shared'});
    try{localStorage.setItem('little-red-community-name-v1',name.trim());}catch{}
    setTitle('');setStory('');setPhoto(null);setNotice('Your post has been submitted for review. It will appear in the community only after approval.');await load();
-  }catch(err:any){setNotice(err?.message||'Your post could not be shared. Please try again.');}
+  }catch(err:any){if(image_path&&!postSaved){const cleanup=await supabase.storage.from('community-dishes').remove([image_path]);if(cleanup.error)console.warn('Unused community image could not be cleaned up:',cleanup.error.message);}setNotice(err?.message||'Your post could not be shared. Please try again.');}
   finally{setBusy(false);}
  };
  const heart=async(id:string)=>{
