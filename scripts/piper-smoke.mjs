@@ -31,20 +31,26 @@ try {
     // contract and completion callbacks without downloading a model or faking audio.
     (window).__spokenVoiceCalls = [];
     (window).__spokenVoiceCompleted = false;
-    window.SpeechSynthesisUtterance = class {
-      constructor(text) { this.text = text; this.lang = ''; this.rate = 1; }
-    };
-    window.speechSynthesis = {
-      cancel() {},
-      getVoices() { return []; },
-      speak(utterance) {
-        (window).__spokenVoiceCalls.push({ text: utterance.text, lang: utterance.lang });
-        window.setTimeout(() => {
-          utterance.onend?.();
-          (window).__spokenVoiceCompleted = true;
-        }, 40);
+    Object.defineProperty(window, 'SpeechSynthesisUtterance', {
+      configurable: true,
+      value: class {
+        constructor(text) { this.text = text; this.lang = ''; this.rate = 1; }
       }
-    };
+    });
+    Object.defineProperty(window, 'speechSynthesis', {
+      configurable: true,
+      value: {
+        cancel() {},
+        getVoices() { return []; },
+        speak(utterance) {
+          (window).__spokenVoiceCalls.push({ text: utterance.text, lang: utterance.lang });
+          window.setTimeout(() => {
+            utterance.onend?.();
+            (window).__spokenVoiceCompleted = true;
+          }, 40);
+        }
+      }
+    });
     // Intercept only the TTS POST before the browser makes a cross-origin request.
     // This avoids CORS preflight timing and guarantees the fallback path is tested.
     (window).__mockedTtsRequests = 0;
