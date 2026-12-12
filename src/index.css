@@ -7274,3 +7274,28 @@ body>.winter-atmosphere .winter-atmosphere-shade{z-index:2!important;pointer-eve
  .social-upload-preview>img,.social-upload-preview>video{width:100%!important;max-height:190px!important}
 }
 @media(prefers-reduced-motion:reduce){.community-gallery-tile img{transition:none!important}}
+
+/* Keep the holiday discovery surfaces in the same dark, warm visual language. */
+.holiday-discovery-dropdown{
+  border-color:rgba(224,177,145,.35)!important;
+  background:rgba(20,13,17,.94)!important;
+  color:#fff2e8!important;
+  box-shadow:0 12px 32px rgba(0,0,0,.24)!important;
+}
+.holiday-discovery-dropdown summary{color:#fff0e7!important}
+.holiday-discovery-dropdown summary span{color:#e9ad8b!important}
+.holiday-idea-grid article{
+  border-color:rgba(223,174,147,.22)!important;
+  background:rgba(31,20,24,.96)!important;
+  color:#f7e9e1!important;
+}
+.holiday-idea-grid article h3{color:#fff2e9!important}
+.holiday-idea-grid article small{color:#e6b18c!important}
+.holiday-idea-grid article>img{background:#181216!important}
+.holiday-cultural-note{color:#d0bdb2!important}
+.finder textarea,.camera-question{
+  border-color:rgba(226,170,150,.38)!important;
+  background:rgba(20,14,17,.92)!important;
+  color:#fff0e8!important;
+}
+.finder textarea::placeholder,.camera-question::placeholder{color:#b9a5a1!important}
