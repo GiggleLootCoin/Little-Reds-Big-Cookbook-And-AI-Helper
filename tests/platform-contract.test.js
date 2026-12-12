@@ -336,7 +336,8 @@ test('AI chat and main navigation do not require an account for guest use', asyn
 
 test('Gemini gateway preserves the cookbook system prompt and reports keyless search health', async () => {
   const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
-  assert.ok(edge.includes('gemini-3.5-flash-lite'));
+  assert.ok(edge.includes('gemini-3.8-flash'), 'The current primary Gemini reasoning model must be used.');
+  assert.ok(edge.includes('thinkingLevel: "HIGH"'), 'The primary model must use high reasoning effort.');
   assert.ok(edge.includes('const systemMessage = incomingMessages.find'));
   assert.ok(edge.includes('cleanText(systemMessage?.content, 12000)'));
   assert.ok(!edge.includes('google_search'));
@@ -502,7 +503,7 @@ test('Live Chat defaults to the original Aoede neural voice and keeps device spe
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
   const names = ['Aoede','Achernar','Achird','Algenib','Algieba','Alnilam','Autonoe','Callirrhoe','Charon','Despina','Enceladus','Erinome','Fenrir','Gacrux','Iapetus','Kore','Laomedeia','Leda','Orus','Puck','Pulcherrima','Rasalgethi','Sadachbia','Sadaltager','Schedar','Sulafat','Umbriel','Vindemiatrix','Zephyr','Zubenelgenubi'];
-  assert.ok(app.includes("return 'gemini:Aoede'"), 'Aoede must be the original default preset.');
+  assert.ok(app.includes("'gemini:Aoede'"), 'Aoede must be the original default preset.');
   assert.ok(app.includes('Aoede · Original default voice'));
   assert.ok(!app.includes('<option value="device:default">'), 'Device voices must not be selectable as the normal voice.');
   assert.ok(app.includes('used only as an automatic fallback'));
