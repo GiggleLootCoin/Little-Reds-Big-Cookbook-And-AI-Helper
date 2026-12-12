@@ -166,3 +166,58 @@ body{color:#fff2e9!important}
 }
 @media(min-width:621px) and (max-width:900px){.editorial-home>.home-quick-actions{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 @media(prefers-reduced-motion:reduce){.editorial-home .opening-slide-frame>img{animation:none!important}}
+
+
+/* December 2026 homepage refinements: live counter first, fireplace depth, and phone alignment. */
+.editorial-home>.community-stats-wrap{
+  order:-1!important;
+  width:min(680px,calc(100% - 28px))!important;
+  max-width:680px!important;
+  margin:10px auto 13px!important;
+  position:relative!important;z-index:3!important;
+  background:rgba(18,12,16,.38)!important;
+  border-color:rgba(226,188,153,.34)!important;
+  backdrop-filter:blur(5px)!important;
+  -webkit-backdrop-filter:blur(5px)!important;
+}
+body>.winter-atmosphere img.winter-fireplace-backdrop{
+  filter:blur(12px) brightness(.64) saturate(1.08)!important;
+  opacity:.9!important;
+  transform:scale(1.09)!important;
+}
+body>.winter-atmosphere .winter-atmosphere-shade{
+  background:linear-gradient(180deg,rgba(8,5,8,.015),rgba(8,5,8,.07) 72%,rgba(8,5,8,.14))!important;
+}
+@media(max-width:620px){
+  .editorial-home>.community-stats-wrap{
+    width:calc(100% - 18px)!important;
+    margin:8px auto 10px!important;
+    padding:10px!important;
+  }
+  .editorial-home>.home-quick-actions{
+    margin:8px auto 10px!important;
+    width:calc(100% - 18px)!important;
+    gap:7px!important;
+  }
+  .editorial-home .opening-slideshow,
+  .editorial-home .signature-cover,
+  .editorial-home .red-welcome-letter,
+  .editorial-home .editorial-feature,
+  .editorial-home .collection-preview,
+  .editorial-home .ingredient-callout,
+  .editorial-home .companion-strip{
+    max-width:calc(100% - 18px)!important;
+    box-sizing:border-box!important;
+  }
+  .editorial-home .opening-slide-frame{
+    overflow:hidden!important;
+  }
+  .editorial-home .opening-slide:not(.is-cover) img{
+    object-fit:cover!important;
+    object-position:center center!important;
+  }
+  body>.winter-atmosphere img.winter-fireplace-gif{
+    object-fit:contain!important;
+    object-position:center center!important;
+  }
+}
