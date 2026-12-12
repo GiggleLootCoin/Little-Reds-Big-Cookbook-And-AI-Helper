@@ -281,7 +281,7 @@ test('public product copy uses the approved title and does not compare the voice
   assert.ok(app.includes('CREATED WITH LOVE BY <b>LittleRedBigSmile</b>'));
   assert.ok(app.includes('There’s no day-by-day meal plan here.'));
   assert.doesNotMatch(app, /ChatGPT Live/i);
-  assert.ok(readme.includes('Piper neural voice playback'));
+  assert.ok(readme.includes('Spoken replies use online neural TTS'));
   assert.ok(readme.toLowerCase().includes('browser speech recognition'));
   assert.doesNotMatch(readme, /device speech synthesis|KittenTTS/i);
 });
@@ -424,17 +424,18 @@ test('photo analysis has timed Gemini, free Kilo vision and Vexa fallbacks', () 
 });
 
 
-test('selected neural voice failure never silently switches to Android text-to-speech', async () => {
+test('online neural voice failure falls back to built-in device speech without downloads', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const voice = app.slice(app.indexOf('async function speakReply('), app.indexOf('function readTranslatedPage()'));
-  assert.ok(voice.includes('The offline Piper voice could not start'));
-  assert.ok(voice.includes('offline Piper neural voice'));
-  assert.ok(voice.includes('Gemini neural voice'));
+  assert.ok(voice.includes('Online neural voice unavailable'));
   assert.ok(voice.includes("api.post('/api/tts'"));
-  assert.doesNotMatch(voice, /window\\.speechSynthesis|new SpeechUtterance\\(clean\\)|speechEngine\\.speak\\(utterance\\)/);
+  assert.ok(voice.includes('window.speechSynthesis.speak(utterance)'));
+  assert.ok(voice.includes('new SpeechSynthesisUtterance(clean)'));
+  assert.ok(voice.includes('utterance.onend = () => finishSpeech'));
+  assert.ok(voice.includes('utterance.onerror = () => finishSpeech'));
   assert.ok(voice.includes('if (handsFreeRef.current) window.setTimeout(() => mic(), 900)'));
+  assert.doesNotMatch(app, /downloadPiperVoice|DOWNLOAD OFFLINE VOICE|63 MB/);
 });
-
 
 test('image generation explains Vexa rate limits and free alternatives', async () => {
   const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
@@ -494,24 +495,26 @@ test('community image fallback consent links to its privacy policy and explains 
   assert.ok(platform.includes('may take up to 85 seconds'));
 });
  
-test('Live Chat offers Cori offline plus all 30 Gemini neural voices and routes selected cloud voices', async () => {
+test('Live Chat offers 30 online neural voices and built-in no-download device speech', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
   const names = ['Achernar','Achird','Algenib','Algieba','Alnilam','Aoede','Autonoe','Callirrhoe','Charon','Despina','Enceladus','Erinome','Fenrir','Gacrux','Iapetus','Kore','Laomedeia','Leda','Orus','Puck','Pulcherrima','Rasalgethi','Sadachbia','Sadaltager','Schedar','Sulafat','Umbriel','Vindemiatrix','Zephyr','Zubenelgenubi'];
-  assert.ok(app.includes('PIPER_VOICE_LABEL') && app.includes('Offline English (UK)'));
+  assert.ok(app.includes('Built-in phone or browser voice'));
   assert.ok(app.includes("api.post('/api/tts'"));
   assert.ok(app.includes("selectedVoice.startsWith('gemini:')"));
   assert.ok(app.includes('GEMINI_TTS_VOICES.map'));
-  assert.ok(app.includes('No paid voice fallback was used.'));
+  assert.ok(app.includes('window.speechSynthesis.speak(utterance)'));
+  assert.ok(!app.includes('PIPER_VOICE_LABEL'));
+  assert.ok(!app.includes('downloadPiperVoice'));
+  assert.ok(!app.includes('DOWNLOAD OFFLINE VOICE'));
   for (const name of names) {
     assert.ok(app.includes("name: '" + name + "'"), 'Missing voice in selector: ' + name);
     assert.ok(edge.includes('"' + name + '"'), 'Backend does not allow voice: ' + name);
   }
-  assert.ok(edge.includes('voiceConfig: { voice }'), 'Gemini 3.8 TTS must use the current voiceConfig.voice field.');
-  assert.ok(!edge.includes('prebuiltVoiceConfig'), 'The obsolete prebuiltVoiceConfig shape must not be sent to Gemini 3.8 TTS.');
-  assert.ok(!app.includes('speechSynthesis'), 'The app must not silently switch to Android system TTS.');
+  assert.ok(edge.includes('voiceConfig: { voice }'), 'Gemini TTS must use the current voiceConfig.voice field.');
+  assert.ok(!edge.includes('prebuiltVoiceConfig'), 'The obsolete prebuiltVoiceConfig shape must not be sent.');
 });
- 
+
 test('Piper voice smoke test enters as guest and verifies actual Web Audio playback', async () => {
   const smoke = await readFile(new URL('../scripts/piper-smoke.mjs', import.meta.url), 'utf8');
   const workflow = await readFile(new URL('../.github/workflows/piper-smoke.yml', import.meta.url), 'utf8');
