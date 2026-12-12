@@ -7021,3 +7021,165 @@ body>.winter-atmosphere .winter-atmosphere-shade{z-index:2!important;pointer-eve
  .community-page .community-milestone-grid{grid-template-columns:minmax(0,1fr)!important}
  .community-page .community-hero-art{min-height:225px}
 }
+
+
+/* Community social feed — refined creator posts, heart-only reactions and threaded comments. */
+.app .community-feed-shell{
+  width:min(1040px,100%)!important;
+  margin:30px auto 70px!important;
+  padding:0 clamp(12px,3vw,26px)!important;
+}
+.app .community-feed-heading{
+  position:relative!important;
+  overflow:hidden!important;
+  padding:clamp(22px,4vw,34px)!important;
+  border:1px solid rgba(224,181,151,.28)!important;
+  border-radius:22px!important;
+  background:
+    radial-gradient(ellipse at 92% 0%,rgba(145,52,68,.22),transparent 45%),
+    linear-gradient(135deg,rgba(37,24,30,.97),rgba(14,12,16,.97))!important;
+  box-shadow:0 18px 45px rgba(0,0,0,.2)!important;
+}
+.app .community-feed-heading small{color:#e7b89f!important;font-size:9px!important;letter-spacing:.2em!important}
+.app .community-feed-heading h2{font:500 clamp(29px,5vw,43px)/1.06 Georgia,serif!important;letter-spacing:-.025em!important}
+.app .community-feed-heading p{max-width:650px!important;font-size:14px!important;line-height:1.75!important;color:#d9c9c4!important}
+.app .community-feed-shell .kitchen-social-feed{
+  gap:17px!important;
+  margin:0!important;
+}
+.app .kitchen-social-feed .social-feed-title{
+  display:grid;gap:7px;padding:8px 2px 3px;
+}
+.app .kitchen-social-feed .social-feed-title>small{
+  color:#d9a99d;font-size:8px;font-weight:900;letter-spacing:.2em;
+}
+.app .kitchen-social-feed .social-feed-title h2{
+  margin:0;color:#fff0e5;font:500 clamp(27px,4.5vw,38px)/1.08 Georgia,serif;
+}
+.app .kitchen-social-feed .social-feed-title p{
+  margin:0;color:#d4c4bf;font-size:13px;line-height:1.65;
+}
+.app .kitchen-social-feed .social-post-card{
+  min-width:0!important;
+  overflow:hidden!important;
+  border:1px solid rgba(226,185,158,.22)!important;
+  border-radius:20px!important;
+  background:linear-gradient(150deg,rgba(31,23,28,.98),rgba(14,12,16,.98))!important;
+  box-shadow:0 14px 38px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.035)!important;
+  transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease;
+}
+.app .kitchen-social-feed .social-post-card:hover{
+  border-color:rgba(226,185,158,.38)!important;
+  box-shadow:0 18px 44px rgba(0,0,0,.28)!important;
+}
+.app .kitchen-social-feed .social-post-author{
+  display:flex!important;align-items:center!important;gap:12px!important;
+  padding:19px 20px 13px!important;
+}
+.app .kitchen-social-feed .social-avatar{
+  display:grid;place-items:center;flex:0 0 43px;width:43px;height:43px;
+  border:1px solid rgba(232,188,157,.5);border-radius:50%;
+  background:linear-gradient(145deg,#773541,#291b23);
+  color:#fff0e4;font:500 19px Georgia,serif;
+  box-shadow:0 5px 15px rgba(0,0,0,.2);
+}
+.app .kitchen-social-feed .social-author-copy{display:grid;gap:4px;min-width:0}
+.app .kitchen-social-feed .social-author-copy>b{color:#fff1e8;font-size:14px;font-weight:850;letter-spacing:.01em}
+.app .kitchen-social-feed .social-author-copy>small{color:#bfaeaa!important;font-size:11px}
+.app .kitchen-social-feed .social-post-body{
+  margin:9px 20px 17px!important;
+  color:#f0e4df!important;
+  font-size:14px!important;line-height:1.8!important;
+  overflow-wrap:anywhere;
+}
+.app .kitchen-social-feed .social-post-media{
+  display:block;width:100%!important;max-width:100%!important;
+  max-height:560px!important;object-fit:contain!important;
+  background:#09080a!important;
+}
+.app .kitchen-social-feed .social-post-interactions{
+  display:grid!important;gap:13px!important;
+  padding:14px 20px 19px!important;
+  border-top:1px solid rgba(226,185,158,.13)!important;
+}
+.app .kitchen-social-feed .social-heart-button{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  gap:9px!important;width:max-content!important;max-width:100%!important;
+  min-height:39px!important;padding:8px 14px!important;
+  border:1px solid rgba(216,102,119,.38)!important;border-radius:999px!important;
+  background:rgba(166,48,67,.12)!important;color:#f3aab0!important;
+  font-size:11px!important;font-weight:900!important;letter-spacing:.06em!important;
+  box-shadow:none!important;
+}
+.app .kitchen-social-feed .social-heart-button>strong{
+  display:inline-grid;place-items:center;min-width:23px;height:23px;padding:0 5px;
+  border-radius:999px;background:rgba(255,255,255,.09);color:#fff0e5;font-size:11px;
+}
+.app .kitchen-social-feed .social-heart-button.is-hearted{
+  background:rgba(181,47,68,.24)!important;border-color:rgba(239,119,133,.7)!important;color:#ff9da9!important;
+}
+.app .kitchen-social-feed .social-heart-button:disabled{opacity:1!important;cursor:default!important}
+.app .kitchen-social-feed .social-comments-heading{
+  display:flex;align-items:center;gap:9px;padding-top:3px;
+  color:#e8d5cb;font-size:9px;font-weight:900;letter-spacing:.17em;
+}
+.app .kitchen-social-feed .social-comments-heading>span{
+  display:grid;place-items:center;min-width:22px;height:22px;padding:0 5px;
+  border:1px solid rgba(226,185,158,.22);border-radius:99px;
+  color:#edc2a8;font-size:10px;letter-spacing:0;
+}
+.app .kitchen-social-feed .social-comment{
+  padding:13px 14px!important;margin:0!important;
+  border:1px solid rgba(226,185,158,.13)!important;border-radius:13px!important;
+  background:rgba(255,255,255,.035)!important;
+}
+.app .kitchen-social-feed .social-comment>b{color:#f2c9b4;font-size:12px}
+.app .kitchen-social-feed .social-comment>p{color:#e6d9d4;font-size:13px;line-height:1.65}
+.app .kitchen-social-feed .social-comment>small{color:#ad9c98!important;font-size:10px}
+.app .kitchen-social-feed .social-comment-composer{
+  display:grid;gap:9px;padding:13px;border:1px solid rgba(226,185,158,.15);
+  border-radius:14px;background:rgba(255,255,255,.025);
+}
+.app .kitchen-social-feed .social-comment-composer input,
+.app .kitchen-social-feed .social-comment-composer textarea{
+  width:100%!important;box-sizing:border-box!important;
+  border:1px solid rgba(226,185,158,.22)!important;border-radius:10px!important;
+  background:rgba(8,7,9,.65)!important;color:#fff!important;
+  font-size:13px!important;padding:12px!important;
+}
+.app .kitchen-social-feed .social-comment-composer textarea{min-height:74px;resize:vertical}
+.app .kitchen-social-feed .social-signin-prompt{
+  display:grid;gap:6px;padding:15px;border:1px solid rgba(226,185,158,.18);
+  border-radius:14px;background:rgba(255,255,255,.025);
+}
+.app .kitchen-social-feed .social-signin-prompt>span{color:#f1d6c7;font:500 18px Georgia,serif}
+.app .kitchen-social-feed .social-signin-prompt>p{margin:0 0 5px;color:#cbbab4;font-size:12px;line-height:1.55}
+.app .kitchen-social-feed .social-signin-prompt>button{width:max-content;max-width:100%}
+.app .kitchen-social-feed .social-empty-state{
+  padding:23px;border:1px dashed rgba(226,185,158,.24);border-radius:15px;
+  color:#cdbdb7;text-align:center;line-height:1.65;background:rgba(255,255,255,.025);
+}
+.app .kitchen-social-feed .social-composer{
+  border:1px solid rgba(226,185,158,.26)!important;border-radius:19px!important;
+  background:linear-gradient(145deg,rgba(39,25,31,.96),rgba(15,12,16,.97))!important;
+  box-shadow:0 15px 38px rgba(0,0,0,.2)!important;
+}
+.app .kitchen-social-feed .social-composer h2{
+  color:#fff0e5;font:500 clamp(23px,4vw,31px)/1.12 Georgia,serif;
+}
+.app .kitchen-social-feed .social-composer form{gap:12px!important}
+.app .kitchen-social-feed .social-composer input,
+.app .kitchen-social-feed .social-composer textarea,
+.app .kitchen-social-feed .social-composer select{
+  border:1px solid rgba(226,185,158,.22)!important;border-radius:11px!important;
+  background:rgba(8,7,9,.66)!important;color:#fff!important;
+}
+@media(max-width:600px){
+ .app .community-feed-shell{margin:18px auto 44px!important;padding:0 10px!important}
+ .app .community-feed-heading{border-radius:16px!important}
+ .app .kitchen-social-feed .social-post-card{border-radius:16px!important}
+ .app .kitchen-social-feed .social-post-author{padding:15px 14px 10px!important}
+ .app .kitchen-social-feed .social-post-body{margin:8px 14px 14px!important;font-size:13px!important}
+ .app .kitchen-social-feed .social-post-interactions{padding:12px 14px 15px!important}
+ .app .kitchen-social-feed .social-heart-button{min-height:38px!important;padding:8px 12px!important}
+}
