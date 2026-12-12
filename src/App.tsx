@@ -1910,7 +1910,7 @@ function App() {
       try {
         if (!GEMINI_TTS_VOICE_IDS.has(voiceName)) throw new Error('That neural voice is not available. Please choose another voice.');
         setSpeechStatus('Creating your ' + voiceName + ' neural voice reply…');
-        const { data } = await api.post('/api/tts', { text: clean, language: locale, voice: voiceName });
+        const { data } = await api.post('/api/tts', { text: clean, language: locale, voice: voiceName }, { timeout: 15000 });
         if (requestId !== speechRequestRef.current) return;
         const encoded = String(data?.audioBase64 || '');
         if (!encoded) throw new Error('The voice service returned no playable audio.');
@@ -1960,10 +1960,26 @@ function App() {
       const matchingVoice = availableVoices.find(item => item.lang.toLowerCase() === utterance.lang.toLowerCase())
         || availableVoices.find(item => item.lang.toLowerCase().startsWith(languagePrefix));
       if (matchingVoice) utterance.voice = matchingVoice;
-      utterance.onend = () => finishSpeech('Spoken reply complete.');
-      utterance.onerror = () => finishSpeech('The built-in device voice could not play. Your written reply is still available.');
+      let nativeVoiceStarted = false;
+      let nativeVoiceFinished = false;
+      const finishNativeVoice = (status: string) => {
+        if (nativeVoiceFinished) return;
+        nativeVoiceFinished = true;
+        finishSpeech(status);
+      };
+      utterance.onstart = () => { nativeVoiceStarted = true; };
+      utterance.onend = () => finishNativeVoice('Spoken reply complete.');
+      utterance.onerror = () => finishNativeVoice('The built-in device voice could not play. Your written reply is still available.');
       setSpeechStatus('Speaking with a voice already available in your browser…');
-      if (requestId === speechRequestRef.current) window.speechSynthesis.speak(utterance);
+      if (requestId === speechRequestRef.current) {
+        window.speechSynthesis.speak(utterance);
+        // Some Android speech engines fail to emit onstart when their voice service is unavailable.
+        window.setTimeout(() => {
+          if (requestId !== speechRequestRef.current || nativeVoiceFinished || nativeVoiceStarted) return;
+          try { window.speechSynthesis.cancel(); } catch {}
+          finishNativeVoice('The phone or browser voice did not start. Check Android text-to-speech availability; your written reply is still available.');
+        }, 8000);
+      }
     } catch (error: any) {
       finishSpeech('Spoken audio could not start. ' + (error?.message || 'Your written reply is still available.'));
     }
