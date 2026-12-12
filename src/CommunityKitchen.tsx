@@ -32,7 +32,7 @@ export function CommunityStatsStrip({onlineNow=0}:{onlineNow?:number}){
   try{localStorage.setItem(storageKey,'yes');}catch{}
   setLoved(true);
   try {
-   const {data,error}=await supabase.rpc('cookbook_increment_community_counter',{p_key:'show_love'});
+   const {data,error}=await supabase.rpc('cookbook_show_love',{p_visitor_id:loveIdentity});
    if(error)throw error;
    if(typeof data==='number')setStats(current=>({...current,show_love:Number(data)}));
    else setStats(current=>({...current,show_love:current.show_love+1}));
@@ -101,7 +101,7 @@ export function CommunityHub({onlineNow=0,freeNote=''}:{onlineNow?:number;freeNo
    const result=await supabase.from('community_dishes').insert({author_id:visitor,author_name:name.trim().slice(0,48),title:title.trim().slice(0,100),story:story.trim().slice(0,1200),recipe:{},image_path,moderation_status:'pending'});
    if(result.error)throw result.error;
    postSaved=true;
-   await supabase.rpc('cookbook_increment_community_counter',{p_key:'dishes_shared'});
+   
    try{localStorage.setItem('little-red-community-name-v1',name.trim());}catch{}
    setTitle('');setStory('');setPhoto(null);setNotice('Your post has been submitted for review. It will appear in the community only after approval.');await load();
   }catch(err:any){if(image_path&&!postSaved){const cleanup=await supabase.storage.from('community-dishes').remove([image_path]);if(cleanup.error)console.warn('Unused community image could not be cleaned up:',cleanup.error.message);}setNotice(err?.message||'Your post could not be shared. Please try again.');}
