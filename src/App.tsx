@@ -1909,7 +1909,7 @@ function App() {
       const voiceName = selectedVoice.slice(7);
       try {
         if (!GEMINI_TTS_VOICE_IDS.has(voiceName)) throw new Error('That neural voice is not available. Please choose another voice.');
-        setSpeechStatus('Creating your ' + voiceName + ' neural voice reply…');
+        setSpeechStatus('Creating your ' + voiceName + ' natural neural voice reply…');
         const { data } = await api.post('/api/tts', { text: clean, language: locale, voice: voiceName });
         if (requestId !== speechRequestRef.current) return;
         const encoded = String(data?.audioBase64 || '');
