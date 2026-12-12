@@ -560,6 +560,7 @@ test('photo-analysis smoke test checks the actual Supabase image endpoint', asyn
   assert.ok(step.includes('Guest photo analysis returned a real answer'));
   assert.ok(!workflow.includes('Check free multimodal photo-analysis provider'));
 });
+
 test('public heart counts use aggregate RPCs and never read visitor IDs from heart tables', async () => {
   const community = await readFile(new URL('../src/CommunityKitchen.tsx', import.meta.url), 'utf8');
   const testimonials = await readFile(new URL('../src/TestimonialsAndTruths.tsx', import.meta.url), 'utf8');
