@@ -547,6 +547,7 @@ test('built-in device voice smoke test enters as guest without requiring downloa
   assert.ok(smoke.includes('Simulated neural voice outage for fallback test.'));
   assert.ok(smoke.includes('__mockedTtsRequests'));
   assert.ok(smoke.includes('originalFetch'));
+  assert.ok(smoke.includes("Object.defineProperty(window, 'fetch'"), 'The TTS failure mock must override fetch reliably.');
   assert.ok(smoke.includes("body?.route === '/api/tts'"));
   assert.ok(smoke.includes('status: 503'), 'The browser smoke test must exercise automatic fallback when neural TTS is unavailable.');
   assert.ok(smoke.includes('option[value="device:default"]'));
