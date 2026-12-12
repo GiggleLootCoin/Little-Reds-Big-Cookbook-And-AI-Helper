@@ -1671,11 +1671,25 @@ function App() {
   const micNetworkRetriesRef = useRef(0);
   const voiceAudioContextRef = useRef<AudioContext | null>(null);
   const voiceAudioSourceRef = useRef<AudioBufferSourceNode | null>(null);
+  const voiceAudioElementRef = useRef<HTMLAudioElement | null>(null);
+  const voiceAudioUrlRef = useRef<string | null>(null);
   const speechRequestRef = useRef(0);
   function stopVoicePlayback() {
     const source = voiceAudioSourceRef.current;
     voiceAudioSourceRef.current = null;
     if (source) { source.onended = null; try { source.stop(); } catch {} }
+    const audio = voiceAudioElementRef.current;
+    voiceAudioElementRef.current = null;
+    if (audio) {
+      audio.onended = null;
+      audio.onerror = null;
+      audio.pause();
+      audio.removeAttribute('src');
+      audio.load();
+    }
+    const audioUrl = voiceAudioUrlRef.current;
+    voiceAudioUrlRef.current = null;
+    if (audioUrl) URL.revokeObjectURL(audioUrl);
   }
   function unlockVoicePlayback() {
     const AudioContextClass = window.AudioContext || (window as any).webkitAudioContext;
@@ -1842,24 +1856,64 @@ function App() {
       if (handsFreeRef.current) window.setTimeout(() => mic(), 500);
     };
 
-    const playAudioBlob = async (audioBlob: Blob, engineLabel: string) => {
-      const AudioContextClass = window.AudioContext || (window as any).webkitAudioContext;
-      if (!AudioContextClass) throw new Error('This browser cannot play the selected neural voice. Your written reply is still available.');
-      const context = voiceAudioContextRef.current || new AudioContextClass();
-      voiceAudioContextRef.current = context;
-      if (context.state === 'suspended') await context.resume();
-      const audioBuffer = await context.decodeAudioData(await audioBlob.arrayBuffer());
+    const playAudioElement = async (audioBlob: Blob, engineLabel: string) => {
       if (requestId !== speechRequestRef.current) return;
-      const source = context.createBufferSource();
-      source.buffer = audioBuffer;
-      source.connect(context.destination);
-      voiceAudioSourceRef.current = source;
-      setSpeechStatus('Speaking with ' + engineLabel + '…');
-      source.onended = () => {
-        if (voiceAudioSourceRef.current === source) voiceAudioSourceRef.current = null;
-        finishSpeech('Spoken reply complete.');
-      };
-      source.start(0);
+      const audioUrl = URL.createObjectURL(audioBlob);
+      const audio = new Audio(audioUrl);
+      audio.preload = 'auto';
+      audio.playsInline = true;
+      voiceAudioElementRef.current = audio;
+      voiceAudioUrlRef.current = audioUrl;
+      setSpeechStatus('Playing ' + engineLabel + ' through the device audio player…');
+      await new Promise<void>((resolve, reject) => {
+        const cleanup = () => {
+          audio.onended = null;
+          audio.onerror = null;
+          if (voiceAudioElementRef.current === audio) voiceAudioElementRef.current = null;
+          if (voiceAudioUrlRef.current === audioUrl) voiceAudioUrlRef.current = null;
+          URL.revokeObjectURL(audioUrl);
+        };
+        audio.onended = () => {
+          cleanup();
+          finishSpeech('Spoken reply complete.');
+          resolve();
+        };
+        audio.onerror = () => {
+          cleanup();
+          reject(new Error('The device audio player could not decode this neural voice recording.'));
+        };
+        void audio.play().catch(error => {
+          cleanup();
+          reject(error instanceof Error ? error : new Error('The device blocked audio playback.'));
+        });
+      });
+    };
+
+    const playAudioBlob = async (audioBlob: Blob, engineLabel: string) => {
+      try {
+        const AudioContextClass = window.AudioContext || (window as any).webkitAudioContext;
+        if (!AudioContextClass) throw new Error('Web Audio is unavailable.');
+        const context = voiceAudioContextRef.current || new AudioContextClass();
+        voiceAudioContextRef.current = context;
+        if (context.state !== 'running') await context.resume();
+        if (context.state !== 'running') throw new Error('The browser kept audio playback suspended.');
+        const audioBuffer = await context.decodeAudioData(await audioBlob.arrayBuffer());
+        if (requestId !== speechRequestRef.current) return;
+        const source = context.createBufferSource();
+        source.buffer = audioBuffer;
+        source.connect(context.destination);
+        voiceAudioSourceRef.current = source;
+        setSpeechStatus('Speaking with ' + engineLabel + '…');
+        source.onended = () => {
+          if (voiceAudioSourceRef.current === source) voiceAudioSourceRef.current = null;
+          finishSpeech('Spoken reply complete.');
+        };
+        source.start(0);
+      } catch (webAudioError) {
+        if (requestId !== speechRequestRef.current) return;
+        console.warn('Web Audio playback failed; trying the native audio element:', webAudioError);
+        await playAudioElement(audioBlob, engineLabel);
+      }
     };
 
     if (selectedVoice.startsWith('gemini:')) {
