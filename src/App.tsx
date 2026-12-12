@@ -1861,7 +1861,7 @@ function App() {
       const audioUrl = URL.createObjectURL(audioBlob);
       const audio = new Audio(audioUrl);
       audio.preload = 'auto';
-      audio.playsInline = true;
+      audio.setAttribute('playsinline', '');
       voiceAudioElementRef.current = audio;
       voiceAudioUrlRef.current = audioUrl;
       setSpeechStatus('Playing ' + engineLabel + ' through the device audio player…');
