@@ -42,20 +42,23 @@ export function CommunityStatsStrip({onlineNow=0}:{onlineNow?:number}){
   else setStats(current=>({...current,show_love:current.show_love+1}));
   setSaving(false);
  };
- return <section className="community-stats-wrap" aria-label="Community statistics">
-  <div className="community-stats-heading"><span>OUR LITTLE COMMUNITY, GROWING EVERY DAY</span><small>Live community totals</small></div>
-  <div className="community-stats-grid community-stats-six">
-   <article className="community-stat"><b>REGISTERED MEMBERS</b><strong>{Number(stats.registered_members||0).toLocaleString()}</strong><small>Accounts signed up</small></article>
-   <article className="community-stat"><b>VISITS</b><strong>{Number(stats.visits||0).toLocaleString()}</strong><small>Cookbook visits</small></article>
-   <article className="community-stat"><b>GUESTS</b><strong>{Number(stats.guests||0).toLocaleString()}</strong><small>Unique guest browsers</small></article>
-   <article className="community-stat community-love-stat"><b>LOVE SHARED</b><button type="button" className={loved?'community-love-button is-loved':'community-love-button'} onClick={()=>void love()} disabled={loved||saving} aria-pressed={loved} aria-label={loved?'Thank you for showing love':'Click Here To Show A Little Love'}><span className="community-love-icon" aria-hidden="true">{loved?'♥':'♡'}</span><span className="community-love-label">{loved?'THANK YOU FOR SHOWING LOVE':'CLICK HERE TO SHOW A LITTLE LOVE'}</span></button><strong>{Number(stats.show_love||0).toLocaleString()}</strong><small>{loved?'Thank you for sharing the love.':'One heart per visitor'}</small></article>
-   <article className="community-stat"><b>ONLINE NOW</b><strong>{Number(onlineNow||0).toLocaleString()}</strong><small>Connected browser sessions</small></article>
-   <article className="community-stat community-age-stat"><b>PUBLIC FOR</b><strong>{days.toLocaleString()} <span>days</span></strong><small>Since 7 December 2026</small></article>
+ return <section className="community-stats-wrap" aria-label="Kitchen community dashboard">
+  <div className="community-stats-heading">
+   <div><span>THE KITCHEN COMMUNITY</span><small>Growing together, one visit at a time</small></div>
+   <span className="community-live-indicator"><i/> LIVE COUNTS</span>
   </div>
-  <div className="community-stats-extra" aria-label="More community activity">
-   <span><b>{Number(stats.actions||0).toLocaleString()}</b> AI HELPER QUESTIONS</span>
-   <span><b>{Number(stats.recipes_saved||0).toLocaleString()}</b> RECIPE SAVES</span>
-   <span><b>{Number(stats.dishes_shared||0).toLocaleString()}</b> POSTS SUBMITTED</span>
+  <div className="community-stats-grid community-stats-six">
+   <article className="community-stat"><b>REGISTERED COOKS</b><strong>{Number(stats.registered_members||0).toLocaleString()}</strong><small>Accounts created</small></article>
+   <article className="community-stat"><b>KITCHEN VISITS</b><strong>{Number(stats.visits||0).toLocaleString()}</strong><small>Total visits to the cookbook</small></article>
+   <article className="community-stat"><b>GUESTS VISITING</b><strong>{Number(stats.guests||0).toLocaleString()}</strong><small>Guest browsers counted</small></article>
+   <article className="community-stat community-love-stat"><b>LOVE SHARED</b><button type="button" className={loved?'community-love-button is-loved':'community-love-button'} onClick={()=>void love()} disabled={loved||saving} aria-pressed={loved} aria-label={loved?'Thank you for showing love':'Click here to show a little love'}><span className="community-love-icon" aria-hidden="true">{loved?'♥':'♡'}</span><span className="community-love-label">{loved?'THANK YOU':'SHARE A HEART'}</span></button><strong>{Number(stats.show_love||0).toLocaleString()}</strong><small>{loved?'Thank you for sharing the love.':'One heart per visitor'}</small></article>
+   <article className="community-stat"><b>COOKS ONLINE</b><strong>{Number(onlineNow||0).toLocaleString()}</strong><small>Connected browser sessions</small></article>
+   <article className="community-stat"><b>RETURNING VISITORS</b><strong>{Number((stats as any).returning_visitors||0).toLocaleString()}</strong><small>Visitors who came back</small></article>
+  </div>
+  <div className="community-stats-extra" aria-label="More cookbook activity">
+   <span><b>{Number(stats.actions||0).toLocaleString()}</b> COOKBOOK ACTIONS</span>
+   <span><b>{Number(stats.recipes_saved||0).toLocaleString()}</b> RECIPES SAVED</span>
+   <span><b>{Number(stats.dishes_shared||0).toLocaleString()}</b> POSTS SHARED</span>
   </div>
  </section>;
 }
