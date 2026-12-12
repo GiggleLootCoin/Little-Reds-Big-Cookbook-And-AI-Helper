@@ -1241,6 +1241,20 @@ function getCookbookVisitorId() {
   }
 }
 
+function getCookbookVisitSessionId() {
+  const key = 'little-red-cookbook-visit-session-id-v1';
+  try {
+    let id = sessionStorage.getItem(key);
+    if (!id) {
+      id = crypto.randomUUID();
+      sessionStorage.setItem(key, id);
+    }
+    return id;
+  } catch {
+    return crypto.randomUUID();
+  }
+}
+
 function App() {
   const [authUser, setAuthUser] = useState<any>(null);
   const [authLoading, setAuthLoading] = useState(true);
@@ -1690,13 +1704,9 @@ function App() {
   useEffect(() => {
     let active = true;
     const loadCounters = async () => {
-      let countThisVisit = true;
-      try {
-        countThisVisit = sessionStorage.getItem('little-red-cookbook-visit-counted-v1') !== 'yes';
-        if (countThisVisit) sessionStorage.setItem('little-red-cookbook-visit-counted-v1', 'yes');
-      } catch { /* Count the page opening if session storage is unavailable. */ }
+      const visitSessionId = getCookbookVisitSessionId();
       const [visitResult, actionResult] = await Promise.all([
-        supabase.rpc('cookbook_counter', { p_key: 'visits', p_increment: countThisVisit }),
+        supabase.rpc('cookbook_record_visit', { p_session_id: visitSessionId }),
         supabase.rpc('cookbook_counter', { p_key: 'actions', p_increment: false }),
       ]);
       if (!active) return;
