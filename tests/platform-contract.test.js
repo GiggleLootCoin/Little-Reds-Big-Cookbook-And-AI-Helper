@@ -424,11 +424,13 @@ test('photo analysis has timed Gemini, free Kilo vision and Vexa fallbacks', () 
 });
 
 
-test('offline Piper voice failure never silently switches to Android text-to-speech', async () => {
+test('selected neural voice failure never silently switches to Android text-to-speech', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const voice = app.slice(app.indexOf('async function speakReply('), app.indexOf('function readTranslatedPage()'));
   assert.ok(voice.includes('The offline Piper voice could not start'));
-  assert.ok(voice.includes('Piper offline voice'));
+  assert.ok(voice.includes('offline Piper neural voice'));
+  assert.ok(voice.includes('Gemini neural voice'));
+  assert.ok(voice.includes("api.post('/api/tts'"));
   assert.doesNotMatch(voice, /window\\.speechSynthesis|new SpeechUtterance\\(clean\\)|speechEngine\\.speak\\(utterance\\)/);
   assert.ok(voice.includes('if (handsFreeRef.current) window.setTimeout(() => mic(), 900)'));
 });

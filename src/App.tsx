@@ -1805,6 +1805,7 @@ function App() {
     return String(raw || '')
       .replace(/```[\s\S]*?```/g, ' ')
       .replace(/\bhttps?:\/\/\S+/gi, ' ')
+      // Keep the human-readable label from Markdown links; discard the target URL.
       .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
       .replace(/^\s{0,3}#{1,6}\s*/gm, '')
       .replace(/^\s*>\s?/gm, '')

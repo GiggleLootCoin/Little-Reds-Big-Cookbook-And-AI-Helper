@@ -7,24 +7,26 @@ const platform = await readFile(new URL('../src/platform.ts', import.meta.url), 
 const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
 const packageJson = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
 
-test('spoken replies use local Piper neural TTS and store the voice model on-device', () => {
+test('spoken replies support local Piper and optional Gemini neural TTS without Android system speech', () => {
   assert.ok(app.includes("import { downloadPiperVoice, isPiperVoiceReady, PIPER_VOICE_ID, PIPER_VOICE_LABEL, synthesizePiperSpeech } from './piper-voice';"));
   assert.ok(app.includes('synthesizePiperSpeech(clean'));
   assert.ok(app.includes('Piper offline voice is ready on this device.'));
   assert.ok(app.includes('DOWNLOAD OFFLINE VOICE · ABOUT 63 MB'));
-  assert.ok(app.includes('One-time download: about 63 MB.'));
+  assert.ok(app.includes('Cori downloads once (about 63 MB)'));
   assert.ok(app.includes('PIPER_VOICE_LABEL'));
   assert.ok(app.includes('PIPER_VOICE_ID'));
-  assert.ok(!app.includes("api.post('/api/tts'"));
+  assert.ok(app.includes("api.post('/api/tts'"));
+  assert.ok(app.includes("selectedVoice.startsWith('gemini:')"));
   assert.ok(platform.includes("route: '/api/tts'"));
   assert.ok(edge.includes('gemini-3.8-flash-lite-tts'));
   assert.ok(edge.includes('responseModalities: ["AUDIO"]'));
   assert.ok(edge.includes('audioBase64: btoa(binary)'));
   assert.ok(app.includes('The offline Piper voice could not start'));
-  assert.doesNotMatch(app, /window\.speechSynthesis|new SpeechUtterance\(clean\)|speechEngine\.speak\(utterance\)/);
+  assert.ok(app.includes('No paid voice fallback was used.'));
+  assert.ok(!app.includes('window.speechSynthesis'));
+  assert.ok(!app.includes('new SpeechUtterance'));
   assert.ok(app.includes('if (handsFreeRef.current) window.setTimeout(() => mic(), 900)'));
 });
-
 test('spoken replies remove Markdown markers, symbols, emoji and URLs before neural TTS', () => {
   assert.ok(app.includes('function makeSpeechFriendly(raw: string)'));
   assert.ok(app.includes('const clean = makeSpeechFriendly(text).slice(0, 4200)'));
