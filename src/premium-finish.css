@@ -405,3 +405,49 @@ body>.winter-atmosphere .winter-atmosphere-shade{
  .community-stats-six .community-love-stat>strong{font-size:27px!important}
  .community-stats-six .community-love-stat>.community-love-button{padding:5px 8px!important}
 }
+
+/* Keep the featured food slideshow cinematic even when a source photograph is very light. */
+.app .opening-slide-shade{
+  background:
+    linear-gradient(90deg,rgba(10,7,10,.48),rgba(10,7,10,.22) 68%,rgba(10,7,10,.16)),
+    linear-gradient(0deg,rgba(8,5,8,.72),rgba(8,5,8,.16) 62%,rgba(8,5,8,.18))!important;
+}
+.app .opening-slide-caption{
+  background:rgba(12,8,11,.46)!important;
+  border:1px solid rgba(220,165,130,.2)!important;
+  border-radius:15px!important;
+  padding:13px 15px!important;
+  backdrop-filter:blur(8px)!important;
+  box-shadow:0 12px 32px rgba(0,0,0,.2)!important;
+}
+.app .opening-slide-frame.image-unavailable{
+  background:radial-gradient(ellipse at center,rgba(143,65,53,.18),transparent 70%),linear-gradient(145deg,#21171b,#141013)!important;
+}
+
+/* The heart stays clear and easy to tap without a cramped, wrapping text button. */
+.community-stats-six .community-love-button{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:40px!important;
+  min-width:40px!important;
+  height:36px!important;
+  min-height:36px!important;
+  padding:0!important;
+  margin:2px auto!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  color:#ef9aa5!important;
+  line-height:1!important;
+}
+.community-stats-six .community-love-button .community-love-icon{
+  display:block!important;
+  font-size:28px!important;
+  line-height:1!important;
+}
+.community-stats-six .community-love-button .community-love-label{display:none!important}
+.community-stats-six .community-love-button.is-loved{background:transparent!important;border:0!important;color:#ff7185!important}
+.community-stats-six .community-love-button:active{transform:scale(.92)!important}
+.community-stats-six .community-love-stat>small{font-size:7px!important;line-height:1.35!important}
