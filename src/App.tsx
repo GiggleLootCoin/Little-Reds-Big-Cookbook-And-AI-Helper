@@ -44,7 +44,6 @@ import {
 
 
 
-const appImage = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
 
 const GEMINI_TTS_VOICES = [
   { name: 'Aoede', character: 'Breezy' },
