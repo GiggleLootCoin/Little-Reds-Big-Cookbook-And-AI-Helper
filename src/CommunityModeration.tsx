@@ -49,10 +49,10 @@ export default function CommunityModeration({user}:{user:any}){
   const {data,error}=await supabase.from('community_moderators').select('user_id').eq('user_id',user.id).maybeSingle();
   if(!live)return;setAllowed(!!data&&!error);setChecked(true);setNotice(data?'':'This account does not have moderator access.');if(data)await load();
  })();return()=>{live=false;};},[user?.id]);
- const postAction=async(s:Story,kind:'hide'|'restore'|'remove')=>{
+ const postAction=async(s:Story,kind:'approve'|'hide'|'restore'|'remove')=>{
   const note=window.prompt(kind==='remove'?'Reason for removing this post:':'Optional moderation note:')||'';
   if(kind==='remove'&&!note.trim()){setNotice('A reason is required.');return;}
-  const question=kind==='restore'?'Restore this post to the public wall?':kind==='hide'?'Hide this post?':'Remove this post from public view? It remains recoverable.';
+  const question=kind==='approve'?'Approve this testimonial for the public wall?':kind==='restore'?'Restore this post to the public wall?':kind==='hide'?'Hide this post?':'Remove this post from public view? It remains recoverable.';
   if(!window.confirm(question))return;setBusy(s.id);
   const {error}=await supabase.from('community_testimonials').update({status:kind==='approve'||kind==='restore'?'published':kind==='hide'?'hidden':'removed',moderated_at:new Date().toISOString(),moderation_note:note}).eq('id',s.id);
   if(error)setNotice('Post action failed: '+error.message);else{
