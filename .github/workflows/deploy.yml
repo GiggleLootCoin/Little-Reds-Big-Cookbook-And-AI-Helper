@@ -306,6 +306,7 @@ jobs:
                 try { return JSON.parse(line.slice(5).trim())?.choices?.[0]?.delta?.content || ''; } catch { return ''; }
               }).join('').trim();
               if (vexa.ok && vexaAnswer) {
+                answer = vexaAnswer;
                 console.log('Vexa free vision returned an image-aware reply:', vexaAnswer.slice(0, 180));
               } else {
                 failures.push('Vexa vision: ' + (vexaAnswer || raw.slice(0, 500) || 'No image-aware reply.'));

@@ -556,4 +556,5 @@ test('photo-analysis provider smoke test uses a local fixture and always attempt
   assert.ok(workflow.includes("catch (error)"));
   assert.ok(workflow.includes("https://vexa-ai.pages.dev/chat"));
   assert.ok(workflow.includes('Free photo-analysis provider checks failed'));
+  assert.ok(workflow.includes('answer = vexaAnswer'));
 });
