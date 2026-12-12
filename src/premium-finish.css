@@ -274,7 +274,7 @@ body>.winter-atmosphere .winter-atmosphere-shade{
   background:#050607!important;
 }
 @media(max-width:620px){
-  .cookbook-header-warmth{width:calc(100% - 18px)!important;aspect-ratio:16/6!important;height:auto!important;margin-inline:auto!important}
+  .cookbook-header-warmth{width:calc(100% - 18px)!important;aspect-ratio:16/9!important;height:auto!important;margin-inline:auto!important}
   .cookbook-header-warmth img{object-fit:contain!important}
   .editorial-home .home-fireside-finale{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
   .editorial-home .home-fireside-finale img{width:100%!important;aspect-ratio:16/9!important;height:auto!important;object-fit:contain!important}
