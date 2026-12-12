@@ -1445,7 +1445,7 @@ function App() {
   const nonMealRecipeIds = new Set(['apple', 'pancakes', 'banana-bread', 'molten-lava-cake', 'molten_lava_cake']);
   const dessertNamePattern = /\b(cake|lava|molten|crumble|pudding|dessert|sweet treat|brownie|cookie|biscuit|tart|pastry|churros|crepe|cr[eê]pe|ladoo|baklava|brigadeiro)\b/i;
   const dailySavouryPool = [...recipeData, ...stuffedDishes].filter(recipe => {
-    const recipeLabel = String(recipe.name || recipe.title || recipe.id || '');
+    const recipeLabel = String(recipe.name || recipe.id || '');
     const recipeId = String(recipe.id || '').toLowerCase().replace(/[ _]+/g, '-');
     return !nonMealRecipeIds.has(recipeId) && !dessertNamePattern.test(recipeLabel);
   });
