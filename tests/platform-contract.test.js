@@ -790,3 +790,11 @@ test('community moderation and account restrictions are enforced by database tri
   assert.ok(moderation.includes('creator_hearted_at IS NULL'));
   assert.ok(moderation.includes('ai_reply IS NULL'));
 });
+
+test('mobile slideshow and Love Shown card keep the premium dark layout', async () => {
+  const css = await readFile(new URL('../src/premium-finish.css', import.meta.url), 'utf8');
+  assert.ok(css.includes('.app .opening-slide-shade'));
+  assert.ok(css.includes('rgba(12,8,11,.46)'));
+  assert.ok(css.includes('.community-stats-six .community-love-button .community-love-label{display:none!important}'));
+  assert.ok(css.includes('font-size:28px!important'));
+});
