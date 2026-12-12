@@ -511,3 +511,15 @@ test('Live Chat offers Cori offline plus all 30 Gemini neural voices and routes 
   assert.ok(!edge.includes('prebuiltVoiceConfig'), 'The obsolete prebuiltVoiceConfig shape must not be sent to Gemini 3.8 TTS.');
   assert.ok(!app.includes('speechSynthesis'), 'The app must not silently switch to Android system TTS.');
 });
+ 
+test('Piper voice smoke test enters as guest and verifies actual Web Audio playback', async () => {
+  const smoke = await readFile(new URL('../scripts/piper-smoke.mjs', import.meta.url), 'utf8');
+  const workflow = await readFile(new URL('../.github/workflows/piper-smoke.yml', import.meta.url), 'utf8');
+  assert.ok(smoke.includes('continue as guest'));
+  assert.ok(smoke.includes('All cookbook buttons'));
+  assert.ok(smoke.includes('audioPlaybackStarted'));
+  assert.ok(smoke.includes('AudioBufferSourceNode'));
+  assert.ok(smoke.includes('voiceOptions.length, 31'));
+  assert.ok(workflow.includes('npm run build'));
+  assert.ok(smoke.includes('http://127.0.0.1:4174/'));
+});
