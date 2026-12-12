@@ -374,7 +374,8 @@ async function askHostedAI(messages: Array<{ role: string; content: string }>, l
       }
     }
     const providers: Array<[string, () => Promise<{ answer: string; sources: Array<{ title: string; url: string }> }>]> = [];
-    if (!geminiCoolingDown() && await isGeminiConfigured()) providers.push(['Supabase Gemini', async () => withProviderTimeout(
+    if (!await isGeminiConfigured()) markGeminiCooldown('Gemini is not configured.', 5 * 60 * 1000);
+    if (!geminiCoolingDown()) providers.push(['Supabase Gemini', async () => withProviderTimeout(
       // Search results were already retrieved above; do not run a second Gemini web search.
       signal => askSupabaseGemini(workingMessages, language, signal, false),
       controller.signal,
