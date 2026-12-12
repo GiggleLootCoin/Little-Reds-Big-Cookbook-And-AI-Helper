@@ -2681,7 +2681,7 @@ function App() {
             <img src={redPortrait} alt="LittleRedBigSmile" width="112" height="112" />
           </div>
         </div>
-        <div className="cookbook-header-warmth"><img src={appImage("1796534781944.gif") + '?v=20261208-3'} alt="A cosy fireside scene with cookies and a warm drink" /></div>
+        <div className="cookbook-header-warmth"><img src={appImage("1796534781944.gif") + '?v=20261208-3'} alt="A cosy fireside scene with cookies and a warm drink" decoding="async" /></div>
         <div className="cookbook-header-controls">
         <nav role="tablist" aria-label="Main cookbook sections">
           {primaryNav.map(n => (
@@ -3076,7 +3076,7 @@ function App() {
           </section>
           <section className="editorial-ribbon"><span>OPTIONAL MUSIC WHILE YOU COOK</span><i>✳</i><span>THE FOOD COMES FIRST</span><i>✳</i><span>MAKE YOURSELF AT HOME</span></section>
           <section className="companion-strip"><div className="companion-mark">✳</div><div><small>06 / A HELPFUL EXTRA HAND</small><h2>A hand in the kitchen. Help with the rest of life, too.</h2><p>Get help with recipe steps, quantities, conversions and substitutions — or ask about anything beyond the kitchen.</p></div><button onClick={() => setPage('assistant')}>MEET YOUR AI COMPANION <span>↗</span></button></section>
-          <section className="home-fireside-finale"><img src={appImage("1796534781944.gif")} alt="A cosy fireside scene with cookies and a warm drink" /><div><span>A LITTLE WARMTH FROM MY KITCHEN</span><h2>Make yourself at home.</h2><p>There’s always room for one more at the table.</p></div></section>
+          <section className="home-fireside-finale"><img src={appImage("1796534781944.gif")} alt="A cosy fireside scene with cookies and a warm drink" loading="lazy" decoding="async" /><div><span>A LITTLE WARMTH FROM MY KITCHEN</span><h2>Make yourself at home.</h2><p>There’s always room for one more at the table.</p></div></section>
         </main>
       ) : page === 'heart' ? (
         <main className="content information-page">
