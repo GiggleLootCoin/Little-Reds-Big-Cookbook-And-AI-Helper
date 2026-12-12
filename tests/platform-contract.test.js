@@ -431,8 +431,11 @@ test('online neural voice failure falls back to built-in device speech without d
   assert.ok(voice.includes("api.post('/api/tts'"));
   assert.ok(voice.includes('window.speechSynthesis.speak(utterance)'));
   assert.ok(voice.includes('new SpeechSynthesisUtterance(clean)'));
-  assert.ok(voice.includes('utterance.onend = () => finishSpeech'));
-  assert.ok(voice.includes('utterance.onerror = () => finishSpeech'));
+  assert.ok(voice.includes('utterance.onend = () => finishNativeVoice'));
+  assert.ok(voice.includes('timeout: 15000'));
+  assert.ok(voice.includes('nativeVoiceStarted'));
+  assert.ok(voice.includes('}, 8000);'));
+  assert.ok(voice.includes('utterance.onerror = () => finishNativeVoice'));
   assert.ok(voice.includes('if (handsFreeRef.current) window.setTimeout(() => mic(), 900)'));
   assert.doesNotMatch(app, /downloadPiperVoice|DOWNLOAD OFFLINE VOICE|63 MB/);
 });
