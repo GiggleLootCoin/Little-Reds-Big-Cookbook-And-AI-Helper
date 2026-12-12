@@ -56,7 +56,7 @@ export function CommunityStatsStrip({onlineNow=0}:{onlineNow?:number}){
    <article className="community-stat"><b>GUESTS VISITING</b><strong>{Number(stats.guests||0).toLocaleString()}</strong><small>Guest browsers counted</small></article>
    <article className="community-stat community-love-stat"><b>LOVE SHOWN</b><strong>{(Number(stats.show_love||0)+Number(stats.community_hearts||0)).toLocaleString()}</strong><button type="button" className={loved?'community-love-button is-loved':'community-love-button'} onClick={()=>void love()} disabled={loved||saving} aria-pressed={loved} aria-label={loved?'Thank you for showing love':'Click Here To Show A Little Love'}><span className="community-love-icon" aria-hidden="true">{loved?'♥':'♡'}</span><span className="community-love-label">{loved?'THANK YOU':'SHARE A HEART'}</span></button><small>Hearts shared across the community</small></article>
    <article className="community-stat"><b>COOKS ONLINE</b><strong>{Number(onlineNow||0).toLocaleString()}</strong><small>Connected browser sessions</small></article>
-   <article className="community-stat"><b>RETURNING VISITORS</b><strong>{Number((stats as any).returning_visitors||0).toLocaleString()}</strong><small>Visitors who came back</small></article>
+   <article className="community-stat"><b>RETURNING VISITORS</b><strong>{Number(stats.returning_visitors||0).toLocaleString()}</strong><small>Visitors who came back</small></article>
   </div>
   <div className="community-stats-extra" aria-label="More cookbook activity">
    <span><b>{Number(stats.recipes_saved||0).toLocaleString()}</b> RECIPES SAVED</span>
