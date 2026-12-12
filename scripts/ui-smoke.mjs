@@ -105,6 +105,17 @@ try {
   await reopenedDrawer.getByRole('button', { name: /^AI Helper$/i }).click();
   await page.waitForTimeout(250);
   assert.ok(await page.locator('.app').isVisible(), 'The app shell disappeared after mobile navigation.');
+  const homeNav = page.locator('header nav button').filter({ hasText: /^Home$/i }).first();
+  if (await homeNav.isVisible().catch(() => false)) await homeNav.click();
+  else {
+    await page.getByRole('button', { name: /open cookbook menu/i }).click();
+    const homeDrawer = page.getByRole('dialog', { name: 'All cookbook buttons' });
+    await homeDrawer.getByRole('button', { name: /^Home$/i }).click();
+  }
+  await page.locator('.quick-chat').click();
+  await page.locator('.live-voice-hero').waitFor({ state: 'visible', timeout: 5000 });
+  assert.ok((await page.locator('.live-voice-hero').innerText()).includes('LIVE CHAT'), 'Homepage Live Chat shortcut did not open Live Chat.');
+  assert.ok(!(await page.locator('main').innerText()).includes('Today I helped'), 'Homepage Live Chat shortcut opened the wrong destination.');
   const appText = await page.locator('body').innerText();
   assert.ok(!appText.includes('Just a little bit of food for thought from Red'), 'The repeated canned opener is still visible.');
 
