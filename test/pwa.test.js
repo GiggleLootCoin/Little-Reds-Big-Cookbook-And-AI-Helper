@@ -41,8 +41,8 @@ test('three primary actions and compact community counters appear above the home
   const actions = home.indexOf('className="home-quick-actions"');
   const counters = home.indexOf('<CommunityStatsStrip');
   const slideshow = home.indexOf('className="opening-slideshow"');
-  assert.ok(actions >= 0 && counters > actions && slideshow > counters,
-    'primary actions must come first, counters second, and the slideshow third');
+  assert.ok(counters >= 0 && actions > counters && slideshow > actions,
+    'community counters must appear immediately after the header, before primary actions and the slideshow');
   assert.ok(home.includes('YOUR KITCHEN'));
   assert.ok(home.includes('AI HELPER'));
   assert.ok(home.includes('LIVE CHAT'));
