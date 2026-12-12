@@ -13,6 +13,7 @@ export default function KitchenSocialFeed({displayName='',userId,ownerUserId,rea
  const [drafts,setDrafts]=useState<Record<string,string>>({}),[commenter,setCommenter]=useState<Record<string,string>>({});
  const [editingCommentId,setEditingCommentId]=useState<string|null>(null),[editDraft,setEditDraft]=useState(''),[commentBusy,setCommentBusy]=useState(false);
  const [id]=useState(visitor);
+ useEffect(()=>{try{const saved=JSON.parse(localStorage.getItem('lr-kitchen-social-hearted:'+id)||'[]');if(Array.isArray(saved))setHeartedPostIds(saved.filter((x:any)=>typeof x==='string'));}catch{setHeartedPostIds([]);}},[id]);
   const load=async()=>{
    let postQuery=supabase.from('kitchen_posts').select('*').order('created_at',{ascending:false}).limit(60);
    if(ownerUserId)postQuery=postQuery.eq('owner_user_id',ownerUserId);
@@ -26,8 +27,7 @@ export default function KitchenSocialFeed({displayName='',userId,ownerUserId,rea
    if(paths.length){const signed=await supabase.storage.from('kitchen-social').createSignedUrls(paths,3600);if(signed.error)setNotice('Post media could not be opened: '+signed.error.message);signedData=signed.data||[];}
    const mediaUrls:Record<string,string>={};signedData.forEach((x:any)=>{if(x.path&&x.signedUrl)mediaUrls[x.path]=x.signedUrl;});
    const counts:Record<string,number>={};(hearts||[]).forEach((x:any)=>counts[x.post_id]=Number(x.heart_count)||0);
-   const ownHearts=rows.length?await supabase.from('kitchen_post_hearts').select('post_id').eq('visitor_id',id).in('post_id',rows.map((x:any)=>x.id)):({data:[] as any[]});
-   setHeartedPostIds((ownHearts.data||[]).map((x:any)=>x.post_id));
+
    const grouped:Record<string,CommentRow[]>={};(c.data||[]).forEach((x:any)=>(grouped[x.post_id]||=[]).push(x));
    setPosts(rows.map((x:any)=>({...x,media_url:x.media_path?mediaUrls[x.media_path]||null:null,hearts:counts[x.id]||0,comments:grouped[x.id]||[]})));
   };
@@ -46,7 +46,7 @@ export default function KitchenSocialFeed({displayName='',userId,ownerUserId,rea
    setBody('');setLinkUrl('');setLinkTitle('');setVisibility('private');setFile(null);setNotice(visibility==='public'?'Submitted for review. It will appear on the Community Homepage only after approval.':'Saved privately in Your Kitchen.');await load();
   }catch(e:any){setNotice(e.message||'Could not share this post.');}finally{setBusy(false);}
  };
- const heart=async(postId:string)=>{if(heartedPostIds.includes(postId))return;const r=await supabase.from('kitchen_post_hearts').insert({post_id:postId,visitor_id:id});if(r.error){setNotice(r.error.code==='23505'?'You have already sent this post a heart.':r.error.message);if(r.error.code==='23505')setHeartedPostIds(v=>v.includes(postId)?v:[...v,postId]);return;}setHeartedPostIds(v=>[...v,postId]);await load();};
+ const heart=async(postId:string)=>{if(heartedPostIds.includes(postId))return;const r=await supabase.from('kitchen_post_hearts').insert({post_id:postId,visitor_id:id});if(r.error){setNotice(r.error.code==='23505'?'You have already sent this post a heart.':r.error.message);if(r.error.code==='23505')setHeartedPostIds(v=>{const next=v.includes(postId)?v:[...v,postId];try{localStorage.setItem('lr-kitchen-social-hearted:'+id,JSON.stringify(next));}catch{}return next;});return;}setHeartedPostIds(v=>{const next=[...v,postId];try{localStorage.setItem('lr-kitchen-social-hearted:'+id,JSON.stringify(next));}catch{}return next;});await load();};
  const comment=async(postId:string)=>{const text=(drafts[postId]||'').trim();if(!text)return;if(!userId){setNotice('Please sign in to comment.');return;}setCommentBusy(true);const r=await supabase.from('kitchen_post_comments').insert({post_id:postId,visitor_id:id,owner_user_id:userId,author_name:(commenter[postId]||name||displayName||'Kitchen friend').trim().slice(0,48),body:text});setCommentBusy(false);if(r.error){setNotice(r.error.message);return;}setDrafts(v=>({...v,[postId]:''}));await load();};
  const saveComment=async(commentId:string)=>{const text=editDraft.trim();if(!text){setNotice('A comment cannot be empty.');return;}setCommentBusy(true);const r=await supabase.from('kitchen_post_comments').update({body:text}).eq('id',commentId).eq('owner_user_id',userId).select('id').maybeSingle();setCommentBusy(false);if(r.error||!r.data){setNotice(r.error?.message||'That comment could not be updated. Refresh and try again.');return;}setEditingCommentId(null);setEditDraft('');setNotice('Comment updated.');await load();};
  const deleteComment=async(commentId:string)=>{if(!window.confirm('Delete this comment? This cannot be undone.'))return;setCommentBusy(true);const r=await supabase.from('kitchen_post_comments').delete().eq('id',commentId).eq('owner_user_id',userId).select('id').maybeSingle();setCommentBusy(false);if(r.error||!r.data){setNotice(r.error?.message||'That comment could not be deleted. Refresh and try again.');return;}if(editingCommentId===commentId)setEditingCommentId(null);setNotice('Comment deleted.');await load();};
