@@ -1305,7 +1305,7 @@ function App() {
       if (previous === visitorId || previous === pendingValue) return;
       sessionStorage.setItem(sessionKey, pendingValue);
     } catch {}
-    void supabase.rpc('cookbook_register_user', { p_visitor_id: visitorId })
+    void Promise.resolve(supabase.rpc('cookbook_register_user', { p_visitor_id: visitorId }))
       .then(({ error }) => {
         try {
           if (error) {
