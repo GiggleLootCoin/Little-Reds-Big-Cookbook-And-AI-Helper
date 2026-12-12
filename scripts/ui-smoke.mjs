@@ -48,7 +48,7 @@ try {
       });
       window.dispatchEvent(event);
       (window).__lrInstallEventDispatched = true;
-    }, 1500);
+    }, 3000);
   });
   const pageErrors = [];
   page.on('pageerror', error => pageErrors.push(error.message));
