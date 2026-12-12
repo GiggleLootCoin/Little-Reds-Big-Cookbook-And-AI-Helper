@@ -45,24 +45,29 @@ try {
         }, 40);
       }
     };
+    // Intercept only the TTS POST before the browser makes a cross-origin request.
+    // This avoids CORS preflight timing and guarantees the fallback path is tested.
+    (window).__mockedTtsRequests = 0;
+    const originalFetch = window.fetch.bind(window);
+    window.fetch = async (input, init = {}) => {
+      const requestUrl = typeof input === 'string' ? input : input instanceof Request ? input.url : String(input);
+      const method = String(init.method || (input instanceof Request ? input.method : 'GET')).toUpperCase();
+      if (requestUrl.includes('/functions/v1/cookbook-ai') && method === 'POST') {
+        const bodyText = typeof init.body === 'string' ? init.body : input instanceof Request ? await input.clone().text() : '';
+        const body = bodyText ? JSON.parse(bodyText) : {};
+        if (body?.route === '/api/tts') {
+          (window).__mockedTtsRequests += 1;
+          return new Response(JSON.stringify({ error: 'Simulated neural voice outage for fallback test.' }), {
+            status: 503,
+            headers: { 'Content-Type': 'application/json' }
+          });
+        }
+      }
+      return originalFetch(input, init);
+    };
   });
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
-  // Force the online neural service to fail so this test verifies that device
-  // speech is used only as an automatic fallback, never as a selectable preset.
-  let mockedTtsRequests = 0;
-  await page.route('**/*', async route => {
-    const request = route.request();
-    const requestUrl = request.url();
-    if (!requestUrl.includes('/functions/v1/cookbook-ai') || request.method() !== 'POST') return route.continue();
-    const body = request.postDataJSON();
-    if (body?.route === '/api/tts') {
-      mockedTtsRequests += 1;
-      return route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ error: 'Simulated neural voice outage for fallback test.' }) });
-    }
-    return route.continue();
-  });
-
   const response = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
   assert.ok(response?.ok(), 'The local production site did not return HTTP 200.');
 
@@ -91,6 +96,7 @@ try {
     const state = window;
     return state.__spokenVoiceCalls?.length === 1 && state.__spokenVoiceCompleted === true;
   }, null, { timeout: 15000 });
+  const mockedTtsRequests = await page.evaluate(() => (window).__mockedTtsRequests || 0);
   assert.equal(mockedTtsRequests, 1, 'The online neural voice request was not intercepted for the fallback test.');
   const calls = await page.evaluate(() => (window).__spokenVoiceCalls || []);
   assert.equal(calls.length, 1, 'The built-in browser voice was not called.');
