@@ -53,3 +53,11 @@ test('voice smoke test follows the no-download device-voice design', async () =>
   assert.match(script, /voiceDownloadRequired: false/);
   assert.doesNotMatch(script, /DOWNLOAD OFFLINE VOICE/);
 });
+
+
+test('optional live integration matrix remains explicitly quota-safe', async () => {
+  const workflow = await readFile(new URL('../.github/workflows/github-pages.yml', import.meta.url), 'utf8');
+  assert.match(workflow, /run_live_smoke/);
+  assert.match(workflow, /response\.status === 429/);
+  assert.match(workflow, /No paid fallback is used/);
+});
