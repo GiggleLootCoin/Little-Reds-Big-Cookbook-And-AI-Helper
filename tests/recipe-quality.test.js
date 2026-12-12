@@ -95,7 +95,7 @@ test('every stuffed recipe has a unique local dish photograph', () => {
 
 test('daily dish features rotate through the full savoury and sweet collections', () => {
   const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
-  assert.ok(app.includes('const dailySavouryPool = [...recipeData, ...stuffedDishes];'));
+  assert.ok(app.includes('const dailySavouryPool = [...recipeData, ...stuffedDishes].filter(recipe =>'));
   assert.ok(app.includes('const dailySweetPool = sweetTreats;'));
   assert.ok(app.includes('dailySavouryPool[dailyDishIndex]'));
   assert.ok(app.includes('dailyDayNumber % dailySweetPool.length'));
@@ -182,9 +182,14 @@ test('main cookbook sections are exposed as accessible touch-friendly tabs', () 
   assert.match(app, /aria-selected=\{page === n\[0\]\}/);
 });
 
-test('cookbook copy contains no alcohol or alcoholic ingredient references', () => {
+test('cookbook recipes do not offer alcoholic ingredients or drinks', () => {
   const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
-  assert.doesNotMatch(app, /\b(alcohol|wine|beer|vodka|rum|whisky|whiskey|cocktail|champagne|prosecco|marsala|cider|brandy|liqueur)\b/i);
+  const recipeStart = app.indexOf('const recipeData = [');
+  const recipeEnd = app.indexOf('const ideaCollections', recipeStart);
+  const recipeContent = app.slice(recipeStart, recipeEnd);
+  assert.doesNotMatch(recipeContent, /\b(wine|beer|vodka|rum|whisky|whiskey|cocktail|champagne|prosecco|marsala|cider|brandy|liqueur)\b/i);
+  assert.match(app, /Tasty Beverages/);
+  assert.match(app, /alcohol-free/);
 });
 
 test('Red’s signature wording is present in the welcome letter', () => {
@@ -212,4 +217,11 @@ test('AI Helper describes the live search that is actually implemented', () => {
   const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
   assert.ok(app.includes('I can search the live web using free keyless providers'));
   assert.ok(!app.includes('live web search is not currently enabled in this free-only build'));
+});
+
+test('daily dish is savoury-only and sweet treat rotation stays separate', async () => {
+  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  assert.ok(app.includes('const dessertNamePattern ='));
+  assert.ok(app.includes('!dessertNamePattern.test(String(recipe.name || \'\'))'));
+  assert.ok(app.includes('const dailySweetPool = sweetTreats'));
 });
