@@ -40,12 +40,12 @@ export default function KitchenSocialFeed({displayName='',userId,ownerUserId,rea
  const share=async(e:React.FormEvent)=>{
   e.preventDefault();const cleanLink=linkUrl.trim()?safeLink(linkUrl):null;if(linkUrl.trim()&&!cleanLink){setNotice('Please enter a complete YouTube, BandLab or website link beginning with https:// or http://.');return;}if(!body.trim()&&!file&&!cleanLink){setNotice('Add a message, photo, video or link first.');return;}
   const author=(name||displayName||'Kitchen friend').trim().slice(0,48);if(!author){setNotice('Add a display name.');return;}
-  if(file&&(!file.type.startsWith('image/')&&!file.type.startsWith('video/'))){setNotice('Choose an image or video.');return;}
+  const allowedMediaTypes=['image/jpeg','image/png','image/webp','image/gif','image/avif','video/mp4','video/webm','video/quicktime'];if(file&&!allowedMediaTypes.includes(file.type)){setNotice('Choose a JPG, PNG, WebP, GIF or AVIF image, or an MP4, WebM or MOV video.');return;}
   if(file&&file.size>50*1024*1024){setNotice('Choose a file under 50 MB.');return;}
   setBusy(true);setNotice('');
   try{
    let path:string|null=null,type:string|null=null;
-   if(file){type=file.type.startsWith('video/')?'video':'image';const ext=file.name.split('.').pop()?.toLowerCase().replace(/[^a-z0-9]/g,'')||'bin';path=userId+'/'+crypto.randomUUID()+'.'+ext;
+   if(file){type=file.type.startsWith('video/')?'video':'image';const extensionByType:Record<string,string>={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif','image/avif':'avif','video/mp4':'mp4','video/webm':'webm','video/quicktime':'mov'};const ext=extensionByType[file.type];path=userId+'/'+crypto.randomUUID()+'.'+ext;
     const up=await supabase.storage.from('kitchen-social').upload(path,file,{contentType:file.type,upsert:false});if(up.error)throw up.error;}
    const result=await supabase.from('kitchen_posts').insert({visitor_id:id,owner_user_id:userId||null,author_name:author,body:body.trim(),media_path:path,media_type:type,link_url:cleanLink,link_title:linkTitle.trim().slice(0,120)||null,visibility,moderation_status:'pending'});if(result.error)throw result.error;
    await supabase.rpc('cookbook_increment_community_counter',{p_key:'dishes_shared'});
@@ -66,7 +66,7 @@ export default function KitchenSocialFeed({displayName='',userId,ownerUserId,rea
     <label style={{display:'grid',gap:5,color:'#f0d7d0',fontSize:13,fontWeight:800}}>ADD A LINK · ANY WEBSITE, CREATOR PAGE OR MEDIA<input type="url" inputMode="url" value={linkUrl} onChange={e=>setLinkUrl(e.target.value)} placeholder="Paste any website or media link" style={field}/></label>
     {linkUrl.trim()&&<input value={linkTitle} onChange={e=>setLinkTitle(e.target.value)} maxLength={120} placeholder="Link title (optional)" style={field}/> }
     <label style={{display:'grid',gap:6,color:'#f0d7d0',fontSize:13,fontWeight:800}}>POST VISIBILITY<select value={visibility} onChange={e=>setVisibility(e.target.value as 'private'|'public')} style={field}><option value="private">PRIVATE · Only you can see this post</option><option value="public">MAKE PUBLIC · Submit for approval</option></select><small style={{color:'#c8b9b1',fontWeight:400}}>Public posts stay hidden until approved. You decide what to share.</small></label>
-    <label className="social-upload-control"> <span>ADD A PHOTO OR VIDEO</span><small>Bring your post to life with a photo or short video · up to 50 MB</small><input type="file" accept="image/*,video/mp4,video/webm,video/quicktime" onChange={e=>setFile(e.target.files?.[0]||null)}/></label>
+    <label className="social-upload-control"> <span>ADD A PHOTO OR VIDEO</span><small>Bring your post to life with a photo or short video · up to 50 MB</small><input type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif,video/mp4,video/webm,video/quicktime" onChange={e=>setFile(e.target.files?.[0]||null)}/></label>
     {file&&<div className="social-upload-preview">{filePreview&&file.type.startsWith('image/')?<img src={filePreview} alt="Preview of your selected post image"/>:filePreview&&file.type.startsWith('video/')?<video src={filePreview} controls playsInline/>:null}<div><b>{file.name}</b><small>{(file.size/1024/1024).toFixed(1)} MB</small><button type="button" onClick={()=>setFile(null)}>REMOVE</button></div></div>}
     <button disabled={busy} style={btn}>{busy?'SHARING…':'SHARE WITH THE KITCHEN ♥'}</button>
    </form>
