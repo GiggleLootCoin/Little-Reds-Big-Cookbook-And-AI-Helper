@@ -46,10 +46,13 @@ test('startup shell includes a no-JavaScript fallback and bounded cache recovery
 });
 
 
-test('voice smoke test follows the no-download device-voice design', async () => {
+test('voice smoke test keeps Aoede as the neural preset and device speech as fallback-only', async () => {
   const script = await readFile(new URL('../scripts/piper-smoke.mjs', import.meta.url), 'utf8');
-  assert.match(script, /device:default/);
-  assert.match(script, /Built-in phone or browser voice/);
+  assert.match(script, /voiceSelect\.selectOption\('gemini:Aoede'\)/);
+  assert.match(script, /Aoede\.\*Original default voice/);
+  assert.match(script, /Simulated neural voice outage for fallback test/);
+  assert.match(script, /option\[value="device:default"\]/);
+  assert.doesNotMatch(script, /Built-in phone or browser voice/);
   assert.match(script, /voiceDownloadRequired: false/);
 });
 
