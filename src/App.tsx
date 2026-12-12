@@ -1312,7 +1312,7 @@ function App() {
   useEffect(() => {
     if (authLoading) return;
     const visitorId = getCookbookVisitorId();
-    const sessionKey = 'little-red-cookbook-visit-session-v1';
+    const sessionKey = 'little-red-cookbook-visit-session-v1:' + (user?.id || 'guest');
     const pendingValue = 'pending:' + visitorId;
     try {
       const previous = sessionStorage.getItem(sessionKey);
@@ -1336,7 +1336,7 @@ function App() {
         } catch {}
         console.warn('Cookbook visit could not be recorded:', error);
       });
-  }, [authLoading]);
+  }, [authLoading, user?.id]);
   const [seasonalMotion, setSeasonalMotion] = useState<boolean>(() => {
     try { return localStorage.getItem('little-red-seasonal-motion') !== 'off'; }
     catch { return true; }
