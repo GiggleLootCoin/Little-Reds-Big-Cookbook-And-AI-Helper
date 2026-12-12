@@ -536,6 +536,7 @@ test('built-in device voice smoke test enters as guest without requiring downloa
   assert.ok(smoke.includes('All cookbook buttons'));
   assert.ok(smoke.includes('builtInDeviceVoice'));
   assert.ok(smoke.includes('__spokenVoiceCompleted'));
+  assert.ok(smoke.includes("Object.defineProperty(window, 'speechSynthesis'"), 'The browser speech mock must override the native readonly property reliably.');
   assert.ok(smoke.includes('__spokenVoiceCalls'));
   assert.ok(smoke.includes('voiceDownloadRequired: false'));
   assert.ok(smoke.includes('voiceOptions.length, 30'));
