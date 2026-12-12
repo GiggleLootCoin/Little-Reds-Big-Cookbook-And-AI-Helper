@@ -552,7 +552,7 @@ test('private visitor identifiers and public counter writes are restricted to se
 test('photo-analysis provider smoke test uses a local fixture and always attempts the fallback', async () => {
   const workflow = await readFile(new URL('../.github/workflows/deploy.yml', import.meta.url), 'utf8');
   const start = workflow.indexOf('- name: Check free multimodal photo-analysis provider');
-  const nextStep = workflow.indexOf('\\n      - name:', start + 10);
+  const nextStep = workflow.indexOf(String.fromCharCode(10) + '      - name:', start + 10);
   const step = workflow.slice(start, nextStep >= 0 ? nextStep : undefined);
   assert.ok(step.includes("readFile('tests/fixtures/photo-analysis-test.png')"));
   assert.ok(!step.includes('upload.wikimedia.org/wikipedia/commons'));
