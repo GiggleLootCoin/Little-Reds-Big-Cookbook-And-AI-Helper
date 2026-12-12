@@ -221,3 +221,66 @@ body>.winter-atmosphere .winter-atmosphere-shade{
     object-position:center center!important;
   }
 }
+
+
+/* 2026-12-12 — media framing correction and refined editorial finish.
+   Keep the full fireplace artwork visible; never crop the cookies or mug. */
+.cookbook-header-warmth{
+  height:auto!important;
+  aspect-ratio:16/5!important;
+  min-height:0!important;
+  overflow:hidden!important;
+  border:1px solid rgba(229,187,150,.28)!important;
+  border-radius:14px!important;
+  background:rgba(13,10,13,.45)!important;
+}
+.cookbook-header-warmth img{
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+  background:rgba(13,10,13,.28)!important;
+}
+.editorial-home .home-fireside-finale{
+  grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)!important;
+  align-items:center!important;
+  padding:clamp(14px,2.4vw,26px)!important;
+  border-color:rgba(229,187,150,.34)!important;
+  background:linear-gradient(135deg,rgba(35,21,29,.72),rgba(13,11,15,.7))!important;
+  box-shadow:0 18px 48px rgba(0,0,0,.24)!important;
+}
+.editorial-home .home-fireside-finale img{
+  height:auto!important;
+  aspect-ratio:16/9!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  background:rgba(8,7,9,.45)!important;
+}
+.red-favourite-music{
+  min-height:0!important;
+  max-height:calc(100dvh - 16px)!important;
+  overflow:auto!important;
+  overscroll-behavior:contain!important;
+  scrollbar-width:thin;
+}
+.red-favourite-music iframe{
+  display:block!important;
+  flex:0 0 auto!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  aspect-ratio:16/9!important;
+  object-fit:contain!important;
+  background:#050607!important;
+}
+@media(max-width:620px){
+  .cookbook-header-warmth{width:calc(100% - 18px)!important;aspect-ratio:16/6!important;height:auto!important;margin-inline:auto!important}
+  .cookbook-header-warmth img{object-fit:contain!important}
+  .editorial-home .home-fireside-finale{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+  .editorial-home .home-fireside-finale img{width:100%!important;aspect-ratio:16/9!important;height:auto!important;object-fit:contain!important}
+  .red-favourite-music{max-height:calc(100dvh - 16px)!important}
+  .red-favourite-music iframe{width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:16/9!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .red-favourite-music,.editorial-home .home-fireside-finale{scroll-behavior:auto!important;transition:none!important}
+}
