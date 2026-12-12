@@ -1814,6 +1814,7 @@ function App() {
       .replace(/__(.*?)__/g, '$1')
       .replace(/[*_~`]/g, '')
       .replace(/<[^>]*>/g, ' ')
+      // Remove symbols, emoji and markup punctuation while preserving natural spoken wording.
       .replace(/[^\p{L}\p{M}\p{N}\s.,!?;:'"’“”()–—-]/gu, ' ')
       .replace(/\s+/g, ' ')
       .trim();

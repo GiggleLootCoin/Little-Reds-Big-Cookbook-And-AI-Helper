@@ -511,6 +511,11 @@ Deno.serve(async (req: Request) => {
     if (route === "/api/tts") {
       const text = cleanText(payload.text, 4200).trim();
       const language = cleanText(payload.language, 40) || "English (UK)";
+      const pronunciationHint = /^(?:en-GB|English \\(UK\\))$/i.test(language)
+        ? "Use natural British English pronunciation."
+        : /^(?:en-US|English \\(US\\))$/i.test(language)
+          ? "Use natural US English pronunciation."
+          : "Speak in the same language as the supplied transcript.";
       const voice = cleanText(payload.voice, 24);
       const allowedVoices = new Set(["Achernar", "Achird", "Algenib", "Algieba", "Alnilam", "Aoede", "Autonoe", "Callirrhoe", "Charon", "Despina", "Enceladus", "Erinome", "Fenrir", "Gacrux", "Iapetus", "Kore", "Laomedeia", "Leda", "Orus", "Puck", "Pulcherrima", "Rasalgethi", "Sadachbia", "Sadaltager", "Schedar", "Sulafat", "Umbriel", "Vindemiatrix", "Zephyr", "Zubenelgenubi"]);
       if (!text) return reply({ error: "There is no text to speak." }, 400);
@@ -523,7 +528,7 @@ Deno.serve(async (req: Request) => {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            contents: [{ parts: [{ text, speechMetadata: { style: "Warm, genuinely human conversational delivery with natural pacing, expressive but restrained intonation, gentle pauses, and clear pronunciation. Speak in the same language as the supplied transcript; use natural British English pronunciation when the transcript is English and the requested locale is en-GB. Avoid robotic or monotone delivery. Read only the supplied words; never announce punctuation, symbols, Markdown, formatting, URLs, or markup. Do not add an introduction or commentary." } }] }],
+            contents: [{ parts: [{ text, speechMetadata: { style: "Warm, genuinely human conversational delivery with natural pacing, expressive but restrained intonation, gentle pauses, and clear pronunciation. " + pronunciationHint + " Avoid robotic or monotone delivery. Read only the supplied words; never announce punctuation, symbols, Markdown, formatting, URLs, or markup. Do not add an introduction or commentary." } }] }],
             generationConfig: {
               responseModalities: ["AUDIO"],
               speechConfig: { voiceConfig: { voice } },
