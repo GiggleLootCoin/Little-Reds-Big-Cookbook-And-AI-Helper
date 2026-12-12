@@ -6913,3 +6913,26 @@ body>.winter-atmosphere img.winter-fireplace-gif{
   box-shadow:none!important;margin:0!important;padding:0!important;
 }
 body>.winter-atmosphere .winter-atmosphere-shade{z-index:2!important;pointer-events:none!important}
+
+/* Tasty Beverages: editorial-quality photographs for every drink collection. */
+.beverages-page .idea-library article h2{
+  margin:0 0 8px;
+  color:#f2c18d;
+  font:400 clamp(22px,3.2vw,29px)/1.15 'DM Serif Display',Georgia,serif;
+}
+.beverage-category-photo{
+  display:block;
+  width:100%;
+  height:clamp(180px,26vw,285px);
+  margin:15px 0 18px;
+  border:1px solid rgba(222,163,117,.34);
+  border-radius:14px;
+  object-fit:cover;
+  object-position:center 48%;
+  background:#211719;
+  box-shadow:0 12px 28px rgba(0,0,0,.28);
+}
+.beverages-page .idea-library article{min-width:0}
+@media(max-width:600px){
+  .beverage-category-photo{height:190px;margin:12px 0 15px}
+}
