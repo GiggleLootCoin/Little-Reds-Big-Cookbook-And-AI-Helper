@@ -697,6 +697,10 @@ test('social media upload choices match the supported storage MIME types', async
 
 test('AI keeps the cookbook alcohol-free by default but can answer explicit alcohol requests', async () => {
   const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
+  const platform = await readFile(new URL('../src/platform.ts', import.meta.url), 'utf8');
+  assert.ok(platform.includes('Little Red’s Big Cookbook is a non-alcoholic cookbook.'));
+  assert.ok(platform.includes('Do not suggest microwave or air-fryer cooking methods unless the visitor directly asks about them.'));
+  assert.ok(platform.includes('Avoid the words “crisp” and “crispy” in cookbook copy'));
   assert.ok(edge.includes('All curated recipes, daily dishes, beverage sections, default suggestions, meal plans and unsolicited recommendations must be alcohol-free.'));
   assert.ok(edge.includes('unless the visitor explicitly asks for alcohol-related help'));
   assert.ok(edge.includes('answer the actual question neutrally, accurately and safely'));
