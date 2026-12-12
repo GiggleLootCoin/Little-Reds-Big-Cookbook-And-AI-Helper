@@ -1654,6 +1654,7 @@ function App() {
   const handsFreeRef = useRef(false);
   const askLockRef = useRef(false);
   const recognitionRef = useRef<any>(null);
+  const speechPlaybackActiveRef = useRef(false);
   const micNetworkRetriesRef = useRef(0);
   const voiceAudioContextRef = useRef<AudioContext | null>(null);
   const voiceAudioSourceRef = useRef<AudioBufferSourceNode | null>(null);
@@ -1661,6 +1662,7 @@ function App() {
   const voiceAudioUrlRef = useRef<string | null>(null);
   const speechRequestRef = useRef(0);
   function stopVoicePlayback() {
+    speechPlaybackActiveRef.current = false;
     const source = voiceAudioSourceRef.current;
     voiceAudioSourceRef.current = null;
     if (source) { source.onended = null; try { source.stop(); } catch {} }
@@ -1787,6 +1789,7 @@ function App() {
   }, []);
   function stopSpokenAudio() {
     speechRequestRef.current += 1;
+    speechPlaybackActiveRef.current = false;
     stopVoicePlayback();
     setVoiceSpeaking(false); setPageAudioBusy(false); setSpeechStatus('Speech stopped.');
     if (handsFreeRef.current && !listening) window.setTimeout(() => mic(), 250);
@@ -1829,11 +1832,13 @@ function App() {
     }
     const requestId = ++speechRequestRef.current;
     stopVoicePlayback();
+    speechPlaybackActiveRef.current = true;
     setVoiceSpeaking(true);
     setSpeechStatus('Preparing your spoken reply…');
 
     const finishSpeech = (status: string) => {
       if (requestId !== speechRequestRef.current) return;
+      speechPlaybackActiveRef.current = false;
       setVoiceSpeaking(false);
       setPageAudioBusy(false);
       setSpeechStatus(status);
@@ -1921,6 +1926,7 @@ function App() {
         console.warn('Online neural voice unavailable; trying the built-in browser voice.', error);
         setSpeechStatus('Online neural voice unavailable. Trying a voice already built into your phone or browser…');
         if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+          speechPlaybackActiveRef.current = false;
           setVoiceSpeaking(false); setPageAudioBusy(false);
           setSpeechStatus('This browser does not support spoken audio. Your written reply is still available.');
           if (handsFreeRef.current) window.setTimeout(() => mic(), 900);
@@ -2307,7 +2313,7 @@ function App() {
       return;
     }
     if (voice || handsFreeRef.current) unlockVoicePlayback();
-    if (listening || busy) return;
+    if (listening || busy || askLockRef.current || speechPlaybackActiveRef.current || recognitionRef.current) return;
     const rec = new SR();
     recognitionRef.current = rec;
     let heardSpeech = false;
@@ -2365,7 +2371,9 @@ function App() {
     rec.onend = () => {
       setListening(false);
       if (recognitionRef.current === rec) recognitionRef.current = null;
-      if (handsFreeRef.current && !heardSpeech && !busy && canRetry) window.setTimeout(() => { if (handsFreeRef.current && !listening && !busy) mic(); }, retryDelay);
+      if (handsFreeRef.current && !heardSpeech && canRetry) window.setTimeout(() => {
+        if (handsFreeRef.current && !askLockRef.current && !speechPlaybackActiveRef.current && !recognitionRef.current) mic();
+      }, retryDelay);
     };
     try { rec.start(); }
     catch (error) {
@@ -2392,6 +2400,7 @@ function App() {
     setHandsFree(enabled);
     if (!enabled) {
       speechRequestRef.current += 1;
+      speechPlaybackActiveRef.current = false;
       recognitionRef.current?.stop?.();
       recognitionRef.current = null;
       stopVoicePlayback();
