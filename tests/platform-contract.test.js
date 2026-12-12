@@ -491,3 +491,21 @@ test('community image fallback consent links to its privacy policy and explains 
   assert.ok(platform.includes('your opted-in prompt will enter the free community queue'));
   assert.ok(platform.includes('may take up to 85 seconds'));
 });
+ 
+test('Live Chat offers Cori offline plus all 30 Gemini neural voices and routes selected cloud voices', async () => {
+  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
+  const names = ['Achernar','Achird','Algenib','Algieba','Alnilam','Aoede','Autonoe','Callirrhoe','Charon','Despina','Enceladus','Erinome','Fenrir','Gacrux','Iapetus','Kore','Laomedeia','Leda','Orus','Puck','Pulcherrima','Rasalgethi','Sadachbia','Sadaltager','Schedar','Sulafat','Umbriel','Vindemiatrix','Zephyr','Zubenelgenubi'];
+  assert.ok(app.includes('PIPER_VOICE_LABEL') && app.includes('Offline English (UK)'));
+  assert.ok(app.includes("api.post('/api/tts'"));
+  assert.ok(app.includes("selectedVoice.startsWith('gemini:')"));
+  assert.ok(app.includes('GEMINI_TTS_VOICES.map'));
+  assert.ok(app.includes('No paid voice fallback was used.'));
+  for (const name of names) {
+    assert.ok(app.includes("name: '" + name + "'"), 'Missing voice in selector: ' + name);
+    assert.ok(edge.includes('"' + name + '"'), 'Backend does not allow voice: ' + name);
+  }
+  assert.ok(edge.includes('voiceConfig: { voice }'), 'Gemini 3.8 TTS must use the current voiceConfig.voice field.');
+  assert.ok(!edge.includes('prebuiltVoiceConfig'), 'The obsolete prebuiltVoiceConfig shape must not be sent to Gemini 3.8 TTS.');
+  assert.ok(!app.includes('speechSynthesis'), 'The app must not silently switch to Android system TTS.');
+});

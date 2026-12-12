@@ -109,3 +109,8 @@ The push workflow runs automated tests, TypeScript checks, production builds and
 <!-- Full release smoke-test trigger: [full-smoke] [live-smoke] [tts-smoke] [image-smoke] -->
 
 Release verification is run through the repository's opt-in free-provider smoke checks; unavailable third-party free quotas are reported without switching to paid services.
+
+
+### Live Chat voice choices
+
+Live Chat keeps Piper Cori as its offline English (UK) voice and offers 30 optional Gemini neural voice presets. Gemini cloud speech sends reply text to Google for audio generation; free-tier quotas and provider data-use terms apply, and a key attached to paid billing can incur charges. Cori remains the local, offline option. The app does not silently switch to Android system speech or another paid voice service.

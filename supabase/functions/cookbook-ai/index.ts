@@ -14,19 +14,6 @@ function reply(data: unknown, status = 200) {
   });
 }
 
-function languageCode(value: string): string {
-  const normalized = value.trim().toLowerCase();
-  const known: Record<string, string> = {
-    "english (uk)": "en-GB", "english (us)": "en-US",
-    "spanish": "es-ES", "french": "fr-FR", "german": "de-DE",
-    "italian": "it-IT", "portuguese (brazil)": "pt-BR", "dutch": "nl-NL",
-    "polish": "pl-PL", "arabic": "ar-SA", "hindi": "hi-IN",
-    "mandarin chinese": "zh-CN", "japanese": "ja-JP", "korean": "ko-KR",
-    "russian": "ru-RU", "turkish": "tr-TR", "swedish": "sv-SE", "greek": "el-GR",
-  };
-  return known[normalized] || (value.includes("-") ? value : "en-GB");
-}
-
 function cleanText(value: unknown, max = 12000): string {
   return typeof value === "string" ? value.slice(0, max) : "";
 }
@@ -525,7 +512,7 @@ Deno.serve(async (req: Request) => {
       const text = cleanText(payload.text, 4200).trim();
       const language = cleanText(payload.language, 40) || "English (UK)";
       const voice = cleanText(payload.voice, 24);
-      const allowedVoices = new Set(["Aoede", "Kore", "Leda", "Zephyr", "Charon", "Puck", "Fenrir", "Orus"]);
+      const allowedVoices = new Set(["Achernar", "Achird", "Algenib", "Algieba", "Alnilam", "Aoede", "Autonoe", "Callirrhoe", "Charon", "Despina", "Enceladus", "Erinome", "Fenrir", "Gacrux", "Iapetus", "Kore", "Laomedeia", "Leda", "Orus", "Puck", "Pulcherrima", "Rasalgethi", "Sadachbia", "Sadaltager", "Schedar", "Sulafat", "Umbriel", "Vindemiatrix", "Zephyr", "Zubenelgenubi"]);
       if (!text) return reply({ error: "There is no text to speak." }, 400);
       if (!allowedVoices.has(voice)) return reply({ error: "Choose one of the available cookbook voices." }, 400);
       const key = Deno.env.get("GEMINI_API_KEY");
@@ -536,10 +523,10 @@ Deno.serve(async (req: Request) => {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            contents: [{ parts: [{ text, speechMetadata: { style: "Warm, genuinely human conversational delivery with natural pacing, expressive but restrained intonation, gentle pauses, and clear pronunciation. Avoid robotic or monotone delivery. Read only the supplied words; never announce punctuation, symbols, Markdown, formatting, URLs, or markup. Do not add an introduction or commentary." } }] }],
+            contents: [{ parts: [{ text, speechMetadata: { style: "Warm, genuinely human conversational delivery with natural pacing, expressive but restrained intonation, gentle pauses, and clear pronunciation. Speak in the same language as the supplied transcript; use natural British English pronunciation when the transcript is English and the requested locale is en-GB. Avoid robotic or monotone delivery. Read only the supplied words; never announce punctuation, symbols, Markdown, formatting, URLs, or markup. Do not add an introduction or commentary." } }] }],
             generationConfig: {
               responseModalities: ["AUDIO"],
-              speechConfig: { languageCode: languageCode(language), voiceConfig: { prebuiltVoiceConfig: { voiceName: voice } } },
+              speechConfig: { voiceConfig: { voice } },
             },
           }),
           signal: AbortSignal.timeout(55000),

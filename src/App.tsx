@@ -46,6 +46,40 @@ import {
 
 const appImage = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
 
+const GEMINI_TTS_VOICES = [
+  { name: 'Achernar', character: 'Soft' },
+  { name: 'Achird', character: 'Friendly' },
+  { name: 'Algenib', character: 'Gravelly' },
+  { name: 'Algieba', character: 'Smooth' },
+  { name: 'Alnilam', character: 'Firm' },
+  { name: 'Aoede', character: 'Breezy' },
+  { name: 'Autonoe', character: 'Bright' },
+  { name: 'Callirrhoe', character: 'Easy-going' },
+  { name: 'Charon', character: 'Informative' },
+  { name: 'Despina', character: 'Smooth' },
+  { name: 'Enceladus', character: 'Breathy' },
+  { name: 'Erinome', character: 'Clear' },
+  { name: 'Fenrir', character: 'Excitable' },
+  { name: 'Gacrux', character: 'Mature' },
+  { name: 'Iapetus', character: 'Clear' },
+  { name: 'Kore', character: 'Firm' },
+  { name: 'Laomedeia', character: 'Upbeat' },
+  { name: 'Leda', character: 'Youthful' },
+  { name: 'Orus', character: 'Firm' },
+  { name: 'Puck', character: 'Upbeat' },
+  { name: 'Pulcherrima', character: 'Forward' },
+  { name: 'Rasalgethi', character: 'Informative' },
+  { name: 'Sadachbia', character: 'Lively' },
+  { name: 'Sadaltager', character: 'Knowledgeable' },
+  { name: 'Schedar', character: 'Even' },
+  { name: 'Sulafat', character: 'Warm' },
+  { name: 'Umbriel', character: 'Easy-going' },
+  { name: 'Vindemiatrix', character: 'Gentle' },
+  { name: 'Zephyr', character: 'Bright' },
+  { name: 'Zubenelgenubi', character: 'Casual' },
+] as const;
+const GEMINI_TTS_VOICE_IDS = new Set<string>(GEMINI_TTS_VOICES.map(({ name }) => name));
+
 
 function showFoodFallback(event: React.SyntheticEvent<HTMLImageElement>) {
   // Never replace a missing dish photograph with an unrelated stock image or illustration.
@@ -1485,7 +1519,7 @@ function App() {
     [handsFree, setHandsFree] = useState(false),
     [language, setLanguage] = useState(() => { try { return localStorage.getItem('little-red-cookbook-language-v1') || 'en-GB'; } catch { return 'en-GB'; } }),
     [speechStatus, setSpeechStatus] = useState('Checking offline Piper voice…'),
-    [selectedVoice, setSelectedVoice] = useState(() => { try { const saved = localStorage.getItem('little-red-cookbook-voice-v1'); return saved === PIPER_VOICE_ID ? saved : PIPER_VOICE_ID; } catch { return PIPER_VOICE_ID; } }),
+    [selectedVoice, setSelectedVoice] = useState(() => { try { const saved = localStorage.getItem('little-red-cookbook-voice-v1'); return saved === PIPER_VOICE_ID || (typeof saved === 'string' && saved.startsWith('gemini:') && GEMINI_TTS_VOICE_IDS.has(saved.slice(7))) ? saved : PIPER_VOICE_ID; } catch { return PIPER_VOICE_ID; } }),
     [voiceModelReady, setVoiceModelReady] = useState(false),
     [voiceModelProgress, setVoiceModelProgress] = useState(0),
     [imagePrompt, setImagePrompt] = useState(''),
@@ -1759,14 +1793,18 @@ function App() {
   }
   function previewSelectedVoice() {
     unlockVoicePlayback();
-    void speakReply('Hello! This is a preview of Cori, the offline English UK neural voice. You can change your conversation language at any time.', language, true);
+    const selectedGeminiVoice = selectedVoice.startsWith('gemini:')
+      ? GEMINI_TTS_VOICES.find(item => item.name === selectedVoice.slice(7))
+      : null;
+    const previewName = selectedVoice === PIPER_VOICE_ID
+      ? 'Cori, the offline English UK neural voice'
+      : (selectedGeminiVoice?.name || 'your selected') + ', an online Gemini neural voice';
+    void speakReply('Hello! This is a preview of ' + previewName + '. You can change your conversation language at any time.', language, true);
   }
   function makeSpeechFriendly(raw: string) {
     return String(raw || '')
-      // Omit code blocks and URLs rather than reading their punctuation aloud.
       .replace(/```[\s\S]*?```/g, ' ')
       .replace(/\bhttps?:\/\/\S+/gi, ' ')
-      // Keep the human-readable label from Markdown links.
       .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
       .replace(/^\s{0,3}#{1,6}\s*/gm, '')
       .replace(/^\s*>\s?/gm, '')
@@ -1775,8 +1813,6 @@ function App() {
       .replace(/__(.*?)__/g, '$1')
       .replace(/[*_~`]/g, '')
       .replace(/<[^>]*>/g, ' ')
-      // Remove symbols, emoji and markup punctuation; retain words, numbers,
-      // whitespace and ordinary sentence punctuation for natural phrasing.
       .replace(/[^\p{L}\p{M}\p{N}\s.,!?;:'"’“”()–—-]/gu, ' ')
       .replace(/\s+/g, ' ')
       .trim();
@@ -1804,44 +1840,67 @@ function App() {
       if (handsFreeRef.current) window.setTimeout(() => mic(), 500);
     };
 
-    const playPiperFallback = async () => {
+    const playAudioBlob = async (audioBlob: Blob, engineLabel: string) => {
+      const AudioContextClass = window.AudioContext || (window as any).webkitAudioContext;
+      if (!AudioContextClass) throw new Error('This browser cannot play the selected neural voice. Your written reply is still available.');
+      const context = voiceAudioContextRef.current || new AudioContextClass();
+      voiceAudioContextRef.current = context;
+      if (context.state === 'suspended') await context.resume();
+      const audioBuffer = await context.decodeAudioData(await audioBlob.arrayBuffer());
+      if (requestId !== speechRequestRef.current) return;
+      const source = context.createBufferSource();
+      source.buffer = audioBuffer;
+      source.connect(context.destination);
+      voiceAudioSourceRef.current = source;
+      setSpeechStatus('Speaking with ' + engineLabel + '…');
+      source.onended = () => {
+        if (voiceAudioSourceRef.current === source) voiceAudioSourceRef.current = null;
+        finishSpeech('Spoken reply complete.');
+      };
+      source.start(0);
+    };
+
+    if (selectedVoice.startsWith('gemini:')) {
+      const voiceName = selectedVoice.slice(7);
       try {
-        setSpeechStatus(voiceModelReady ? 'Preparing the offline Piper neural voice…' : 'Preparing the one-time offline neural voice download…');
-        const audioBlob = await synthesizePiperSpeech(clean, progress => {
-          if (requestId !== speechRequestRef.current) return;
-          setVoiceModelProgress(progress.percent);
-          if (progress.total) setSpeechStatus('Downloading offline voice: ' + progress.percent + '%');
-        });
+        if (!GEMINI_TTS_VOICE_IDS.has(voiceName)) throw new Error('That neural voice is not available. Please choose another voice.');
+        setSpeechStatus('Creating your ' + voiceName + ' neural voice reply…');
+        const { data } = await api.post('/api/tts', { text: clean, language: locale, voice: voiceName });
         if (requestId !== speechRequestRef.current) return;
-        setVoiceModelReady(true);
-        const AudioContextClass = window.AudioContext || (window as any).webkitAudioContext;
-        if (!AudioContextClass) throw new Error('This browser cannot play the offline voice. Your written reply is still available.');
-        const context = voiceAudioContextRef.current || new AudioContextClass();
-        voiceAudioContextRef.current = context;
-        if (context.state === 'suspended') await context.resume();
-        const audioBuffer = await context.decodeAudioData(await audioBlob.arrayBuffer());
-        if (requestId !== speechRequestRef.current) return;
-        const source = context.createBufferSource();
-        source.buffer = audioBuffer;
-        source.connect(context.destination);
-        voiceAudioSourceRef.current = source;
-        setSpeechStatus('Speaking with the offline Piper voice…');
-        source.onended = () => {
-          if (voiceAudioSourceRef.current === source) voiceAudioSourceRef.current = null;
-          finishSpeech('Spoken reply complete.');
-        };
-        source.start(0);
+        const encoded = String(data?.audioBase64 || '');
+        if (!encoded) throw new Error('The voice service returned no playable audio.');
+        const binary = atob(encoded);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+        const audioBlob = new Blob([bytes.buffer as ArrayBuffer], { type: data?.mimeType || 'audio/wav' });
+        await playAudioBlob(audioBlob, voiceName + ' Gemini neural voice');
       } catch (error: any) {
         if (requestId !== speechRequestRef.current) return;
         setVoiceSpeaking(false);
         setPageAudioBusy(false);
-        setSpeechStatus('The offline Piper voice could not start. ' + (error?.message || 'Your written reply is still available.'));
+        setSpeechStatus('The selected Gemini neural voice could not start. ' + (error?.message || 'Your written reply is still available.') + ' No paid voice fallback was used.');
         if (handsFreeRef.current) window.setTimeout(() => mic(), 900);
       }
-    };
+      return;
+    }
 
-    // Piper offline voice is the selected neural speech engine. Never silently switch to a robotic system voice.
-    await playPiperFallback();
+    try {
+      setSpeechStatus(voiceModelReady ? 'Preparing the offline Piper neural voice…' : 'Preparing the one-time offline neural voice download…');
+      const audioBlob = await synthesizePiperSpeech(clean, progress => {
+        if (requestId !== speechRequestRef.current) return;
+        setVoiceModelProgress(progress.percent);
+        if (progress.total) setSpeechStatus('Downloading offline voice: ' + progress.percent + '%');
+      });
+      if (requestId !== speechRequestRef.current) return;
+      setVoiceModelReady(true);
+      await playAudioBlob(audioBlob, 'the offline Piper voice');
+    } catch (error: any) {
+      if (requestId !== speechRequestRef.current) return;
+      setVoiceSpeaking(false);
+      setPageAudioBusy(false);
+      setSpeechStatus('The offline Piper voice could not start. ' + (error?.message || 'Your written reply is still available.'));
+      if (handsFreeRef.current) window.setTimeout(() => mic(), 900);
+    }
   }
   function readTranslatedPage() {
     const pageCopy = document.querySelector('.app')?.cloneNode(true) as HTMLElement | null;
@@ -1852,7 +1911,7 @@ function App() {
     const locale = code === 'pt' ? 'pt-BR' : code === 'zh-CN' ? 'zh-CN' : code === 'en' ? 'en-GB' : code;
     unlockVoicePlayback();
     setLanguage(locale); setPageAudioBusy(true);
-    setTranslationStatus('Reading this page with the offline Piper neural voice where English speech is supported.');
+    setTranslationStatus(selectedVoice === PIPER_VOICE_ID ? 'Reading this page with the offline Piper neural voice.' : 'Reading this page with the selected Gemini neural voice.');
     speakReply(textToRead, locale, true);
   }
   const filtered = useMemo(
@@ -3383,13 +3442,18 @@ function App() {
             <div className="live-voice-actions"><button type="button" className="live-voice-start" onClick={() => toggleHandsFree(!handsFree)}>{handsFree ? 'END VOICE SESSION' : 'START HANDS-FREE CHAT'}</button><button type="button" className="live-voice-secondary" onClick={stopSpokenAudio}>STOP SPEAKING</button></div>
             <small className="live-voice-hint">Keep this screen open. The first start may ask for microphone permission. You can stop the session at any time.</small>
           </div>
-          <section className="live-voice-settings"><div><small>MAKE IT SOUND RIGHT</small><h2>Your voice & language</h2><p>Choose Piper’s offline neural voice. One-time download: about 63 MB. The voice pack is stored on this device. After that, spoken replies are generated locally, without a per-message cloud TTS quota or dependence on voices installed on your phone. AI replies and live web search still need internet. The installed voice currently speaks English (UK); text replies support the other conversation languages.</p></div>
+          <section className="live-voice-settings"><div><small>MAKE IT SOUND RIGHT</small><h2>Your voice & language</h2><p>Choose Cori, the offline English (UK) neural voice, or one of 30 optional Gemini neural voices. Cori downloads once (about 63 MB) and speaks on this device without a cloud voice quota. Gemini voices need internet and use the project's Google API key and quota; the free tier is available, but a key attached to paid billing can incur charges. No paid voice fallback is used. AI replies and live web search still need internet.</p></div>
             <div className="live-voice-fields">
               <label htmlFor="live-language">Conversation language<select id="live-language" value={language} onChange={e => setLanguage(e.target.value)}><option value="en-GB">English · United Kingdom</option><option value="runic-elder">Elder Futhark · runes</option><option value="runic-younger">Younger Futhark · runes</option><option value="en-US">English · United States</option><option value="es-ES">Spanish</option><option value="fr-FR">French</option><option value="de-DE">German</option><option value="it-IT">Italian</option><option value="pt-BR">Portuguese · Brazil</option><option value="nl-NL">Dutch</option><option value="pl-PL">Polish</option><option value="ar-SA">Arabic</option><option value="hi-IN">Hindi</option><option value="zh-CN">Chinese · Mandarin</option><option value="ja-JP">Japanese</option><option value="ko-KR">Korean</option><option value="ru-RU">Russian</option><option value="tr-TR">Turkish</option><option value="el-GR">Greek</option><option value="is-IS">Icelandic</option><option value="no-NO">Norwegian</option><option value="sv-SE">Swedish</option><option value="da-DK">Danish</option><option value="fi-FI">Finnish</option><option value="fo-FO">Faroese</option></select></label>
               <label htmlFor="live-voice">Voice selection<select id="live-voice" value={selectedVoice} onChange={e => { setSelectedVoice(e.target.value); try { localStorage.setItem('little-red-cookbook-voice-v1',e.target.value); } catch {} }}>
-                <option value={PIPER_VOICE_ID}>{PIPER_VOICE_LABEL}</option>
+                <option value={PIPER_VOICE_ID}>{PIPER_VOICE_LABEL} · Offline English (UK)</option>
+                <optgroup label="Gemini neural voices · Online">
+                  {GEMINI_TTS_VOICES.map(item => <option key={item.name} value={'gemini:' + item.name}>{item.name} · {item.character}</option>)}
+                </optgroup>
               </select></label>
-              <small className="voice-device-help">Cori is a warm English (UK) neural voice generated locally on your device. This version deliberately avoids Android’s built-in text-to-speech so the voice does not unexpectedly change or become robotic. Additional free neural voice packs will only be offered once their downloads and Android performance have been verified.</small>
+              <small className="voice-device-help">{selectedVoice === PIPER_VOICE_ID
+                ? 'Cori is generated locally on your device after the one-time download. It works offline and keeps spoken reply text on this device.'
+                : 'The selected Gemini voice sends the spoken reply text to Google for audio generation. Free-tier quotas apply, and Google may use free-tier inputs to improve its products. Use Cori for fully local speech. If the free quota is unavailable, the written reply remains and no paid fallback is used.'}</small>
               <div className="live-voice-buttons">
                 <button type="button" onClick={async () => {
                   try {
