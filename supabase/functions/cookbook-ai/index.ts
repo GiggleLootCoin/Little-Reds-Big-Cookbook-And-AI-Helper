@@ -186,11 +186,11 @@ async function gemini(contents: any[], opts: { system?: string } = {}) {
   if (!key) throw new Error("The Gemini API key is not configured for this project’s Edge Function.");
   const body: any = {
     contents,
-    generationConfig: { temperature: 0.65, maxOutputTokens: 1800 },
+    generationConfig: { maxOutputTokens: 4096, thinkingConfig: { thinkingLevel: "HIGH" } },
   };
   if (opts.system) body.systemInstruction = { parts: [{ text: opts.system }] };
   const response = await fetch(
-    "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=" + encodeURIComponent(key),
+    "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=" + encodeURIComponent(key),
     {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -218,7 +218,7 @@ function makeContents(messages: any[]) {
   })).filter((m) => m.parts[0].text.trim());
 }
 
-async function rateLimitExceeded(req: Request): Promise<boolean> {
+async function rateLimitExceeded(req: Request, route: string): Promise<boolean> {
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
   if (!supabaseUrl || !serviceKey) {
@@ -232,7 +232,9 @@ async function rateLimitExceeded(req: Request): Promise<boolean> {
     req.headers.get("x-real-ip")?.trim() ||
     req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
     "unknown-client";
-  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(ip));
+  // Keep voice synthesis in its own bucket so ordinary AI/search traffic cannot
+  // unexpectedly force Live Chat to fall back to the phone's robotic TTS.
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(ip + ":" + route));
   const key = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
 
   const response = await fetch(new URL("/rest/v1/rpc/consume_ai_rate_limit", supabaseUrl), {
@@ -482,16 +484,17 @@ Deno.serve(async (req: Request) => {
       imageFallbackAvailable: true,
       imageFallbackProvider: "FreeWebImage external generator (one free generation daily; no sign-up)",
       externalImageAlternative: "https://freewebimage.com/",
-      model: "gemini-3.5-flash-lite",
+      model: "gemini-3.8-flash",
     });
   }
   if (req.method !== "POST") return reply({ error: "Use POST for this endpoint." }, 405);
-  if (await rateLimitExceeded(req)) return reply({ error: "Too many requests from this connection. Please wait a minute and try again." }, 429);
-
   try {
     const body = await req.json().catch(() => ({}));
-    const route = cleanText(body?.route, 80);
+    const route = cleanText(body?.route, 80) || "/unknown";
     const payload = body?.payload || {};
+    if (await rateLimitExceeded(req, route)) {
+      return reply({ error: "Too many requests for this feature from this connection. Please wait a minute and try again." }, 429);
+    }
 
     if (route === "/api/ask") {
       const incomingMessages = Array.isArray(payload.messages) ? payload.messages : [];
@@ -522,21 +525,43 @@ Deno.serve(async (req: Request) => {
       if (!allowedVoices.has(voice)) return reply({ error: "Choose one of the available cookbook voices." }, 400);
       const key = Deno.env.get("GEMINI_API_KEY");
       if (!key) return reply({ error: "The cloud voice service is not configured." }, 503);
-      const response = await fetch(
-        "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-lite-tts:generateContent?key=" + encodeURIComponent(key),
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text, speechMetadata: { style: "Warm, genuinely human conversational delivery with natural pacing, expressive but restrained intonation, gentle pauses, and clear pronunciation. " + pronunciationHint + " Avoid robotic or monotone delivery. Read only the supplied words; never announce punctuation, symbols, Markdown, formatting, URLs, or markup. Do not add an introduction or commentary." } }] }],
-            generationConfig: {
-              responseModalities: ["AUDIO"],
-              speechConfig: { voiceConfig: { voice } },
+      const ttsModels = ["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"];
+      let response: Response | null = null;
+      let activeTtsModel = "";
+      let requestFailure = "";
+      for (const model of ttsModels) {
+        try {
+          const attempt = await fetch(
+            "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent?key=" + encodeURIComponent(key),
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                contents: [{ parts: [{ text, speechMetadata: { style: "Warm, genuinely human conversational delivery with natural pacing, expressive but restrained intonation, gentle pauses, and clear pronunciation. " + pronunciationHint + " Avoid robotic or monotone delivery. Read only the supplied words; never announce punctuation, symbols, Markdown, formatting, URLs, or markup. Do not add an introduction or commentary." } }] }],
+                generationConfig: {
+                  responseModalities: ["AUDIO"],
+                  speechConfig: { voiceConfig: { voice } },
+                },
+              }),
+              signal: AbortSignal.timeout(40000),
             },
-          }),
-          signal: AbortSignal.timeout(55000),
-        },
-      );
+          );
+          const attemptRaw = await attempt.text();
+          response = new Response(attemptRaw, { status: attempt.status, headers: attempt.headers });
+          activeTtsModel = model;
+          if (attempt.ok) break;
+          requestFailure = "HTTP " + attempt.status;
+          // Try the faster Lite voice model if the flagship voice model is busy
+          // or temporarily unavailable. Preserve quota and auth errors otherwise.
+          if (attempt.status !== 429 && attempt.status !== 503 && attempt.status !== 502) break;
+        } catch (error) {
+          requestFailure = error instanceof Error ? error.message : "Voice provider request failed.";
+          response = null;
+        }
+      }
+      if (!response) {
+        return reply({ error: "The online neural voice service could not be reached. Your written reply is still available. " + requestFailure }, 503);
+      }
       const raw = await response.text();
       if (!response.ok) {
         if (response.status === 429) {
