@@ -1918,8 +1918,24 @@ function App() {
         if (requestId !== speechRequestRef.current) return;
         setVoiceSpeaking(false);
         setPageAudioBusy(false);
-        setSpeechStatus('The selected Gemini neural voice could not start. ' + (error?.message || 'Your written reply is still available.') + ' No paid voice fallback was used.');
-        if (handsFreeRef.current) window.setTimeout(() => mic(), 900);
+        console.warn('Online neural voice unavailable; trying the built-in browser voice.', error);
+        setSpeechStatus('Online neural voice unavailable. Trying a voice already built into your phone or browser…');
+        if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+          setVoiceSpeaking(false); setPageAudioBusy(false);
+          setSpeechStatus('This browser does not support spoken audio. Your written reply is still available.');
+          if (handsFreeRef.current) window.setTimeout(() => mic(), 900);
+        } else {
+          window.speechSynthesis.cancel();
+          const utterance = new SpeechSynthesisUtterance(clean);
+          utterance.lang = String(locale || language || 'en-GB');
+          const voices = window.speechSynthesis.getVoices();
+          const prefix = utterance.lang.split('-')[0].toLowerCase();
+          const match = voices.find(item => item.lang.toLowerCase() === utterance.lang.toLowerCase()) || voices.find(item => item.lang.toLowerCase().startsWith(prefix));
+          if (match) utterance.voice = match;
+          utterance.onend = () => finishSpeech('Spoken reply complete.');
+          utterance.onerror = () => finishSpeech('The built-in phone or browser voice could not play. Your written reply is still available.');
+          window.speechSynthesis.speak(utterance);
+        }
       }
       return;
     }
