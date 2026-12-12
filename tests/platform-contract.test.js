@@ -594,6 +594,7 @@ test('public counter and visitor RPCs are invoker wrappers over private hardened
   }
   assert.ok(migration.includes('SECURITY INVOKER'));
   assert.ok(migration.includes('SECURITY DEFINER'));
-  assert.ok(migration.includes('CREATE POLICY "No direct client access" ON private.cookbook_visitors'));
-  assert.ok(migration.includes('CREATE POLICY "No direct client access" ON private.cookbook_email_subscribers'));
+  assert.ok(migration.includes('CREATE POLICY "No direct client access"'));
+  assert.ok(migration.includes('ON private.cookbook_visitors FOR ALL TO anon, authenticated'));
+  assert.ok(migration.includes('ON private.cookbook_email_subscribers FOR ALL TO anon, authenticated'));
 });
