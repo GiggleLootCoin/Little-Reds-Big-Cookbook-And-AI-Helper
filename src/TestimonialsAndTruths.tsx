@@ -14,8 +14,8 @@ export default function TestimonialsAndTruths(){
  const [visitor]=useState(getVisitorId);
   const load=async()=>{
    const [{data:rows,error},{data:comments}]=await Promise.all([
-    supabase.from('community_testimonials').select('id,display_name,category,message,created_at').order('created_at',{ascending:false}).limit(100),
-    supabase.from('community_testimonial_comments').select('id,testimonial_id,display_name,message,created_at').order('created_at',{ascending:true}).limit(500)
+    supabase.from('community_testimonials').select('id,display_name,category,message,created_at').eq('status','published').order('created_at',{ascending:false}).limit(100),
+    supabase.from('community_testimonial_comments').select('id,testimonial_id,display_name,message,created_at').eq('status','published').order('created_at',{ascending:true}).limit(500)
    ]);
    if(error){setNotice('Stories are temporarily unavailable. Please try again later.');return;}
    const storyRows=rows||[];
