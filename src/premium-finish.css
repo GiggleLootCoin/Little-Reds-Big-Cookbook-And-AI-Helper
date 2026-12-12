@@ -227,7 +227,7 @@ body>.winter-atmosphere .winter-atmosphere-shade{
    Keep the full fireplace artwork visible; never crop the cookies or mug. */
 .cookbook-header-warmth{
   height:auto!important;
-  aspect-ratio:16/5!important;
+  aspect-ratio:16/9!important;
   min-height:0!important;
   overflow:hidden!important;
   border:1px solid rgba(229,187,150,.28)!important;
