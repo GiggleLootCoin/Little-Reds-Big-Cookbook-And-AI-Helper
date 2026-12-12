@@ -543,8 +543,10 @@ test('built-in device voice smoke test enters as guest without requiring downloa
   assert.ok(smoke.includes("voiceSelect.locator('option[value=\"device:default\"]')"), 'Device voice must be tested as a fallback, not a selectable preset.');
   assert.ok(smoke.includes('Aoede.*Original default voice'));
   assert.ok(smoke.includes('Simulated neural voice outage for fallback test.'));
-  assert.ok(smoke.includes("route.fulfill({ status: 503"), 'The browser smoke test must exercise automatic fallback when neural TTS is unavailable.');
-  assert.ok(smoke.includes("request.method() !== 'POST'"), 'CORS preflight must pass before mocking the TTS POST request.');
+  assert.ok(smoke.includes('__mockedTtsRequests'));
+  assert.ok(smoke.includes('originalFetch'));
+  assert.ok(smoke.includes("body?.route === '/api/tts'"));
+  assert.ok(smoke.includes('status: 503'), 'The browser smoke test must exercise automatic fallback when neural TTS is unavailable.');
   assert.ok(smoke.includes('option[value="device:default"]'));
   assert.ok(workflow.includes('npm run build'));
   assert.ok(smoke.includes('http://127.0.0.1:4174/'));
