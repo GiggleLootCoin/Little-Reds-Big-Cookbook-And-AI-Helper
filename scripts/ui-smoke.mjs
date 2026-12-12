@@ -33,6 +33,23 @@ try {
     hasTouch: true
   });
   const page = await context.newPage();
+  await page.addInitScript(() => {
+    (window).__lrInstallPromptCalled = false;
+    (window).__lrInstallEventDispatched = false;
+    window.setTimeout(() => {
+      const event = new Event('beforeinstallprompt', { cancelable: true });
+      Object.defineProperty(event, 'prompt', {
+        configurable: true,
+        value: async () => { (window).__lrInstallPromptCalled = true; }
+      });
+      Object.defineProperty(event, 'userChoice', {
+        configurable: true,
+        value: Promise.resolve({ outcome: 'accepted' })
+      });
+      window.dispatchEvent(event);
+      (window).__lrInstallEventDispatched = true;
+    }, 1500);
+  });
   const pageErrors = [];
   page.on('pageerror', error => pageErrors.push(error.message));
 
@@ -69,6 +86,7 @@ try {
     const visibleText = await page.locator('body').innerText().catch(() => '');
     throw new Error('Guest entry did not render the cookbook app. Visible page text: ' + visibleText.slice(0, 1200));
   });
+  await page.waitForFunction(() => (window).__lrInstallEventDispatched === true, null, { timeout: 10000 });
 
   const menuButton = page.getByRole('button', { name: /open cookbook menu/i });
   await menuButton.click();
@@ -77,7 +95,12 @@ try {
   for (const label of ['Your Kitchen', 'AI Helper', 'Live Chat']) {
     assert.ok(await drawer.getByRole('button', { name: new RegExp(label, 'i') }).isVisible(), 'Missing mobile menu destination: ' + label);
   }
-  await drawer.getByRole('button', { name: /^AI Helper$/i }).click();
+  await drawer.getByRole('button', { name: /INSTALL APP/i }).click();
+  await page.waitForFunction(() => (window).__lrInstallPromptCalled === true, null, { timeout: 10000 });
+  await menuButton.click();
+  const reopenedDrawer = page.getByRole('dialog', { name: 'All cookbook buttons' });
+  await reopenedDrawer.waitFor({ state: 'visible', timeout: 5000 });
+  await reopenedDrawer.getByRole('button', { name: /^AI Helper$/i }).click();
   await page.waitForTimeout(250);
   assert.ok(await page.locator('.app').isVisible(), 'The app shell disappeared after mobile navigation.');
   const appText = await page.locator('body').innerText();
@@ -114,10 +137,15 @@ try {
   assert.equal(iconBytes.readUInt32BE(16), 1024, 'The cookbook cover icon width is not 1024 pixels.');
   assert.equal(iconBytes.readUInt32BE(20), 1024, 'The cookbook cover icon height is not 1024 pixels.');
 
+  await page.waitForFunction(async () => {
+    if (!('serviceWorker' in navigator)) return false;
+    return (await navigator.serviceWorker.getRegistrations()).length > 0;
+  }, null, { timeout: 15000 });
   const serviceWorkerCount = await page.evaluate(async () => {
     if (!('serviceWorker' in navigator)) return 0;
     return (await navigator.serviceWorker.getRegistrations()).length;
   });
+  assert.ok(serviceWorkerCount > 0, 'The production cookbook did not register its service worker.');
   await mkdir('artifacts', { recursive: true });
   await page.screenshot({ path: 'artifacts/mobile-home.png', fullPage: true });
   assert.deepEqual(pageErrors, [], 'The page raised JavaScript errors.');

@@ -598,3 +598,14 @@ test('public counter and visitor RPCs are invoker wrappers over private hardened
   assert.ok(migration.includes('ON private.cookbook_visitors FOR ALL TO anon, authenticated'));
   assert.ok(migration.includes('ON private.cookbook_email_subscribers FOR ALL TO anon, authenticated'));
 });
+ 
+test('mobile smoke tests verify the native install prompt, service worker and spoken AI reply paths', async () => {
+  const uiSmoke = await readFile(new URL('../scripts/ui-smoke.mjs', import.meta.url), 'utf8');
+  const voiceSmoke = await readFile(new URL('../scripts/piper-smoke.mjs', import.meta.url), 'utf8');
+  assert.ok(uiSmoke.includes("beforeinstallprompt"));
+  assert.ok(uiSmoke.includes("__lrInstallPromptCalled"));
+  assert.ok(uiSmoke.includes('serviceWorkerCount > 0'));
+  assert.ok(voiceSmoke.includes('Gemini neural voice'));
+  assert.ok(voiceSmoke.includes('OPEN FULL AI CHAT'));
+  assert.ok(voiceSmoke.includes('realAiReplySpokenWithOfflineVoice'));
+});

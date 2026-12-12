@@ -85,16 +85,53 @@ try {
     null, { timeout: 90000 }
   );
 
-  const audioStarts = await page.evaluate(() => (window).__lrAudioStarts || 0);
-  assert.ok(audioStarts > 0, 'The browser never started an audio source for the Piper speech reply.');
-  assert.deepEqual(errors, [], 'The Piper voice flow raised browser errors.');
+  const offlinePreviewStarts = await page.evaluate(() => (window).__lrAudioStarts || 0);
+  assert.ok(offlinePreviewStarts > 0, 'The browser never started an audio source for the Piper preview.');
+
+  // Verify the optional cloud neural voice also produces playable audio in the browser.
+  await voiceSelect.selectOption({ label: voiceOptions[1] });
+  await page.getByRole('button', { name: 'TEST VOICE NOW' }).click();
+  await page.waitForFunction(
+    () => document.body.innerText.includes('Speaking with') && document.body.innerText.includes('Gemini neural voice'),
+    null, { timeout: 120000 }
+  );
+  await page.waitForFunction(
+    () => document.body.innerText.includes('Spoken reply complete.'),
+    null, { timeout: 120000 }
+  );
+  const onlinePreviewStarts = await page.evaluate(() => (window).__lrAudioStarts || 0);
+  assert.ok(onlinePreviewStarts > offlinePreviewStarts, 'The browser never started audio for the Gemini neural voice.');
+
+  // Return to Cori and test the real AI-answer path, not only the preview button.
+  await voiceSelect.selectOption({ label: voiceOptions[0] });
+  await page.getByRole('button', { name: /OPEN FULL AI CHAT/i }).click();
+  const chatInput = page.locator('input[placeholder="Ask anything…"]');
+  await chatInput.waitFor({ state: 'visible', timeout: 15000 });
+  const assistantCountBefore = await page.locator('.messages .msg.assistant').count();
+  const audioStartsBeforeAnswer = await page.evaluate(() => (window).__lrAudioStarts || 0);
+  await chatInput.fill('Reply with exactly one word: hello.');
+  const chatForm = chatInput.locator('xpath=ancestor::form');
+  await chatForm.locator('button.send').click();
+  await page.waitForFunction((before) => {
+    const messages = Array.from(document.querySelectorAll('.messages .msg.assistant'));
+    return messages.length > before && messages[messages.length - 1].innerText.trim() !== 'Thinking…';
+  }, assistantCountBefore, { timeout: 120000 });
+  await page.waitForFunction(
+    (before) => ((window).__lrAudioStarts || 0) > before,
+    audioStartsBeforeAnswer, { timeout: 120000 }
+  );
+  const responseAudioStarts = await page.evaluate(() => (window).__lrAudioStarts || 0);
+  assert.ok(responseAudioStarts > audioStartsBeforeAnswer, 'The actual AI answer did not start offline Piper speech playback.');
+  assert.deepEqual(errors, [], 'The Live Chat voice flow raised browser errors.');
   console.log(JSON.stringify({
     productionBuild: 'local dist preview',
-    voiceModel: 'en_GB-cori-medium',
+    offlineVoice: 'en_GB-cori-medium',
     availableVoices: voiceOptions.length,
-    modelDownloadedAndCached: true,
-    audioPlaybackStarted: true,
-    audioSourceStarts: audioStarts,
+    offlineModelDownloadedAndCached: true,
+    offlinePreviewAudioStarted: true,
+    onlineGeminiPreviewAudioStarted: true,
+    realAiReplySpokenWithOfflineVoice: true,
+    audioSourceStarts: responseAudioStarts,
     browserErrors: errors
   }));
 } finally {
