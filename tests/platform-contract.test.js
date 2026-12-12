@@ -542,6 +542,7 @@ test('built-in device voice smoke test enters as guest without requiring downloa
   assert.ok(smoke.includes("voiceSelect.selectOption('gemini:Aoede')"));
   assert.ok(smoke.includes('Aoede.*Original default voice'));
   assert.ok(smoke.includes('Simulated neural voice outage for fallback test.'));
+  assert.ok(smoke.includes("route.fulfill({ status: 503"), 'The browser smoke test must exercise automatic fallback when neural TTS is unavailable.');
   assert.ok(smoke.includes('option[value="device:default"]'));
   assert.ok(workflow.includes('npm run build'));
   assert.ok(smoke.includes('http://127.0.0.1:4174/'));
