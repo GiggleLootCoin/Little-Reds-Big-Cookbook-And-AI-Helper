@@ -133,6 +133,9 @@ export class TtsSession {
       this.ready = true;
     } catch (error) {
       this.#logger?.(`Failed to initialize TTS session: ${error}`);
+      // A rejected singleton must not poison every later retry in this page session.
+      if (TtsSession._instance === this) TtsSession._instance = null;
+      this.ready = false;
       throw new Error(`TTS Session initialization failed: ${error}`);
     }
   }
