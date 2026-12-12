@@ -34,3 +34,13 @@ test('page scrolling stays natural on touch devices', async () => {
   assert.match(finalCss, /-webkit-overflow-scrolling:touch/);
   assert.match(finalCss, /body\s*\{overflow-x:hidden!important\}/);
 });
+
+
+test('startup shell includes a no-JavaScript fallback and bounded cache recovery', async () => {
+  const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  assert.match(html, /<noscript>[\s\S]*?JavaScript is needed to open the cookbook[\s\S]*?<\/noscript>/);
+  assert.match(html, /setTimeout\(function \(\)[\s\S]*?}, 15000\)/);
+  assert.match(html, /registration\.scope/);
+  assert.match(html, /key\.startsWith\('little-red-cookbook-'\)/);
+  assert.match(html, /Refresh the cookbook safely/);
+});
