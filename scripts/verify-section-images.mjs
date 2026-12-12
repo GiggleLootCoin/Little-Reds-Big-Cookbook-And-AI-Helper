@@ -28,7 +28,7 @@ const slidePhotos = slideshowBlock
 
 if (sectionPhotos.length !== 16) failures.push('Expected 16 section photographs; found ' + sectionPhotos.length);
 if (new Set(sectionPhotos).size !== sectionPhotos.length) failures.push('Knowledge sections reuse one or more photographs');
-if (slidePhotos.length < 5) failures.push('Expected at least five curated photographs in the daily slideshow pool; found ' + slidePhotos.length);
+if (slidePhotos.length !== 32) failures.push('Expected 32 curated photographs in the daily slideshow pool; found ' + slidePhotos.length);
 if (new Set(slidePhotos).size !== slidePhotos.length) failures.push('The homepage slideshow pool repeats one or more photographs');
 if (dailySelectionBlock && !/length: 4/.test(dailySelectionBlock)) failures.push('The homepage slideshow must select four photographs per day');
 if (dailySelectionBlock && !dailySelectionBlock.includes('dailyDayNumber + offset')) failures.push('The homepage slideshow must rotate photographs by date');
@@ -159,4 +159,4 @@ if (failures.length) {
   console.error('Cookbook image verification failed:\n' + failures.join('\n'));
   process.exit(1);
 }
-console.log('Verified ' + localImageRefs.length + ' local food photographs, 16 unique knowledge-section photographs, a five-photo daily slideshow pool with four rotating selections, no known people-photo references, and both Android app icons.');
+console.log('Verified ' + localImageRefs.length + ' local food photographs, 16 unique knowledge-section photographs, a 32-photo daily slideshow pool with four rotating selections, no known people-photo references, and both Android app icons.');
