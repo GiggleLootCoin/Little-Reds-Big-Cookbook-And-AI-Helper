@@ -1938,9 +1938,23 @@ function App() {
           const prefix = utterance.lang.split('-')[0].toLowerCase();
           const match = voices.find(item => item.lang.toLowerCase() === utterance.lang.toLowerCase()) || voices.find(item => item.lang.toLowerCase().startsWith(prefix));
           if (match) utterance.voice = match;
-          utterance.onend = () => finishSpeech('Spoken reply complete.');
-          utterance.onerror = () => finishSpeech('The built-in phone or browser voice could not play. Your written reply is still available.');
+          let nativeVoiceStarted = false;
+          let nativeVoiceFinished = false;
+          const finishNativeVoice = (status: string) => {
+            if (nativeVoiceFinished) return;
+            nativeVoiceFinished = true;
+            finishSpeech(status);
+          };
+          utterance.onstart = () => { nativeVoiceStarted = true; };
+          utterance.onend = () => finishNativeVoice('Spoken reply complete.');
+          utterance.onerror = () => finishNativeVoice('The built-in phone or browser voice could not play. Your written reply is still available.');
           window.speechSynthesis.speak(utterance);
+          // Avoid leaving hands-free mode stuck if Android never starts its native speech engine.
+          window.setTimeout(() => {
+            if (requestId !== speechRequestRef.current || nativeVoiceFinished || nativeVoiceStarted) return;
+            try { window.speechSynthesis.cancel(); } catch {}
+            finishNativeVoice('The phone or browser voice did not start. Check Android text-to-speech availability; your written reply is still available.');
+          }, 8000);
         }
       }
       return;
