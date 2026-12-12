@@ -518,6 +518,7 @@ test('Piper voice smoke test enters as guest and verifies actual Web Audio playb
   assert.ok(smoke.includes('continue as guest'));
   assert.ok(smoke.includes('All cookbook buttons'));
   assert.ok(smoke.includes('audioPlaybackStarted'));
+  assert.ok(smoke.includes('Spoken reply complete.'));
   assert.ok(smoke.includes('AudioBufferSourceNode'));
   assert.ok(smoke.includes('voiceOptions.length, 31'));
   assert.ok(workflow.includes('npm run build'));

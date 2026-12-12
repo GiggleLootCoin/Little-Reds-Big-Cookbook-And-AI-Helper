@@ -81,7 +81,7 @@ try {
     null, { timeout: 90000 }
   );
   await page.waitForFunction(
-    () => document.body.innerText.includes('Piper offline voice is ready on this device.'),
+    () => document.body.innerText.includes('Spoken reply complete.'),
     null, { timeout: 90000 }
   );
 
