@@ -199,7 +199,8 @@ test('assistant explains local storage and third-party AI processing accurately'
   assert.ok(app.includes('Signed-in saved memories sync privately to that account; guest memories remain on this device.'));
   assert.ok(app.includes('your message and relevant recent conversation context are sent to an AI provider'));
   assert.ok(app.includes('Their own terms, privacy policies, retention and data-use practices apply'));
-  assert.ok(app.includes('submitted data may be used to improve Google products'));
+  assert.ok(app.includes('AI providers have different data-handling, retention and training policies depending on the service and account tier.'));
+  assert.ok(app.includes('Choosing an alternative sends your prompt to that provider; its own privacy terms, retention rules and usage limits apply and may change.'));
   assert.ok(app.includes('Do not submit passwords, payment details, confidential material or private photographs'));
 });
 
