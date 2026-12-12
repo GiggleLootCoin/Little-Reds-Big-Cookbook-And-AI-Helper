@@ -119,6 +119,37 @@ try {
   const appText = await page.locator('body').innerText();
   assert.ok(!appText.includes('Just a little bit of food for thought from Red'), 'The repeated canned opener is still visible.');
 
+  // Exercise every real destination from the mobile drawer, not just the three
+  // homepage shortcuts. This catches broken page routes and drawers that fail
+  // to close or scroll far enough to reach the final destinations.
+  const mobileDestinations = [
+    'Home', 'AI Helper', 'Live Chat', 'Heart of Red', 'Budget Kitchen',
+    'Community Homepage', 'Your Kitchen', 'Kitchen Studio',
+    'Testimonials & Truths', 'Report an Issue', 'Tips & How To’s',
+    'Hydration & Water', 'Grow Your Own', 'The Laughs', 'Recipes',
+    'Stuffed & Filled', 'Seasonal Meals', 'Baking & Sweets',
+    'Ingredients', 'Explore', 'Cookbook', 'My Recipe Box', 'Gallery',
+    'Save & Help', 'Feedback'
+  ];
+  for (const destination of mobileDestinations) {
+    await menuButton.click();
+    const routeDrawer = page.getByRole('dialog', { name: 'All cookbook buttons' });
+    await routeDrawer.waitFor({ state: 'visible', timeout: 5000 });
+    const destinationButton = routeDrawer.getByRole('button', { name: destination, exact: true });
+    await destinationButton.scrollIntoViewIfNeeded();
+    await destinationButton.click();
+    await routeDrawer.waitFor({ state: 'hidden', timeout: 5000 });
+    await page.locator('main').first().waitFor({ state: 'visible', timeout: 10000 });
+    assert.ok(await page.locator('.app').isVisible(), 'The app shell disappeared after opening: ' + destination);
+  }
+
+  // Return to Home so the remaining PWA and screenshot checks reflect the
+  // public landing page rather than whichever destination was tested last.
+  await menuButton.click();
+  const finalDrawer = page.getByRole('dialog', { name: 'All cookbook buttons' });
+  await finalDrawer.getByRole('button', { name: 'Home', exact: true }).click();
+  await finalDrawer.waitFor({ state: 'hidden', timeout: 5000 });
+
   const dimensions = await page.evaluate(() => ({
     viewportWidth: document.documentElement.clientWidth,
     pageWidth: document.documentElement.scrollWidth
