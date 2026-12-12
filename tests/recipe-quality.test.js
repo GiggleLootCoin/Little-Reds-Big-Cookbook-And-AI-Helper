@@ -228,13 +228,17 @@ test('daily dish is savoury-only and sweet treat rotation stays separate', async
   assert.ok(app.includes('const dailySweetPool = sweetTreats'));
 });
 
-test('food photo resolver repairs legacy image paths instead of leaving blank cards', async () => {
+test('food photo resolver serves locally bundled food images', async () => {
   const resolver = readFileSync(new URL('../src/food-images.ts', import.meta.url), 'utf8');
+  const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  const downloader = readFileSync(new URL('../scripts/fetch-food-images.mjs', import.meta.url), 'utf8');
   assert.ok(resolver.includes('return basePath + cleanPath;'));
   assert.ok(!resolver.includes('images.unsplash.com'));
-  assert.ok(resolver.includes("'recipe-roast-chicken.jpg': 'images/roast-chicken.webp'"));
-  assert.ok(resolver.includes("'recipe-tomato-soup.jpg': 'images/tomato-soup.webp'"));
-  assert.ok(resolver.includes("'stuffed-peppers.jpg'"));
+  assert.ok(app.includes("appImage('images/food/recipe-roast-chicken.jpg')"));
+  assert.ok(app.includes("appImage('images/food/recipe-tomato-soup.jpg')"));
+  assert.ok(app.includes("appImage('images/food/stuffed-peppers.jpg')") || downloader.includes("'stuffed-peppers.jpg'"));
+  assert.ok(downloader.includes('"photo-1771962525063-bffd5f4b0b25"'));
+  assert.ok(downloader.includes('"photo-1483918793747-5adbf82956c4"'));
 });
 
 test('all four alcohol-free beverage collections have their own photograph', async () => {
