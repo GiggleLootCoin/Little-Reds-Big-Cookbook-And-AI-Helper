@@ -354,15 +354,15 @@ async function askHostedAI(messages: Array<{ role: string; content: string }>, l
       // Search results were already retrieved above; do not run a second Gemini web search.
       signal => askSupabaseGemini(workingMessages, language, signal, false),
       controller.signal,
-      24000,
+      16000,
     )]);
     providers.push(
       ['Vexa AI', async () => ({
-        answer: await withProviderTimeout(signal => askVexaAI(workingMessages, signal), controller.signal, 16000),
+        answer: await withProviderTimeout(signal => askVexaAI(workingMessages, signal), controller.signal, 12000),
         sources: [],
       })],
       ['Kilo free model router', async () => ({
-        answer: await withProviderTimeout(signal => askKiloAI(workingMessages, signal), controller.signal, 16000),
+        answer: await withProviderTimeout(signal => askKiloAI(workingMessages, signal), controller.signal, 12000),
         sources: [],
       })],
     );
