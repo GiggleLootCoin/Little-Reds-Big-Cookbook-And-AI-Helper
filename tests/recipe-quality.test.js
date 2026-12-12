@@ -93,7 +93,7 @@ test('every stuffed recipe has a unique local dish photograph', () => {
   }
 });
 
-test('daily dish features rotate through the full savoury and sweet collections', () => {
+test('daily dish rotates savoury meals separately from the sweet collection', () => {
   const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
   assert.ok(app.includes('const dailySavouryPool = [...recipeData, ...stuffedDishes].filter(recipe =>'));
   assert.ok(app.includes('const dailySweetPool = sweetTreats;'));
