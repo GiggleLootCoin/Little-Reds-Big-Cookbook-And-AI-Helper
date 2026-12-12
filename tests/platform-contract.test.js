@@ -498,15 +498,18 @@ test('community image fallback consent links to its privacy policy and explains 
   assert.ok(platform.includes('may take up to 85 seconds'));
 });
  
-test('Live Chat offers 30 online neural voices and built-in no-download device speech', async () => {
+test('Live Chat defaults to the original Aoede neural voice and keeps device speech fallback-only', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
-  const names = ['Achernar','Achird','Algenib','Algieba','Alnilam','Aoede','Autonoe','Callirrhoe','Charon','Despina','Enceladus','Erinome','Fenrir','Gacrux','Iapetus','Kore','Laomedeia','Leda','Orus','Puck','Pulcherrima','Rasalgethi','Sadachbia','Sadaltager','Schedar','Sulafat','Umbriel','Vindemiatrix','Zephyr','Zubenelgenubi'];
-  assert.ok(app.includes('Built-in phone or browser voice'));
+  const names = ['Aoede','Achernar','Achird','Algenib','Algieba','Alnilam','Autonoe','Callirrhoe','Charon','Despina','Enceladus','Erinome','Fenrir','Gacrux','Iapetus','Kore','Laomedeia','Leda','Orus','Puck','Pulcherrima','Rasalgethi','Sadachbia','Sadaltager','Schedar','Sulafat','Umbriel','Vindemiatrix','Zephyr','Zubenelgenubi'];
+  assert.ok(app.includes("return 'gemini:Aoede'"), 'Aoede must be the original default preset.');
+  assert.ok(app.includes('Aoede · Original default voice'));
+  assert.ok(!app.includes('<option value="device:default">'), 'Device voices must not be selectable as the normal voice.');
+  assert.ok(app.includes('used only as an automatic fallback'));
   assert.ok(app.includes("api.post('/api/tts'"));
   assert.ok(app.includes("selectedVoice.startsWith('gemini:')"));
   assert.ok(app.includes('GEMINI_TTS_VOICES.map'));
-  assert.ok(app.includes('window.speechSynthesis.speak(utterance)'));
+  assert.ok(app.includes('window.speechSynthesis.speak(utterance)'), 'Device TTS must remain available as a fallback.');
   assert.ok(!app.includes('PIPER_VOICE_LABEL'));
   assert.ok(!app.includes('downloadPiperVoice'));
   assert.ok(!app.includes('DOWNLOAD OFFLINE VOICE'));
@@ -515,7 +518,13 @@ test('Live Chat offers 30 online neural voices and built-in no-download device s
     assert.ok(edge.includes('"' + name + '"'), 'Backend does not allow voice: ' + name);
   }
   assert.ok(edge.includes('voiceConfig: { voice }'), 'Gemini TTS must use the current voiceConfig.voice field.');
+  assert.ok(edge.includes('gemini-3.8-flash-tts'), 'Use the higher-fidelity Gemini neural voice model first.');
+  assert.ok(edge.includes('gemini-3.8-flash-lite-tts'), 'Keep the fast neural voice model as fallback.');
+  assert.ok(edge.includes('voiceConfig: { voice }'), 'The chosen voice must be sent to the TTS service.');
   assert.ok(!edge.includes('prebuiltVoiceConfig'), 'The obsolete prebuiltVoiceConfig shape must not be sent.');
+  assert.ok(edge.includes('ip + ":" + route'), 'TTS requests must have a separate rate-limit bucket.');
+  assert.ok(edge.includes('thinkingLevel: "HIGH"'), 'The primary AI must use high reasoning effort.');
+  assert.ok(edge.includes('gemini-3.8-flash:generateContent'), 'The primary AI must use the current stronger reasoning model.');
 });
 
 test('built-in device voice smoke test enters as guest without requiring downloads', async () => {
