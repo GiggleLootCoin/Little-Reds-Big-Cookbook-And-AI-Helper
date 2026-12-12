@@ -556,7 +556,7 @@ test('photo-analysis smoke test checks the actual Supabase image endpoint', asyn
   const step = workflow.slice(start, nextStep >= 0 ? nextStep : undefined);
   assert.ok(step.includes("route: '/api/ask-image'"));
   assert.ok(step.includes("mimeType: 'image/jpeg'"));
-  assert.ok(step.includes("typeof data.answer === 'string'"));
+  assert.ok(step.includes("typeof data.answer !== 'string'"));
   assert.ok(step.includes('Guest photo analysis returned a real answer'));
   assert.ok(!workflow.includes('Check free multimodal photo-analysis provider'));
 });
