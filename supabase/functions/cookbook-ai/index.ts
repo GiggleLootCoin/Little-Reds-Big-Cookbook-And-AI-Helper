@@ -616,7 +616,7 @@ Deno.serve(async (req: Request) => {
       let binary = "";
       const chunkSize = 0x8000;
       for (let i = 0; i < playableAudio.length; i += chunkSize) binary += String.fromCharCode(...playableAudio.subarray(i, Math.min(i + chunkSize, playableAudio.length)));
-      return reply({ audioBase64: btoa(binary), mimeType: "audio/wav", voice, language, mode: "gemini-cloud-tts" });
+      return reply({ audioBase64: btoa(binary), mimeType: "audio/wav", voice, language, model: activeTtsModel, mode: "gemini-cloud-tts" });
     }
 
     if (route === "/api/check-password") {
