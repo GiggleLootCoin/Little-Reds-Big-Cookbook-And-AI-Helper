@@ -1802,11 +1802,6 @@ function App() {
       if (handsFreeRef.current) window.setTimeout(() => mic(), 900);
       return;
     }
-    if (!String(locale || language).toLowerCase().startsWith('en')) {
-      setSpeechStatus('The installed spoken voice currently supports English (UK). Text replies remain available in your selected language.');
-      if (handsFreeRef.current) window.setTimeout(() => mic(), 900);
-      return;
-    }
     const requestId = ++speechRequestRef.current;
     stopVoicePlayback();
     setVoiceSpeaking(true);
@@ -1859,7 +1854,7 @@ function App() {
     // before the first reply. Keep Piper as a fallback for browsers without TTS.
     try {
       const speech = window.speechSynthesis;
-      if (speech && typeof SpeechSynthesisUtterance !== 'undefined') {
+      if (selectedVoice !== PIPER_VOICE_ID && speech && typeof SpeechSynthesisUtterance !== 'undefined') {
         const utterance = new SpeechSynthesisUtterance(clean);
         const chosenDeviceVoice = availableDeviceVoices.find(item => item.name === selectedVoice);
         if (chosenDeviceVoice) utterance.voice = chosenDeviceVoice;
