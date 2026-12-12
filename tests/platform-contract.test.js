@@ -698,3 +698,35 @@ test('AI keeps the cookbook alcohol-free by default but can answer explicit alco
   assert.ok(edge.includes('unless the visitor explicitly asks for alcohol-related help'));
   assert.ok(edge.includes('answer the actual question neutrally, accurately and safely'));
 });
+
+test('community counters use real records and deduplicate each visitor love event', async () => {
+  const migration = await readFile(new URL('../supabase/migrations/20261212231200_make_community_counters_source_backed_and_deduplicated.sql', import.meta.url), 'utf8');
+  const community = await readFile(new URL('../src/CommunityKitchen.tsx', import.meta.url), 'utf8');
+  const feed = await readFile(new URL('../src/KitchenSocialFeed.tsx', import.meta.url), 'utf8');
+  assert.ok(migration.includes('ON CONFLICT (visitor_id) DO NOTHING'));
+  assert.ok(migration.includes("p_key <> 'recipes_saved'"));
+  assert.ok(migration.includes("visibility = 'public' AND moderation_status IN ('pending','approved')"));
+  assert.ok(migration.includes('AFTER INSERT ON public.kitchen_post_hearts'));
+  assert.ok(migration.includes('AFTER INSERT ON public.community_dish_hearts'));
+  assert.ok(community.includes("cookbook_show_love',{p_visitor_id:loveIdentity}"));
+  assert.ok(!community.includes("cookbook_increment_community_counter',{p_key:'community_hearts'}"));
+  assert.ok(!feed.includes('cookbook_increment_community_counter'));
+});
+
+test('community comments and hearts are limited to publicly visible approved content', async () => {
+  const migration = await readFile(new URL('../supabase/migrations/20261212230555_restrict_community_interactions_to_visible_content.sql', import.meta.url), 'utf8');
+  assert.ok(migration.includes("d.moderation_status = 'approved'"));
+  assert.ok(migration.includes("t.status = 'published'"));
+  assert.ok(migration.includes("p.visibility = 'public'"));
+  assert.ok(migration.includes("p.moderation_status = 'approved'"));
+});
+
+test('failed community and creator media saves clean up unused uploads', async () => {
+  const community = await readFile(new URL('../src/CommunityKitchen.tsx', import.meta.url), 'utf8');
+  const feed = await readFile(new URL('../src/KitchenSocialFeed.tsx', import.meta.url), 'utf8');
+  const kitchen = await readFile(new URL('../src/YourKitchen.tsx', import.meta.url), 'utf8');
+  assert.ok(community.includes("remove([image_path])"));
+  assert.ok(feed.includes("remove([path])"));
+  assert.ok(kitchen.includes('uploadedPaths.length'));
+  assert.ok(kitchen.includes('profileSaved'));
+});
