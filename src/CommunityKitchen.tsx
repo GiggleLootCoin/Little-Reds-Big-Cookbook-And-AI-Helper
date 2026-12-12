@@ -3,10 +3,8 @@ import { supabase } from './supabase';
 import { foodImage } from './food-images';
 
 type Dish = { id:string; author_name:string; title:string; story:string; recipe:any; image_path:string|null; image_url?:string|null; created_at:string; hearts?:number };
-type Stats = { visits:number; registered_members:number; guests:number; actions:number; recipes_saved:number; community_hearts:number; dishes_shared:number; show_love:number };
-const zero:Stats={visits:0,registered_members:0,guests:0,actions:0,recipes_saved:0,community_hearts:0,dishes_shared:0,show_love:0};
-const PUBLIC_LAUNCH_DATE = Date.UTC(2026, 11, 7);
-function publicDays(){return Math.max(1,Math.floor((Date.now()-PUBLIC_LAUNCH_DATE)/86400000)+1);}
+type Stats = { visits:number; registered_members:number; guests:number; returning_visitors:number; actions:number; recipes_saved:number; community_hearts:number; dishes_shared:number; show_love:number };
+const zero:Stats={visits:0,registered_members:0,guests:0,returning_visitors:0,actions:0,recipes_saved:0,community_hearts:0,dishes_shared:0,show_love:0};
 function visitorId(){
   try { let id=localStorage.getItem('little-red-community-visitor-v1'); if(!id){id='visitor-'+crypto.randomUUID();localStorage.setItem('little-red-community-visitor-v1',id);} return id; }
   catch { return 'visitor-'+Math.random().toString(36).slice(2)+Date.now(); }
@@ -16,8 +14,6 @@ export function CommunityStatsStrip({onlineNow=0}:{onlineNow?:number}){
  const [loved,setLoved]=useState(false);
  const [loveIdentity,setLoveIdentity]=useState('guest-'+visitorId());
  const [saving,setSaving]=useState(false);
- const [days,setDays]=useState(publicDays);
- useEffect(()=>{const timer=window.setInterval(()=>setDays(publicDays()),60*60*1000);return()=>window.clearInterval(timer);},[]);
  useEffect(()=>{
   let alive=true;
   const refresh=async(register=false)=>{
@@ -36,11 +32,18 @@ export function CommunityStatsStrip({onlineNow=0}:{onlineNow?:number}){
   const storageKey='little-red-cookbook-loved-v2:'+loveIdentity;
   try{localStorage.setItem(storageKey,'yes');}catch{}
   setLoved(true);
-  const {data,error}=await supabase.rpc('cookbook_increment_community_counter',{p_key:'show_love'});
-  if(error){setLoved(false);try{localStorage.removeItem(storageKey);}catch{}}
-  else if(typeof data==='number')setStats(current=>({...current,show_love:Number(data)}));
-  else setStats(current=>({...current,show_love:current.show_love+1}));
-  setSaving(false);
+  try {
+   const {data,error}=await supabase.rpc('cookbook_increment_community_counter',{p_key:'show_love'});
+   if(error)throw error;
+   if(typeof data==='number')setStats(current=>({...current,show_love:Number(data)}));
+   else setStats(current=>({...current,show_love:current.show_love+1}));
+  } catch(error) {
+   setLoved(false);
+   try{localStorage.removeItem(storageKey);}catch{}
+   console.error('The community love counter could not be updated:',error);
+  } finally {
+   setSaving(false);
+  }
  };
  return <section className="community-stats-wrap" aria-label="Kitchen community dashboard">
   <div className="community-stats-heading">
