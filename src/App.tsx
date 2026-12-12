@@ -1420,7 +1420,7 @@ function App() {
       if (saved && typeof saved === 'object') {
         const savedWidth = Number.isFinite(saved.width) ? saved.width : (window.innerWidth <= 520 ? 150 : 340);
         const savedHeight = Number.isFinite(saved.height) ? saved.height : (window.innerWidth <= 520 ? 110 : 290);
-        const migrateOldMobileDefault = window.innerWidth <= 520 && savedWidth === 340 && savedHeight === 290 && !saved.size;
+        const migrateOldMobileDefault = window.innerWidth <= 520 && savedWidth > 190 && !saved.size;
         const width = Math.max(150, Math.min(window.innerWidth - 16, migrateOldMobileDefault ? 150 : savedWidth));
         const height = Math.max(100, Math.min(window.innerHeight - 16, migrateOldMobileDefault ? 110 : savedHeight));
         setFavoriteMusicWidth(width);
