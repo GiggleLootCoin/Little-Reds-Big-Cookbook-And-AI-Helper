@@ -501,6 +501,15 @@ test('community image fallback consent links to its privacy policy and explains 
   assert.ok(platform.includes('may take up to 85 seconds'));
 });
  
+test('community love button clearly invites visitors to click and show love', async () => {
+  const community = await readFile(new URL('../src/CommunityKitchen.tsx', import.meta.url), 'utf8');
+  const styles = await readFile(new URL('../src/index.css', import.meta.url), 'utf8');
+  assert.ok(community.includes('CLICK HERE TO SHOW LOVE'));
+  assert.ok(community.includes('community-love-icon'));
+  assert.ok(community.includes("aria-label={loved?'Thank you for showing love':'Click here to show love'}"));
+  assert.ok(styles.includes('.community-stats-three .community-love-button .community-love-label'));
+});
+
 test('Live Chat defaults to the original Aoede neural voice and keeps device speech fallback-only', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
