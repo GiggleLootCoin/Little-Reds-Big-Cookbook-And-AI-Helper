@@ -573,3 +573,15 @@ test('public heart counts use aggregate RPCs and never read visitor IDs from hea
   assert.ok(!testimonials.includes("from('community_testimonial_hearts').select"));
   assert.ok(!feed.includes("from('kitchen_post_hearts').select"));
 });
+ 
+test('heart table visitor and supporter identifiers are hidden behind aggregate-only RPCs', async () => {
+  const migration = await readFile(new URL('../supabase/migrations/20261212032816_20261212034000_aggregate_public_hearts_and_hide_creator_ids.sql', import.meta.url), 'utf8');
+  for (const table of ['community_dish_hearts','community_testimonial_hearts','kitchen_post_hearts','creator_hearts','creator_supporters']) {
+    assert.ok(migration.includes('REVOKE SELECT ON TABLE public.' + table));
+  }
+  assert.ok(migration.includes('private.community_dish_heart_counts'));
+  assert.ok(migration.includes('private.community_testimonial_heart_counts'));
+  assert.ok(migration.includes('private.kitchen_post_heart_counts'));
+  assert.ok(migration.includes('private.creator_public_stats'));
+  assert.ok(migration.includes('SECURITY INVOKER'));
+});
