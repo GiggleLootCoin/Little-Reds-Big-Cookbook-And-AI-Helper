@@ -7183,3 +7183,18 @@ body>.winter-atmosphere .winter-atmosphere-shade{z-index:2!important;pointer-eve
  .app .kitchen-social-feed .social-post-interactions{padding:12px 14px 15px!important}
  .app .kitchen-social-feed .social-heart-button{min-height:38px!important;padding:8px 12px!important}
 }
+
+
+.app .community-create-post-cta{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ min-height:43px!important;margin-top:18px!important;padding:0 18px!important;
+ border:1px solid rgba(237,189,158,.48)!important;border-radius:999px!important;
+ background:linear-gradient(120deg,#9b3c4a,#642832)!important;color:#fff4eb!important;
+ font-size:9px!important;font-weight:900!important;letter-spacing:.12em!important;
+ box-shadow:0 8px 22px rgba(0,0,0,.2)!important;
+}
+.app .community-create-post-cta:active{transform:translateY(1px)}
+.app .kitchen-social-feed .social-post-private-note{
+ padding:13px 18px;border-top:1px solid rgba(226,185,158,.13);
+ color:#bcaeaa;font-size:11px;line-height:1.6;background:rgba(255,255,255,.018);
+}
