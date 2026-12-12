@@ -30,7 +30,7 @@ A phone-first, installable cookbook and general-purpose AI helper. The cookbook 
 
 ## Expanded food idea library
 
-The inspiration library currently contains **225 distinct idea starters** across 57 meals and savoury dishes, 71 bakes and sweet treats, 32 chilled and frozen treats, and 65 no-bake ideas. Some no-bake options use a hob or kettle but do not need an oven. These are idea starters, not 222 fully written recipes; the illustrated starter recipes include complete ingredients and methods, and Red’s AI Helper can help turn other ideas into recipes when its online service is available.
+The inspiration library currently contains **225 distinct idea starters** across 57 meals and savoury dishes, 71 bakes and sweet treats, 32 chilled and frozen treats, and 65 no-bake ideas. Some no-bake options use a hob or kettle but do not need an oven. These are idea starters, not 225 fully written recipes; the illustrated starter recipes include complete ingredients and methods, and Red’s AI Helper can help turn other ideas into recipes when its online service is available.
 
 ## Access and free use
 
@@ -55,7 +55,7 @@ The AI request includes the selected conversation language. Online neural voices
 - The gallery keeps a limited number of recent generated images to avoid unlimited storage growth.
 - Back up personal recipes before clearing browser data or changing devices.
 - When hosted AI is used, recent chat messages may be sent to the active AI provider for context.
-- Live web search uses keyless DuckDuckGo, Wiby and Search My Site providers. Search results are returned only when a provider supplies real source links.
+- Live web search attempts the keyless DuckDuckGo, Wiby, Search My Site and Bing RSS providers. Search results are returned only when a provider supplies real source links.
 - Photo analysis sends the selected resized photo and question to the configured vision provider. The camera is not continuously streamed.
 - Image creation tries Vexa AI's no-key endpoint. With explicit consent, a free anonymous AI Horde fallback is tried next; without consent, the app opens FreeWebImage with the prompt carried across. AI Horde requests go to volunteer workers and may be retained under its privacy policy. No paid image service is configured.
 - Browser speech recognition depends on the Android/browser speech-recognition service and microphone permissions. Spoken replies use an online neural voice or a voice already built into the device/browser; no voice download is required. AI responses and live web search still require an internet connection.
@@ -113,4 +113,4 @@ Release verification is run through the repository's opt-in free-provider smoke 
 
 ### Live Chat voice choices
 
-Live Chat offers 30 online Gemini neural voice presets and a built-in phone/browser speech option. Gemini cloud speech sends reply text to Google for audio generation; free-tier quotas and provider data-use terms apply, and a key attached to paid billing can incur charges. If online speech generation is unavailable, the app may use a voice already built into the visitor's browser or device. No voice pack download is required. The current release is also queued for a free-tier neural voice playback check.
+Live Chat offers 30 online Gemini neural voice presets and a built-in phone/browser speech option. Gemini cloud speech sends reply text to Google for audio generation; free-tier quotas and provider data-use terms apply, and a key attached to paid billing can incur charges. If online speech generation is unavailable, the app may use a voice already built into the visitor's browser or device. No voice pack download is required. Cloud neural voice playback still requires a live provider check and a real-device listening check; a successful static build alone cannot confirm that audio reaches a visitor.
