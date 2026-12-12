@@ -3,7 +3,6 @@ import { createPortal } from 'react-dom';
 import redPortrait from '../20260724_184533.jpg';
 import { api, image as imageTools } from './platform';
 import { supabase } from './supabase';
-import { downloadPiperVoice, isPiperVoiceReady, PIPER_VOICE_ID, PIPER_VOICE_LABEL, synthesizePiperSpeech } from './piper-voice';
 import { CommunityHub, CommunityStatsStrip, KitchenStudio } from './CommunityKitchen';
 import YourKitchen from './YourKitchen';
 import PublicKitchenProfile from './PublicKitchenProfile';
@@ -1518,10 +1517,8 @@ function App() {
     [listening, setListening] = useState(false),
     [handsFree, setHandsFree] = useState(false),
     [language, setLanguage] = useState(() => { try { return localStorage.getItem('little-red-cookbook-language-v1') || 'en-GB'; } catch { return 'en-GB'; } }),
-    [speechStatus, setSpeechStatus] = useState('Checking offline Piper voice…'),
-    [selectedVoice, setSelectedVoice] = useState(() => { try { const saved = localStorage.getItem('little-red-cookbook-voice-v1'); return saved === PIPER_VOICE_ID || (typeof saved === 'string' && saved.startsWith('gemini:') && GEMINI_TTS_VOICE_IDS.has(saved.slice(7))) ? saved : PIPER_VOICE_ID; } catch { return PIPER_VOICE_ID; } }),
-    [voiceModelReady, setVoiceModelReady] = useState(false),
-    [voiceModelProgress, setVoiceModelProgress] = useState(0),
+    [speechStatus, setSpeechStatus] = useState('Ready to speak. No voice download is needed.'),
+    [selectedVoice, setSelectedVoice] = useState(() => { try { const saved = localStorage.getItem('little-red-cookbook-voice-v1'); return typeof saved === 'string' && saved.startsWith('gemini:') && GEMINI_TTS_VOICE_IDS.has(saved.slice(7)) ? saved : 'gemini:Achernar'; } catch { return 'gemini:Achernar'; } }),
     [imagePrompt, setImagePrompt] = useState(''),
     [generatedImage, setGeneratedImage] = useState(''),
     [imageBusy, setImageBusy] = useState(false),
@@ -1540,17 +1537,6 @@ function App() {
           'Hello! I’m Red’s AI Helper. Ask me about ingredients, recipes, quantities, cooking, everyday questions, ideas or anything you’re curious about.',
       },
     ]; });
-  useEffect(() => {
-    let active = true;
-    isPiperVoiceReady().then(ready => {
-      if (!active) return;
-      setVoiceModelReady(ready);
-      setSpeechStatus(ready ? 'Piper offline voice is ready on this device.' : 'One-time offline voice download available (about 63 MB).');
-    }).catch(() => {
-      if (active) setSpeechStatus('Offline voice storage is not available in this browser.');
-    });
-    return () => { active = false; };
-  }, []);
   const [chatSessions, setChatSessions] = useState<any[]>(() => {
     try {
       const value = JSON.parse(localStorage.getItem('little-red-cookbook-chat-history-v2') || '[]');
@@ -1758,7 +1744,7 @@ function App() {
     }
   }, [chatSessions]);
   useEffect(() => {
-    setSpeechStatus('Audio playback is ready. The Piper voice pack downloads once on first use.');
+    setSpeechStatus('Audio playback is ready. No voice download is needed.');
     return () => {
       speechRequestRef.current += 1;
       stopVoicePlayback();
@@ -1776,7 +1762,7 @@ function App() {
         const code = select.value || 'en';
         const locale = code === 'pt' ? 'pt-BR' : code === 'zh-CN' ? 'zh-CN' : code === 'en' ? 'en-GB' : code;
         setLanguage(locale);
-        setTranslationStatus(code === 'en' ? 'Page language set to English.' : 'Page translated. Spoken reading uses the installed Piper voice when English (UK) is selected.');
+        setTranslationStatus(code === 'en' ? 'Page language set to English.' : 'Page translated. Spoken reading uses an available online or built-in device voice.');
       });
     };
     (window as any).googleTranslateElementInit = () => {
@@ -1810,9 +1796,7 @@ function App() {
     const selectedGeminiVoice = selectedVoice.startsWith('gemini:')
       ? GEMINI_TTS_VOICES.find(item => item.name === selectedVoice.slice(7))
       : null;
-    const previewName = selectedVoice === PIPER_VOICE_ID
-      ? 'Cori, the offline English UK neural voice'
-      : (selectedGeminiVoice?.name || 'your selected') + ', an online Gemini neural voice';
+    const previewName = (selectedGeminiVoice?.name || 'your selected') + ', an online Gemini neural voice';
     void speakReply('Hello! This is a preview of ' + previewName + '. You can change your conversation language at any time.', language, true);
   }
   function makeSpeechFriendly(raw: string) {
@@ -1940,22 +1924,26 @@ function App() {
       return;
     }
 
+    if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+      finishSpeech('This browser does not support spoken audio. Your written reply is still available.');
+      return;
+    }
     try {
-      setSpeechStatus(voiceModelReady ? 'Preparing the offline Piper neural voice…' : 'Preparing the one-time offline neural voice download…');
-      const audioBlob = await synthesizePiperSpeech(clean, progress => {
-        if (requestId !== speechRequestRef.current) return;
-        setVoiceModelProgress(progress.percent);
-        if (progress.total) setSpeechStatus('Downloading offline voice: ' + progress.percent + '%');
-      });
-      if (requestId !== speechRequestRef.current) return;
-      setVoiceModelReady(true);
-      await playAudioBlob(audioBlob, 'the offline Piper voice');
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(clean);
+      utterance.lang = String(locale || language || 'en-GB');
+      utterance.rate = 1;
+      const availableVoices = window.speechSynthesis.getVoices();
+      const languagePrefix = utterance.lang.split('-')[0].toLowerCase();
+      const matchingVoice = availableVoices.find(item => item.lang.toLowerCase() === utterance.lang.toLowerCase())
+        || availableVoices.find(item => item.lang.toLowerCase().startsWith(languagePrefix));
+      if (matchingVoice) utterance.voice = matchingVoice;
+      utterance.onend = () => finishSpeech('Spoken reply complete.');
+      utterance.onerror = () => finishSpeech('The built-in device voice could not play. Your written reply is still available.');
+      setSpeechStatus('Speaking with a voice already available in your browser…');
+      if (requestId === speechRequestRef.current) window.speechSynthesis.speak(utterance);
     } catch (error: any) {
-      if (requestId !== speechRequestRef.current) return;
-      setVoiceSpeaking(false);
-      setPageAudioBusy(false);
-      setSpeechStatus('The offline Piper voice could not start. ' + (error?.message || 'Your written reply is still available.'));
-      if (handsFreeRef.current) window.setTimeout(() => mic(), 900);
+      finishSpeech('Spoken audio could not start. ' + (error?.message || 'Your written reply is still available.'));
     }
   }
   function readTranslatedPage() {
@@ -1967,7 +1955,7 @@ function App() {
     const locale = code === 'pt' ? 'pt-BR' : code === 'zh-CN' ? 'zh-CN' : code === 'en' ? 'en-GB' : code;
     unlockVoicePlayback();
     setLanguage(locale); setPageAudioBusy(true);
-    setTranslationStatus(selectedVoice === PIPER_VOICE_ID ? 'Reading this page with the offline Piper neural voice.' : 'Reading this page with the selected Gemini neural voice.');
+    setTranslationStatus(selectedVoice.startsWith('gemini:') ? 'Reading this page with the selected online neural voice.' : 'Reading this page with your device voice.');
     speakReply(textToRead, locale, true);
   }
   const filtered = useMemo(
@@ -2071,9 +2059,9 @@ function App() {
     } catch { alert('The gallery could not be cleared. Please try again.'); }
   }
   function resetSavedVoice() {
-    if (!window.confirm('Reset the saved voice choice to Cori, Piper English (UK)?')) return;
-    setSelectedVoice(PIPER_VOICE_ID);
-    try { localStorage.setItem('little-red-cookbook-voice-v1', PIPER_VOICE_ID); } catch {}
+    if (!window.confirm('Reset the saved voice choice to the default online neural voice?')) return;
+    setSelectedVoice('gemini:Achernar');
+    try { localStorage.setItem('little-red-cookbook-voice-v1', 'gemini:Achernar'); } catch {}
   }
   async function trackCookbookUse() {
     try {
@@ -3419,7 +3407,7 @@ function App() {
           </section>
           <section><h2>01 · The cookbook</h2><p><b>Browse Recipes:</b> explore the recipe collection, search by dish or ingredient, filter by region, and save recipes you love with the heart button. Open any recipe to read the ingredients, detailed method and chef’s notes. Adjust serving sizes and use the AI to calculate quantities.</p><p><b>Ingredients:</b> enter what you already have, separated by commas. The ingredient finder looks for matching recipes; if you want more ideas beyond the current collection, ask the AI Helper.</p><p><b>Explore:</b> discover regional food traditions and open recipes from different cuisines. <b>Cookbook:</b> browse the collection in a print-friendly layout and use your Android browser’s print menu to save a PDF.</p></section>
           <section><h2>02 · Red’s AI Helper</h2><p>Open <b>AI Helper</b> to ask general questions, learn something, explore ideas, work through problems, get cooking help, calculate or scale ingredients, suggest substitutions, and request explanations. It is not limited to food.</p><p>Red’s AI Helper can search the live web through DuckDuckGo, Wiby and Search My Site, with no app-imposed daily cap. The free search providers may apply their own rate limits or temporary blocks, and the assistant will say when current results cannot be verified. For photos, choose or take a picture, write what you want to know, then tap <b>Analyse Photo</b>. The AI Creative Studio tries its built-in Vexa service, but that provider is currently failing upstream. If it cannot create the image, open FreeWebImage from the studio; your prompt is carried across. FreeWebImage currently offers one free generation each day without signing up, plus two more after three short ads. Download images you want to keep because unshared results are stored there for 24 hours. Paid image generation inside this app is disabled. Photo analysis and the rest of the AI Helper remain available.</p></section>
-          <section className="about-live-guide"><h2>03 · Live Chat — hands-free AI helper</h2><p>Open <b>Live Chat</b>, choose the Piper offline voice and conversation language, then tap <b>Start Hands-Free Chat</b>. Allow microphone access when Android asks. Speak after the status says Listening. Red’s AI Helper’s reply is spoken aloud; when it finishes, the microphone opens again for your next turn. Tap <b>Stop Speaking</b> to cancel the current spoken reply, or <b>End Voice Session</b> to stop listening and speaking.</p><p><b>Spoken replies:</b> The Cori English (UK) Piper voice pack downloads once (about 63 MB) and is stored on this device. Spoken replies are then generated locally, without a per-message cloud TTS quota. The small speech runtime is loaded from free public CDNs when needed; AI replies and web search still require internet.</p><p><b>Important:</b> the app listens while you speak, then pauses to speak its reply before listening again. Keep the page open and the screen awake for the most reliable session. Chrome on Android is the best first browser to try.</p><button type="button" className="about-open-live" onClick={() => setPage('live')}>OPEN LIVE CHAT ↗</button></section>
+          <section className="about-live-guide"><h2>03 · Live Chat — hands-free AI helper</h2><p>Open <b>Live Chat</b>, choose an online neural voice or your phone’s built-in browser voice and conversation language, then tap <b>Start Hands-Free Chat</b>. Allow microphone access when Android asks. Speak after the status says Listening. Red’s AI Helper’s reply is spoken aloud; when it finishes, the microphone opens again for your next turn. Tap <b>Stop Speaking</b> to cancel the current spoken reply, or <b>End Voice Session</b> to stop listening and speaking.</p><p><b>Spoken replies:</b> Online neural voices play directly in the app. If the online voice service is unavailable, the app tries a voice already built into the phone or browser. No voice pack or extra app is required. AI replies and web search still require internet.</p><p><b>Important:</b> the app listens while you speak, then pauses to speak its reply before listening again. Keep the page open and the screen awake for the most reliable session. Chrome on Android is the best first browser to try.</p><button type="button" className="about-open-live" onClick={() => setPage('live')}>OPEN LIVE CHAT ↗</button></section>
           <section><h2>04 · Your personal spaces</h2><p><b>My Recipe Box:</b> save your own recipes with ingredients, steps, notes and collections. Edit or delete your entries and download a JSON backup. Favourites from the main cookbook appear here too.</p><p><b>My Gallery:</b> find images you have successfully created, download them or remove them. <b>Chat History:</b> search, reopen, rename and delete conversations. <b>Saved Memory:</b> manually add useful details, switch memory use on or off, and remove individual saved items.</p></section>
           <section><h2>05 · Voice, access and device tips</h2><p>Turn spoken replies on or off. Choose a voice from the list and test it before using it. If the microphone does not start, check the site’s microphone permission, close other apps using the microphone, or try Chrome.</p><p>The app is a responsive Progressive Web App. In a supported Android browser, open the browser menu and choose <b>Install app</b> or <b>Add to Home screen</b>. Some pages and recipes may remain available offline, but AI and media tools need an internet connection.</p></section>
           <section><h2>06 · Privacy in plain English</h2><p>Heart-saved favourites, recipes, chat history and gallery images are stored locally in this browser on this device. Signed-in saved memories sync privately to that account; guest memories remain on this device. These items are not all synced across devices, so keep a backup of anything important.</p><p>When you ask Red’s AI Helper a question, your message and relevant recent conversation context are sent to an AI provider. If that provider fails, the app may try another. Photo analysis may send the photo and your question to Gemini, Kilo or Vexa until one returns a usable answer. Image creation first sends your prompt to Vexa AI’s no-key image service. That service is currently failing upstream. If you choose the FreeWebImage fallback, your prompt is sent to that separate provider; its free service currently allows one generation per day, with extra generations unlocked by watching ads, and unshared images are deleted after 24 hours. Translation is handled by Google when you use it. Live Chat uses your browser’s speech-recognition service to turn microphone audio into text; depending on the browser, its provider may process that audio. The resulting transcript is then sent to the AI provider, with the same fallback behaviour if needed. The free Gemini API tier currently states that submitted data may be used to improve Google products; provider policies can change, so check their current terms before sharing anything sensitive.</p><p>These are third-party services. Their own terms, privacy policies, retention and data-use practices apply; LittleRedBigSmile cannot control what those providers do with requests after they receive them. Do not submit passwords, payment details, confidential material or private photographs unless you are comfortable sharing them with the relevant provider.</p><p>Your saved Gallery is stored on this device, not uploaded to a public gallery. For allergens, read the full packaging label and recipe ingredient list; follow the cooking and storage steps shown.</p></section>
@@ -3498,36 +3486,20 @@ function App() {
             <div className="live-voice-actions"><button type="button" className="live-voice-start" onClick={() => toggleHandsFree(!handsFree)}>{handsFree ? 'END VOICE SESSION' : 'START HANDS-FREE CHAT'}</button><button type="button" className="live-voice-secondary" onClick={stopSpokenAudio}>STOP SPEAKING</button></div>
             <small className="live-voice-hint">Keep this screen open. The first start may ask for microphone permission. You can stop the session at any time.</small>
           </div>
-          <section className="live-voice-settings"><div><small>MAKE IT SOUND RIGHT</small><h2>Your voice & language</h2><p>Choose Cori, the offline English (UK) neural voice, or one of 30 optional Gemini neural voices. Cori downloads once (about 63 MB) and speaks on this device without a cloud voice quota. Gemini voices need internet and use the project's Google API key and quota; the free tier is available, but a key attached to paid billing can incur charges. No paid voice fallback is used. AI replies and live web search still need internet.</p></div>
+          <section className="live-voice-settings"><div><small>MAKE IT SOUND RIGHT</small><h2>Your voice & language</h2><p>Choose from 30 online neural voices. If the online voice service is unavailable, spoken replies use a voice already provided by your phone or browser when supported. Nothing needs to be downloaded or installed. Online neural voices require internet and use the project's configured Google voice service; free quotas and provider terms apply.</p></div>
             <div className="live-voice-fields">
               <label htmlFor="live-language">Conversation language<select id="live-language" value={language} onChange={e => setLanguage(e.target.value)}><option value="en-GB">English · United Kingdom</option><option value="runic-elder">Elder Futhark · runes</option><option value="runic-younger">Younger Futhark · runes</option><option value="en-US">English · United States</option><option value="es-ES">Spanish</option><option value="fr-FR">French</option><option value="de-DE">German</option><option value="it-IT">Italian</option><option value="pt-BR">Portuguese · Brazil</option><option value="nl-NL">Dutch</option><option value="pl-PL">Polish</option><option value="ar-SA">Arabic</option><option value="hi-IN">Hindi</option><option value="zh-CN">Chinese · Mandarin</option><option value="ja-JP">Japanese</option><option value="ko-KR">Korean</option><option value="ru-RU">Russian</option><option value="tr-TR">Turkish</option><option value="el-GR">Greek</option><option value="is-IS">Icelandic</option><option value="no-NO">Norwegian</option><option value="sv-SE">Swedish</option><option value="da-DK">Danish</option><option value="fi-FI">Finnish</option><option value="fo-FO">Faroese</option></select></label>
               <label htmlFor="live-voice">Voice selection<select id="live-voice" value={selectedVoice} onChange={e => { setSelectedVoice(e.target.value); try { localStorage.setItem('little-red-cookbook-voice-v1',e.target.value); } catch {} }}>
-                <option value={PIPER_VOICE_ID}>{PIPER_VOICE_LABEL} · Offline English (UK)</option>
+                <option value="device:default">Built-in phone or browser voice</option>
                 <optgroup label="Gemini neural voices · Online">
                   {GEMINI_TTS_VOICES.map(item => <option key={item.name} value={'gemini:' + item.name}>{item.name} · {item.character}</option>)}
                 </optgroup>
               </select></label>
-              <small className="voice-device-help">{selectedVoice === PIPER_VOICE_ID
-                ? 'Cori is generated locally on your device after the one-time download. It works offline and keeps spoken reply text on this device.'
-                : 'The selected Gemini voice sends the spoken reply text to Google for audio generation. Free-tier quotas apply, and Google may use free-tier inputs to improve its products. Use Cori for fully local speech. If the free quota is unavailable, the written reply remains and no paid fallback is used.'}</small>
+              <small className="voice-device-help">{selectedVoice === 'device:default' ? 'Uses speech already provided by your phone or browser. No separate voice download or installation.' : 'The selected neural voice sends reply text to Google for audio generation. If it cannot be reached, the app tries your phone or browser built-in voice. Provider free quotas and data-use terms apply.'}</small>
               <div className="live-voice-buttons">
-                <button type="button" onClick={async () => {
-                  try {
-                    setSpeechStatus('Preparing offline Piper voice download…');
-                    await downloadPiperVoice(progress => {
-                      setVoiceModelProgress(progress.percent);
-                      if (progress.total) setSpeechStatus('Downloading offline voice: ' + progress.percent + '%');
-                    });
-                    setVoiceModelReady(true);
-                    setSpeechStatus('Piper offline voice is ready on this device.');
-                  } catch (error: any) {
-                    setSpeechStatus(error?.message || 'The offline voice could not be downloaded. Please retry on Wi-Fi.');
-                  }
-                }} disabled={voiceModelReady}>{voiceModelReady ? 'OFFLINE VOICE READY' : 'DOWNLOAD OFFLINE VOICE · ABOUT 63 MB'}</button>
                 <button type="button" onClick={previewSelectedVoice}>TEST VOICE NOW</button>
                 <button type="button" onClick={() => setVoice(current => !current)}>{voice ? 'SPOKEN REPLIES ON' : 'SPOKEN REPLIES OFF'}</button>
               </div>
-              {!voiceModelReady && voiceModelProgress > 0 && <small>Voice download progress: {voiceModelProgress}%</small>}
               <small role="status">{speechStatus}</small>
             </div>
           </section>
@@ -3593,7 +3565,7 @@ function App() {
                 'Keep saved recipes and chat history privately on this device',
                 'Ask naturally for recipes, calculations, image ideas and everyday help—no separate AI installation is required',
                 'Speak hands-free and read answers aloud',
-                'Use the Piper offline neural voice after a one-time download; speech is generated on this device',
+                'Use online neural voices or a voice already built into your phone or browser; no voice download is required',
                 'Chat in English and a growing range of other languages',
                 'Use browser speech input and spoken replies where your phone supports them',
                 'Keep saved recipes and chat history on this device',
