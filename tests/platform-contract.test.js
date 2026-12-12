@@ -676,11 +676,14 @@ test('cookbook language keeps the creator-neutral AI Helper wording and avoids e
 
 test('fireplace foreground keeps the complete animation visible without cropping', async () => {
   const css = await readFile(new URL('../src/index.css', import.meta.url), 'utf8');
+  const finish = await readFile(new URL('../src/premium-finish.css', import.meta.url), 'utf8');
   const marker = '.winter-atmosphere img.winter-fireplace-gif{';
   const start = css.lastIndexOf(marker);
   assert.notEqual(start, -1);
   const rule = css.slice(start, css.indexOf('}', start));
   assert.ok(rule.includes('object-fit:contain!important'));
+  assert.ok(finish.includes('aspect-ratio:16/9!important'));
+  assert.ok(!finish.includes('aspect-ratio:16/6!important'));
 });
 
 test('public testimonial wall explicitly filters unpublished stories and comments', async () => {
