@@ -12,7 +12,19 @@ export default function TestimonialsAndTruths(){
  const [commentNames,setCommentNames]=useState<Record<string,string>>({}),[commentDrafts,setCommentDrafts]=useState<Record<string,string>>({});
  const [filter,setFilter]=useState('All stories');const [notice,setNotice]=useState('');const [busy,setBusy]=useState(false);
  const [visitor]=useState(getVisitorId);
- const load=async()=>{const [{data:rows,error},{data:hearts},{data:comments}]=await Promise.all([supabase.from('community_testimonials').select('id,display_name,category,message,created_at').order('created_at',{ascending:false}).limit(100),supabase.from('community_testimonial_hearts').select('testimonial_id'),supabase.from('community_testimonial_comments').select('id,testimonial_id,display_name,message,created_at').order('created_at',{ascending:true}).limit(500)]);if(error){setNotice('Stories are temporarily unavailable. Please try again later.');return;}const counts:Record<string,number>={};(hearts||[]).forEach((h:any)=>counts[h.testimonial_id]=(counts[h.testimonial_id]||0)+1);const grouped:Record<string,Comment[]>={};(comments||[]).forEach((c:any)=>{(grouped[c.testimonial_id] ||= []).push(c);});setStories((rows||[]).map((x:any)=>({...x,hearts:counts[x.id]||0,comments:grouped[x.id]||[]})));};
+  const load=async()=>{
+   const [{data:rows,error},{data:comments}]=await Promise.all([
+    supabase.from('community_testimonials').select('id,display_name,category,message,created_at').order('created_at',{ascending:false}).limit(100),
+    supabase.from('community_testimonial_comments').select('id,testimonial_id,display_name,message,created_at').order('created_at',{ascending:true}).limit(500)
+   ]);
+   if(error){setNotice('Stories are temporarily unavailable. Please try again later.');return;}
+   const storyRows=rows||[];
+   const {data:hearts, error:heartError}=await supabase.rpc('community_testimonial_heart_counts',{p_testimonial_ids:storyRows.map((x:any)=>x.id)});
+   if(heartError)setNotice('Story heart totals could not be loaded: '+heartError.message);
+   const counts:Record<string,number>={};(hearts||[]).forEach((h:any)=>counts[h.testimonial_id]=Number(h.heart_count)||0);
+   const grouped:Record<string,Comment[]>={};(comments||[]).forEach((c:any)=>{(grouped[c.testimonial_id] ||= []).push(c);});
+   setStories(storyRows.map((x:any)=>({...x,hearts:counts[x.id]||0,comments:grouped[x.id]||[]})));
+  };
  useEffect(()=>{void load();},[]);
  const visible=useMemo(()=>filter==='All stories'?stories:stories.filter(s=>s.category===filter),[stories,filter]);
  const submit=async(e:React.FormEvent)=>{e.preventDefault();if(message.trim().length<8){setNotice('Share at least a few words so others can understand your experience.');return;}setBusy(true);setNotice('');const {error}=await supabase.from('community_testimonials').insert({display_name:name.trim().slice(0,48)||'Community member',category,message:message.trim().slice(0,1800)});if(error){setNotice('Your story could not be posted just now. Please try again.');}else{setMessage('');setName('');setNotice('Your words have been added to the community wall. Thank you for sharing.');await load();}setBusy(false);};

@@ -13,16 +13,22 @@ export default function KitchenSocialFeed({displayName='',userId,ownerUserId,rea
  const [drafts,setDrafts]=useState<Record<string,string>>({}),[commenter,setCommenter]=useState<Record<string,string>>({});
  const [editingCommentId,setEditingCommentId]=useState<string|null>(null),[editDraft,setEditDraft]=useState(''),[commentBusy,setCommentBusy]=useState(false);
  const [id]=useState(visitor);
- const load=async()=>{
-  let postQuery=supabase.from('kitchen_posts').select('*').order('created_at',{ascending:false}).limit(60);if(ownerUserId)postQuery=postQuery.eq('owner_user_id',ownerUserId);if(readOnly)postQuery=postQuery.eq('visibility','public').eq('moderation_status','approved');const [p,h,c]=await Promise.all([postQuery,supabase.from('kitchen_post_hearts').select('post_id'),supabase.from('kitchen_post_comments').select('*').order('created_at').limit(500)]);
-  if(p.error){setNotice('Could not load posts: '+p.error.message);return;}
-  const rows=p.data||[],paths=rows.map((x:any)=>x.media_path).filter((path:any):path is string=>Boolean(path));let signedData:any[]=[];
-  if(paths.length){const signed=await supabase.storage.from('kitchen-social').createSignedUrls(paths,3600);if(signed.error)setNotice('Post media could not be opened: '+signed.error.message);signedData=signed.data||[];}
-  const mediaUrls:Record<string,string>={};signedData.forEach((x:any)=>{if(x.path&&x.signedUrl)mediaUrls[x.path]=x.signedUrl;});
-  const counts:Record<string,number>={};(h.data||[]).forEach((x:any)=>counts[x.post_id]=(counts[x.post_id]||0)+1);
-  const grouped:Record<string,CommentRow[]>={};(c.data||[]).forEach((x:any)=>(grouped[x.post_id]||=[]).push(x));
-  setPosts(rows.map((x:any)=>({...x,media_url:x.media_path?mediaUrls[x.media_path]||null:null,hearts:counts[x.id]||0,comments:grouped[x.id]||[]})));
- };
+  const load=async()=>{
+   let postQuery=supabase.from('kitchen_posts').select('*').order('created_at',{ascending:false}).limit(60);
+   if(ownerUserId)postQuery=postQuery.eq('owner_user_id',ownerUserId);
+   if(readOnly)postQuery=postQuery.eq('visibility','public').eq('moderation_status','approved');
+   const [p,c]=await Promise.all([postQuery,supabase.from('kitchen_post_comments').select('*').order('created_at').limit(500)]);
+   if(p.error){setNotice('Could not load posts: '+p.error.message);return;}
+   const rows=p.data||[];
+   const {data:hearts,error:heartError}=await supabase.rpc('kitchen_post_heart_counts',{p_post_ids:rows.map((x:any)=>x.id)});
+   if(heartError)setNotice('Post heart totals could not be loaded: '+heartError.message);
+   const paths=rows.map((x:any)=>x.media_path).filter((path:any):path is string=>Boolean(path));let signedData:any[]=[];
+   if(paths.length){const signed=await supabase.storage.from('kitchen-social').createSignedUrls(paths,3600);if(signed.error)setNotice('Post media could not be opened: '+signed.error.message);signedData=signed.data||[];}
+   const mediaUrls:Record<string,string>={};signedData.forEach((x:any)=>{if(x.path&&x.signedUrl)mediaUrls[x.path]=x.signedUrl;});
+   const counts:Record<string,number>={};(hearts||[]).forEach((x:any)=>counts[x.post_id]=Number(x.heart_count)||0);
+   const grouped:Record<string,CommentRow[]>={};(c.data||[]).forEach((x:any)=>(grouped[x.post_id]||=[]).push(x));
+   setPosts(rows.map((x:any)=>({...x,media_url:x.media_path?mediaUrls[x.media_path]||null:null,hearts:counts[x.id]||0,comments:grouped[x.id]||[]})));
+  };
  useEffect(()=>{void load();const t=window.setInterval(()=>void load(),30000);return()=>window.clearInterval(t);},[ownerUserId]);
  const share=async(e:React.FormEvent)=>{
   e.preventDefault();const cleanLink=linkUrl.trim()?safeLink(linkUrl):null;if(linkUrl.trim()&&!cleanLink){setNotice('Please enter a complete YouTube, BandLab or website link beginning with https:// or http://.');return;}if(!body.trim()&&!file&&!cleanLink){setNotice('Add a message, photo, video or link first.');return;}

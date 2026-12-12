@@ -45,15 +45,17 @@ export function CommunityHub({onlineNow=0,freeNote=''}:{onlineNow?:number;freeNo
  const [busy,setBusy]=useState(false); const [notice,setNotice]=useState(''); const [stats,setStats]=useState<Stats>(zero);
  const [visitor]=useState(visitorId);
  const load=async()=>{
-  const [{data:rows},{data:counts},{data:summary}]=await Promise.all([
+  const [{data:rows},{data:summary}]=await Promise.all([
    supabase.from('community_dishes').select('id,author_name,title,story,recipe,image_path,created_at').eq('moderation_status','approved').order('created_at',{ascending:false}).limit(40),
-   supabase.from('community_dish_hearts').select('dish_id'),
    supabase.rpc('cookbook_community_stats')
   ]);
-  const dishRows=rows||[],paths=dishRows.map((d:any)=>d.image_path).filter((path:any):path is string=>Boolean(path));let signedData:any[]=[];
+  const dishRows=rows||[];
+  const {data:counts,error:heartError}=await supabase.rpc('community_dish_heart_counts',{p_dish_ids:dishRows.map((d:any)=>d.id)});
+  if(heartError)setNotice('Community heart totals could not be loaded: '+heartError.message);
+  const paths=dishRows.map((d:any)=>d.image_path).filter((path:any):path is string=>Boolean(path));let signedData:any[]=[];
   if(paths.length){const signed=await supabase.storage.from('community-dishes').createSignedUrls(paths,3600);if(signed.error)setNotice('Community photos could not be opened: '+signed.error.message);signedData=signed.data||[];}
   const imageUrls:Record<string,string>={};signedData.forEach((x:any)=>{if(x.path&&x.signedUrl)imageUrls[x.path]=x.signedUrl;});
-  const heartMap:Record<string,number>={};(counts||[]).forEach((h:any)=>heartMap[h.dish_id]=(heartMap[h.dish_id]||0)+1);
+  const heartMap:Record<string,number>={};(counts||[]).forEach((h:any)=>heartMap[h.dish_id]=Number(h.heart_count)||0);
   setDishes(dishRows.map((d:any)=>({...d,image_url:d.image_path?imageUrls[d.image_path]||null:null,hearts:heartMap[d.id]||0})));
   if(summary)setStats({...zero,...summary});
  };

@@ -561,3 +561,15 @@ test('photo-analysis provider smoke test uses a local fixture and always attempt
   assert.ok(step.includes('Free photo-analysis provider checks failed'));
   assert.ok(step.includes('answer = vexaAnswer'));
 });
+ 
+test('public heart counts use aggregate RPCs and never read visitor IDs from heart tables', async () => {
+  const community = await readFile(new URL('../src/CommunityKitchen.tsx', import.meta.url), 'utf8');
+  const testimonials = await readFile(new URL('../src/TestimonialsAndTruths.tsx', import.meta.url), 'utf8');
+  const feed = await readFile(new URL('../src/KitchenSocialFeed.tsx', import.meta.url), 'utf8');
+  assert.ok(community.includes("supabase.rpc('community_dish_heart_counts'"));
+  assert.ok(testimonials.includes("supabase.rpc('community_testimonial_heart_counts'"));
+  assert.ok(feed.includes("supabase.rpc('kitchen_post_heart_counts'"));
+  assert.ok(!community.includes("from('community_dish_hearts').select"));
+  assert.ok(!testimonials.includes("from('community_testimonial_hearts').select"));
+  assert.ok(!feed.includes("from('kitchen_post_hearts').select"));
+});
