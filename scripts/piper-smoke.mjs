@@ -44,6 +44,15 @@ try {
   });
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
+  // Force the online neural service to fail so this test verifies that device
+  // speech is used only as an automatic fallback, never as a selectable preset.
+  await page.route('**/functions/v1/cookbook-ai', async route => {
+    const body = route.request().postDataJSON();
+    if (body?.route === '/api/tts') {
+      return route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ error: 'Simulated neural voice outage for fallback test.' }) });
+    }
+    return route.continue();
+  });
 
   const response = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
   assert.ok(response?.ok(), 'The local production site did not return HTTP 200.');
@@ -60,12 +69,14 @@ try {
   const voiceSelect = page.locator('#live-voice');
   await voiceSelect.waitFor({ state: 'visible', timeout: 15000 });
   const voiceOptions = await voiceSelect.locator('option').allTextContents();
-  assert.equal(voiceOptions.length, 31, 'Live Chat should offer the built-in device voice plus all 30 Gemini voice presets.');
-  assert.match(voiceOptions[0], /Built-in phone or browser voice/i);
+  assert.equal(voiceOptions.length, 30, 'Live Chat should offer all 30 online Gemini neural voice presets.');
+  assert.match(voiceOptions[0], /Aoede.*Original default voice/i, 'Aoede must be the first and original default preset.');
+  assert.equal(await voiceSelect.locator('option[value="device:default"]').count(), 0,
+    'Device voices must not be selectable as normal presets.');
   assert.equal(await page.getByRole('button', { name: /DOWNLOAD OFFLINE VOICE/i }).count(), 0,
     'Visitors must not be asked to download or install a voice.');
 
-  await voiceSelect.selectOption('device:default');
+  await voiceSelect.selectOption('gemini:Aoede');
   await page.getByRole('button', { name: 'TEST VOICE NOW' }).click();
   await page.waitForFunction(() => document.body.innerText.includes('Spoken reply complete.'), null, { timeout: 15000 });
   const calls = await page.evaluate(() => (window).__spokenVoiceCalls || []);
