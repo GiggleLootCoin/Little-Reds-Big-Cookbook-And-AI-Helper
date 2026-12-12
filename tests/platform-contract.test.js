@@ -548,3 +548,12 @@ test('private visitor identifiers and public counter writes are restricted to se
   assert.ok(migration.includes('public.cookbook_register_user'));
   assert.ok(migration.includes('public.cookbook_increment_community_counter'));
 });
+ 
+test('photo-analysis provider smoke test uses a local fixture and always attempts the fallback', async () => {
+  const workflow = await readFile(new URL('../.github/workflows/deploy.yml', import.meta.url), 'utf8');
+  assert.ok(workflow.includes("readFile('tests/fixtures/photo-analysis-test.png')"));
+  assert.ok(!workflow.includes('upload.wikimedia.org/wikipedia/commons'));
+  assert.ok(workflow.includes("catch (error)"));
+  assert.ok(workflow.includes("https://vexa-ai.pages.dev/chat"));
+  assert.ok(workflow.includes('Free photo-analysis provider checks failed'));
+});
