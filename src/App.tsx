@@ -1982,12 +1982,12 @@ function App() {
   );
   const matches = useMemo(() => findIngredientMatches(data, ingredients), [ingredients]);
   const stuffedRecipeCollection = useMemo(() => data.filter(r => Array.isArray(r.tags) && r.tags.includes('stuffed')), []);
-  function startNewChat() {
+  function startNewChat(destination: 'assistant' | 'live' = 'assistant') {
     const id = 'chat-' + Date.now() + '-' + Math.random().toString(36).slice(2,7);
     setActiveChatId(id);
     setChat([{ role: 'assistant', content: 'A fresh conversation, with your saved memories available when memory is switched on. What would you like to talk about?' }]);
     setInput('');
-    setPage('assistant');
+    setPage(destination);
   }
   function openSavedChat(session: any) {
     setActiveChatId(session.id);
@@ -2836,7 +2836,7 @@ function App() {
               <span className="quick-action-title">AI HELPER</span>
               <b>ASK YOUR AI HELPER</b>
             </button>
-            <button type="button" className="quick-chat" onClick={()=>{void trackCookbookUse();startNewChat();setPage('live');window.scrollTo({top:0,behavior:'smooth'});}}>
+            <button type="button" className="quick-chat" onClick={()=>{void trackCookbookUse();startNewChat('live');window.scrollTo({top:0,behavior:'smooth'});}}>
               <Mic aria-hidden="true" />
               <span className="quick-action-title">LIVE CHAT</span>
               <b>HANDS-FREE AI HELPER</b>
