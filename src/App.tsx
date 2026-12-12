@@ -3549,7 +3549,7 @@ function App() {
               <p>Everyday help · general AI · kitchen know-how</p><p style={{fontSize:11,lineHeight:1.55,color:'#c6b9b0',marginTop:6}}>Saved chat history and memories are stored in this browser on this device. Signed-in AI memories also sync privately to that account; guest memories remain on this device. Online replies send your message and relevant recent context to an AI provider; if one fails, another may be tried. Don’t include passwords or private account details.</p>
               <section className="memory-history-panel" style={{margin:'18px 0',padding:14,border:'1px solid #59383c',borderRadius:12,background:'#111114'}}>
                 <h4 style={{marginTop:0}}>CHAT HISTORY</h4>
-                <button type="button" className="voice-toggle-action" onClick={startNewChat}><Plus size={15}/> START A NEW CHAT</button>
+                <button type="button" className="voice-toggle-action" onClick={() => startNewChat()}><Plus size={15}/> START A NEW CHAT</button>
                 <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:8,marginTop:10}}>
                   <small style={{color:'#bbaaa2'}}>{chatSessions.length} saved conversation{chatSessions.length===1?'':'s'} on this device</small>
                   <button type="button" onClick={deleteAllChatHistory} disabled={!chatSessions.length} style={{border:'1px solid #87404a',borderRadius:7,padding:'7px 9px',background:chatSessions.length?'#35171e':'#211c1e',color:chatSessions.length?'#ffb1a5':'#756a6a',fontSize:10,fontWeight:800,cursor:chatSessions.length?'pointer':'not-allowed'}}>DELETE ALL HISTORY</button>
@@ -3613,7 +3613,7 @@ function App() {
               <div className="chathead">
                 <div><b>● Red’s AI Helper</b><span>General AI · cooking help · photo questions</span></div>
                 <div style={{display:'flex',gap:8,flexWrap:'wrap',justifyContent:'flex-end'}}>
-                  <button className="chat-download" type="button" onClick={startNewChat}><Plus size={15}/> NEW CHAT</button>
+                  <button className="chat-download" type="button" onClick={() => startNewChat()}><Plus size={15}/> NEW CHAT</button>
                   <button className="chat-download" type="button" onClick={downloadConversation}><FileDown size={15}/> DOWNLOAD CHAT</button>
                 </div>
               </div>
