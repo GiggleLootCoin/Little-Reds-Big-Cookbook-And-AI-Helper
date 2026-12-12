@@ -34,7 +34,7 @@ export function CommunityStatsStrip({onlineNow=0}:{onlineNow?:number}){
     <b>COOKS IN THIS KITCHEN</b><strong>{Number(stats.users||0).toLocaleString()}</strong><small>Registered members & returning guests</small>
    </article>
    <article className="community-stat"><b>VISITORS</b><strong>{Number(stats.visits||0).toLocaleString()}</strong><small>Visits to the cookbook</small></article>
-   <article className="community-stat community-love-stat"><b>LOVE SHARED</b><button type="button" className={loved?'community-love-button is-loved':'community-love-button'} onClick={()=>void love()} disabled={loved||saving} aria-pressed={loved} aria-label={loved?'You have shared love':'Share some love'}>{loved?'♥':'♡'}</button><strong>{Number(stats.community_hearts||0).toLocaleString()}</strong><small>{loved?'Thanks for sharing the love!':'Tap the heart to share some love'}</small></article>
+   <article className="community-stat community-love-stat"><b>LOVE SHARED</b><button type="button" className={loved?'community-love-button is-loved':'community-love-button'} onClick={()=>void love()} disabled={loved||saving} aria-pressed={loved} aria-label={loved?'Thank you for showing love':'Click here to show love'}><span className="community-love-icon" aria-hidden="true">{loved?'♥':'♡'}</span><span className="community-love-label">{loved?'THANK YOU FOR SHOWING LOVE':'CLICK HERE TO SHOW LOVE'}</span></button><strong>{Number(stats.community_hearts||0).toLocaleString()}</strong><small>{loved?'Thanks for sharing the love!':'Tap the heart to share some love'}</small></article>
   </div>
  </section>;
 }
