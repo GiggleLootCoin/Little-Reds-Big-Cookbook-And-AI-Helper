@@ -139,6 +139,9 @@ test('the favourite music player starts on open and supports touch movement, res
   assert.ok(!appSource.includes('SUPPORT MY CREATIVE WORK'));
   assert.ok(appSource.includes('setFavoriteMusicOpen(false)'));
   assert.ok(appSource.includes('setFavoriteMusicOpen(true)'));
+  assert.ok(appSource.includes("window.innerWidth <= 520 ? 'tiny' : 'small'"));
+  assert.ok(appSource.includes('migrateOldMobileDefault'));
+  assert.ok(appSource.includes('size: favoriteMusicSize'));
 });
 
 test('creator voice stays singular and AI replies are clearly attributed', async () => {
