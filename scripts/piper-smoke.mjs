@@ -40,7 +40,11 @@ try {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   page.on('console', message => {
-    if (message.type() === 'error') errors.push(message.text());
+    // Chromium reports this optional API restriction from the Piper runtime even
+    // when synthesis and audio playback succeed; it is not a page or audio failure.
+    if (message.type() === 'error' && !/Permissions policy violation: compute-pressure is not allowed in this document/i.test(message.text())) {
+      errors.push(message.text());
+    }
   });
 
   const response = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
