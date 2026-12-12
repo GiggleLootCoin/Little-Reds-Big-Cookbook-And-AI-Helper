@@ -515,14 +515,16 @@ test('Live Chat offers 30 online neural voices and built-in no-download device s
   assert.ok(!edge.includes('prebuiltVoiceConfig'), 'The obsolete prebuiltVoiceConfig shape must not be sent.');
 });
 
-test('Piper voice smoke test enters as guest and verifies actual Web Audio playback', async () => {
+test('built-in device voice smoke test enters as guest without requiring downloads', async () => {
   const smoke = await readFile(new URL('../scripts/piper-smoke.mjs', import.meta.url), 'utf8');
   const workflow = await readFile(new URL('../.github/workflows/piper-smoke.yml', import.meta.url), 'utf8');
   assert.ok(smoke.includes('continue as guest'));
   assert.ok(smoke.includes('All cookbook buttons'));
-  assert.ok(smoke.includes('audioPlaybackStarted'));
+  assert.ok(smoke.includes('builtInDeviceVoice'));
   assert.ok(smoke.includes('Spoken reply complete.'));
-  assert.ok(smoke.includes('AudioBufferSourceNode'));
+  assert.ok(smoke.includes('__spokenVoiceCalls'));
+  assert.ok(smoke.includes('voiceDownloadRequired: false'));
+  assert.ok(!smoke.includes('DOWNLOAD OFFLINE VOICE'));
   assert.ok(smoke.includes('voiceOptions.length, 31'));
   assert.ok(workflow.includes('npm run build'));
   assert.ok(smoke.includes('http://127.0.0.1:4174/'));
@@ -607,7 +609,9 @@ test('mobile smoke tests verify the native install prompt, service worker and sp
   assert.ok(uiSmoke.includes("beforeinstallprompt"));
   assert.ok(uiSmoke.includes("__lrInstallPromptCalled"));
   assert.ok(uiSmoke.includes('serviceWorkerCount > 0'));
-  assert.ok(voiceSmoke.includes('Gemini neural voice'));
-  assert.ok(voiceSmoke.includes('OPEN FULL AI CHAT'));
-  assert.ok(voiceSmoke.includes('realAiReplySpokenWithOfflineVoice'));
+  assert.ok(voiceSmoke.includes('Built-in phone or browser voice'));
+  assert.ok(voiceSmoke.includes('Spoken reply complete.'));
+  assert.ok(voiceSmoke.includes('voiceDownloadRequired: false'));
+  assert.ok(voiceSmoke.includes('device:default'));
+  assert.ok(!voiceSmoke.includes('DOWNLOAD OFFLINE VOICE'));
 });
