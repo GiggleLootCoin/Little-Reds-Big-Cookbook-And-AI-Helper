@@ -3,8 +3,10 @@ import { supabase } from './supabase';
 import { foodImage } from './food-images';
 
 type Dish = { id:string; author_name:string; title:string; story:string; recipe:any; image_path:string|null; image_url?:string|null; created_at:string; hearts?:number };
-type Stats = { visits:number; users:number; actions:number; recipes_saved:number; community_hearts:number; dishes_shared:number };
-const zero:Stats={visits:0,users:0,actions:0,recipes_saved:0,community_hearts:0,dishes_shared:0};
+type Stats = { visits:number; registered_members:number; guests:number; actions:number; recipes_saved:number; community_hearts:number; dishes_shared:number; show_love:number };
+const zero:Stats={visits:0,registered_members:0,guests:0,actions:0,recipes_saved:0,community_hearts:0,dishes_shared:0,show_love:0};
+const PUBLIC_LAUNCH_DATE = Date.UTC(2026, 11, 7);
+function publicDays(){return Math.max(1,Math.floor((Date.now()-PUBLIC_LAUNCH_DATE)/86400000)+1);}
 function visitorId(){
   try { let id=localStorage.getItem('little-red-community-visitor-v1'); if(!id){id='visitor-'+crypto.randomUUID();localStorage.setItem('little-red-community-visitor-v1',id);} return id; }
   catch { return 'visitor-'+Math.random().toString(36).slice(2)+Date.now(); }
@@ -14,7 +16,19 @@ export function CommunityStatsStrip({onlineNow=0}:{onlineNow?:number}){
  const [loved,setLoved]=useState(false);
  const [loveIdentity,setLoveIdentity]=useState('guest-'+visitorId());
  const [saving,setSaving]=useState(false);
- useEffect(()=>{let alive=true;const refresh=()=>{Promise.all([supabase.rpc('cookbook_community_stats'),supabase.rpc('cookbook_register_user',{p_visitor_id:visitorId()})]).then(([summary,registered])=>{if(!alive)return;if(!summary.error)setStats(current=>({...current,...summary.data}));if(!registered.error)setStats(current=>({...current,users:Number(registered.data)||0}));});};void refresh();const timer=window.setInterval(refresh,30000);return()=>{alive=false;window.clearInterval(timer);};},[]);
+ const [days,setDays]=useState(publicDays);
+ useEffect(()=>{const timer=window.setInterval(()=>setDays(publicDays()),60*60*1000);return()=>window.clearInterval(timer);},[]);
+ useEffect(()=>{
+  let alive=true;
+  const refresh=async(register=false)=>{
+   if(register)await supabase.rpc('cookbook_register_user',{p_visitor_id:visitorId()});
+   const [summary,audience]=await Promise.all([supabase.rpc('cookbook_community_stats'),supabase.rpc('cookbook_audience_stats')]);
+   if(!alive)return;
+   if(!summary.error||!audience.error)setStats(current=>({...current,...(summary.data||{}),...(audience.data||{})}));
+  };
+  void refresh(true);const timer=window.setInterval(()=>void refresh(false),30000);
+  return()=>{alive=false;window.clearInterval(timer);};
+ },[]);
  useEffect(()=>{let alive=true;void supabase.auth.getUser().then(({data})=>{if(!alive)return;const identity=data.user?.id?'user-'+data.user.id:'guest-'+visitorId();setLoveIdentity(identity);try{setLoved(localStorage.getItem('little-red-cookbook-loved-v2:'+identity)==='yes');}catch{setLoved(false);}});const {data:listener}=supabase.auth.onAuthStateChange((_event,session)=>{const identity=session?.user?.id?'user-'+session.user.id:'guest-'+visitorId();setLoveIdentity(identity);try{setLoved(localStorage.getItem('little-red-cookbook-loved-v2:'+identity)==='yes');}catch{setLoved(false);}});return()=>{alive=false;listener.subscription.unsubscribe();};},[]);
  const love=async()=>{
   if(loved||saving)return;
@@ -22,20 +36,26 @@ export function CommunityStatsStrip({onlineNow=0}:{onlineNow?:number}){
   const storageKey='little-red-cookbook-loved-v2:'+loveIdentity;
   try{localStorage.setItem(storageKey,'yes');}catch{}
   setLoved(true);
-  const {data,error}=await supabase.rpc('cookbook_increment_community_counter',{p_key:'community_hearts'});
+  const {data,error}=await supabase.rpc('cookbook_increment_community_counter',{p_key:'show_love'});
   if(error){setLoved(false);try{localStorage.removeItem(storageKey);}catch{}}
-  else if(typeof data==='number')setStats(current=>({...current,community_hearts:Number(data)}));
-  else setStats(current=>({...current,community_hearts:current.community_hearts+1}));
+  else if(typeof data==='number')setStats(current=>({...current,show_love:Number(data)}));
+  else setStats(current=>({...current,show_love:current.show_love+1}));
   setSaving(false);
  };
- return <section className="community-stats-wrap" aria-label="Cookbook views and love">
-  <div className="community-stats-heading"><span>A LITTLE KITCHEN, A LOT OF LOVE</span></div>
-  <div className="community-stats-grid community-stats-three">
-   <article className="community-stat community-cooks-stat">
-    <b>COOKS IN THIS KITCHEN</b><strong>{Number(stats.users||0).toLocaleString()}</strong><small>Registered members & returning guests</small>
-   </article>
-   <article className="community-stat"><b>VISITORS</b><strong>{Number(stats.visits||0).toLocaleString()}</strong><small>Visits to the cookbook</small></article>
-   <article className="community-stat community-love-stat"><b>LOVE SHARED</b><button type="button" className={loved?'community-love-button is-loved':'community-love-button'} onClick={()=>void love()} disabled={loved||saving} aria-pressed={loved} aria-label={loved?'Thank you for showing love':'Click Here To Show A Little Love'}><span className="community-love-icon" aria-hidden="true">{loved?'♥':'♡'}</span><span className="community-love-label">{loved?'THANK YOU FOR SHOWING LOVE':'Click Here To Show A Little Love'}</span></button><strong>{Number(stats.community_hearts||0).toLocaleString()}</strong><small>{loved?'Thanks for sharing the love!':'Tap the heart to share some love'}</small></article>
+ return <section className="community-stats-wrap" aria-label="Community statistics">
+  <div className="community-stats-heading"><span>OUR LITTLE COMMUNITY, GROWING EVERY DAY</span><small>Live community totals</small></div>
+  <div className="community-stats-grid community-stats-six">
+   <article className="community-stat"><b>REGISTERED MEMBERS</b><strong>{Number(stats.registered_members||0).toLocaleString()}</strong><small>Accounts signed up</small></article>
+   <article className="community-stat"><b>VISITS</b><strong>{Number(stats.visits||0).toLocaleString()}</strong><small>Cookbook visits</small></article>
+   <article className="community-stat"><b>GUESTS</b><strong>{Number(stats.guests||0).toLocaleString()}</strong><small>Unique guest browsers</small></article>
+   <article className="community-stat community-love-stat"><b>LOVE SHARED</b><button type="button" className={loved?'community-love-button is-loved':'community-love-button'} onClick={()=>void love()} disabled={loved||saving} aria-pressed={loved} aria-label={loved?'Thank you for showing love':'Click Here To Show A Little Love'}><span className="community-love-icon" aria-hidden="true">{loved?'♥':'♡'}</span><span className="community-love-label">{loved?'THANK YOU FOR SHOWING LOVE':'CLICK HERE TO SHOW A LITTLE LOVE'}</span></button><strong>{Number(stats.show_love||0).toLocaleString()}</strong><small>{loved?'Thank you for sharing the love.':'One heart per visitor'}</small></article>
+   <article className="community-stat"><b>ONLINE NOW</b><strong>{Number(onlineNow||0).toLocaleString()}</strong><small>Connected browser sessions</small></article>
+   <article className="community-stat community-age-stat"><b>PUBLIC FOR</b><strong>{days.toLocaleString()} <span>days</span></strong><small>Since 7 December 2026</small></article>
+  </div>
+  <div className="community-stats-extra" aria-label="More community activity">
+   <span><b>{Number(stats.actions||0).toLocaleString()}</b> AI HELPER QUESTIONS</span>
+   <span><b>{Number(stats.recipes_saved||0).toLocaleString()}</b> RECIPE SAVES</span>
+   <span><b>{Number(stats.dishes_shared||0).toLocaleString()}</b> POSTS SUBMITTED</span>
   </div>
  </section>;
 }
