@@ -6638,3 +6638,39 @@ body>.winter-atmosphere .winter-atmosphere-shade{
  .auth-screen{place-items:start center!important}
  .auth-card{margin:8px auto!important}
 }
+
+
+
+/* Final mobile-first homepage polish: keep the two fireplace layers distinct and the stats immediately visible. */
+body>.winter-atmosphere img.winter-fireplace-backdrop{
+  position:absolute!important;inset:-4%!important;width:108%!important;height:108%!important;
+  object-fit:cover!important;object-position:center center!important;
+  filter:blur(16px) brightness(.62) saturate(1.05)!important;opacity:.9!important;transform:scale(1.04)!important;
+}
+body>.winter-atmosphere img.winter-fireplace-gif{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  max-width:100%!important;max-height:100%!important;object-fit:contain!important;
+  object-position:center center!important;padding:0!important;margin:0!important;
+  filter:none!important;opacity:1!important;
+}
+body>.winter-atmosphere .winter-atmosphere-shade{
+  background:linear-gradient(180deg,rgba(8,5,8,.015),rgba(8,5,8,.055) 70%,rgba(8,5,8,.12))!important;
+}
+.app .editorial-home>.community-stats-wrap{
+  width:min(1080px,calc(100% - 24px))!important;max-width:1080px!important;
+  margin:8px auto 14px!important;padding:13px clamp(10px,2.5vw,20px)!important;
+  background:rgba(25,16,21,.58)!important;
+  border:1px solid rgba(225,174,150,.38)!important;
+  backdrop-filter:blur(5px)!important;-webkit-backdrop-filter:blur(5px)!important;
+}
+.app .editorial-home>.community-stats-wrap .community-stat{padding:9px 7px!important}
+.app .editorial-home>.community-stats-wrap .community-stat strong{font-size:clamp(19px,3vw,27px)!important}
+@media(max-width:650px){
+ body>.winter-atmosphere img.winter-fireplace-gif{object-fit:contain!important;object-position:center center!important}
+ .app .editorial-home>.community-stats-wrap{width:calc(100% - 20px)!important;margin:6px auto 10px!important;padding:10px 8px!important}
+ .app .editorial-home>.community-stats-wrap .community-stats-grid{gap:6px!important}
+ .app .editorial-home>.community-stats-wrap .community-stat{padding:8px 5px!important}
+ .app .editorial-home>.community-stats-wrap .community-stat b{font-size:8px!important;line-height:1.2!important}
+ .app .editorial-home>.community-stats-wrap .community-stat strong{font-size:clamp(18px,5vw,23px)!important}
+ .app .editorial-home>.community-stats-wrap .community-stat small{font-size:8px!important;line-height:1.25!important}
+}
