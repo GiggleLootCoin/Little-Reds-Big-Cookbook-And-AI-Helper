@@ -1910,7 +1910,7 @@ function App() {
       try {
         if (!GEMINI_TTS_VOICE_IDS.has(voiceName)) throw new Error('That neural voice is not available. Please choose another voice.');
         setSpeechStatus('Creating your ' + voiceName + ' neural voice reply…');
-        const { data } = await api.post('/api/tts', { text: clean, language: locale, voice: voiceName }, { timeout: 15000 });
+        const { data } = await api.post('/api/tts', { text: clean, language: locale, voice: voiceName });
         if (requestId !== speechRequestRef.current) return;
         const encoded = String(data?.audioBase64 || '');
         if (!encoded) throw new Error('The voice service returned no playable audio.');
