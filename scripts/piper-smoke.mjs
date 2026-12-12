@@ -55,22 +55,26 @@ try {
     // This avoids CORS preflight timing and guarantees the fallback path is tested.
     (window).__mockedTtsRequests = 0;
     const originalFetch = window.fetch.bind(window);
-    window.fetch = async (input, init = {}) => {
-      const requestUrl = typeof input === 'string' ? input : input instanceof Request ? input.url : String(input);
-      const method = String(init.method || (input instanceof Request ? input.method : 'GET')).toUpperCase();
-      if (requestUrl.includes('/functions/v1/cookbook-ai') && method === 'POST') {
-        const bodyText = typeof init.body === 'string' ? init.body : input instanceof Request ? await input.clone().text() : '';
-        const body = bodyText ? JSON.parse(bodyText) : {};
-        if (body?.route === '/api/tts') {
-          (window).__mockedTtsRequests += 1;
-          return new Response(JSON.stringify({ error: 'Simulated neural voice outage for fallback test.' }), {
-            status: 503,
-            headers: { 'Content-Type': 'application/json' }
-          });
+    Object.defineProperty(window, 'fetch', {
+      configurable: true,
+      writable: true,
+      value: async (input, init = {}) => {
+        const requestUrl = typeof input === 'string' ? input : input instanceof Request ? input.url : String(input);
+        const method = String(init.method || (input instanceof Request ? input.method : 'GET')).toUpperCase();
+        if (requestUrl.includes('/functions/v1/cookbook-ai') && method === 'POST') {
+          const bodyText = typeof init.body === 'string' ? init.body : input instanceof Request ? await input.clone().text() : '';
+          const body = bodyText ? JSON.parse(bodyText) : {};
+          if (body?.route === '/api/tts') {
+            (window).__mockedTtsRequests += 1;
+            return new Response(JSON.stringify({ error: 'Simulated neural voice outage for fallback test.' }), {
+              status: 503,
+              headers: { 'Content-Type': 'application/json' }
+            });
+          }
         }
+        return originalFetch(input, init);
       }
-      return originalFetch(input, init);
-    };
+    });
   });
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
@@ -98,10 +102,21 @@ try {
 
   await voiceSelect.selectOption('gemini:Aoede');
   await page.getByRole('button', { name: 'TEST VOICE NOW' }).click();
-  await page.waitForFunction(() => {
-    const state = window;
-    return state.__spokenVoiceCalls?.length === 1 && state.__spokenVoiceCompleted === true;
-  }, null, { timeout: 15000 });
+  try {
+    await page.waitForFunction(() => {
+      const state = window;
+      return state.__spokenVoiceCalls?.length === 1 && state.__spokenVoiceCompleted === true;
+    }, null, { timeout: 15000 });
+  } catch (error) {
+    const diagnostics = await page.evaluate(() => ({
+      mockedTtsRequests: (window).__mockedTtsRequests || 0,
+      spokenVoiceCalls: (window).__spokenVoiceCalls || [],
+      spokenVoiceCompleted: (window).__spokenVoiceCompleted || false,
+      statusText: document.body.innerText.slice(-800)
+    }));
+    console.error('Voice fallback diagnostics:', JSON.stringify(diagnostics), 'page errors:', errors);
+    throw error;
+  }
   const mockedTtsRequests = await page.evaluate(() => (window).__mockedTtsRequests || 0);
   assert.equal(mockedTtsRequests, 1, 'The online neural voice request was not intercepted for the fallback test.');
   const calls = await page.evaluate(() => (window).__spokenVoiceCalls || []);
