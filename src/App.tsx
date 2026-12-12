@@ -1344,10 +1344,11 @@ function App() {
   useEffect(() => {
     try { localStorage.setItem('little-red-seasonal-motion', seasonalMotion ? 'on' : 'off'); } catch {}
   }, [seasonalMotion]);
+  const compactPlayerDefault = typeof window !== 'undefined' && window.innerWidth <= 520;
   const [favoriteMusicOpen, setFavoriteMusicOpen] = useState(true);
-  const [favoriteMusicSize, setFavoriteMusicSize] = useState<'tiny' | 'small' | 'large'>('small');
-  const [favoriteMusicWidth, setFavoriteMusicWidth] = useState(340);
-  const [favoriteMusicHeight, setFavoriteMusicHeight] = useState(290);
+  const [favoriteMusicSize, setFavoriteMusicSize] = useState<'tiny' | 'small' | 'large'>(() => compactPlayerDefault ? 'tiny' : 'small');
+  const [favoriteMusicWidth, setFavoriteMusicWidth] = useState(() => compactPlayerDefault ? 150 : 340);
+  const [favoriteMusicHeight, setFavoriteMusicHeight] = useState(() => compactPlayerDefault ? 110 : 290);
   const [favoriteMusicPosition, setFavoriteMusicPosition] = useState<{ x: number; y: number } | null>(null);
   const [favoriteMusicPrefsReady, setFavoriteMusicPrefsReady] = useState(false);
   const [musicOpen, setMusicOpen] = useState(false);
@@ -1417,10 +1418,15 @@ function App() {
     try {
       const saved = JSON.parse(localStorage.getItem('little-red-favourite-music-v2') || 'null');
       if (saved && typeof saved === 'object') {
-        const width = Number.isFinite(saved.width) ? Math.max(150, Math.min(window.innerWidth - 16, saved.width)) : 216;
-        const height = Number.isFinite(saved.height) ? Math.max(120, Math.min(window.innerHeight - 16, saved.height)) : 270;
+        const savedWidth = Number.isFinite(saved.width) ? saved.width : (window.innerWidth <= 520 ? 150 : 340);
+        const savedHeight = Number.isFinite(saved.height) ? saved.height : (window.innerWidth <= 520 ? 110 : 290);
+        const migrateOldMobileDefault = window.innerWidth <= 520 && savedWidth === 340 && savedHeight === 290 && !saved.size;
+        const width = Math.max(150, Math.min(window.innerWidth - 16, migrateOldMobileDefault ? 150 : savedWidth));
+        const height = Math.max(100, Math.min(window.innerHeight - 16, migrateOldMobileDefault ? 110 : savedHeight));
         setFavoriteMusicWidth(width);
         setFavoriteMusicHeight(height);
+        const savedSize = ['tiny','small','large'].includes(saved.size) ? saved.size : migrateOldMobileDefault ? 'tiny' : width <= 190 && height <= 140 ? 'tiny' : width >= 360 || height >= 330 ? 'large' : 'small';
+        setFavoriteMusicSize(savedSize as 'tiny' | 'small' | 'large');
         if (Number.isFinite(saved.x) && Number.isFinite(saved.y)) setFavoriteMusicPosition({
           x: Math.max(0, Math.min(window.innerWidth - width, saved.x)),
           y: Math.max(0, Math.min(window.innerHeight - height, saved.y))
@@ -1434,12 +1440,12 @@ function App() {
     if (!favoriteMusicPrefsReady) return;
     try {
       localStorage.setItem('little-red-favourite-music-v2', JSON.stringify({
-        width: favoriteMusicWidth, height: favoriteMusicHeight,
+        width: favoriteMusicWidth, height: favoriteMusicHeight, size: favoriteMusicSize,
         x: favoriteMusicPosition?.x ?? null, y: favoriteMusicPosition?.y ?? null,
         open: favoriteMusicOpen
       }));
     } catch {}
-  }, [favoriteMusicPrefsReady, favoriteMusicWidth, favoriteMusicHeight, favoriteMusicPosition, favoriteMusicOpen]);
+  }, [favoriteMusicPrefsReady, favoriteMusicWidth, favoriteMusicHeight, favoriteMusicSize, favoriteMusicPosition, favoriteMusicOpen]);
   useEffect(() => {
     const keepPlayerVisible = () => {
       const width = Math.max(140, Math.min(window.innerWidth - 16, favoriteMusicWidth));
