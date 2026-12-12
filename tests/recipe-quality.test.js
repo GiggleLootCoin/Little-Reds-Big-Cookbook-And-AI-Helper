@@ -227,3 +227,28 @@ test('daily dish is savoury-only and sweet treat rotation stays separate', async
   assert.ok(app.includes("'molten-lava-cake'"));
   assert.ok(app.includes('const dailySweetPool = sweetTreats'));
 });
+
+test('food photo resolver repairs legacy image paths instead of leaving blank cards', async () => {
+  const resolver = readFileSync(new URL('../src/food-images.ts', import.meta.url), 'utf8');
+  assert.ok(resolver.includes('https://images.unsplash.com/'));
+  assert.ok(resolver.includes("'recipe-roast-chicken.jpg': 'images/roast-chicken.webp'"));
+  assert.ok(resolver.includes("'recipe-tomato-soup.jpg': 'images/tomato-soup.webp'"));
+  assert.ok(resolver.includes("'stuffed-peppers.jpg'"));
+});
+
+test('all four alcohol-free beverage collections have their own photograph', async () => {
+  const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  const start = app.indexOf("page === 'beverages' ?");
+  const end = app.indexOf(") : page === 'stuffed' ?", start);
+  assert.ok(start >= 0 && end > start);
+  const beveragePage = app.slice(start, end);
+  assert.equal((beveragePage.match(/className="beverage-category-photo"/g) || []).length, 4);
+  assert.ok(beveragePage.includes('strictly alcohol-free'));
+});
+
+test('daily homepage food photographs change in four-image non-overlapping daily batches', async () => {
+  const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  assert.ok(app.includes('const dailyEditorialPhotos = Array.from({ length: 4 }'));
+  assert.ok(app.includes('((dailyDayNumber % Math.floor(dailyEditorialPhotoPool.length / 4)) * 4) - dailyDayNumber'));
+  assert.ok(app.includes('const dailySweetPool = sweetTreats'));
+});
