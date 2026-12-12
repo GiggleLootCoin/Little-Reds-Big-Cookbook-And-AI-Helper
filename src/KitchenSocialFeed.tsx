@@ -74,7 +74,7 @@ export default function KitchenSocialFeed({displayName='',userId,ownerUserId,rea
    </form>
    {notice&&<p role="status" style={{color:'#f4c8b7'}}>{notice}</p>}
   </div>}
-  <div className="social-feed-title"><small>{readOnly?"THE COMMUNITY FEED":"YOUR PERSONAL FEED"}</small><h2>{readOnly?"Community posts":"Around Your Kitchen"}</h2><p>{readOnly?"A place to discover what members are sharing. Leave a heart or join the conversation.":"Your posts, shared moments and conversations in one place."}</p></div>
+  <div className="social-feed-title"><small>{readOnly?"THE COMMUNITY FEED":"YOUR PERSONAL FEED"}</small><h2>{readOnly?"Community posts":"Around Your Kitchen"}</h2><p>{readOnly?"A place to discover what cooks are sharing. Leave a heart or join the conversation.":"Your posts, shared moments and conversations in one place."}</p></div>
   {readOnly&&<div className="community-feed-gallery" aria-label="A glimpse of the community table">
    <div className="community-gallery-tile community-gallery-main"><img src={foodImage('images/food/recipe-pie.jpg')} alt="Homemade cottage pie" loading="lazy"/><span>GOOD FOOD</span></div>
    <div className="community-gallery-tile"><img src={foodImage('images/food/recipe-jollof-rice.jpg')} alt="Jollof rice" loading="lazy"/><span>SHARED IDEAS</span></div>
