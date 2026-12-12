@@ -50,11 +50,14 @@ try {
   page.on('pageerror', error => errors.push(error.message));
   // Force the online neural service to fail so this test verifies that device
   // speech is used only as an automatic fallback, never as a selectable preset.
+  let mockedTtsRequests = 0;
   await page.route('**/*', async route => {
-    const requestUrl = route.request().url();
-    if (!requestUrl.includes('/functions/v1/cookbook-ai')) return route.continue();
-    const body = route.request().postDataJSON();
+    const request = route.request();
+    const requestUrl = request.url();
+    if (!requestUrl.includes('/functions/v1/cookbook-ai') || request.method() !== 'POST') return route.continue();
+    const body = request.postDataJSON();
     if (body?.route === '/api/tts') {
+      mockedTtsRequests += 1;
       return route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ error: 'Simulated neural voice outage for fallback test.' }) });
     }
     return route.continue();
@@ -88,6 +91,7 @@ try {
     const state = window;
     return state.__spokenVoiceCalls?.length === 1 && state.__spokenVoiceCompleted === true;
   }, null, { timeout: 15000 });
+  assert.equal(mockedTtsRequests, 1, 'The online neural voice request was not intercepted for the fallback test.');
   const calls = await page.evaluate(() => (window).__spokenVoiceCalls || []);
   assert.equal(calls.length, 1, 'The built-in browser voice was not called.');
   assert.match(calls[0].text, /Hello! This is a preview/);
