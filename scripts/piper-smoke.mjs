@@ -131,6 +131,7 @@ try {
     offlinePreviewAudioStarted: true,
     onlineGeminiPreviewAudioStarted: true,
     realAiReplySpokenWithOfflineVoice: true,
+    audioPlaybackStarted: responseAudioStarts > 0,
     audioSourceStarts: responseAudioStarts,
     browserErrors: errors
   }));
