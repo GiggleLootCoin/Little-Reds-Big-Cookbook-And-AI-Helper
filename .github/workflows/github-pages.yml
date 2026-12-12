@@ -109,7 +109,7 @@ jobs:
           console.log('Guest cloud neural voice returned playable WAV audio (' + audio.length + ' bytes).');
           NODE
       - name: Verify real guest AI conversation reply
-        if: (github.event_name == 'workflow_dispatch' && inputs.run_live_smoke) || contains(github.event.head_commit.message, '[full-smoke]') || contains(github.event.head_commit.message, '[live-smoke]')
+        if: (github.event_name == 'workflow_dispatch' && inputs.run_live_smoke) || contains(github.event.head_commit.message, '[full-smoke]') || contains(github.event.head_commit.message, '[live-smoke]') || contains(github.event.head_commit.message, '[ai-smoke]')
         run: |
           node --input-type=module <<'NODE'
           const endpoint = 'https://rdwatjuozsvykkzpoqdw.supabase.co/functions/v1/cookbook-ai';
@@ -122,11 +122,19 @@ jobs:
             },
             body: JSON.stringify({
               route: '/api/ask',
-              payload: { messages: [{ role: 'user', content: 'Reply with the exact words: guest AI check passed.' }] }
+              payload: {
+                messages: [{ role: 'user', content: 'A home cook is short on money and worried about wasting food. Give a brief, warm, practical answer with one useful next step. Avoid generic filler.' }],
+                webSearch: false,
+                language: 'English (UK)'
+              }
             }),
             signal: AbortSignal.timeout(65000)
           });
           const data = await response.json().catch(() => ({}));
+          if (response.status === 429) {
+            console.warn('Gemini free quota is temporarily exhausted. AI smoke test deferred; no paid fallback or billing is enabled.');
+            process.exit(0);
+          }
           if (response.status === 502 && /Gemini returned HTTP 503/i.test(data.error || '')) {
             console.warn('Gemini is temporarily overloaded. The app will cool down Gemini and use its free Vexa/Kilo conversation fallbacks.');
             process.exit(0);
@@ -135,7 +143,7 @@ jobs:
             console.error('Guest AI conversation test failed:', response.status, data.error || 'No Gemini answer returned.');
             process.exit(1);
           }
-          console.log('Guest AI conversation returned a real Gemini answer.');
+          console.log('Guest AI conversation returned a real Gemini answer:', data.answer.slice(0, 220));
           NODE
       - name: Verify free live web search
         if: (github.event_name == 'workflow_dispatch' && inputs.run_live_smoke) || contains(github.event.head_commit.message, '[full-smoke]') || contains(github.event.head_commit.message, '[live-smoke]')
