@@ -6674,3 +6674,103 @@ body>.winter-atmosphere .winter-atmosphere-shade{
  .app .editorial-home>.community-stats-wrap .community-stat strong{font-size:clamp(18px,5vw,23px)!important}
  .app .editorial-home>.community-stats-wrap .community-stat small{font-size:8px!important;line-height:1.25!important}
 }
+
+
+/* 2026-12-12 — fluid fireplace finish: lighter glass, calmer motion, mobile-first rhythm. */
+:root{
+  --lr-motion: cubic-bezier(.22,.75,.25,1);
+}
+html{scroll-behavior:smooth!important;overscroll-behavior-y:auto}
+body{background:#09080b!important}
+.app>header.cookbook-cover-header{
+  position:relative!important;top:auto!important;
+  background:linear-gradient(180deg,rgba(13,10,14,.76),rgba(18,12,17,.58))!important;
+  border-bottom:1px solid rgba(224,184,153,.19)!important;
+  box-shadow:0 8px 26px rgba(0,0,0,.16)!important;
+  backdrop-filter:blur(9px)!important;-webkit-backdrop-filter:blur(9px)!important;
+}
+.app .cookbook-header-controls{
+  background:rgba(12,10,13,.66)!important;
+  border-top:1px solid rgba(255,255,255,.045)!important;
+  border-bottom:1px solid rgba(224,184,153,.16)!important;
+  box-shadow:0 7px 22px rgba(0,0,0,.12)!important;
+  backdrop-filter:blur(9px)!important;-webkit-backdrop-filter:blur(9px)!important;
+}
+.app .editorial-home{
+  background:linear-gradient(180deg,rgba(9,8,11,.12),rgba(14,10,14,.22) 58%,rgba(9,8,11,.12))!important;
+}
+.app .editorial-home>.home-quick-actions{
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  width:min(1120px,calc(100% - 28px))!important;
+  gap:clamp(7px,1.25vw,14px)!important;
+  margin:clamp(10px,1.8vw,20px) auto!important;
+}
+.app .editorial-home>.home-quick-actions button{
+  min-height:clamp(82px,10vw,112px)!important;
+  padding:clamp(11px,1.8vw,20px)!important;
+  gap:clamp(6px,1vw,10px)!important;
+  border-radius:18px!important;
+  background:linear-gradient(145deg,rgba(43,27,35,.78),rgba(17,13,18,.72))!important;
+  box-shadow:0 10px 28px rgba(0,0,0,.19),inset 0 1px rgba(255,255,255,.055)!important;
+  transition:transform .38s var(--lr-motion),border-color .38s var(--lr-motion),box-shadow .38s var(--lr-motion),background .38s var(--lr-motion)!important;
+}
+.app .editorial-home>.home-quick-actions button:hover{
+  transform:translateY(-2px)!important;
+  box-shadow:0 15px 34px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.07)!important;
+}
+.app .editorial-home>.home-quick-actions button:active{transform:scale(.985)!important}
+.app .opening-slideshow{background:transparent!important}
+.app .opening-slide-frame{
+  border-radius:clamp(14px,2vw,22px)!important;
+  box-shadow:0 18px 48px rgba(0,0,0,.25)!important;
+}
+.app .opening-slide-caption{
+  background:linear-gradient(100deg,rgba(13,8,12,.72),rgba(13,8,12,.34))!important;
+  backdrop-filter:blur(5px)!important;-webkit-backdrop-filter:blur(5px)!important;
+}
+.app .daily-pick-card,.app .collection-card,.app .card,.app .feature-main,
+.app .side-recipe,.app .companion-strip,.app .community-stats-wrap{
+  transition:transform .38s var(--lr-motion),border-color .38s var(--lr-motion),box-shadow .38s var(--lr-motion),background-color .38s var(--lr-motion)!important;
+}
+.app button,.app a,.app input,.app textarea,.app select{
+  -webkit-tap-highlight-color:transparent;
+}
+.app button,.app a{
+  transition:color .28s var(--lr-motion),background-color .28s var(--lr-motion),border-color .28s var(--lr-motion),box-shadow .28s var(--lr-motion),transform .28s var(--lr-motion);
+}
+.app .cookbook-header-controls nav{
+  scrollbar-width:none!important;
+  scroll-behavior:smooth!important;
+  -webkit-overflow-scrolling:touch;
+}
+.app .cookbook-header-controls nav::-webkit-scrollbar{display:none}
+.app .content,.app main.content,.app main.detail,.app main.places-page{
+  background:rgba(13,10,13,.54)!important;
+  backdrop-filter:blur(7px)!important;-webkit-backdrop-filter:blur(7px)!important;
+}
+.app .community-stats-wrap{
+  background:rgba(25,16,21,.48)!important;
+  backdrop-filter:blur(7px)!important;-webkit-backdrop-filter:blur(7px)!important;
+}
+@media(max-width:620px){
+  .app .editorial-home>.home-quick-actions{
+    width:calc(100% - 20px)!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:6px!important;margin:9px auto 12px!important;
+  }
+  .app .editorial-home>.home-quick-actions button{
+    min-height:78px!important;padding:9px 5px!important;
+    align-items:center!important;text-align:center!important;
+    border-radius:13px!important;gap:5px!important;
+  }
+  .app .editorial-home>.home-quick-actions button>svg{width:20px!important;height:20px!important}
+  .app .editorial-home>.home-quick-actions .quick-action-title{font-size:clamp(9px,2.7vw,11px)!important;letter-spacing:.015em!important}
+  .app .editorial-home>.home-quick-actions button>b{font-size:clamp(6px,1.8vw,7px)!important;letter-spacing:0!important;line-height:1.2!important}
+  .app .editorial-home>.community-stats-wrap{margin:5px auto 9px!important}
+  .app .opening-slide-frame{height:clamp(260px,72vw,370px)!important;min-height:250px!important}
+  .app .signature-cover{margin:12px auto 16px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  .app button,.app a,.app *{transition:none!important;animation:none!important}
+}
