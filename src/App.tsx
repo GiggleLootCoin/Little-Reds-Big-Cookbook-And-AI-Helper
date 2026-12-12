@@ -1485,10 +1485,7 @@ function App() {
     [handsFree, setHandsFree] = useState(false),
     [language, setLanguage] = useState(() => { try { return localStorage.getItem('little-red-cookbook-language-v1') || 'en-GB'; } catch { return 'en-GB'; } }),
     [speechStatus, setSpeechStatus] = useState('Checking offline Piper voice…'),
-    [selectedVoice, setSelectedVoice] = useState(() => { try { return localStorage.getItem('little-red-cookbook-voice-v1') || 'device-default'; } catch { return 'device-default'; } }),
-    [availableDeviceVoices, setAvailableDeviceVoices] = useState<SpeechSynthesisVoice[]>([]),
-    [voiceRate, setVoiceRate] = useState(() => { try { return Number(localStorage.getItem('little-red-cookbook-voice-rate-v1') || '0.98'); } catch { return 0.98; } }),
-    [voicePitch, setVoicePitch] = useState(() => { try { return Number(localStorage.getItem('little-red-cookbook-voice-pitch-v1') || '1'); } catch { return 1; } }),
+    [selectedVoice, setSelectedVoice] = useState(() => { try { return localStorage.getItem('little-red-cookbook-voice-v1') || PIPER_VOICE_ID; } catch { return PIPER_VOICE_ID; } }),
     [voiceModelReady, setVoiceModelReady] = useState(false),
     [voiceModelProgress, setVoiceModelProgress] = useState(0),
     [imagePrompt, setImagePrompt] = useState(''),
@@ -1519,13 +1516,6 @@ function App() {
       if (active) setSpeechStatus('Offline voice storage is not available in this browser.');
     });
     return () => { active = false; };
-  }, []);
-  useEffect(() => {
-    if (!('speechSynthesis' in window)) return;
-    const refreshVoices = () => setAvailableDeviceVoices(window.speechSynthesis.getVoices());
-    refreshVoices();
-    window.speechSynthesis.addEventListener?.('voiceschanged', refreshVoices);
-    return () => window.speechSynthesis.removeEventListener?.('voiceschanged', refreshVoices);
   }, []);
   const [chatSessions, setChatSessions] = useState<any[]>(() => {
     try {
@@ -1649,7 +1639,6 @@ function App() {
   const voiceAudioSourceRef = useRef<AudioBufferSourceNode | null>(null);
   const speechRequestRef = useRef(0);
   function stopVoicePlayback() {
-    try { window.speechSynthesis?.cancel(); } catch {}
     const source = voiceAudioSourceRef.current;
     voiceAudioSourceRef.current = null;
     if (source) { source.onended = null; try { source.stop(); } catch {} }
@@ -1770,7 +1759,7 @@ function App() {
   }
   function previewSelectedVoice() {
     unlockVoicePlayback();
-    void speakReply('Hello! This is a preview of your selected cloud neural voice. You can change the voice at any time.', language, true);
+    void speakReply('Hello! This is a preview of Cori, the offline English UK neural voice. You can change your conversation language at any time.', language, true);
   }
   function makeSpeechFriendly(raw: string) {
     return String(raw || '')
@@ -1807,14 +1796,14 @@ function App() {
     setVoiceSpeaking(true);
     setSpeechStatus('Preparing your spoken reply…');
 
-    const finishSpeech = (status: string) => {
+    const finishSpeech = (status: string, retryDelay = 500) => {
       if (requestId !== speechRequestRef.current) return;
       setVoiceSpeaking(false);
       setPageAudioBusy(false);
       setSpeechStatus(status);
       if (handsFreeRef.current) window.setTimeout(() => {
         if (requestId === speechRequestRef.current && handsFreeRef.current) mic();
-      }, 500);
+      }, retryDelay);
     };
 
     const playPiperFallback = async () => {
@@ -1846,51 +1835,11 @@ function App() {
         source.start(0);
       } catch (error: any) {
         if (requestId !== speechRequestRef.current) return;
-        finishSpeech(error?.message || 'Spoken audio is unavailable. Your written reply is still available.');
+        finishSpeech('The offline Piper voice could not start. ' + (error?.message || 'Your written reply is still available.'), 900);
       }
     };
 
-    // Use Android/browser speech first: it avoids forcing a large model download
-    // before the first reply. Keep Piper as a fallback for browsers without TTS.
-    try {
-      const speech = window.speechSynthesis;
-      if (selectedVoice !== PIPER_VOICE_ID && speech && typeof SpeechSynthesisUtterance !== 'undefined') {
-        const utterance = new SpeechSynthesisUtterance(clean);
-        const chosenDeviceVoice = availableDeviceVoices.find(item => item.name === selectedVoice);
-        if (chosenDeviceVoice) utterance.voice = chosenDeviceVoice;
-        utterance.lang = chosenDeviceVoice?.lang || locale || 'en-GB';
-        utterance.rate = voiceRate;
-        utterance.pitch = voicePitch;
-        let nativeStarted = false;
-        let fallbackStarted = false;
-        const startTimer = window.setTimeout(() => {
-          if (requestId !== speechRequestRef.current || nativeStarted || fallbackStarted) return;
-          fallbackStarted = true;
-          try { speech.cancel(); } catch {}
-          void playPiperFallback();
-        }, 8000);
-        utterance.onstart = () => {
-          nativeStarted = true;
-          window.clearTimeout(startTimer);
-          setSpeechStatus('Speaking with your device voice…');
-        };
-        utterance.onend = () => {
-          window.clearTimeout(startTimer);
-          finishSpeech('Spoken reply complete.');
-        };
-        utterance.onerror = event => {
-          window.clearTimeout(startTimer);
-          if (requestId !== speechRequestRef.current || event.error === 'canceled' || event.error === 'interrupted' || fallbackStarted) return;
-          fallbackStarted = true;
-          void playPiperFallback();
-        };
-        setSpeechStatus('Starting your device voice…');
-        speech.speak(utterance);
-        return;
-      }
-    } catch (error) {
-      console.warn('Device speech output unavailable; trying Piper.', error);
-    }
+    // Use the selected offline neural voice only. Never silently switch to a robotic system voice.
     await playPiperFallback();
   }
   function readTranslatedPage() {
@@ -3437,13 +3386,9 @@ function App() {
             <div className="live-voice-fields">
               <label htmlFor="live-language">Conversation language<select id="live-language" value={language} onChange={e => setLanguage(e.target.value)}><option value="en-GB">English · United Kingdom</option><option value="runic-elder">Elder Futhark · runes</option><option value="runic-younger">Younger Futhark · runes</option><option value="en-US">English · United States</option><option value="es-ES">Spanish</option><option value="fr-FR">French</option><option value="de-DE">German</option><option value="it-IT">Italian</option><option value="pt-BR">Portuguese · Brazil</option><option value="nl-NL">Dutch</option><option value="pl-PL">Polish</option><option value="ar-SA">Arabic</option><option value="hi-IN">Hindi</option><option value="zh-CN">Chinese · Mandarin</option><option value="ja-JP">Japanese</option><option value="ko-KR">Korean</option><option value="ru-RU">Russian</option><option value="tr-TR">Turkish</option><option value="el-GR">Greek</option><option value="is-IS">Icelandic</option><option value="no-NO">Norwegian</option><option value="sv-SE">Swedish</option><option value="da-DK">Danish</option><option value="fi-FI">Finnish</option><option value="fo-FO">Faroese</option></select></label>
               <label htmlFor="live-voice">Voice selection<select id="live-voice" value={selectedVoice} onChange={e => { setSelectedVoice(e.target.value); try { localStorage.setItem('little-red-cookbook-voice-v1',e.target.value); } catch {} }}>
-                <option value="device-default">Device default voice</option>
-                {availableDeviceVoices.map(item => <option key={item.name + item.lang} value={item.name}>{item.name} · {item.lang}{item.localService ? ' · on-device' : ''}</option>)}
-                <option value={PIPER_VOICE_ID}>{PIPER_VOICE_LABEL} · Piper offline</option>
+                <option value={PIPER_VOICE_ID}>{PIPER_VOICE_LABEL}</option>
               </select></label>
-              <label htmlFor="live-voice-rate">Speaking speed · {voiceRate.toFixed(2)}×<input id="live-voice-rate" type="range" min="0.75" max="1.2" step="0.05" value={voiceRate} onChange={e => { const n=Number(e.target.value); setVoiceRate(n); try { localStorage.setItem('little-red-cookbook-voice-rate-v1',String(n)); } catch {} }} /></label>
-              <label htmlFor="live-voice-pitch">Voice pitch · {voicePitch.toFixed(2)}<input id="live-voice-pitch" type="range" min="0.8" max="1.25" step="0.05" value={voicePitch} onChange={e => { const n=Number(e.target.value); setVoicePitch(n); try { localStorage.setItem('little-red-cookbook-voice-pitch-v1',String(n)); } catch {} }} /></label>
-              <small className="voice-device-help">Free voice choices available on this device are listed above. Availability and naturalness depend on the voices installed in Android or your browser. For richer neural voices, the app can use the optional Kokoro open model when a compatible lightweight browser build is integrated. No paid voice service is required.</small>
+              <small className="voice-device-help">Cori is a warm English (UK) neural voice generated locally on your device. This version deliberately avoids Android’s built-in text-to-speech so the voice does not unexpectedly change or become robotic. Additional free neural voice packs will only be offered once their downloads and Android performance have been verified.</small>
               <div className="live-voice-buttons">
                 <button type="button" onClick={async () => {
                   try {
