@@ -44,3 +44,12 @@ test('startup shell includes a no-JavaScript fallback and bounded cache recovery
   assert.match(html, /key\.startsWith\('little-red-cookbook-'\)/);
   assert.match(html, /Refresh the cookbook safely/);
 });
+
+
+test('voice smoke test follows the no-download device-voice design', async () => {
+  const script = await readFile(new URL('../scripts/piper-smoke.mjs', import.meta.url), 'utf8');
+  assert.match(script, /device:default/);
+  assert.match(script, /Built-in phone or browser voice/);
+  assert.match(script, /voiceDownloadRequired: false/);
+  assert.doesNotMatch(script, /DOWNLOAD OFFLINE VOICE/);
+});
