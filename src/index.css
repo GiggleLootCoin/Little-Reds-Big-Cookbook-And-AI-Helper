@@ -7198,3 +7198,8 @@ body>.winter-atmosphere .winter-atmosphere-shade{z-index:2!important;pointer-eve
  padding:13px 18px;border-top:1px solid rgba(226,185,158,.13);
  color:#bcaeaa;font-size:11px;line-height:1.6;background:rgba(255,255,255,.018);
 }
+
+
+/* Keep one clear social publishing route: Your Kitchen creates posts; this feed hosts them. */
+.app .community-page>.community-share,
+.app .community-page>.community-feed{display:none!important}
