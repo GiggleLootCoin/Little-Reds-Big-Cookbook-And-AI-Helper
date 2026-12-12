@@ -505,6 +505,7 @@ test('Live Chat defaults to the original Aoede neural voice and keeps device spe
   const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
   const names = ['Aoede','Achernar','Achird','Algenib','Algieba','Alnilam','Autonoe','Callirrhoe','Charon','Despina','Enceladus','Erinome','Fenrir','Gacrux','Iapetus','Kore','Laomedeia','Leda','Orus','Puck','Pulcherrima','Rasalgethi','Sadachbia','Sadaltager','Schedar','Sulafat','Umbriel','Vindemiatrix','Zephyr','Zubenelgenubi'];
   assert.ok(app.includes("'gemini:Aoede'"), 'Aoede must be the original default preset.');
+  assert.ok(app.includes("catch { return 'gemini:Aoede'; }"), 'Aoede must remain the default even if local storage cannot be read.');
   assert.ok(app.includes('Aoede · Original default voice'));
   assert.ok(!app.includes('<option value="device:default">'), 'Device voices must not be selectable as the normal voice.');
   assert.ok(app.includes('used only as an automatic fallback'));
