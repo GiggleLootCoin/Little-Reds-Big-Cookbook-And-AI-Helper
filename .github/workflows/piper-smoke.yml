@@ -1,4 +1,4 @@
-name: Piper offline voice smoke test
+name: Built-in device voice smoke test
 on:
   push:
     branches: [main]
@@ -25,5 +25,5 @@ jobs:
         run: npm install --no-save playwright@1.55.0
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
-      - name: Test production Piper voice
+      - name: Test built-in device voice without downloads
         run: node scripts/piper-smoke.mjs
