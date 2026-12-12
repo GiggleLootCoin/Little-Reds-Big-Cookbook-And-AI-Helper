@@ -3033,7 +3033,7 @@ function App() {
               <section className="power-one-teaser" aria-labelledby="power-one-title">
                 <p className="red-letter-kicker">A THOUGHT FROM RED · MINDFULNESS OVER MINDLESSNESS</p>
                 <h3 id="power-one-title">The Power of 1</h3>
-                <p>One thought. One feeling. One choice. One action. One life at a time. Small changes begin with the choices made each day — and the ripple of one kind thought or action can travel further than we ever see.</p>
+                <p>One thought. One feeling. One choice. One action. One life at a time. Small changes begin with the choices made each day — and the ripple of one kind thought or action can travel further than anyone may realise.</p>
                 <button type="button" className="red-letter-cta" onClick={() => setPage('heart')}>READ THE HEART BEHIND IT <span>↗</span></button>
               </section>
               <p className="red-letter-mantra-teaser">A little reminder: cook with care, be kind to yourself, and leave room for love.</p>
