@@ -43,14 +43,16 @@ export default function KitchenSocialFeed({displayName='',userId,ownerUserId,rea
   const allowedMediaTypes=['image/jpeg','image/png','image/webp','image/gif','image/avif','video/mp4','video/webm','video/quicktime'];if(file&&!allowedMediaTypes.includes(file.type)){setNotice('Choose a JPG, PNG, WebP, GIF or AVIF image, or an MP4, WebM or MOV video.');return;}
   if(file&&file.size>50*1024*1024){setNotice('Choose a file under 50 MB.');return;}
   setBusy(true);setNotice('');
+  let path:string|null=null,type:string|null=null;
+  let postSaved=false;
   try{
-   let path:string|null=null,type:string|null=null;
    if(file){type=file.type.startsWith('video/')?'video':'image';const extensionByType:Record<string,string>={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif','image/avif':'avif','video/mp4':'mp4','video/webm':'webm','video/quicktime':'mov'};const ext=extensionByType[file.type];path=userId+'/'+crypto.randomUUID()+'.'+ext;
     const up=await supabase.storage.from('kitchen-social').upload(path,file,{contentType:file.type,upsert:false});if(up.error)throw up.error;}
    const result=await supabase.from('kitchen_posts').insert({visitor_id:id,owner_user_id:userId||null,author_name:author,body:body.trim(),media_path:path,media_type:type,link_url:cleanLink,link_title:linkTitle.trim().slice(0,120)||null,visibility,moderation_status:'pending'});if(result.error)throw result.error;
+   postSaved=true;
    await supabase.rpc('cookbook_increment_community_counter',{p_key:'dishes_shared'});
    setBody('');setLinkUrl('');setLinkTitle('');setVisibility('private');setFile(null);setNotice(visibility==='public'?'Submitted for review. It will appear on the Community Homepage only after approval.':'Saved privately in Your Kitchen.');await load();
-  }catch(e:any){setNotice(e.message||'Could not share this post.');}finally{setBusy(false);}
+  }catch(e:any){if(path&&!postSaved){const cleanup=await supabase.storage.from('kitchen-social').remove([path]);if(cleanup.error)console.warn('Unused social post media could not be cleaned up:',cleanup.error.message);}setNotice(e.message||'Could not share this post.');}finally{setBusy(false);}
  };
  const heart=async(postId:string)=>{if(heartedPostIds.includes(postId))return;const r=await supabase.from('kitchen_post_hearts').insert({post_id:postId,visitor_id:id});if(r.error){setNotice(r.error.code==='23505'?'You have already sent this post a heart.':r.error.message);if(r.error.code==='23505')setHeartedPostIds(v=>{const next=v.includes(postId)?v:[...v,postId];try{localStorage.setItem('lr-kitchen-social-hearted:'+id,JSON.stringify(next));}catch{}return next;});return;}await supabase.rpc('cookbook_increment_community_counter',{p_key:'community_hearts'});setHeartedPostIds(v=>{const next=[...v,postId];try{localStorage.setItem('lr-kitchen-social-hearted:'+id,JSON.stringify(next));}catch{}return next;});await load();};
  const comment=async(postId:string)=>{const text=(drafts[postId]||'').trim();if(!text)return;if(!userId){setNotice('Please sign in to comment.');return;}setCommentBusy(true);const r=await supabase.from('kitchen_post_comments').insert({post_id:postId,visitor_id:id,owner_user_id:userId,author_name:(commenter[postId]||name||displayName||'Kitchen friend').trim().slice(0,48),body:text});setCommentBusy(false);if(r.error){setNotice(r.error.message);return;}setDrafts(v=>({...v,[postId]:''}));await load();};
