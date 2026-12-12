@@ -746,3 +746,14 @@ test('page visits are deduplicated by a browser session identifier', async () =>
   assert.ok(app.includes("cookbook_record_visit', { p_session_id: visitSessionId }"));
   assert.ok(!app.includes("p_key: 'visits'"));
 });
+
+test('floating video player has a genuinely compact touch-size preset', async () => {
+  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  const css = await readFile(new URL('../src/index.css', import.meta.url), 'utf8');
+  assert.ok(app.includes("size === 'tiny' ? 150 : 200"));
+  assert.ok(app.includes("size === 'tiny' ? 110 : 190"));
+  assert.ok(app.includes('Math.max(140, Math.min(window.innerWidth - 16'));
+  assert.ok(app.includes('Math.max(100, Math.min(window.innerHeight - 16'));
+  assert.ok(app.includes('Movable and touch-resizable floating video player'));
+  assert.ok(css.includes('min-width:18px;height:20px;padding:0 2px;font-size:7px'));
+});
