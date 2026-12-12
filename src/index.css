@@ -7203,3 +7203,33 @@ body>.winter-atmosphere .winter-atmosphere-shade{z-index:2!important;pointer-eve
 /* Keep one clear social publishing route: Your Kitchen creates posts; this feed hosts them. */
 .app .community-page>.community-share,
 .app .community-page>.community-feed{display:none!important}
+
+
+/* Accurate, clearly labelled community dashboard counters. */
+.community-stats-wrap{max-width:980px!important;width:min(980px,calc(100% - 24px))!important;padding:17px clamp(12px,2.5vw,22px)!important}
+.community-stats-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;flex-wrap:wrap!important;margin:0 0 13px!important}
+.community-stats-heading small{display:block!important;color:#d8c3c4!important;font-size:10px!important}
+.community-stats-grid.community-stats-six{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
+.community-stats-six .community-stat{display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;min-height:112px!important;padding:14px 9px!important;border:1px solid rgba(225,174,150,.24)!important;border-radius:14px!important;background:rgba(255,255,255,.045)!important}
+.community-stats-six .community-stat>b{margin:0 0 8px!important;color:#eac7b8!important;font-size:9px!important;line-height:1.35!important;letter-spacing:.1em!important}
+.community-stats-six .community-stat>strong{color:#fff0e5!important;font:500 clamp(23px,3.6vw,34px)/1.05 Georgia,serif!important;font-variant-numeric:tabular-nums!important}
+.community-stats-six .community-stat>small{margin-top:7px!important;color:#cbbab4!important;font-size:10px!important;line-height:1.4!important}
+.community-stats-six .community-love-stat{gap:3px!important}
+.community-stats-six .community-love-stat>b{margin-bottom:2px!important}
+.community-stats-six .community-love-button{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;max-width:100%!important;padding:5px 8px!important;border:1px solid rgba(224,113,131,.34)!important;border-radius:999px!important;background:rgba(155,44,63,.18)!important;color:#f2b1b5!important;font-size:8px!important;font-weight:900!important;line-height:1.3!important;letter-spacing:.045em!important}
+.community-stats-six .community-love-button:disabled{opacity:1!important}
+.community-stats-six .community-love-icon{font-size:18px!important;line-height:1!important}
+.community-stats-six .community-love-stat>strong{font-size:27px!important}
+.community-stats-six .community-age-stat>strong span{font:500 12px/1 Georgia,serif!important;color:#e4c6b7!important}
+.community-stats-extra{display:flex!important;justify-content:center!important;gap:10px 22px!important;flex-wrap:wrap!important;margin-top:13px!important;padding-top:12px!important;border-top:1px solid rgba(225,174,150,.16)!important}
+.community-stats-extra>span{color:#cdbbb5!important;font-size:8px!important;font-weight:800!important;letter-spacing:.09em!important}
+.community-stats-extra>span>b{margin-right:4px!important;color:#f0d3c4!important;font:600 13px/1 Georgia,serif!important;letter-spacing:0!important}
+@media(max-width:600px){
+ .community-stats-wrap{width:calc(100% - 20px)!important;padding:13px 10px!important}
+ .community-stats-grid.community-stats-six{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ .community-stats-six .community-stat{min-height:105px!important;padding:12px 6px!important}
+ .community-stats-six .community-stat>b{font-size:8px!important}
+ .community-stats-six .community-stat>small{font-size:9px!important}
+ .community-stats-six .community-love-button{font-size:7px!important}
+ .community-stats-extra{gap:10px 13px!important}
+}
