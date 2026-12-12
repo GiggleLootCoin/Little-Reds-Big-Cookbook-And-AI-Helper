@@ -1639,6 +1639,7 @@ function App() {
   const voiceAudioSourceRef = useRef<AudioBufferSourceNode | null>(null);
   const speechRequestRef = useRef(0);
   function stopVoicePlayback() {
+    try { window.speechSynthesis?.cancel(); } catch {}
     const source = voiceAudioSourceRef.current;
     voiceAudioSourceRef.current = null;
     if (source) { source.onended = null; try { source.stop(); } catch {} }
@@ -1792,49 +1793,79 @@ function App() {
       return;
     }
     if (!String(locale || language).toLowerCase().startsWith('en')) {
-      setSpeechStatus('The installed Piper voice currently speaks English (UK). Text replies remain available in your selected language.');
+      setSpeechStatus('The installed spoken voice currently supports English (UK). Text replies remain available in your selected language.');
       if (handsFreeRef.current) window.setTimeout(() => mic(), 900);
       return;
     }
     const requestId = ++speechRequestRef.current;
     stopVoicePlayback();
     setVoiceSpeaking(true);
-    setSpeechStatus(voiceModelReady ? 'Preparing the offline Piper voice engine…' : 'Downloading the offline Piper voice pack…');
-    try {
-      const audioBlob = await synthesizePiperSpeech(clean, progress => {
-        if (requestId !== speechRequestRef.current) return;
-        setVoiceModelProgress(progress.percent);
-        if (progress.total) setSpeechStatus('Downloading offline voice: ' + progress.percent + '%');
-      });
-      if (requestId !== speechRequestRef.current) return;
-      setVoiceModelReady(true);
-      const AudioContextClass = window.AudioContext || (window as any).webkitAudioContext;
-      if (!AudioContextClass) throw new Error('This browser cannot play local neural audio. Try current Chrome or Samsung Internet.');
-      const context = voiceAudioContextRef.current || new AudioContextClass();
-      voiceAudioContextRef.current = context;
-      if (context.state === 'suspended') await context.resume();
-      const audioBuffer = await context.decodeAudioData(await audioBlob.arrayBuffer());
-      if (requestId !== speechRequestRef.current) return;
-      const source = context.createBufferSource();
-      source.buffer = audioBuffer;
-      source.connect(context.destination);
-      voiceAudioSourceRef.current = source;
-      setSpeechStatus('Speaking with Piper offline voice…');
-      source.onended = () => {
-        if (voiceAudioSourceRef.current === source) voiceAudioSourceRef.current = null;
-        setVoiceSpeaking(false);
-        setPageAudioBusy(false);
-        setSpeechStatus('Piper offline voice is ready on this device.');
-        if (handsFreeRef.current) window.setTimeout(() => mic(), 500);
-      };
-      source.start(0);
-    } catch (error: any) {
+    setSpeechStatus('Preparing your spoken reply…');
+
+    const finishSpeech = (status: string) => {
       if (requestId !== speechRequestRef.current) return;
       setVoiceSpeaking(false);
       setPageAudioBusy(false);
-      setSpeechStatus(error?.message || 'The offline Piper voice could not start. Your written reply is still available; retry when connected to Wi-Fi.');
-      if (handsFreeRef.current) window.setTimeout(() => mic(), 900);
+      setSpeechStatus(status);
+      if (handsFreeRef.current) window.setTimeout(() => {
+        if (requestId === speechRequestRef.current && handsFreeRef.current) mic();
+      }, 500);
+    };
+
+    const playPiperFallback = async () => {
+      try {
+        setSpeechStatus(voiceModelReady ? 'Trying the offline Piper voice…' : 'The phone voice is unavailable. Preparing the offline voice download…');
+        const audioBlob = await synthesizePiperSpeech(clean, progress => {
+          if (requestId !== speechRequestRef.current) return;
+          setVoiceModelProgress(progress.percent);
+          if (progress.total) setSpeechStatus('Downloading offline voice: ' + progress.percent + '%');
+        });
+        if (requestId !== speechRequestRef.current) return;
+        setVoiceModelReady(true);
+        const AudioContextClass = window.AudioContext || (window as any).webkitAudioContext;
+        if (!AudioContextClass) throw new Error('This browser cannot play the offline voice. Your written reply is still available.');
+        const context = voiceAudioContextRef.current || new AudioContextClass();
+        voiceAudioContextRef.current = context;
+        if (context.state === 'suspended') await context.resume();
+        const audioBuffer = await context.decodeAudioData(await audioBlob.arrayBuffer());
+        if (requestId !== speechRequestRef.current) return;
+        const source = context.createBufferSource();
+        source.buffer = audioBuffer;
+        source.connect(context.destination);
+        voiceAudioSourceRef.current = source;
+        setSpeechStatus('Speaking with the offline Piper voice…');
+        source.onended = () => {
+          if (voiceAudioSourceRef.current === source) voiceAudioSourceRef.current = null;
+          finishSpeech('Spoken reply complete.');
+        };
+        source.start(0);
+      } catch (error: any) {
+        if (requestId !== speechRequestRef.current) return;
+        finishSpeech(error?.message || 'Spoken audio is unavailable. Your written reply is still available.');
+      }
+    };
+
+    // Use Android/browser speech first: it avoids forcing a large model download
+    // before the first reply. Keep Piper as a fallback for browsers without TTS.
+    try {
+      const speech = window.speechSynthesis;
+      if (speech && typeof SpeechSynthesisUtterance !== 'undefined') {
+        const utterance = new SpeechSynthesisUtterance(clean);
+        utterance.lang = locale || 'en-GB';
+        utterance.rate = 0.98;
+        utterance.onend = () => finishSpeech('Spoken reply complete.');
+        utterance.onerror = event => {
+          if (requestId !== speechRequestRef.current || event.error === 'canceled' || event.error === 'interrupted') return;
+          void playPiperFallback();
+        };
+        setSpeechStatus('Speaking with your device voice…');
+        speech.speak(utterance);
+        return;
+      }
+    } catch (error) {
+      console.warn('Device speech output unavailable; trying Piper.', error);
     }
+    await playPiperFallback();
   }
   function readTranslatedPage() {
     const pageCopy = document.querySelector('.app')?.cloneNode(true) as HTMLElement | null;
