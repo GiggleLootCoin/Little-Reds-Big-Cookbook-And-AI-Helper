@@ -733,3 +733,12 @@ test('failed community and creator media saves clean up unused uploads', async (
   assert.ok(kitchen.includes('uploadedPaths.length'));
   assert.ok(kitchen.includes('profileSaved'));
 });
+
+test('page visits are deduplicated by a browser session identifier', async () => {
+  const migration = await readFile(new URL('../supabase/migrations/20261212233000_deduplicate_page_visits_by_browser_session.sql', import.meta.url), 'utf8');
+  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  assert.ok(migration.includes('ON CONFLICT (session_id) DO NOTHING'));
+  assert.ok(migration.includes("p_key = 'visits' AND p_increment"));
+  assert.ok(app.includes("cookbook_record_visit', { p_session_id: visitSessionId }"));
+  assert.ok(!app.includes("p_key: 'visits'"));
+});
