@@ -76,8 +76,8 @@ export default function YourKitchen({user,onSignIn}:Props){
    const oldPaths=[banner?profile?.banner_image_path:null,avatar?profile?.avatar_image_path:null].filter((path):path is string=>Boolean(path));
    if(oldPaths.length){const removed=await supabase.storage.from('creator-kitchen-banners').remove(oldPaths);if(removed.error)console.warn('An older kitchen image could not be cleaned up:',removed.error.message);}
    setNotice(visibility==='public'?'Your profile has been submitted for approval. It will become publicly viewable only after review.':'Your profile is private. Only you can view your kitchen homepage.');
-   if(bannerPath){const {data:s}=await supabase.storage.from('creator-kitchen-banners').createSignedUrl(bannerPath,1800);if(s?.signedUrl)setPreview(s.signedUrl);}
-   if(avatarPath){const {data:s}=await supabase.storage.from('creator-kitchen-banners').createSignedUrl(avatarPath,1800);if(s?.signedUrl)setAvatarPreview(s.signedUrl);}
+   if(bannerPath){const {data:s}=await supabase.storage.from('creator-kitchen-banners').createSignedUrl(bannerPath,604800);if(s?.signedUrl)setPreview(s.signedUrl);}
+   if(avatarPath){const {data:s}=await supabase.storage.from('creator-kitchen-banners').createSignedUrl(avatarPath,604800);if(s?.signedUrl)setAvatarPreview(s.signedUrl);}
   }catch(e:any){
    if(!profileSaved&&uploadedPaths.length){const cleanup=await supabase.storage.from('creator-kitchen-banners').remove(uploadedPaths);if(cleanup.error)console.warn('Unused kitchen image uploads could not be cleaned up:',cleanup.error.message);}
    setNotice(e?.message||'Your kitchen could not be saved just now.');
