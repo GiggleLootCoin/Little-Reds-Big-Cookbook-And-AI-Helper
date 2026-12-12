@@ -118,8 +118,8 @@ test('the favourite music player starts on open and supports touch movement, res
   assert.ok(appSource.includes('enablejsapi=1'));
   assert.ok(appSource.includes('favoriteMusicFrame'));
   assert.ok(appSource.includes('favoriteMusicResize.current'));
-  assert.ok(appSource.includes('Move the favourite music player. Use arrow keys when focused.'));
-  assert.ok(appSource.includes('Resize the music window. Use arrow keys when focused.'));
+  assert.ok(appSource.includes('Move the floating video player. Use arrow keys when focused.'));
+  assert.ok(appSource.includes('Resize the floating video player. Use arrow keys when focused.'));
   assert.ok(appSource.includes('tabIndex={0}'));
   assert.ok(cssSource.includes('width:36px;height:36px'));
   assert.ok(appSource.includes('favoriteMusicDrag.current'));
