@@ -1225,6 +1225,22 @@ const knowledgeSectionImages: Record<string, { src: string; alt: string }> = {
   'little-red-almanac': { src: 'images/food/photo-1571211931381-7078b4203efc.webp', alt: 'Fresh green leaves arranged in a bowl' },
 };
 
+function getCookbookVisitorId() {
+  try {
+    let id = localStorage.getItem('little-red-community-visitor-v1');
+    if (!id) {
+      const randomId = typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+        ? crypto.randomUUID()
+        : Math.random().toString(36).slice(2) + Date.now();
+      id = 'visitor-' + randomId;
+      localStorage.setItem('little-red-community-visitor-v1', id);
+    }
+    return id;
+  } catch {
+    return 'visitor-' + Math.random().toString(36).slice(2) + Date.now();
+  }
+}
+
 function App() {
   const [authUser, setAuthUser] = useState<any>(null);
   const [authLoading, setAuthLoading] = useState(true);
@@ -1279,6 +1295,34 @@ function App() {
       subscription.unsubscribe();
     };
   }, []);
+  useEffect(() => {
+    if (authLoading) return;
+    const visitorId = getCookbookVisitorId();
+    const sessionKey = 'little-red-cookbook-visit-session-v1';
+    const pendingValue = 'pending:' + visitorId;
+    try {
+      const previous = sessionStorage.getItem(sessionKey);
+      if (previous === visitorId || previous === pendingValue) return;
+      sessionStorage.setItem(sessionKey, pendingValue);
+    } catch {}
+    void supabase.rpc('cookbook_register_user', { p_visitor_id: visitorId })
+      .then(({ error }) => {
+        try {
+          if (error) {
+            if (sessionStorage.getItem(sessionKey) === pendingValue) sessionStorage.removeItem(sessionKey);
+          } else {
+            sessionStorage.setItem(sessionKey, visitorId);
+          }
+        } catch {}
+        if (error) console.warn('Cookbook visit could not be recorded:', error.message);
+      })
+      .catch(error => {
+        try {
+          if (sessionStorage.getItem(sessionKey) === pendingValue) sessionStorage.removeItem(sessionKey);
+        } catch {}
+        console.warn('Cookbook visit could not be recorded:', error);
+      });
+  }, [authLoading]);
   const [seasonalMotion, setSeasonalMotion] = useState<boolean>(() => {
     try { return localStorage.getItem('little-red-seasonal-motion') !== 'off'; }
     catch { return true; }
