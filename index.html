@@ -76,7 +76,48 @@
         <h1>Setting the table<span class="loading-dots" aria-hidden="true"></span></h1>
         <p>Your cookbook is getting everything ready. Just a moment…</p>
       </div></main>
+      <noscript>
+        <section style="max-width:520px;margin:20px auto;padding:18px 22px;border:1px solid #8b3b4d;border-radius:14px;background:#1b1216;color:#f8eee8;text-align:center;font:14px/1.6 system-ui,sans-serif">
+          <h2 style="color:#ffe3bc">JavaScript is needed to open the cookbook</h2>
+          <p>Please enable JavaScript in your browser and reload this page. The cookbook does not work without it.</p>
+        </section>
+      </noscript>
     </div>
+    <script>
+      // If the app bundle fails before React can mount, offer a safe, one-tap recovery.
+      window.setTimeout(function () {
+        var boot = document.getElementById('boot-status');
+        if (!boot) return;
+        var recovery = document.createElement('section');
+        recovery.setAttribute('role', 'alert');
+        recovery.setAttribute('aria-live', 'polite');
+        recovery.style.cssText = 'margin:16px auto 0;max-width:520px;padding:16px;border:1px solid #b84b56;border-radius:12px;background:#241419;color:#fff0e8;text-align:center;font:14px/1.6 system-ui,sans-serif';
+        recovery.innerHTML = '<strong>The cookbook is taking longer than expected.</strong><p>Try a fresh copy of the app. Your saved recipes and account data are not deleted by this reset.</p><button type="button" style="border:0;border-radius:9px;padding:12px 18px;background:#b43149;color:white;font-weight:700">Refresh the cookbook safely</button>';
+        recovery.querySelector('button').addEventListener('click', async function () {
+          this.disabled = true;
+          this.textContent = 'Refreshing…';
+          try {
+            if ('serviceWorker' in navigator) {
+              var registrations = await navigator.serviceWorker.getRegistrations();
+              var basePath = new URL('./', location.href).pathname;
+              await Promise.all(registrations.filter(function (registration) {
+                return new URL(registration.scope).pathname.startsWith(basePath);
+              }).map(function (registration) { return registration.unregister(); }));
+            }
+            if ('caches' in window) {
+              var keys = await caches.keys();
+              await Promise.all(keys.filter(function (key) {
+                return key.startsWith('little-red-cookbook-');
+              }).map(function (key) { return caches.delete(key); }));
+            }
+          } catch (error) {
+            console.warn('Cookbook cache recovery could not clear every item:', error);
+          }
+          location.reload();
+        });
+        boot.querySelector('div').appendChild(recovery);
+      }, 15000);
+    </script>
     <script type="module" src="./src/main.tsx"></script>
   </body>
 </html>
