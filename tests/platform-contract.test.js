@@ -653,3 +653,12 @@ test('mobile smoke tests verify the native install prompt, service worker and sp
   assert.ok(voiceSmoke.includes('__spokenVoiceCompleted'));
   assert.ok(voiceSmoke.includes('voiceDownloadRequired: false'));
 });
+
+
+test('Dish of the Day excludes desserts and sweet bakes', async () => {
+  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  assert.ok(app.includes("const nonMealRecipeIds = new Set(['apple', 'pancakes', 'banana-bread'])"));
+  assert.ok(app.includes('const dessertNamePattern ='));
+  assert.ok(app.includes('!dessertNamePattern.test(String(recipe.name || \'\'))'));
+  assert.ok(app.includes('const dailySweetPool = sweetTreats'));
+});
