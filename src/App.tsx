@@ -2242,19 +2242,26 @@ function App() {
       if (handsFreeRef.current && !heardSpeech && !busy && canRetry) window.setTimeout(() => { if (handsFreeRef.current && !listening && !busy) mic(); }, retryDelay);
     };
     try { rec.start(); }
-    catch {
+    catch (error) {
       canRetry = false;
       setListening(false);
+      recognitionRef.current = null;
       if (handsFreeRef.current) {
         handsFreeRef.current = false;
         setHandsFree(false);
       }
+      const message = 'The microphone could not start. Check microphone permission and close any other app using it, then try Live Chat again.';
+      setSpeechStatus(message);
+      console.warn('Live Chat microphone start failed:', error);
     }
   }
   function toggleHandsFree(enabled: boolean) {
     const SR = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
     if (enabled && !SR) { alert('Live voice input is not supported by this browser. Try Chrome on Android, allow microphone access, or use typed chat.'); return; }
-    if (enabled) unlockVoicePlayback();
+    if (enabled) {
+      micNetworkRetriesRef.current = 0;
+      unlockVoicePlayback();
+    }
     handsFreeRef.current = enabled;
     setHandsFree(enabled);
     if (!enabled) {
