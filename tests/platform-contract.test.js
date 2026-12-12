@@ -764,5 +764,5 @@ test('floating video player has a genuinely compact touch-size preset', async ()
   assert.ok(app.includes('Math.max(140, Math.min(window.innerWidth - 16'));
   assert.ok(app.includes('Math.max(100, Math.min(window.innerHeight - 16'));
   assert.ok(app.includes('Movable and touch-resizable floating video player'));
-  assert.ok(css.includes('min-width:18px;height:20px;padding:0 2px;font-size:7px'));
+  assert.ok(css.includes('min-width:24px;height:24px;padding:0 4px;font-size:9px'));
 });
