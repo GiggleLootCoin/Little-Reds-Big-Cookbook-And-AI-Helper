@@ -633,6 +633,6 @@ test('mobile smoke tests verify the native install prompt, service worker and sp
   assert.ok(voiceSmoke.includes('Simulated neural voice outage for fallback test.'));
   assert.ok(voiceSmoke.includes('option[value="device:default"]'));
   assert.ok(!voiceSmoke.includes('Built-in phone or browser voice'));
-  assert.ok(voiceSmoke.includes('Spoken reply complete.'));
+  assert.ok(voiceSmoke.includes('__spokenVoiceCompleted'));
   assert.ok(voiceSmoke.includes('voiceDownloadRequired: false'));
 });
