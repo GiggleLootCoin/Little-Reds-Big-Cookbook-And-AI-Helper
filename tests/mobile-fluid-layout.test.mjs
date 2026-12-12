@@ -1,0 +1,36 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+
+test('final mobile layout overrides legacy sticky headers and share actions', async () => {
+  const css = await readFile(new URL('../src/index.css', import.meta.url), 'utf8');
+  const natural = css.lastIndexOf('/* 2026-12-12 — natural mobile scrolling');
+  assert.ok(natural >= 0, 'natural scrolling override must remain in the stylesheet');
+  const finalCss = css.slice(natural);
+  assert.match(finalCss, /\.app>header[\s\S]*?position:relative!important/);
+  assert.match(finalCss, /\.cookbook-share-actions\s*\{\s*position:static!important/);
+  assert.match(finalCss, /\.app \.chatlayout>aside\s*\{position:static!important/);
+  assert.match(finalCss, /#root,\.app\s*\{[\s\S]*?overflow:visible!important/);
+});
+
+test('fireplace foreground shows the complete frame over a filled blurred backdrop', async () => {
+  const css = await readFile(new URL('../src/index.css', import.meta.url), 'utf8');
+  const natural = css.lastIndexOf('/* 2026-12-12 — natural mobile scrolling');
+  const finalCss = css.slice(natural);
+  const foreground = finalCss.match(/img\.winter-fireplace-gif\s*\{([^}]+)\}/);
+  const backdrop = finalCss.match(/img\.winter-fireplace-backdrop\s*\{([^}]+)\}/);
+  assert.ok(foreground, 'foreground fireplace layer must have final sizing rules');
+  assert.ok(backdrop, 'background fireplace layer must have final sizing rules');
+  assert.match(foreground[1], /object-fit:contain!important/);
+  assert.match(backdrop[1], /object-fit:cover!important/);
+  assert.match(backdrop[1], /filter:blur\(/);
+});
+
+test('page scrolling stays natural on touch devices', async () => {
+  const css = await readFile(new URL('../src/index.css', import.meta.url), 'utf8');
+  const natural = css.lastIndexOf('/* 2026-12-12 — natural mobile scrolling');
+  const finalCss = css.slice(natural);
+  assert.match(finalCss, /html,body\s*\{[\s\S]*?overscroll-behavior-y:auto!important/);
+  assert.match(finalCss, /-webkit-overflow-scrolling:touch/);
+  assert.match(finalCss, /body\s*\{overflow-x:hidden!important\}/);
+});
