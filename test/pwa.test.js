@@ -46,8 +46,10 @@ test('three primary actions and compact community counters appear above the home
   assert.ok(home.includes('YOUR KITCHEN'));
   assert.ok(home.includes('AI HELPER'));
   assert.ok(home.includes('LIVE CHAT'));
-  assert.match(home, /className="quick-chat" onClick=\{\(\)=>\{void trackCookbookUse\(\);startNewChat\(\);setPage\('live'\);/,
-    'the homepage Live Chat action must open the dedicated Live Chat screen, not the general AI Helper page');
+  assert.match(home, /className="quick-chat" onClick=\\{\\(\\)=>\\{void trackCookbookUse\\(\\);startNewChat\\('live'\\);/,
+    'the homepage Live Chat action must create a new conversation directly on the dedicated Live Chat screen');
+  assert.match(app, /function startNewChat\\(destination: 'assistant' \\| 'live' = 'assistant'\\)/,
+    'new-chat navigation must honour its requested destination instead of forcing the general AI Helper page');
   assert.ok(css.includes('grid-template-columns:repeat(3,minmax(0,1fr)) !important'));
   assert.ok(css.includes('min-height:64px !important'));
   assert.ok(css.includes('.community-stats-wrap'));
