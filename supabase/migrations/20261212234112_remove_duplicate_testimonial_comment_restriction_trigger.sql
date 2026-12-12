@@ -1,0 +1,1 @@
+DROP TRIGGER IF EXISTS guard_blocked_testimonial_comments ON public.community_testimonial_comments;
