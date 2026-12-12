@@ -1,6 +1,6 @@
 # Image credits
 
-The Tasty Beverages collection uses these real food-and-drink photographs, delivered at high resolution through the Unsplash image CDN. Each is available under the Unsplash License.
+The Tasty Beverages collection uses these real food-and-drink photographs, downloaded at high resolution during the site build and bundled locally for reliable display. Each is available under the Unsplash License.
 
 - **Strawberry and lemon iced tea** — Blake Wisz, [Unsplash photo](https://unsplash.com/photos/two-glasses-of-iced-tea-with-strawberries-and-lemon-eyOM6BAaCNE).
 - **Fresh fruit smoothie** — Brooke Lark, [Unsplash photo](https://unsplash.com/photos/tilt-shift-lens-photography-of-fruits-in-drinking-glass-qdyBKWSzpSI).
