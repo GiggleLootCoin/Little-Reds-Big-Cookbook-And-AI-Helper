@@ -113,4 +113,4 @@ Release verification is run through the repository's opt-in free-provider smoke 
 
 ### Live Chat voice choices
 
-Live Chat offers 30 online Gemini neural voice presets and a built-in phone/browser speech option. Gemini cloud speech sends reply text to Google for audio generation; free-tier quotas and provider data-use terms apply, and a key attached to paid billing can incur charges. If online speech generation is unavailable, the app may use a voice already built into the visitor's browser or device. No voice pack download is required.
+Live Chat offers 30 online Gemini neural voice presets and a built-in phone/browser speech option. Gemini cloud speech sends reply text to Google for audio generation; free-tier quotas and provider data-use terms apply, and a key attached to paid billing can incur charges. If online speech generation is unavailable, the app may use a voice already built into the visitor's browser or device. No voice pack download is required. The current release is also queued for a free-tier neural voice playback check.
