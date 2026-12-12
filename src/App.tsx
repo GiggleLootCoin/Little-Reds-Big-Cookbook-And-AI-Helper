@@ -2836,7 +2836,7 @@ function App() {
               <span className="quick-action-title">AI HELPER</span>
               <b>ASK YOUR AI HELPER</b>
             </button>
-            <button type="button" className="quick-chat" onClick={()=>{void trackCookbookUse();startNewChat();window.scrollTo({top:0,behavior:'smooth'});}}>
+            <button type="button" className="quick-chat" onClick={()=>{void trackCookbookUse();startNewChat();setPage('live');window.scrollTo({top:0,behavior:'smooth'});}}>
               <Mic aria-hidden="true" />
               <span className="quick-action-title">LIVE CHAT</span>
               <b>HANDS-FREE AI HELPER</b>
