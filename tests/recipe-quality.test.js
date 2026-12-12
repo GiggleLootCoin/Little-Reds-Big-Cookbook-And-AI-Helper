@@ -255,7 +255,7 @@ test('daily homepage food photographs change in four-image non-overlapping daily
   const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
   assert.ok(app.includes('const dailyEditorialPhotos = Array.from({ length: 4 }'));
   const poolStart = app.indexOf('const dailyEditorialPhotoPool = [');
-  const poolEnd = app.indexOf('\\n  ];', poolStart);
+  const poolEnd = app.indexOf('];', poolStart);
   const pool = poolStart >= 0 && poolEnd > poolStart ? app.slice(poolStart, poolEnd) : '';
   const photoIds = pool.split("appImage('images/food/").slice(1).map(entry => entry.split('.webp')[0]);
   assert.equal(photoIds.length, 32);
