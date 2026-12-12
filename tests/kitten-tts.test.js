@@ -17,7 +17,8 @@ test('spoken replies support local Piper and optional Gemini neural TTS without 
   assert.ok(app.includes('PIPER_VOICE_ID'));
   assert.ok(app.includes("api.post('/api/tts'"));
   assert.ok(app.includes("selectedVoice.startsWith('gemini:')"));
-  assert.ok(platform.includes("route: '/api/tts'"));
+  assert.ok(platform.includes("path === '/api/tts' || path === '/api/check-password'"));
+  assert.ok(platform.includes('JSON.stringify({ route: path, payload })'));
   assert.ok(edge.includes('gemini-3.8-flash-lite-tts'));
   assert.ok(edge.includes('responseModalities: ["AUDIO"]'));
   assert.ok(edge.includes('audioBase64: btoa(binary)'));
