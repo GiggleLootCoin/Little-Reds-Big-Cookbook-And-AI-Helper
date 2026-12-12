@@ -1485,7 +1485,7 @@ function App() {
     [handsFree, setHandsFree] = useState(false),
     [language, setLanguage] = useState(() => { try { return localStorage.getItem('little-red-cookbook-language-v1') || 'en-GB'; } catch { return 'en-GB'; } }),
     [speechStatus, setSpeechStatus] = useState('Checking offline Piper voice…'),
-    [selectedVoice, setSelectedVoice] = useState(() => { try { return localStorage.getItem('little-red-cookbook-voice-v1') || PIPER_VOICE_ID; } catch { return PIPER_VOICE_ID; } }),
+    [selectedVoice, setSelectedVoice] = useState(() => { try { const saved = localStorage.getItem('little-red-cookbook-voice-v1'); return saved === PIPER_VOICE_ID ? saved : PIPER_VOICE_ID; } catch { return PIPER_VOICE_ID; } }),
     [voiceModelReady, setVoiceModelReady] = useState(false),
     [voiceModelProgress, setVoiceModelProgress] = useState(0),
     [imagePrompt, setImagePrompt] = useState(''),
@@ -1796,19 +1796,19 @@ function App() {
     setVoiceSpeaking(true);
     setSpeechStatus('Preparing your spoken reply…');
 
-    const finishSpeech = (status: string, retryDelay = 500) => {
+    const finishSpeech = (status: string) => {
       if (requestId !== speechRequestRef.current) return;
       setVoiceSpeaking(false);
       setPageAudioBusy(false);
       setSpeechStatus(status);
       if (handsFreeRef.current) window.setTimeout(() => {
         if (requestId === speechRequestRef.current && handsFreeRef.current) mic();
-      }, retryDelay);
+      }, 500);
     };
 
     const playPiperFallback = async () => {
       try {
-        setSpeechStatus(voiceModelReady ? 'Trying the offline Piper voice…' : 'The phone voice is unavailable. Preparing the offline voice download…');
+        setSpeechStatus(voiceModelReady ? 'Preparing the offline Piper neural voice…' : 'Preparing the one-time offline neural voice download…');
         const audioBlob = await synthesizePiperSpeech(clean, progress => {
           if (requestId !== speechRequestRef.current) return;
           setVoiceModelProgress(progress.percent);
@@ -1835,7 +1835,10 @@ function App() {
         source.start(0);
       } catch (error: any) {
         if (requestId !== speechRequestRef.current) return;
-        finishSpeech('The offline Piper voice could not start. ' + (error?.message || 'Your written reply is still available.'), 900);
+        setVoiceSpeaking(false);
+        setPageAudioBusy(false);
+        setSpeechStatus('The offline Piper voice could not start. ' + (error?.message || 'Your written reply is still available.'));
+        if (handsFreeRef.current) window.setTimeout(() => mic(), 900);
       }
     };
 
@@ -1851,7 +1854,7 @@ function App() {
     const locale = code === 'pt' ? 'pt-BR' : code === 'zh-CN' ? 'zh-CN' : code === 'en' ? 'en-GB' : code;
     unlockVoicePlayback();
     setLanguage(locale); setPageAudioBusy(true);
-    setTranslationStatus('Reading this page with the installed Piper neural voice where English speech is supported.');
+    setTranslationStatus('Reading this page with the offline Piper neural voice where English speech is supported.');
     speakReply(textToRead, locale, true);
   }
   const filtered = useMemo(
