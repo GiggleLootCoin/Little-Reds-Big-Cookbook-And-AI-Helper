@@ -6876,3 +6876,20 @@ body>.winter-atmosphere img.winter-fireplace-backdrop{
 .community-stats-three .community-love-button.is-loved{background:rgba(178,36,54,.18)!important;color:#ff9ba5!important;border-color:#e0203b!important}
 .community-stats-three .community-love-button:disabled{opacity:1!important}
 @media(max-width:380px){.community-stats-three .community-love-button{gap:3px!important;padding:5px 3px!important;min-height:32px!important}.community-stats-three .community-love-button .community-love-icon{font-size:17px!important}.community-stats-three .community-love-button .community-love-label{font-size:7px!important}}
+
+
+/* 2026-12-12 — foreground fireplace fills the viewport without side bars. */
+body>.winter-atmosphere img.winter-fireplace-gif{
+  position:absolute!important;
+  inset:0!important;
+  top:0!important;left:0!important;right:0!important;bottom:0!important;
+  width:100vw!important;height:100vh!important;height:100dvh!important;
+  max-width:none!important;max-height:none!important;
+  margin:0!important;padding:0!important;
+  transform:none!important;
+  object-fit:cover!important;
+  object-position:center center!important;
+  background:transparent!important;
+  border:0!important;border-radius:0!important;
+  box-shadow:none!important;
+}
