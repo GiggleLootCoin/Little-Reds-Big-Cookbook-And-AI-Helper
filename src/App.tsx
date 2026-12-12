@@ -46,12 +46,12 @@ import {
 const appImage = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
 
 const GEMINI_TTS_VOICES = [
+  { name: 'Aoede', character: 'Breezy' },
   { name: 'Achernar', character: 'Soft' },
   { name: 'Achird', character: 'Friendly' },
   { name: 'Algenib', character: 'Gravelly' },
   { name: 'Algieba', character: 'Smooth' },
   { name: 'Alnilam', character: 'Firm' },
-  { name: 'Aoede', character: 'Breezy' },
   { name: 'Autonoe', character: 'Bright' },
   { name: 'Callirrhoe', character: 'Easy-going' },
   { name: 'Charon', character: 'Informative' },
@@ -1518,7 +1518,7 @@ function App() {
     [handsFree, setHandsFree] = useState(false),
     [language, setLanguage] = useState(() => { try { return localStorage.getItem('little-red-cookbook-language-v1') || 'en-GB'; } catch { return 'en-GB'; } }),
     [speechStatus, setSpeechStatus] = useState('Ready to speak. No voice download is needed.'),
-    [selectedVoice, setSelectedVoice] = useState(() => { try { const saved = localStorage.getItem('little-red-cookbook-voice-v1'); return typeof saved === 'string' && saved.startsWith('gemini:') && GEMINI_TTS_VOICE_IDS.has(saved.slice(7)) ? saved : 'gemini:Achernar'; } catch { return 'gemini:Achernar'; } }),
+    [selectedVoice, setSelectedVoice] = useState(() => { try { const saved = localStorage.getItem('little-red-cookbook-voice-v1'); return typeof saved === 'string' && saved.startsWith('gemini:') && GEMINI_TTS_VOICE_IDS.has(saved.slice(7)) && saved !== 'gemini:Achernar' ? saved : 'gemini:Aoede'; } catch { return 'gemini:Achernar'; } }),
     [imagePrompt, setImagePrompt] = useState(''),
     [generatedImage, setGeneratedImage] = useState(''),
     [imageBusy, setImageBusy] = useState(false),
@@ -2111,9 +2111,9 @@ function App() {
     } catch { alert('The gallery could not be cleared. Please try again.'); }
   }
   function resetSavedVoice() {
-    if (!window.confirm('Reset the saved voice choice to the default online neural voice?')) return;
-    setSelectedVoice('gemini:Achernar');
-    try { localStorage.setItem('little-red-cookbook-voice-v1', 'gemini:Achernar'); } catch {}
+    if (!window.confirm('Restore Aoede as the original default online neural voice?')) return;
+    setSelectedVoice('gemini:Aoede');
+    try { localStorage.setItem('little-red-cookbook-voice-v1', 'gemini:Aoede'); } catch {}
   }
   async function trackCookbookUse() {
     try {
@@ -3545,12 +3545,11 @@ function App() {
             <div className="live-voice-fields">
               <label htmlFor="live-language">Conversation language<select id="live-language" value={language} onChange={e => setLanguage(e.target.value)}><option value="en-GB">English · United Kingdom</option><option value="runic-elder">Elder Futhark · runes</option><option value="runic-younger">Younger Futhark · runes</option><option value="en-US">English · United States</option><option value="es-ES">Spanish</option><option value="fr-FR">French</option><option value="de-DE">German</option><option value="it-IT">Italian</option><option value="pt-BR">Portuguese · Brazil</option><option value="nl-NL">Dutch</option><option value="pl-PL">Polish</option><option value="ar-SA">Arabic</option><option value="hi-IN">Hindi</option><option value="zh-CN">Chinese · Mandarin</option><option value="ja-JP">Japanese</option><option value="ko-KR">Korean</option><option value="ru-RU">Russian</option><option value="tr-TR">Turkish</option><option value="el-GR">Greek</option><option value="is-IS">Icelandic</option><option value="no-NO">Norwegian</option><option value="sv-SE">Swedish</option><option value="da-DK">Danish</option><option value="fi-FI">Finnish</option><option value="fo-FO">Faroese</option></select></label>
               <label htmlFor="live-voice">Voice selection<select id="live-voice" value={selectedVoice} onChange={e => { setSelectedVoice(e.target.value); try { localStorage.setItem('little-red-cookbook-voice-v1',e.target.value); } catch {} }}>
-                <option value="device:default">Built-in phone or browser voice</option>
-                <optgroup label="Gemini neural voices · Online">
-                  {GEMINI_TTS_VOICES.map(item => <option key={item.name} value={'gemini:' + item.name}>{item.name} · {item.character}</option>)}
+                <optgroup label="Online natural neural voices · Original preset first">
+                  {GEMINI_TTS_VOICES.map(item => <option key={item.name} value={'gemini:' + item.name}>{item.name === 'Aoede' ? 'Aoede · Original default voice' : item.name + ' · ' + item.character}</option>)}
                 </optgroup>
               </select></label>
-              <small className="voice-device-help">{selectedVoice === 'device:default' ? 'Uses speech already provided by your phone or browser. No separate voice download or installation.' : 'The selected neural voice sends reply text to Google for audio generation. If it cannot be reached, the app tries your phone or browser built-in voice. Provider free quotas and data-use terms apply.'}</small>
+              <small className="voice-device-help">Your selected online neural voice is the normal voice for every reply. Your phone or browser voice is used only as an automatic fallback if the neural service cannot provide audio; your selected voice is kept and restored automatically. No downloads or voice packs are needed. Provider free quotas and data-use terms apply.</small>
               <div className="live-voice-buttons">
                 <button type="button" onClick={previewSelectedVoice}>TEST VOICE NOW</button>
                 <button type="button" onClick={() => setVoice(current => !current)}>{voice ? 'SPOKEN REPLIES ON' : 'SPOKEN REPLIES OFF'}</button>
