@@ -5650,7 +5650,7 @@ body > .winter-atmosphere .winter-fireplace-gif {
 .red-favourite-music.size-tiny .red-favourite-music-heading b{font-size:8px;letter-spacing:.03em}
 .red-favourite-music.size-tiny .red-favourite-music-heading small{display:none}
 .red-favourite-music.size-tiny .red-favourite-music-actions{width:auto;flex-wrap:nowrap;gap:2px}
-.red-favourite-music.size-tiny .red-favourite-music-actions button{min-width:20px;height:22px;padding:0 3px;font-size:8px}
+.red-favourite-music.size-tiny .red-favourite-music-actions button{min-width:18px;height:20px;padding:0 2px;font-size:7px}
 .red-favourite-music.size-tiny iframe{flex:1 1 0;min-width:0;min-height:0;height:auto;aspect-ratio:16/9}
 .red-favourite-music.size-tiny .red-favourite-music-resize{width:22px;height:22px}
 @media(max-width:520px){.red-favourite-music.size-tiny .red-favourite-music-heading>span{flex:1 1 auto}.red-favourite-music.size-tiny .red-favourite-music-actions{width:auto;justify-content:flex-end}.red-favourite-music.size-tiny iframe{min-height:0}}
