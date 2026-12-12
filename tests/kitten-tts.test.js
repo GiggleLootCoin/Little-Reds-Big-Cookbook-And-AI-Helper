@@ -195,3 +195,18 @@ test('cookbook copy stays focused and the comedy section uses the new original m
   assert.ok(appSource.includes('Community Homepage'));
   assert.equal((appSource.match(/https:\/\/youtube\.com\/@little-red-big-smile/g) || []).length <= 3, true);
 });
+
+
+test('offline neural voice download rejects HTTP failures and empty assets instead of caching them', async () => {
+  const http = await readFile(new URL('../src/vendor/piper-tts-web/http.ts', import.meta.url), 'utf8');
+  assert.ok(http.includes('if (!res.ok)'));
+  assert.ok(http.includes('Voice asset request failed (HTTP'));
+  assert.ok(http.includes('Voice asset response was empty'));
+  assert.ok(http.includes('res.body'));
+});
+
+test('Piper neural voice can be retried after an initialization failure', async () => {
+  const inference = await readFile(new URL('../src/vendor/piper-tts-web/inference.ts', import.meta.url), 'utf8');
+  assert.ok(inference.includes('if (TtsSession._instance === this) TtsSession._instance = null'));
+  assert.ok(inference.includes('this.ready = false'));
+});
