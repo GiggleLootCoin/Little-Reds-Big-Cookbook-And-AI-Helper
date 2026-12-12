@@ -12,6 +12,12 @@ CREATE TABLE IF NOT EXISTS private.cookbook_email_subscribers (
 
 ALTER TABLE private.cookbook_email_subscribers ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON TABLE private.cookbook_email_subscribers FROM PUBLIC, anon, authenticated;
+DROP POLICY IF EXISTS "No direct client access" ON private.cookbook_email_subscribers;
+CREATE POLICY "No direct client access"
+ON private.cookbook_email_subscribers
+FOR ALL TO anon, authenticated
+USING (false)
+WITH CHECK (false);
 GRANT SELECT ON TABLE private.cookbook_email_subscribers TO service_role;
 
 CREATE INDEX IF NOT EXISTS cookbook_email_subscribers_eligible_idx
