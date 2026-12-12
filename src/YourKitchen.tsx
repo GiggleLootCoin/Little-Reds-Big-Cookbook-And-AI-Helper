@@ -61,18 +61,27 @@ export default function YourKitchen({user,onSignIn}:Props){
   if(banner&&!valid(banner)){setNotice('Choose a JPG, PNG or WebP banner under 5 MB.');return;}
   if(avatar&&!valid(avatar)){setNotice('Choose a JPG, PNG or WebP profile picture under 5 MB.');return;}
   setBusy(true);setNotice('');
+  const uploadedPaths:string[]=[];
+  let profileSaved=false;
   try{
    let bannerPath=profile?.banner_image_path||null,bannerStatus=profile?.banner_moderation_status||'none';
    let avatarPath=profile?.avatar_image_path||null,avatarStatus=profile?.avatar_moderation_status||'none';
-   if(banner){const path=user.id+'/banner-'+crypto.randomUUID()+'.'+ext(banner);const up=await supabase.storage.from('creator-kitchen-banners').upload(path,banner,{contentType:banner.type,upsert:false});if(up.error)throw up.error;bannerPath=path;bannerStatus='pending';}
-   if(avatar){const path=user.id+'/avatar-'+crypto.randomUUID()+'.'+ext(avatar);const up=await supabase.storage.from('creator-kitchen-banners').upload(path,avatar,{contentType:avatar.type,upsert:false});if(up.error)throw up.error;avatarPath=path;avatarStatus='pending';}
+   if(banner){const path=user.id+'/banner-'+crypto.randomUUID()+'.'+ext(banner);const up=await supabase.storage.from('creator-kitchen-banners').upload(path,banner,{contentType:banner.type,upsert:false});if(up.error)throw up.error;uploadedPaths.push(path);bannerPath=path;bannerStatus='pending';}
+   if(avatar){const path=user.id+'/avatar-'+crypto.randomUUID()+'.'+ext(avatar);const up=await supabase.storage.from('creator-kitchen-banners').upload(path,avatar,{contentType:avatar.type,upsert:false});if(up.error)throw up.error;uploadedPaths.push(path);avatarPath=path;avatarStatus='pending';}
    const payload={id:user.id,handle:handle.trim(),display_name:displayName.trim(),kitchen_name:kitchenName.trim(),bio:bio.trim(),banner_image_path:bannerPath,banner_moderation_status:bannerStatus,avatar_image_path:avatarPath,avatar_moderation_status:avatarStatus,visibility,moderation_status:'pending'};
    const {data,error}=await supabase.from('creator_profiles').upsert(payload).select('id,handle,display_name,kitchen_name,bio,banner_image_path,banner_moderation_status,avatar_image_path,avatar_moderation_status').single();
-   if(error)throw error;setProfile(data as Profile);setEditingProfile(false);setBanner(null);setAvatar(null);
+   if(error)throw error;
+   profileSaved=true;
+   setProfile(data as Profile);setEditingProfile(false);setBanner(null);setAvatar(null);
+   const oldPaths=[banner?profile?.banner_image_path:null,avatar?profile?.avatar_image_path:null].filter((path):path is string=>Boolean(path));
+   if(oldPaths.length){const removed=await supabase.storage.from('creator-kitchen-banners').remove(oldPaths);if(removed.error)console.warn('An older kitchen image could not be cleaned up:',removed.error.message);}
    setNotice(visibility==='public'?'Your profile has been submitted for approval. It will become publicly viewable only after review.':'Your profile is private. Only you can view your kitchen homepage.');
    if(bannerPath){const {data:s}=await supabase.storage.from('creator-kitchen-banners').createSignedUrl(bannerPath,1800);if(s?.signedUrl)setPreview(s.signedUrl);}
    if(avatarPath){const {data:s}=await supabase.storage.from('creator-kitchen-banners').createSignedUrl(avatarPath,1800);if(s?.signedUrl)setAvatarPreview(s.signedUrl);}
-  }catch(e:any){setNotice(e?.message||'Your kitchen could not be saved just now.');}finally{setBusy(false);}
+  }catch(e:any){
+   if(!profileSaved&&uploadedPaths.length){const cleanup=await supabase.storage.from('creator-kitchen-banners').remove(uploadedPaths);if(cleanup.error)console.warn('Unused kitchen image uploads could not be cleaned up:',cleanup.error.message);}
+   setNotice(e?.message||'Your kitchen could not be saved just now.');
+  }finally{setBusy(false);}
  };
  if(!user)return <main style={panel}><p style={{color:'#e6b1a5',fontWeight:800}}>YOUR KITCHEN</p><h1>Make this kitchen yours.</h1><p>Sign in to create and manage your own kitchen homepage.</p><button style={button} onClick={onSignIn}>SIGN IN / JOIN</button></main>;
  return <main style={panel} className="your-kitchen-page">
