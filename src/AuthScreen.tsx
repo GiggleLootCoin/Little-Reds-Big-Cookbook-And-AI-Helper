@@ -66,7 +66,7 @@ export default function AuthScreen({ user, onContinue }: Props) {
           .select('username, avatar_url').eq('id', user.id).maybeSingle();
         if (!active) return;
         if (loadError) {
-          setError('I could not load your member profile. Please try again.');
+          setError('I could not load your account profile. Please try again.');
           return;
         }
         if (data) {
@@ -79,7 +79,7 @@ export default function AuthScreen({ user, onContinue }: Props) {
           }
         }
       } catch {
-        if (active) setError('I could not load your member profile. Please try again.');
+        if (active) setError('I could not load your account profile. Please try again.');
       } finally {
         if (active) setProfileLoading(false);
       }
@@ -106,7 +106,7 @@ export default function AuthScreen({ user, onContinue }: Props) {
           },
         });
         if (error) throw error;
-        if (!data.session) setMessage('Your account has been created. Check your inbox for the confirmation link, then return here and sign in. Your username will be ready in your member profile.');
+        if (!data.session) setMessage('Your account has been created. Check your inbox for the confirmation link, then return here and sign in. Your username will be ready in your account profile.');
         else setMessage('Your account is ready. You can now finish setting up your profile.');
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
@@ -256,7 +256,7 @@ export default function AuthScreen({ user, onContinue }: Props) {
           <button type="submit" disabled={busy} style={primary}>{busy?'PLEASE WAIT…':'SAVE NEW PASSWORD'}</button>
         </form>
       </> : user ? <>
-        <p style={copy}>Manage your member details. Your email and profile picture are private. Your username is yours to change.</p>
+        <p style={copy}>Manage your account details. Your email and profile picture are private. Your username is yours to change.</p>
         {profileLoading ? <p style={copy}>Loading your profile…</p> : <form onSubmit={saveProfile} style={formStyle}>
           <div style={{display:'grid',justifyItems:'center',gap:10,margin:'4px 0 12px'}}>
             {visibleAvatar ? <img src={visibleAvatar} alt="Your profile" style={{width:112,height:112,borderRadius:'50%',objectFit:'cover',border:'3px solid #b94b5a',background:'#09090c'}}/> : <div aria-label="No profile picture selected" style={{width:112,height:112,borderRadius:'50%',display:'grid',placeItems:'center',border:'2px dashed #85505a',background:'#09090c',color:'#f18a91',fontSize:42}}>＋</div>}
@@ -288,7 +288,7 @@ export default function AuthScreen({ user, onContinue }: Props) {
         </form>
         <button type="button" onClick={()=>{setForgotMode(false);setError('');setMessage('');}} style={secondary}>BACK TO SIGN IN</button>
       </> : <>
-        <p style={copy}>Signing in is optional. Everyone can browse the cookbook and use the guest features. A member account gives you a personal profile with a changeable username and picture.</p>
+        <p style={copy}>Signing in is optional. Everyone can browse the cookbook and use the guest features. A cook account gives you a personal profile with a changeable username and picture.</p>
         <div style={{display:'flex',gap:8,margin:'18px 0'}}>
           <button type="button" onClick={()=>{setMode('signin');setError('');setMessage('');}} style={mode==='signin'?tabOn:tabOff}>SIGN IN</button>
           <button type="button" onClick={()=>{setMode('signup');setError('');setMessage('');}} style={mode==='signup'?tabOn:tabOff}>CREATE ACCOUNT</button>
