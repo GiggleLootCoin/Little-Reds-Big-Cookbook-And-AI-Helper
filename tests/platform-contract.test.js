@@ -572,6 +572,9 @@ test('signup and password recovery reject known breached passwords using hash-pr
   const platform = await readFile(new URL('../src/platform.ts', import.meta.url), 'utf8');
   const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
   assert.ok(auth.includes("crypto.subtle.digest('SHA-1'"));
+  assert.ok(auth.includes('password.length < 8'));
+  assert.ok(auth.includes("minLength={mode==='signup'?8:undefined}"));
+  assert.ok(auth.includes('minLength={8}'));
   assert.ok(auth.includes("api.post('/api/check-password', { prefix })"));
   assert.ok(auth.includes('isCompromisedPassword(password)'));
   assert.ok(auth.includes('isCompromisedPassword(newPassword)'));
