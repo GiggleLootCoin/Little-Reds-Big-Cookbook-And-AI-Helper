@@ -40,7 +40,7 @@ const LOCAL_IMAGE_ALIASES: Record<string, string> = {
 };
 
 export function foodImage(path: string): string {
-  const cleanPath = String(path || '').replace(/^\\/+/, '');
+  const cleanPath = String(path || '').replace(/^\/+/, '');
   const filename = cleanPath.split('/').pop() || '';
   const base = import.meta.env.BASE_URL || '/';
   const basePath = base.endsWith('/') ? base : base + '/';
@@ -49,7 +49,7 @@ export function foodImage(path: string): string {
   if (localAlias) return basePath + localAlias;
 
   const photoId = FOOD_IMAGE_ALIASES[filename]
-    || (filename.startsWith('photo-') ? filename.replace(/\\.(?:webp|jpe?g)$/i, '') : '');
+    || (filename.startsWith('photo-') ? filename.replace(/\.(?:webp|jpe?g)$/i, '') : '');
 
   if (photoId) {
     return 'https://images.unsplash.com/' + photoId + '?auto=format&fit=crop&w=1800&q=88';
