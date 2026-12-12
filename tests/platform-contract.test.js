@@ -668,7 +668,7 @@ test('Dish of the Day excludes desserts and sweet bakes', async () => {
 test('cookbook language keeps the creator-neutral AI Helper wording and avoids excluded terms', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   assert.ok(!/Ask Red/i.test(app));
-  assert.ok(!/\\b(?:microwave|air[\\s-]?fryer|crisp(?:y|ing)?)\\b/i.test(app));
+  assert.ok(!/\b(?:microwave|air[\s-]?fryer|crisp(?:y|ing)?)\b/i.test(app));
 });
 
 test('fireplace foreground keeps the complete animation visible without cropping', async () => {
