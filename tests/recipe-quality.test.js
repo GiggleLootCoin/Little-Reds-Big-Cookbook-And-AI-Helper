@@ -254,6 +254,10 @@ test('all four alcohol-free beverage collections have their own photograph', asy
 test('daily homepage food photographs change in four-image non-overlapping daily batches', async () => {
   const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
   assert.ok(app.includes('const dailyEditorialPhotos = Array.from({ length: 4 }'));
+  const pool = app.match(/const dailyEditorialPhotoPool = \\[([\\s\\S]*?)\\n  \\];/);
+  const photoIds = pool ? [...pool[1].matchAll(/(photo-[a-f0-9-]+)\\.webp/g)].map(match => match[1]) : [];
+  assert.equal(photoIds.length, 32);
+  assert.equal(new Set(photoIds).size, 32);
   assert.ok(app.includes('((dailyDayNumber % Math.floor(dailyEditorialPhotoPool.length / 4)) * 4) - dailyDayNumber'));
   assert.ok(app.includes('const dailySweetPool = sweetTreats'));
 });
