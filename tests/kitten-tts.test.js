@@ -69,7 +69,9 @@ test('hands-free mode resumes listening after online or built-in browser speech 
   assert.ok(app.includes('context.decodeAudioData(await audioBlob.arrayBuffer())'));
   assert.ok(app.includes('source.onended = () => {'));
   assert.ok(app.includes('if (handsFreeRef.current) window.setTimeout(() => mic(), 500)'));
-  assert.ok(app.includes('utterance.onend = () => finishSpeech'));
+  assert.ok(app.includes('utterance.onend = () => finishNativeVoice'));
+  assert.ok(app.includes('nativeVoiceStarted'));
+  assert.ok(app.includes('}, 8000);'));
   assert.ok(app.includes('window.speechSynthesis.speak(utterance)'));
   assert.ok(app.includes('if (handsFreeRef.current) window.setTimeout(() => mic(), 900)'), 'hands-free listening must recover after a voice error');
   assert.ok(app.includes('stopSpokenAudio'));
