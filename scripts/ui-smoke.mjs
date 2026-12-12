@@ -36,19 +36,6 @@ try {
   await page.addInitScript(() => {
     (window).__lrInstallPromptCalled = false;
     (window).__lrInstallEventDispatched = false;
-    window.setTimeout(() => {
-      const event = new Event('beforeinstallprompt', { cancelable: true });
-      Object.defineProperty(event, 'prompt', {
-        configurable: true,
-        value: async () => { (window).__lrInstallPromptCalled = true; }
-      });
-      Object.defineProperty(event, 'userChoice', {
-        configurable: true,
-        value: Promise.resolve({ outcome: 'accepted' })
-      });
-      window.dispatchEvent(event);
-      (window).__lrInstallEventDispatched = true;
-    }, 3000);
   });
   const pageErrors = [];
   page.on('pageerror', error => pageErrors.push(error.message));
@@ -85,6 +72,21 @@ try {
   }, { timeout: 30000 }).catch(async () => {
     const visibleText = await page.locator('body').innerText().catch(() => '');
     throw new Error('Guest entry did not render the cookbook app. Visible page text: ' + visibleText.slice(0, 1200));
+  });
+  // Dispatch the synthetic Android install event only after the guest app has mounted.
+  // This avoids racing React's beforeinstallprompt listener on slower CI runners.
+  await page.evaluate(() => {
+    const event = new Event('beforeinstallprompt', { cancelable: true });
+    Object.defineProperty(event, 'prompt', {
+      configurable: true,
+      value: async () => { (window).__lrInstallPromptCalled = true; }
+    });
+    Object.defineProperty(event, 'userChoice', {
+      configurable: true,
+      value: Promise.resolve({ outcome: 'accepted' })
+    });
+    window.dispatchEvent(event);
+    (window).__lrInstallEventDispatched = true;
   });
   await page.waitForFunction(() => (window).__lrInstallEventDispatched === true, null, { timeout: 10000 });
 
