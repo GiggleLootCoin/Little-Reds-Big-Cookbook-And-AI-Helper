@@ -774,3 +774,19 @@ test('guest visits are associated with sign-ins without double-counting the same
   assert.ok(app.includes('}, [authLoading, user?.id]);'));
   assert.ok(migration.includes('user_id IS DISTINCT FROM EXCLUDED.user_id'));
 });
+
+test('community moderation and account restrictions are enforced by database triggers', async () => {
+  const moderation = await readFile(new URL('../supabase/migrations/20261212233203_enforce_public_content_moderation_and_member_restrictions.sql', import.meta.url), 'utf8');
+  const profileResubmission = await readFile(new URL('../supabase/migrations/20261212233819_allow_restricted_users_to_resubmit_corrected_profile_images.sql', import.meta.url), 'utf8');
+  const testimonialPolicy = await readFile(new URL('../supabase/migrations/20261212233735_preserve_public_testimonial_wall_with_moderator_control.sql', import.meta.url), 'utf8');
+  for (const trigger of ['guard_blocked_kitchen_posts','guard_blocked_kitchen_post_comments','guard_blocked_community_dish_hearts','guard_blocked_testimonial_hearts','guard_blocked_kitchen_post_hearts','guard_blocked_creator_hearts','guard_blocked_creator_supporters']) {
+    assert.ok(moderation.includes(trigger));
+  }
+  assert.ok(moderation.includes("NEW.moderation_status IS DISTINCT FROM 'pending'"));
+  assert.ok(profileResubmission.includes("NEW.moderation_status = 'pending' OR NEW.moderation_status IS NOT DISTINCT FROM OLD.moderation_status"));
+  assert.ok(testimonialPolicy.includes("status = 'published'"));
+  assert.ok(testimonialPolicy.includes('moderated_at IS NULL'));
+  assert.ok(testimonialPolicy.includes('moderation_note IS NULL'));
+  assert.ok(moderation.includes('creator_hearted_at IS NULL'));
+  assert.ok(moderation.includes('ai_reply IS NULL'));
+});
