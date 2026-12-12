@@ -18,9 +18,12 @@ export default function KitchenSocialFeed({displayName='',userId,ownerUserId,rea
    let postQuery=supabase.from('kitchen_posts').select('*').order('created_at',{ascending:false}).limit(60);
    if(ownerUserId)postQuery=postQuery.eq('owner_user_id',ownerUserId);
    if(readOnly)postQuery=postQuery.eq('visibility','public').eq('moderation_status','approved');
-   const [p,c]=await Promise.all([postQuery,supabase.from('kitchen_post_comments').select('*').order('created_at').limit(500)]);
+   const p=await postQuery;
    if(p.error){setNotice('Could not load posts: '+p.error.message);return;}
    const rows=p.data||[];
+   const sharedPostIds=rows.filter((x:any)=>x.visibility==='public'&&x.moderation_status==='approved').map((x:any)=>x.id);
+   const c=sharedPostIds.length?await supabase.from('kitchen_post_comments').select('*').in('post_id',sharedPostIds).order('created_at').limit(500):{data:[],error:null};
+   if(c.error)setNotice('Post comments could not be loaded: '+c.error.message);
    const {data:hearts,error:heartError}=await supabase.rpc('kitchen_post_heart_counts',{p_post_ids:rows.map((x:any)=>x.id)});
    if(heartError)setNotice('Post heart totals could not be loaded: '+heartError.message);
    const paths=rows.map((x:any)=>x.media_path).filter((path:any):path is string=>Boolean(path));let signedData:any[]=[];
