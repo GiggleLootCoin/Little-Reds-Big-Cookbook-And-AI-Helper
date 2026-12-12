@@ -1225,7 +1225,7 @@ function App() {
       // Never leave the visitor trapped on the loading screen if session storage
       // or the auth service stalls. A late session result can still sign them in.
       finishLoading();
-    }, 10000);
+    }, 4000);
     void supabase.auth.getSession().then(({ data, error }) => {
       if (!alive || authEventObserved) return;
       if (error) console.warn('Could not restore Supabase session:', error.message);
