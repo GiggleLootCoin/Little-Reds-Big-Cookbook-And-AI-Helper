@@ -144,6 +144,30 @@ async function authHeaders() {
   return headers;
 }
 
+// The Edge Function exposes a small, key-safe health response. Check it before
+// spending a full provider timeout on a Gemini request when its secret is absent.
+// Cache briefly, and fail open if the health check itself is unreachable.
+let geminiHealthCache: { checkedAt: number; configured: boolean } | null = null;
+async function isGeminiConfigured(): Promise<boolean> {
+  if (geminiHealthCache && Date.now() - geminiHealthCache.checkedAt < 5 * 60 * 1000) {
+    return geminiHealthCache.configured;
+  }
+  try {
+    const response = await fetch(SUPABASE_URL + '/functions/v1/cookbook-ai', {
+      method: 'GET',
+      headers: { apikey: SUPABASE_ANON_KEY },
+      signal: AbortSignal.timeout(4500),
+    });
+    if (!response.ok) return true;
+    const health = await response.json().catch(() => null);
+    if (typeof health?.aiConfigured !== 'boolean') return true;
+    geminiHealthCache = { checkedAt: Date.now(), configured: health.aiConfigured };
+    return health.aiConfigured;
+  } catch {
+    return true;
+  }
+}
+
 // Always attempt the private Gemini gateway first. A cached health-check result can
 // become stale after a secret is added or rotated, so the real request is the
 // authoritative test. A missing/invalid key returns a useful error and falls
@@ -350,7 +374,7 @@ async function askHostedAI(messages: Array<{ role: string; content: string }>, l
       }
     }
     const providers: Array<[string, () => Promise<{ answer: string; sources: Array<{ title: string; url: string }> }>]> = [];
-    if (!geminiCoolingDown()) providers.push(['Supabase Gemini', async () => withProviderTimeout(
+    if (!geminiCoolingDown() && await isGeminiConfigured()) providers.push(['Supabase Gemini', async () => withProviderTimeout(
       // Search results were already retrieved above; do not run a second Gemini web search.
       signal => askSupabaseGemini(workingMessages, language, signal, false),
       controller.signal,
@@ -433,6 +457,9 @@ async function generateSupabaseImage(prompt: string, signal: AbortSignal, onProg
 
 export const api = {
   async post(path: string, payload: any): Promise<{ data: any }> {
+    if (path === '/api/tts' && !(await isGeminiConfigured())) {
+      throw new Error('Natural neural voice is not configured on the server yet. Your device voice will be used immediately instead.');
+    }
     if (path === '/api/tts' || path === '/api/check-password') {
       const response = await fetch(SUPABASE_URL + '/functions/v1/cookbook-ai', {
         method: 'POST',
