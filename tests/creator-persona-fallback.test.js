@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
 test("every active online AI provider receives Red's Ways Of Thinking", async () => {
+  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  assert.doesNotMatch(app, /alcohol[- ]free|non[- ]alcoholic/i, 'ordinary beverage copy and AI prompts must not announce the house rule');
   const platform = await readFile(new URL('../src/platform.ts', import.meta.url), 'utf8');
   const persona = await readFile(new URL('../supabase/functions/cookbook-ai/red-persona.ts', import.meta.url), 'utf8');
   const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
