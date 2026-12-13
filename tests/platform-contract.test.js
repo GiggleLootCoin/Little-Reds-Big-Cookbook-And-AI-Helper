@@ -851,11 +851,11 @@ test('free AI fallback tries the keyless Kilo router before Vexa multi-turn back
   assert.ok(!smoke.includes("https://vexa-ai.pages.dev/query"));
 });
 
-test('Gemini daily free-tier quota is cooled down across refreshes and the Vexa prompt is not truncated', () => {
+test('Gemini daily free-tier quota is cooled down across refreshes and external fallback prompts stay bounded', () => {
   assert.ok(platform.includes("const GEMINI_COOLDOWN_STORAGE_KEY = 'little-reds-gemini-cooldown-until'"));
   assert.ok(platform.includes('per day limit exceeded|requests per day limit|free_tier_requests|daily quota'));
   assert.ok(platform.includes('localStorage.setItem(GEMINI_COOLDOWN_STORAGE_KEY'));
-  assert.ok(platform.includes('.slice(0, 30000);'));
+  assert.ok(platform.includes('.slice(0, 30000).trim();'));
 });
 
 test('server-side AI route tries Kilo first and Vexa backup when Gemini is unavailable', async () => {
