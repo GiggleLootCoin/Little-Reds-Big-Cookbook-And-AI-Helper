@@ -827,6 +827,11 @@ test('neural voice switches to Lite only on transient server errors, not exhaust
   assert.ok(edge.includes('gemini-3.8-flash-lite-tts'));
 });
 
+test('live AI release smoke accepts a working free backup when Gemini is quota-limited', async () => {
+  const workflow = await readFile(new URL('../.github/workflows/github-pages.yml', import.meta.url), 'utf8');
+  assert.ok(workflow.includes("['gemini', 'kilo-fallback', 'vexa-fallback'].includes(data.mode)"));
+});
+
 test('slow Gemini requests are cooled down instead of delaying every later reply', async () => {
   const platform = await readFile(new URL('../src/platform.ts', import.meta.url), 'utf8');
   assert.ok(platform.includes("markGeminiCooldown('Gemini request timed out.', 60 * 1000)"));
