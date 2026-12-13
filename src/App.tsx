@@ -2612,7 +2612,7 @@ function App() {
               />
               <img
                 className="winter-fireplace-gif"
-                src={appImage('1796534781944.gif')}
+                src={appImage('1796534781944.gif') + '?v=20261208-3'}
                 alt=""
                 aria-hidden="true"
                 fetchPriority="high"
@@ -3798,7 +3798,7 @@ function App() {
                   <Send size={18} />
                 </button>
               </form>
-              <small className="source-note">For extra reading, the Reference Shelf links to the original source material behind selected food-storage and cooking notes. Free backup AI may route recent messages to external model providers that can log prompts; avoid sharing passwords or confidential details.</small>
+              <small className="source-note">For extra reading, the Reference Shelf links to the original source material behind selected food-storage and cooking notes. Free backup AI may route recent messages to external model providers that can log prompts and outputs; avoid sharing passwords or confidential details.</small>
             </section>
           </div>
           <section className="image-studio">
