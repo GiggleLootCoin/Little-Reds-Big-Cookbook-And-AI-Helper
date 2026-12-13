@@ -61,7 +61,7 @@ async function askVexaAI(messages: Array<{ role: string; content: string }>, sig
     .filter(message => message.role === 'system')
     .map(message => message.content)
     .join('\n\n')
-    .slice(0, 18000);
+    .slice(0, 30000);
   const history = messages
     .filter(message => message.role !== 'system')
     .slice(-12)
