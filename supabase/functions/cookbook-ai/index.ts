@@ -239,13 +239,18 @@ function makeContents(messages: any[]) {
   })).filter((m) => m.parts[0].text.trim());
 }
 
-function externalFallbackSystem(system: string): string {
+function externalFallbackSystem(system: string, messages: any[] = []): string {
   let safe = cleanText(system, 30000);
   for (const marker of ["USER-APPROVED SAVED MEMORIES.", "CONFIDENTIAL CONTEXT FOR THE AUTHENTICATED CREATOR ONLY."]) {
     const index = safe.indexOf(marker);
     if (index >= 0) safe = safe.slice(0, index);
   }
-  return safe.trim();
+  const additional = messages
+    .filter((message) => message && message.role === "system" && typeof message.content === "string")
+    .map((message) => cleanText(message.content, 20000))
+    .filter((content) => content && content !== safe && !content.includes("USER-APPROVED SAVED MEMORIES.") &&
+      !content.includes("CONFIDENTIAL CONTEXT FOR THE AUTHENTICATED CREATOR ONLY."));
+  return [safe, ...additional].filter(Boolean).join("\\n\\n").slice(0, 30000).trim();
 }
 
 async function kiloChatFallback(messages: any[], system: string): Promise<string> {
@@ -258,7 +263,7 @@ async function kiloChatFallback(messages: any[], system: string): Promise<string
     }))
     .filter((message) => message.content.trim());
   if (!history.some((message) => message.role === "user")) throw new Error("The conversation has no user message for Kilo.");
-  const safeSystem = externalFallbackSystem(system);
+  const safeSystem = externalFallbackSystem(system, messages);
   const response = await fetch("https://ai-gateway.kilo.ai/api/v1/chat/completions", {
     method: "POST",
     headers: { "Content-Type": "application/json", "Accept": "application/json" },
@@ -316,7 +321,7 @@ async function vexaChatFallback(messages: any[], system: string): Promise<string
     headers: { "Content-Type": "application/json", "Accept": "text/event-stream" },
     body: JSON.stringify({
       model: "vexa",
-      messages: [{ role: "system", content: externalFallbackSystem(system) }, ...history],
+      messages: [{ role: "system", content: externalFallbackSystem(system, messages) }, ...history],
     }),
     signal: AbortSignal.timeout(18000),
   });
