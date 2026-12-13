@@ -54,45 +54,32 @@ Use only tools and capabilities actually available in this app. Never claim to h
 `;
 
 async function askVexaAI(messages: Array<{ role: string; content: string }>, signal: AbortSignal) {
-  const response = await fetch('https://vexa-ai.pages.dev/chat', {
+  // Vexa's documented /query endpoint returns a complete JSON reply. This is
+  // more reliable for the non-streaming fallback than depending on SSE chunks.
+  const system = messages.find(message => message.role === 'system')?.content || '';
+  const history = messages.filter(message => message.role !== 'system').slice(-10);
+  const transcript = history.map(message => message.role.toUpperCase() + ':\n' + message.content.slice(0, 5000)).join('\n\n');
+  const combined = [
+    system ? 'SYSTEM INSTRUCTIONS:\n' + system.slice(0, 12000) : '',
+    'CONVERSATION:\n' + transcript,
+    'Answer the latest user message directly and continue the conversation.',
+  ].filter(Boolean).join('\n\n');
+  const prompt = combined.length > 24000 ? combined.slice(0, 12000) + '\n\n' + combined.slice(-12000) : combined;
+  const response = await fetch('https://vexa-ai.pages.dev/query', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream' },
-    body: JSON.stringify({ model: 'vexa', messages }),
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({ model: 'vexa', prompt }),
     signal,
   });
-  if (!response.ok) {
-    const detail = await response.text().catch(() => '');
-    throw new Error('Vexa AI returned HTTP ' + response.status + ': ' + detail.slice(0, 180));
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok || result?.success !== true || typeof result?.response !== 'string' || !result.response.trim()) {
+    throw new Error('Vexa AI returned HTTP ' + response.status + ': ' + String(result?.error || result?.detail || 'No usable reply.'));
   }
-  if (!response.body) throw new Error('The AI provider returned no response stream.');
-  const reader = response.body.getReader();
-  const decoder = new TextDecoder();
-  let buffer = '';
-  let answer = '';
-  while (true) {
-    const { done, value } = await reader.read();
-    buffer += decoder.decode(value || new Uint8Array(), { stream: !done });
-    if (done) buffer += '\n';
-    const lines = buffer.split(/\r?\n/);
-    buffer = lines.pop() || '';
-    for (const line of lines) {
-      if (!line.startsWith('data:') || line.includes('[DONE]')) continue;
-      const payload = line.slice(5).trim();
-      if (!payload) continue;
-      let event: any;
-      try { event = JSON.parse(payload); } catch { continue; }
-      if (event?.error) throw new Error(event.error.message || 'The AI provider reported an error.');
-      const chunk = event?.choices?.[0]?.delta?.content;
-      if (typeof chunk === 'string') answer += chunk;
-    }
-    if (done) break;
-  }
-  if (!answer.trim()) throw new Error('The AI provider returned an empty reply.');
-  return answer.trim();
+  return result.response.trim();
 }
 
 async function askKiloAI(messages: Array<{ role: string; content: string }>, signal: AbortSignal) {
-  const response = await fetch('https://api.kilo.ai/api/gateway/chat/completions', {
+  const response = await fetch('https://ai-gateway.kilo.ai/api/v1/chat/completions', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
     body: JSON.stringify({ model: 'kilo-auto/free', messages, temperature: 0.65, max_tokens: 1000, stream: false }),
@@ -198,48 +185,17 @@ function languageLabel(value: string) {
 }
 
 async function askVexaImage(image: string, mimeType: string, question: string, signal: AbortSignal) {
-  const response = await fetch('https://vexa-ai.pages.dev/chat', {
+  const response = await fetch('https://vexa-ai.pages.dev/visual', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream' },
-    body: JSON.stringify({
-      model: 'vexa',
-      messages: [{ role: 'user', content: [
-        { type: 'text', text: question },
-        { type: 'image_url', image_url: { url: 'data:' + mimeType + ';base64,' + image } },
-      ] }],
-    }),
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({ prompt: question, image_base64: image, mime_type: mimeType, template: 'summary' }),
     signal,
   });
-  if (!response.ok || !response.body) {
-    const detail = await response.text().catch(() => '');
-    throw new Error('Vexa photo analysis returned HTTP ' + response.status + ': ' + detail.slice(0, 180));
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok || result?.success !== true || typeof result?.response !== 'string' || !result.response.trim()) {
+    throw new Error('Vexa photo analysis returned HTTP ' + response.status + ': ' + String(result?.error || result?.detail || 'No usable image analysis.'));
   }
-  const reader = response.body.getReader();
-  const decoder = new TextDecoder();
-  let buffer = '';
-  let answer = '';
-  while (true) {
-    const { done, value } = await reader.read();
-    buffer += decoder.decode(value || new Uint8Array(), { stream: !done });
-    if (done) buffer += '\n';
-    const lines = buffer.split(/\r?\n/);
-    buffer = lines.pop() || '';
-    for (const line of lines) {
-      if (!line.startsWith('data:') || line.includes('[DONE]')) continue;
-      try {
-        const event = JSON.parse(line.slice(5).trim());
-        if (event?.error) throw new Error(event.error.message || 'Vexa photo analysis failed.');
-        const chunk = event?.choices?.[0]?.delta?.content;
-        if (typeof chunk === 'string') answer += chunk;
-      } catch (error: any) {
-        if (error instanceof SyntaxError) continue;
-        throw error;
-      }
-    }
-    if (done) break;
-  }
-  if (!answer.trim()) throw new Error('Vexa returned no image-aware reply.');
-  return answer.trim();
+  return result.response.trim();
 }
 
 async function askKiloImage(image: string, mimeType: string, question: string, signal: AbortSignal) {
