@@ -605,10 +605,17 @@ Deno.serve(async (req: Request) => {
         return reply({ answer: result.answer, sources: result.sources, mode: "gemini", thinkingLevel });
       } catch (primaryError) {
         const primaryMessage = primaryError instanceof Error ? primaryError.message : "Gemini is temporarily unavailable.";
+        const fallbackReason = /per day limit exceeded|requests per day limit|free_tier_requests|daily quota/i.test(primaryMessage)
+          ? "daily quota exhausted"
+          : /Gemini returned HTTP 429/i.test(primaryMessage)
+            ? "provider rate limited"
+            : /Gemini returned HTTP 503|Gemini returned HTTP 502/i.test(primaryMessage)
+              ? "provider overloaded"
+              : "primary provider unavailable";
         console.warn("cookbook-ai: Gemini unavailable; trying the free multi-turn Vexa fallback.");
         try {
           const answer = await vexaChatFallback(incomingMessages, system);
-          return reply({ answer, sources: [], mode: "vexa-fallback", fallbackReason: "primary-provider-unavailable" });
+          return reply({ answer, sources: [], mode: "vexa-fallback", fallbackReason });
         } catch (fallbackError) {
           const fallbackMessage = fallbackError instanceof Error ? fallbackError.message : "Vexa is temporarily unavailable.";
           console.error("cookbook-ai: free Vexa fallback also failed:", fallbackMessage.slice(0, 240));
