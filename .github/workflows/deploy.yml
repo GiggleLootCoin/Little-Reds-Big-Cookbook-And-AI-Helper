@@ -188,7 +188,7 @@ jobs:
           const prompt = 'Reply with exactly the words LIVE_AI_OK';
           const attempts = [
             async () => {
-              const response = await fetch('https://api.kilo.ai/api/gateway/chat/completions', {
+              const response = await fetch('https://ai-gateway.kilo.ai/api/v1/chat/completions', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
                 body: JSON.stringify({ model: 'kilo-auto/free', messages: [{ role: 'user', content: prompt }], temperature: 0, max_tokens: 32, stream: false }),
@@ -203,21 +203,17 @@ jobs:
               return ['Kilo', answer.trim()];
             },
             async () => {
-              const response = await fetch('https://vexa-ai.pages.dev/chat', {
+              const response = await fetch('https://vexa-ai.pages.dev/query', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream' },
-                body: JSON.stringify({ model: 'vexa', messages: [{ role: 'user', content: prompt }] }),
+                headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                body: JSON.stringify({ model: 'vexa', prompt }),
                 signal: AbortSignal.timeout(25000)
               });
-              if (!response.ok) throw new Error('Vexa HTTP ' + response.status);
+              const data = await response.json().catch(() => ({}));
+              if (!response.ok || data?.success !== true || typeof data?.response !== 'string' || !data.response.trim()) throw new Error('Vexa HTTP ' + response.status + ': ' + (data?.error || 'No answer returned'));
               const cors = response.headers.get('access-control-allow-origin');
               if (cors !== '*' && cors !== 'https://gigglelootcoin.github.io') throw new Error('Vexa does not expose the browser CORS permission this app needs.');
-              const raw = await response.text();
-              const answer = raw.split(/\r?\n/).filter(line => line.startsWith('data:') && !line.includes('[DONE]')).map(line => {
-                try { return JSON.parse(line.slice(5).trim())?.choices?.[0]?.delta?.content || ''; } catch { return ''; }
-              }).join('').trim();
-              if (!answer) throw new Error('Vexa returned no answer');
-              return ['Vexa', answer];
+              return ['Vexa', data.response.trim()];
             }
           ];
           const failures = [];
