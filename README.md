@@ -38,7 +38,7 @@ The public cookbook can be browsed without creating an account and is not behind
 
 ## AI services and availability
 
-The app uses the private Supabase `cookbook-ai` Edge Function as its hosted AI gateway. The function uses Gemini when the private `GEMINI_API_KEY` secret is available in Supabase. If it is not configured or cannot answer, the app can use available community AI fallbacks.
+The app uses the private Supabase `cookbook-ai` Edge Function as its hosted AI gateway. The function uses Gemini when the private `GEMINI_API_KEY` secret is available in Supabase. If Gemini is unavailable or its free quota is exhausted, the browser falls back to Vexa's multi-turn `/chat` endpoint using the Pollinations GPT-OSS model `pol-openai-fast`, which supports conversation history and system instructions. If online providers are unavailable, the clearly labelled offline kitchen helper remains available.
 
 Live web search uses keyless DuckDuckGo, Wiby and Search My Site providers. If providers are blocked or unavailable, the assistant says so and never invents sources.
 
@@ -102,7 +102,7 @@ The push workflow runs automated tests, TypeScript checks, production builds and
 ## Guest AI, section photography and installation
 
 - The public cookbook, Red’s AI Helper, voice controls and device-local recipe tools are available without creating an account. Signing in is optional.
-- Online AI tries the configured Supabase/Gemini route first, then the free Vexa and Kilo providers if Gemini is unavailable. Live web search attempts the keyless DuckDuckGo, Wiby, Search My Site and Bing RSS providers; availability depends on those providers, and the assistant marks answers as not live-verified whenever search cannot return usable sources. When all online AI providers are unavailable, only the clearly labelled limited offline kitchen helper remains.
+- Online AI tries the configured Supabase/Gemini route first, then the free Vexa multi-turn chat fallback using Pollinations GPT-OSS (`pol-openai-fast`) if Gemini is unavailable. Live web search attempts the keyless DuckDuckGo, Wiby, Search My Site and Bing RSS providers; availability depends on those providers, and the assistant marks answers as not live-verified whenever search cannot return usable sources. When all online AI providers are unavailable, only the clearly labelled limited offline kitchen helper remains.
 - Section photographs for growing, spices, cooking, pantry skills, baking and seasonal knowledge are bundled locally during the build. The build checks that referenced food photographs and the branded SVG app icon exist before publishing.
 - Photo credits are generated at `photo-credits.html`. The app can be installed as a browser-based Android app; online AI, web search and image services still require an internet connection.
 
