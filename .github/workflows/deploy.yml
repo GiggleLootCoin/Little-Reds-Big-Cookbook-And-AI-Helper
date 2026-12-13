@@ -198,8 +198,13 @@ jobs:
               if (!response.ok) throw new Error('Kilo HTTP ' + response.status);
               const cors = response.headers.get('access-control-allow-origin');
               if (cors !== '*' && cors !== 'https://gigglelootcoin.github.io') throw new Error('Kilo does not expose the browser CORS permission this app needs.');
-              const answer = data?.choices?.[0]?.message?.content;
-              if (typeof answer !== 'string' || !answer.trim()) throw new Error('Kilo returned no answer');
+              const rawAnswer = data?.choices?.[0]?.message?.content;
+              const answer = typeof rawAnswer === 'string'
+                ? rawAnswer
+                : Array.isArray(rawAnswer)
+                  ? rawAnswer.map(part => typeof part === 'string' ? part : typeof part?.text === 'string' ? part.text : '').join('')
+                  : String(data?.choices?.[0]?.text || data?.answer || data?.output_text || '');
+              if (!answer.trim()) throw new Error('Kilo returned no answer: ' + JSON.stringify(data).slice(0, 300));
               return ['Kilo', answer.trim()];
             },
             async () => {
