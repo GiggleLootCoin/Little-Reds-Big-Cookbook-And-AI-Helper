@@ -100,11 +100,7 @@ async function askVexaAI(messages: Array<{ role: string; content: string }>, sig
   // Use Vexa's documented multi-turn SSE endpoint. /query is single-turn
   // only, so flattening the conversation into one prompt loses normal chat
   // behaviour and makes system guidance unreliable.
-  const system = messages
-    .filter(message => message.role === 'system')
-    .map(message => message.content)
-    .join('\n\n')
-    .slice(0, 30000);
+  const system = externalFallbackSystem(messages);
   const history = messages
     .filter(message => message.role !== 'system')
     .slice(-12)
