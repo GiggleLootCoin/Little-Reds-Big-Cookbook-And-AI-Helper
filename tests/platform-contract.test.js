@@ -13,7 +13,6 @@ test('browser client calls the existing private Supabase AI function', () => {
   assert.ok(platform.includes('payload: { messages, webSearch, language: languageLabel(language) }'));
   assert.ok(platform.includes("['Supabase Gemini', async () =>"));
   assert.ok(platform.indexOf("['Supabase Gemini'") < platform.indexOf("['Vexa AI'"));
-  assert.ok(platform.indexOf("['Vexa AI'") < platform.indexOf("['Kilo free model router'"));
   assert.doesNotMatch(platform, /GEMINI_API_KEY\s*[:=]/);
 });
 
@@ -236,7 +235,7 @@ test('privacy wording does not falsely promise developer-inaccessible cloud stor
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   assert.ok(app.includes('Heart-saved favourites, recipes, chat history and gallery images are stored locally'));
   assert.ok(app.includes('Signed-in saved memories sync privately to that account; guest memories remain on this device.'));
-  assert.ok(app.includes('Photo analysis may send the photo and your question to Gemini, Kilo or Vexa'));
+  assert.ok(app.includes('Photo analysis may send the photo and your question to Gemini or Vexa'));
   assert.ok(app.includes('Their own terms, privacy policies, retention and data-use practices apply'));
   assert.ok(app.includes('These items are not all synced across devices, so keep a backup of anything important.'));
 });
@@ -418,12 +417,12 @@ test('sign-up and password recovery do not impose a custom password minimum or d
   assert.ok(auth.includes('supabase.auth.signInWithPassword({'));
   assert.ok(auth.includes('supabase.auth.updateUser({ password: newPassword })'));
 });
-test('photo analysis has timed Gemini, free Kilo vision and Vexa fallbacks', () => {
-  assert.ok(platform.includes('async function askKiloImage'));
-  assert.ok(platform.includes("model: 'nvidia/nemotron-3.5-super-vl:free'"));
-  assert.ok(platform.includes("mode: 'kilo-free-vision'"));
+test('photo analysis has timed Gemini and verified Vexa visual fallback', () => {
+  assert.ok(platform.includes('async function askVexaImage'));
+  assert.ok(platform.includes("https://vexa-ai.pages.dev/visual"));
   assert.ok(platform.includes("mode: 'vexa-photo-analysis'"));
   assert.ok(platform.includes('Photo analysis is temporarily unavailable.'));
+  assert.ok(!platform.includes('askKiloImage'));
 });
 
 
@@ -827,20 +826,16 @@ test('neural voice switches to Lite only on transient server errors, not exhaust
   assert.ok(edge.includes('gemini-3.8-flash-lite-tts'));
 });
 
-test('free fallback providers use their current documented browser-compatible endpoints', async () => {
+test('free AI fallback uses the verified browser-compatible Vexa endpoints only', async () => {
   const platform = await readFile(new URL('../src/platform.ts', import.meta.url), 'utf8');
   assert.ok(platform.includes("https://vexa-ai.pages.dev/query"));
   assert.ok(platform.includes("https://vexa-ai.pages.dev/visual"));
-  assert.ok(platform.includes("https://ai-gateway.kilo.ai/api/v1/chat/completions"));
-  assert.ok(platform.includes("askKiloAI(workingMessages, signal), controller.signal, 25000"));
-  assert.ok(platform.includes("Array.isArray(rawAnswer)"));
   assert.ok(platform.includes("image_base64: image"));
-  assert.ok(!platform.includes("https://api.kilo.ai/api/gateway/chat/completions"));
+  assert.ok(!platform.includes("Kilo free model router"));
+  assert.ok(!platform.includes("ai-gateway.kilo.ai"));
   assert.ok(!platform.includes("https://vexa-ai.pages.dev/chat"));
   const workflow = await readFile(new URL('../.github/workflows/deploy.yml', import.meta.url), 'utf8');
-  assert.ok(workflow.includes("https://ai-gateway.kilo.ai/api/v1/chat/completions"));
   assert.ok(workflow.includes("https://vexa-ai.pages.dev/query"));
-  assert.ok(workflow.includes("Array.isArray(rawAnswer)"));
-  assert.ok(!workflow.includes("https://api.kilo.ai/api/gateway/chat/completions"));
+  assert.ok(!workflow.includes("ai-gateway.kilo.ai"));
   assert.ok(!workflow.includes("https://vexa-ai.pages.dev/chat"));
 });
