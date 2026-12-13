@@ -851,6 +851,8 @@ test('free AI fallback tries the keyless Kilo router before Vexa multi-turn back
   assert.ok(workflow.includes('node scripts/free-provider-smoke.mjs'));
   assert.ok(smoke.includes("https://ai-gateway.kilo.ai/api/v1/chat/completions"));
   assert.ok(smoke.includes("kilo-auto/free"));
+  assert.ok(smoke.includes('forceFreeFallback: true'));
+  assert.ok(smoke.includes('LIVE_EDGE_FALLBACK_OK'));
   assert.ok(smoke.includes("https://vexa-ai.pages.dev/chat"));
   assert.ok(smoke.includes("model: 'vexa'"));
   assert.ok(!smoke.includes("https://vexa-ai.pages.dev/query"));
