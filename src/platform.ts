@@ -433,6 +433,10 @@ async function askHostedAI(messages: Array<{ role: string; content: string }>, l
         winner = { name, result: await run() };
         break;
       } catch (error: any) {
+        const detail = String(error?.name || '') + ' ' + String(error?.message || '');
+        if (name === 'Supabase Gemini' && /abort|timeout|timed out/i.test(detail)) {
+          markGeminiCooldown('Gemini request timed out.', 60 * 1000);
+        }
         failures.push(name + ': ' + String(error?.message || 'unavailable').slice(0, 180));
       }
     }
