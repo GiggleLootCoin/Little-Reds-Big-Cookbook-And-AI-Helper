@@ -242,7 +242,7 @@ test('food photo resolver serves locally bundled food images', async () => {
 });
 
 test('cookbook copy avoids microwave, air-fryer and crisp wording by default', async () => {
-  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
   assert.doesNotMatch(app, /microwave|air[- ]fryer|crisp/i);
 });
 
