@@ -199,7 +199,7 @@ async function askVexaImage(image: string, mimeType: string, question: string, s
 }
 
 async function askKiloImage(image: string, mimeType: string, question: string, signal: AbortSignal) {
-  const response = await fetch('https://api.kilo.ai/api/gateway/chat/completions', {
+  const response = await fetch('https://ai-gateway.kilo.ai/api/v1/chat/completions', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
     body: JSON.stringify({
