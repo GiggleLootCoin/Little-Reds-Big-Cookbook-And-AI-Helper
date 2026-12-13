@@ -826,3 +826,13 @@ test('neural voice switches to Lite only on transient server errors, not exhaust
   assert.ok(edge.includes('A 429 quota response must not trigger a second request'));
   assert.ok(edge.includes('gemini-3.8-flash-lite-tts'));
 });
+
+test('free fallback providers use their current documented browser-compatible endpoints', async () => {
+  const platform = await readFile(new URL('../src/platform.ts', import.meta.url), 'utf8');
+  assert.ok(platform.includes("https://vexa-ai.pages.dev/query"));
+  assert.ok(platform.includes("https://vexa-ai.pages.dev/visual"));
+  assert.ok(platform.includes("https://ai-gateway.kilo.ai/api/v1/chat/completions"));
+  assert.ok(platform.includes("image_base64: image"));
+  assert.ok(!platform.includes("https://api.kilo.ai/api/gateway/chat/completions"));
+  assert.ok(!platform.includes("https://vexa-ai.pages.dev/chat"));
+});
