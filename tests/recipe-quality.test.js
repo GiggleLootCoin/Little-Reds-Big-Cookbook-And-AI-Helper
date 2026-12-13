@@ -243,7 +243,7 @@ test('food photo resolver serves locally bundled food images', async () => {
 
 test('cookbook copy avoids microwave, air-fryer and crisp wording by default', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
-  assert.doesNotMatch(app, /microwave|air[- ]fryer|\\bcrisp(?:y|ness)?\\b/i);
+  assert.doesNotMatch(app, /microwave|air[- ]fryer|crisp/i);
 });
 
 test('all four curated beverage collections have their own photograph without a policy disclaimer', async () => {
