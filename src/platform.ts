@@ -89,8 +89,13 @@ async function askKiloAI(messages: Array<{ role: string; content: string }>, sig
   if (!response.ok) throw new Error('Kilo free AI returned HTTP ' + response.status + ': ' + raw.slice(0, 180));
   let result: any;
   try { result = JSON.parse(raw); } catch { throw new Error('Kilo returned an unreadable response.'); }
-  const answer = result?.choices?.[0]?.message?.content;
-  if (typeof answer !== 'string' || !answer.trim()) throw new Error('Kilo returned an empty reply.');
+  const rawAnswer = result?.choices?.[0]?.message?.content;
+  const answer = typeof rawAnswer === 'string'
+    ? rawAnswer
+    : Array.isArray(rawAnswer)
+      ? rawAnswer.map((part: any) => typeof part === 'string' ? part : typeof part?.text === 'string' ? part.text : '').join('')
+      : String(result?.choices?.[0]?.text || result?.answer || result?.output_text || '');
+  if (!answer.trim()) throw new Error('Kilo returned an empty reply: ' + JSON.stringify(result).slice(0, 240));
   return answer.trim();
 }
 
