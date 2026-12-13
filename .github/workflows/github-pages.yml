@@ -72,6 +72,7 @@ jobs:
             console.warn('GEMINI_API_KEY is not visible to this Edge Function. The cookbook may use its community fallback providers instead.');
           }
           NODE
+      # One-off free-provider probe; [provider-smoke] runs one small keyless test request without calling Gemini.
       - name: Verify free AI fallback and keyless web search in a real browser-compatible response
         if: contains(github.event.head_commit.message, '[provider-smoke]')
         run: node scripts/free-provider-smoke.mjs
