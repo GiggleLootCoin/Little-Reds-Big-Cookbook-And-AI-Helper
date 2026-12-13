@@ -151,13 +151,34 @@ const SUPABASE_ANON_KEY = 'sb_publishable_QSgJJB_LAF_gvJT-caLPXA_tqnMBt-H';
 const LIVE_WEB_SEARCH_ENABLED = true;
 
 let geminiCooldownUntil = 0;
+const GEMINI_COOLDOWN_STORAGE_KEY = 'little-reds-gemini-cooldown-until';
 function geminiCoolingDown() {
-  return Date.now() < geminiCooldownUntil;
+  if (Date.now() < geminiCooldownUntil) return true;
+  // Preserve a provider's daily-quota cooldown across refreshes and PWA restarts.
+  try {
+    const savedUntil = Number(localStorage.getItem(GEMINI_COOLDOWN_STORAGE_KEY) || 0);
+    if (savedUntil > Date.now()) {
+      geminiCooldownUntil = savedUntil;
+      return true;
+    }
+    if (savedUntil) localStorage.removeItem(GEMINI_COOLDOWN_STORAGE_KEY);
+  } catch {
+    // Private browsing or storage restrictions must not stop the AI fallback.
+  }
+  return false;
 }
 function markGeminiCooldown(detail: string, fallbackMs = 10 * 60 * 1000) {
+  const dailyQuotaExhausted = /per day limit exceeded|requests per day limit|free_tier_requests|daily quota/i.test(detail);
   const retry = detail.match(/"retryDelay"\s*:\s*"([0-9.]+)s"/i);
-  const delayMs = retry ? Number(retry[1]) * 1000 : fallbackMs;
+  // A daily free-tier quota will not recover in ten minutes. Avoid repeatedly
+  // spending requests on a model that has already said its daily allowance is gone.
+  const delayMs = dailyQuotaExhausted ? 24 * 60 * 60 * 1000 : retry ? Number(retry[1]) * 1000 : fallbackMs;
   geminiCooldownUntil = Math.max(geminiCooldownUntil, Date.now() + Math.min(delayMs, 24 * 60 * 60 * 1000));
+  try {
+    localStorage.setItem(GEMINI_COOLDOWN_STORAGE_KEY, String(geminiCooldownUntil));
+  } catch {
+    // The in-memory cooldown still protects this open session.
+  }
 }
 
 async function authHeaders() {
