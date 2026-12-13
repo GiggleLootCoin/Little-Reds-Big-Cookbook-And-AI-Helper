@@ -339,7 +339,7 @@ test('Gemini gateway preserves the cookbook system prompt and reports keyless se
   assert.ok(edge.includes('thinkingLevel: opts.thinkingLevel ?? "LOW"'), 'Everyday chat must default to fast low-latency reasoning.');
   assert.ok(edge.includes('deepReasoning ? "HIGH" : mediumReasoning ? "MEDIUM" : "LOW"'), 'Complex requests must retain adaptive medium/high reasoning.');
   assert.ok(edge.includes('const systemMessage = incomingMessages.find'));
-  assert.ok(edge.includes('cleanText(systemMessage?.content, 12000)'));
+  assert.ok(edge.includes('cleanText(systemMessage?.content, 28000)'));
   assert.ok(!edge.includes('google_search'));
   assert.ok(edge.includes('liveSearchAvailable: true'));
   assert.ok(edge.includes('searchProvider: "DuckDuckGo/Wiby/Search My Site/Bing RSS"'));
