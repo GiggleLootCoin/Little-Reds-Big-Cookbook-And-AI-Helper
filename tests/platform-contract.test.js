@@ -865,3 +865,13 @@ test('server-side AI route falls back to Vexa multi-turn chat when Gemini is una
   assert.ok(edge.includes('Gemini unavailable; trying the free multi-turn Vexa fallback.'));
   assert.ok(edge.includes('cleanText(systemMessage?.content, 28000)'));
 });
+
+test('server-reported Vexa recovery starts the correct Gemini cooldown and preserves its mode', async () => {
+  assert.ok(platform.includes("result?.mode === 'vexa-fallback'"));
+  assert.ok(platform.includes("String(result?.fallbackReason || 'primary provider unavailable')"));
+  assert.ok(platform.includes("mode: result.mode ||"));
+  const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
+  assert.ok(edge.includes('daily quota exhausted'));
+  assert.ok(edge.includes('provider rate limited'));
+  assert.ok(edge.includes('mode: "vexa-fallback", fallbackReason'));
+});
