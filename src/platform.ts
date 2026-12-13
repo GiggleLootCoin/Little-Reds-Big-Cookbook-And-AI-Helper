@@ -350,7 +350,7 @@ async function askHostedAI(messages: Array<{ role: string; content: string }>, l
         sources: [],
       })],
       ['Kilo free model router', async () => ({
-        answer: await withProviderTimeout(signal => askKiloAI(workingMessages, signal), controller.signal, 12000),
+        answer: await withProviderTimeout(signal => askKiloAI(workingMessages, signal), controller.signal, 25000),
         sources: [],
       })],
     );
