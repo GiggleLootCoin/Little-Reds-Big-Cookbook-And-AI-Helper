@@ -288,6 +288,69 @@ async function kiloChatFallback(messages: any[], system: string): Promise<string
   return answer.trim();
 }
 
+async function vexaChatFallback(messages: any[], system: string): Promise<string> {
+  const history = messages
+    .filter((message) => message && (message.role === "user" || message.role === "assistant" || message.role === "model") && typeof message.content === "string")
+    .slice(-12)
+    .map((message) => ({
+      role: message.role === "assistant" || message.role === "model" ? "assistant" : "user",
+      content: cleanText(message.content, 8000),
+    }))
+    .filter((message) => message.content.trim());
+  if (!history.some((message) => message.role === "user")) {
+    throw new Error("The conversation has no user message for the free fallback.");
+  }
+  const response = await fetch("https://vexa-ai.pages.dev/chat", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "text/event-stream" },
+    body: JSON.stringify({
+      model: "vexa",
+      messages: [{ role: "system", content: externalFallbackSystem(system, messages) }, ...history],
+    }),
+    signal: AbortSignal.timeout(12000),
+  });
+  if (!response.ok || !response.body) {
+    const detail = (await response.text().catch(() => "")).slice(0, 240);
+    throw new Error("Vexa chat returned HTTP " + response.status + (detail ? ": " + detail : "."));
+  }
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = "";
+  let answer = "";
+  let finished = false;
+  const consumeLine = (line: string) => {
+    if (!line.startsWith("data:")) return;
+    const data = line.slice(5).trim();
+    if (!data) return;
+    if (data === "[DONE]") { finished = true; return; }
+    let event: any;
+    try { event = JSON.parse(data); }
+    catch { throw new Error("Vexa returned a malformed chat event."); }
+    if (event?.error?.message) throw new Error("Vexa chat: " + String(event.error.message).slice(0, 220));
+    const chunk = event?.choices?.[0]?.delta?.content;
+    if (typeof chunk === "string") answer += chunk;
+    if (event?.choices?.[0]?.finish_reason === "error") {
+      throw new Error("Vexa ended the chat response with an error.");
+    }
+  };
+  try {
+    while (!finished) {
+      const part = await reader.read();
+      if (part.done) break;
+      buffer += decoder.decode(part.value, { stream: true });
+      const lines = buffer.split(/\r?\n/);
+      buffer = lines.pop() || "";
+      for (const line of lines) consumeLine(line);
+    }
+    buffer += decoder.decode();
+    if (buffer.trim()) consumeLine(buffer.trim());
+  } finally {
+    reader.releaseLock();
+  }
+  if (!answer.trim()) throw new Error("Vexa returned an empty chat answer.");
+  return answer.trim();
+}
+
 async function freeChatFallback(messages: any[], system: string): Promise<{ answer: string; provider: "kilo" | "vexa" }> {
   let vexaFailure = "Vexa was unavailable.";
   try {
