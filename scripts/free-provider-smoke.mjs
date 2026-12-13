@@ -52,7 +52,7 @@ try {
       max_tokens: 24,
       stream: false,
     }),
-    signal: AbortSignal.timeout(25000),
+    signal: AbortSignal.timeout(9000),
   });
   const raw = await kiloResponse.text();
   if (!kiloResponse.ok) throw new Error('HTTP ' + kiloResponse.status + ': ' + raw.slice(0, 180));
