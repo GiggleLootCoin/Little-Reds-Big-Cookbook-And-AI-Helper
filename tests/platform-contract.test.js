@@ -848,11 +848,11 @@ test('slow Gemini requests are cooled down instead of delaying every later reply
 });
 
 // [provider-smoke] [tts-smoke] Run one live free-fallback and cloud-voice verification.
-test('free AI fallback tries the keyless Kilo router before Vexa multi-turn backup', async () => {
+test('free AI fallback tries Vexa first and Kilo Auto Free as backup', async () => {
   const platform = await readFile(new URL('../src/platform.ts', import.meta.url), 'utf8');
   assert.ok(platform.includes("https://ai-gateway.kilo.ai/api/v1/chat/completions"));
   assert.ok(platform.includes("model: 'kilo-auto/free'"));
-  assert.ok(platform.indexOf("['Kilo free model router'") < platform.indexOf("['Vexa AI'"));
+  assert.ok(platform.indexOf("['Vexa AI'") < platform.indexOf("['Kilo free model router'"));
   assert.ok(platform.includes("function externalFallbackSystem"));
   assert.ok(platform.includes("USER-APPROVED SAVED MEMORIES."));
   assert.ok(platform.includes("CONFIDENTIAL CONTEXT FOR THE AUTHENTICATED CREATOR ONLY."));
@@ -881,7 +881,7 @@ test('Gemini daily free-tier quota is cooled down across refreshes and external 
   assert.ok(platform.includes('.slice(0, 30000).trim();'));
 });
 
-test('server-side AI route tries Kilo first and Vexa backup when Gemini is unavailable', async () => {
+test('server-side AI route tries Vexa first and Kilo backup when Gemini is unavailable', async () => {
   const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
   assert.ok(edge.includes('async function kiloChatFallback'));
   assert.ok(edge.includes('https://ai-gateway.kilo.ai/api/v1/chat/completions'));
@@ -890,7 +890,7 @@ test('server-side AI route tries Kilo first and Vexa backup when Gemini is unava
   assert.ok(edge.includes('https://vexa-ai.pages.dev/chat'));
   assert.ok(edge.includes('model: "vexa"'));
   assert.ok(edge.includes('mode: "kilo-fallback"') || edge.includes('fallback.provider + "-fallback"'));
-  assert.ok(edge.includes('Gemini unavailable; trying Kilo free router, then Vexa backup.'));
+  assert.ok(edge.includes('Gemini unavailable; trying Vexa first, then Kilo Auto Free.'));
   assert.ok(edge.includes('function externalFallbackSystem'));
   assert.ok(edge.includes('CONFIDENTIAL CONTEXT FOR THE AUTHENTICATED CREATOR ONLY.'));
   assert.ok(edge.includes('cleanText(systemMessage?.content, 28000)'));
