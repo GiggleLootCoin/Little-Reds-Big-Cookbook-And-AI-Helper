@@ -420,15 +420,15 @@ async function askHostedAI(messages: Array<{ role: string; content: string }>, l
       16000,
     )]);
     providers.push(
-      ['Kilo free model router', async () => ({
-        answer: await withProviderTimeout(signal => askKiloAI(workingMessages, signal), controller.signal, 12000),
-        sources: [],
-        mode: 'kilo-fallback',
-      })],
       ['Vexa AI', async () => ({
         answer: await withProviderTimeout(signal => askVexaAI(workingMessages, signal), controller.signal, 12000),
         sources: [],
         mode: 'vexa-fallback',
+      })],
+      ['Kilo free model router', async () => ({
+        answer: await withProviderTimeout(signal => askKiloAI(workingMessages, signal), controller.signal, 8000),
+        sources: [],
+        mode: 'kilo-fallback',
       })],
     );
     // Try providers one at a time. Promise.any would send every conversation to
