@@ -20,7 +20,8 @@ test('tiny floating video player is genuinely compact and still expandable on An
   assert.ok(app.includes("size === 'tiny' ? 110"));
   assert.ok(app.includes("savedWidth > 130"));
   assert.ok(app.includes("Math.max(120,"));
-  assert.ok(css.includes(".red-favourite-music.size-tiny .red-favourite-music-actions button:nth-child(3){display:none}"));
+  assert.ok(css.includes(".red-favourite-music.size-tiny .red-favourite-music-actions button:nth-child(3),"));
+  assert.ok(css.includes(".red-favourite-music.size-tiny .red-favourite-music-actions button:nth-child(5){display:none}"));
 });
 
 test('both fireplace layers reuse one cache-busted GIF URL to avoid duplicate mobile downloads', async () => {
