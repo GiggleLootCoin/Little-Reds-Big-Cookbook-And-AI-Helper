@@ -7300,3 +7300,11 @@ body>.winter-atmosphere .winter-atmosphere-shade{z-index:2!important;pointer-eve
   color:#fff0e8!important;
 }
 .finder textarea::placeholder,.camera-question::placeholder{color:#b9a5a1!important}
+
+/* Give the Love Shown total a deliberate, balanced treatment even before the first heart. */
+.community-love-stat{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px}
+.community-love-stat .community-love-count{display:grid;place-items:center;min-width:54px;min-height:38px;padding:2px 12px;border:1px solid rgba(238,174,177,.34);border-radius:999px;background:linear-gradient(145deg,rgba(154,59,75,.25),rgba(255,255,255,.035));font-size:clamp(22px,3.6vw,28px);line-height:1;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.community-love-stat .community-love-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:32px;margin:2px 0;padding:6px 12px}
+.community-love-stat .community-love-icon{font-size:17px;line-height:1}
+.community-love-stat>small{max-width:22ch}
+@media(max-width:650px){.community-love-stat .community-love-count{min-width:50px;min-height:36px}}
