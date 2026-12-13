@@ -1,8 +1,7 @@
-// Kilo's anonymous gateway timed out in live checks; probe only the verified Vexa fallback.
-// [provider-smoke] This probe uses only no-key free endpoints and a generic test prompt.
+// [provider-smoke] Verify free keyless search and the documented multi-turn Vexa chat stream.
 const origin = 'https://gigglelootcoin.github.io';
 const supabase = 'https://rdwatjuozsvykkzpoqdw.supabase.co';
-const publishableKey = 'sb_publishable_QSgJJB_LAF_gvJT-caLPXA_tqnMBt-H';
+const publishableKey = 'sb_publishable_QSgJJ_LAF_gvJT-caLPXA_tqnMBt-H';
 
 const searchResponse = await fetch(supabase + '/functions/v1/cookbook-ai', {
   method: 'POST',
@@ -16,40 +15,57 @@ if (!searchResponse.ok || search.mode !== 'keyless-web-search' || !Array.isArray
 }
 console.log('Free keyless web search returned ' + search.results.length + ' current result(s).');
 
-const providers = [
-  {
-    name: 'Vexa',
-    run: async () => {
-      const response = await fetch('https://vexa-ai.pages.dev/query', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ model: 'vexa', prompt: 'Reply with a short greeting and include the words FREE_AI_OK.' }),
-        signal: AbortSignal.timeout(15000),
-      });
-      const data = await response.json().catch(() => ({}));
-      if (!response.ok || data?.success !== true || typeof data?.response !== 'string' || !data.response.trim()) {
-        throw new Error('HTTP ' + response.status + ' ' + (data?.error || 'No text reply was returned.'));
-      }
-      const cors = response.headers.get('access-control-allow-origin');
-      if (cors !== '*' && cors !== origin) throw new Error('Browser CORS access is not allowed.');
-      return data.response.trim();
-    },
-  },
-
-];
-
-const failures = [];
-let passed = 0;
-for (const provider of providers) {
-  try {
-    const answer = await provider.run();
-    passed += 1;
-    console.log(provider.name + ' returned a browser-accessible free AI reply: ' + answer.slice(0, 140));
-  } catch (error) {
-    const detail = provider.name + ': ' + String(error?.message || error);
-    failures.push(detail);
-    console.warn(detail);
-  }
+const response = await fetch('https://vexa-ai.pages.dev/chat', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream' },
+  body: JSON.stringify({
+    model: 'vexa',
+    messages: [
+      { role: 'system', content: 'You are a helpful assistant. Follow the latest user request directly.' },
+      { role: 'user', content: 'My test phrase is LIVE_AI_OK.' },
+      { role: 'assistant', content: 'Understood. Your test phrase is LIVE_AI_OK.' },
+      { role: 'user', content: 'Repeat my test phrase exactly.' },
+    ],
+  }),
+  signal: AbortSignal.timeout(25000),
+});
+if (!response.ok || !response.body) {
+  const detail = await response.text().catch(() => '');
+  throw new Error('Vexa multi-turn chat failed: HTTP ' + response.status + ' ' + detail.slice(0, 180));
 }
-if (passed === 0) throw new Error('Neither free browser-accessible AI fallback passed. ' + failures.join(' | '));
-console.log('Free AI fallback smoke check: ' + passed + ' provider(s) passed.');
+const cors = response.headers.get('access-control-allow-origin');
+if (cors !== '*' && cors !== origin) throw new Error('Vexa does not expose the browser CORS permission this app needs.');
+const reader = response.body.getReader();
+const decoder = new TextDecoder();
+let buffer = '';
+let answer = '';
+let done = false;
+function consume(line) {
+  if (!line.startsWith('data:')) return;
+  const value = line.slice(5).trim();
+  if (value === '[DONE]') { done = true; return; }
+  if (!value) return;
+  const event = JSON.parse(value);
+  if (event.error?.message) throw new Error(event.error.message);
+  const chunk = event.choices?.[0]?.delta?.content;
+  if (typeof chunk === 'string') answer += chunk;
+}
+try {
+  while (!done) {
+    const part = await reader.read();
+    if (part.done) break;
+    buffer += decoder.decode(part.value, { stream: true });
+    const lines = buffer.split(/\r?\n/);
+    buffer = lines.pop() || '';
+    for (const line of lines) consume(line);
+  }
+  buffer += decoder.decode();
+  if (buffer.trim()) consume(buffer.trim());
+} finally {
+  reader.releaseLock();
+}
+if (!answer.trim() || !answer.includes('LIVE_AI_OK')) {
+  throw new Error('Vexa returned no usable multi-turn answer: ' + answer.slice(0, 180));
+}
+console.log('Vexa multi-turn browser chat returned a real answer: ' + answer.slice(0, 140));
+console.log('Free AI fallback smoke check passed.');
