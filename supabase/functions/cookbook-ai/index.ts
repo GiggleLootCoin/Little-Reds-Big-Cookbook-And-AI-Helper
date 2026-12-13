@@ -274,7 +274,7 @@ async function kiloChatFallback(messages: any[], system: string): Promise<string
       max_tokens: 1200,
       stream: false,
     }),
-    signal: AbortSignal.timeout(18000),
+    signal: AbortSignal.timeout(8000),
   });
   const raw = await response.text();
   if (!response.ok) throw new Error("Kilo free model router returned HTTP " + response.status + ": " + raw.slice(0, 220));
@@ -289,82 +289,19 @@ async function kiloChatFallback(messages: any[], system: string): Promise<string
 }
 
 async function freeChatFallback(messages: any[], system: string): Promise<{ answer: string; provider: "kilo" | "vexa" }> {
-  let kiloFailure = "Kilo was unavailable.";
-  try {
-    return { answer: await kiloChatFallback(messages, system), provider: "kilo" };
-  } catch (error) {
-    kiloFailure = error instanceof Error ? error.message.slice(0, 180) : "Kilo was unavailable.";
-    console.warn("cookbook-ai: Kilo free router unavailable; trying Vexa backup:", kiloFailure);
-  }
+  let vexaFailure = "Vexa was unavailable.";
   try {
     return { answer: await vexaChatFallback(messages, system), provider: "vexa" };
   } catch (error) {
-    const vexaFailure = error instanceof Error ? error.message.slice(0, 180) : "Vexa was unavailable.";
-    throw new Error("Kilo free model router: " + kiloFailure + "; Vexa backup: " + vexaFailure);
+    vexaFailure = error instanceof Error ? error.message.slice(0, 180) : "Vexa was unavailable.";
+    console.warn("cookbook-ai: Vexa backup unavailable; trying Kilo Auto Free:", vexaFailure);
   }
-}
-
-async function vexaChatFallback(messages: any[], system: string): Promise<string> {
-  const history = messages
-    .filter((message) => message && (message.role === "user" || message.role === "assistant" || message.role === "model") && typeof message.content === "string")
-    .slice(-12)
-    .map((message) => ({
-      role: message.role === "assistant" || message.role === "model" ? "assistant" : "user",
-      content: cleanText(message.content, 8000),
-    }))
-    .filter((message) => message.content.trim());
-  if (!history.some((message) => message.role === "user")) {
-    throw new Error("The conversation has no user message for the free fallback.");
-  }
-  const response = await fetch("https://vexa-ai.pages.dev/chat", {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "Accept": "text/event-stream" },
-    body: JSON.stringify({
-      model: "vexa",
-      messages: [{ role: "system", content: externalFallbackSystem(system, messages) }, ...history],
-    }),
-    signal: AbortSignal.timeout(18000),
-  });
-  if (!response.ok || !response.body) {
-    const detail = (await response.text().catch(() => "")).slice(0, 240);
-    throw new Error("Vexa chat returned HTTP " + response.status + (detail ? ": " + detail : "."));
-  }
-  const reader = response.body.getReader();
-  const decoder = new TextDecoder();
-  let buffer = "";
-  let answer = "";
-  let finished = false;
-  const consumeLine = (line: string) => {
-    if (!line.startsWith("data:")) return;
-    const data = line.slice(5).trim();
-    if (!data) return;
-    if (data === "[DONE]") { finished = true; return; }
-    let event: any;
-    try { event = JSON.parse(data); }
-    catch { throw new Error("Vexa returned a malformed chat event."); }
-    if (event?.error?.message) throw new Error("Vexa chat: " + String(event.error.message).slice(0, 220));
-    const chunk = event?.choices?.[0]?.delta?.content;
-    if (typeof chunk === "string") answer += chunk;
-    if (event?.choices?.[0]?.finish_reason === "error") {
-      throw new Error("Vexa ended the chat response with an error.");
-    }
-  };
   try {
-    while (!finished) {
-      const part = await reader.read();
-      if (part.done) break;
-      buffer += decoder.decode(part.value, { stream: true });
-      const lines = buffer.split(/\r?\n/);
-      buffer = lines.pop() || "";
-      for (const line of lines) consumeLine(line);
-    }
-    buffer += decoder.decode();
-    if (buffer.trim()) consumeLine(buffer.trim());
-  } finally {
-    reader.releaseLock();
+    return { answer: await kiloChatFallback(messages, system), provider: "kilo" };
+  } catch (error) {
+    const kiloFailure = error instanceof Error ? error.message.slice(0, 180) : "Kilo was unavailable.";
+    throw new Error("Vexa backup: " + vexaFailure + "; Kilo free model router: " + kiloFailure);
   }
-  if (!answer.trim()) throw new Error("Vexa returned an empty chat answer.");
-  return answer.trim();
 }
 
 async function rateLimitExceeded(req: Request, route: string): Promise<boolean> {
@@ -683,7 +620,7 @@ Deno.serve(async (req: Request) => {
             : /Gemini returned HTTP 503|Gemini returned HTTP 502/i.test(primaryMessage)
               ? "provider overloaded"
               : "primary provider unavailable";
-        console.warn("cookbook-ai: Gemini unavailable; trying Kilo free router, then Vexa backup.");
+        console.warn("cookbook-ai: Gemini unavailable; trying Vexa first, then Kilo Auto Free.");
         try {
           const fallback = await freeChatFallback(incomingMessages, system);
           return reply({ answer: fallback.answer, sources: [], mode: fallback.provider + "-fallback", fallbackReason });
