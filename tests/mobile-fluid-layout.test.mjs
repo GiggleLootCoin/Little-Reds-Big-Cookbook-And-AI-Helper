@@ -13,6 +13,16 @@ test('final mobile layout overrides legacy sticky headers and share actions', as
   assert.match(finalCss, /#root,\.app\s*\{[\s\S]*?overflow:visible!important/);
 });
 
+test('tiny floating video player is genuinely compact and still expandable on Android', async () => {
+  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  const css = await readFile(new URL('../src/index.css', import.meta.url), 'utf8');
+  assert.ok(app.includes("size === 'tiny' ? 130"));
+  assert.ok(app.includes("size === 'tiny' ? 110"));
+  assert.ok(app.includes("savedWidth > 130"));
+  assert.ok(app.includes("Math.max(120,"));
+  assert.ok(css.includes(".red-favourite-music.size-tiny .red-favourite-music-actions button:nth-child(3){display:none}"));
+});
+
 test('both fireplace layers reuse one cache-busted GIF URL to avoid duplicate mobile downloads', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const sharedSource = "appImage('1796534781944.gif') + '?v=20261208-3'";
