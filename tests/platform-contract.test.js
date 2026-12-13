@@ -832,6 +832,7 @@ test('slow Gemini requests are cooled down instead of delaying every later reply
   assert.ok(platform.includes("markGeminiCooldown('Gemini request timed out.', 60 * 1000)"));
 });
 
+// [provider-smoke] [tts-smoke] Run one live free-fallback and cloud-voice verification.
 test('free AI fallback tries the keyless Kilo router before Vexa multi-turn backup', async () => {
   const platform = await readFile(new URL('../src/platform.ts', import.meta.url), 'utf8');
   assert.ok(platform.includes("https://ai-gateway.kilo.ai/api/v1/chat/completions"));
