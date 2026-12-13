@@ -577,9 +577,9 @@ Deno.serve(async (req: Request) => {
           activeTtsModel = model;
           if (attempt.ok) break;
           requestFailure = "HTTP " + attempt.status;
-          // Try the faster Lite voice model if the flagship voice model is busy
-          // or temporarily unavailable. Preserve quota and auth errors otherwise.
-          if (attempt.status !== 429 && attempt.status !== 503 && attempt.status !== 502) break;
+          // Try the faster Lite voice model only for transient overload/gateway errors.
+          // A 429 quota response must not trigger a second request against an exhausted allowance.
+          if (attempt.status !== 503 && attempt.status !== 502) break;
         } catch (error) {
           requestFailure = error instanceof Error ? error.message : "Voice provider request failed.";
           response = null;
