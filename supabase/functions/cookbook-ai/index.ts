@@ -184,32 +184,50 @@ function extractSources(data: any) {
 async function gemini(contents: any[], opts: { system?: string; thinkingLevel?: "LOW" | "MEDIUM" | "HIGH"; maxOutputTokens?: number } = {}) {
   const key = Deno.env.get("GEMINI_API_KEY");
   if (!key) throw new Error("The Gemini API key is not configured for this project’s Edge Function.");
-  const body: any = {
-    contents,
-    generationConfig: {
-      maxOutputTokens: opts.maxOutputTokens ?? 2048,
-      thinkingConfig: { thinkingLevel: opts.thinkingLevel ?? "LOW" },
-    },
-  };
-  if (opts.system) body.systemInstruction = { parts: [{ text: opts.system }] };
-  const response = await fetch(
-    "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=" + encodeURIComponent(key),
-    {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
-      signal: AbortSignal.timeout(55000),
-    },
-  );
-  const raw = await response.text();
-  if (!response.ok) {
-    throw new Error("Gemini returned HTTP " + response.status + ": " + raw.slice(0, 500));
+
+  // Gemini 3.8 Flash has recently returned transient 503 capacity errors.
+  // Try the free-tier Flash-Lite model only for transient server failures;
+  // never retry quota, authentication, permission or invalid-request errors.
+  const models = [
+    { name: "gemini-3.8-flash", adaptiveThinking: true },
+    { name: "gemini-3.5-flash-lite", adaptiveThinking: false },
+  ];
+  let lastFailure = "";
+  for (let index = 0; index < models.length; index += 1) {
+    const model = models[index];
+    const body: any = {
+      contents,
+      generationConfig: {
+        maxOutputTokens: opts.maxOutputTokens ?? 2048,
+        ...(model.adaptiveThinking ? { thinkingConfig: { thinkingLevel: opts.thinkingLevel ?? "LOW" } } : {}),
+      },
+    };
+    if (opts.system) body.systemInstruction = { parts: [{ text: opts.system }] };
+    const response = await fetch(
+      "https://generativelanguage.googleapis.com/v1beta/models/" + model.name + ":generateContent?key=" + encodeURIComponent(key),
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+        signal: AbortSignal.timeout(55000),
+      },
+    );
+    const raw = await response.text();
+    if (!response.ok) {
+      lastFailure = "Gemini returned HTTP " + response.status + ": " + raw.slice(0, 500);
+      if ([502, 503].includes(response.status) && index < models.length - 1) {
+        console.warn("cookbook-ai: Gemini 3.8 Flash is temporarily unavailable; trying the free Flash-Lite fallback.");
+        continue;
+      }
+      throw new Error(lastFailure);
+    }
+    let result: any;
+    try { result = JSON.parse(raw); } catch { throw new Error("Gemini returned an unreadable response."); }
+    const answer = extractText(result);
+    if (!answer) throw new Error("Gemini returned an empty answer.");
+    return { answer, sources: extractSources(result), raw: result, model: model.name };
   }
-  let result: any;
-  try { result = JSON.parse(raw); } catch { throw new Error("Gemini returned an unreadable response."); }
-  const answer = extractText(result);
-  if (!answer) throw new Error("Gemini returned an empty answer.");
-  return { answer, sources: extractSources(result), raw: result };
+  throw new Error(lastFailure || "Gemini is temporarily unavailable.");
 }
 
 function makeContents(messages: any[]) {
