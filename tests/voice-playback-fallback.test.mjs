@@ -11,6 +11,9 @@ test('neural speech has a native mobile audio fallback when Web Audio fails', as
   assert.ok(voice.includes('context.resume()'));
   assert.ok(voice.includes('context.state !== \'running\''));
   assert.ok(voice.includes('await playAudioElement(audioBlob, engineLabel)'));
+  assert.ok(voice.includes('audio.onplaying'));
+  assert.ok(voice.includes('The device audio player did not start playback.'));
+  assert.ok(voice.includes('window.clearTimeout(startTimer)'));
   assert.ok(app.includes('voiceAudioElementRef'));
   assert.ok(app.includes('audio.pause()'));
 });
