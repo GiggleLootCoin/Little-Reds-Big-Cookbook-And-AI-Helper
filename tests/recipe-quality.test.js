@@ -241,6 +241,11 @@ test('food photo resolver serves locally bundled food images', async () => {
   assert.ok(downloader.includes('"photo-1483918793747-5adbf82956c4"'));
 });
 
+test('cookbook copy avoids microwave, air-fryer and crisp wording by default', async () => {
+  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  assert.doesNotMatch(app, /microwave|air[- ]fryer|\\bcrisp(?:y|ness)?\\b/i);
+});
+
 test('all four curated beverage collections have their own photograph without a policy disclaimer', async () => {
   const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const start = app.indexOf("page === 'beverages' ?");
