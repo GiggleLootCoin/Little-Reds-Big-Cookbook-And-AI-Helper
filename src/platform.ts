@@ -54,12 +54,18 @@ Use only tools and capabilities actually available in this app. Never claim to h
 `;
 
 function externalFallbackSystem(messages: Array<{ role: string; content: string }>): string {
-  let system = messages.filter(message => message.role === 'system').map(message => message.content).join('\n\n');
-  for (const marker of ['USER-APPROVED SAVED MEMORIES.', 'CONFIDENTIAL CONTEXT FOR THE AUTHENTICATED CREATOR ONLY.']) {
-    const index = system.indexOf(marker);
-    if (index >= 0) system = system.slice(0, index);
-  }
-  return system.slice(0, 30000).trim();
+  const systemMessages = messages
+    .filter(message => message.role === 'system')
+    .map(message => {
+      let safe = message.content;
+      for (const marker of ['USER-APPROVED SAVED MEMORIES.', 'CONFIDENTIAL CONTEXT FOR THE AUTHENTICATED CREATOR ONLY.']) {
+        const index = safe.indexOf(marker);
+        if (index >= 0) safe = safe.slice(0, index);
+      }
+      return safe.trim();
+    })
+    .filter(Boolean);
+  return systemMessages.join('\\n\\n').slice(0, 30000).trim();
 }
 
 async function askKiloAI(messages: Array<{ role: string; content: string }>, signal: AbortSignal) {
