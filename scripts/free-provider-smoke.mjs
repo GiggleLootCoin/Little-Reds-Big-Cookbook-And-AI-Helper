@@ -16,7 +16,6 @@ if (!searchResponse.ok || search.mode !== 'keyless-web-search' || !Array.isArray
 }
 console.log('Free keyless web search returned ' + search.results.length + ' current result(s).');
 
-const messages = [{ role: 'user', content: 'Reply with a short greeting and include the words FREE_AI_OK.' }];
 const providers = [
   {
     name: 'Vexa',
@@ -36,29 +35,7 @@ const providers = [
       return data.response.trim();
     },
   },
-  {
-    name: 'Kilo free model router',
-    run: async () => {
-      const response = await fetch('https://ai-gateway.kilo.ai/api/v1/chat/completions', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ model: 'kilo-auto/free', messages, temperature: 0, max_tokens: 64, stream: false }),
-        signal: AbortSignal.timeout(30000),
-      });
-      const data = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error('HTTP ' + response.status + ' ' + (data?.error?.message || ''));
-      const cors = response.headers.get('access-control-allow-origin');
-      if (cors !== '*' && cors !== origin) throw new Error('Browser CORS access is not allowed.');
-      const rawAnswer = data?.choices?.[0]?.message?.content;
-      const answer = typeof rawAnswer === 'string'
-        ? rawAnswer
-        : Array.isArray(rawAnswer)
-          ? rawAnswer.map(part => typeof part === 'string' ? part : typeof part?.text === 'string' ? part.text : '').join('')
-          : String(data?.choices?.[0]?.text || data?.answer || data?.output_text || '');
-      if (!answer.trim()) throw new Error('No text reply was returned. Response: ' + JSON.stringify(data).slice(0, 300));
-      return answer.trim();
-    },
-  },
+
 ];
 
 const failures = [];
