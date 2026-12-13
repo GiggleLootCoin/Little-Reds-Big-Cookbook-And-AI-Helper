@@ -250,7 +250,7 @@ function externalFallbackSystem(system: string, messages: any[] = []): string {
     .map((message) => cleanText(message.content, 20000))
     .filter((content) => content && content !== safe && !content.includes("USER-APPROVED SAVED MEMORIES.") &&
       !content.includes("CONFIDENTIAL CONTEXT FOR THE AUTHENTICATED CREATOR ONLY."));
-  return [safe, ...additional].filter(Boolean).join("\\n\\n").slice(0, 30000).trim();
+  return [safe, ...additional].filter(Boolean).join("\n\n").slice(0, 30000).trim();
 }
 
 async function kiloChatFallback(messages: any[], system: string): Promise<string> {
