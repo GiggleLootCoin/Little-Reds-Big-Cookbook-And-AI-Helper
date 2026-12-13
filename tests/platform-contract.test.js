@@ -840,6 +840,7 @@ test('free fallback providers use their current documented browser-compatible en
   const workflow = await readFile(new URL('../.github/workflows/deploy.yml', import.meta.url), 'utf8');
   assert.ok(workflow.includes("https://ai-gateway.kilo.ai/api/v1/chat/completions"));
   assert.ok(workflow.includes("https://vexa-ai.pages.dev/query"));
+  assert.ok(workflow.includes("Array.isArray(rawAnswer)"));
   assert.ok(!workflow.includes("https://api.kilo.ai/api/gateway/chat/completions"));
   assert.ok(!workflow.includes("https://vexa-ai.pages.dev/chat"));
 });
