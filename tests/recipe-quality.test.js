@@ -189,7 +189,7 @@ test('cookbook recipes do not offer alcoholic ingredients or drinks', () => {
   const recipeContent = app.slice(recipeStart, recipeEnd);
   assert.doesNotMatch(recipeContent, /\b(wine|beer|vodka|rum|whisky|whiskey|cocktail|champagne|prosecco|marsala|cider|brandy|liqueur)\b/i);
   assert.match(app, /Tasty Beverages/);
-  assert.match(app, /alcohol-free/);
+  assert.doesNotMatch(app, /alcohol[- ]free|non[- ]alcoholic/i, 'the house rule must stay out of ordinary cookbook copy');
 });
 
 test('Red’s signature wording is present in the welcome letter', () => {
@@ -241,14 +241,14 @@ test('food photo resolver serves locally bundled food images', async () => {
   assert.ok(downloader.includes('"photo-1483918793747-5adbf82956c4"'));
 });
 
-test('all four alcohol-free beverage collections have their own photograph', async () => {
+test('all four curated beverage collections have their own photograph without a policy disclaimer', async () => {
   const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const start = app.indexOf("page === 'beverages' ?");
   const end = app.indexOf(") : page === 'stuffed' ?", start);
   assert.ok(start >= 0 && end > start);
   const beveragePage = app.slice(start, end);
   assert.equal((beveragePage.match(/className="beverage-category-photo"/g) || []).length, 4);
-  assert.ok(beveragePage.includes('strictly alcohol-free'));
+  assert.doesNotMatch(beveragePage, /alcohol[- ]free|non[- ]alcoholic/i);
 });
 
 test('daily homepage food photographs change in four-image non-overlapping daily batches', async () => {
