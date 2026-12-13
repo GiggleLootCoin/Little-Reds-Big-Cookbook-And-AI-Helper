@@ -1,3 +1,4 @@
+// [provider-smoke] This probe uses only no-key free endpoints and a generic test prompt.
 const origin = 'https://gigglelootcoin.github.io';
 const supabase = 'https://rdwatjuozsvykkzpoqdw.supabase.co';
 const publishableKey = 'sb_publishable_QSgJJB_LAF_gvJT-caLPXA_tqnMBt-H';
