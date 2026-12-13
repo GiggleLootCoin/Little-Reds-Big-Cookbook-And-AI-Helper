@@ -19,7 +19,7 @@ const response = await fetch('https://vexa-ai.pages.dev/chat', {
   method: 'POST',
   headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream' },
   body: JSON.stringify({
-    model: 'pol-openai-fast',
+    model: 'vexa',
     messages: [
       { role: 'system', content: 'You are a helpful assistant. Follow the latest user request directly.' },
       { role: 'user', content: 'My test phrase is LIVE_AI_OK.' },
