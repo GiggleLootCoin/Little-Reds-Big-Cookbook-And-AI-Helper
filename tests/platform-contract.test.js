@@ -808,3 +808,12 @@ test('mobile slideshow and Love Shown card keep the premium dark layout', async 
   assert.ok(css.includes('.community-stats-six .community-love-button .community-love-label{display:none!important}'));
   assert.ok(css.includes('font-size:28px!important'));
 });
+
+test('Gemini capacity failures retry the free Flash-Lite model without retrying quota or permission failures', async () => {
+  const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
+  assert.ok(edge.includes('{ name: "gemini-3.8-flash", adaptiveThinking: true }'));
+  assert.ok(edge.includes('{ name: "gemini-3.5-flash-lite", adaptiveThinking: false }'));
+  assert.ok(edge.includes('if ([502, 503].includes(response.status) && index < models.length - 1)'));
+  assert.ok(edge.includes('never retry quota, authentication, permission or invalid-request errors'));
+  assert.ok(edge.includes('model: model.name'));
+});
