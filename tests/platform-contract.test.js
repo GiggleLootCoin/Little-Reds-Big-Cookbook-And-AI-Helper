@@ -549,7 +549,8 @@ test('Live Chat defaults to the original Aoede neural voice and keeps device spe
   assert.ok(edge.includes('ip + ":" + route'), 'TTS requests must have a separate rate-limit bucket.');
   assert.ok(edge.includes('thinkingLevel: opts.thinkingLevel ?? "LOW"'), 'Everyday chat must default to fast low-latency reasoning.');
   assert.ok(edge.includes('deepReasoning ? "HIGH" : mediumReasoning ? "MEDIUM" : "LOW"'), 'Complex requests must retain adaptive medium/high reasoning.');
-  assert.ok(edge.includes('gemini-3.8-flash:generateContent'), 'The primary AI must use the current stronger reasoning model.');
+  assert.ok(edge.includes('{ name: "gemini-3.8-flash", adaptiveThinking: true }'), 'The primary AI must use the current stronger reasoning model.');
+  assert.ok(edge.includes('"https://generativelanguage.googleapis.com/v1beta/models/" + model.name + ":generateContent?key="'), 'The gateway must route through the selected primary or fallback model.');
 });
 
 test('built-in device voice smoke test enters as guest without requiring downloads', async () => {
