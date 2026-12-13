@@ -834,7 +834,7 @@ test('free AI fallbacks retain fresh search-result context while stripping saved
   const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
   assert.ok(edge.includes('function externalFallbackSystem(system: string, messages: any[] = [])'));
   assert.ok(edge.includes('externalFallbackSystem(system, messages)'));
-  assert.ok(edge.includes('LIVE WEB SEARCH RESULTS RETRIEVED JUST NOW.'));
+  assert.ok(platform.includes('LIVE WEB SEARCH RESULTS RETRIEVED JUST NOW.'));
 });
 
 test('live AI release smoke accepts a working free backup when Gemini is quota-limited', async () => {
