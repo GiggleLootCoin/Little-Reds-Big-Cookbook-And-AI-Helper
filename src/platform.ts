@@ -54,30 +54,81 @@ Use only tools and capabilities actually available in this app. Never claim to h
 `;
 
 async function askVexaAI(messages: Array<{ role: string; content: string }>, signal: AbortSignal) {
-  // Vexa's documented /query endpoint returns a complete JSON reply. This is
-  // more reliable for the non-streaming fallback than depending on SSE chunks.
-  const system = messages.filter(message => message.role === 'system').map(message => message.content).join('\n\n');
-  const history = messages.filter(message => message.role !== 'system').slice(-10);
-  const transcript = history.map(message => message.role.toUpperCase() + ':\n' + message.content.slice(0, 5000)).join('\n\n');
-  const combined = [
-    system ? 'SYSTEM INSTRUCTIONS:\n' + system.slice(0, 12000) : '',
-    'CONVERSATION:\n' + transcript,
-    'Answer the latest user message directly and continue the conversation.',
-  ].filter(Boolean).join('\n\n');
-  const prompt = combined.length > 24000 ? combined.slice(0, 12000) + '\n\n' + combined.slice(-12000) : combined;
-  const response = await fetch('https://vexa-ai.pages.dev/query', {
+  // Use Vexa's documented multi-turn SSE endpoint. /query is single-turn
+  // only, so flattening the conversation into one prompt loses normal chat
+  // behaviour and makes system guidance unreliable.
+  const system = messages
+    .filter(message => message.role === 'system')
+    .map(message => message.content)
+    .join('\n\n')
+    .slice(0, 18000);
+  const history = messages
+    .filter(message => message.role !== 'system')
+    .slice(-12)
+    .map(message => ({
+      role: message.role === 'assistant' || message.role === 'model' ? 'assistant' : 'user',
+      content: message.content.slice(0, 8000),
+    }));
+  if (!history.some(message => message.role === 'user')) {
+    throw new Error('Vexa needs a user message to answer.');
+  }
+  const chatMessages = [
+    ...(system ? [{ role: 'system', content: system }] : []),
+    ...history,
+  ];
+  const response = await fetch('https://vexa-ai.pages.dev/chat', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify({ model: 'vexa', prompt }),
+    headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream' },
+    body: JSON.stringify({ model: 'vexa', messages: chatMessages }),
     signal,
   });
-  const result = await response.json().catch(() => ({}));
-  if (!response.ok || result?.success !== true || typeof result?.response !== 'string' || !result.response.trim()) {
-    throw new Error('Vexa AI returned HTTP ' + response.status + ': ' + String(result?.error || result?.detail || 'No usable reply.'));
+  if (!response.ok) {
+    const detail = (await response.text().catch(() => '')).slice(0, 240);
+    throw new Error('Vexa AI returned HTTP ' + response.status + (detail ? ': ' + detail : '.'));
   }
-  return result.response.trim();
+  if (!response.body) throw new Error('Vexa AI did not return a readable chat stream.');
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = '';
+  let answer = '';
+  let finished = false;
+  const consumeLine = (line: string) => {
+    if (!line.startsWith('data:')) return;
+    const dataLine = line.slice(5).trim();
+    if (!dataLine || dataLine === '[DONE]') {
+      if (dataLine === '[DONE]') finished = true;
+      return;
+    }
+    let event: any;
+    try {
+      event = JSON.parse(dataLine);
+    } catch {
+      return;
+    }
+    if (event?.error?.message) throw new Error('Vexa AI: ' + String(event.error.message).slice(0, 240));
+    const chunk = event?.choices?.[0]?.delta?.content;
+    if (typeof chunk === 'string') answer += chunk;
+    if (event?.choices?.[0]?.finish_reason === 'error') {
+      throw new Error('Vexa AI ended the response unexpectedly.');
+    }
+  };
+  try {
+    while (!finished) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+      const lines = buffer.split(/\r?\n/);
+      buffer = lines.pop() || '';
+      for (const line of lines) consumeLine(line);
+    }
+    buffer += decoder.decode();
+    if (buffer.trim()) consumeLine(buffer.trim());
+  } finally {
+    reader.releaseLock();
+  }
+  if (!answer.trim()) throw new Error('Vexa AI finished without returning any answer text.');
+  return answer.trim();
 }
-
 async function withProviderTimeout<T>(
   run: (signal: AbortSignal) => Promise<T>,
   parentSignal: AbortSignal,
