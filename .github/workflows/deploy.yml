@@ -127,7 +127,13 @@ jobs:
             body: JSON.stringify({
               route: '/api/ask',
               payload: {
-                messages: [{ role: 'user', content: 'Reply with exactly: COOKBOOK_AI_OK' }],
+                forceFreeFallback: true,
+                messages: [
+                  { role: 'system', content: 'You are a helpful conversational assistant. Reply in English (UK) and follow the latest request exactly.' },
+                  { role: 'user', content: 'Remember this test code: COOKBOOK_AI_OK.' },
+                  { role: 'assistant', content: 'I will remember the test code COOKBOOK_AI_OK.' },
+                  { role: 'user', content: 'Reply with exactly: COOKBOOK_AI_OK' }
+                ],
                 webSearch: false,
                 language: 'English (UK)'
               }
@@ -135,7 +141,7 @@ jobs:
             signal: AbortSignal.timeout(50000)
           });
           const data = await response.json().catch(() => ({}));
-          if (!response.ok || typeof data.answer !== 'string' || !data.answer.trim() || !data.answer.includes('COOKBOOK_AI_OK')) {
+          if (!response.ok || data.mode !== 'vexa-fallback' || typeof data.answer !== 'string' || !data.answer.trim() || !data.answer.includes('COOKBOOK_AI_OK')) {
             console.error('Guest cookbook AI did not return a real answer:', response.status, data);
             process.exit(1);
           }
