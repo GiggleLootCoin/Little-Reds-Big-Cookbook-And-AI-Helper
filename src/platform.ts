@@ -53,6 +53,49 @@ TOOLS AND HONESTY
 Use only tools and capabilities actually available in this app. Never claim to have searched, opened a page, generated an image, sent a message, changed a file, completed a purchase or performed an action unless it actually happened. If a provider is unavailable, explain the real limitation and offer the best workable alternative. If running in a limited offline fallback, be transparent that it is not the full online AI assistant.
 `;
 
+function externalFallbackSystem(messages: Array<{ role: string; content: string }>): string {
+  let system = messages.filter(message => message.role === 'system').map(message => message.content).join('\n\n');
+  for (const marker of ['USER-APPROVED SAVED MEMORIES.', 'CONFIDENTIAL CONTEXT FOR THE AUTHENTICATED CREATOR ONLY.']) {
+    const index = system.indexOf(marker);
+    if (index >= 0) system = system.slice(0, index);
+  }
+  return system.slice(0, 30000).trim();
+}
+
+async function askKiloAI(messages: Array<{ role: string; content: string }>, signal: AbortSignal) {
+  const history = messages
+    .filter(message => message.role !== 'system')
+    .slice(-8)
+    .map(message => ({
+      role: message.role === 'assistant' || message.role === 'model' ? 'assistant' : 'user',
+      content: message.content.slice(0, 8000),
+    }));
+  if (!history.some(message => message.role === 'user')) throw new Error('Kilo needs a user message to answer.');
+  const system = externalFallbackSystem(messages);
+  const response = await fetch('https://ai-gateway.kilo.ai/api/v1/chat/completions', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({
+      model: 'kilo-auto/free',
+      messages: [...(system ? [{ role: 'system', content: system }] : []), ...history],
+      temperature: 0.65,
+      max_tokens: 1200,
+      stream: false,
+    }),
+    signal,
+  });
+  const raw = await response.text();
+  if (!response.ok) throw new Error('Kilo free model router returned HTTP ' + response.status + ': ' + raw.slice(0, 220));
+  let result: any;
+  try { result = JSON.parse(raw); } catch { throw new Error('Kilo returned an unreadable response.'); }
+  const content = result?.choices?.[0]?.message?.content;
+  const answer = typeof content === 'string'
+    ? content
+    : Array.isArray(content) ? content.map((part: any) => typeof part === 'string' ? part : String(part?.text || '')).join('') : '';
+  if (!answer.trim()) throw new Error('Kilo returned an empty reply.');
+  return answer.trim();
+}
+
 async function askVexaAI(messages: Array<{ role: string; content: string }>, signal: AbortSignal) {
   // Use Vexa's documented multi-turn SSE endpoint. /query is single-turn
   // only, so flattening the conversation into one prompt loses normal chat
@@ -286,7 +329,7 @@ async function askSupabaseGemini(messages: Array<{ role: string; content: string
   });
   const result = await response.json().catch(() => ({}));
   const providerDetail = String(result?.error || result?.detail || '');
-  if (result?.mode === 'vexa-fallback') {
+  if (result?.mode === 'kilo-fallback' || result?.mode === 'vexa-fallback') {
     markGeminiCooldown(String(result?.fallbackReason || 'primary provider unavailable'), 60 * 1000);
   } else if (response.status === 429) markGeminiCooldown(providerDetail, 10 * 60 * 1000);
   else if ([500, 502, 503, 504].includes(response.status)) {
@@ -375,9 +418,15 @@ async function askHostedAI(messages: Array<{ role: string; content: string }>, l
       16000,
     )]);
     providers.push(
+      ['Kilo free model router', async () => ({
+        answer: await withProviderTimeout(signal => askKiloAI(workingMessages, signal), controller.signal, 12000),
+        sources: [],
+        mode: 'kilo-fallback',
+      })],
       ['Vexa AI', async () => ({
         answer: await withProviderTimeout(signal => askVexaAI(workingMessages, signal), controller.signal, 12000),
         sources: [],
+        mode: 'vexa-fallback',
       })],
     );
     // Try providers one at a time. Promise.any would send every conversation to
