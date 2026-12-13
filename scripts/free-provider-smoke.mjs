@@ -1,7 +1,7 @@
 // [provider-smoke] Verify free keyless search and the documented multi-turn Vexa chat stream.
 const origin = 'https://gigglelootcoin.github.io';
 const supabase = 'https://rdwatjuozsvykkzpoqdw.supabase.co';
-const publishableKey = 'sb_publishable_QSgJJ_LAF_gvJT-caLPXA_tqnMBt-H';
+const publishableKey = 'sb_publishable_QSgJJB_LAF_gvJT-caLPXA_tqnMBt-H';
 
 const searchResponse = await fetch(supabase + '/functions/v1/cookbook-ai', {
   method: 'POST',
