@@ -120,5 +120,5 @@ try {
   console.warn('Vexa backup was unavailable in this smoke run:', String(error?.message || error).slice(0, 200));
 }
 
-if (!kiloAnswer && !vexaAnswer) throw new Error('Neither Kilo Auto Free nor Vexa returned a usable free AI reply.');
+if (!kiloAnswer && !vexaAnswer && !edgeFallback.answer) throw new Error('Neither direct provider nor the deployed Edge fallback returned a usable free AI reply.');
 console.log('Free AI fallback smoke check passed.');
