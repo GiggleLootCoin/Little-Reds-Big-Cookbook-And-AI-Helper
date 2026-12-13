@@ -286,7 +286,9 @@ async function askSupabaseGemini(messages: Array<{ role: string; content: string
   });
   const result = await response.json().catch(() => ({}));
   const providerDetail = String(result?.error || result?.detail || '');
-  if (response.status === 429) markGeminiCooldown(providerDetail, 10 * 60 * 1000);
+  if (result?.mode === 'vexa-fallback') {
+    markGeminiCooldown(String(result?.fallbackReason || 'primary provider unavailable'), 60 * 1000);
+  } else if (response.status === 429) markGeminiCooldown(providerDetail, 10 * 60 * 1000);
   else if ([500, 502, 503, 504].includes(response.status)) {
     const configurationFailure = /GEMINI_API_KEY|missing.{0,20}(?:api|secret).{0,10}key|not configured|configuration/i.test(providerDetail);
     markGeminiCooldown(providerDetail, configurationFailure ? 15 * 60 * 1000 : 60 * 1000);
@@ -295,7 +297,7 @@ async function askSupabaseGemini(messages: Array<{ role: string; content: string
     const detail = result?.detail ? ' ' + String(result.detail).slice(0, 180) : '';
     throw new Error((result?.error || 'Supabase Gemini returned HTTP ' + response.status + '.') + detail);
   }
-  return { answer: result.answer.trim(), sources: Array.isArray(result.sources) ? result.sources : [] };
+  return { answer: result.answer.trim(), sources: Array.isArray(result.sources) ? result.sources : [], mode: typeof result.mode === 'string' ? result.mode : undefined };
 }
 
 
@@ -364,7 +366,7 @@ async function askHostedAI(messages: Array<{ role: string; content: string }>, l
         ];
       }
     }
-    const providers: Array<[string, () => Promise<{ answer: string; sources: Array<{ title: string; url: string }> }>]> = [];
+    const providers: Array<[string, () => Promise<{ answer: string; sources: Array<{ title: string; url: string }>; mode?: string }>]> = [];
     if (!await isGeminiConfigured()) markGeminiCooldown('Gemini is not configured.', 5 * 60 * 1000);
     if (!geminiCoolingDown()) providers.push(['Supabase Gemini', async () => withProviderTimeout(
       // Search results were already retrieved above; do not run a second Gemini web search.
@@ -380,7 +382,7 @@ async function askHostedAI(messages: Array<{ role: string; content: string }>, l
     );
     // Try providers one at a time. Promise.any would send every conversation to
     // every provider at once, waste requests and share private chat context more widely.
-    let winner: { name: string; result: { answer: string; sources: Array<{ title: string; url: string }> } } | null = null;
+    let winner: { name: string; result: { answer: string; sources: Array<{ title: string; url: string }>; mode?: string } } | null = null;
     for (const [name, run] of providers) {
       try {
         winner = { name, result: await run() };
@@ -400,7 +402,7 @@ async function askHostedAI(messages: Array<{ role: string; content: string }>, l
       return {
         answer: (searchFailed ? 'Live web search could not be completed, so this reply is not checked against current sources. ' : '') + result.answer + sourceText,
         sources: explicitlyRequestsSources ? finalSources.map(({ title, url }) => ({ title, url })) : [],
-        mode: searchFailed ? 'search-unavailable-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-') : needsLiveSearch ? 'live-web-search-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-') : name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+        mode: result.mode || (searchFailed ? 'search-unavailable-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-') : needsLiveSearch ? 'live-web-search-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-') : name.toLowerCase().replace(/[^a-z0-9]+/g, '-')),
       };
     }
     if (needsLiveSearch && !searchFailed) throw new Error('Live search found sources, but the assistant could not summarise them: ' + failures.join(' | '));
