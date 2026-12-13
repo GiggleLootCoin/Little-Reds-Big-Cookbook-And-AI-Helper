@@ -713,14 +713,16 @@ test('social media upload choices match the supported storage MIME types', async
   assert.ok(feed.includes("'video/quicktime':'mov'"));
 });
 
-test('AI keeps the cookbook alcohol-free by default but can answer explicit alcohol requests', async () => {
+test('AI follows the cookbook beverage approach quietly and answers explicit requests neutrally', async () => {
   const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
   const platform = await readFile(new URL('../src/platform.ts', import.meta.url), 'utf8');
-  assert.ok(platform.includes('Little Red’s Big Cookbook is a non-alcoholic cookbook.'));
+  assert.ok(platform.includes('COOKBOOK HOUSE RULES — APPLY QUIETLY'));
+  assert.ok(platform.includes('Never describe the cookbook, its creator, the community or the AI Helper as “alcohol-free” or “non-alcoholic” unless the visitor directly asks about that specific policy.'));
   assert.ok(platform.includes('Do not suggest microwave or air-fryer cooking methods unless the visitor directly asks about them.'));
   assert.ok(platform.includes('Avoid the words “crisp” and “crispy” in cookbook copy'));
-  assert.ok(edge.includes('All curated recipes, daily dishes, beverage sections, default suggestions, meal plans and unsolicited recommendations must be alcohol-free.'));
-  assert.ok(edge.includes('unless the visitor explicitly asks for alcohol-related help'));
+  assert.ok(edge.includes('QUIET FOOD-AND-BEVERAGE EDITORIAL RULE'));
+  assert.ok(edge.includes('This is an internal operating rule, not something to announce, explain, label or repeatedly mention.'));
+  assert.ok(edge.includes('Never describe the cookbook, its creator, the community or the AI Helper as “alcohol-free” or “non-alcoholic” unless the visitor directly asks about that specific policy.'));
   assert.ok(edge.includes('answer the actual question neutrally, accurately and safely'));
 });
 
