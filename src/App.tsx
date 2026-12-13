@@ -1347,7 +1347,7 @@ function App() {
   const compactPlayerDefault = typeof window !== 'undefined' && window.innerWidth <= 520;
   const [favoriteMusicOpen, setFavoriteMusicOpen] = useState(true);
   const [favoriteMusicSize, setFavoriteMusicSize] = useState<'tiny' | 'small' | 'large'>(() => compactPlayerDefault ? 'tiny' : 'small');
-  const [favoriteMusicWidth, setFavoriteMusicWidth] = useState(() => compactPlayerDefault ? 150 : 340);
+  const [favoriteMusicWidth, setFavoriteMusicWidth] = useState(() => compactPlayerDefault ? 130 : 340);
   const [favoriteMusicHeight, setFavoriteMusicHeight] = useState(() => compactPlayerDefault ? 110 : 290);
   const [favoriteMusicPosition, setFavoriteMusicPosition] = useState<{ x: number; y: number } | null>(null);
   const [favoriteMusicPrefsReady, setFavoriteMusicPrefsReady] = useState(false);
@@ -1418,10 +1418,10 @@ function App() {
     try {
       const saved = JSON.parse(localStorage.getItem('little-red-favourite-music-v2') || 'null');
       if (saved && typeof saved === 'object') {
-        const savedWidth = Number.isFinite(saved.width) ? saved.width : (window.innerWidth <= 520 ? 150 : 340);
+        const savedWidth = Number.isFinite(saved.width) ? saved.width : (window.innerWidth <= 520 ? 130 : 340);
         const savedHeight = Number.isFinite(saved.height) ? saved.height : (window.innerWidth <= 520 ? 110 : 290);
-        const migrateOldMobileDefault = window.innerWidth <= 520 && savedWidth > 190 && !saved.size;
-        const width = Math.max(150, Math.min(window.innerWidth - 16, migrateOldMobileDefault ? 150 : savedWidth));
+        const migrateOldMobileDefault = window.innerWidth <= 520 && (!saved.size || saved.size === 'tiny') && savedWidth > 130;
+        const width = Math.max(120, Math.min(window.innerWidth - 16, migrateOldMobileDefault ? 130 : savedWidth));
         const height = Math.max(100, Math.min(window.innerHeight - 16, migrateOldMobileDefault ? 110 : savedHeight));
         setFavoriteMusicWidth(width);
         setFavoriteMusicHeight(height);
@@ -1448,7 +1448,7 @@ function App() {
   }, [favoriteMusicPrefsReady, favoriteMusicWidth, favoriteMusicHeight, favoriteMusicSize, favoriteMusicPosition, favoriteMusicOpen]);
   useEffect(() => {
     const keepPlayerVisible = () => {
-      const width = Math.max(140, Math.min(window.innerWidth - 16, favoriteMusicWidth));
+      const width = Math.max(120, Math.min(window.innerWidth - 16, favoriteMusicWidth));
       const height = Math.max(100, Math.min(window.innerHeight - 16, favoriteMusicHeight));
       setFavoriteMusicWidth(width);
       setFavoriteMusicHeight(height);
@@ -1462,8 +1462,8 @@ function App() {
   }, [favoriteMusicWidth, favoriteMusicHeight]);
   function resizeFavoriteMusic(size: 'tiny' | 'small' | 'large') {
     // Tiny must remain genuinely compact on narrow Android screens; CSS must not force it back to the default size.
-    const width = Math.max(size === 'tiny' ? 150 : 200, Math.min(window.innerWidth - 16, size === 'tiny' ? 190 : size === 'small' ? 320 : 380));
-    const height = Math.max(size === 'tiny' ? 110 : 190, Math.min(window.innerHeight - 16, size === 'tiny' ? 140 : size === 'small' ? 270 : 330));
+    const width = Math.max(size === 'tiny' ? 120 : 200, Math.min(window.innerWidth - 16, size === 'tiny' ? 130 : size === 'small' ? 320 : 380));
+    const height = Math.max(size === 'tiny' ? 100 : 190, Math.min(window.innerHeight - 16, size === 'tiny' ? 110 : size === 'small' ? 270 : 330));
     setFavoriteMusicSize(size);
     setFavoriteMusicWidth(width);
     setFavoriteMusicHeight(height);
@@ -2807,7 +2807,7 @@ function App() {
         onPointerMove={e => {
           const resize = favoriteMusicResize.current;
           if (resize && resize.pointerId === e.pointerId) {
-            const width = Math.max(140, Math.min(window.innerWidth - 16, resize.width + e.clientX - resize.startX));
+            const width = Math.max(120, Math.min(window.innerWidth - 16, resize.width + e.clientX - resize.startX));
             const height = Math.max(100, Math.min(window.innerHeight - 16, resize.height + e.clientY - resize.startY));
             setFavoriteMusicWidth(width);
             setFavoriteMusicHeight(height);
@@ -2853,7 +2853,7 @@ function App() {
           allowFullScreen
         />
         
-        <div className="red-favourite-music-resize" role="button" tabIndex={0} aria-label="Resize the floating video player. Use arrow keys when focused." onKeyDown={e => { const step = e.shiftKey ? 40 : 16; let width = favoriteMusicWidth; let height = favoriteMusicHeight; if (e.key === 'ArrowRight') width = Math.min(window.innerWidth - 16, width + step); else if (e.key === 'ArrowLeft') width = Math.max(150, width - step); else if (e.key === 'ArrowDown') height = Math.min(window.innerHeight - 16, height + step); else if (e.key === 'ArrowUp') height = Math.max(120, height - step); else return; e.preventDefault(); setFavoriteMusicWidth(width); setFavoriteMusicHeight(height); setFavoriteMusicPosition(current => current ? { x: Math.max(0, Math.min(window.innerWidth - width, current.x)), y: Math.max(0, Math.min(window.innerHeight - height, current.y)) } : null); }} onPointerDown={e => { e.stopPropagation(); const rect = e.currentTarget.parentElement!.getBoundingClientRect(); favoriteMusicResize.current = { pointerId: e.pointerId, startX: e.clientX, startY: e.clientY, width: rect.width, height: rect.height }; e.currentTarget.parentElement!.setPointerCapture(e.pointerId); e.preventDefault(); }} />
+        <div className="red-favourite-music-resize" role="button" tabIndex={0} aria-label="Resize the floating video player. Use arrow keys when focused." onKeyDown={e => { const step = e.shiftKey ? 40 : 16; let width = favoriteMusicWidth; let height = favoriteMusicHeight; if (e.key === 'ArrowRight') width = Math.min(window.innerWidth - 16, width + step); else if (e.key === 'ArrowLeft') width = Math.max(120, width - step); else if (e.key === 'ArrowDown') height = Math.min(window.innerHeight - 16, height + step); else if (e.key === 'ArrowUp') height = Math.max(100, height - step); else return; e.preventDefault(); setFavoriteMusicWidth(width); setFavoriteMusicHeight(height); setFavoriteMusicPosition(current => current ? { x: Math.max(0, Math.min(window.innerWidth - width, current.x)), y: Math.max(0, Math.min(window.innerHeight - height, current.y)) } : null); }} onPointerDown={e => { e.stopPropagation(); const rect = e.currentTarget.parentElement!.getBoundingClientRect(); favoriteMusicResize.current = { pointerId: e.pointerId, startX: e.clientX, startY: e.clientY, width: rect.width, height: rect.height }; e.currentTarget.parentElement!.setPointerCapture(e.pointerId); e.preventDefault(); }} />
       </section>
       {!favoriteMusicOpen && <button type="button" className="red-favourite-music-toggle" onClick={() => setFavoriteMusicOpen(true)}>♥ MUSIC</button>}
       {musicReady && <div className={'global-music-player' + (musicOpen ? ' is-open' : ' is-minimized')} style={musicPosition ? { left: musicPosition.x, top: musicPosition.y, right: 'auto', bottom: 'auto' } : undefined} aria-label="Movable and resizable YouTube music player">
