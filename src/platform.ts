@@ -79,7 +79,7 @@ async function askVexaAI(messages: Array<{ role: string; content: string }>, sig
   const response = await fetch('https://vexa-ai.pages.dev/chat', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream' },
-    body: JSON.stringify({ model: 'vexa', messages: chatMessages }),
+    body: JSON.stringify({ model: 'pol-openai-fast', messages: chatMessages }),
     signal,
   });
   if (!response.ok) {
