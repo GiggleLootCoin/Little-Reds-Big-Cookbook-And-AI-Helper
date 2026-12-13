@@ -830,7 +830,7 @@ test('neural voice switches to Lite only on transient server errors, not exhaust
 test('free AI fallbacks retain fresh search-result context while stripping saved and private memory', async () => {
   const platform = await readFile(new URL('../src/platform.ts', import.meta.url), 'utf8');
   assert.ok(platform.includes("const systemMessages = messages"));
-  assert.ok(platform.includes("return systemMessages.join('\\\\n\\\\n')"));
+  assert.ok(platform.includes("return systemMessages.join('\\n\\n')"));
   const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
   assert.ok(edge.includes('function externalFallbackSystem(system: string, messages: any[] = [])'));
   assert.ok(edge.includes('externalFallbackSystem(system, messages)'));
