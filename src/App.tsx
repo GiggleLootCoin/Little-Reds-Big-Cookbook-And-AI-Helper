@@ -1928,12 +1928,21 @@ function App() {
       voiceAudioUrlRef.current = audioUrl;
       setSpeechStatus('Playing ' + engineLabel + ' through the device audio player…');
       await new Promise<void>((resolve, reject) => {
+        let playbackStarted = false;
+        let startTimer = 0;
         const cleanup = () => {
+          if (startTimer) window.clearTimeout(startTimer);
+          audio.onplaying = null;
           audio.onended = null;
           audio.onerror = null;
           if (voiceAudioElementRef.current === audio) voiceAudioElementRef.current = null;
           if (voiceAudioUrlRef.current === audioUrl) voiceAudioUrlRef.current = null;
           URL.revokeObjectURL(audioUrl);
+        };
+        audio.onplaying = () => {
+          playbackStarted = true;
+          if (startTimer) window.clearTimeout(startTimer);
+          startTimer = 0;
         };
         audio.onended = () => {
           cleanup();
@@ -1944,6 +1953,11 @@ function App() {
           cleanup();
           reject(new Error('The device audio player could not decode this neural voice recording.'));
         };
+        startTimer = window.setTimeout(() => {
+          if (playbackStarted) return;
+          cleanup();
+          reject(new Error('The device audio player did not start playback.'));
+        }, 8000);
         void audio.play().catch(error => {
           cleanup();
           reject(error instanceof Error ? error : new Error('The device blocked audio playback.'));
