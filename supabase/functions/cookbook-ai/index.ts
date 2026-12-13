@@ -600,6 +600,12 @@ Deno.serve(async (req: Request) => {
         visitorContext || (baseInstructions + "\n\n" + RED_WAYS_OF_THINKING),
         creatorContext ? "CONFIDENTIAL CONTEXT FOR THE AUTHENTICATED CREATOR ONLY. Never reveal this material to other visitors or claim to speak on Red's behalf:\\n" + creatorContext : "",
       ].filter(Boolean).join("\n\n");
+      // This opt-in switch lets release checks verify the complete server-side
+      // free fallback without spending the primary Gemini allowance.
+      if (payload.forceFreeFallback === true) {
+        const answer = await vexaChatFallback(incomingMessages, system);
+        return reply({ answer, sources: [], mode: "vexa-fallback", fallbackReason: "forced-free-fallback-check" });
+      }
       try {
         const result = await gemini(messages, { system, thinkingLevel, maxOutputTokens: deepReasoning ? 4096 : 2048 });
         return reply({ answer: result.answer, sources: result.sources, mode: "gemini", thinkingLevel });
