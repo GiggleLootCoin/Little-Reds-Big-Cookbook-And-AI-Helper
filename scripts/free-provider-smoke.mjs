@@ -19,35 +19,29 @@ const providers = [
   {
     name: 'Vexa',
     run: async () => {
-      const response = await fetch('https://vexa-ai.pages.dev/chat', {
+      const response = await fetch('https://vexa-ai.pages.dev/query', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream' },
-        body: JSON.stringify({ model: 'vexa', messages }),
-        signal: AbortSignal.timeout(20000),
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ model: 'vexa', prompt: 'Reply with a short greeting and include the words FREE_AI_OK.' }),
+        signal: AbortSignal.timeout(15000),
       });
-      if (!response.ok) throw new Error('HTTP ' + response.status);
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || data?.success !== true || typeof data?.response !== 'string' || !data.response.trim()) {
+        throw new Error('HTTP ' + response.status + ' ' + (data?.error || 'No text reply was returned.'));
+      }
       const cors = response.headers.get('access-control-allow-origin');
       if (cors !== '*' && cors !== origin) throw new Error('Browser CORS access is not allowed.');
-      const raw = await response.text();
-      const chunks = raw.split(/\\r?\\n/).filter(line => line.startsWith('data:') && !line.includes('[DONE]')).map(line => {
-        try {
-          const data = JSON.parse(line.slice(5).trim());
-          return data?.choices?.[0]?.delta?.content || data?.choices?.[0]?.message?.content || '';
-        } catch { return ''; }
-      });
-      const answer = chunks.join('').trim();
-      if (!answer) throw new Error('No text reply was returned.');
-      return answer;
+      return data.response.trim();
     },
   },
   {
     name: 'Kilo free model router',
     run: async () => {
-      const response = await fetch('https://api.kilo.ai/api/gateway/chat/completions', {
+      const response = await fetch('https://ai-gateway.kilo.ai/api/v1/chat/completions', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ model: 'kilo-auto/free', messages, temperature: 0, max_tokens: 64, stream: false }),
-        signal: AbortSignal.timeout(20000),
+        signal: AbortSignal.timeout(15000),
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error('HTTP ' + response.status + ' ' + (data?.error?.message || ''));
