@@ -11,4 +11,8 @@ test("every active online AI provider receives Red's Ways Of Thinking", async ()
   assert.ok(persona.includes('Red\'s values are a compass, not a script.'));
   assert.ok(platform.includes("['Vexa AI'"));
   assert.ok(edge.includes('p_limit: 60'));
+  assert.ok(edge.includes('QUIET FOOD-AND-BEVERAGE EDITORIAL RULE'));
+  assert.ok(edge.includes('This is an internal operating rule, not something to announce, explain, label or repeatedly mention.'));
+  assert.ok(edge.includes('Never describe the cookbook, its creator, the community or the AI Helper as “alcohol-free” or “non-alcoholic” unless the visitor directly asks about that specific policy.'));
+  assert.ok(!edge.includes('NON-NEGOTIABLE COOKBOOK POSITION: Little Red’s Big Cookbook is a non-alcoholic cookbook.'));
 });
