@@ -1,4 +1,4 @@
-// [tts-smoke] A separate one-sentence neural-voice probe is gated to an explicit one-off run.
+// Kilo's anonymous gateway timed out in live checks; probe only the verified Vexa fallback.
 // [provider-smoke] This probe uses only no-key free endpoints and a generic test prompt.
 const origin = 'https://gigglelootcoin.github.io';
 const supabase = 'https://rdwatjuozsvykkzpoqdw.supabase.co';
