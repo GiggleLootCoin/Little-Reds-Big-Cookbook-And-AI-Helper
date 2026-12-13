@@ -5651,7 +5651,7 @@ body > .winter-atmosphere .winter-fireplace-gif {
 .red-favourite-music.size-tiny .red-favourite-music-heading small{display:none}
 .red-favourite-music.size-tiny .red-favourite-music-actions{width:auto;flex-wrap:nowrap;gap:2px}
 .red-favourite-music.size-tiny .red-favourite-music-actions button{min-width:24px;height:24px;padding:0 4px;font-size:9px}
-.red-favourite-music.size-tiny .red-favourite-music-actions button:nth-child(1),.red-favourite-music.size-tiny .red-favourite-music-actions button:nth-child(4),.red-favourite-music.size-tiny .red-favourite-music-actions button:nth-child(5){display:none}
+.red-favourite-music.size-tiny .red-favourite-music-actions button:nth-child(1),.red-favourite-music.size-tiny .red-favourite-music-actions button:nth-child(3),.red-favourite-music.size-tiny .red-favourite-music-actions button:nth-child(4),.red-favourite-music.size-tiny .red-favourite-music-actions button:nth-child(5){display:none}
 .red-favourite-music.size-tiny iframe{flex:1 1 0;min-width:0;min-height:0;height:auto;aspect-ratio:16/9}
 .red-favourite-music.size-tiny .red-favourite-music-resize{width:24px;height:24px}
 @media(max-width:520px){.red-favourite-music.size-tiny .red-favourite-music-heading>span{flex:1 1 auto}.red-favourite-music.size-tiny .red-favourite-music-actions{width:auto;justify-content:flex-end}.red-favourite-music.size-tiny iframe{min-height:0}}
