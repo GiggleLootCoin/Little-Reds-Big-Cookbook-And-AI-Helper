@@ -827,6 +827,11 @@ test('neural voice switches to Lite only on transient server errors, not exhaust
   assert.ok(edge.includes('gemini-3.8-flash-lite-tts'));
 });
 
+test('slow Gemini requests are cooled down instead of delaying every later reply', async () => {
+  const platform = await readFile(new URL('../src/platform.ts', import.meta.url), 'utf8');
+  assert.ok(platform.includes("markGeminiCooldown('Gemini request timed out.', 60 * 1000)"));
+});
+
 test('free AI fallback tries the keyless Kilo router before Vexa multi-turn backup', async () => {
   const platform = await readFile(new URL('../src/platform.ts', import.meta.url), 'utf8');
   assert.ok(platform.includes("https://ai-gateway.kilo.ai/api/v1/chat/completions"));
