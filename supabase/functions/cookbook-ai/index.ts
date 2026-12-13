@@ -255,7 +255,7 @@ async function vexaChatFallback(messages: any[], system: string): Promise<string
     method: "POST",
     headers: { "Content-Type": "application/json", "Accept": "text/event-stream" },
     body: JSON.stringify({
-      model: "pol-openai-fast",
+      model: "vexa",
       messages: [{ role: "system", content: cleanText(system, 30000) }, ...history],
     }),
     signal: AbortSignal.timeout(18000),
