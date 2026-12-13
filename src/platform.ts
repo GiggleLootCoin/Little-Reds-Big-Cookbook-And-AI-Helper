@@ -56,7 +56,7 @@ Use only tools and capabilities actually available in this app. Never claim to h
 async function askVexaAI(messages: Array<{ role: string; content: string }>, signal: AbortSignal) {
   // Vexa's documented /query endpoint returns a complete JSON reply. This is
   // more reliable for the non-streaming fallback than depending on SSE chunks.
-  const system = messages.find(message => message.role === 'system')?.content || '';
+  const system = messages.filter(message => message.role === 'system').map(message => message.content).join('\n\n');
   const history = messages.filter(message => message.role !== 'system').slice(-10);
   const transcript = history.map(message => message.role.toUpperCase() + ':\n' + message.content.slice(0, 5000)).join('\n\n');
   const combined = [
