@@ -13,6 +13,12 @@ test('final mobile layout overrides legacy sticky headers and share actions', as
   assert.match(finalCss, /#root,\.app\s*\{[\s\S]*?overflow:visible!important/);
 });
 
+test('both fireplace layers reuse one cache-busted GIF URL to avoid duplicate mobile downloads', async () => {
+  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  const sharedSource = "appImage('1796534781944.gif') + '?v=20261208-3'";
+  assert.equal(app.split(sharedSource).length - 1, 2);
+});
+
 test('fireplace foreground shows the complete frame over a filled blurred backdrop', async () => {
   const css = await readFile(new URL('../src/index.css', import.meta.url), 'utf8');
   const natural = css.lastIndexOf('/* 2026-12-12 — natural mobile scrolling');
