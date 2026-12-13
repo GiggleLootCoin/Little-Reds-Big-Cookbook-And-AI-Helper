@@ -65,7 +65,7 @@ function externalFallbackSystem(messages: Array<{ role: string; content: string 
       return safe.trim();
     })
     .filter(Boolean);
-  return systemMessages.join('\\n\\n').slice(0, 30000).trim();
+  return systemMessages.join('\n\n').slice(0, 30000).trim();
 }
 
 async function askKiloAI(messages: Array<{ role: string; content: string }>, signal: AbortSignal) {
