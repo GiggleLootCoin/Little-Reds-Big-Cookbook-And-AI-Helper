@@ -15,6 +15,28 @@ if (!searchResponse.ok || search.mode !== 'keyless-web-search' || !Array.isArray
 }
 console.log('Free keyless web search returned ' + search.results.length + ' current result(s).');
 
+const edgeFallbackResponse = await fetch(supabase + '/functions/v1/cookbook-ai', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json', apikey: publishableKey, Origin: origin },
+  body: JSON.stringify({
+    route: '/api/ask',
+    payload: {
+      forceFreeFallback: true,
+      messages: [
+        { role: 'system', content: 'You are a concise test assistant. Follow the latest user request exactly.' },
+        { role: 'user', content: 'Reply with exactly this marker and nothing else: LIVE_EDGE_FALLBACK_OK' },
+      ],
+    },
+  }),
+  signal: AbortSignal.timeout(30000),
+});
+const edgeFallback = await edgeFallbackResponse.json().catch(() => ({}));
+if (!edgeFallbackResponse.ok || !['kilo-fallback', 'vexa-fallback'].includes(edgeFallback.mode) ||
+    typeof edgeFallback.answer !== 'string' || !edgeFallback.answer.includes('LIVE_EDGE_FALLBACK_OK')) {
+  throw new Error('Supabase free AI fallback failed: HTTP ' + edgeFallbackResponse.status + ' ' + (edgeFallback.error || 'No usable answer returned.'));
+}
+console.log('Deployed Supabase fallback returned a real ' + edgeFallback.mode + ' answer.');
+
 let kiloAnswer = '';
 try {
   const kiloResponse = await fetch('https://ai-gateway.kilo.ai/api/v1/chat/completions', {
