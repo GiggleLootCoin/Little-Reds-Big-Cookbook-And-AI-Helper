@@ -271,7 +271,7 @@ async function askSupabaseImage(image: string, mimeType: string, question: strin
   return result;
 }
 
-async function askSupabaseGemini(messages: Array<{ role: string; content: string }>, language: string, signal: AbortSignal, webSearch = false) {
+async function askSupabaseGemini(messages: Array<{ role: string; content: string }>, language: string, signal: AbortSignal, webSearch = false): Promise<{ answer: string; sources: Array<{ title: string; url: string }>; mode?: string }> {
   const response = await fetch(SUPABASE_URL + '/functions/v1/cookbook-ai', {
     method: 'POST',
     headers: {
