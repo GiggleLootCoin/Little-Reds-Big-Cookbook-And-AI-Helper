@@ -239,6 +239,66 @@ function makeContents(messages: any[]) {
   })).filter((m) => m.parts[0].text.trim());
 }
 
+function externalFallbackSystem(system: string): string {
+  let safe = cleanText(system, 30000);
+  for (const marker of ["USER-APPROVED SAVED MEMORIES.", "CONFIDENTIAL CONTEXT FOR THE AUTHENTICATED CREATOR ONLY."]) {
+    const index = safe.indexOf(marker);
+    if (index >= 0) safe = safe.slice(0, index);
+  }
+  return safe.trim();
+}
+
+async function kiloChatFallback(messages: any[], system: string): Promise<string> {
+  const history = messages
+    .filter((message) => message && (message.role === "user" || message.role === "assistant" || message.role === "model") && typeof message.content === "string")
+    .slice(-8)
+    .map((message) => ({
+      role: message.role === "assistant" || message.role === "model" ? "assistant" : "user",
+      content: cleanText(message.content, 8000),
+    }))
+    .filter((message) => message.content.trim());
+  if (!history.some((message) => message.role === "user")) throw new Error("The conversation has no user message for Kilo.");
+  const safeSystem = externalFallbackSystem(system);
+  const response = await fetch("https://ai-gateway.kilo.ai/api/v1/chat/completions", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify({
+      model: "kilo-auto/free",
+      messages: [...(safeSystem ? [{ role: "system", content: safeSystem }] : []), ...history],
+      temperature: 0.65,
+      max_tokens: 1200,
+      stream: false,
+    }),
+    signal: AbortSignal.timeout(18000),
+  });
+  const raw = await response.text();
+  if (!response.ok) throw new Error("Kilo free model router returned HTTP " + response.status + ": " + raw.slice(0, 220));
+  let result: any;
+  try { result = JSON.parse(raw); } catch { throw new Error("Kilo returned an unreadable response."); }
+  const content = result?.choices?.[0]?.message?.content;
+  const answer = typeof content === "string"
+    ? content
+    : Array.isArray(content) ? content.map((part: any) => typeof part === "string" ? part : String(part?.text || "")).join("") : "";
+  if (!answer.trim()) throw new Error("Kilo returned an empty reply.");
+  return answer.trim();
+}
+
+async function freeChatFallback(messages: any[], system: string): Promise<{ answer: string; provider: "kilo" | "vexa" }> {
+  let kiloFailure = "Kilo was unavailable.";
+  try {
+    return { answer: await kiloChatFallback(messages, system), provider: "kilo" };
+  } catch (error) {
+    kiloFailure = error instanceof Error ? error.message.slice(0, 180) : "Kilo was unavailable.";
+    console.warn("cookbook-ai: Kilo free router unavailable; trying Vexa backup:", kiloFailure);
+  }
+  try {
+    return { answer: await vexaChatFallback(messages, system), provider: "vexa" };
+  } catch (error) {
+    const vexaFailure = error instanceof Error ? error.message.slice(0, 180) : "Vexa was unavailable.";
+    throw new Error("Kilo free model router: " + kiloFailure + "; Vexa backup: " + vexaFailure);
+  }
+}
+
 async function vexaChatFallback(messages: any[], system: string): Promise<string> {
   const history = messages
     .filter((message) => message && (message.role === "user" || message.role === "assistant" || message.role === "model") && typeof message.content === "string")
@@ -256,7 +316,7 @@ async function vexaChatFallback(messages: any[], system: string): Promise<string
     headers: { "Content-Type": "application/json", "Accept": "text/event-stream" },
     body: JSON.stringify({
       model: "vexa",
-      messages: [{ role: "system", content: cleanText(system, 30000) }, ...history],
+      messages: [{ role: "system", content: externalFallbackSystem(system) }, ...history],
     }),
     signal: AbortSignal.timeout(18000),
   });
@@ -603,8 +663,8 @@ Deno.serve(async (req: Request) => {
       // This opt-in switch lets release checks verify the complete server-side
       // free fallback without spending the primary Gemini allowance.
       if (payload.forceFreeFallback === true) {
-        const answer = await vexaChatFallback(incomingMessages, system);
-        return reply({ answer, sources: [], mode: "vexa-fallback", fallbackReason: "forced-free-fallback-check" });
+        const fallback = await freeChatFallback(incomingMessages, system);
+        return reply({ answer: fallback.answer, sources: [], mode: fallback.provider + "-fallback", fallbackReason: "forced-free-fallback-check" });
       }
       try {
         const result = await gemini(messages, { system, thinkingLevel, maxOutputTokens: deepReasoning ? 4096 : 2048 });
@@ -618,14 +678,14 @@ Deno.serve(async (req: Request) => {
             : /Gemini returned HTTP 503|Gemini returned HTTP 502/i.test(primaryMessage)
               ? "provider overloaded"
               : "primary provider unavailable";
-        console.warn("cookbook-ai: Gemini unavailable; trying the free multi-turn Vexa fallback.");
+        console.warn("cookbook-ai: Gemini unavailable; trying Kilo free router, then Vexa backup.");
         try {
-          const answer = await vexaChatFallback(incomingMessages, system);
-          return reply({ answer, sources: [], mode: "vexa-fallback", fallbackReason });
+          const fallback = await freeChatFallback(incomingMessages, system);
+          return reply({ answer: fallback.answer, sources: [], mode: fallback.provider + "-fallback", fallbackReason });
         } catch (fallbackError) {
-          const fallbackMessage = fallbackError instanceof Error ? fallbackError.message : "Vexa is temporarily unavailable.";
-          console.error("cookbook-ai: free Vexa fallback also failed:", fallbackMessage.slice(0, 240));
-          throw new Error("The primary AI provider and the free conversation fallback are temporarily unavailable. Please try again shortly. " + primaryMessage.slice(0, 120));
+          const fallbackMessage = fallbackError instanceof Error ? fallbackError.message : "The free fallback providers are temporarily unavailable.";
+          console.error("cookbook-ai: Kilo and Vexa conversation fallbacks failed:", fallbackMessage.slice(0, 300));
+          throw new Error("The primary AI provider and free conversation backups are temporarily unavailable. Please try again shortly. " + primaryMessage.slice(0, 120));
         }
       }
     }
