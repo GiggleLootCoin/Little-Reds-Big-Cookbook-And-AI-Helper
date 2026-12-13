@@ -827,6 +827,16 @@ test('neural voice switches to Lite only on transient server errors, not exhaust
   assert.ok(edge.includes('gemini-3.8-flash-lite-tts'));
 });
 
+test('free AI fallbacks retain fresh search-result context while stripping saved and private memory', async () => {
+  const platform = await readFile(new URL('../src/platform.ts', import.meta.url), 'utf8');
+  assert.ok(platform.includes("const systemMessages = messages"));
+  assert.ok(platform.includes("return systemMessages.join('\\\\n\\\\n')"));
+  const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
+  assert.ok(edge.includes('function externalFallbackSystem(system: string, messages: any[] = [])'));
+  assert.ok(edge.includes('externalFallbackSystem(system, messages)'));
+  assert.ok(edge.includes('LIVE WEB SEARCH RESULTS RETRIEVED JUST NOW.'));
+});
+
 test('live AI release smoke accepts a working free backup when Gemini is quota-limited', async () => {
   const workflow = await readFile(new URL('../.github/workflows/github-pages.yml', import.meta.url), 'utf8');
   assert.ok(workflow.includes("['gemini', 'kilo-fallback', 'vexa-fallback'].includes(data.mode)"));
