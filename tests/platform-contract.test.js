@@ -828,6 +828,7 @@ test('neural voice switches to Lite only on transient server errors, not exhaust
 test('free AI fallback uses Vexa multi-turn chat and robust SSE parsing', async () => {
   const platform = await readFile(new URL('../src/platform.ts', import.meta.url), 'utf8');
   assert.ok(platform.includes("https://vexa-ai.pages.dev/chat"));
+  assert.ok(platform.includes("model: 'pol-openai-fast'"));
   assert.ok(platform.includes("https://vexa-ai.pages.dev/visual"));
   assert.ok(platform.includes("Accept: 'text/event-stream'"));
   assert.ok(platform.includes("event?.choices?.[0]?.delta?.content"));
@@ -840,6 +841,7 @@ test('free AI fallback uses Vexa multi-turn chat and robust SSE parsing', async 
   const smoke = await readFile(new URL('../scripts/free-provider-smoke.mjs', import.meta.url), 'utf8');
   assert.ok(workflow.includes('node scripts/free-provider-smoke.mjs'));
   assert.ok(smoke.includes("https://vexa-ai.pages.dev/chat"));
+  assert.ok(smoke.includes("model: 'pol-openai-fast'"));
   assert.ok(smoke.includes("role: 'assistant'"));
   assert.ok(!smoke.includes("https://vexa-ai.pages.dev/query"));
   assert.ok(!workflow.includes("ai-gateway.kilo.ai"));
