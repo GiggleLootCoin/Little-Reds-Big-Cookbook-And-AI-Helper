@@ -49,8 +49,13 @@ const providers = [
       if (!response.ok) throw new Error('HTTP ' + response.status + ' ' + (data?.error?.message || ''));
       const cors = response.headers.get('access-control-allow-origin');
       if (cors !== '*' && cors !== origin) throw new Error('Browser CORS access is not allowed.');
-      const answer = data?.choices?.[0]?.message?.content;
-      if (typeof answer !== 'string' || !answer.trim()) throw new Error('No text reply was returned.');
+      const rawAnswer = data?.choices?.[0]?.message?.content;
+      const answer = typeof rawAnswer === 'string'
+        ? rawAnswer
+        : Array.isArray(rawAnswer)
+          ? rawAnswer.map(part => typeof part === 'string' ? part : typeof part?.text === 'string' ? part.text : '').join('')
+          : String(data?.choices?.[0]?.text || data?.answer || data?.output_text || '');
+      if (!answer.trim()) throw new Error('No text reply was returned. Response: ' + JSON.stringify(data).slice(0, 300));
       return answer.trim();
     },
   },
