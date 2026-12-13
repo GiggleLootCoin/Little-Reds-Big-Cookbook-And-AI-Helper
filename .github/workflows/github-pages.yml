@@ -20,7 +20,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: cookbook-pages-publish-v4
+  group: cookbook-pages-publish-v5
   cancel-in-progress: true
 jobs:
   build:
