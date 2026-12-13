@@ -818,6 +818,7 @@ test('Gemini capacity failures retry the free Flash-Lite model without retrying 
   assert.ok(edge.includes('model: model.name'));
 });
 
+// [provider-smoke] One-off free AI and keyless search verification is run by the Pages workflow.
 test('neural voice switches to Lite only on transient server errors, not exhausted quota', async () => {
   const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
   assert.ok(edge.includes('if (attempt.status !== 503 && attempt.status !== 502) break;'));
