@@ -78,27 +78,6 @@ async function askVexaAI(messages: Array<{ role: string; content: string }>, sig
   return result.response.trim();
 }
 
-async function askKiloAI(messages: Array<{ role: string; content: string }>, signal: AbortSignal) {
-  const response = await fetch('https://ai-gateway.kilo.ai/api/v1/chat/completions', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify({ model: 'kilo-auto/free', messages, temperature: 0.65, max_tokens: 1000, stream: false }),
-    signal,
-  });
-  const raw = await response.text();
-  if (!response.ok) throw new Error('Kilo free AI returned HTTP ' + response.status + ': ' + raw.slice(0, 180));
-  let result: any;
-  try { result = JSON.parse(raw); } catch { throw new Error('Kilo returned an unreadable response.'); }
-  const rawAnswer = result?.choices?.[0]?.message?.content;
-  const answer = typeof rawAnswer === 'string'
-    ? rawAnswer
-    : Array.isArray(rawAnswer)
-      ? rawAnswer.map((part: any) => typeof part === 'string' ? part : typeof part?.text === 'string' ? part.text : '').join('')
-      : String(result?.choices?.[0]?.text || result?.answer || result?.output_text || '');
-  if (!answer.trim()) throw new Error('Kilo returned an empty reply: ' + JSON.stringify(result).slice(0, 240));
-  return answer.trim();
-}
-
 async function withProviderTimeout<T>(
   run: (signal: AbortSignal) => Promise<T>,
   parentSignal: AbortSignal,
@@ -201,34 +180,6 @@ async function askVexaImage(image: string, mimeType: string, question: string, s
     throw new Error('Vexa photo analysis returned HTTP ' + response.status + ': ' + String(result?.error || result?.detail || 'No usable image analysis.'));
   }
   return result.response.trim();
-}
-
-async function askKiloImage(image: string, mimeType: string, question: string, signal: AbortSignal) {
-  const response = await fetch('https://ai-gateway.kilo.ai/api/v1/chat/completions', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify({
-      model: 'nvidia/nemotron-3.5-super-vl:free',
-      messages: [{ role: 'user', content: [
-        { type: 'text', text: question },
-        { type: 'image_url', image_url: { url: 'data:' + mimeType + ';base64,' + image } },
-      ] }],
-      temperature: 0,
-      max_tokens: 1400,
-      stream: false,
-    }),
-    signal,
-  });
-  const data = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(data?.error?.message || 'Kilo vision returned HTTP ' + response.status + '.');
-  const raw = data?.choices?.[0]?.message?.content;
-  const answer = typeof raw === 'string'
-    ? raw
-    : Array.isArray(raw)
-      ? raw.map((part: any) => typeof part?.text === 'string' ? part.text : '').join('')
-      : String(data?.answer || data?.output_text || '');
-  if (!answer.trim()) throw new Error('Kilo vision returned no image-aware reply.');
-  return answer.trim();
 }
 
 async function askSupabaseImage(image: string, mimeType: string, question: string, signal: AbortSignal) {
@@ -352,10 +303,6 @@ async function askHostedAI(messages: Array<{ role: string; content: string }>, l
     providers.push(
       ['Vexa AI', async () => ({
         answer: await withProviderTimeout(signal => askVexaAI(workingMessages, signal), controller.signal, 12000),
-        sources: [],
-      })],
-      ['Kilo free model router', async () => ({
-        answer: await withProviderTimeout(signal => askKiloAI(workingMessages, signal), controller.signal, 25000),
         sources: [],
       })],
     );
@@ -501,17 +448,6 @@ export const api = {
             if (controller.signal.aborted) throw error;
             failures.push(error?.message || 'Gemini photo analysis was unavailable.');
           }
-        }
-        try {
-          const answer = await withProviderTimeout(
-            signal => askKiloImage(imageBase64, mimeType, question, signal),
-            controller.signal,
-            20000,
-          );
-          return { data: { answer, mode: 'kilo-free-vision', sources: [] } };
-        } catch (error: any) {
-          if (controller.signal.aborted) throw error;
-          failures.push(error?.message || 'Kilo photo analysis was unavailable.');
         }
         try {
           const answer = await withProviderTimeout(
