@@ -43,7 +43,7 @@ const providers = [
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ model: 'kilo-auto/free', messages, temperature: 0, max_tokens: 64, stream: false }),
-        signal: AbortSignal.timeout(15000),
+        signal: AbortSignal.timeout(30000),
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error('HTTP ' + response.status + ' ' + (data?.error?.message || ''));
