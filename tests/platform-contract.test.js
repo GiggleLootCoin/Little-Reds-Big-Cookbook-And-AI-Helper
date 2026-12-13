@@ -827,26 +827,28 @@ test('neural voice switches to Lite only on transient server errors, not exhaust
   assert.ok(edge.includes('gemini-3.8-flash-lite-tts'));
 });
 
-test('free AI fallback uses Vexa multi-turn chat and robust SSE parsing', async () => {
+test('free AI fallback tries the keyless Kilo router before Vexa multi-turn backup', async () => {
   const platform = await readFile(new URL('../src/platform.ts', import.meta.url), 'utf8');
+  assert.ok(platform.includes("https://ai-gateway.kilo.ai/api/v1/chat/completions"));
+  assert.ok(platform.includes("model: 'kilo-auto/free'"));
+  assert.ok(platform.indexOf("['Kilo free model router'") < platform.indexOf("['Vexa AI'"));
+  assert.ok(platform.includes("function externalFallbackSystem"));
+  assert.ok(platform.includes("USER-APPROVED SAVED MEMORIES."));
+  assert.ok(platform.includes("CONFIDENTIAL CONTEXT FOR THE AUTHENTICATED CREATOR ONLY."));
   assert.ok(platform.includes("https://vexa-ai.pages.dev/chat"));
   assert.ok(platform.includes("model: 'vexa'"));
-  assert.ok(platform.includes("https://vexa-ai.pages.dev/visual"));
   assert.ok(platform.includes("Accept: 'text/event-stream'"));
   assert.ok(platform.includes("event?.choices?.[0]?.delta?.content"));
-  assert.ok(platform.includes("role: message.role === 'assistant' || message.role === 'model' ? 'assistant' : 'user'"));
   assert.ok(platform.includes("image_base64: image"));
   assert.ok(!platform.includes("https://vexa-ai.pages.dev/query"));
-  assert.ok(!platform.includes("Kilo free model router"));
-  assert.ok(!platform.includes("ai-gateway.kilo.ai"));
   const workflow = await readFile(new URL('../.github/workflows/deploy.yml', import.meta.url), 'utf8');
   const smoke = await readFile(new URL('../scripts/free-provider-smoke.mjs', import.meta.url), 'utf8');
   assert.ok(workflow.includes('node scripts/free-provider-smoke.mjs'));
+  assert.ok(smoke.includes("https://ai-gateway.kilo.ai/api/v1/chat/completions"));
+  assert.ok(smoke.includes("kilo-auto/free"));
   assert.ok(smoke.includes("https://vexa-ai.pages.dev/chat"));
   assert.ok(smoke.includes("model: 'vexa'"));
-  assert.ok(smoke.includes("role: 'assistant'"));
   assert.ok(!smoke.includes("https://vexa-ai.pages.dev/query"));
-  assert.ok(!workflow.includes("ai-gateway.kilo.ai"));
 });
 
 test('Gemini daily free-tier quota is cooled down across refreshes and the Vexa prompt is not truncated', () => {
@@ -856,22 +858,27 @@ test('Gemini daily free-tier quota is cooled down across refreshes and the Vexa 
   assert.ok(platform.includes('.slice(0, 30000);'));
 });
 
-test('server-side AI route falls back to Vexa multi-turn chat when Gemini is unavailable', async () => {
+test('server-side AI route tries Kilo first and Vexa backup when Gemini is unavailable', async () => {
   const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
+  assert.ok(edge.includes('async function kiloChatFallback'));
+  assert.ok(edge.includes('https://ai-gateway.kilo.ai/api/v1/chat/completions'));
+  assert.ok(edge.includes('model: "kilo-auto/free"'));
   assert.ok(edge.includes('async function vexaChatFallback'));
   assert.ok(edge.includes('https://vexa-ai.pages.dev/chat'));
   assert.ok(edge.includes('model: "vexa"'));
-  assert.ok(edge.includes('mode: "vexa-fallback"'));
-  assert.ok(edge.includes('Gemini unavailable; trying the free multi-turn Vexa fallback.'));
+  assert.ok(edge.includes('mode: "kilo-fallback"') || edge.includes('fallback.provider + "-fallback"'));
+  assert.ok(edge.includes('Gemini unavailable; trying Kilo free router, then Vexa backup.'));
+  assert.ok(edge.includes('function externalFallbackSystem'));
+  assert.ok(edge.includes('CONFIDENTIAL CONTEXT FOR THE AUTHENTICATED CREATOR ONLY.'));
   assert.ok(edge.includes('cleanText(systemMessage?.content, 28000)'));
 });
 
 test('server-reported Vexa recovery starts the correct Gemini cooldown and preserves its mode', async () => {
-  assert.ok(platform.includes("result?.mode === 'vexa-fallback'"));
+  assert.ok(platform.includes("result?.mode === 'kilo-fallback' || result?.mode === 'vexa-fallback'"));
   assert.ok(platform.includes("String(result?.fallbackReason || 'primary provider unavailable')"));
   assert.ok(platform.includes("mode: result.mode ||"));
   const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
   assert.ok(edge.includes('daily quota exhausted'));
   assert.ok(edge.includes('provider rate limited'));
-  assert.ok(edge.includes('mode: "vexa-fallback", fallbackReason'));
+  assert.ok(edge.includes('fallback.provider + "-fallback", fallbackReason'));
 });
