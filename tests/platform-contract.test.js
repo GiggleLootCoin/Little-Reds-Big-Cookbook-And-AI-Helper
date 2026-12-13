@@ -848,3 +848,20 @@ test('free AI fallback uses Vexa multi-turn chat and robust SSE parsing', async 
   assert.ok(!smoke.includes("https://vexa-ai.pages.dev/query"));
   assert.ok(!workflow.includes("ai-gateway.kilo.ai"));
 });
+
+test('Gemini daily free-tier quota is cooled down across refreshes and the Vexa prompt is not truncated', () => {
+  assert.ok(platform.includes("const GEMINI_COOLDOWN_STORAGE_KEY = 'little-reds-gemini-cooldown-until'"));
+  assert.ok(platform.includes('per day limit exceeded|requests per day limit|free_tier_requests|daily quota'));
+  assert.ok(platform.includes('localStorage.setItem(GEMINI_COOLDOWN_STORAGE_KEY'));
+  assert.ok(platform.includes('.slice(0, 30000);'));
+});
+
+test('server-side AI route falls back to Vexa multi-turn chat when Gemini is unavailable', async () => {
+  const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
+  assert.ok(edge.includes('async function vexaChatFallback'));
+  assert.ok(edge.includes('https://vexa-ai.pages.dev/chat'));
+  assert.ok(edge.includes('model: "pol-openai-fast"'));
+  assert.ok(edge.includes('mode: "vexa-fallback"'));
+  assert.ok(edge.includes('Gemini unavailable; trying the free multi-turn Vexa fallback.'));
+  assert.ok(edge.includes('cleanText(systemMessage?.content, 28000)'));
+});
