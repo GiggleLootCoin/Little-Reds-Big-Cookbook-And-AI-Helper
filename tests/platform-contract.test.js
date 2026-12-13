@@ -511,6 +511,16 @@ test('community love button clearly invites visitors to click and show love', as
   assert.ok(styles.includes('.community-stats-three .community-love-button .community-love-label'));
 });
 
+test('community audience counters use clear user and guest terminology', async () => {
+  const community = await readFile(new URL('../src/CommunityKitchen.tsx', import.meta.url), 'utf8');
+  assert.ok(community.includes('<b>REGISTERED USERS</b>'));
+  assert.ok(community.includes('<b>GUEST VISITORS</b>'));
+  assert.ok(community.includes('<b>USERS ONLINE</b>'));
+  assert.ok(community.includes('Unique guest browsers'));
+  assert.ok(community.includes("label:'First 10 registered users'"));
+  assert.ok(!community.includes('COOKS ONLINE'));
+});
+
 test('Live Chat defaults to the original Aoede neural voice and keeps device speech fallback-only', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
