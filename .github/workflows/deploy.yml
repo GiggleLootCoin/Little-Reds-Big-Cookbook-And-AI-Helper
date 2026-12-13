@@ -136,7 +136,7 @@ jobs:
           });
           const data = await response.json().catch(() => ({}));
           if (response.status === 502 && /Gemini returned HTTP 503/i.test(data.error || '')) {
-            console.warn('Gemini is temporarily overloaded. The app will cool down Gemini and continue through its free Vexa/Kilo providers, which are checked in the next step.');
+            console.warn('Gemini is temporarily overloaded. The app will cool down Gemini and continue through the verified free Vexa provider, which is checked in the next step.');
             process.exit(0);
           }
           if (!response.ok || typeof data.answer !== 'string' || !data.answer.trim()) {
