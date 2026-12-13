@@ -72,6 +72,9 @@ jobs:
             console.warn('GEMINI_API_KEY is not visible to this Edge Function. The cookbook may use its community fallback providers instead.');
           }
           NODE
+      - name: Verify free AI fallback and keyless web search in a real browser-compatible response
+        if: contains(github.event.head_commit.message, '[provider-smoke]')
+        run: node scripts/free-provider-smoke.mjs
       # Live TTS uses the small free daily Gemini quota. It was verified successfully
       # on 2026-12-05; do not spend another request on every ordinary code push.
       # Run this deliberately through workflow_dispatch or a one-off [tts-smoke] commit when fresh audio verification is needed.
