@@ -817,3 +817,10 @@ test('Gemini capacity failures retry the free Flash-Lite model without retrying 
   assert.ok(edge.includes('never retry quota, authentication, permission or invalid-request errors'));
   assert.ok(edge.includes('model: model.name'));
 });
+
+test('neural voice switches to Lite only on transient server errors, not exhausted quota', async () => {
+  const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
+  assert.ok(edge.includes('if (attempt.status !== 503 && attempt.status !== 502) break;'));
+  assert.ok(edge.includes('A 429 quota response must not trigger a second request'));
+  assert.ok(edge.includes('gemini-3.8-flash-lite-tts'));
+});
