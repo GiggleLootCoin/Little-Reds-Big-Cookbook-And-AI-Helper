@@ -832,6 +832,7 @@ test('free fallback providers use their current documented browser-compatible en
   assert.ok(platform.includes("https://vexa-ai.pages.dev/query"));
   assert.ok(platform.includes("https://vexa-ai.pages.dev/visual"));
   assert.ok(platform.includes("https://ai-gateway.kilo.ai/api/v1/chat/completions"));
+  assert.ok(platform.includes("askKiloAI(workingMessages, signal), controller.signal, 25000"));
   assert.ok(platform.includes("image_base64: image"));
   assert.ok(!platform.includes("https://api.kilo.ai/api/gateway/chat/completions"));
   assert.ok(!platform.includes("https://vexa-ai.pages.dev/chat"));
