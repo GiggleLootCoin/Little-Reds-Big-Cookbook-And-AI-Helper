@@ -55,13 +55,17 @@ const providers = [
 ];
 
 const failures = [];
+let passed = 0;
 for (const provider of providers) {
   try {
     const answer = await provider.run();
+    passed += 1;
     console.log(provider.name + ' returned a browser-accessible free AI reply: ' + answer.slice(0, 140));
-    process.exit(0);
   } catch (error) {
-    failures.push(provider.name + ': ' + String(error?.message || error));
+    const detail = provider.name + ': ' + String(error?.message || error);
+    failures.push(detail);
+    console.warn(detail);
   }
 }
-throw new Error('Neither free browser-accessible AI fallback passed. ' + failures.join(' | '));
+if (passed === 0) throw new Error('Neither free browser-accessible AI fallback passed. ' + failures.join(' | '));
+console.log('Free AI fallback smoke check: ' + passed + ' provider(s) passed.');
