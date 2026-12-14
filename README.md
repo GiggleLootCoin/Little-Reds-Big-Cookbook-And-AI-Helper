@@ -11,7 +11,7 @@ The expanded food idea library includes **225 distinct idea starters**. Grow You
 - Explore recipes, food ideas and ingredient guides.
 - Find ideas based on ingredients already in the kitchen.
 - Scale recipes, convert measurements and build shopping lists.
-- Use the AI Helper for cooking questions, learning and everyday problem-solving.
+- Use the AI Helper for cooking questions, learning, everyday problem-solving and live web research when current information matters.
 - Use Live Chat for spoken conversations.
 - Discover the Dish of the Day and Sweet Treat of the Day.
 - Share posts, photographs and comments in the community.
