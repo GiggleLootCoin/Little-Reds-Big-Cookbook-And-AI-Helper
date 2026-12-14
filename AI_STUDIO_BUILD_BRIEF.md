@@ -1,6 +1,6 @@
 # Little Red’s Big Cookbook And AI Helper — Free Pilot Build Brief
 
-Creator and sole credit: **LittleRedBigSmile**  
+Creator and sole credit: **Red / LittleRedBigSmile**  
 Product: **Little Red’s Big Cookbook And AI Helper**  
 Published app: https://gigglelootcoin.github.io/Little-Reds-Big-Cookbook-And-AI-Helper/
 
@@ -36,7 +36,7 @@ This is a **free, public, phone-first cookbook pilot**. Browsing, the AI helper 
 3. A varied, international recipe collection with matching food photography, metric quantities, adjustable servings, prep/cook times, chef notes and clear numbered methods.
 4. Red’s AI Helper, a general-purpose assistant for cooking, calculations, everyday questions, learning, creativity and problem-solving.
 5. Language selection that informs AI replies and available spoken output.
-6. Cloud neural Gemini text-to-speech with selectable feminine and masculine voice styles, language selection, spoken replies and hands-free turn-taking. No Piper voice packs are downloaded. The TTS smoke test passed on 2026-12-05; run the explicit [tts-smoke] workflow check when re-verification is needed. Browser speech recognition and playback still depend on the visitor’s browser, microphone permission and device.
+6. Neural text-to-speech with language selection, spoken replies and hands-free turn-taking. The default is Piper Cori, an offline English (UK) neural voice whose approximately 63 MB model downloads to the visitor’s device on first use and is then generated locally. Visitors can instead select from 30 optional online Gemini neural voices; online speech uses the hosted AI gateway and may be subject to free provider quotas. The app never silently substitutes a phone/browser voice. Cloud TTS and Piper have dedicated smoke tests; browser speech recognition, microphone permission and physical audio playback still depend on the visitor’s browser and Android device.
 7. Live web research is implemented through free, keyless DuckDuckGo, Wiby and Search My Site providers. It returns real source links when providers respond; provider blocking and rate limits can temporarily prevent results. Do not claim Google Search grounding is used.
 8. Photo understanding and AI image creation through available community services; report failures and provider limits honestly.
 9. Local favourites, personal Recipe Box, saved chat history, gallery and backups. Clearly explain that local data does not automatically sync across devices.
@@ -48,7 +48,7 @@ This is a **free, public, phone-first cookbook pilot**. Browsing, the AI helper 
 
 - Use the existing Supabase `cookbook-ai` Edge Function as the hosted AI gateway.
 - Keep private API credentials only in Supabase Edge Function secrets; never embed them in browser code or repository files.
-- `GEMINI_API_KEY` is present in the active Supabase function environment. The retired `gemini-2.5-flash` model has been replaced with `gemini-3.5-flash-lite`. A guest text-chat smoke test returned a real answer, and a guest photo-analysis smoke test returned a usable image description.
+- `GEMINI_API_KEY` is present in the active Supabase function environment. Guest text chat uses `gemini-3.8-flash` with `gemini-3.5-flash-lite` as its transient-failure fallback. Cloud speech uses `gemini-3.8-flash-tts` with `gemini-3.8-flash-lite-tts` as its model fallback. A guest text-chat smoke test returned a real answer, and a guest photo-analysis smoke test returned a usable image description.
 - The Edge Function now preserves the app's full assistant system prompt instead of dropping it. It is guest-accessible (`verify_jwt=false`) so sign-in remains optional.
 - The browser tries hosted AI providers sequentially rather than firing Gemini, Vexa and Kilo simultaneously. This avoids duplicate requests and unnecessary sharing of the same conversation with several providers.
 - Gemini Google Search grounding is not used because it is not available on the free API tier. The `/api/search` route instead queries free, keyless DuckDuckGo, Wiby and Search My Site endpoints and returns their source URLs when available. This is a genuine live-search feature, but upstream sites may block requests or impose their own limits. It never silently substitutes invented search results.
