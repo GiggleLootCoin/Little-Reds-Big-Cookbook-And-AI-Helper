@@ -297,3 +297,10 @@ test('daily featured dishes rotate by date and use dish-matched photographs', as
     assert.ok(downloader.includes("recipe: '" + recipe + "', file: '" + file + "'"), recipe + ' must be bundled through its matching photo credit record');
   }
 });
+
+test('image verification scans complete source files and checks every referenced local food asset', async () => {
+  const verifier = await readFile(new URL('../scripts/verify-section-images.mjs', import.meta.url), 'utf8');
+  assert.match(verifier, /new Set\(\[app, stuffed\]\.flatMap\(source => \[\.\.\.source\.matchAll/);
+  assert.doesNotMatch(verifier, /new Set\(\[\.\.\.app, \.\.\.stuffed\]/, 'the verifier must not scan source strings one character at a time');
+  assert.match(verifier, /for \(const relative of localImageRefs\)/, 'every referenced food image must be checked on disk');
+});
