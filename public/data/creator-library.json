@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "lastSyncedAt": "2026-12-10T22:53:07.832150+00:00",
+  "lastSyncedAt": "2026-12-14T21:15:19.173827+00:00",
   "source": "Public YouTube metadata via yt-dlp; no video files downloaded",
   "channel": {
     "id": "UCESaIz5i9XJp1Gk7OV_l28g",
@@ -15,15 +15,15 @@
     "description": "Public creator channel associated with the cookbook app and independent music. This library contains public YouTube metadata only."
   },
   "coverage": {
-    "videosIndexed": 1658,
-    "videosReported": 1658,
+    "videosIndexed": 1670,
+    "videosReported": 1670,
     "videosComplete": true,
     "descriptionsIndexed": 0,
     "descriptionsComplete": false,
     "playlistsIndexed": 12,
     "playlistsReported": 12,
     "playlistsComplete": true,
-    "musicTracksIndexed": 820,
+    "musicTracksIndexed": 823,
     "transcriptsIndexed": 0,
     "syncWarnings": [
       "Full video descriptions unavailable; using flat public metadata: Command '['yt-dlp', '--dump-single-json', '--skip-download', '--no-warnings', '--no-progress', '--ignore-errors', '--socket-timeout', '30', '--retries', '3', '--extractor-retries', '3', '--js-runtimes', 'node', 'https://"
@@ -435,6 +435,26 @@
       "url": "https://www.youtube.com/playlist?list=PLJjpSU2JUfak",
       "kind": "music",
       "items": [
+        {
+          "id": "feID8wid06w",
+          "title": "Cutting The Lacquer (Official Music Video) - LittleRedBigSmile ",
+          "url": "https://www.youtube.com/watch?v=feID8wid06w",
+          "duration": 308,
+          "uploadDate": null,
+          "thumbnail": "https://i.ytimg.com/vi/feID8wid06w/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDMMv6byLRNo1KoGnxZgx8k4ODLlw",
+          "playlistId": "PLJjpSU2JUfak",
+          "playlistTitle": "Every Song By LittleRedBigSmile (Complete Collection)"
+        },
+        {
+          "id": "UMmMp4Crhrs",
+          "title": "THINK BEFORE YOU SPEAK (Official Audio & Visualizer) - LittleRedBigSmile",
+          "url": "https://www.youtube.com/watch?v=UMmMp4Crhrs",
+          "duration": 292,
+          "uploadDate": null,
+          "thumbnail": "https://i.ytimg.com/vi/UMmMp4Crhrs/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAdGU4cpZG-Aw_NZMlrFQ-sH9vE6g",
+          "playlistId": "PLJjpSU2JUfak",
+          "playlistTitle": "Every Song By LittleRedBigSmile (Complete Collection)"
+        },
         {
           "id": "lziwRdG0ixA",
           "title": "Memory Erasure (Official Music Video) - LittleRedBigSmile ",
@@ -7591,6 +7611,16 @@
       "kind": "music",
       "items": [
         {
+          "id": "feID8wid06w",
+          "title": "Cutting The Lacquer (Official Music Video) - LittleRedBigSmile ",
+          "url": "https://www.youtube.com/watch?v=feID8wid06w",
+          "duration": 308,
+          "uploadDate": null,
+          "thumbnail": "https://i.ytimg.com/vi/feID8wid06w/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDMMv6byLRNo1KoGnxZgx8k4ODLlw",
+          "playlistId": "PLAtRpLhnm8E0",
+          "playlistTitle": "Official Music Videos By LittleRedBigSmile (Complete Collection)"
+        },
+        {
           "id": "lziwRdG0ixA",
           "title": "Memory Erasure (Official Music Video) - LittleRedBigSmile ",
           "url": "https://www.youtube.com/watch?v=lziwRdG0ixA",
@@ -9438,6 +9468,102 @@
   ],
   "videos": [
     {
+      "id": "a0_yz14r3WU",
+      "title": "🎶👌Little❤️Red✨Big😁Smile Is Live!",
+      "url": "https://www.youtube.com/watch?v=a0_yz14r3WU",
+      "duration": 11315,
+      "uploadDate": null,
+      "thumbnail": "https://i.ytimg.com/vi/a0_yz14r3WU/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgBzgWAAoAKigIMCAAQARh_ICAoEzAP&rs=AOn4CLB9r944QtXqv2vTJGF7PyjWBo4seA"
+    },
+    {
+      "id": "8EHwdCSPf7I",
+      "title": "This One's For YOU! #shorts",
+      "url": "https://www.youtube.com/watch?v=8EHwdCSPf7I",
+      "duration": 56,
+      "uploadDate": null,
+      "thumbnail": "https://i.ytimg.com/vi/8EHwdCSPf7I/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgBtgiAAoAPigIMCAAQARhlIGUoZTAP&rs=AOn4CLCERPYqCRX5y7funY8AHk7zn-_T0w"
+    },
+    {
+      "id": "feID8wid06w",
+      "title": "Cutting The Lacquer (Official Music Video) - LittleRedBigSmile ",
+      "url": "https://www.youtube.com/watch?v=feID8wid06w",
+      "duration": 308,
+      "uploadDate": null,
+      "thumbnail": "https://i.ytimg.com/vi/feID8wid06w/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDMMv6byLRNo1KoGnxZgx8k4ODLlw"
+    },
+    {
+      "id": "Rq3zjiUcSG0",
+      "title": "🎄🎶 Holiday Vibes, AI Cookbook & Cutting Toxic Ties, Original Music, Pre-AI Throwbacks & Deep Chats ",
+      "url": "https://www.youtube.com/watch?v=Rq3zjiUcSG0",
+      "duration": 11098,
+      "uploadDate": null,
+      "thumbnail": "https://i.ytimg.com/vi/Rq3zjiUcSG0/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDddOm__YJxe2pNeF4TlJTPWymyMg"
+    },
+    {
+      "id": "SiIZEPyY7t8",
+      "title": "🎶 Technical Flow Like A Blade In The Dark ♡ UNRELEASED TRACK ♡ ✨️Live highlight",
+      "url": "https://www.youtube.com/watch?v=SiIZEPyY7t8",
+      "duration": 65,
+      "uploadDate": null,
+      "thumbnail": "https://i.ytimg.com/vi/SiIZEPyY7t8/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgBtgiAAoAPigIMCAAQARhlIGUoZTAP&rs=AOn4CLBiAJ5Ux1fWaEtPP9dIDyuChkHAaA"
+    },
+    {
+      "id": "1g0WZJKDr6U",
+      "title": "I Got My Monetization Back: The Real Reason Channels Lose YPP (It's Not AI)",
+      "url": "https://www.youtube.com/watch?v=1g0WZJKDr6U",
+      "duration": 927,
+      "uploadDate": null,
+      "thumbnail": "https://i.ytimg.com/vi/1g0WZJKDr6U/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCgb8vvAphhbOFdyivc3yGWxpYfyg"
+    },
+    {
+      "id": "fqEDlbBnWJ0",
+      "title": "🎶🎄Red After Dark 🖤 Christmas Music Showcase, AI Cookbook & Late-Night Chats ✨",
+      "url": "https://www.youtube.com/watch?v=fqEDlbBnWJ0",
+      "duration": 7034,
+      "uploadDate": null,
+      "thumbnail": "https://i.ytimg.com/vi/fqEDlbBnWJ0/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLC7lj-7g7SGh0TDppH8hHAyDdjPMw"
+    },
+    {
+      "id": "r25ZWDxN2Rs",
+      "title": "I Rewrote 12 Days Of Christmas Into A Battle Cry ♡ FULL SONG ATTACHED ♡",
+      "url": "https://www.youtube.com/watch?v=r25ZWDxN2Rs",
+      "duration": 81,
+      "uploadDate": null,
+      "thumbnail": "https://i.ytimg.com/vi/r25ZWDxN2Rs/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLCk5uKpOvg8kvR4rBHgC89AT7HJJw"
+    },
+    {
+      "id": "IK_hlWeflrg",
+      "title": "🎶 Late Night Live With Red ❤️ How I Earned Back Monetization, New Music, AI Cookbook & Real Talk 💯",
+      "url": "https://www.youtube.com/watch?v=IK_hlWeflrg",
+      "duration": 8513,
+      "uploadDate": null,
+      "thumbnail": "https://i.ytimg.com/vi/IK_hlWeflrg/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAR0YTEHUsrYfkycKgkumaBj42BlQ"
+    },
+    {
+      "id": "eRMdkyKtRjY",
+      "title": "Rippled Skies & Wild Green Parakeets! ☁️💚🦜",
+      "url": "https://www.youtube.com/watch?v=eRMdkyKtRjY",
+      "duration": 134,
+      "uploadDate": null,
+      "thumbnail": "https://i.ytimg.com/vi/eRMdkyKtRjY/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgB_g6AArgIigIMCAAQARhZIFwoZTAP&rs=AOn4CLAhm_yOj6M1WZyZjIXQPE-Nyh39RA"
+    },
+    {
+      "id": "hkegnNTeJd0",
+      "title": "Eyes 2 The Skies & Green Parakeets 2 - Code & I HAD To share THIS! 😮😱⁉️",
+      "url": "https://www.youtube.com/watch?v=hkegnNTeJd0",
+      "duration": 86,
+      "uploadDate": null,
+      "thumbnail": "https://i.ytimg.com/vi/hkegnNTeJd0/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDM4hs2C_5H7ssorfw3nvzzoisjDA"
+    },
+    {
+      "id": "5S9m08Fpagw",
+      "title": "💃💯 Listen To THIS When Life Feels Too Loud 🎶 Live highlight",
+      "url": "https://www.youtube.com/watch?v=5S9m08Fpagw",
+      "duration": 55,
+      "uploadDate": null,
+      "thumbnail": "https://i.ytimg.com/vi/5S9m08Fpagw/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDI4LVuMx6V277w5bmfPxd1Wxqbog"
+    },
+    {
       "id": "TkxEv09yjC8",
       "title": "Analog vs. Digital, Mindfulness, Disney, All Is Mind, AI & Consciousness, Fibonacci, Boundaries",
       "url": "https://www.youtube.com/watch?v=TkxEv09yjC8",
@@ -9459,7 +9585,7 @@
       "url": "https://www.youtube.com/watch?v=pm-RqWxo_F0",
       "duration": 148,
       "uploadDate": null,
-      "thumbnail": "https://i.ytimg.com/vi/pm-RqWxo_F0/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLC9BdgwuP_gRE1C5syRZXlvBAp12A"
+      "thumbnail": "https://i.ytimg.com/vi/pm-RqWxo_F0/hqdefault.jpg?sqp=-oaymwE2CNACELwBSFXyq4qpAygIARUAAIhCGAFwAcABBvABAfgBtgiAAoAPigIMCAAQARhyIFEoQDAP&rs=AOn4CLB1yjKy3tf5wcfCq7AFw1StWbhqrA"
     },
     {
       "id": "yHpYsmZsUhQ",
