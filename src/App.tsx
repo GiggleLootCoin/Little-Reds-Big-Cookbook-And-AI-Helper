@@ -2392,7 +2392,11 @@ function App() {
       setSpeechStatus('Listening — speak naturally. I will answer aloud, then listen again.');
     };
     rec.onresult = (e: any) => {
-      const transcript = String(e.results?.[0]?.[0]?.transcript || '').trim();
+      const transcript = Array.from(e.results || [])
+        .map((result: any) => String(result?.[0]?.transcript || '').trim())
+        .filter(Boolean)
+        .join(' ')
+        .trim();
       if (transcript) {
         heardSpeech = true;
         micNetworkRetriesRef.current = 0;
