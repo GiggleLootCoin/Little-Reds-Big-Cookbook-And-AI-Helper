@@ -1540,8 +1540,8 @@ function App() {
     const recipeId = String(recipe.id || '').toLowerCase().replace(/[ _]+/g, '-');
     return nonMealRecipeIds.has(recipeId) || dessertNamePattern.test(recipeLabel);
   });
-  const previouslyFeaturedDishNames = new Set([...dailySavouryRecipeNames, 'Cottage pie', 'Shepherd’s pie', 'Egg fried rice', 'Simple vegetable biryani'].map(normaliseDailyName));
-  const previouslyFeaturedSweetNames = new Set([...sweetTreats, ...dailySweetExtras].map(recipe => normaliseDailyName(recipe.name)));
+  const previouslyFeaturedDishNames = new Set([...dailySavouryRecipeNames, 'Cottage pie', 'Shepherd’s pie', 'Egg fried rice', 'Simple vegetable biryani', 'Sausage and mash', 'Macaroni cheese', 'Stuffed peppers'].map(normaliseDailyName));
+  const previouslyFeaturedSweetNames = new Set([...sweetTreats, ...dailySweetExtras].map(recipe => normaliseDailyName(recipe.name)).concat(['Pancakes', 'American-style pancakes', 'Banana bread', 'Apple crumble'].map(normaliseDailyName)));
   const uniqueDailyNames = (names: string[], excluded: Set<string>) => {
     const seen = new Set(excluded);
     return names.filter(name => {
