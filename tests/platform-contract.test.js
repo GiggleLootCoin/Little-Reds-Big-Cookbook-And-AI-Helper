@@ -851,3 +851,22 @@ test('ownership and age notices are present and account signup screens under-13 
   assert.ok(auth.includes('This age check does not request your full date of birth.'));
   assert.ok(readme.includes('No open-source licence or permission to copy'));
 });
+
+
+test('free AI fallback providers use persistent circuit breakers instead of repeating exhausted requests', () => {
+  assert.ok(platform.includes("const FALLBACK_COOLDOWN_PREFIX = 'little-reds-provider-cooldown-'"));
+  assert.ok(platform.includes('function providerCoolingDown(provider: string)'));
+  assert.ok(platform.includes('function markProviderCooldown(provider: string, detail: string)'));
+  assert.ok(platform.includes('const dailyQuota ='));
+  assert.ok(platform.includes('const throttled ='));
+  assert.ok(platform.includes("if (!providerCoolingDown('Vexa AI'))"));
+  assert.ok(platform.includes("if (!providerCoolingDown('Kilo free model router'))"));
+  assert.ok(platform.includes('markProviderCooldown(name, detail)'));
+  assert.ok(platform.includes('24 * 60 * 60 * 1000'));
+});
+
+test('AI providers are attempted sequentially to avoid wasting free quotas and duplicating private requests', () => {
+  assert.ok(platform.includes('Try providers one at a time.'));
+  assert.ok(platform.includes('for (const [name, run] of providers)'));
+  assert.ok(!platform.includes('Promise.any('));
+});
