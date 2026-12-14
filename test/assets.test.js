@@ -52,7 +52,7 @@ test('original cookbook cover stays intact in the responsive header and is used 
 });
 test('homepage uses the creator-supplied cookbook cover, never a food photo as the book cover', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
-  const slideData = app.slice(app.indexOf('const dailyHeroSlides = ['), app.indexOf('const dailySweetPool = ['));
+  const slideData = app.slice(app.indexOf('const dailyHeroSlides = ['), app.indexOf('const dailyKnownRecipeByName ='));
   const homeStart = app.indexOf('aria-label="Featured cookbook and food photography"');
   assert.ok(homeStart >= 0, 'homepage cover feature must be present');
   const homeSection = app.slice(homeStart, homeStart + 2200);
@@ -275,34 +275,26 @@ test('winter palette is subdued, sticky header is not trapped by overflow, and s
   assert.ok(css.includes('.international-calendar-grid'));
 });
 
-test('daily featured dishes rotate by date and use dish-matched photographs', async () => {
+test('daily featured dish and sweet selections use expanded international queues without short repeat loops', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
-  const downloader = await readFile(new URL('../scripts/fetch-food-images.mjs', import.meta.url), 'utf8');
-  assert.match(app, /getUTCFullYear\(\)/, 'daily content must use a single worldwide date');
-  assert.match(app, /Date\.UTC\(now\.getUTCFullYear\(\)/, 'the daily rollover must happen at one shared UTC midnight');
-  assert.match(app, /const dailySavouryPool = \[\.\.\.recipeData, \.\.\.stuffedDishes\]/);
-  assert.ok(app.includes("'cinnamon-apple-dumplings'"), 'sweet apple dumplings must never enter the main meal rotation');
-  assert.match(app, /const dailyDishIndex = \(\(dailyDayNumber % dailySavouryPool\.length\)/);
-  assert.match(app, /window.addEventListener\('focus', refreshDailyDate\)/, 'daily features refresh when a visitor returns to an open tab');
-  assert.match(app, /window.addEventListener\('pageshow', refreshDailyDate\)/, 'daily features refresh when a page is restored from the browser cache');
-  assert.match(app, /document.addEventListener\('visibilitychange', refreshDailyDate\)/, 'daily features refresh when a background tab becomes visible');
-  assert.match(app, /const dailySweetPool = \[\.\.\.sweetTreats\.filter\(recipe => recipe\.id !== 'sweet-baklava'\), \.\.\.dailySweetExtras, \.\.\.sweetTreats\.filter\(recipe => recipe\.id === 'sweet-baklava'\)\]/, 'baklava is deferred to the end of the expanded rotation while all other published sweets and existing dessert recipes remain available');
-  assert.match(app, /return nonMealRecipeIds.has\(recipeId\) \|\| dessertNamePattern.test\(recipeLabel\)/, 'only existing sweet or breakfast recipes may be added to the sweet rotation');
-  assert.match(app, /const dailySweetIndex = \(\(dailyDayNumber % dailySweetPool\.length\)/, 'the sweet selection must advance with the shared date');
-  const sweetRotation = Array.from({ length: 11 }, (_, day) => (20801 + day) % 11);
-  assert.equal(new Set(sweetRotation).size, 11, 'the expanded eleven-day sweet rotation must not repeat a treat before every entry has appeared');
-  assert.ok(sweetRotation.every((index, day) => day === 0 || index !== sweetRotation[day - 1]), 'consecutive dates must always select different treats');
-  assert.match(app, /src=\{kitchenDishOfDay\.image\} alt=\{kitchenDishOfDay\.name\}/);
-  assert.match(app, /src=\{sweetTreatOfDay\.image\} alt=\{sweetTreatOfDay\.name\}/);
-  for (const [recipe, file] of [
-    ['Fish and Chips', 'recipe-fish-and-chips.jpg'],
-    ['Egg Fried Rice', 'recipe-egg-fried-rice.jpg'],
-    ['Garlic Prawn Pasta', 'recipe-garlic-prawn-pasta.jpg'],
-    ['Slow-Simmered Beef and Vegetable Stew', 'recipe-beef-vegetable-stew.jpg']
-  ]) {
-    assert.ok(app.includes(file), recipe + ' must use its own matching photo');
-    assert.ok(downloader.includes("recipe: '" + recipe + "', file: '" + file + "'"), recipe + ' must be bundled through its matching photo credit record');
-  }
+  assert.match(app, /getUTCFullYear\\(\\)/, 'daily content must use a single worldwide date');
+  assert.match(app, /Date\\.UTC\\(now\\.getUTCFullYear\\(\\)/, 'the daily rollover must happen at one shared UTC midnight');
+  assert.match(app, /const dailySavouryNames = uniqueDailyNames\\(\\[/);
+  assert.match(app, /const dailySweetNames = uniqueDailyNames\\(\\[/);
+  assert.match(app, /title:'100\\+ International Meals From Around The World'/);
+  assert.match(app, /title:'100\\+ International Sweets & Desserts'/);
+  assert.match(app, /const dailyRotationIndex = Math\\.max\\(0, dailyDayNumber - dailyRotationStartDay\\)/);
+  assert.match(app, /dailySavouryPool\\[dailyRotationIndex\\]/);
+  assert.match(app, /dailySweetPool\\[dailyRotationIndex\\]/);
+  assert.doesNotMatch(app, /dailyDayNumber % dailySavouryPool\\.length|dailyDayNumber % dailySweetPool\\.length/, 'daily selections must never wrap around and repeat old entries');
+  assert.match(app, /createFreshDailyConcept/, 'fresh original concepts continue after the published idea queue is used');
+  assert.match(app, /window.addEventListener\\('focus', refreshDailyDate\\)/);
+  assert.match(app, /window.addEventListener\\('pageshow', refreshDailyDate\\)/);
+  assert.match(app, /document.addEventListener\\('visibilitychange', refreshDailyDate\\)/);
+  assert.match(app, /previouslyFeaturedDishNames/);
+  assert.match(app, /previouslyFeaturedSweetNames/);
+  assert.match(app, /illustrativeImage: true/);
+  assert.match(app, /ILLUSTRATIVE FOOD PHOTOGRAPH/);
 });
 
 test('image verification scans complete source files and checks every referenced local food asset', async () => {
