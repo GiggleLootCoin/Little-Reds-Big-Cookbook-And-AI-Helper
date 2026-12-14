@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import redPortrait from '../20260724_184533.jpg';
 import { api, image as imageTools } from './platform';
+import { synthesizePiperSpeech, PIPER_VOICE_LABEL } from './piper-voice';
 import { supabase } from './supabase';
 import { CommunityHub, CommunityStatsStrip, KitchenStudio } from './CommunityKitchen';
 import YourKitchen from './YourKitchen';
@@ -1594,8 +1595,8 @@ function App() {
     [listening, setListening] = useState(false),
     [handsFree, setHandsFree] = useState(false),
     [language, setLanguage] = useState(() => { try { return localStorage.getItem('little-red-cookbook-language-v1') || 'en-GB'; } catch { return 'en-GB'; } }),
-    [speechStatus, setSpeechStatus] = useState('Ready to speak. No voice download is needed.'),
-    [selectedVoice, setSelectedVoice] = useState(() => { try { const saved = localStorage.getItem('little-red-cookbook-voice-v1'); return typeof saved === 'string' && saved.startsWith('gemini:') && GEMINI_TTS_VOICE_IDS.has(saved.slice(7)) && saved !== 'gemini:Achernar' ? saved : 'gemini:Aoede'; } catch { return 'gemini:Aoede'; } }),
+    [speechStatus, setSpeechStatus] = useState('Piper neural voice is ready. The first spoken reply may download the voice model.'),
+    [selectedVoice, setSelectedVoice] = useState(() => { try { const saved = localStorage.getItem('little-red-cookbook-voice-v1'); return typeof saved === 'string' && (saved === 'piper:cori' || (saved.startsWith('gemini:') && GEMINI_TTS_VOICE_IDS.has(saved.slice(7)))) ? saved : 'piper:cori'; } catch { return 'piper:cori'; } }),
     [imagePrompt, setImagePrompt] = useState(''),
     [generatedImage, setGeneratedImage] = useState(''),
     [imageBusy, setImageBusy] = useState(false),
@@ -1872,7 +1873,7 @@ function App() {
     const selectedGeminiVoice = selectedVoice.startsWith('gemini:')
       ? GEMINI_TTS_VOICES.find(item => item.name === selectedVoice.slice(7))
       : null;
-    const previewName = (selectedGeminiVoice?.name || 'your selected') + ', an online Gemini neural voice';
+    const previewName = selectedVoice === 'piper:cori' ? PIPER_VOICE_LABEL : (selectedGeminiVoice?.name || 'selected') + ' online neural voice';
     void speakReply('Hello! This is a preview of ' + previewName + '. You can change your conversation language at any time.', language, true);
   }
   function makeSpeechFriendly(raw: string) {
@@ -1992,6 +1993,22 @@ function App() {
       }
     };
 
+    if (selectedVoice === 'piper:cori') {
+      try {
+        setSpeechStatus('Preparing the offline Piper neural voice…');
+        const audioBlob = await synthesizePiperSpeech(clean, progress => {
+          if (progress.total > 0) setSpeechStatus('Preparing Piper neural voice · ' + progress.percent + '%');
+        });
+        if (requestId !== speechRequestRef.current) return;
+        await playAudioBlob(audioBlob, 'Piper Cori neural voice');
+      } catch (error) {
+        if (requestId !== speechRequestRef.current) return;
+        console.warn('Piper neural voice could not play:', error);
+        finishSpeech('Piper neural voice is temporarily unavailable. Your written reply is still available; try again when the model or device storage is ready.');
+      }
+      return;
+    }
+
     if (selectedVoice.startsWith('gemini:')) {
       const voiceName = selectedVoice.slice(7);
       try {
@@ -2005,85 +2022,16 @@ function App() {
         const bytes = new Uint8Array(binary.length);
         for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
         const audioBlob = new Blob([bytes.buffer as ArrayBuffer], { type: data?.mimeType || 'audio/wav' });
-        await playAudioBlob(audioBlob, voiceName + ' Gemini neural voice');
-      } catch (error: any) {
+        await playAudioBlob(audioBlob, voiceName + ' online neural voice');
+      } catch (error) {
         if (requestId !== speechRequestRef.current) return;
-        setVoiceSpeaking(false);
-        setPageAudioBusy(false);
-        console.warn('Online neural voice unavailable; trying the built-in browser voice.', error);
-        setSpeechStatus('Online neural voice temporarily unavailable. Using your phone or browser voice as a fallback; your selected neural voice will be restored automatically when available…');
-        if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
-          speechPlaybackActiveRef.current = false;
-          setVoiceSpeaking(false); setPageAudioBusy(false);
-          setSpeechStatus('This browser does not support spoken audio. Your written reply is still available.');
-          if (handsFreeRef.current) window.setTimeout(() => mic(), 900);
-        } else {
-          window.speechSynthesis.cancel();
-          const utterance = new SpeechSynthesisUtterance(clean);
-          utterance.lang = String(locale || language || 'en-GB');
-          const voices = window.speechSynthesis.getVoices();
-          const prefix = utterance.lang.split('-')[0].toLowerCase();
-          const match = voices.find(item => item.lang.toLowerCase() === utterance.lang.toLowerCase()) || voices.find(item => item.lang.toLowerCase().startsWith(prefix));
-          if (match) utterance.voice = match;
-          let nativeVoiceStarted = false;
-          let nativeVoiceFinished = false;
-          const finishNativeVoice = (status: string) => {
-            if (nativeVoiceFinished) return;
-            nativeVoiceFinished = true;
-            finishSpeech(status);
-          };
-          utterance.onstart = () => { nativeVoiceStarted = true; };
-          utterance.onend = () => finishNativeVoice('Spoken reply complete.');
-          utterance.onerror = () => finishNativeVoice('The built-in phone or browser voice could not play. Your written reply is still available.');
-          window.speechSynthesis.speak(utterance);
-          // Avoid leaving hands-free mode stuck if Android never starts its native speech engine.
-          window.setTimeout(() => {
-            if (requestId !== speechRequestRef.current || nativeVoiceFinished || nativeVoiceStarted) return;
-            try { window.speechSynthesis.cancel(); } catch {}
-            finishNativeVoice('The phone or browser voice did not start. Check Android text-to-speech availability; your written reply is still available.');
-          }, 8000);
-        }
+        console.warn('Online neural voice unavailable:', error);
+        finishSpeech('The selected neural voice is temporarily unavailable. Your written reply is still available; no phone voice will be substituted.');
       }
       return;
     }
 
-    if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
-      finishSpeech('This browser does not support spoken audio. Your written reply is still available.');
-      return;
-    }
-    try {
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(clean);
-      utterance.lang = String(locale || language || 'en-GB');
-      utterance.rate = 1;
-      const availableVoices = window.speechSynthesis.getVoices();
-      const languagePrefix = utterance.lang.split('-')[0].toLowerCase();
-      const matchingVoice = availableVoices.find(item => item.lang.toLowerCase() === utterance.lang.toLowerCase())
-        || availableVoices.find(item => item.lang.toLowerCase().startsWith(languagePrefix));
-      if (matchingVoice) utterance.voice = matchingVoice;
-      let nativeVoiceStarted = false;
-      let nativeVoiceFinished = false;
-      const finishNativeVoice = (status: string) => {
-        if (nativeVoiceFinished) return;
-        nativeVoiceFinished = true;
-        finishSpeech(status);
-      };
-      utterance.onstart = () => { nativeVoiceStarted = true; };
-      utterance.onend = () => finishNativeVoice('Spoken reply complete.');
-      utterance.onerror = () => finishNativeVoice('The built-in device voice could not play. Your written reply is still available.');
-      setSpeechStatus('Speaking with a voice already available in your browser…');
-      if (requestId === speechRequestRef.current) {
-        window.speechSynthesis.speak(utterance);
-        // Some Android speech engines fail to emit onstart when their voice service is unavailable.
-        window.setTimeout(() => {
-          if (requestId !== speechRequestRef.current || nativeVoiceFinished || nativeVoiceStarted) return;
-          try { window.speechSynthesis.cancel(); } catch {}
-          finishNativeVoice('The phone or browser voice did not start. Check Android text-to-speech availability; your written reply is still available.');
-        }, 8000);
-      }
-    } catch (error: any) {
-      finishSpeech('Spoken audio could not start. ' + (error?.message || 'Your written reply is still available.'));
-    }
+    finishSpeech('No neural voice is selected. Choose Piper Cori or an online neural voice; the phone voice will not be used.');
   }
   function readTranslatedPage() {
     const pageCopy = document.querySelector('.app')?.cloneNode(true) as HTMLElement | null;
@@ -2094,7 +2042,7 @@ function App() {
     const locale = code === 'pt' ? 'pt-BR' : code === 'zh-CN' ? 'zh-CN' : code === 'en' ? 'en-GB' : code;
     unlockVoicePlayback();
     setLanguage(locale); setPageAudioBusy(true);
-    setTranslationStatus(selectedVoice.startsWith('gemini:') ? 'Reading this page with the selected online neural voice.' : 'Reading this page with your device voice.');
+    setTranslationStatus(selectedVoice === 'piper:cori' ? 'Reading this page with the offline Piper neural voice.' : 'Reading this page with the selected online neural voice.');
     speakReply(textToRead, locale, true);
   }
   const filtered = useMemo(
@@ -3645,11 +3593,14 @@ function App() {
             <div className="live-voice-fields">
               <label htmlFor="live-language">Conversation language<select id="live-language" value={language} onChange={e => setLanguage(e.target.value)}><option value="en-GB">English · United Kingdom</option><option value="runic-elder">Elder Futhark · runes</option><option value="runic-younger">Younger Futhark · runes</option><option value="en-US">English · United States</option><option value="es-ES">Spanish</option><option value="fr-FR">French</option><option value="de-DE">German</option><option value="it-IT">Italian</option><option value="pt-BR">Portuguese · Brazil</option><option value="nl-NL">Dutch</option><option value="pl-PL">Polish</option><option value="ar-SA">Arabic</option><option value="hi-IN">Hindi</option><option value="zh-CN">Chinese · Mandarin</option><option value="ja-JP">Japanese</option><option value="ko-KR">Korean</option><option value="ru-RU">Russian</option><option value="tr-TR">Turkish</option><option value="el-GR">Greek</option><option value="is-IS">Icelandic</option><option value="no-NO">Norwegian</option><option value="sv-SE">Swedish</option><option value="da-DK">Danish</option><option value="fi-FI">Finnish</option><option value="fo-FO">Faroese</option></select></label>
               <label htmlFor="live-voice">Voice selection<select id="live-voice" value={selectedVoice} onChange={e => { setSelectedVoice(e.target.value); try { localStorage.setItem('little-red-cookbook-voice-v1',e.target.value); } catch {} }}>
-                <optgroup label="30 expressive neural voices · Aoede original default">
-                  {GEMINI_TTS_VOICES.map(item => <option key={item.name} value={'gemini:' + item.name}>{item.name === 'Aoede' ? 'Aoede · Original default voice' : item.name + ' · ' + item.character}</option>)}
+                <optgroup label="Offline neural voice · no phone voice">
+                  <option value="piper:cori">Cori · English (UK) · Piper neural voice</option>
+                </optgroup>
+                <optgroup label="Online neural voices">
+                  {GEMINI_TTS_VOICES.map(item => <option key={item.name} value={'gemini:' + item.name}>{item.name === 'Aoede' ? 'Aoede · Online neural voice' : item.name + ' · ' + item.character}</option>)}
                 </optgroup>
               </select></label>
-              <small className="voice-device-help">Your selected online neural voice is the normal voice for every reply. Your phone or browser voice is used only as an automatic fallback if the neural service cannot provide audio; your selected voice is kept and restored automatically. No downloads or voice packs are needed. Provider free quotas and data-use terms apply.</small>
+              <small className="voice-device-help">Piper Cori is the default offline neural voice. Its voice model downloads once to this device (about 63 MB), then spoken replies are generated locally. Online neural voices are optional. The app never substitutes the phone's built-in voice. Speech recognition for microphone input is provided separately by the browser and may require an internet connection.</small>
               <div className="live-voice-buttons">
                 <button type="button" onClick={previewSelectedVoice}>TEST VOICE NOW</button>
                 <button type="button" onClick={() => setVoice(current => !current)}>{voice ? 'SPOKEN REPLIES ON' : 'SPOKEN REPLIES OFF'}</button>
