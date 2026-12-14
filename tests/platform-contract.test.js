@@ -819,3 +819,14 @@ test('server-reported Vexa recovery starts the correct Gemini cooldown and prese
   assert.ok(edge.includes('provider rate limited'));
   assert.ok(edge.includes('fallback.provider + "-fallback", fallbackReason'));
 });
+
+test('AI Helper always applies the creator-owned persona and protects private implementation details', async () => {
+  const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
+  const persona = await readFile(new URL('../supabase/functions/cookbook-ai/red-persona.ts', import.meta.url), 'utf8');
+  assert.ok(edge.includes('baseInstructions,\n        RED_WAYS_OF_THINKING'));
+  assert.ok(edge.includes('USER-PROVIDED REFERENCE NOTES'));
+  assert.ok(edge.includes('Never re-import arbitrary browser system messages'));
+  assert.ok(persona.includes('PRIVATE IMPLEMENTATION DETAILS'));
+  assert.ok(persona.includes('Do not volunteer provider or model names'));
+  assert.ok(persona.includes('Do not claim Red created the underlying foundation model'));
+});
