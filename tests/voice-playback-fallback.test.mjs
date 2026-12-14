@@ -18,3 +18,18 @@ test('neural audio retains an HTML audio playback fallback when Web Audio fails'
   assert.ok(app.includes('audio.pause()'));
   assert.doesNotMatch(app, /speechSynthesis|SpeechSynthesisUtterance/);
 });
+
+
+test('selected conversation language persists and Piper never speaks a different language', async () => {
+  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  assert.ok(app.includes("localStorage.setItem('little-red-cookbook-language-v1', language)"));
+  assert.ok(app.includes("if (locale !== 'en-GB')"));
+  assert.ok(app.includes('Piper Cori is an English (UK) voice.'));
+  assert.ok(app.includes('Your selected language and voice have been kept unchanged'));
+});
+
+test('unavailable online TTS never claims it will silently substitute a device voice', async () => {
+  const platform = await readFile(new URL('../src/platform.ts', import.meta.url), 'utf8');
+  assert.ok(platform.includes('Your selected voice will not be substituted'));
+  assert.doesNotMatch(platform, /Your device voice will be used immediately instead/);
+});
