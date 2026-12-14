@@ -1500,10 +1500,22 @@ function App() {
   // UTC keeps the daily feature identical for visitors around the world.
   const [dailyDateKey, setDailyDateKey] = useState(getDailyDateKey);
   useEffect(() => {
+    const refreshDailyDate = () => {
+      const latestDate = getDailyDateKey();
+      setDailyDateKey(currentDate => currentDate === latestDate ? currentDate : latestDate);
+    };
     const now = new Date();
     const nextMidnight = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1, 0, 0, 2);
-    const timer = window.setTimeout(() => setDailyDateKey(getDailyDateKey()), Math.max(1000, nextMidnight - now.getTime()));
-    return () => window.clearTimeout(timer);
+    const timer = window.setTimeout(refreshDailyDate, Math.max(1000, nextMidnight - now.getTime()));
+    window.addEventListener('focus', refreshDailyDate);
+    window.addEventListener('pageshow', refreshDailyDate);
+    document.addEventListener('visibilitychange', refreshDailyDate);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('focus', refreshDailyDate);
+      window.removeEventListener('pageshow', refreshDailyDate);
+      document.removeEventListener('visibilitychange', refreshDailyDate);
+    };
   }, [dailyDateKey]);
   const dailyDateParts = dailyDateKey.split('-').map(Number);
   const dailyDayNumber = Math.floor(Date.UTC(dailyDateParts[0], dailyDateParts[1] - 1, dailyDateParts[2]) / 86400000);
@@ -1563,9 +1575,16 @@ function App() {
     { image: appImage('images/cookbook-cover-original.png'), title: 'Little Red’s Big Cookbook', eyebrow: 'THE ORIGINAL EDITION', copy: 'A beautiful collection of food, ideas and inspiration by LittleRedBigSmile.', recipe: null, cover: true },
     ...dailyEditorialPhotos.map(slide => ({ ...slide, cover: false }))
   ];
-  // Rotate through every published sweet recipe before the sequence restarts.
-  const dailySweetPool = sweetTreats;
-  const sweetTreatOfDay = dailySweetPool[((dailyDayNumber % dailySweetPool.length) + dailySweetPool.length) % dailySweetPool.length];
+  // Rotate through every published sweet recipe and the sweet/breakfast recipes
+  // already in the cookbook. This lengthens the cycle and prevents short repeat loops.
+  const dailySweetExtras = recipeData.filter(recipe => {
+    const recipeLabel = String(recipe.name || recipe.id || '');
+    const recipeId = String(recipe.id || '').toLowerCase().replace(/[ _]+/g, '-');
+    return nonMealRecipeIds.has(recipeId) || dessertNamePattern.test(recipeLabel);
+  });
+  const dailySweetPool = [...sweetTreats, ...dailySweetExtras];
+  const dailySweetIndex = ((dailyDayNumber % dailySweetPool.length) + dailySweetPool.length) % dailySweetPool.length;
+  const sweetTreatOfDay = dailySweetPool[dailySweetIndex];
   const welcomeName = String(authUser?.user_metadata?.full_name || authUser?.user_metadata?.name || authUser?.user_metadata?.display_name || "there").trim().split(/\s+/)[0] || "there";
   const [heroSlide, setHeroSlide] = useState(0);
   useEffect(() => { setHeroSlide(0); }, [dailyDayNumber]);
