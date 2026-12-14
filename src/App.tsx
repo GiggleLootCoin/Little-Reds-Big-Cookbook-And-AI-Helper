@@ -1493,14 +1493,16 @@ function App() {
     "Back in the kitchen, where the good stuff happens!"
   ];
   const [welcomeBackLine] = useState(() => welcomeBackLines[Math.floor(Math.random() * welcomeBackLines.length)]);
-  const [dailyDateKey, setDailyDateKey] = useState(() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); });
+  const getDailyDateKey = () => {
+    const d = new Date();
+    return d.getUTCFullYear() + '-' + String(d.getUTCMonth()+1).padStart(2,'0') + '-' + String(d.getUTCDate()).padStart(2,'0');
+  };
+  // UTC keeps the daily feature identical for visitors around the world.
+  const [dailyDateKey, setDailyDateKey] = useState(getDailyDateKey);
   useEffect(() => {
     const now = new Date();
-    const nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 2).getTime();
-    const timer = window.setTimeout(() => {
-      const d = new Date();
-      setDailyDateKey(d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'));
-    }, Math.max(1000, nextMidnight - now.getTime()));
+    const nextMidnight = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1, 0, 0, 2);
+    const timer = window.setTimeout(() => setDailyDateKey(getDailyDateKey()), Math.max(1000, nextMidnight - now.getTime()));
     return () => window.clearTimeout(timer);
   }, [dailyDateKey]);
   const dailyDateParts = dailyDateKey.split('-').map(Number);
