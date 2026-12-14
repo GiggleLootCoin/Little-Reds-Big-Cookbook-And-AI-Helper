@@ -990,7 +990,7 @@ const nav = [
   ['saved', 'My Recipe Box'],
   ['gallery', 'Gallery'],
   ['about', 'Save & Help'],
-  ['ownership', 'Ownership & Your Rights'],
+  ['ownership', 'Ownership, Privacy & Legal'],
   ['feedback', 'Feedback'],
 ];
 const primaryNav = [['your-kitchen', 'Your Kitchen'], ['assistant', 'AI Helper'], ['live', 'Live Chat']];
@@ -3561,8 +3561,8 @@ function App() {
       ) : page === 'ownership' ? (
         <main className="content information-page">
           <small>CREATOR & COMMUNITY NOTICE</small>
-          <h1>Ownership, copyright <em>& your rights.</em></h1>
-          <p className="about-intro">A straightforward guide to protecting original work, respecting everyone’s contributions and using this community responsibly.</p>
+          <h1>Ownership, privacy <em>& legal information.</em></h1>
+          <p className="about-intro">A straightforward guide to ownership, privacy, safety, community responsibilities and the rights that apply when using this website.</p>
           <section>
             <h2>1. Red’s original work</h2>
             <p>© 2026 LittleRedBigSmile. All rights reserved. The Little Red’s Big Cookbook And AI Helper name, original branding, original written content, artwork, photographs, visual design, page layouts and software created by Red for this project are Red’s intellectual property, except for third-party materials and content contributed by visitors. Third-party materials remain subject to their owners’ licences and rights.</p>
@@ -3583,7 +3583,11 @@ function App() {
             <p>The service is for a general audience and is not specifically directed to children. Account holders must be at least 13 and must also meet any higher minimum age required where they live. Children under 13 must not create an account or submit personal information. Users under 18 should involve a parent or guardian before posting publicly and must not share contact details, exact location, school details or private photographs.</p>
           </section>
           <section>
-            <h2>5. Creator’s note</h2>
+            <h2>5. Privacy and external services</h2>
+            <p>Some features process information through external services, including AI, speech recognition, translation and image tools. The information involved depends on which feature you choose. Those services operate under their own privacy terms and may process information outside your country. Do not submit passwords, payment details, sensitive personal information or material you do not have permission to share. The fuller explanation of information handling and device storage is available in <b>Save &amp; Help → Privacy in plain English</b>.</p>
+          </section>
+          <section>
+            <h2>6. Creator’s note</h2>
             <p>I’m LittleRedBigSmile aka Red. I created Little Red’s Big Cookbook And AI Helper from the ground up — every section, feature, interaction, design decision and detail. I designed and programmed the AI Helper’s behaviour and personally developed the approach I call Red’s Ways Of Thinking. The app connects to external AI models; my work is the design, instructions, tools and creator approach that guide the Helper.</p>
           </section>
           <p><b>Questions or suspected infringement?</b> Use <button type="button" className="text-link" onClick={() => { setPage('report-issue'); window.scrollTo({top:0,behavior:'smooth'}); }}>Report an Issue</button>.</p>
@@ -3823,6 +3827,7 @@ function App() {
         <span>Created by LittleRedBigSmile</span>
         <span>Good food. Big flavours. Useful ideas. Your kitchen, your way.</span>
         <a href="https://m.youtube.com/channel/UCESaIz5i9XJp1Gk7OV_l28g" target="_blank" rel="noopener noreferrer">About the creator</a>
+        <button type="button" className="text-link" onClick={() => { setPage('ownership'); window.scrollTo({top:0,behavior:'smooth'}); }}>Ownership, Privacy, Safety &amp; Legal Information</button>
         <button type="button" className="text-link" onClick={() => { setPage('ownership'); window.scrollTo({top:0,behavior:'smooth'}); }}>Ownership, Copyright &amp; Your Rights</button>
         <a href={appImage('references.html')} target="_blank" rel="noopener noreferrer">Food, growing &amp; wellbeing references</a>
       </footer>
