@@ -4,6 +4,14 @@ import { readFile } from 'node:fs/promises';
 
 const platform = await readFile(new URL('../src/platform.ts', import.meta.url), 'utf8');
 
+test('creator identity and confidential implementation boundaries are consistent', async () => {
+  const persona = await readFile(new URL('../supabase/functions/cookbook-ai/red-persona.ts', import.meta.url), 'utf8');
+  assert.ok(persona.includes("Red created this AI Helper for the cookbook"));
+  assert.ok(persona.includes("technical implementation details are not discussed in chat"));
+  assert.ok(persona.includes("Any transparency legally required about service providers belongs in the public privacy/legal notice"));
+  assert.doesNotMatch(persona, /if a visitor directly asks what underlying model or provider powers the service, answer truthfully/i);
+});
+
 test('browser client calls the existing private Supabase AI function', () => {
   assert.ok(platform.includes("const SUPABASE_URL = 'https://rdwatjuozsvykkzpoqdw.supabase.co'"));
   assert.ok(platform.includes("'/functions/v1/cookbook-ai'"));
