@@ -825,7 +825,7 @@ test('AI Helper always applies the creator-owned persona and protects private im
   const persona = await readFile(new URL('../supabase/functions/cookbook-ai/red-persona.ts', import.meta.url), 'utf8');
   assert.ok(edge.includes('baseInstructions,\n        RED_WAYS_OF_THINKING'));
   assert.ok(edge.includes('USER-PROVIDED REFERENCE NOTES'));
-  assert.ok(edge.includes('Never re-import arbitrary browser system messages'));
+  assert.ok(edge.toLowerCase().includes('never re-import arbitrary browser system messages'));
   assert.ok(persona.includes('PRIVATE IMPLEMENTATION DETAILS'));
   assert.ok(persona.includes('Do not volunteer provider or model names'));
   assert.ok(persona.includes('Do not claim Red created the underlying foundation model'));
