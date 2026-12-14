@@ -594,7 +594,9 @@ test('Dish of the Day excludes desserts and sweet bakes', async () => {
   assert.ok(app.includes('const dessertNamePattern ='));
   assert.ok(app.includes("const recipeLabel = String(recipe.name || recipe.id || '')"));
   assert.ok(app.includes('!dessertNamePattern.test(recipeLabel)'));
-  assert.ok(app.includes('const dailySweetPool = [') && app.includes('...dailySweetExtras'));
+  assert.ok(app.includes('const dailySweetPool = dailySweetNames.map'));
+  assert.ok(app.includes('const dailyRotationIndex = Math.max(0, dailyDayNumber - dailyRotationStartDay)'));
+  assert.ok(!app.includes('dailyDayNumber % dailySweetPool.length'));
 });
 
 test('cookbook language keeps the creator-neutral AI Helper wording and avoids excluded terms', async () => {
