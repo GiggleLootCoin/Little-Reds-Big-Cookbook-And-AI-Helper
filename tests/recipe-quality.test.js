@@ -93,12 +93,17 @@ test('every stuffed recipe has a unique local dish photograph', () => {
   }
 });
 
-test('daily dish rotates savoury meals separately from the sweet collection', () => {
+test('daily dish and sweet treat use separate expanded no-repeat international queues', () => {
   const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
-  assert.ok(app.includes('const dailySavouryPool = [...recipeData, ...stuffedDishes].filter(recipe =>'));
-  assert.ok(app.includes('const dailySweetPool = [') && app.includes('...dailySweetExtras'));
-  assert.ok(app.includes('dailySavouryPool[dailyDishIndex]'));
-  assert.ok(app.includes('dailyDayNumber % dailySweetPool.length'));
+  assert.ok(app.includes('const dailySavouryNames = uniqueDailyNames(['));
+  assert.ok(app.includes('const dailySweetNames = uniqueDailyNames(['));
+  assert.ok(app.includes('dailySavouryPool[dailyRotationIndex]'));
+  assert.ok(app.includes('dailySweetPool[dailyRotationIndex]'));
+  assert.ok(app.includes('...ideaCollections[4].items'));
+  assert.ok(app.includes('...ideaCollections[5].items'));
+  assert.ok(!app.includes('dailyDayNumber % dailySavouryPool.length'));
+  assert.ok(!app.includes('dailyDayNumber % dailySweetPool.length'));
+  assert.ok(app.includes('createFreshDailyConcept'));
 });
 test('ingredient finder uses whole words rather than accidental partial matches', () => {
   const recipes = [
@@ -219,13 +224,16 @@ test('AI Helper describes the live search that is actually implemented', () => {
   assert.ok(!app.includes('live web search is not currently enabled in this free-only build'));
 });
 
-test('daily dish is savoury-only and sweet treat rotation stays separate', async () => {
+test('daily dish excludes previously featured recipes and uses new inspiration titles', async () => {
   const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
   assert.ok(app.includes('const dessertNamePattern ='));
   assert.ok(app.includes("const recipeLabel = String(recipe.name || recipe.id || '')"));
   assert.ok(app.includes('!dessertNamePattern.test(recipeLabel)'));
   assert.ok(app.includes("'molten-lava-cake'"));
-  assert.ok(app.includes('const dailySweetPool = [') && app.includes('...dailySweetExtras'));
+  assert.ok(app.includes('previouslyFeaturedDishNames'));
+  assert.ok(app.includes('previouslyFeaturedSweetNames'));
+  assert.ok(app.includes('uniqueDailyNames'));
+  assert.ok(app.includes('dailyRotationStartDay'));
 });
 
 test('food photo resolver serves locally bundled food images', async () => {
@@ -266,5 +274,5 @@ test('daily homepage food photographs change in four-image non-overlapping daily
   assert.equal(photoIds.length, 28);
   assert.equal(new Set(photoIds).size, 28);
   assert.ok(app.includes('((dailyDayNumber % Math.floor(dailyEditorialPhotoPool.length / 4)) * 4) - dailyDayNumber'));
-  assert.ok(app.includes('const dailySweetPool = [') && app.includes('...dailySweetExtras'));
+  assert.ok(app.includes('const dailySweetPool = dailySweetNames.map'));
 });
