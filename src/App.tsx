@@ -1596,7 +1596,7 @@ function App() {
     [handsFree, setHandsFree] = useState(false),
     [language, setLanguage] = useState(() => { try { return localStorage.getItem('little-red-cookbook-language-v1') || 'en-GB'; } catch { return 'en-GB'; } }),
     [speechStatus, setSpeechStatus] = useState('Piper neural voice is ready. The first spoken reply may download the voice model.'),
-    [selectedVoice, setSelectedVoice] = useState(() => { try { const saved = localStorage.getItem('little-red-cookbook-voice-v1'); return typeof saved === 'string' && (saved === 'piper:cori' || (saved.startsWith('gemini:') && GEMINI_TTS_VOICE_IDS.has(saved.slice(7)))) ? saved : 'piper:cori'; } catch { return 'piper:cori'; } }),
+    [selectedVoice, setSelectedVoice] = useState(() => { try { const saved = localStorage.getItem('little-red-cookbook-voice-v1'); if (saved === 'gemini:Aoede') return 'piper:cori'; return typeof saved === 'string' && (saved === 'piper:cori' || (saved.startsWith('gemini:') && GEMINI_TTS_VOICE_IDS.has(saved.slice(7)))) ? saved : 'piper:cori'; } catch { return 'piper:cori'; } }),
     [imagePrompt, setImagePrompt] = useState(''),
     [generatedImage, setGeneratedImage] = useState(''),
     [imageBusy, setImageBusy] = useState(false),
@@ -2146,9 +2146,9 @@ function App() {
     } catch { alert('The gallery could not be cleared. Please try again.'); }
   }
   function resetSavedVoice() {
-    if (!window.confirm('Restore Aoede as the original default online neural voice?')) return;
-    setSelectedVoice('gemini:Aoede');
-    try { localStorage.setItem('little-red-cookbook-voice-v1', 'gemini:Aoede'); } catch {}
+    if (!window.confirm('Restore Piper Cori as the default offline neural voice?')) return;
+    setSelectedVoice('piper:cori');
+    try { localStorage.setItem('little-red-cookbook-voice-v1', 'piper:cori'); } catch {}
   }
   async function trackCookbookUse() {
     try {
