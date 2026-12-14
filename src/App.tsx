@@ -990,7 +990,7 @@ const nav = [
   ['saved', 'My Recipe Box'],
   ['gallery', 'Gallery'],
   ['about', 'Save & Help'],
-  ['ownership', 'Ownership, Privacy & Legal'],
+  ['ownership', 'Legal & Ownership Protection'],
   ['feedback', 'Feedback'],
 ];
 const primaryNav = [['your-kitchen', 'Your Kitchen'], ['assistant', 'AI Helper'], ['live', 'Live Chat']];
@@ -3827,8 +3827,8 @@ function App() {
         <span>Created by LittleRedBigSmile</span>
         <span>Good food. Big flavours. Useful ideas. Your kitchen, your way.</span>
         <a href="https://m.youtube.com/channel/UCESaIz5i9XJp1Gk7OV_l28g" target="_blank" rel="noopener noreferrer">About the creator</a>
-        <button type="button" className="text-link" onClick={() => { setPage('ownership'); window.scrollTo({top:0,behavior:'smooth'}); }}>Ownership, Privacy, Safety &amp; Legal Information</button>
-        <button type="button" className="text-link" onClick={() => { setPage('ownership'); window.scrollTo({top:0,behavior:'smooth'}); }}>Ownership, Copyright &amp; Your Rights</button>
+        <button type="button" className="text-link" onClick={() => { setPage('ownership'); window.scrollTo({top:0,behavior:'smooth'}); }}>Legal &amp; Ownership Protection</button>
+        <button type="button" className="text-link" onClick={() => { setPage('ownership'); window.scrollTo({top:0,behavior:'smooth'}); }}>Legal &amp; Ownership Protection</button>
         <a href={appImage('references.html')} target="_blank" rel="noopener noreferrer">Food, growing &amp; wellbeing references</a>
       </footer>
     </div>
