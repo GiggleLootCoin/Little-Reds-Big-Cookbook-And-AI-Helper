@@ -279,6 +279,7 @@ test('daily featured dishes rotate by date and use dish-matched photographs', as
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const downloader = await readFile(new URL('../scripts/fetch-food-images.mjs', import.meta.url), 'utf8');
   assert.match(app, /const dailySavouryPool = \[\.\.\.recipeData, \.\.\.stuffedDishes\]/);
+  assert.ok(app.includes("'cinnamon-apple-dumplings'"), 'sweet apple dumplings must never enter the main meal rotation');
   assert.match(app, /const dailyDishIndex = \(\(dailyDayNumber % dailySavouryPool\.length\)/);
   assert.match(app, /const dailySweetPool = sweetTreats/);
   assert.match(app, /dailyDayNumber % dailySweetPool\.length/);
