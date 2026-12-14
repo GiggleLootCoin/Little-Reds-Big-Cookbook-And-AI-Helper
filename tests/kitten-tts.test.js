@@ -7,22 +7,21 @@ const platform = await readFile(new URL('../src/platform.ts', import.meta.url), 
 const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
 const packageJson = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
 
-test('spoken replies use online neural voices with a built-in browser fallback and no voice download', () => {
-  assert.ok(!app.includes("from './piper-voice'"));
-  assert.ok(!app.includes('downloadPiperVoice'));
-  assert.ok(!app.includes('DOWNLOAD OFFLINE VOICE'));
-  assert.ok(!app.includes('63 MB'));
-  assert.ok(app.includes("api.post('/api/tts'"));
+test('spoken replies default to offline Piper neural voice and never fall back to phone speech', () => {
+  assert.ok(app.includes("from './piper-voice'"));
+  assert.ok(app.includes('synthesizePiperSpeech(clean'));
+  assert.ok(app.includes("return 'piper:cori'"));
+  assert.ok(app.includes('PIPER_VOICE_LABEL'));
+  assert.ok(app.includes('63 MB'));
+  assert.ok(app.includes('The app never substitutes the phone'));
+  assert.doesNotMatch(app, /speechSynthesis|SpeechSynthesisUtterance/);
   assert.ok(app.includes("selectedVoice.startsWith('gemini:')"));
   assert.ok(platform.includes("path === '/api/tts' || path === '/api/check-password'"));
-  assert.ok(platform.includes('JSON.stringify({ route: path, payload })'));
   assert.ok(edge.includes('gemini-3.8-flash-lite-tts'));
   assert.ok(edge.includes('responseModalities: ["AUDIO"]'));
   assert.ok(edge.includes('audioBase64: btoa(binary)'));
-  assert.ok(app.includes('window.speechSynthesis.speak(utterance)'));
-  assert.ok(app.includes('Online neural voice unavailable'));
   assert.ok(app.includes('GEMINI_TTS_VOICES.map'));
-  assert.ok(app.includes('if (handsFreeRef.current) window.setTimeout(() => mic(), 900)'));
+  assert.ok(app.includes('if (handsFreeRef.current) window.setTimeout(() => mic(), 500)'));
 });
 test('spoken replies remove Markdown markers, symbols, emoji and URLs before neural TTS', () => {
   assert.ok(app.includes('function makeSpeechFriendly(raw: string)'));
@@ -63,17 +62,15 @@ test('Android hands-free start uses the tap gesture and reports microphone state
   assert.ok(!handsFreeStart.includes('window.setTimeout(() => mic(), 250)'));
 });
 
-test('hands-free mode resumes listening after online or built-in browser speech finishes', () => {
+test('hands-free mode resumes listening after Piper or online neural speech finishes', () => {
   assert.ok(app.includes('voiceAudioContextRef'));
   assert.ok(app.includes('unlockVoicePlayback()'));
   assert.ok(app.includes('context.decodeAudioData(await audioBlob.arrayBuffer())'));
   assert.ok(app.includes('source.onended = () => {'));
   assert.ok(app.includes('if (handsFreeRef.current) window.setTimeout(() => mic(), 500)'));
-  assert.ok(app.includes('utterance.onend = () => finishNativeVoice'));
-  assert.ok(app.includes('nativeVoiceStarted'));
-  assert.ok(app.includes('}, 8000);'));
-  assert.ok(app.includes('window.speechSynthesis.speak(utterance)'));
-  assert.ok(app.includes('if (handsFreeRef.current) window.setTimeout(() => mic(), 900)'), 'hands-free listening must recover after a voice error');
+  assert.ok(app.includes('synthesizePiperSpeech(clean'));
+  assert.ok(app.includes('Piper Cori neural voice'));
+  assert.doesNotMatch(app, /speechSynthesis|SpeechSynthesisUtterance/);
   assert.ok(app.includes('stopSpokenAudio'));
   assert.ok(app.includes('speechRequestRef.current += 1'));
 });
@@ -170,9 +167,9 @@ test('creator voice stays singular and AI replies are clearly attributed', async
   assert.ok(appSource.includes('FreeWebImage'));
   assert.ok(!appSource.includes('Image generation is currently unavailable in the free-only build'));
   assert.ok(!appSource.includes('PIPER_VOICE_ID'));
-  assert.ok(!appSource.includes('PIPER_VOICE_LABEL'));
-  assert.ok(!appSource.includes('downloadPiperVoice'));
-  assert.ok(appSource.includes('No voice download is needed.'));
+  assert.ok(appSource.includes('PIPER_VOICE_LABEL'));
+  assert.ok(appSource.includes('synthesizePiperSpeech'));
+  assert.ok(appSource.includes('Piper Cori is the default offline neural voice.'));
   assert.ok(!appSource.includes('Aoede · warm feminine style'));
   assert.ok(!appSource.includes('en_GB-jenny_dioco-medium'));
   assert.ok(!appSource.includes('Search the web for the latest guidance on storing cooked rice'));
