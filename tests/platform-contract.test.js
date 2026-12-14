@@ -98,7 +98,7 @@ test('public creator kitchens have direct share routes and creator-scoped feeds'
 });
 test('project documentation accurately describes free live search and image generation', async () => {
   const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8');
-  assert.ok(readme.includes('Live web search'));
+  assert.ok(readme.toLowerCase().includes('live web research'));
   assert.ok(readme.includes('AI Helper'));
   assert.doesNotMatch(readme, /DuckDuckGo|Wiby|Vexa|AI Horde|FreeWebImage|Gemini|Google/);
 });
@@ -279,7 +279,8 @@ test('public product copy uses the approved title and does not compare the voice
   assert.ok(app.includes('There’s no day-by-day meal plan here.'));
   assert.doesNotMatch(app, /ChatGPT Live/i);
   assert.ok(readme.includes('Live Chat for spoken conversations'));
-  assert.ok(readme.toLowerCase().includes('browser speech recognition'));
+  assert.ok(readme.includes('Live Chat for spoken conversations'));
+  assert.doesNotMatch(readme, /browser speech recognition/i);
   assert.doesNotMatch(readme, /device speech synthesis|KittenTTS/i);
 });
 
