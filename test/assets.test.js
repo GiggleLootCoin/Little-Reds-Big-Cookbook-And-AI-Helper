@@ -170,7 +170,8 @@ test('public reference shelf is linked and user-facing copy avoids blanket defen
   for (const phrase of ['not medical advice', 'seek a qualified healthcare professional', 'not settled scientific proof', 'not reliable proof']) {
     assert.ok(!app.toLowerCase().includes(phrase.toLowerCase()), 'blanket disclaimer should not appear: ' + phrase);
   }
-  assert.match(app, /AI can make mistakes, misunderstand context or provide information that is incomplete or out of date/);\n  assert.match(app, /Reference Shelf links to the original source material/);
+  assert.match(app, /AI can make mistakes, misunderstand context or provide information that is incomplete or out of date/);
+  assert.match(app, /Reference Shelf links to the original source material/);
 });
 
 test('all 225+ dish inspiration starters can open the AI and request a complete recipe', async () => {
