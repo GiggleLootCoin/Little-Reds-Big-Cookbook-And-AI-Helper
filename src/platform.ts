@@ -503,7 +503,7 @@ async function generateSupabaseImage(prompt: string, signal: AbortSignal, onProg
 export const api = {
   async post(path: string, payload: any): Promise<{ data: any }> {
     if (path === '/api/tts' && !(await isGeminiConfigured())) {
-      throw new Error('Natural neural voice is not configured on the server yet. Your device voice will be used immediately instead.');
+      throw new Error('Online neural voice is not configured on the server yet. Your selected voice will not be substituted; your written reply remains available.');
     }
     if (path === '/api/tts' || path === '/api/check-password') {
       const response = await fetch(SUPABASE_URL + '/functions/v1/cookbook-ai', {
