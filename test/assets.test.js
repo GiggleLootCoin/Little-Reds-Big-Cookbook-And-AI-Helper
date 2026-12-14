@@ -112,16 +112,16 @@ test('recipe cards use matching replacement photos and remove inaccurate old dis
   const curated = downloader.match(/const curatedFoodPhotos = \[([\s\S]*?)\n\];/);
   assert.ok(curated, 'curated recipe photo list must exist');
   const replacements = [
-    ['photo-1572015124294-488267231e35', 'Garlic prawn pasta'],
-    ['photo-1519699788450-ad34386a3bfc', 'Beef stew'],
-    ['photo-1687020835955-59528e8c91dd', 'Egg fried rice'],
-    ['photo-1764397557799-258db31fe6a4', 'Fish and chips']
+    ['recipe-garlic-prawn-pasta.jpg', 'Garlic prawn pasta', "recipe: 'Garlic Prawn Pasta'"],
+    ['recipe-beef-vegetable-stew.jpg', 'Beef stew', "recipe: 'Slow-Simmered Beef and Vegetable Stew'"],
+    ['recipe-egg-fried-rice.jpg', 'Egg fried rice', "recipe: 'Egg Fried Rice'"],
+    ['recipe-fish-and-chips.jpg', 'Fish and chips', "recipe: 'Fish and Chips'"]
   ];
-  for (const [id, label] of replacements) {
-    assert.ok(app.includes(id), label + ' must use its matching image');
-    assert.ok(downloader.includes(id), label + ' image must be bundled locally');
+  for (const [file, label, creditRecord] of replacements) {
+    assert.ok(app.includes(file), label + ' must use its matching image');
+    assert.ok(downloader.includes(file) && curated[1].includes(creditRecord), label + ' image must be bundled with its matching source credit');
   }
-  for (const old of ['recipe-fish-and-chips.jpg', 'recipe-egg-fried-rice.jpg', 'recipe-beef-stew.jpg', 'recipe-prawn-pasta.jpg']) {
+  for (const old of ['recipe-beef-stew.jpg', 'recipe-prawn-pasta.jpg']) {
     assert.ok(!app.includes(old), 'old inaccurate recipe image must not be used: ' + old);
     assert.ok(!curated[1].includes(old), 'old inaccurate recipe image must not be downloaded: ' + old);
   }
