@@ -3823,6 +3823,7 @@ function App() {
         <span>Created by LittleRedBigSmile</span>
         <span>Good food. Big flavours. Useful ideas. Your kitchen, your way.</span>
         <a href="https://m.youtube.com/channel/UCESaIz5i9XJp1Gk7OV_l28g" target="_blank" rel="noopener noreferrer">About the creator</a>
+        <button type="button" className="text-link" onClick={() => { setPage('ownership'); window.scrollTo({top:0,behavior:'smooth'}); }}>Ownership, Copyright &amp; Your Rights</button>
         <a href={appImage('references.html')} target="_blank" rel="noopener noreferrer">Food, growing &amp; wellbeing references</a>
       </footer>
     </div>
