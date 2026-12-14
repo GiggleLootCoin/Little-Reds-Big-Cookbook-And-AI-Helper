@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
-test('image generation truthfully reports Vexa status and carries prompts to the free external fallback', async () => {
+test('image generation backend remains implemented while public project documentation stays high-level', async () => {
   const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const platform = await readFile(new URL('../src/platform.ts', import.meta.url), 'utf8');
@@ -14,7 +14,6 @@ test('image generation truthfully reports Vexa status and carries prompts to the
   assert.match(edge, /result\?\.success !== true/);
   assert.match(edge, /imageGenerationAvailable: true/);
   assert.match(edge, /imageFallbackAvailable: true/);
-  assert.match(edge, /Vexa in-app generation with optional anonymous AI Horde community fallback/);
   assert.match(edge, /async function generateHordeImage/);
   assert.match(edge, /payload.allowCommunityFallback === true/);
   assert.match(app, /The AI Creative Studio tries its free in-app image generator first/);
@@ -23,7 +22,6 @@ test('image generation truthfully reports Vexa status and carries prompts to the
   assert.match(app, /https:\/\/freewebimage\.com\//);
   assert.match(platform, /Trying the built-in free image service/);
   assert.match(platform, /result\?\.done !== true/);
-  assert.match(readme, /AI Horde/);
-  assert.match(readme, /FreeWebImage/);
-  assert.match(readme, /one free generation daily/);
+  assert.ok(readme.includes('AI Helper'));
+  assert.doesNotMatch(readme, /Vexa|AI Horde|FreeWebImage|Gemini|Google/);
 });
