@@ -53,6 +53,7 @@ test('Android hands-free start uses the tap gesture and reports microphone state
   assert.ok(app.includes('Start recognition directly inside the user\'s tap'));
   assert.ok(app.includes('Listening — speak naturally. I will answer aloud, then listen again.'));
   assert.ok(app.includes('I heard you. Preparing your spoken reply…'));
+  assert.ok(app.includes('Array.from(e.results || [])'), 'All recognised speech segments must be combined before the AI receives the transcript.');
   assert.ok(app.includes('Allow microphone access for this site in Android browser settings'));
   const handsFreeStartAt = app.indexOf('function toggleHandsFree');
   const handsFreeEndAt = app.indexOf('\n  function card(', handsFreeStartAt);
