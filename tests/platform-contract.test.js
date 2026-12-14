@@ -847,5 +847,5 @@ test('ownership and age notices are present and account signup screens under-13 
   assert.ok(auth.includes("ageEligibility === 'under13'"));
   assert.ok(auth.includes("ageEligibility !== '13plus'"));
   assert.ok(auth.includes('This age check does not request your full date of birth.'));
-  assert.ok(readme.includes('No open-source licence is granted'));
+  assert.ok(readme.includes('No open-source licence or permission to copy'));
 });
