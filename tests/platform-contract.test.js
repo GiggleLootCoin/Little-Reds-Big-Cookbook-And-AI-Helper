@@ -843,7 +843,7 @@ test('ownership and age notices are present and account signup screens under-13 
   const auth = await readFile(new URL('../src/AuthScreen.tsx', import.meta.url), 'utf8');
   const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8');
   assert.ok(app.includes('07 · Ownership, copyright & community rules'));
-  assert.ok(app.includes('You keep ownership of posts, photographs and comments you create.'));
+  assert.ok(app.includes('You retain ownership of the posts, photographs and comments you create.'));
   assert.ok(auth.includes("ageEligibility === 'under13'"));
   assert.ok(auth.includes("ageEligibility !== '13plus'"));
   assert.ok(auth.includes('This age check does not request your full date of birth.'));
