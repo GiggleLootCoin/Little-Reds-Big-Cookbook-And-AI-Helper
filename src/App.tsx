@@ -990,6 +990,7 @@ const nav = [
   ['saved', 'My Recipe Box'],
   ['gallery', 'Gallery'],
   ['about', 'Save & Help'],
+  ['ownership', 'Ownership & Your Rights'],
   ['feedback', 'Feedback'],
 ];
 const primaryNav = [['your-kitchen', 'Your Kitchen'], ['assistant', 'AI Helper'], ['live', 'Live Chat']];
@@ -3556,6 +3557,36 @@ function App() {
             {kitchenLaughs.monologues.map((piece,i)=><article className="laughs-monologue" key={piece.title}><small>STORY TIME #{i+1}</small><h3>{piece.title}</h3>{piece.text.split('\n\n').map((paragraph,n)=><p key={n}>{paragraph}</p>)}</article>)}
           </section>
           <section className="laughs-signoff"><small>RIGHT, THAT'S ENOUGH FROM ME.</small><h2>Keep your chin up.<br/><em>And save me a slice.</em></h2><p>Life's too short to take every little thing seriously. Have a laugh, have a bite, and carry on.</p></section>
+        </main>
+      ) : page === 'ownership' ? (
+        <main className="content information-page">
+          <small>CREATOR & COMMUNITY NOTICE</small>
+          <h1>Ownership, copyright <em>& your rights.</em></h1>
+          <p className="about-intro">A straightforward guide to protecting original work, respecting everyone’s contributions and using this community responsibly.</p>
+          <section>
+            <h2>1. Red’s original work</h2>
+            <p>© 2026 LittleRedBigSmile. All rights reserved. The Little Red’s Big Cookbook And AI Helper name, original branding, original written content, artwork, photographs, visual design, page layouts and software created by Red for this project are Red’s intellectual property, except for third-party materials and content contributed by visitors. Third-party materials remain subject to their owners’ licences and rights.</p>
+            <p>Copyright protects original expression; it does not generally give ownership of recipe ideas, ingredient lists, cooking methods or general facts by themselves. Please do not copy, republish, sell, redistribute, remove attribution from or present Red’s original work as your own without permission, except where applicable law allows. Using the website does not transfer ownership.</p>
+            <p>The project’s source repository is publicly hosted on GitHub. GitHub’s own terms govern platform actions such as viewing and forking; this notice does not override those terms or grant additional reuse rights.</p>
+          </section>
+          <section>
+            <h2>2. Your contributions</h2>
+            <p>You keep ownership of posts, photographs and comments you create. By submitting content, you give Red a non-exclusive, worldwide, royalty-free permission to host, store, display, format, moderate and back it up only as needed to operate the website and community. You confirm that you own the content or have permission to share it.</p>
+            <p>Do not upload material that infringes someone else’s rights, exposes private information, harasses others or breaks the law. Use <b>Report an Issue</b> to flag suspected infringement or misuse.</p>
+          </section>
+          <section>
+            <h2>3. AI and food-safety notice</h2>
+            <p>AI replies can be incomplete or wrong. Check ingredient labels, allergens, cooking temperatures and food-storage guidance carefully. The Helper is not a substitute for professional medical, legal or emergency advice.</p>
+          </section>
+          <section>
+            <h2>4. Age and community safety</h2>
+            <p>The service is for a general audience and is not specifically directed to children. Account holders must be at least 13 and must also meet any higher minimum age required where they live. Children under 13 must not create an account or submit personal information. Users under 18 should involve a parent or guardian before posting publicly and must not share contact details, exact location, school details or private photographs.</p>
+          </section>
+          <section>
+            <h2>5. Creator’s note</h2>
+            <p>I’m LittleRedBigSmile aka Red. I created Little Red’s Big Cookbook And AI Helper from the ground up — every section, feature, interaction, design decision and detail. I designed and programmed the AI Helper’s behaviour and personally developed the approach I call Red’s Ways Of Thinking. The app connects to external AI models; my work is the design, instructions, tools and creator approach that guide the Helper.</p>
+          </section>
+          <p><b>Questions or suspected infringement?</b> Use <button type="button" className="text-link" onClick={() => { setPage('report-issue'); window.scrollTo({top:0,behavior:'smooth'}); }}>Report an Issue</button>.</p>
         </main>
       ) : page === 'feedback' ? (
         <main className="content information-page">
