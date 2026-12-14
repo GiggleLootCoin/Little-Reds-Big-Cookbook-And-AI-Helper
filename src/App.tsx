@@ -1881,6 +1881,12 @@ function App() {
     } catch { return false; }
   }
   useEffect(() => {
+    try { localStorage.setItem('little-red-cookbook-language-v1', language); } catch {
+      // Keep the selected language for this open session even when storage is unavailable.
+    }
+  }, [language]);
+
+  useEffect(() => {
     const timer = window.setInterval(() => setHeroSlide(current => (current + 1) % 5), 6500);
     return () => window.clearInterval(timer);
   }, []);
@@ -2102,6 +2108,10 @@ function App() {
     };
 
     if (selectedVoice === 'piper:cori') {
+      if (locale !== 'en-GB') {
+        finishSpeech('Piper Cori is an English (UK) voice. Your selected language and voice have been kept unchanged; choose an online neural voice to hear this language. Your written reply is still available.');
+        return;
+      }
       try {
         setSpeechStatus('Preparing the offline Piper neural voice…');
         const audioBlob = await synthesizePiperSpeech(clean, progress => {
