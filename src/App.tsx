@@ -2349,7 +2349,15 @@ function App() {
         setChat(m => [...m, { role: 'assistant', content: errorMessage }]);
         speakReply(errorMessage);
       } else {
-        const errorMessage = 'I’m having trouble connecting right now. Please try again in a moment.';
+        // Keep an unsuccessful message available for a one-tap/manual retry.
+        // Remove only the just-submitted copy from the transcript so retrying
+        // cannot silently duplicate the same user message in the conversation.
+        setChat(current => {
+          const last = current[current.length - 1];
+          return last?.role === 'user' && last.content === text.trim() ? current.slice(0, -1) : current;
+        });
+        setInput(text.trim());
+        const errorMessage = 'I couldn’t reach an AI provider just now. Your message is back in the input box, so nothing has been lost. Please try again when the connection is available.';
         setChat(m => [...m, { role: 'assistant', content: errorMessage }]);
         speakReply(errorMessage);
       }
