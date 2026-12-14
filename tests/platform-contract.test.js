@@ -339,7 +339,8 @@ test('Gemini gateway preserves the cookbook system prompt and reports keyless se
   assert.ok(edge.includes('thinkingLevel: opts.thinkingLevel ?? "LOW"'), 'Everyday chat must default to fast low-latency reasoning.');
   assert.ok(edge.includes('deepReasoning ? "HIGH" : mediumReasoning ? "MEDIUM" : "LOW"'), 'Complex requests must retain adaptive medium/high reasoning.');
   assert.ok(edge.includes('const systemMessage = incomingMessages.find'));
-  assert.ok(edge.includes('cleanText(systemMessage?.content, 28000)'));
+  assert.ok(edge.includes('baseInstructions,\n        RED_WAYS_OF_THINKING'));
+  assert.ok(edge.includes('USER-PROVIDED REFERENCE NOTES'));
   assert.ok(!edge.includes('google_search'));
   assert.ok(edge.includes('liveSearchAvailable: true'));
   assert.ok(edge.includes('searchProvider: "DuckDuckGo/Wiby/Search My Site/Bing RSS"'));
@@ -428,18 +429,19 @@ test('photo analysis has timed Gemini and verified Vexa visual fallback', () => 
 test('online neural voice failure falls back to built-in device speech without downloads', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const voice = app.slice(app.indexOf('async function speakReply('), app.indexOf('function readTranslatedPage()'));
-  assert.ok(voice.includes('Online neural voice unavailable'));
+  assert.ok(voice.includes('synthesizePiperSpeech(clean'));
   assert.ok(voice.includes("api.post('/api/tts'"));
-  assert.ok(voice.includes('window.speechSynthesis.speak(utterance)'));
-  assert.ok(voice.includes('new SpeechSynthesisUtterance(clean)'));
-  assert.ok(voice.includes('utterance.onend = () => finishNativeVoice'));
+  assert.doesNotMatch(voice, /speechSynthesis|SpeechSynthesisUtterance/);
+  assert.ok(voice.includes('Piper Cori neural voice'));
+  assert.ok(voice.includes('source.onended = () => {'));
   assert.ok(voice.includes("api.post('/api/tts', { text: clean, language: locale, voice: voiceName });"));
   assert.ok(!voice.includes('timeout: 15000'), 'Do not pass unsupported timeout options to the shared API client.');
-  assert.ok(voice.includes('nativeVoiceStarted'));
-  assert.ok(voice.includes('}, 8000);'));
-  assert.ok(voice.includes('utterance.onerror = () => finishNativeVoice'));
+  assert.ok(voice.includes('finishSpeech('));
+  assert.ok(voice.includes('Preparing the offline Piper neural voice'));
+  assert.ok(voice.includes('no phone voice will be substituted'));
   assert.ok(voice.includes('if (handsFreeRef.current) window.setTimeout(() => mic(), 900)'));
-  assert.doesNotMatch(app, /downloadPiperVoice|DOWNLOAD OFFLINE VOICE|63 MB/);
+  assert.ok(app.includes('63 MB'));
+  assert.doesNotMatch(app, /speechSynthesis|SpeechSynthesisUtterance/);
 });
 
 test('image generation explains Vexa rate limits and free alternatives', async () => {
@@ -523,18 +525,18 @@ test('Live Chat defaults to the original Aoede neural voice and keeps device spe
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
   const names = ['Aoede','Achernar','Achird','Algenib','Algieba','Alnilam','Autonoe','Callirrhoe','Charon','Despina','Enceladus','Erinome','Fenrir','Gacrux','Iapetus','Kore','Laomedeia','Leda','Orus','Puck','Pulcherrima','Rasalgethi','Sadachbia','Sadaltager','Schedar','Sulafat','Umbriel','Vindemiatrix','Zephyr','Zubenelgenubi'];
-  assert.ok(app.includes("'gemini:Aoede'"), 'Aoede must be the original default preset.');
-  assert.ok(app.includes("catch { return 'gemini:Aoede'; }"), 'Aoede must remain the default even if local storage cannot be read.');
-  assert.ok(app.includes('Aoede · Original default voice'));
+  assert.ok(app.includes("return 'piper:cori'"), 'Piper Cori must be the default preset.');
+  assert.ok(app.includes("catch { return 'piper:cori'; }"), 'Piper Cori must remain the default if local storage cannot be read.');
+  assert.ok(app.includes('Cori · English (UK) · Piper neural voice'));
   assert.ok(!app.includes('<option value="device:default">'), 'Device voices must not be selectable as the normal voice.');
-  assert.ok(app.includes('used only as an automatic fallback'));
+  assert.ok(app.includes('The app never substitutes the phone'));
   assert.ok(app.includes("api.post('/api/tts'"));
   assert.ok(app.includes("selectedVoice.startsWith('gemini:')"));
   assert.ok(app.includes('GEMINI_TTS_VOICES.map'));
-  assert.ok(app.includes('window.speechSynthesis.speak(utterance)'), 'Device TTS must remain available as a fallback.');
-  assert.ok(!app.includes('PIPER_VOICE_LABEL'));
-  assert.ok(!app.includes('downloadPiperVoice'));
-  assert.ok(!app.includes('DOWNLOAD OFFLINE VOICE'));
+  assert.doesNotMatch(app, /speechSynthesis|SpeechSynthesisUtterance/, 'Phone speech must never be substituted.');
+  assert.ok(app.includes('PIPER_VOICE_LABEL'));
+  assert.ok(app.includes('synthesizePiperSpeech'));
+  assert.ok(app.includes('63 MB'));
   for (const name of names) {
     assert.ok(app.includes("name: '" + name + "'"), 'Missing voice in selector: ' + name);
     assert.ok(edge.includes('"' + name + '"'), 'Backend does not allow voice: ' + name);
@@ -556,16 +558,16 @@ test('built-in device voice smoke test enters as guest without requiring downloa
   const workflow = await readFile(new URL('../.github/workflows/piper-smoke.yml', import.meta.url), 'utf8');
   assert.ok(smoke.includes('continue as guest'));
   assert.ok(smoke.includes('All cookbook buttons'));
-  assert.ok(smoke.includes('builtInDeviceVoice'));
-  assert.ok(smoke.includes('__spokenVoiceCompleted'));
-  assert.ok(smoke.includes("Object.defineProperty(window, 'speechSynthesis'"), 'The browser speech mock must override the native readonly property reliably.');
-  assert.ok(smoke.includes('__spokenVoiceCalls'));
-  assert.ok(smoke.includes('voiceDownloadRequired: false'));
-  assert.ok(smoke.includes('voiceOptions.length, 30'));
-  assert.ok(smoke.includes("voiceSelect.selectOption('gemini:Aoede')"));
-  assert.ok(smoke.includes("voiceSelect.locator('option[value=\"device:default\"]')"), 'Device voice must be tested as a fallback, not a selectable preset.');
-  assert.ok(smoke.includes('Aoede.*Original default voice'));
-  assert.ok(smoke.includes('Simulated neural voice outage for fallback test.'));
+  assert.ok(smoke.includes('Piper Cori offline neural'));
+  assert.ok(smoke.includes('phoneVoiceFallback: false'));
+  assert.doesNotMatch(smoke, /speechSynthesis|SpeechSynthesisUtterance/);
+  assert.ok(smoke.includes('piper:cori'));
+  assert.ok(smoke.includes('phoneVoiceFallback: false'));
+  assert.ok(smoke.includes("voiceSelect.inputValue(), 'piper:cori'"));
+  assert.ok(smoke.includes("voiceSelect.inputValue(), 'piper:cori'"));
+  assert.ok(smoke.includes('phoneVoiceFallback: false'));
+  assert.ok(smoke.includes('Cori.*Piper neural voice'));
+  assert.ok(smoke.includes('Piper Cori offline neural'));
   assert.ok(smoke.includes('__mockedTtsRequests'));
   assert.ok(smoke.includes('originalFetch'));
   assert.ok(smoke.includes("Object.defineProperty(window, 'fetch'"), 'The TTS failure mock must override fetch reliably.');
@@ -658,13 +660,13 @@ test('mobile smoke tests verify the native install prompt, service worker and sp
   assert.ok(uiSmoke.includes("beforeinstallprompt"));
   assert.ok(uiSmoke.includes("__lrInstallPromptCalled"));
   assert.ok(uiSmoke.includes('serviceWorkerCount > 0'));
-  assert.ok(voiceSmoke.includes("voiceSelect.selectOption('gemini:Aoede')"));
-  assert.ok(voiceSmoke.includes('Aoede.*Original default voice'));
-  assert.ok(voiceSmoke.includes('Simulated neural voice outage for fallback test.'));
-  assert.ok(voiceSmoke.includes('option[value="device:default"]'));
+  assert.ok(voiceSmoke.includes('piper:cori'));
+  assert.ok(voiceSmoke.includes('Piper Cori offline neural'));
+  assert.ok(voiceSmoke.includes('phoneVoiceFallback: false'));
+  assert.doesNotMatch(voiceSmoke, /speechSynthesis|device:default/);
   assert.ok(!voiceSmoke.includes('Built-in phone or browser voice'));
-  assert.ok(voiceSmoke.includes('__spokenVoiceCompleted'));
-  assert.ok(voiceSmoke.includes('voiceDownloadRequired: false'));
+  assert.ok(voiceSmoke.includes('phoneVoiceFallback: false'));
+  assert.ok(voiceSmoke.includes('piper:cori'));
 });
 
 
@@ -832,7 +834,7 @@ test('free AI fallbacks retain fresh search-result context while stripping saved
   assert.ok(platform.includes("const systemMessages = messages"));
   assert.ok(platform.includes("return systemMessages.join('\\n\\n')"));
   const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
-  assert.ok(edge.includes('function externalFallbackSystem(system: string, messages: any[] = [])'));
+  assert.ok(edge.includes('function externalFallbackSystem(system: string, _messages: any[] = [])'));
   assert.ok(edge.includes('externalFallbackSystem(system, messages)'));
   assert.ok(platform.includes('LIVE WEB SEARCH RESULTS RETRIEVED JUST NOW.'));
 });
