@@ -1608,7 +1608,7 @@ function App() {
     ...dailyEditorialPhotos.map(slide => ({ ...slide, cover: false }))
   ];
   const dailyKnownRecipeByName = new Map(data.map(recipe => [normaliseDailyName(recipe.name), recipe]));
-  const makeDailyInspiration = (name: string, kind: 'dish' | 'sweet', index: number) => {
+  const makeDailyInspiration = (name: string, kind: 'dish' | 'sweet', index: number): any => {
     const knownRecipe = dailyKnownRecipeByName.get(normaliseDailyName(name));
     if (knownRecipe) return knownRecipe;
     const image = dailyEditorialPhotoPool[index % dailyEditorialPhotoPool.length].image;
