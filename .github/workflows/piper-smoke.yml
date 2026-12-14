@@ -1,4 +1,4 @@
-name: Built-in device voice smoke test
+name: Piper neural voice smoke test
 on:
   push:
     branches: [main]
