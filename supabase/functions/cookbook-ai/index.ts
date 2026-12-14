@@ -203,15 +203,27 @@ async function gemini(contents: any[], opts: { system?: string; thinkingLevel?: 
       },
     };
     if (opts.system) body.systemInstruction = { parts: [{ text: opts.system }] };
-    const response = await fetch(
-      "https://generativelanguage.googleapis.com/v1beta/models/" + model.name + ":generateContent?key=" + encodeURIComponent(key),
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body),
-        signal: AbortSignal.timeout(55000),
-      },
-    );
+    let response: Response;
+    try {
+      response = await fetch(
+        "https://generativelanguage.googleapis.com/v1beta/models/" + model.name + ":generateContent?key=" + encodeURIComponent(key),
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+          signal: AbortSignal.timeout(55000),
+        },
+      );
+    } catch (error) {
+      lastFailure = error instanceof Error ? error.message : "Gemini request failed.";
+      const transientNetworkFailure = error instanceof Error &&
+        /timeout|timed out|abort|network|fetch failed/i.test(error.name + " " + error.message);
+      if (transientNetworkFailure && index < models.length - 1) {
+        console.warn("cookbook-ai: Gemini 3.8 Flash timed out or lost its connection; trying the free Flash-Lite fallback.");
+        continue;
+      }
+      throw new Error("Gemini request failed: " + lastFailure);
+    }
     const raw = await response.text();
     if (!response.ok) {
       lastFailure = "Gemini returned HTTP " + response.status + ": " + raw.slice(0, 500);
