@@ -1619,7 +1619,7 @@ function App() {
       time: null,
       servings: 4,
       image,
-      intro: 'A fresh idea from the international kitchen. Ask Red’s AI Helper to turn it into a complete recipe with ingredients, quantities and clear steps.',
+      intro: 'A fresh idea from the international kitchen. Ask Your AI Helper to turn it into a complete recipe with ingredients, quantities and clear steps.',
       isInspirationOnly: true,
       illustrativeImage: true,
       aiPrompt: 'Create a complete, dependable recipe inspired by this international dish idea: ' + name + '. Give 4 servings, realistic ingredient quantities, clear step-by-step instructions, preparation and cooking times, practical substitutions and relevant food-safety guidance. Explain regional context accurately and do not claim one definitive version where recipes vary. Follow the cookbook’s established ingredient and equipment rules. Use practical ingredients and suitable hob or conventional-oven methods; adapt the recipe thoughtfully where needed.'
@@ -1651,7 +1651,7 @@ function App() {
       time: null,
       servings: 4,
       image,
-      intro: 'A brand-new original idea for today. Ask Red’s AI Helper to develop it into a complete recipe.',
+      intro: 'A brand-new original idea for today. Ask Your AI Helper to develop it into a complete recipe.',
       isInspirationOnly: true,
       illustrativeImage: true,
       aiPrompt: 'Invent a new, original international-inspired ' + (kind === 'sweet' ? 'sweet treat' : 'savoury dish') + ' called "' + name + '". It must be a fresh creation, not a renamed version of a familiar recipe. Provide 4 servings, sensible quantities, clear steps, preparation and cooking times, useful substitutions and food-safety notes. Do not claim it is a traditional dish. Follow the cookbook’s established ingredient and equipment rules and use practical hob or conventional-oven methods.'
