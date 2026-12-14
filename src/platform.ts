@@ -226,6 +226,33 @@ function markGeminiCooldown(detail: string, fallbackMs = 10 * 60 * 1000) {
   }
 }
 
+const FALLBACK_COOLDOWN_PREFIX = 'little-reds-provider-cooldown-';
+function providerCoolingDown(provider: string): boolean {
+  try {
+    const key = FALLBACK_COOLDOWN_PREFIX + provider.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    const until = Number(localStorage.getItem(key) || 0);
+    if (until > Date.now()) return true;
+    if (until) localStorage.removeItem(key);
+  } catch {
+    // Storage is optional; never block a provider because local storage is unavailable.
+  }
+  return false;
+}
+function markProviderCooldown(provider: string, detail: string): void {
+  const message = String(detail || '');
+  const dailyQuota = /per day|daily quota|requests per day|free.?tier.*limit|quota exceeded/i.test(message);
+  const throttled = /429|rate.?limit|too many requests/i.test(message);
+  const transient = /timeout|timed out|network|fetch failed|502|503|504|temporarily unavailable/i.test(message);
+  if (!dailyQuota && !throttled && !transient) return;
+  const delay = dailyQuota ? 24 * 60 * 60 * 1000 : throttled ? 15 * 60 * 1000 : 90 * 1000;
+  try {
+    const key = FALLBACK_COOLDOWN_PREFIX + provider.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    localStorage.setItem(key, String(Date.now() + delay));
+  } catch {
+    // In-memory request sequencing still protects this turn.
+  }
+}
+
 async function authHeaders() {
   // Guest access remains open. When a member is signed in, include the session
   // token so server-side creator-only context can be gated to the verified owner.
@@ -419,12 +446,14 @@ async function askHostedAI(messages: Array<{ role: string; content: string }>, l
       controller.signal,
       16000,
     )]);
-    providers.push(
+    if (!providerCoolingDown('Vexa AI')) providers.push(
       ['Vexa AI', async () => ({
         answer: await withProviderTimeout(signal => askVexaAI(workingMessages, signal), controller.signal, 12000),
         sources: [],
         mode: 'vexa-fallback',
       })],
+    );
+    if (!providerCoolingDown('Kilo free model router')) providers.push(
       ['Kilo free model router', async () => ({
         answer: await withProviderTimeout(signal => askKiloAI(workingMessages, signal), controller.signal, 8000),
         sources: [],
@@ -442,6 +471,8 @@ async function askHostedAI(messages: Array<{ role: string; content: string }>, l
         const detail = String(error?.name || '') + ' ' + String(error?.message || '');
         if (name === 'Supabase Gemini' && /abort|timeout|timed out/i.test(detail)) {
           markGeminiCooldown('Gemini request timed out.', 60 * 1000);
+        } else if (name !== 'Supabase Gemini') {
+          markProviderCooldown(name, detail);
         }
         failures.push(name + ': ' + String(error?.message || 'unavailable').slice(0, 180));
       }
