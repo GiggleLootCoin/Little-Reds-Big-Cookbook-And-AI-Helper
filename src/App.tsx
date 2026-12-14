@@ -1508,7 +1508,7 @@ function App() {
   // The main Dish of the Day must always be a savoury meal, never a dessert or sweet bake.
   // A few sweet/breakfast recipes live in recipeData for browsing, so explicitly keep them
   // out of this rotation; the separate Sweet Treat of the Day draws from sweetTreats.
-  const nonMealRecipeIds = new Set(['apple', 'pancakes', 'banana-bread', 'molten-lava-cake', 'molten_lava_cake']);
+  const nonMealRecipeIds = new Set(['apple', 'pancakes', 'banana-bread', 'molten-lava-cake', 'molten_lava_cake', 'cinnamon-apple-dumplings']);
   const dessertNamePattern = /\b(cake|lava|molten|crumble|pudding|dessert|sweet treat|brownie|cookie|biscuit|tart|pastry|churros|crepe|cr[eê]pe|ladoo|baklava|brigadeiro)\b/i;
   const dailySavouryPool = [...recipeData, ...stuffedDishes].filter(recipe => {
     const recipeLabel = String(recipe.name || recipe.id || '');
