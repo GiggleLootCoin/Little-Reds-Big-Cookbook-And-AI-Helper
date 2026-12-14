@@ -13,6 +13,7 @@ import CommunityModeration from './CommunityModeration';
 import ReportIssue from './ReportIssue';
 import AuthScreen from './AuthScreen';
 import { scaledIngredient, findIngredientMatches } from './recipe-utils.js';
+import { answerOfflineIfSupported } from './offline-assistant.js';
 import { stuffedDishes } from './stuffed-dishes';
 import { foodImage as appImage } from './food-images';
 import {
@@ -2328,6 +2329,12 @@ function App() {
         speakReply(imageReply);
         return;
       }
+      const localToolAnswer = answerOfflineIfSupported(msgs);
+      if (localToolAnswer) {
+        setChat([...msgs, { role: 'assistant', content: localToolAnswer }]);
+        speakReply(localToolAnswer);
+        return;
+      }
       const memoryContext = memoryEnabled && memories.length
         ? [{ role: 'system', content: 'USER-APPROVED SAVED MEMORIES. Use these details only when relevant. Do not claim to remember anything beyond this list and the current conversation. The user can review or delete these memories in the Memory panel.\n' + memories.map(item => '• ' + item).join('\n') }]
         : [];
@@ -2357,7 +2364,7 @@ function App() {
           return last?.role === 'user' && last.content === text.trim() ? current.slice(0, -1) : current;
         });
         setInput(text.trim());
-        const errorMessage = 'I couldn’t reach an AI provider just now. Your message is back in the input box, so nothing has been lost. Please try again when the connection is available.';
+        const errorMessage = 'I’m having trouble connecting right now. Please try again in a moment. Your message is back in the input box, so nothing has been lost.';
         setChat(m => [...m, { role: 'assistant', content: errorMessage }]);
         speakReply(errorMessage);
       }
