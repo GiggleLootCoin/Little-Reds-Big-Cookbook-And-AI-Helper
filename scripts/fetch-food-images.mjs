@@ -71,6 +71,10 @@ const curatedFoodPhotos = [
   { recipe: 'Brazilian Chocolate Brigadeiros', file: 'sweet-brigadeiros.jpg', title: 'BrigadeiroBrazil.jpg' },
   { recipe: 'Indian Coconut Ladoo', file: 'sweet-coconut-ladoo.jpg', title: 'Coconut Ladoo.JPG' },
 
+  { recipe: 'Fish and Chips', file: 'recipe-fish-and-chips.jpg', title: 'Fish and chips (January 15, 2026).jpg' },
+  { recipe: 'Egg Fried Rice', file: 'recipe-egg-fried-rice.jpg', title: 'Egg Fried rice.jpg' },
+  { recipe: 'Garlic Prawn Pasta', file: 'recipe-garlic-prawn-pasta.jpg', title: 'Shrimp Pasta.jpg' },
+  { recipe: 'Slow-Simmered Beef and Vegetable Stew', file: 'recipe-beef-vegetable-stew.jpg', title: 'Beef stew at the office.jpg' },
   { recipe: 'Proper Cottage Pie', file: 'recipe-pie.jpg', title: 'Cottage pie pot.jpg' },
   { recipe: 'Bangers and Mash', file: 'recipe-bangers-and-mash.jpg', title: 'Sausage, mashed potato, and gravy - London, UK.jpg' },
   { recipe: 'Traditional Irish Lamb Stew', file: 'recipe-irish-stew.jpg', title: '-2022-01-06 Bowl of Irish Stew, Trimingham, Norfolk.JPG' },
@@ -105,9 +109,6 @@ await Promise.all([
   'photo-1556910636-c508da52e01c.webp',
   'photo-1768875845344-5663fa9acf15.webp',
   'photo-1765005249334-8194ce969b64.webp',
-  'recipe-fish-and-chips.jpg',
-  'recipe-egg-fried-rice.jpg',
-  'recipe-beef-stew.jpg',
   'recipe-prawn-pasta.jpg'
 ].map(file => rm(join(outputDirectory, file), { force: true })));
 await Promise.all([
