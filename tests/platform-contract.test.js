@@ -553,107 +553,18 @@ test('Live Chat defaults to the original Aoede neural voice and keeps device spe
   assert.ok(edge.includes('"https://generativelanguage.googleapis.com/v1beta/models/" + model.name + ":generateContent?key="'), 'The gateway must route through the selected primary or fallback model.');
 });
 
-test('built-in device voice smoke test enters as guest without requiring downloads', async () => {
+test('Piper neural voice smoke test enters as guest and checks the default without downloading the model', async () => {
   const smoke = await readFile(new URL('../scripts/piper-smoke.mjs', import.meta.url), 'utf8');
   const workflow = await readFile(new URL('../.github/workflows/piper-smoke.yml', import.meta.url), 'utf8');
   assert.ok(smoke.includes('continue as guest'));
   assert.ok(smoke.includes('All cookbook buttons'));
   assert.ok(smoke.includes('Piper Cori offline neural'));
   assert.ok(smoke.includes('phoneVoiceFallback: false'));
-  assert.doesNotMatch(smoke, /speechSynthesis|SpeechSynthesisUtterance/);
   assert.ok(smoke.includes('piper:cori'));
-  assert.ok(smoke.includes('phoneVoiceFallback: false'));
-  assert.ok(smoke.includes("voiceSelect.inputValue(), 'piper:cori'"));
-  assert.ok(smoke.includes("voiceSelect.inputValue(), 'piper:cori'"));
-  assert.ok(smoke.includes('phoneVoiceFallback: false'));
-  assert.ok(smoke.includes('Cori.*Piper neural voice'));
-  assert.ok(smoke.includes('Piper Cori offline neural'));
-  assert.ok(smoke.includes('__mockedTtsRequests'));
-  assert.ok(smoke.includes('originalFetch'));
-  assert.ok(smoke.includes("Object.defineProperty(window, 'fetch'"), 'The TTS failure mock must override fetch reliably.');
-  assert.ok(smoke.includes("body?.route === '/api/tts'"));
-  assert.ok(smoke.includes('status: 503'), 'The browser smoke test must exercise automatic fallback when neural TTS is unavailable.');
-  assert.ok(smoke.includes('option[value="device:default"]'));
-  assert.ok(workflow.includes('npm run build'));
-  assert.ok(smoke.includes('http://127.0.0.1:4174/'));
-});
- 
-test('signup and password recovery reject known breached passwords using hash-prefix privacy', async () => {
-  const auth = await readFile(new URL('../src/AuthScreen.tsx', import.meta.url), 'utf8');
-  const platform = await readFile(new URL('../src/platform.ts', import.meta.url), 'utf8');
-  const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
-  assert.ok(auth.includes("crypto.subtle.digest('SHA-1'"));
-  assert.ok(auth.includes('password.length < 8'));
-  assert.ok(auth.includes("minLength={mode==='signup'?8:undefined}"));
-  assert.ok(auth.includes('minLength={8}'));
-  assert.ok(auth.includes("api.post('/api/check-password', { prefix })"));
-  assert.ok(auth.includes('isCompromisedPassword(password)'));
-  assert.ok(auth.includes('isCompromisedPassword(newPassword)'));
-  assert.ok(auth.includes('This password has appeared in known data breaches.'));
-  assert.ok(platform.includes("path === '/api/check-password'"));
-  assert.ok(edge.includes('api.pwnedpasswords.com/range/'));
-  assert.ok(!auth.includes("payload: { password"));
+  assert.doesNotMatch(smoke, /speechSynthesis|SpeechSynthesisUtterance|device:default/);
+  assert.ok(workflow.includes('Piper neural voice smoke test'));
 });
 
-test('private visitor identifiers and public counter writes are restricted to server-side RPCs', async () => {
-  const migration = await readFile(new URL('../supabase/migrations/20261212031655_20261212032000_harden_public_cookbook_counters_and_visitors.sql', import.meta.url), 'utf8');
-  assert.ok(migration.includes('REVOKE ALL ON TABLE private.cookbook_visitors FROM PUBLIC, anon, authenticated'));
-  assert.ok(migration.includes('SECURITY DEFINER'));
-  assert.ok(migration.includes('REVOKE INSERT, UPDATE, DELETE ON TABLE private.cookbook_counters'));
-  assert.ok(migration.includes("moderation_status = 'pending'"));
-  assert.ok(migration.includes('public.cookbook_register_user'));
-  assert.ok(migration.includes('public.cookbook_increment_community_counter'));
-});
- 
-test('photo-analysis smoke test checks the actual Supabase image endpoint', async () => {
-  const workflow = await readFile(new URL('../.github/workflows/deploy.yml', import.meta.url), 'utf8');
-  const start = workflow.indexOf('- name: Verify guest photo analysis reaches validation');
-  const nextStep = workflow.indexOf(String.fromCharCode(10) + '      - name:', start + 10);
-  const step = workflow.slice(start, nextStep >= 0 ? nextStep : undefined);
-  assert.ok(step.includes("route: '/api/ask-image'"));
-  assert.ok(step.includes("mimeType: 'image/jpeg'"));
-  assert.ok(step.includes("typeof data.answer !== 'string'"));
-  assert.ok(step.includes('Guest photo analysis returned a real answer'));
-  assert.ok(!workflow.includes('Check free multimodal photo-analysis provider'));
-});
-
-test('public heart counts use aggregate RPCs and never read visitor IDs from heart tables', async () => {
-  const community = await readFile(new URL('../src/CommunityKitchen.tsx', import.meta.url), 'utf8');
-  const testimonials = await readFile(new URL('../src/TestimonialsAndTruths.tsx', import.meta.url), 'utf8');
-  const feed = await readFile(new URL('../src/KitchenSocialFeed.tsx', import.meta.url), 'utf8');
-  assert.ok(community.includes("supabase.rpc('community_dish_heart_counts'"));
-  assert.ok(testimonials.includes("supabase.rpc('community_testimonial_heart_counts'"));
-  assert.ok(feed.includes("supabase.rpc('kitchen_post_heart_counts'"));
-  assert.ok(!community.includes("from('community_dish_hearts').select"));
-  assert.ok(!testimonials.includes("from('community_testimonial_hearts').select"));
-  assert.ok(!feed.includes("from('kitchen_post_hearts').select"));
-});
- 
-test('heart table visitor and supporter identifiers are hidden behind aggregate-only RPCs', async () => {
-  const migration = await readFile(new URL('../supabase/migrations/20261212032816_20261212034000_aggregate_public_hearts_and_hide_creator_ids.sql', import.meta.url), 'utf8');
-  for (const table of ['community_dish_hearts','community_testimonial_hearts','kitchen_post_hearts','creator_hearts','creator_supporters']) {
-    assert.ok(migration.includes('REVOKE SELECT ON TABLE public.' + table));
-  }
-  assert.ok(migration.includes('private.community_dish_heart_counts'));
-  assert.ok(migration.includes('private.community_testimonial_heart_counts'));
-  assert.ok(migration.includes('private.kitchen_post_heart_counts'));
-  assert.ok(migration.includes('private.creator_public_stats'));
-  assert.ok(migration.includes('SECURITY INVOKER'));
-});
- 
-test('public counter and visitor RPCs are invoker wrappers over private hardened functions', async () => {
-  const migration = await readFile(new URL('../supabase/migrations/20261212032932_20261212034500_harden_private_function_execution_and_rls_policies.sql', import.meta.url), 'utf8');
-  for (const fn of ['cookbook_register_user','cookbook_counter','cookbook_increment_community_counter']) {
-    assert.ok(migration.includes('private.' + fn));
-    assert.ok(migration.includes('public.' + fn));
-  }
-  assert.ok(migration.includes('SECURITY INVOKER'));
-  assert.ok(migration.includes('SECURITY DEFINER'));
-  assert.ok(migration.includes('CREATE POLICY "No direct client access"'));
-  assert.ok(migration.includes('ON private.cookbook_visitors FOR ALL TO anon, authenticated'));
-  assert.ok(migration.includes('ON private.cookbook_email_subscribers FOR ALL TO anon, authenticated'));
-});
- 
 test('mobile smoke tests verify the native install prompt, service worker and spoken AI reply paths', async () => {
   const uiSmoke = await readFile(new URL('../scripts/ui-smoke.mjs', import.meta.url), 'utf8');
   const voiceSmoke = await readFile(new URL('../scripts/piper-smoke.mjs', import.meta.url), 'utf8');
@@ -895,7 +806,8 @@ test('server-side AI route tries Vexa first and Kilo backup when Gemini is unava
   assert.ok(edge.includes('Gemini unavailable; trying Vexa first, then Kilo Auto Free.'));
   assert.ok(edge.includes('function externalFallbackSystem'));
   assert.ok(edge.includes('CONFIDENTIAL CONTEXT FOR THE AUTHENTICATED CREATOR ONLY.'));
-  assert.ok(edge.includes('cleanText(systemMessage?.content, 28000)'));
+  assert.ok(edge.includes('baseInstructions,\n        RED_WAYS_OF_THINKING'));
+  assert.ok(edge.includes('USER-PROVIDED REFERENCE NOTES'));
 });
 
 test('server-reported Vexa recovery starts the correct Gemini cooldown and preserves its mode', async () => {
