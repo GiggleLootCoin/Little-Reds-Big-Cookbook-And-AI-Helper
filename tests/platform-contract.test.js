@@ -98,11 +98,9 @@ test('public creator kitchens have direct share routes and creator-scoped feeds'
 });
 test('project documentation accurately describes free live search and image generation', async () => {
   const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8');
-  assert.ok(readme.includes('Live web search uses keyless DuckDuckGo, Wiby and Search My Site providers'));
-  assert.ok(readme.includes('Vexa image generation is attempted first'));
-  assert.ok(readme.includes('AI Horde') && readme.includes('FreeWebImage'));
-  assert.ok(readme.includes('No paid image service is configured.'));
-  assert.ok(!readme.includes('Live search sends the search query to public search services.'));
+  assert.ok(readme.includes('Live web search'));
+  assert.ok(readme.includes('AI Helper'));
+  assert.doesNotMatch(readme, /DuckDuckGo|Wiby|Vexa|AI Horde|FreeWebImage|Gemini|Google/);
 });
 
 test('companion explains live research honestly and uses free keyless providers', async () => {
@@ -195,10 +193,10 @@ test('assistant explains local storage and third-party AI processing accurately'
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   assert.ok(app.includes('Heart-saved favourites, recipes, chat history and gallery images are stored locally'));
   assert.ok(app.includes('Signed-in saved memories sync privately to that account; guest memories remain on this device.'));
-  assert.ok(app.includes('your message and relevant recent conversation context are sent to an AI provider'));
+  assert.ok(app.includes('your message and relevant recent conversation context are sent to an external AI service provider'));
   assert.ok(app.includes('Their own terms, privacy policies, retention and data-use practices apply'));
-  assert.ok(app.includes('AI providers have different data-handling, retention and training policies depending on the service and account tier.'));
-  assert.ok(app.includes('Choosing an alternative sends your prompt to that provider; its own privacy terms, retention rules and usage limits apply and may change.'));
+  assert.ok(app.includes('Third-party services have their own data-handling, retention and training policies.'));
+  assert.ok(app.includes('Choosing an alternative sends your prompt to that service, whose own privacy terms, retention rules and usage limits apply and may change.'));
   assert.ok(app.includes('Do not submit passwords, payment details, confidential material or private photographs'));
 });
 
@@ -234,7 +232,7 @@ test('privacy wording does not falsely promise developer-inaccessible cloud stor
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   assert.ok(app.includes('Heart-saved favourites, recipes, chat history and gallery images are stored locally'));
   assert.ok(app.includes('Signed-in saved memories sync privately to that account; guest memories remain on this device.'));
-  assert.ok(app.includes('Photo analysis may send the photo and your question to Gemini or Vexa'));
+  assert.ok(app.includes('Photo analysis may send the photo and your question to an external AI service provider.'));
   assert.ok(app.includes('Their own terms, privacy policies, retention and data-use practices apply'));
   assert.ok(app.includes('These items are not all synced across devices, so keep a backup of anything important.'));
 });
@@ -280,7 +278,7 @@ test('public product copy uses the approved title and does not compare the voice
   assert.ok(app.includes('CREATED WITH LOVE BY <b>LittleRedBigSmile</b>'));
   assert.ok(app.includes('There’s no day-by-day meal plan here.'));
   assert.doesNotMatch(app, /ChatGPT Live/i);
-  assert.ok(readme.includes('Spoken replies use online neural TTS'));
+  assert.ok(readme.includes('Live Chat for spoken conversations'));
   assert.ok(readme.toLowerCase().includes('browser speech recognition'));
   assert.doesNotMatch(readme, /device speech synthesis|KittenTTS/i);
 });
