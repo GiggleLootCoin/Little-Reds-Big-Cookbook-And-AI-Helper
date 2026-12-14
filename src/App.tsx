@@ -937,8 +937,12 @@ const ideaCollections = [
 'Chocolate fudge','Three-ingredient condensed-milk fudge','Peanut butter fudge','Vanilla fudge','Chocolate and walnut fudge','No-bake marshmallow chocolate squares','White chocolate rocky road','Chocolate fridge cake','Chocolate biscuit cake','Millionaire-style fridge bars',
 'No-bake oat bars','Peanut butter oat bites','Coconut energy balls','Date and cocoa energy bites','Cereal treats','Chocolate cornflake cakes','Chocolate cereal treats','Coconut ice','Chocolate truffles','No-bake cocoa tahini bites','Homemade chocolate bark','Yoghurt and berry bark','No-bake lemon bars','Jammy coconut fridge squares','Peanut butter chocolate squares',
 'Apple and cinnamon overnight oats','Bircher-style muesli','Yoghurt and fruit parfaits','Chia pudding pots','No-cook strawberry fool','Eton mess cups','Banoffee pudding cups','Orange and vanilla posset','Chocolate mousse pots','No-bake tiramisu-style cups','Icebox cake','No-bake strawberry icebox cake','Fruit and custard dessert cups','Fresh fruit salad','Watermelon and mint salad',
-'Greek-style chopped salad','Tomato, cucumber and feta salad','Classic coleslaw','Creamy pasta salad (using cooked, cooled pasta)','Three-bean salad','Chickpea and cucumber salad','Hummus and vegetable snack plates','Tuna and sweetcorn jacket-potato filling','Coronation chickpea sandwiches','Cream cheese and cucumber sandwiches','Avocado and tomato wraps','No-cook mezze platter','No-bake peanut butter cheesecake bites','Chocolate-dipped frozen banana coins','Fresh cucumber and yoghurt raita'
-]}
+'Greek-style chopped salad','Tomato, cucumber and feta salad','Classic coleslaw','Creamy pasta salad (using cooked, cooled pasta)','Three-bean salad','Chickpea and cucumber salad','Hummus and vegetable snack plates','Tuna and sweetcorn jacket-potato filling','Coronation chickpea sandwiches','Cream cheese and cucumber sandwiches','Avocado and tomato wraps','No-cook mezze platter','No-bake peanut butter cheesecake bites','Chocolate-dipped frozen banana coins', 'Fresh cucumber and yoghurt raita'
+]},
+{title:'100+ International Meals From Around The World',intro:'A growing collection of dishes and flavours from kitchens across the world. Tap any idea to ask Red’s AI Helper for a complete recipe.',items:["Japanese Katsu Curry","Japanese Okonomiyaki","Japanese Onigiri Rice Balls","Japanese Vegetable Sushi Rolls","Korean Bibimbap","Korean Japchae Glass Noodles","Korean Kimchi Fried Rice","Korean Soft Tofu Stew","Korean Kimbap","Korean Tteokbokki","Vietnamese Pho","Vietnamese Bun Cha","Vietnamese Banh Xeo","Vietnamese Lemongrass Chicken Rice","Vietnamese Fresh Spring Rolls","Thai Green Curry","Thai Pad Thai","Thai Pad See Ew","Thai Massaman Curry","Thai Larb Gai","Thai Tom Kha Soup","Indonesian Nasi Goreng","Indonesian Gado-Gado","Indonesian Beef Rendang","Indonesian Soto Ayam","Malaysian Laksa","Malaysian Char Kway Teow","Malaysian Roti Canai","Filipino Chicken Adobo","Filipino Sinigang","Filipino Pancit Bihon","Filipino Kare-Kare","Filipino Lumpia","Filipino Arroz Caldo","Chinese Mapo Tofu","Chinese Dan Dan Noodles","Chinese Scallion Pancakes","Chinese Steamed Dumplings","Chinese Congee","Chinese Tomato and Egg Stir-Fry","Chinese Hot and Sour Soup","Chinese Wonton Soup","Chinese Garlic Aubergine","Tibetan Vegetable Momos","Nepalese Dal Bhat","Indian Butter Chicken","Indian Chana Masala","Indian Palak Paneer","Indian Aloo Gobi","Indian Masala Dosa","South Indian Idli and Sambar","Indian Pav Bhaji","Indian Poha","Indian Vegetable Biryani","Sri Lankan Dhal Curry","Sri Lankan Kottu Roti","Sri Lankan Egg Hoppers","Ethiopian Misir Wot","Ethiopian Doro Wat","Ethiopian Shiro","Ethiopian Gomen","Ethiopian Injera Platter","Ghanaian Waakye","Ghanaian Groundnut Soup","Nigerian Egusi Soup","Kenyan Pilau","Kenyan Ugali and Sukuma Wiki","Moroccan Harira","Moroccan Vegetable Tagine","Moroccan Couscous Tfaya","Moroccan Zaalouk","Egyptian Koshari","Egyptian Ful Medames","Lebanese Mujaddara","Lebanese Fattoush","Levantine Tabbouleh","Greek Spanakopita","Greek Moussaka","Greek Souvlaki","Turkish Menemen","Turkish Pide","Georgian Khachapuri","Georgian Khinkali","Polish Pierogi","Ukrainian Borscht","Eastern European Cabbage Rolls","Uzbek Plov","Mexican Enchiladas","Mexican Chilaquiles","Mexican Pozole","Mexican Tamales","Venezuelan Arepas","Venezuelan Pabellon Criollo","Latin American Arroz con Pollo","Peruvian Ceviche","Peruvian Lomo Saltado","Brazilian Feijoada","Brazilian Moqueca","Brazilian Pao de Queijo","Argentinian Empanadas","Chilean Pastel de Choclo","Caribbean Callaloo","Jamaican Ackee and Saltfish","Puerto Rican Mofongo","Cuban Ropa Vieja","Dominican Mangú","Trinidadian Doubles","Guyanese Cook-Up Rice"]
+},
+{title:'100+ International Sweets & Desserts',intro:'A world of puddings, pastries, chilled treats and celebration sweets. Tap any idea to ask Red’s AI Helper for a complete recipe.',items:["Japanese Mochi","Japanese Dorayaki","Japanese Taiyaki","Japanese Daifuku","Japanese Matcha Castella","Japanese Sakura Mochi","Japanese Warabi Mochi","Japanese Anmitsu","Korean Hotteok","Korean Yakgwa","Korean Patbingsu","Thai Mango Sticky Rice","Thai Khanom Krok","Thai Bua Loy","Thai Coconut Pancakes","Vietnamese Che Ba Mau","Vietnamese Banh Flan","Vietnamese Pandan Waffles","Filipino Halo-Halo","Filipino Bibingka","Filipino Leche Flan","Filipino Turon","Filipino Ube Halaya","Filipino Kutsinta","Filipino Sapin-Sapin","Filipino Cassava Cake","Filipino Buko Pandan","Indonesian Klepon","Indonesian Onde-Onde","Indonesian Pandan Chiffon Cake","Indonesian Kue Lapis","Indonesian Pisang Goreng","Malaysian Kuih Seri Muka","Malaysian Cendol","Chinese Tangyuan","Chinese Sesame Balls","Chinese Egg Tarts","Chinese Red Bean Buns","Chinese Almond Tofu","Chinese Mango Pudding","Chinese Mooncakes","Chinese Pineapple Buns","Indian Gulab Jamun","Indian Jalebi","Indian Rasmalai","Indian Kheer","Indian Kulfi","Indian Gajar Halwa","Indian Modak","Indian Payasam","Indian Mysore Pak","Indian Shrikhand","Indian Peda","Indian Soan Papdi","Pakistani Sheer Khurma","Pakistani Zarda Rice","South Asian Falooda","Middle Eastern Kunafa","Middle Eastern Maamoul","Middle Eastern Basbousa","Middle Eastern Qatayef","Middle Eastern Halva","Turkish Delight","Turkish Revani","Middle Eastern Muhallabia","Moroccan Chebakia","Moroccan Sellou","Moroccan Ghriba","Egyptian Om Ali","South African Malva Pudding","South African Koeksisters","South African Melktert","South African Peppermint Crisp Tart","West African Chin Chin","West African Puff Puff","West African Coconut Candy","Latin American Tres Leches Cake","Argentinian Alfajores","Dulce de Leche Flan","Latin American Arroz con Leche","Brazilian Beijinho","Brazilian Quindim","Brazilian Cocada","Mexican Conchas","Mexican Pan de Elote","Latin American Buñuelos","Mexican Vanilla Flan","Peruvian Picarones","Peruvian Suspiro Limeno","Peruvian Mazamorra Morada","Argentinian Chocotorta","Argentinian Medialunas","Portuguese Pastel de Nata","Swedish Kladdkaka","Danish Aebleskiver","Alcohol-Free Tiramisu","Italian Sfogliatelle","French Clafoutis","French Tarte Tatin","French Caneles","French Madeleines","Austrian Sachertorte","Hungarian Dobos Torte","Polish Paczki","Czech Fruit Kolache","Australian Pavlova","Australian Lamingtons","Australian Vanilla Slice","New Zealand Afghan Biscuits"]
+}
 ];
 
 const internationalHolidayIdeas = [{name:'British Christmas roast and sides',region:'Britain',image:'recipe-roast-chicken.jpg'},{name:'Jamaican rice and peas',region:'Jamaica',image:'recipe-rice-and-peas.jpg'},{name:'West African jollof rice',region:'West Africa',image:'recipe-jollof-rice.jpg'},{name:'Indian vegetable biryani',region:'India',image:'recipe-vegetable-biryani.jpg'},{name:'Turkish-style baklava',region:'Türkiye',image:'sweet-baklava.jpg'},{name:'Brazilian brigadeiros',region:'Brazil',image:'sweet-brigadeiros.jpg'},{name:'Indian coconut ladoo',region:'India',image:'sweet-coconut-ladoo.jpg'},{name:'Scottish shortbread',region:'Scotland',image:'sweet-shortbread.jpg'}];
@@ -1519,19 +1523,47 @@ function App() {
   }, [dailyDateKey]);
   const dailyDateParts = dailyDateKey.split('-').map(Number);
   const dailyDayNumber = Math.floor(Date.UTC(dailyDateParts[0], dailyDateParts[1] - 1, dailyDateParts[2]) / 86400000);
-  // The main Dish of the Day must always be a savoury meal, never a dessert or sweet bake.
-  // A few sweet/breakfast recipes live in recipeData for browsing, so explicitly keep them
-  // out of this rotation; the separate Sweet Treat of the Day draws from sweetTreats.
+  // Daily features are a long, date-ordered queue, not a short modulo loop.
+  // The first new queue begins on 14 December 2026. Earlier recipe-based daily picks
+  // are excluded so the expanded inspiration queue starts with fresh titles.
+  const normaliseDailyName = (name: string) => String(name || '').trim().toLowerCase().normalize('NFKD').replace(/[\\u0300-\\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
   const nonMealRecipeIds = new Set(['apple', 'pancakes', 'banana-bread', 'molten-lava-cake', 'molten_lava_cake', 'cinnamon-apple-dumplings']);
-  const dessertNamePattern = /\b(cake|lava|molten|crumble|pudding|dessert|sweet treat|brownie|cookie|biscuit|tart|pastry|churros|crepe|cr[eê]pe|ladoo|baklava|brigadeiro)\b/i;
-  const dailySavouryPool = [...recipeData, ...stuffedDishes].filter(recipe => {
+  const dessertNamePattern = /\\b(cake|lava|molten|crumble|pudding|dessert|sweet treat|brownie|cookie|biscuit|tart|pastry|churros|crepe|cr[eê]pe|ladoo|baklava|brigadeiro)\\b/i;
+  const dailySweetNamePattern = /\\b(cake|crumble|pudding|dessert|brownie|cookie|biscuit|tart|pastry|churros|crepe|cr[eê]pe|ladoo|baklava|brigadeiro|ice cream|frozen yoghurt|parfait|overnight oats|chia|custard|cr[eè]me|panna cotta|mousse|fruit fool|eton mess|banoffee|trifle|jelly|posset|semolina|tapioca|sorbet|cheesecake|fudge|chocolate|oat bars|oat bites|energy balls|cereal treats|coconut ice|truffles|rocky road|fridge cake|lemon bars|fridge squares|fruit salad|flapjack|sponge|cupcakes|fairy cakes|drizzle|cinnamon rolls|chelsea buns|hot cross buns|welsh cakes|shortbread|jam tarts|treacle tart|apple pie|cherry pie|galette|pancake|doughnut|macaroon|blondie|muffin|granola bar|banana bread|fruit pops|sweet rice|mochi|dorayaki|taiyaki|daifuku|castella|hotteok|yakgwa|bingsu|sticky rice|khanom|bua loy|che ba mau|banh flan|halo halo|bibingka|leche flan|turon|ube halaya|kutsinta|sapin sapin|cassava cake|buko pandan|klepon|onde onde|pandan chiffon|kue lapis|pisang goreng|cendol|tangyuan|sesame balls|egg tarts|red bean buns|almond tofu|mango pudding|mooncakes|gulab jamun|jalebi|rasmalai|kheer|kulfi|halwa|modak|payasam|mysore pak|shrikhand|peda|soan papdi|sheer khurma|zarda|falooda|kunafa|maamoul|basbousa|qatayef|turkish delight|revani|muhallabia|chebakia|sellou|ghriba|om ali|koeksisters|melktert|peppermint crisp|chin chin|puff puff|coconut candy|tres leches|alfajores|dulce de leche|arroz con leche|beijinho|quindim|cocada|conchas|pan de elote|buñuelos|picarones|suspiro|mazamorra|chocotorta|medialunas|pastel de nata|kladdkaka|aebleskiver|tiramisu|sfogliatelle|clafoutis|tarte tatin|caneles|madeleines|sachertorte|dobos torte|paczki|kolache|pavlova|lamingtons|vanilla slice|afghan biscuits)\\b/i;
+  const dailySavouryRecipeNames = [...recipeData, ...stuffedDishes].filter(recipe => {
     const recipeLabel = String(recipe.name || recipe.id || '');
     const recipeId = String(recipe.id || '').toLowerCase().replace(/[ _]+/g, '-');
     return !nonMealRecipeIds.has(recipeId) && !dessertNamePattern.test(recipeLabel);
+  }).map(recipe => recipe.name);
+  const dailySweetExtras = recipeData.filter(recipe => {
+    const recipeLabel = String(recipe.name || recipe.id || '');
+    const recipeId = String(recipe.id || '').toLowerCase().replace(/[ _]+/g, '-');
+    return nonMealRecipeIds.has(recipeId) || dessertNamePattern.test(recipeLabel);
   });
-  // Each savoury recipe appears once per full rotation and the date selects the same meal for everyone.
-  const dailyDishIndex = ((dailyDayNumber % dailySavouryPool.length) + dailySavouryPool.length) % dailySavouryPool.length;
-  const kitchenDishOfDay = dailySavouryPool[dailyDishIndex];
+  const previouslyFeaturedDishNames = new Set([...dailySavouryRecipeNames, 'Cottage pie', 'Shepherd’s pie', 'Egg fried rice', 'Simple vegetable biryani'].map(normaliseDailyName));
+  const previouslyFeaturedSweetNames = new Set([...sweetTreats, ...dailySweetExtras].map(recipe => normaliseDailyName(recipe.name)));
+  const uniqueDailyNames = (names: string[], excluded: Set<string>) => {
+    const seen = new Set(excluded);
+    return names.filter(name => {
+      const key = normaliseDailyName(name);
+      if (!key || seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  };
+  const dailySavouryNames = uniqueDailyNames([
+    ...ideaCollections[0].items,
+    ...ideaCollections[3].items.filter(name => !dailySweetNamePattern.test(name)),
+    ...ideaCollections[4].items,
+  ], previouslyFeaturedDishNames);
+  const dailySweetNames = uniqueDailyNames([
+    ...ideaCollections[1].items.filter(name => dailySweetNamePattern.test(name) && !/\\bsavoury\\b/i.test(name)),
+    ...ideaCollections[2].items,
+    ...ideaCollections[3].items.filter(name => dailySweetNamePattern.test(name)),
+    ...ideaCollections[5].items,
+  ], previouslyFeaturedSweetNames);
+  const dailyRotationStartDay = Math.floor(Date.UTC(2026, 11, 14) / 86400000);
+  const dailyRotationIndex = Math.max(0, dailyDayNumber - dailyRotationStartDay);
   // Build the homepage slideshow from the locally bundled, high-resolution finished-dish
   // photographs. Four new photographs are shown each day; the 28-photo rotation provides
   // seven non-overlapping daily sets and never relies on third-party image hosts at viewing time.
@@ -1575,16 +1607,70 @@ function App() {
     { image: appImage('images/cookbook-cover-original.png'), title: 'Little Red’s Big Cookbook', eyebrow: 'THE ORIGINAL EDITION', copy: 'A beautiful collection of food, ideas and inspiration by LittleRedBigSmile.', recipe: null, cover: true },
     ...dailyEditorialPhotos.map(slide => ({ ...slide, cover: false }))
   ];
-  // Rotate through every published sweet recipe and the sweet/breakfast recipes
-  // already in the cookbook. This lengthens the cycle and prevents short repeat loops.
-  const dailySweetExtras = recipeData.filter(recipe => {
-    const recipeLabel = String(recipe.name || recipe.id || '');
-    const recipeId = String(recipe.id || '').toLowerCase().replace(/[ _]+/g, '-');
-    return nonMealRecipeIds.has(recipeId) || dessertNamePattern.test(recipeLabel);
-  });
-  const dailySweetPool = [...sweetTreats.filter(recipe => recipe.id !== 'sweet-baklava'), ...dailySweetExtras, ...sweetTreats.filter(recipe => recipe.id === 'sweet-baklava')];
-  const dailySweetIndex = ((dailyDayNumber % dailySweetPool.length) + dailySweetPool.length) % dailySweetPool.length;
-  const sweetTreatOfDay = dailySweetPool[dailySweetIndex];
+  const dailyKnownRecipeByName = new Map(data.map(recipe => [normaliseDailyName(recipe.name), recipe]));
+  const makeDailyInspiration = (name: string, kind: 'dish' | 'sweet', index: number) => {
+    const knownRecipe = dailyKnownRecipeByName.get(normaliseDailyName(name));
+    if (knownRecipe) return knownRecipe;
+    const image = dailyEditorialPhotoPool[index % dailyEditorialPhotoPool.length].image;
+    return {
+      id: 'daily-' + kind + '-' + normaliseDailyName(name).replace(/\\s+/g, '-'),
+      name,
+      region: 'International inspiration',
+      time: null,
+      servings: 4,
+      image,
+      intro: 'A fresh idea from the international kitchen. Ask Red’s AI Helper to turn it into a complete recipe with ingredients, quantities and clear steps.',
+      isInspirationOnly: true,
+      illustrativeImage: true,
+      aiPrompt: 'Create a complete, dependable, original ' + (kind === 'sweet' ? 'sweet treat' : 'savoury meal') + ' recipe inspired by this dish idea: ' + name + '. Give 4 servings, realistic ingredient quantities, clear step-by-step instructions, preparation and cooking times, practical substitutions and relevant food-safety guidance. Explain regional context accurately and do not claim one definitive authentic version where recipes vary. Keep the recipe completely alcohol-free: do not use wine, beer, spirits, liqueurs, mirin, cooking sake or alcohol-based extracts. Do not use a microwave or air fryer. If a traditional version uses alcohol, make a suitable alcohol-free adaptation and explain it.'
+    };
+  };
+  const createFreshDailyConcept = (kind: 'dish' | 'sweet', index: number) => {
+    const conceptIndex = Math.max(0, index - (kind === 'sweet' ? dailySweetNames.length : dailySavouryNames.length));
+    const savouryStyles = ['West African', 'Jamaican', 'Mexican', 'Peruvian', 'Brazilian', 'Indian', 'Sri Lankan', 'Nepalese', 'Thai', 'Vietnamese', 'Japanese', 'Korean', 'Chinese', 'Filipino', 'Indonesian', 'Malaysian', 'Turkish', 'Lebanese', 'Moroccan', 'Ethiopian', 'Greek', 'Italian', 'Spanish', 'Polish', 'Georgian', 'Persian', 'Caribbean', 'Egyptian', 'South African', 'Ghanaian'];
+    const savouryIngredients = ['chickpea', 'red lentil', 'pumpkin', 'aubergine', 'mushroom', 'sweet potato', 'white fish', 'chicken', 'beef', 'tofu', 'black bean', 'butternut squash', 'spinach', 'cauliflower', 'prawn', 'cassava', 'plantain', 'coconut', 'peanut', 'tomato', 'green banana', 'rice', 'corn', 'okra', 'yam', 'cabbage', 'green pea', 'turkey', 'pork', 'tamarind'];
+    const savouryFormats = ['rice bowl', 'noodle dish', 'slow-cooked stew', 'spiced curry', 'filled flatbread', 'savoury bake', 'warming soup', 'grilled plate', 'one-pot meal', 'crisp-edged fritters'];
+    const sweetStyles = ['Japanese', 'Korean', 'Thai', 'Vietnamese', 'Filipino', 'Indonesian', 'Malaysian', 'Chinese', 'Indian', 'Pakistani', 'Persian', 'Turkish', 'Moroccan', 'Egyptian', 'West African', 'South African', 'Brazilian', 'Mexican', 'Peruvian', 'French', 'Italian', 'Portuguese', 'Greek', 'Swedish', 'Australian', 'Caribbean'];
+    const sweetFlavours = ['mango and coconut', 'black sesame', 'pistachio and rose', 'cardamom and milk', 'tamarind and pineapple', 'banana and cinnamon', 'passionfruit', 'ube and vanilla', 'cocoa and hazelnut', 'orange blossom', 'coconut and pandan', 'lemon and almond', 'date and walnut', 'guava and lime', 'strawberry and cream', 'sweet potato and ginger', 'coffee and caramel', 'sesame and honey', 'rice and saffron', 'peanut and chocolate'];
+    const sweetFormats = ['rice pudding', 'steamed cake', 'filled pastry', 'chilled dessert cup', 'griddle cake', 'custard tart', 'sweet fritters', 'layered pudding', 'coconut sweets', 'fruit cake'];
+    const styles = kind === 'sweet' ? sweetStyles : savouryStyles;
+    const ingredients = kind === 'sweet' ? sweetFlavours : savouryIngredients;
+    const formats = kind === 'sweet' ? sweetFormats : savouryFormats;
+    const combinationsPerStyle = ingredients.length * formats.length;
+    const styleIndex = Math.floor(conceptIndex / combinationsPerStyle);
+    const ingredientIndex = Math.floor(conceptIndex / formats.length) % ingredients.length;
+    const formatIndex = conceptIndex % formats.length;
+    const name = styleIndex < styles.length
+      ? 'Original ' + styles[styleIndex] + ' ' + ingredients[ingredientIndex] + ' ' + formats[formatIndex]
+      : 'Original International ' + (kind === 'sweet' ? 'Sweet' : 'Savoury') + ' Creation ' + dailyDateKey;
+    const image = dailyEditorialPhotoPool[(index + 7) % dailyEditorialPhotoPool.length].image;
+    return {
+      id: 'daily-original-' + kind + '-' + dailyDateKey,
+      name,
+      region: 'Original international-inspired creation',
+      time: null,
+      servings: 4,
+      image,
+      intro: 'A brand-new original idea for today. Ask Red’s AI Helper to develop it into a complete recipe.',
+      isInspirationOnly: true,
+      illustrativeImage: true,
+      aiPrompt: 'Invent a new, original, alcohol-free ' + (kind === 'sweet' ? 'international-inspired sweet treat' : 'international-inspired savoury dish') + ' called "' + name + '". It must be a fresh creation, not a renamed version of a familiar recipe. Provide 4 servings, sensible quantities, clear steps, preparation and cooking times, useful substitutions and food-safety notes. Do not claim it is a traditional dish. Do not use wine, beer, spirits, liqueurs, mirin, cooking sake, alcohol-based extracts, a microwave or an air fryer.'
+    };
+  };
+  const dailySavouryPool = dailySavouryNames.map((name, index) => makeDailyInspiration(name, 'dish', index));
+  const dailySweetPool = dailySweetNames.map((name, index) => makeDailyInspiration(name, 'sweet', index));
+  const kitchenDishOfDay = dailySavouryPool[dailyRotationIndex] || createFreshDailyConcept('dish', dailyRotationIndex);
+  const sweetTreatOfDay = dailySweetPool[dailyRotationIndex] || createFreshDailyConcept('sweet', dailyRotationIndex);
+  const openDailyFeature = (recipe: any) => {
+    void trackCookbookUse();
+    if (recipe.isInspirationOnly) {
+      setPage('assistant');
+      void ask(recipe.aiPrompt);
+      return;
+    }
+    setActive(recipe);
+    setServings(recipe.servings || 4);
+  };
   const welcomeName = String(authUser?.user_metadata?.full_name || authUser?.user_metadata?.name || authUser?.user_metadata?.display_name || "there").trim().split(/\s+/)[0] || "there";
   const [heroSlide, setHeroSlide] = useState(0);
   useEffect(() => { setHeroSlide(0); }, [dailyDayNumber]);
@@ -2975,13 +3061,13 @@ function App() {
           <section className="daily-picks-grid" aria-label="Today's dish and sweet treat">
             <article className="daily-pick-card daily-dish-card">
               <div className="daily-pick-heading dish-heading"><span className="daily-heading-kicker">TODAY’S FEATURE</span><h2>THE DISH OF THE DAY</h2></div>
-              <div className="daily-pick-photo"><img src={kitchenDishOfDay.image} alt={kitchenDishOfDay.name} loading="eager" onError={showFoodFallback}/></div>
-              <div className="daily-pick-copy"><h2>{kitchenDishOfDay.name}</h2><p>{kitchenDishOfDay.intro}</p><div className="daily-pick-meta"><span><Clock size={14}/> {kitchenDishOfDay.time} MIN</span><span>{kitchenDishOfDay.region}</span></div><button type="button" onClick={()=>{void trackCookbookUse();setActive(kitchenDishOfDay);setServings(kitchenDishOfDay.servings||4);}}>COOK TODAY’S DISH <span>↗</span></button></div>
+              <div className="daily-pick-photo"><img src={kitchenDishOfDay.image} alt={kitchenDishOfDay.illustrativeImage ? 'Illustrative food photograph for ' + kitchenDishOfDay.name : kitchenDishOfDay.name} loading="eager" onError={showFoodFallback}/>{kitchenDishOfDay.illustrativeImage && <small className="daily-pick-image-note">ILLUSTRATIVE FOOD PHOTOGRAPH</small>}</div>
+              <div className="daily-pick-copy"><h2>{kitchenDishOfDay.name}</h2><p>{kitchenDishOfDay.intro}</p><div className="daily-pick-meta"><span>{kitchenDishOfDay.time ? <><Clock size={14}/> {kitchenDishOfDay.time} MIN</> : 'FRESH DAILY IDEA'}</span><span>{kitchenDishOfDay.region}</span></div><button type="button" onClick={()=>openDailyFeature(kitchenDishOfDay)}>COOK TODAY’S DISH <span>↗</span></button></div>
             </article>
             <article className="daily-pick-card daily-sweet-card">
               <div className="daily-pick-heading sweet-heading"><span className="daily-heading-kicker">A LITTLE SOMETHING SPECIAL</span><h2>THE SWEET TREAT OF THE DAY</h2></div>
-              <div className="daily-pick-photo"><img src={sweetTreatOfDay.image} alt={sweetTreatOfDay.name} loading="eager" onError={showFoodFallback}/></div>
-              <div className="daily-pick-copy"><h2>{sweetTreatOfDay.name}</h2><p>{sweetTreatOfDay.intro}</p><div className="daily-pick-meta"><span><Clock size={14}/> {sweetTreatOfDay.time} MIN</span><span>{sweetTreatOfDay.region}</span></div><button type="button" onClick={()=>{void trackCookbookUse();setActive(sweetTreatOfDay);setServings(sweetTreatOfDay.servings||4);}}>MAKE TODAY’S TREAT <span>↗</span></button></div>
+              <div className="daily-pick-photo"><img src={sweetTreatOfDay.image} alt={sweetTreatOfDay.illustrativeImage ? 'Illustrative food photograph for ' + sweetTreatOfDay.name : sweetTreatOfDay.name} loading="eager" onError={showFoodFallback}/>{sweetTreatOfDay.illustrativeImage && <small className="daily-pick-image-note">ILLUSTRATIVE FOOD PHOTOGRAPH</small>}</div>
+              <div className="daily-pick-copy"><h2>{sweetTreatOfDay.name}</h2><p>{sweetTreatOfDay.intro}</p><div className="daily-pick-meta"><span>{sweetTreatOfDay.time ? <><Clock size={14}/> {sweetTreatOfDay.time} MIN</> : 'FRESH DAILY IDEA'}</span><span>{sweetTreatOfDay.region}</span></div><button type="button" onClick={()=>openDailyFeature(sweetTreatOfDay)}>MAKE TODAY’S TREAT <span>↗</span></button></div>
             </article>
           </section>
           <section className="signature-cover">
