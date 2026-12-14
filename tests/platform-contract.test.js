@@ -830,3 +830,15 @@ test('AI Helper always applies the creator-owned persona and protects private im
   assert.ok(persona.includes('Do not volunteer provider or model names'));
   assert.ok(persona.includes('Do not claim Red created the underlying foundation model'));
 });
+
+test('ownership and age notices are present and account signup screens under-13 users', async () => {
+  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  const auth = await readFile(new URL('../src/AuthScreen.tsx', import.meta.url), 'utf8');
+  const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8');
+  assert.ok(app.includes('07 · Ownership, copyright & community rules'));
+  assert.ok(app.includes('You keep ownership of posts, photographs and comments you create.'));
+  assert.ok(auth.includes("ageEligibility === 'under13'"));
+  assert.ok(auth.includes("ageEligibility !== '13plus'"));
+  assert.ok(auth.includes('No date of birth is collected.'));
+  assert.ok(readme.includes('No open-source licence is granted'));
+});
