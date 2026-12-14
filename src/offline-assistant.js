@@ -32,7 +32,7 @@ function deterministicAnswer(question) {
     const result = op === '+' || op === 'plus' ? a + b : op === '-' || op === 'minus' ? a - b : op === '*' || op === 'x' || op === 'times' ? a * b : a / b;
     return `${a} ${op} ${b} = ${round(result)}.`;
   }
-  const ratio = question.match(/(?:scale|change|adjust)?\s*(\d+)\s*(?:to|for)\s*(\d+)\s*(?:servings|people|portions)/i);
+  const ratio = question.match(/(?:from\s+)?(\d+)\s*(?:to|for)\s*(\d+)\s*(?:servings|people|portions)/i);
   if (ratio && /scale|servings|portions|people|recipe|ingredients/i.test(q)) {
     const from = Number(ratio[1]); const to = Number(ratio[2]);
     if (from > 0 && to > 0 && from <= 1000 && to <= 1000) return `To scale from ${from} to ${to} servings, multiply every ingredient by ${round(to / from)}. Cooking time does not automatically scale by the same factor; check doneness and safe centre temperatures.`;
