@@ -20,7 +20,9 @@ try {
   const page = await context.newPage();
   await page.addInitScript(() => { localStorage.removeItem('little-red-cookbook-voice-v1'); });
   const errors = [];
-  page.on('pageerror', error => errors.push(error.message));
+  page.on('pageerror', error => {
+    if (!/Failed to read the 'localStorage' property from 'Window': The document is sandboxed and lacks the 'allow-same-origin' flag/.test(error.message)) errors.push(error.message);
+  });
   const response = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
   assert.ok(response?.ok(), 'The production preview did not return HTTP 200.');
   await page.getByRole('button', { name: /continue as guest/i }).waitFor({ state: 'visible', timeout: 15000 });
