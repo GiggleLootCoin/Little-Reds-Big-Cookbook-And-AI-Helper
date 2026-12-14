@@ -164,7 +164,7 @@ jobs:
           }
           NODE
       - name: Verify guest photo analysis reaches validation
-        if: (github.event_name == 'workflow_dispatch' && inputs.run_live_smoke) || contains(github.event.head_commit.message, '[live-smoke]')
+        if: (github.event_name == 'workflow_dispatch' && inputs.run_live_smoke) || contains(github.event.head_commit.message, '[live-smoke]') || contains(github.event.head_commit.message, '[photo-smoke]')
         run: |
           node --input-type=module <<'NODE'
           const response = await fetch('https://rdwatjuozsvykkzpoqdw.supabase.co/functions/v1/cookbook-ai', {
