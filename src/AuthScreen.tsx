@@ -31,6 +31,7 @@ export default function AuthScreen({ user, onContinue }: Props) {
   const [showPassword, setShowPassword] = useState(false);
   const [displayName, setDisplayName] = useState('');
   const [username, setUsername] = useState('');
+  const [ageEligibility, setAgeEligibility] = useState('');
   const [emailOptIn, setEmailOptIn] = useState(false);
   const [birthdayMonth, setBirthdayMonth] = useState('');
   const [birthdayDay, setBirthdayDay] = useState('');
@@ -92,6 +93,8 @@ export default function AuthScreen({ user, onContinue }: Props) {
     setBusy(true); setMessage(''); setError('');
     try {
       if (mode === 'signup') {
+        if (ageEligibility === 'under13') throw new Error('Account creation is not available to children under 13. Please do not submit personal information.');
+        if (ageEligibility !== '13plus') throw new Error('Please complete the age check before creating an account.');
         if (!USERNAME_RULE.test(username.trim())) throw new Error('Choose a username of 3–20 characters using letters, numbers or underscores.');
         if (password.length < 8) throw new Error('Choose a password with at least 8 characters.');
         setMessage('Checking this password against known breaches without sending the password itself…');
@@ -295,6 +298,7 @@ export default function AuthScreen({ user, onContinue }: Props) {
         </div>
         <form onSubmit={submit} style={formStyle}>
           {mode==='signup' && <>
+            <label style={fieldLabel}>Age check<select value={ageEligibility} onChange={e=>setAgeEligibility(e.target.value)} required style={field}><option value="">Choose your age group</option><option value="under13">Under 13</option><option value="13plus">13 or older</option></select><small style={{color:'#a99598',fontWeight:400}}>Accounts are not available to children under 13. You must also meet any higher minimum age required by the law where you live. No date of birth is collected.</small></label>
             <label style={fieldLabel}>Display name<input value={displayName} onChange={e=>setDisplayName(e.target.value)} autoComplete="name" maxLength={50} required style={field}/></label>
             <label style={fieldLabel}>Choose a username<input value={username} onChange={e=>setUsername(e.target.value)} minLength={3} maxLength={20} pattern="[A-Za-z0-9_]{3,20}" autoCapitalize="none" autoCorrect="off" required style={field}/><small style={{color:'#a99598',fontWeight:400}}>3–20 letters, numbers or underscores.</small></label>
             <label style={{display:'flex',alignItems:'flex-start',gap:10,color:'#eadbdd',fontSize:13,lineHeight:1.5}}><input type="checkbox" checked={emailOptIn} onChange={e=>setEmailOptIn(e.target.checked)} style={{width:18,height:18,marginTop:2,accentColor:'#c92e35',flexShrink:0}}/><span><b>Optional email updates</b><small style={{display:'block',color:'#a99598',fontWeight:400}}>Yes, send me occasional welcome notes, important updates, special announcements, birthday greetings and app-milestone thank-yous from Red at Little Red's Big Cookbook And AI Helper. No spam. You can change this anytime.</small></span></label>
