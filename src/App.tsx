@@ -1582,7 +1582,7 @@ function App() {
     const recipeId = String(recipe.id || '').toLowerCase().replace(/[ _]+/g, '-');
     return nonMealRecipeIds.has(recipeId) || dessertNamePattern.test(recipeLabel);
   });
-  const dailySweetPool = [...sweetTreats, ...dailySweetExtras];
+  const dailySweetPool = [...sweetTreats.filter(recipe => recipe.id !== 'sweet-baklava'), ...dailySweetExtras, ...sweetTreats.filter(recipe => recipe.id === 'sweet-baklava')];
   const dailySweetIndex = ((dailyDayNumber % dailySweetPool.length) + dailySweetPool.length) % dailySweetPool.length;
   const sweetTreatOfDay = dailySweetPool[dailySweetIndex];
   const welcomeName = String(authUser?.user_metadata?.full_name || authUser?.user_metadata?.name || authUser?.user_metadata?.display_name || "there").trim().split(/\s+/)[0] || "there";
