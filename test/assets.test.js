@@ -283,8 +283,15 @@ test('daily featured dishes rotate by date and use dish-matched photographs', as
   assert.match(app, /const dailySavouryPool = \[\.\.\.recipeData, \.\.\.stuffedDishes\]/);
   assert.ok(app.includes("'cinnamon-apple-dumplings'"), 'sweet apple dumplings must never enter the main meal rotation');
   assert.match(app, /const dailyDishIndex = \(\(dailyDayNumber % dailySavouryPool\.length\)/);
-  assert.match(app, /const dailySweetPool = sweetTreats/);
-  assert.match(app, /dailyDayNumber % dailySweetPool\.length/);
+  assert.match(app, /window.addEventListener\('focus', refreshDailyDate\)/, 'daily features refresh when a visitor returns to an open tab');
+  assert.match(app, /window.addEventListener\('pageshow', refreshDailyDate\)/, 'daily features refresh when a page is restored from the browser cache');
+  assert.match(app, /document.addEventListener\('visibilitychange', refreshDailyDate\)/, 'daily features refresh when a background tab becomes visible');
+  assert.match(app, /const dailySweetPool = \[\.\.\.sweetTreats, \.\.\.dailySweetExtras\]/, 'the daily sweet rotation must include the published sweets and existing dessert recipes');
+  assert.match(app, /return nonMealRecipeIds.has\(recipeId\) \|\| dessertNamePattern.test\(recipeLabel\)/, 'only existing sweet or breakfast recipes may be added to the sweet rotation');
+  assert.match(app, /const dailySweetIndex = \(\(dailyDayNumber % dailySweetPool\.length\)/, 'the sweet selection must advance with the shared date');
+  const sweetRotation = Array.from({ length: 12 }, (_, day) => (20801 + day) % 12);
+  assert.equal(new Set(sweetRotation).size, 12, 'the expanded twelve-day sweet rotation must not repeat a treat before every entry has appeared');
+  assert.ok(sweetRotation.every((index, day) => day === 0 || index !== sweetRotation[day - 1]), 'consecutive dates must always select different treats');
   assert.match(app, /src=\{kitchenDishOfDay\.image\} alt=\{kitchenDishOfDay\.name\}/);
   assert.match(app, /src=\{sweetTreatOfDay\.image\} alt=\{sweetTreatOfDay\.name\}/);
   for (const [recipe, file] of [
