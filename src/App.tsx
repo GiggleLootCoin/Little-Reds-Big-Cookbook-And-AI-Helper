@@ -14,6 +14,7 @@ import ReportIssue from './ReportIssue';
 import AuthScreen from './AuthScreen';
 import { scaledIngredient, findIngredientMatches } from './recipe-utils.js';
 import { answerOfflineIfSupported } from './offline-assistant.js';
+import KitchenTools from './KitchenTools';
 import { stuffedDishes } from './stuffed-dishes';
 import { foodImage as appImage } from './food-images';
 import {
@@ -3828,6 +3829,7 @@ function App() {
                 </div>
                 <small style={{display:'block',marginTop:10,color:'#a99790',lineHeight:1.5}}>Chats and memories are stored in this browser on this device. They do not automatically sync to other devices. Browser data clearing can erase them. Export important chats with DOWNLOAD CHAT.</small>
               </section>
+              <KitchenTools />
               <h4>Things I can help with</h4>
               {[
                 'Find dishes from the ingredients you already have',
