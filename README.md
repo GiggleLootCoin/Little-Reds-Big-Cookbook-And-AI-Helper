@@ -19,11 +19,11 @@ The expanded food idea library includes **225 distinct idea starters**. Grow You
 
 ## Ownership and permissions
 
-Copyright © 2026 LittleRedBigSmile. All rights reserved.
+© 2026 Red / LittleRedBigSmile. All Rights Reserved.
 
-The original branding, written material, artwork, photography, visual design, page layouts and software created for this project belong to Red, except where a separate third-party licence or ownership notice applies. No open-source licence is granted for Red’s original work. This repository is publicly hosted on GitHub; GitHub’s terms govern permitted viewing and forking within its service. This notice does not override those platform terms or grant additional rights to reuse, redistribute, sell or claim the work as your own.
+The original name, identity, branding, creative direction, written materials, artwork, photography, visual design, page layouts, original features and original software developed for Little Red’s Big Cookbook And AI Helper are the intellectual property of Red / LittleRedBigSmile. No open-source licence or permission to copy, reproduce, republish, redistribute, sell, rebrand, commercially exploit or claim the creator’s original work as your own is granted. Access to this project does not transfer ownership.
 
-Recipe ideas, ingredient lists, cooking methods and general facts are not claimed as Red’s exclusive property merely because they appear in the cookbook. Third-party and visitor-contributed content remains subject to its own ownership and licence terms.
+Visitor-contributed content remains owned by its respective contributor. Separately licensed materials remain subject to their applicable licence terms.
 
 ## Privacy
 
