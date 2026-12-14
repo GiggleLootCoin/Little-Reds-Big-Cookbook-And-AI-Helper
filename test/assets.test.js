@@ -290,7 +290,7 @@ test('daily featured dishes rotate by date and use dish-matched photographs', as
   assert.match(app, /return nonMealRecipeIds.has\(recipeId\) \|\| dessertNamePattern.test\(recipeLabel\)/, 'only existing sweet or breakfast recipes may be added to the sweet rotation');
   assert.match(app, /const dailySweetIndex = \(\(dailyDayNumber % dailySweetPool\.length\)/, 'the sweet selection must advance with the shared date');
   const sweetRotation = Array.from({ length: 11 }, (_, day) => (20801 + day) % 11);
-  assert.equal(new Set(sweetRotation).size, 12, 'the expanded eleven-day sweet rotation must not repeat a treat before every entry has appeared');
+  assert.equal(new Set(sweetRotation).size, 11, 'the expanded eleven-day sweet rotation must not repeat a treat before every entry has appeared');
   assert.ok(sweetRotation.every((index, day) => day === 0 || index !== sweetRotation[day - 1]), 'consecutive dates must always select different treats');
   assert.match(app, /src=\{kitchenDishOfDay\.image\} alt=\{kitchenDishOfDay\.name\}/);
   assert.match(app, /src=\{sweetTreatOfDay\.image\} alt=\{sweetTreatOfDay\.name\}/);
