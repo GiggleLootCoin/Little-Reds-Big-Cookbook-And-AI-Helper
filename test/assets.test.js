@@ -274,3 +274,23 @@ test('winter palette is subdued, sticky header is not trapped by overflow, and s
   assert.match(css, /--card:#251c21/);
   assert.ok(css.includes('.international-calendar-grid'));
 });
+
+test('daily featured dishes rotate by date and use dish-matched photographs', async () => {
+  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  const downloader = await readFile(new URL('../scripts/fetch-food-images.mjs', import.meta.url), 'utf8');
+  assert.match(app, /const dailySavouryPool = \[\.\.\.recipeData, \.\.\.stuffedDishes\]/);
+  assert.match(app, /const dailyDishIndex = \(\(dailyDayNumber % dailySavouryPool\.length\)/);
+  assert.match(app, /const dailySweetPool = sweetTreats/);
+  assert.match(app, /dailyDayNumber % dailySweetPool\.length/);
+  assert.match(app, /src=\{kitchenDishOfDay\.image\} alt=\{kitchenDishOfDay\.name\}/);
+  assert.match(app, /src=\{sweetTreatOfDay\.image\} alt=\{sweetTreatOfDay\.name\}/);
+  for (const [recipe, file] of [
+    ['Fish and Chips', 'recipe-fish-and-chips.jpg'],
+    ['Egg Fried Rice', 'recipe-egg-fried-rice.jpg'],
+    ['Garlic Prawn Pasta', 'recipe-garlic-prawn-pasta.jpg'],
+    ['Slow-Simmered Beef and Vegetable Stew', 'recipe-beef-vegetable-stew.jpg']
+  ]) {
+    assert.ok(app.includes(file), recipe + ' must use its own matching photo');
+    assert.ok(downloader.includes("recipe: '" + recipe + "', file: '" + file + "'"), recipe + ' must be bundled through its matching photo credit record');
+  }
+});
