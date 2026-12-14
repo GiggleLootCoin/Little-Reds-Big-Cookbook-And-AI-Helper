@@ -277,24 +277,25 @@ test('winter palette is subdued, sticky header is not trapped by overflow, and s
 
 test('daily featured dish and sweet selections use expanded international queues without short repeat loops', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
-  assert.match(app, /getUTCFullYear\\(\\)/, 'daily content must use a single worldwide date');
-  assert.match(app, /Date\\.UTC\\(now\\.getUTCFullYear\\(\\)/, 'the daily rollover must happen at one shared UTC midnight');
-  assert.match(app, /const dailySavouryNames = uniqueDailyNames\\(\\[/);
-  assert.match(app, /const dailySweetNames = uniqueDailyNames\\(\\[/);
-  assert.match(app, /title:'100\\+ International Meals From Around The World'/);
-  assert.match(app, /title:'100\\+ International Sweets & Desserts'/);
-  assert.match(app, /const dailyRotationIndex = Math\\.max\\(0, dailyDayNumber - dailyRotationStartDay\\)/);
-  assert.match(app, /dailySavouryPool\\[dailyRotationIndex\\]/);
-  assert.match(app, /dailySweetPool\\[dailyRotationIndex\\]/);
-  assert.doesNotMatch(app, /dailyDayNumber % dailySavouryPool\\.length|dailyDayNumber % dailySweetPool\\.length/, 'daily selections must never wrap around and repeat old entries');
-  assert.match(app, /createFreshDailyConcept/, 'fresh original concepts continue after the published idea queue is used');
-  assert.match(app, /window.addEventListener\\('focus', refreshDailyDate\\)/);
-  assert.match(app, /window.addEventListener\\('pageshow', refreshDailyDate\\)/);
-  assert.match(app, /document.addEventListener\\('visibilitychange', refreshDailyDate\\)/);
-  assert.match(app, /previouslyFeaturedDishNames/);
-  assert.match(app, /previouslyFeaturedSweetNames/);
-  assert.match(app, /illustrativeImage: true/);
-  assert.match(app, /ILLUSTRATIVE FOOD PHOTOGRAPH/);
+  assert.ok(app.includes('getUTCFullYear()'), 'daily content must use a single worldwide date');
+  assert.ok(app.includes('Date.UTC(now.getUTCFullYear()'), 'the daily rollover must happen at one shared UTC midnight');
+  assert.ok(app.includes('const dailySavouryNames = uniqueDailyNames(['));
+  assert.ok(app.includes('const dailySweetNames = uniqueDailyNames(['));
+  assert.ok(app.includes("title:'100+ International Meals From Around The World'"));
+  assert.ok(app.includes("title:'100+ International Sweets & Desserts'"));
+  assert.ok(app.includes('const dailyRotationIndex = Math.max(0, dailyDayNumber - dailyRotationStartDay)'));
+  assert.ok(app.includes('dailySavouryPool[dailyRotationIndex]'));
+  assert.ok(app.includes('dailySweetPool[dailyRotationIndex]'));
+  assert.ok(!app.includes('dailyDayNumber % dailySavouryPool.length'));
+  assert.ok(!app.includes('dailyDayNumber % dailySweetPool.length'), 'daily selections must never wrap around and repeat old entries');
+  assert.ok(app.includes('createFreshDailyConcept'), 'fresh original concepts continue after the published idea queue is used');
+  assert.ok(app.includes("window.addEventListener('focus', refreshDailyDate)"));
+  assert.ok(app.includes("window.addEventListener('pageshow', refreshDailyDate)"));
+  assert.ok(app.includes("document.addEventListener('visibilitychange', refreshDailyDate)"));
+  assert.ok(app.includes('previouslyFeaturedDishNames'));
+  assert.ok(app.includes('previouslyFeaturedSweetNames'));
+  assert.ok(app.includes('illustrativeImage: true'));
+  assert.ok(app.includes('ILLUSTRATIVE FOOD PHOTOGRAPH'));
 });
 
 test('image verification scans complete source files and checks every referenced local food asset', async () => {
