@@ -1,5 +1,6 @@
 import { supabase } from './supabase';
 import { getCreatorLibraryContext } from './creator-library';
+import { getKitchenKnowledgeContext } from './kitchen-knowledge';
 import { answerOffline } from './offline-assistant.js';
 import { RED_WAYS_OF_THINKING } from '../supabase/functions/cookbook-ai/red-persona';
 
@@ -561,7 +562,8 @@ export const api = {
       const workingMessages = messages.filter((m: any) => m && m.role !== 'system').slice(-24);
       const latestUserMessage = [...workingMessages].reverse().find((m: any) => m && m.role === 'user')?.content || '';
       const creatorLibraryContext = await getCreatorLibraryContext(String(latestUserMessage));
-      const system = KITCHEN_SYSTEM + '\n\n' + RED_WAYS_OF_THINKING + '\n\nReply in ' + languageLabel(language) + '.' + (savedMemoryContext ? '\n\n' + savedMemoryContext : '') + (creatorLibraryContext ? '\n\n' + creatorLibraryContext : '');
+      const kitchenKnowledgeContext = getKitchenKnowledgeContext(String(latestUserMessage));
+      const system = KITCHEN_SYSTEM + '\n\n' + RED_WAYS_OF_THINKING + '\n\nReply in ' + languageLabel(language) + '.' + (savedMemoryContext ? '\n\n' + savedMemoryContext : '') + (creatorLibraryContext ? '\n\n' + creatorLibraryContext : '') + (kitchenKnowledgeContext ? '\n\n' + kitchenKnowledgeContext : '');
       const requestMessages = [{ role: 'system', content: system }, ...workingMessages];
       if (isWebSearchCapabilityQuestion(latestUserMessage)) {
         return { data: { answer: "Yes. I can search the live web through DuckDuckGo, Wiby and Search My Site, automatically trying the available providers. If all are blocked or unavailable, I will say so rather than invent results.", mode: 'web-search-capability', sources: [] } };
