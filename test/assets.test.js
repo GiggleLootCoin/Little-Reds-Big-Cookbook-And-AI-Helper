@@ -278,6 +278,8 @@ test('winter palette is subdued, sticky header is not trapped by overflow, and s
 test('daily featured dishes rotate by date and use dish-matched photographs', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const downloader = await readFile(new URL('../scripts/fetch-food-images.mjs', import.meta.url), 'utf8');
+  assert.match(app, /getUTCFullYear\(\)/, 'daily content must use a single worldwide date');
+  assert.match(app, /Date\.UTC\(now\.getUTCFullYear\(\)/, 'the daily rollover must happen at one shared UTC midnight');
   assert.match(app, /const dailySavouryPool = \[\.\.\.recipeData, \.\.\.stuffedDishes\]/);
   assert.ok(app.includes("'cinnamon-apple-dumplings'"), 'sweet apple dumplings must never enter the main meal rotation');
   assert.match(app, /const dailyDishIndex = \(\(dailyDayNumber % dailySavouryPool\.length\)/);
