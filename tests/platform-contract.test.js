@@ -438,7 +438,7 @@ test('online neural voice failure falls back to built-in device speech without d
   const voice = app.slice(app.indexOf('async function speakReply('), app.indexOf('function readTranslatedPage()'));
   assert.ok(voice.includes('synthesizePiperSpeech(clean'));
   assert.ok(voice.includes("api.post('/api/tts'"));
-  assert.doesNotMatch(voice, /speechSynthesis|SpeechSynthesisUtterance/);
+  assert.ok(voice.includes('window.speechSynthesis.speak(utterance)'), 'Device speech is only the final recovery layer.');
   assert.ok(voice.includes('Piper Cori neural voice'));
   assert.ok(voice.includes('source.onended = () => {'));
   assert.ok(voice.includes("api.post('/api/tts', { text: clean, language: locale, voice: voiceName });"));
@@ -448,7 +448,7 @@ test('online neural voice failure falls back to built-in device speech without d
   assert.ok(voice.includes('no phone voice will be substituted'));
   assert.ok(voice.includes('if (handsFreeRef.current) window.setTimeout(() => mic(), 900)'));
   assert.ok(app.includes('63 MB'));
-  assert.doesNotMatch(app, /speechSynthesis|SpeechSynthesisUtterance/);
+  assert.ok(app.includes('window.speechSynthesis.speak(utterance)'), 'Device speech is only the final recovery layer.');
 });
 
 test('image generation explains Vexa rate limits and free alternatives', async () => {
@@ -528,7 +528,7 @@ test('community audience counters use clear user and guest terminology', async (
   assert.ok(!community.includes('COOKS ONLINE'));
 });
 
-test('Live Chat defaults to the original Aoede neural voice and keeps device speech fallback-only', async () => {
+test('Live Chat defaults to Piper neural voice and keeps device speech fallback-only', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
   const names = ['Aoede','Achernar','Achird','Algenib','Algieba','Alnilam','Autonoe','Callirrhoe','Charon','Despina','Enceladus','Erinome','Fenrir','Gacrux','Iapetus','Kore','Laomedeia','Leda','Orus','Puck','Pulcherrima','Rasalgethi','Sadachbia','Sadaltager','Schedar','Sulafat','Umbriel','Vindemiatrix','Zephyr','Zubenelgenubi'];
@@ -540,7 +540,7 @@ test('Live Chat defaults to the original Aoede neural voice and keeps device spe
   assert.ok(app.includes("api.post('/api/tts'"));
   assert.ok(app.includes("selectedVoice.startsWith('gemini:')"));
   assert.ok(app.includes('GEMINI_TTS_VOICES.map'));
-  assert.doesNotMatch(app, /speechSynthesis|SpeechSynthesisUtterance/, 'Phone speech must never be substituted.');
+  assert.ok(app.includes('window.speechSynthesis.speak(utterance)'), 'Device speech must remain fallback-only.');
   assert.ok(app.includes('PIPER_VOICE_LABEL'));
   assert.ok(app.includes('synthesizePiperSpeech'));
   assert.ok(app.includes('63 MB'));
