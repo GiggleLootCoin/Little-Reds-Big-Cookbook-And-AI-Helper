@@ -97,6 +97,9 @@ test('daily dish and sweet treat use separate expanded no-repeat international q
   const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
   assert.ok(app.includes('const dailySavouryNames = uniqueDailyNames(['));
   assert.ok(app.includes('const dailySweetNames = uniqueDailyNames(['));
+  assert.ok(app.includes('const dailySweetExclusions = new Set(['));
+  assert.ok(app.includes('...dailySavouryNames.map(normaliseDailyName)'));
+  assert.ok(app.includes('], dailySweetExclusions);'));
   assert.ok(app.includes('dailySavouryPool[dailyRotationIndex]'));
   assert.ok(app.includes('dailySweetPool[dailyRotationIndex]'));
   assert.ok(app.includes('...ideaCollections[4].items'));
