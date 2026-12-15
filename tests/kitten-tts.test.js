@@ -7,14 +7,14 @@ const platform = await readFile(new URL('../src/platform.ts', import.meta.url), 
 const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
 const packageJson = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
 
-test('spoken replies default to offline Piper neural voice and never fall back to phone speech', () => {
+test('spoken replies default to offline Piper neural voice with layered recovery', () => {
   assert.ok(app.includes("from './piper-voice'"));
   assert.ok(app.includes('synthesizePiperSpeech(clean'));
   assert.ok(app.includes("return 'piper:cori'"));
   assert.ok(app.includes('PIPER_VOICE_LABEL'));
   assert.ok(app.includes('63 MB'));
   assert.ok(app.includes('The app never substitutes the phone'));
-  assert.doesNotMatch(app, /speechSynthesis|SpeechSynthesisUtterance/);
+  assert.ok(app.includes('window.speechSynthesis.speak(utterance)'), 'Device speech is the final recovery layer only.');
   assert.ok(app.includes("selectedVoice.startsWith('gemini:')"));
   assert.ok(platform.includes("path === '/api/tts' || path === '/api/check-password'"));
   assert.ok(edge.includes('gemini-3.8-flash-lite-tts'));
@@ -63,7 +63,7 @@ test('Android hands-free start uses the tap gesture and reports microphone state
   assert.ok(!handsFreeStart.includes('window.setTimeout(() => mic(), 250)'));
 });
 
-test('hands-free mode resumes listening after Piper or online neural speech finishes', () => {
+test('hands-free mode resumes listening after neural or backup speech finishes', () => {
   assert.ok(app.includes('voiceAudioContextRef'));
   assert.ok(app.includes('unlockVoicePlayback()'));
   assert.ok(app.includes('context.decodeAudioData(await audioBlob.arrayBuffer())'));
@@ -71,7 +71,7 @@ test('hands-free mode resumes listening after Piper or online neural speech fini
   assert.ok(app.includes('if (handsFreeRef.current) window.setTimeout(() => mic(), 500)'));
   assert.ok(app.includes('synthesizePiperSpeech(clean'));
   assert.ok(app.includes('Piper Cori neural voice'));
-  assert.doesNotMatch(app, /speechSynthesis|SpeechSynthesisUtterance/);
+  assert.ok(app.includes('window.speechSynthesis.speak(utterance)'));
   assert.ok(app.includes('stopSpokenAudio'));
   assert.ok(app.includes('speechRequestRef.current += 1'));
 });
