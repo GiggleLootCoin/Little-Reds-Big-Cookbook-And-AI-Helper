@@ -63,14 +63,14 @@ test('startup shell includes a no-JavaScript fallback and bounded cache recovery
 });
 
 
-test('voice smoke test uses Piper as the default and contains no phone speech fallback', async () => {
+test('voice smoke test uses Piper by default and reserves device speech for recovery', async () => {
   const script = await readFile(new URL('../scripts/piper-smoke.mjs', import.meta.url), 'utf8');
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   assert.match(script, /piper:cori/);
   assert.match(script, /Piper neural voice/);
   assert.doesNotMatch(script, /SpeechSynthesis|speechSynthesis|device:default/);
   assert.match(app, /value="piper:cori"/);
-  assert.doesNotMatch(app, /speechSynthesis|SpeechSynthesisUtterance/);
+  assert.match(app, /window\.speechSynthesis\.speak\(utterance\)/);
 });
 
 test('optional live integration matrix remains explicitly quota-safe', async () => {
