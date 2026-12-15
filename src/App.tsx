@@ -1856,6 +1856,7 @@ function App() {
   const speechRequestRef = useRef(0);
   function stopVoicePlayback() {
     speechPlaybackActiveRef.current = false;
+    try { window.speechSynthesis?.cancel(); } catch {}
     const source = voiceAudioSourceRef.current;
     voiceAudioSourceRef.current = null;
     if (source) { source.onended = null; try { source.stop(); } catch {} }
