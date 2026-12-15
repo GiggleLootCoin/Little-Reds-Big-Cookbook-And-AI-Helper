@@ -102,6 +102,9 @@ test('daily dish and sweet treat use separate expanded no-repeat international q
   assert.ok(app.includes('], dailySweetExclusions);'));
   assert.ok(app.includes('dailySavouryPool[dailyRotationIndex]'));
   assert.ok(app.includes('dailySweetPool[dailyRotationIndex]'));
+  assert.ok(app.includes('const dailyDishKey = normaliseDailyName(kitchenDishOfDay?.name || \'\')'));
+  assert.ok(app.includes('normaliseDailyName(dailySweetNames[dailyRotationIndex]) !== dailyDishKey'));
+  assert.ok(app.includes('dailySweetNames.find(name => normaliseDailyName(name) !== dailyDishKey)'));
   assert.ok(app.includes('...ideaCollections[4].items'));
   assert.ok(app.includes('...ideaCollections[5].items'));
   assert.ok(!app.includes('dailyDayNumber % dailySavouryPool.length'));
