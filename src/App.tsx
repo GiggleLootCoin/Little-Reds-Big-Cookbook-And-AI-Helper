@@ -1671,7 +1671,16 @@ function App() {
   const dailySavouryPool = dailySavouryNames.map((name, index) => makeDailyInspiration(name, 'dish', index));
   const dailySweetPool = dailySweetNames.map((name, index) => makeDailyInspiration(name, 'sweet', index));
   const kitchenDishOfDay = dailySavouryPool[dailyRotationIndex] || createFreshDailyConcept('dish', dailyRotationIndex);
-  const sweetTreatOfDay = dailySweetPool[dailyRotationIndex] || createFreshDailyConcept('sweet', dailyRotationIndex);
+  // Keep the two daily feature slots distinct even if a future content edit
+  // accidentally introduces an overlapping name or a pool index falls back.
+  const dailyDishKey = normaliseDailyName(kitchenDishOfDay?.name || '');
+  const selectedSweetName = dailySweetNames[dailyRotationIndex] &&
+    normaliseDailyName(dailySweetNames[dailyRotationIndex]) !== dailyDishKey
+      ? dailySweetNames[dailyRotationIndex]
+      : dailySweetNames.find(name => normaliseDailyName(name) !== dailyDishKey);
+  const sweetTreatOfDay = selectedSweetName
+    ? makeDailyInspiration(selectedSweetName, 'sweet', dailyRotationIndex)
+    : createFreshDailyConcept('sweet', dailyRotationIndex);
   const openDailyFeature = (recipe: any) => {
     void trackCookbookUse();
     if (recipe.isInspirationOnly) {
