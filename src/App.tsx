@@ -2118,9 +2118,47 @@ function App() {
       }
     };
 
+    const recoverSpokenReply = async () => {
+      if (requestId !== speechRequestRef.current) return;
+      // If the offline model or selected cloud voice fails, try the free
+      // configured neural service before falling back to Android's speech engine.
+      try {
+        setSpeechStatus('Trying the backup online neural voice…');
+        const { data } = await api.post('/api/tts', { text: clean, language: locale, voice: 'Aoede' });
+        if (requestId !== speechRequestRef.current) return;
+        const encoded = String(data?.audioBase64 || '');
+        if (!encoded) throw new Error('The backup voice service returned no audio.');
+        const binary = atob(encoded);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+        const audioBlob = new Blob([bytes.buffer as ArrayBuffer], { type: data?.mimeType || 'audio/wav' });
+        await playAudioBlob(audioBlob, 'backup online neural voice');
+        return;
+      } catch (onlineError) {
+        if (requestId !== speechRequestRef.current) return;
+        console.warn('Backup online neural voice unavailable:', onlineError);
+      }
+      try {
+        if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+          throw new Error('The device speech engine is not available.');
+        }
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(clean);
+        utterance.lang = locale || 'en-GB';
+        utterance.rate = 1;
+        utterance.onend = () => finishSpeech('Spoken reply complete · device voice backup.');
+        utterance.onerror = () => finishSpeech('Voice playback could not start. Tap TEST VOICE NOW and check your media volume.');
+        setSpeechStatus('Using the device voice backup…');
+        window.speechSynthesis.speak(utterance);
+      } catch (deviceError) {
+        console.warn('Device speech fallback unavailable:', deviceError);
+        finishSpeech('Voice playback is unavailable right now. Check media volume, then tap TEST VOICE NOW to retry.');
+      }
+    };
+
     if (selectedVoice === 'piper:cori') {
       if (locale !== 'en-GB') {
-        finishSpeech('Piper Cori is an English (UK) voice. Your selected language and voice have been kept unchanged; choose an online neural voice to hear this language. Your written reply is still available.');
+        await recoverSpokenReply();
         return;
       }
       try {
@@ -2132,8 +2170,8 @@ function App() {
         await playAudioBlob(audioBlob, 'Piper Cori neural voice');
       } catch (error) {
         if (requestId !== speechRequestRef.current) return;
-        console.warn('Piper neural voice could not play:', error);
-        finishSpeech('Piper neural voice is temporarily unavailable. Your written reply is still available; try again when the model or device storage is ready.');
+        console.warn('Piper neural voice could not play; trying voice backups:', error);
+        await recoverSpokenReply();
       }
       return;
     }
@@ -2154,8 +2192,8 @@ function App() {
         await playAudioBlob(audioBlob, voiceName + ' online neural voice');
       } catch (error) {
         if (requestId !== speechRequestRef.current) return;
-        console.warn('Online neural voice unavailable:', error);
-        finishSpeech('The selected neural voice is temporarily unavailable. Your written reply is still available; no phone voice will be substituted.');
+        console.warn('Online neural voice unavailable; trying voice backups:', error);
+        await recoverSpokenReply();
       }
       return;
     }
