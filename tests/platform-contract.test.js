@@ -445,7 +445,7 @@ test('online neural voice failure falls back to built-in device speech without d
   assert.ok(!voice.includes('timeout: 15000'), 'Do not pass unsupported timeout options to the shared API client.');
   assert.ok(voice.includes('finishSpeech('));
   assert.ok(voice.includes('Preparing the offline Piper neural voice'));
-  assert.ok(voice.includes('no phone voice will be substituted'));
+  assert.ok(voice.includes('window.speechSynthesis.speak(utterance)'), 'Device speech is the final recovery layer only.');
   assert.ok(voice.includes('if (handsFreeRef.current) window.setTimeout(() => mic(), 900)'));
   assert.ok(app.includes('63 MB'));
   assert.ok(app.includes('window.speechSynthesis.speak(utterance)'), 'Device speech is only the final recovery layer.');
