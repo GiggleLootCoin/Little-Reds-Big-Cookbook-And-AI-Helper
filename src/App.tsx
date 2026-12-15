@@ -1561,12 +1561,18 @@ function App() {
     ...ideaCollections[3].items.filter(name => !dailySweetNamePattern.test(name)),
     ...ideaCollections[4].items,
   ], previouslyFeaturedDishNames);
+  // A recipe must never appear in both daily feature queues. Exclude every
+  // savoury candidate by its normalised name, not just the small curated recipe list.
+  const dailySweetExclusions = new Set([
+    ...previouslyFeaturedSweetNames,
+    ...dailySavouryNames.map(normaliseDailyName),
+  ]);
   const dailySweetNames = uniqueDailyNames([
     ...ideaCollections[1].items.filter(name => dailySweetNamePattern.test(name) && !dailySavouryNamePattern.test(name)),
     ...ideaCollections[2].items.filter(name => !dailySavouryNamePattern.test(name)),
     ...ideaCollections[3].items.filter(name => dailySweetNamePattern.test(name) && !dailySavouryNamePattern.test(name)),
     ...ideaCollections[5].items.filter(name => !dailySavouryNamePattern.test(name)),
-  ], previouslyFeaturedSweetNames);
+  ], dailySweetExclusions);
   const dailyRotationStartDay = Math.floor(Date.UTC(2026, 11, 14) / 86400000);
   const dailyRotationIndex = Math.max(0, dailyDayNumber - dailyRotationStartDay);
   // Build the homepage slideshow from the locally bundled, high-resolution finished-dish
