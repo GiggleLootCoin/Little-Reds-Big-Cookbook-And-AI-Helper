@@ -1532,6 +1532,9 @@ function App() {
   const nonMealRecipeIds = new Set(['apple', 'pancakes', 'banana-bread', 'molten-lava-cake', 'molten_lava_cake', 'cinnamon-apple-dumplings']);
   const dessertNamePattern = /\b(cake|lava|molten|crumble|pudding|dessert|sweet treat|brownie|cookie|biscuit|tart|pastry|churros|crepe|cr[eê]pe|ladoo|baklava|brigadeiro)\b/i;
   const dailySweetNamePattern = /\b(cake|crumble|pudding|dessert|brownie|cookie|biscuit|tart|pastry|churros|crepe|cr[eê]pe|ladoo|baklava|brigadeiro|ice cream|frozen yoghurt|parfait|overnight oats|chia|custard|cr[eè]me|panna cotta|mousse|fruit fool|eton mess|banoffee|trifle|jelly|posset|semolina|tapioca|sorbet|cheesecake|fudge|chocolate|oat bars|oat bites|energy balls|cereal treats|coconut ice|truffles|rocky road|fridge cake|lemon bars|fridge squares|fruit salad|flapjack|sponge|cupcakes|fairy cakes|drizzle|cinnamon rolls|chelsea buns|hot cross buns|welsh cakes|shortbread|jam tarts|treacle tart|apple pie|cherry pie|galette|pancake|doughnut|macaroon|blondie|muffin|granola bar|banana bread|fruit pops|sweet rice|mochi|dorayaki|taiyaki|daifuku|castella|hotteok|yakgwa|bingsu|sticky rice|khanom|bua loy|che ba mau|banh flan|halo halo|bibingka|leche flan|turon|ube halaya|kutsinta|sapin sapin|cassava cake|buko pandan|klepon|onde onde|pandan chiffon|kue lapis|pisang goreng|cendol|tangyuan|sesame balls|egg tarts|red bean buns|almond tofu|mango pudding|mooncakes|gulab jamun|jalebi|rasmalai|kheer|kulfi|halwa|modak|payasam|mysore pak|shrikhand|peda|soan papdi|sheer khurma|zarda|falooda|kunafa|maamoul|basbousa|qatayef|turkish delight|revani|muhallabia|chebakia|sellou|ghriba|om ali|koeksisters|melktert|peppermint chocolate|chin chin|puff puff|coconut candy|tres leches|alfajores|dulce de leche|arroz con leche|beijinho|quindim|cocada|conchas|pan de elote|buñuelos|picarones|suspiro|mazamorra|chocotorta|medialunas|pastel de nata|kladdkaka|aebleskiver|tiramisu|sfogliatelle|clafoutis|tarte tatin|caneles|madeleines|sachertorte|dobos torte|paczki|kolache|pavlova|lamingtons|vanilla slice|afghan biscuits)\b/i;
+  // These source collections also contain savoury bakes, salads and breakfast plates.
+  // Keep those out of the dedicated dessert slot even when a name contains a sweet keyword.
+  const dailySavouryNamePattern = /\b(savoury|salad|soup|curry|stew|pizza|pasta|quiche|wraps?|sandwich(?:es)?|hummus|raita|coleslaw|focaccia|flatbread|naan|pita|pretzels?|soda bread|potato farls|cheese scones|cheese muffins|spinach and feta|vegetable past(?:y|ies)|sausage rolls?|baked samosas|potato wedges|fried rice|noodles|omelette|tortilla|shakshuka|falafel|chickpea|tomato|cucumber|three bean|tuna and sweetcorn|mezze|breakfast|bircher|muesli)\b/i;
   const dailySavouryRecipeNames = [...recipeData, ...stuffedDishes].filter(recipe => {
     const recipeLabel = String(recipe.name || recipe.id || '');
     const recipeId = String(recipe.id || '').toLowerCase().replace(/[ _]+/g, '-');
@@ -1559,10 +1562,10 @@ function App() {
     ...ideaCollections[4].items,
   ], previouslyFeaturedDishNames);
   const dailySweetNames = uniqueDailyNames([
-    ...ideaCollections[1].items.filter(name => dailySweetNamePattern.test(name) && !/\bsavoury\b/i.test(name)),
-    ...ideaCollections[2].items,
-    ...ideaCollections[3].items.filter(name => dailySweetNamePattern.test(name)),
-    ...ideaCollections[5].items,
+    ...ideaCollections[1].items.filter(name => dailySweetNamePattern.test(name) && !dailySavouryNamePattern.test(name)),
+    ...ideaCollections[2].items.filter(name => !dailySavouryNamePattern.test(name)),
+    ...ideaCollections[3].items.filter(name => dailySweetNamePattern.test(name) && !dailySavouryNamePattern.test(name)),
+    ...ideaCollections[5].items.filter(name => !dailySavouryNamePattern.test(name)),
   ], previouslyFeaturedSweetNames);
   const dailyRotationStartDay = Math.floor(Date.UTC(2026, 11, 14) / 86400000);
   const dailyRotationIndex = Math.max(0, dailyDayNumber - dailyRotationStartDay);
