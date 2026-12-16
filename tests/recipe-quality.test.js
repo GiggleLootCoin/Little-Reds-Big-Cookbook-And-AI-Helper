@@ -108,7 +108,7 @@ test('daily dish and sweet treat use separate expanded no-repeat international q
   assert.ok(app.includes('!dailySavouryNamePattern.test(queuedSweet.name)'));
   assert.ok(app.includes('normaliseDailyName(queuedSweet.name) !== dailyDishKey'));
   assert.ok(app.includes("const image = '';"), 'idea-only daily entries must not inherit unrelated editorial photographs');
-  assert.ok(app.includes('ILLUSTRATIVE IMAGE — NOT THE EXACT RECIPE'));
+  assert.ok(app.includes('A MATCHING FOOD PHOTOGRAPH IS BEING PREPARED'));
   assert.ok(app.includes('...ideaCollections[4].items'));
   assert.ok(app.includes('...ideaCollections[5].items'));
   assert.ok(!app.includes('dailyDayNumber % dailySavouryPool.length'));
