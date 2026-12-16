@@ -16,6 +16,8 @@ on:
         type: boolean
 permissions:
   contents: read
+  pages: write
+  id-token: write
 jobs:
   validation:
     runs-on: ubuntu-latest
@@ -29,6 +31,10 @@ jobs:
       - run: npm test
       - run: npx tsc --noEmit
       - run: npm run build
+      - name: Upload site for GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
       - name: Verify guest AI search is accepted
         if: (github.event_name == 'workflow_dispatch' && inputs.run_live_smoke) || contains(github.event.head_commit.message, '[live-smoke]')
         run: |
@@ -202,3 +208,14 @@ jobs:
           }
           console.log('FreeWebImage fallback is reachable and confirms a no-sign-up free daily image generation. Prompt, model and size are carried in the link.');
           NODE
+
+  deploy:
+    needs: validation
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
