@@ -101,10 +101,12 @@ test('daily dish and sweet treat use separate expanded no-repeat international q
   assert.ok(app.includes('...dailySavouryNames.map(normaliseDailyName)'));
   assert.ok(app.includes('], dailySweetExclusions);'));
   assert.ok(app.includes('dailySavouryPool[dailyRotationIndex]'));
-  assert.ok(app.includes('const selectedSweetName = dailySweetNames[dailyRotationIndex]') && app.includes('dailySweetNames.find(name => normaliseDailyName(name) !== dailyDishKey)'));
   assert.ok(app.includes('const dailyDishKey = normaliseDailyName(kitchenDishOfDay?.name || \'\')'));
-  assert.ok(app.includes('normaliseDailyName(dailySweetNames[dailyRotationIndex]) !== dailyDishKey'));
-  assert.ok(app.includes('dailySweetNames.find(name => normaliseDailyName(name) !== dailyDishKey)'));
+  assert.ok(app.includes('const queuedDish = dailySavouryPool[dailyRotationIndex]'));
+  assert.ok(app.includes('const queuedSweet = dailySweetPool[dailyRotationIndex]'));
+  assert.ok(app.includes('Never search backwards for an old sweet'));
+  assert.ok(app.includes('!dailySavouryNamePattern.test(queuedSweet.name)'));
+  assert.ok(app.includes('normaliseDailyName(queuedSweet.name) !== dailyDishKey'));
   assert.ok(app.includes('...ideaCollections[4].items'));
   assert.ok(app.includes('...ideaCollections[5].items'));
   assert.ok(!app.includes('dailyDayNumber % dailySavouryPool.length'));
