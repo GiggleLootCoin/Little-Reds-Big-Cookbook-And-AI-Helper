@@ -1673,7 +1673,7 @@ function App() {
   // Validate the selected item at the point of display as well as when building
   // the queues. This prevents a misclassified collection entry becoming a daily dish.
   const queuedDish = dailySavouryPool[dailyRotationIndex];
-  const kitchenDishOfDay = queuedDish && !dailySweetNamePattern.test(queuedDish.name) && !dailySavouryNamePattern.test(queuedDish.name)
+  const kitchenDishOfDay = queuedDish && !dailySweetNamePattern.test(queuedDish.name)
     ? queuedDish
     : createFreshDailyConcept('dish', dailySavouryNames.length + dailyRotationIndex);
   const dailyDishKey = normaliseDailyName(kitchenDishOfDay?.name || '');
