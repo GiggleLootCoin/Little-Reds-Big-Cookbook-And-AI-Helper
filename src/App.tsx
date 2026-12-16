@@ -1622,11 +1622,9 @@ function App() {
   const makeDailyInspiration = (name: string, kind: 'dish' | 'sweet', index: number): any => {
     const knownRecipe = dailyKnownRecipeByName.get(normaliseDailyName(name));
     if (knownRecipe) return knownRecipe;
-    // Use the recipe's own photograph whenever it exists. For idea-only entries,
-    // reserve separate halves of the editorial pool so today's dish and sweet
-    // can never inherit the same generic photograph just because their indexes match.
-    const photoOffset = kind === 'sweet' ? Math.ceil(dailyEditorialPhotoPool.length / 2) : 0;
-    const image = dailyEditorialPhotoPool[(index + photoOffset) % dailyEditorialPhotoPool.length].image;
+    // Idea-only daily entries must never borrow an unrelated editorial photo.
+    // Keep the image empty until an exact, recipe-matched photograph is available.
+    const image = '';
     return {
       id: 'daily-' + kind + '-' + normaliseDailyName(name).replace(/\s+/g, '-'),
       name,
@@ -1658,8 +1656,8 @@ function App() {
     const name = styleIndex < styles.length
       ? 'Original ' + styles[styleIndex] + ' ' + ingredients[ingredientIndex] + ' ' + formats[formatIndex]
       : 'Original International ' + (kind === 'sweet' ? 'Sweet' : 'Savoury') + ' Creation ' + dailyDateKey;
-    const photoOffset = kind === 'sweet' ? Math.ceil(dailyEditorialPhotoPool.length / 2) : 0;
-    const image = dailyEditorialPhotoPool[(index + photoOffset) % dailyEditorialPhotoPool.length].image;
+    // Do not attach a generic slideshow photograph to a newly generated recipe.
+    const image = '';
     return {
       id: 'daily-original-' + kind + '-' + dailyDateKey,
       name,
@@ -3154,12 +3152,12 @@ function App() {
           <section className="daily-picks-grid" aria-label="Today's dish and sweet treat">
             <article className="daily-pick-card daily-dish-card">
               <div className="daily-pick-heading dish-heading"><span className="daily-heading-kicker">TODAY’S FEATURE</span><h2>THE DISH OF THE DAY</h2></div>
-              <div className="daily-pick-photo"><img src={kitchenDishOfDay.image} alt={kitchenDishOfDay.illustrativeImage ? 'Illustrative food photograph for ' + kitchenDishOfDay.name : kitchenDishOfDay.name} loading="eager" onError={showFoodFallback}/>{kitchenDishOfDay.illustrativeImage && <small className="daily-pick-image-note">ILLUSTRATIVE IMAGE — NOT THE EXACT RECIPE</small>}</div>
+              <div className="daily-pick-photo">{kitchenDishOfDay.image ? <img src={kitchenDishOfDay.image} alt={kitchenDishOfDay.name} loading="eager" onError={showFoodFallback}/> : <div className="daily-pick-image-note" role="img" aria-label={'A matching photograph for ' + kitchenDishOfDay.name + ' is not available yet'}>A MATCHING FOOD PHOTOGRAPH IS BEING PREPARED</div>}</div>
               <div className="daily-pick-copy"><h2>{kitchenDishOfDay.name}</h2><p>{kitchenDishOfDay.intro}</p><div className="daily-pick-meta"><span>{kitchenDishOfDay.time ? <><Clock size={14}/> {kitchenDishOfDay.time} MIN</> : 'FRESH DAILY IDEA'}</span><span>{kitchenDishOfDay.region}</span></div><button type="button" onClick={()=>openDailyFeature(kitchenDishOfDay)}>COOK TODAY’S DISH <span>↗</span></button></div>
             </article>
             <article className="daily-pick-card daily-sweet-card">
               <div className="daily-pick-heading sweet-heading"><span className="daily-heading-kicker">A LITTLE SOMETHING SPECIAL</span><h2>THE SWEET TREAT OF THE DAY</h2></div>
-              <div className="daily-pick-photo"><img src={sweetTreatOfDay.image} alt={sweetTreatOfDay.illustrativeImage ? 'Illustrative food photograph for ' + sweetTreatOfDay.name : sweetTreatOfDay.name} loading="eager" onError={showFoodFallback}/>{sweetTreatOfDay.illustrativeImage && <small className="daily-pick-image-note">ILLUSTRATIVE FOOD PHOTOGRAPH</small>}</div>
+              <div className="daily-pick-photo">{sweetTreatOfDay.image ? <img src={sweetTreatOfDay.image} alt={sweetTreatOfDay.name} loading="eager" onError={showFoodFallback}/> : <div className="daily-pick-image-note" role="img" aria-label={'A matching photograph for ' + sweetTreatOfDay.name + ' is not available yet'}>A MATCHING FOOD PHOTOGRAPH IS BEING PREPARED</div>}</div>
               <div className="daily-pick-copy"><h2>{sweetTreatOfDay.name}</h2><p>{sweetTreatOfDay.intro}</p><div className="daily-pick-meta"><span>{sweetTreatOfDay.time ? <><Clock size={14}/> {sweetTreatOfDay.time} MIN</> : 'FRESH DAILY IDEA'}</span><span>{sweetTreatOfDay.region}</span></div><button type="button" onClick={()=>openDailyFeature(sweetTreatOfDay)}>MAKE TODAY’S TREAT <span>↗</span></button></div>
             </article>
           </section>
