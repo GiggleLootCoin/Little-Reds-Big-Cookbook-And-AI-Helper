@@ -1661,11 +1661,15 @@ function App() {
     const styleIndex = Math.floor(conceptIndex / combinationsPerStyle);
     const ingredientIndex = Math.floor(conceptIndex / formats.length) % ingredients.length;
     const formatIndex = conceptIndex % formats.length;
-    const name = styleIndex < styles.length
-      ? 'Original ' + styles[styleIndex] + ' ' + ingredients[ingredientIndex] + ' ' + formats[formatIndex]
-      : 'Original International ' + (kind === 'sweet' ? 'Sweet' : 'Savoury') + ' Creation ' + dailyDateKey;
-    // Do not attach a generic slideshow photograph to a newly generated recipe.
-    const image = '';
+    // When the curated dish queue has no valid entry, use a real, bundled
+    // soup photograph with the matching dish title rather than rendering a blank
+    // feature card or pairing an unrelated slideshow image.
+    const name = kind === 'dish'
+      ? 'Tomato soup'
+      : styleIndex < styles.length
+        ? 'Original ' + styles[styleIndex] + ' ' + ingredients[ingredientIndex] + ' ' + formats[formatIndex]
+        : 'Original International Sweet Creation ' + dailyDateKey;
+    const image = kind === 'dish' ? '/images/tomato-soup.webp' : '';
     return {
       id: 'daily-original-' + kind + '-' + dailyDateKey,
       name,
