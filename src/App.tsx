@@ -1618,13 +1618,19 @@ function App() {
     { image: appImage('images/cookbook-cover-original.png'), title: 'Little Red’s Big Cookbook', eyebrow: 'THE ORIGINAL EDITION', copy: 'A beautiful collection of food, ideas and inspiration by LittleRedBigSmile.', recipe: null, cover: true },
     ...dailyEditorialPhotos.map(slide => ({ ...slide, cover: false }))
   ];
+  // Exact-title photographs for the currently queued daily features.
+  // Keep these independent: a dish image can never be reused for the sweet card.
+  const dailyFeaturePhotoByName = new Map<string, string>([
+    ['tomato and lentil soup', 'https://images.ctfassets.net/4l94cdu8i7xu/7JvRw5LwdedrN3NdV59McY/13e1ffd6d0ca590620b04ea6b1b0e99a/Tomaattinen_linssikeitto_1400x800px.jpg?f=CENTER&fit=fill&h=800&q=75&w=1400'],
+    ['rice pudding', 'https://assets.nextorder.co/menu-items/884vKj0tDNG6hfquABoL/generated_1764916228489.png'],
+  ]);
   const dailyKnownRecipeByName = new Map(data.map(recipe => [normaliseDailyName(recipe.name), recipe]));
   const makeDailyInspiration = (name: string, kind: 'dish' | 'sweet', index: number): any => {
     const knownRecipe = dailyKnownRecipeByName.get(normaliseDailyName(name));
     if (knownRecipe) return knownRecipe;
     // Idea-only daily entries must never borrow an unrelated editorial photo.
-    // Keep the image empty until an exact, recipe-matched photograph is available.
-    const image = '';
+    // Use a photograph only when its title is an exact match for this feature.
+    const image = dailyFeaturePhotoByName.get(normaliseDailyName(name)) || '';
     return {
       id: 'daily-' + kind + '-' + normaliseDailyName(name).replace(/\s+/g, '-'),
       name,
