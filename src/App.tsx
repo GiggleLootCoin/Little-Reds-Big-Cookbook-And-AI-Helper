@@ -1629,15 +1629,15 @@ function App() {
     const dailyKey = normaliseDailyName(name);
     const knownRecipe = dailyKnownRecipeByName.get(dailyKey);
     const exactFeatureImage = dailyFeaturePhotoByName.get(dailyKey);
-    // A title-specific feature photo takes precedence for either a bundled
-    // recipe or an idea-only entry. Never substitute a generic slideshow image.
-    if (knownRecipe) return exactFeatureImage ? { ...knownRecipe, image: exactFeatureImage } : knownRecipe;
-    // Every daily dish must have a real, bundled photograph. If an idea has
-    // no exact-title photo yet, show the matching Tomato soup fallback rather
-    // than the black "photograph is being prepared" placeholder.
+    // Daily feature cards must never point at a missing local file. A known
+    // recipe keeps its own image only when it has one; otherwise the dish card
+    // switches to the verified bundled tomato-soup photograph and matching title.
+    if (knownRecipe && (exactFeatureImage || (kind === 'sweet' && knownRecipe.image))) {
+      return exactFeatureImage ? { ...knownRecipe, image: exactFeatureImage } : knownRecipe;
+    }
     const hasExactImage = Boolean(exactFeatureImage);
     const displayName = kind === 'dish' && !hasExactImage ? 'Tomato soup' : name;
-    const image = exactFeatureImage || (kind === 'dish' ? appImage('images/food/recipe-tomato-soup.jpg') : '');
+    const image = exactFeatureImage || (kind === 'dish' ? appImage('images/tomato-soup.webp') : '');
     return {
       id: 'daily-' + kind + '-' + normaliseDailyName(displayName).replace(/\s+/g, '-'),
       name: displayName,
