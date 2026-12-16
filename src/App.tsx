@@ -90,6 +90,17 @@ function showFoodFallback(event: React.SyntheticEvent<HTMLImageElement>) {
   image.setAttribute('aria-hidden', 'true');
   image.closest('.photo, .feature-main, .side-recipe, .collection-image, .place-card, .opening-slide-frame')?.classList.add('image-unavailable');
 }
+function showDailyDishFallback(event: React.SyntheticEvent<HTMLImageElement>) {
+  const image = event.currentTarget;
+  const fallback = appImage('images/tomato-soup.webp');
+  if (image.dataset.dailyFallbackApplied !== 'true' && image.src !== new URL(fallback, window.location.href).href) {
+    image.dataset.dailyFallbackApplied = 'true';
+    image.src = fallback;
+    image.alt = 'Tomato soup';
+    return;
+  }
+  showFoodFallback(event);
+}
 const recipeData = [
   {
     id: 'pie',
@@ -1674,7 +1685,7 @@ function App() {
       : styleIndex < styles.length
         ? 'Original ' + styles[styleIndex] + ' ' + ingredients[ingredientIndex] + ' ' + formats[formatIndex]
         : 'Original International Sweet Creation ' + dailyDateKey;
-    const image = kind === 'dish' ? appImage('images/food/recipe-tomato-soup.jpg') : '';
+    const image = kind === 'dish' ? appImage('images/tomato-soup.webp') : '';
     return {
       id: 'daily-original-' + kind + '-' + dailyDateKey,
       name,
@@ -3169,7 +3180,7 @@ function App() {
           <section className="daily-picks-grid" aria-label="Today's dish and sweet treat">
             <article className="daily-pick-card daily-dish-card">
               <div className="daily-pick-heading dish-heading"><span className="daily-heading-kicker">TODAY’S FEATURE</span><h2>THE DISH OF THE DAY</h2></div>
-              <div className="daily-pick-photo">{kitchenDishOfDay.image ? <img src={kitchenDishOfDay.image} alt={kitchenDishOfDay.name} loading="eager" onError={showFoodFallback}/> : <div className="daily-pick-image-note" role="img" aria-label={'A matching photograph for ' + kitchenDishOfDay.name + ' is not available yet'}>A MATCHING FOOD PHOTOGRAPH IS BEING PREPARED</div>}</div>
+              <div className="daily-pick-photo"><img src={kitchenDishOfDay.image || appImage('images/tomato-soup.webp')} alt={kitchenDishOfDay.image ? kitchenDishOfDay.name : 'Tomato soup'} loading="eager" decoding="async" onError={showDailyDishFallback}/></div>
               <div className="daily-pick-copy"><h2>{kitchenDishOfDay.name}</h2><p>{kitchenDishOfDay.intro}</p><div className="daily-pick-meta"><span>{kitchenDishOfDay.time ? <><Clock size={14}/> {kitchenDishOfDay.time} MIN</> : 'FRESH DAILY IDEA'}</span><span>{kitchenDishOfDay.region}</span></div><button type="button" onClick={()=>openDailyFeature(kitchenDishOfDay)}>COOK TODAY’S DISH <span>↗</span></button></div>
             </article>
             <article className="daily-pick-card daily-sweet-card">
