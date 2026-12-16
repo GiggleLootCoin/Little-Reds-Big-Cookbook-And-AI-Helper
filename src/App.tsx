@@ -90,7 +90,7 @@ function showFoodFallback(event: React.SyntheticEvent<HTMLImageElement>) {
   image.setAttribute('aria-hidden', 'true');
   image.closest('.photo, .feature-main, .side-recipe, .collection-image, .place-card, .opening-slide-frame')?.classList.add('image-unavailable');
 }
-const DAILY_DISH_FALLBACK_IMAGE = 'https://raw.githubusercontent.com/GiggleLootCoin/Little-Reds-Big-Cookbook-And-AI-Helper/main/public/images/tomato-soup.webp';
+const DAILY_DISH_FALLBACK_IMAGE = 'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1600&q=90';
 function showDailyDishFallback(event: React.SyntheticEvent<HTMLImageElement>) {
   const image = event.currentTarget;
   const stage = String(image.dataset.dailyFallbackStage || '');
