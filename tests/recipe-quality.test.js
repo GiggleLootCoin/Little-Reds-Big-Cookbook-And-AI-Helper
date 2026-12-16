@@ -107,7 +107,7 @@ test('daily dish and sweet treat use separate expanded no-repeat international q
   assert.ok(app.includes('Never search backwards for an old sweet'));
   assert.ok(app.includes('!dailySavouryNamePattern.test(queuedSweet.name)'));
   assert.ok(app.includes('normaliseDailyName(queuedSweet.name) !== dailyDishKey'));
-  assert.ok(app.includes("const image = kind === 'dish' ? appImage('images/tomato-soup.webp') : '';"), 'daily dish fallback must use its matching bundled photograph with the GitHub Pages base path');
+  assert.ok(app.includes("const image = exactFeatureImage || (kind === 'dish' ? appImage('images/tomato-soup.webp') : '');"), 'daily dish fallback must use its matching bundled photograph with the GitHub Pages base path');
   assert.ok(app.includes('A MATCHING FOOD PHOTOGRAPH IS BEING PREPARED'));
   assert.ok(app.includes('...ideaCollections[4].items'));
   assert.ok(app.includes('...ideaCollections[5].items'));
