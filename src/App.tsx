@@ -1632,10 +1632,15 @@ function App() {
     // A title-specific feature photo takes precedence for either a bundled
     // recipe or an idea-only entry. Never substitute a generic slideshow image.
     if (knownRecipe) return exactFeatureImage ? { ...knownRecipe, image: exactFeatureImage } : knownRecipe;
-    const image = exactFeatureImage || '';
+    // Every daily dish must have a real, bundled photograph. If an idea has
+    // no exact-title photo yet, show the matching Tomato soup fallback rather
+    // than the black "photograph is being prepared" placeholder.
+    const hasExactImage = Boolean(exactFeatureImage);
+    const displayName = kind === 'dish' && !hasExactImage ? 'Tomato soup' : name;
+    const image = exactFeatureImage || (kind === 'dish' ? appImage('images/tomato-soup.webp') : '');
     return {
-      id: 'daily-' + kind + '-' + normaliseDailyName(name).replace(/\s+/g, '-'),
-      name,
+      id: 'daily-' + kind + '-' + normaliseDailyName(displayName).replace(/\s+/g, '-'),
+      name: displayName,
       region: 'International inspiration',
       time: null,
       servings: 4,
@@ -1643,7 +1648,7 @@ function App() {
       intro: 'A fresh idea from the international kitchen. Ask Your AI Helper to turn it into a complete recipe with ingredients, quantities and clear steps.',
       isInspirationOnly: true,
       illustrativeImage: true,
-      aiPrompt: 'Create a complete, dependable recipe inspired by this international dish idea: ' + name + '. Give 4 servings, realistic ingredient quantities, clear step-by-step instructions, preparation and cooking times, practical substitutions and relevant food-safety guidance. Explain regional context accurately and do not claim one definitive version where recipes vary. Follow the cookbook’s established ingredient and equipment rules. Use practical ingredients and suitable hob or conventional-oven methods; adapt the recipe thoughtfully where needed.'
+      aiPrompt: 'Create a complete, dependable recipe inspired by this international dish idea: ' + displayName + '. Give 4 servings, realistic ingredient quantities, clear step-by-step instructions, preparation and cooking times, practical substitutions and relevant food-safety guidance. Explain regional context accurately and do not claim one definitive version where recipes vary. Follow the cookbook’s established ingredient and equipment rules. Use practical ingredients and suitable hob or conventional-oven methods; adapt the recipe thoughtfully where needed.'
     };
   };
   const createFreshDailyConcept = (kind: 'dish' | 'sweet', index: number) => {
