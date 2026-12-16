@@ -253,7 +253,7 @@ test('food photo resolver serves locally bundled food images', async () => {
   assert.ok(resolver.includes('return basePath + cleanPath;'));
   assert.ok(!resolver.includes('images.unsplash.com'));
   assert.ok(app.includes("appImage('images/food/recipe-roast-chicken.jpg')"));
-  assert.ok(app.includes("appImage('images/food/recipe-tomato-soup.jpg')"));
+  assert.ok(app.includes("appImage('images/tomato-soup.webp')"));
   assert.ok(app.includes("appImage('images/food/stuffed-peppers.jpg')") || downloader.includes("'stuffed-peppers.jpg'"));
   assert.ok(downloader.includes('"photo-1771962525063-bffd5f4b0b25"'));
   assert.ok(downloader.includes('"photo-1483918793747-5adbf82956c4"'));
