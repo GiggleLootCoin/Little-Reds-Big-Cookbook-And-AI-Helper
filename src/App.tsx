@@ -90,16 +90,28 @@ function showFoodFallback(event: React.SyntheticEvent<HTMLImageElement>) {
   image.setAttribute('aria-hidden', 'true');
   image.closest('.photo, .feature-main, .side-recipe, .collection-image, .place-card, .opening-slide-frame')?.classList.add('image-unavailable');
 }
+const DAILY_DISH_FALLBACK_IMAGE = 'https://raw.githubusercontent.com/GiggleLootCoin/Little-Reds-Big-Cookbook-And-AI-Helper/main/public/images/tomato-soup.webp';
 function showDailyDishFallback(event: React.SyntheticEvent<HTMLImageElement>) {
   const image = event.currentTarget;
-  const fallback = appImage('images/tomato-soup.webp');
-  if (image.dataset.dailyFallbackApplied !== 'true' && image.src !== new URL(fallback, window.location.href).href) {
-    image.dataset.dailyFallbackApplied = 'true';
-    image.src = fallback;
+  const rawFallback = DAILY_DISH_FALLBACK_IMAGE;
+  const localFallback = appImage('images/tomato-soup.webp');
+  if (image.dataset.dailyFallbackStage !== 'raw') {
+    image.dataset.dailyFallbackStage = 'raw';
+    image.src = rawFallback;
     image.alt = 'Tomato soup';
     return;
   }
-  showFoodFallback(event);
+  if (image.dataset.dailyFallbackStage !== 'local') {
+    image.dataset.dailyFallbackStage = 'local';
+    image.src = localFallback;
+    image.alt = 'Tomato soup';
+    return;
+  }
+  // Keep the card visible and labelled if the device is offline; never hide
+  // the entire image element or leave the feature area black.
+  image.removeAttribute('src');
+  image.alt = 'Tomato soup photograph temporarily unavailable — reconnect to load it';
+  image.closest('.daily-pick-photo')?.classList.add('image-unavailable');
 }
 const recipeData = [
   {
@@ -1648,7 +1660,7 @@ function App() {
     }
     const hasExactImage = Boolean(exactFeatureImage);
     const displayName = kind === 'dish' && !hasExactImage ? 'Tomato soup' : name;
-    const image = exactFeatureImage || (kind === 'dish' ? appImage('images/tomato-soup.webp') : '');
+    const image = exactFeatureImage || (kind === 'dish' ? DAILY_DISH_FALLBACK_IMAGE : '');
     return {
       id: 'daily-' + kind + '-' + normaliseDailyName(displayName).replace(/\s+/g, '-'),
       name: displayName,
@@ -1685,7 +1697,7 @@ function App() {
       : styleIndex < styles.length
         ? 'Original ' + styles[styleIndex] + ' ' + ingredients[ingredientIndex] + ' ' + formats[formatIndex]
         : 'Original International Sweet Creation ' + dailyDateKey;
-    const image = kind === 'dish' ? appImage('images/tomato-soup.webp') : '';
+    const image = kind === 'dish' ? DAILY_DISH_FALLBACK_IMAGE : '';
     return {
       id: 'daily-original-' + kind + '-' + dailyDateKey,
       name,
@@ -3180,7 +3192,7 @@ function App() {
           <section className="daily-picks-grid" aria-label="Today's dish and sweet treat">
             <article className="daily-pick-card daily-dish-card">
               <div className="daily-pick-heading dish-heading"><span className="daily-heading-kicker">TODAY’S FEATURE</span><h2>THE DISH OF THE DAY</h2></div>
-              <div className="daily-pick-photo"><img src={kitchenDishOfDay.image || appImage('images/tomato-soup.webp')} alt={kitchenDishOfDay.image ? kitchenDishOfDay.name : 'Tomato soup'} loading="eager" decoding="async" onError={showDailyDishFallback}/></div>
+              <div className="daily-pick-photo"><img src={kitchenDishOfDay.image || DAILY_DISH_FALLBACK_IMAGE} alt={kitchenDishOfDay.image ? kitchenDishOfDay.name : 'Tomato soup'} loading="eager" decoding="async" onError={showDailyDishFallback}/></div>
               <div className="daily-pick-copy"><h2>{kitchenDishOfDay.name}</h2><p>{kitchenDishOfDay.intro}</p><div className="daily-pick-meta"><span>{kitchenDishOfDay.time ? <><Clock size={14}/> {kitchenDishOfDay.time} MIN</> : 'FRESH DAILY IDEA'}</span><span>{kitchenDishOfDay.region}</span></div><button type="button" onClick={()=>openDailyFeature(kitchenDishOfDay)}>COOK TODAY’S DISH <span>↗</span></button></div>
             </article>
             <article className="daily-pick-card daily-sweet-card">
