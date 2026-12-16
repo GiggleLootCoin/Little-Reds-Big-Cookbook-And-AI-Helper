@@ -1669,7 +1669,7 @@ function App() {
       : styleIndex < styles.length
         ? 'Original ' + styles[styleIndex] + ' ' + ingredients[ingredientIndex] + ' ' + formats[formatIndex]
         : 'Original International Sweet Creation ' + dailyDateKey;
-    const image = kind === 'dish' ? '/images/tomato-soup.webp' : '';
+    const image = kind === 'dish' ? appImage('images/tomato-soup.webp') : '';
     return {
       id: 'daily-original-' + kind + '-' + dailyDateKey,
       name,
