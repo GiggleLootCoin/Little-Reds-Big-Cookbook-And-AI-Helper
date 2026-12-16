@@ -296,7 +296,7 @@ test('daily featured dish and sweet selections use expanded international queues
   assert.ok(app.includes('previouslyFeaturedDishNames'));
   assert.ok(app.includes('previouslyFeaturedSweetNames'));
   assert.ok(app.includes('illustrativeImage: true'));
-  assert.ok(app.includes('ILLUSTRATIVE FOOD PHOTOGRAPH'));
+  assert.ok(app.includes('A MATCHING FOOD PHOTOGRAPH IS BEING PREPARED'));
 });
 
 test('image verification scans complete source files and checks every referenced local food asset', async () => {
