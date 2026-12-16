@@ -1626,11 +1626,13 @@ function App() {
   ]);
   const dailyKnownRecipeByName = new Map(data.map(recipe => [normaliseDailyName(recipe.name), recipe]));
   const makeDailyInspiration = (name: string, kind: 'dish' | 'sweet', index: number): any => {
-    const knownRecipe = dailyKnownRecipeByName.get(normaliseDailyName(name));
-    if (knownRecipe) return knownRecipe;
-    // Idea-only daily entries must never borrow an unrelated editorial photo.
-    // Use a photograph only when its title is an exact match for this feature.
-    const image = dailyFeaturePhotoByName.get(normaliseDailyName(name)) || '';
+    const dailyKey = normaliseDailyName(name);
+    const knownRecipe = dailyKnownRecipeByName.get(dailyKey);
+    const exactFeatureImage = dailyFeaturePhotoByName.get(dailyKey);
+    // A title-specific feature photo takes precedence for either a bundled
+    // recipe or an idea-only entry. Never substitute a generic slideshow image.
+    if (knownRecipe) return exactFeatureImage ? { ...knownRecipe, image: exactFeatureImage } : knownRecipe;
+    const image = exactFeatureImage || '';
     return {
       id: 'daily-' + kind + '-' + normaliseDailyName(name).replace(/\s+/g, '-'),
       name,
