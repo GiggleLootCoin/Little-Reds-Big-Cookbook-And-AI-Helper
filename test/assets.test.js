@@ -285,7 +285,8 @@ test('daily featured dish and sweet selections use expanded international queues
   assert.ok(app.includes("title:'100+ International Sweets & Desserts'"));
   assert.ok(app.includes('const dailyRotationIndex = Math.max(0, dailyDayNumber - dailyRotationStartDay)'));
   assert.ok(app.includes('dailySavouryPool[dailyRotationIndex]'));
-  assert.ok(app.includes('const selectedSweetName = dailySweetNames[dailyRotationIndex]') && app.includes('dailySweetNames.find(name => normaliseDailyName(name) !== dailyDishKey)'));
+  assert.ok(app.includes('const queuedDish = dailySavouryPool[dailyRotationIndex]') && app.includes('const queuedSweet = dailySweetPool[dailyRotationIndex]'));
+  assert.ok(app.includes('!dailySavouryNamePattern.test(queuedSweet.name)') && app.includes('normaliseDailyName(queuedSweet.name) !== dailyDishKey'));
   assert.ok(!app.includes('dailyDayNumber % dailySavouryPool.length'));
   assert.ok(!app.includes('dailyDayNumber % dailySweetPool.length'), 'daily selections must never wrap around and repeat old entries');
   assert.ok(app.includes('createFreshDailyConcept'), 'fresh original concepts continue after the published idea queue is used');
