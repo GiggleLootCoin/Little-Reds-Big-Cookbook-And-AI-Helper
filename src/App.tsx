@@ -93,22 +93,19 @@ function showFoodFallback(event: React.SyntheticEvent<HTMLImageElement>) {
 const DAILY_DISH_FALLBACK_IMAGE = 'https://raw.githubusercontent.com/GiggleLootCoin/Little-Reds-Big-Cookbook-And-AI-Helper/main/public/images/tomato-soup.webp';
 function showDailyDishFallback(event: React.SyntheticEvent<HTMLImageElement>) {
   const image = event.currentTarget;
-  const rawFallback = DAILY_DISH_FALLBACK_IMAGE;
-  const localFallback = appImage('images/tomato-soup.webp');
-  if (image.dataset.dailyFallbackStage !== 'raw') {
+  const stage = String(image.dataset.dailyFallbackStage || '');
+  if (stage !== 'raw') {
     image.dataset.dailyFallbackStage = 'raw';
-    image.src = rawFallback;
+    image.src = DAILY_DISH_FALLBACK_IMAGE;
     image.alt = 'Tomato soup';
     return;
   }
-  if (image.dataset.dailyFallbackStage !== 'local') {
+  if (stage !== 'local') {
     image.dataset.dailyFallbackStage = 'local';
-    image.src = localFallback;
+    image.src = appImage('images/tomato-soup.webp');
     image.alt = 'Tomato soup';
     return;
   }
-  // Keep the card visible and labelled if the device is offline; never hide
-  // the entire image element or leave the feature area black.
   image.removeAttribute('src');
   image.alt = 'Tomato soup photograph temporarily unavailable — reconnect to load it';
   image.closest('.daily-pick-photo')?.classList.add('image-unavailable');
