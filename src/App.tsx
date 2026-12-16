@@ -1637,7 +1637,7 @@ function App() {
     // than the black "photograph is being prepared" placeholder.
     const hasExactImage = Boolean(exactFeatureImage);
     const displayName = kind === 'dish' && !hasExactImage ? 'Tomato soup' : name;
-    const image = exactFeatureImage || (kind === 'dish' ? appImage('images/tomato-soup.webp') : '');
+    const image = exactFeatureImage || (kind === 'dish' ? appImage('images/food/recipe-tomato-soup.jpg') : '');
     return {
       id: 'daily-' + kind + '-' + normaliseDailyName(displayName).replace(/\s+/g, '-'),
       name: displayName,
@@ -1674,7 +1674,7 @@ function App() {
       : styleIndex < styles.length
         ? 'Original ' + styles[styleIndex] + ' ' + ingredients[ingredientIndex] + ' ' + formats[formatIndex]
         : 'Original International Sweet Creation ' + dailyDateKey;
-    const image = kind === 'dish' ? appImage('images/tomato-soup.webp') : '';
+    const image = kind === 'dish' ? appImage('images/food/recipe-tomato-soup.jpg') : '';
     return {
       id: 'daily-original-' + kind + '-' + dailyDateKey,
       name,
