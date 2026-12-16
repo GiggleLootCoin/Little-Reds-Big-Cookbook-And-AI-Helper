@@ -94,13 +94,13 @@ const DAILY_DISH_FALLBACK_IMAGE = 'https://raw.githubusercontent.com/GiggleLootC
 function showDailyDishFallback(event: React.SyntheticEvent<HTMLImageElement>) {
   const image = event.currentTarget;
   const stage = String(image.dataset.dailyFallbackStage || '');
-  if (stage !== 'raw') {
+  if (stage === '') {
     image.dataset.dailyFallbackStage = 'raw';
     image.src = DAILY_DISH_FALLBACK_IMAGE;
     image.alt = 'Tomato soup';
     return;
   }
-  if (stage !== 'local') {
+  if (stage === 'raw') {
     image.dataset.dailyFallbackStage = 'local';
     image.src = appImage('images/tomato-soup.webp');
     image.alt = 'Tomato soup';
