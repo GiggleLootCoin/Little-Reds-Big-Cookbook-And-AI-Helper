@@ -1670,17 +1670,22 @@ function App() {
   };
   const dailySavouryPool = dailySavouryNames.map((name, index) => makeDailyInspiration(name, 'dish', index));
   const dailySweetPool = dailySweetNames.map((name, index) => makeDailyInspiration(name, 'sweet', index));
-  const kitchenDishOfDay = dailySavouryPool[dailyRotationIndex] || createFreshDailyConcept('dish', dailyRotationIndex);
-  // Keep the two daily feature slots distinct even if a future content edit
-  // accidentally introduces an overlapping name or a pool index falls back.
+  // Validate the selected item at the point of display as well as when building
+  // the queues. This prevents a misclassified collection entry becoming a daily dish.
+  const queuedDish = dailySavouryPool[dailyRotationIndex];
+  const kitchenDishOfDay = queuedDish && !dailySweetNamePattern.test(queuedDish.name) && !dailySavouryNamePattern.test(queuedDish.name)
+    ? queuedDish
+    : createFreshDailyConcept('dish', dailySavouryNames.length + dailyRotationIndex);
   const dailyDishKey = normaliseDailyName(kitchenDishOfDay?.name || '');
-  const selectedSweetName = dailySweetNames[dailyRotationIndex] &&
-    normaliseDailyName(dailySweetNames[dailyRotationIndex]) !== dailyDishKey
-      ? dailySweetNames[dailyRotationIndex]
-      : dailySweetNames.find(name => normaliseDailyName(name) !== dailyDishKey);
-  const sweetTreatOfDay = selectedSweetName
-    ? makeDailyInspiration(selectedSweetName, 'sweet', dailyRotationIndex)
-    : createFreshDailyConcept('sweet', dailyRotationIndex);
+  const queuedSweet = dailySweetPool[dailyRotationIndex];
+  // Never search backwards for an old sweet: that silently repeats an earlier day.
+  // If today's queued sweet is invalid or overlaps the dish, generate a fresh
+  // date-specific original instead.
+  const sweetTreatOfDay = queuedSweet && dailySweetNamePattern.test(queuedSweet.name) &&
+    !dailySavouryNamePattern.test(queuedSweet.name) &&
+    normaliseDailyName(queuedSweet.name) !== dailyDishKey
+      ? queuedSweet
+      : createFreshDailyConcept('sweet', dailySweetNames.length + dailyRotationIndex + 1);
   const openDailyFeature = (recipe: any) => {
     void trackCookbookUse();
     if (recipe.isInspirationOnly) {
