@@ -1551,8 +1551,8 @@ function App() {
     const name = String(recipe.name || '');
     return Boolean(recipe.image) && dailySweetNamePattern.test(name) && !dailySavouryNamePattern.test(name);
   });
-  const dailySavouryNames = uniqueDailyNames(dailySavouryCandidates.map(recipe => recipe.name), new Set());
-  const dailySweetNames = uniqueDailyNames(dailySweetCandidates.map(recipe => recipe.name), new Set());
+  const dailySavouryNames = [...new Set(dailySavouryCandidates.map(recipe => String(recipe.name || '').trim()).filter(Boolean))];
+  const dailySweetNames = [...new Set(dailySweetCandidates.map(recipe => String(recipe.name || '').trim()).filter(Boolean))];
   const dailyRotationStartDay = Math.floor(Date.UTC(2026, 11, 14) / 86400000);
   const dailyRotationIndex = Math.max(0, dailyDayNumber - dailyRotationStartDay);
   // Build the homepage slideshow from the locally bundled, high-resolution finished-dish
