@@ -555,7 +555,10 @@ async function generateVexaImage(prompt: string, req: Request, fastFallback = fa
   const headers: Record<string, string> = { "Content-Type": "application/json", Accept: "application/json" };
   if (/^[0-9a-fA-F:.]{3,64}$/.test(forwardedIp)) headers["x-forwarded-for"] = forwardedIp;
   const failures: string[] = [];
-  const imageModels = fastFallback ? ["flux"] : ["flux", "hd"];
+  // Vexa publishes its active image model IDs in /models?type=image. Try
+  // several currently documented free backends in order, so one provider/model
+  // outage does not take the whole in-app generator down.
+  const imageModels = fastFallback ? ["flux", "turbo-img"] : ["flux", "turbo-img", "kontext", "hd"];
   for (const model of imageModels) {
     try {
       const response = await fetch(VEXA_IMAGE_API, {
@@ -566,15 +569,12 @@ async function generateVexaImage(prompt: string, req: Request, fastFallback = fa
           model,
           ...(model === "hd" ? { preference: "quality" } : {}),
         }),
-        signal: AbortSignal.timeout(fastFallback ? 12000 : 45000),
+        signal: AbortSignal.timeout(fastFallback ? 18000 : 35000),
       });
       const result: any = await response.json().catch(() => ({}));
       if (response.status === 429) {
-        return reply({
-          error: "Vexa’s free image service has temporarily rate-limited this connection. No payment was made. Please wait before trying again, or use the free external image generator.",
-          externalUrl: "https://freewebimage.com/",
-          providerUrl: "https://vexa-ai.pages.dev/",
-        }, 429);
+        failures.push("Vexa model " + model + " was rate-limited (HTTP 429); checking another available free model.");
+        continue;
       }
       if (!response.ok || result?.success !== true || typeof result?.proxy_url !== "string") {
         failures.push(String(result?.error || result?.detail || "Vexa model " + model + " returned HTTP " + response.status).slice(0, 180));
