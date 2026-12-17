@@ -680,7 +680,7 @@ async function generateVexaImage(prompt: string, req: Request, fastFallback = fa
   // Pollinations anonymous classic endpoint: no account/key, but rate-limited per IP and may watermark.
   try {
     const url = "https://image.pollinations.ai/prompt/" + encodeURIComponent(prompt.slice(0, 1800)) + "?width=768&height=768&safe=true&nologo=true";
-    const response = await fetch(url, { headers: { "Accept": "image/jpeg,image/png,image/webp", "User-Agent": "LittleRedsCookbook/1.0" }, signal: AbortSignal.timeout(45000) });
+    const response = await fetch(url, { headers: { "Accept": "image/jpeg,image/png,image/webp", "User-Agent": "LittleRedsCookbook/1.0" }, signal: AbortSignal.timeout(30000) });
     const bytes = new Uint8Array(await response.arrayBuffer());
     const headerMime = (response.headers.get("content-type") || "").split(";")[0].toLowerCase();
     let mimeType = "";
