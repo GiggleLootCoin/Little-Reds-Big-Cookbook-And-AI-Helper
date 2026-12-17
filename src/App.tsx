@@ -1644,7 +1644,17 @@ function App() {
     ['tomato and lentil soup', 'https://images.ctfassets.net/4l94cdu8i7xu/7JvRw5LwdedrN3NdV59McY/13e1ffd6d0ca590620b04ea6b1b0e99a/Tomaattinen_linssikeitto_1400x800px.jpg?f=CENTER&fit=fill&h=800&q=75&w=1400'],
     ['rice pudding', 'https://assets.nextorder.co/menu-items/884vKj0tDNG6hfquABoL/generated_1764916228489.png'],
   ]);
-  const dailySweetPhotoPool = [\n    'images/food/sweet-churros-food.jpg', 'images/food/sweet-crepes.jpg',\n    'images/food/sweet-baklava.jpg', 'images/food/sweet-cannoli.jpg',\n    'images/food/sweet-welsh-cakes.jpg', 'images/food/sweet-shortbread.jpg',\n    'images/food/sweet-brigadeiros.jpg', 'images/food/sweet-coconut-ladoo.jpg',\n    'images/food/stuffed-apple-dumplings.jpg', 'images/food/stuffed-molten-chocolate-cakes.jpg',\n    'images/food/recipe-apple-crumble.jpg', 'images/food/recipe-pancakes.jpg',\n    'images/food/recipe-banana-bread.jpg'\n  ];\n  const dailySweetPhoto = (index: number) => appImage(dailySweetPhotoPool[((dailyDayNumber + index) % dailySweetPhotoPool.length + dailySweetPhotoPool.length) % dailySweetPhotoPool.length]);\n  const dailyKnownRecipeByName = new Map(data.map(recipe => [normaliseDailyName(recipe.name), recipe]));
+  const dailySweetPhotoPool = [
+    'images/food/sweet-churros-food.jpg', 'images/food/sweet-crepes.jpg',
+    'images/food/sweet-baklava.jpg', 'images/food/sweet-cannoli.jpg',
+    'images/food/sweet-welsh-cakes.jpg', 'images/food/sweet-shortbread.jpg',
+    'images/food/sweet-brigadeiros.jpg', 'images/food/sweet-coconut-ladoo.jpg',
+    'images/food/stuffed-apple-dumplings.jpg', 'images/food/stuffed-molten-chocolate-cakes.jpg',
+    'images/food/recipe-apple-crumble.jpg', 'images/food/recipe-pancakes.jpg',
+    'images/food/recipe-banana-bread.jpg'
+  ];
+  const dailySweetPhoto = (index: number) => appImage(dailySweetPhotoPool[((dailyDayNumber + index) % dailySweetPhotoPool.length + dailySweetPhotoPool.length) % dailySweetPhotoPool.length]);
+  const dailyKnownRecipeByName = new Map(data.map(recipe => [normaliseDailyName(recipe.name), recipe]));
   const makeDailyInspiration = (name: string, kind: 'dish' | 'sweet', index: number): any => {
     const dailyKey = normaliseDailyName(name);
     const knownRecipe = dailyKnownRecipeByName.get(dailyKey);
@@ -4059,7 +4069,6 @@ function App() {
         <span>Created by LittleRedBigSmile</span>
         <span>Good food. Big flavours. Useful ideas. Your kitchen, your way.</span>
         <a href="https://m.youtube.com/channel/UCESaIz5i9XJp1Gk7OV_l28g" target="_blank" rel="noopener noreferrer">About the creator</a>
-        <button type="button" className="text-link" onClick={() => { setPage('ownership'); window.scrollTo({top:0,behavior:'smooth'}); }}>Legal &amp; Ownership Protection</button>
         <button type="button" className="text-link" onClick={() => { setPage('ownership'); window.scrollTo({top:0,behavior:'smooth'}); }}>Legal &amp; Ownership Protection</button>
         <a href={appImage('references.html')} target="_blank" rel="noopener noreferrer">Food, growing &amp; wellbeing references</a>
       </footer>
