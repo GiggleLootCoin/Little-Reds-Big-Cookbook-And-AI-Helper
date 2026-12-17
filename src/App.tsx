@@ -1644,7 +1644,9 @@ function App() {
     // Preserve the selected recipe title. A fallback photograph is only illustrative;
     // changing the title to Tomato soup silently served the wrong daily recipe.
     const displayName = name;
-    const image = exactFeatureImage || ''; // Never pair an unrelated stock photograph with a different recipe title.
+    // Use a locally bundled, category-appropriate serving photograph when no exact-title image exists.
+    // These are clearly illustrative rather than presented as an exact photograph of the named recipe.
+    const image = exactFeatureImage || appImage(kind === 'sweet' ? 'images/food/photo-1565958011703-44f9829ba187.webp' : 'images/food/photo-1504674900247-0877df9cc836.webp');
     return {
       id: 'daily-' + kind + '-' + normaliseDailyName(displayName).replace(/\s+/g, '-'),
       name: displayName,
@@ -1679,7 +1681,8 @@ function App() {
     const name = styleIndex < styles.length
       ? 'Original ' + styles[styleIndex] + ' ' + ingredients[ingredientIndex] + ' ' + formats[formatIndex]
       : 'Original International ' + (kind === 'sweet' ? 'Sweet Treat ' : 'Savoury Dish ') + dailyDateKey;
-    const image = ''; // A missing exact photograph is safer than a misleading one.
+    // Keep both daily cards visually complete with locally bundled category-matched serving inspiration.
+    const image = appImage(kind === 'sweet' ? 'images/food/photo-1565958011703-44f9829ba187.webp' : 'images/food/photo-1504674900247-0877df9cc836.webp');
     return {
       id: 'daily-original-' + kind + '-' + dailyDateKey,
       name,
