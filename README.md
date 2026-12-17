@@ -1,6 +1,7 @@
 # Little Red’s Big Cookbook And AI Helper
 
 <!-- One-time owner-requested free live integration verification: [full-smoke] [live-smoke] [image-smoke] [horde-smoke]. -->
+<!-- Re-run after extending free AI provider timeouts: [provider-smoke] [ai-fallback-smoke]. -->
 
 **Created and independently maintained by LittleRedBigSmile (Red).**
 
