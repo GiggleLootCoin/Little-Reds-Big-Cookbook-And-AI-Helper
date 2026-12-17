@@ -745,7 +745,7 @@ Deno.serve(async (req: Request) => {
             : /Gemini returned HTTP 503|Gemini returned HTTP 502/i.test(primaryMessage)
               ? "provider overloaded"
               : "primary provider unavailable";
-        console.warn("cookbook-ai: Gemini unavailable; trying Vexa first, then Kilo Auto Free.");
+        console.warn("cookbook-ai: Gemini unavailable; trying Vexa first, then Kilo Auto Free, then OVHcloud.");
         try {
           const fallback = await freeChatFallback(incomingMessages, system);
           return reply({ answer: fallback.answer, sources: [], mode: fallback.provider + "-fallback", fallbackReason });
