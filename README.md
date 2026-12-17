@@ -1,12 +1,5 @@
 # Little Red’s Big Cookbook And AI Helper
 
-<!-- One-time owner-requested free live integration verification: [full-smoke] [live-smoke] [image-smoke] [horde-smoke]. -->
-<!-- Re-run after extending free AI provider timeouts: [provider-smoke] [ai-fallback-smoke]. -->
-<!-- Run complete owner-requested live verification after test-fixture correction. -->
-<!-- Direct provider diagnostics now run before the Edge fallback probe. -->
-<!-- Run the complete live suite against the third OVHcloud fallback. -->
-<!-- Re-run full checks after adding the Vexa visual backup for photo analysis. -->
-
 **Created and independently maintained by LittleRedBigSmile (Red).**
 
 A free, phone-first cookbook and creative cooking community. It brings recipes, ingredient discovery, practical kitchen tools, daily food inspiration, an AI Helper and a place to share cooking ideas together.
