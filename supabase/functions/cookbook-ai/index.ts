@@ -608,7 +608,7 @@ async function generateHordeImage(prompt: string): Promise<Response> {
   });
 }
 
-async function generateVexaImage(prompt: string, req: Request, fastFallback = false): Promise<Response> {
+async function generateVexaImage(prompt: string, req: Request, fastFallback = false, allowCommunityFallback = false): Promise<Response> {
   const forwardedIp = req.headers.get("cf-connecting-ip") || req.headers.get("x-real-ip") || req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "";
   const headers: Record<string, string> = { "Content-Type": "application/json", Accept: "application/json" };
   if (/^[0-9a-fA-F:.]{3,64}$/.test(forwardedIp)) headers["x-forwarded-for"] = forwardedIp;
@@ -697,15 +697,24 @@ async function generateVexaImage(prompt: string, req: Request, fastFallback = fa
   } catch (error) {
     failures.push("Pollinations fallback: " + String(error instanceof Error ? error.message : error).slice(0, 160));
   }
-  // Community worker queue is another no-cost fallback.
-  try {
-    const communityImage = await generateHordeImage(prompt);
-    if (communityImage.ok) return communityImage;
-    const details = await communityImage.json().catch(() => ({}));
-    return reply({ error: "Free in-app image providers temporarily unavailable. " + failures.slice(0, 3).join("; ") + " AI Horde: " + String(details?.error || "community queue busy"), externalUrl: "https://freewebimage.com/", providerUrl: "https://vexa-ai.pages.dev/", communityUrl: "https://aihorde.net/generate/image" }, 502);
-  } catch (error) {
-    return reply({ error: "Free in-app image providers temporarily unavailable. " + failures.slice(0, 3).join("; ") + " " + String(error instanceof Error ? error.message : error).slice(0, 180), externalUrl: "https://freewebimage.com/", providerUrl: "https://vexa-ai.pages.dev/", communityUrl: "https://aihorde.net/generate/image" }, 502);
+  // AI Horde is a community volunteer service. Send the prompt there only
+  // when the visitor explicitly enabled that privacy/queue fallback.
+  if (allowCommunityFallback) {
+    try {
+      const communityImage = await generateHordeImage(prompt);
+      if (communityImage.ok) return communityImage;
+      const details = await communityImage.json().catch(() => ({}));
+      failures.push("AI Horde: " + String(details?.error || "community queue busy").slice(0, 180));
+    } catch (error) {
+      failures.push("AI Horde: " + String(error instanceof Error ? error.message : error).slice(0, 180));
+    }
   }
+  return reply({
+    error: "The free in-app image services could not complete this request. " + failures.slice(0, 4).join("; "),
+    externalUrl: "https://freewebimage.com/",
+    providerUrl: "https://vexa-ai.pages.dev/",
+    ...(allowCommunityFallback ? { communityUrl: "https://aihorde.net/generate/image" } : {}),
+  }, 502);
 }
 
 Deno.serve(async (req: Request) => {
@@ -951,11 +960,10 @@ Deno.serve(async (req: Request) => {
     if (route === "/api/generate-image") {
       const prompt = cleanText(payload.prompt, 1000).trim();
       if (!prompt) return reply({ error: "Please describe the image you want to create." }, 400);
-      // Always try the complete free-provider chain automatically. The image
-      // generator already includes Vexa model rotation, Pollinations and Horde.
-      // Calling Horde a second time here used to duplicate a long queue wait
-      // after the first Horde attempt had already timed out.
-      return await generateVexaImage(prompt, req, true);
+      // Automatically rotate through the in-app Vexa models and Pollinations.
+      // Send the prompt to the community worker queue only after the visitor
+      // has explicitly enabled that fallback in the Creative Studio.
+      return await generateVexaImage(prompt, req, true, payload.allowCommunityFallback === true);
     }
 
     return reply({ error: "Unknown AI route: " + route }, 404);
