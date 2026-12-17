@@ -600,15 +600,14 @@ test('mobile smoke tests verify the native install prompt, service worker and sp
 });
 
 
-test('Dish of the Day excludes desserts and sweet bakes', async () => {
+test('Dish of the Day uses photo-verified savoury recipes and excludes desserts', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   assert.ok(app.includes("'molten-lava-cake', 'molten_lava_cake'"));
   assert.ok(app.includes('const dessertNamePattern ='));
-  assert.ok(app.includes("const recipeLabel = String(recipe.name || recipe.id || '')"));
-  assert.ok(app.includes('!dessertNamePattern.test(recipeLabel)'));
+  assert.ok(app.includes('const dailySavouryCandidates = [...recipeData, ...stuffedDishes]'));
+  assert.ok(app.includes("!dessertNamePattern.test(name) && !dailySweetNamePattern.test(name)"));
   assert.ok(app.includes('const dailySweetPool = dailySweetNames.map'));
-  assert.ok(app.includes('const dailyRotationIndex = Math.max(0, dailyDayNumber - dailyRotationStartDay)'));
-  assert.ok(!app.includes('dailyDayNumber % dailySweetPool.length'));
+  assert.ok(app.includes('const dailyDishIndex = dailyRotationIndex % dailySavouryPool.length'));
 });
 
 test('cookbook language keeps the creator-neutral AI Helper wording and avoids excluded terms', async () => {
