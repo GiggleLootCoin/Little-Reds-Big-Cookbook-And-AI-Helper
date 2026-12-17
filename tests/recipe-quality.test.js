@@ -93,33 +93,28 @@ test('every stuffed recipe has a unique local dish photograph', () => {
   }
 });
 
-test('daily dish and sweet treat use separate expanded no-repeat international queues', () => {
+test('daily features rotate every 24 hours using exact, locally bundled recipe photographs', () => {
   const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
-  assert.ok(app.includes('const dailySavouryNames = uniqueDailyNames(['));
-  assert.ok(app.includes('const dailySweetNames = uniqueDailyNames(['));
-  assert.ok(app.includes('const dailySweetExclusions = new Set(['));
-  assert.ok(app.includes('...dailySavouryNames.map(normaliseDailyName)'));
-  assert.ok(app.includes('], dailySweetExclusions);'));
-  assert.ok(app.includes('dailySavouryPool[dailyRotationIndex]'));
-  assert.ok(app.includes('const dailyDishKey = normaliseDailyName(kitchenDishOfDay?.name || \'\')'));
-  assert.ok(app.includes('const queuedDish = dailySavouryPool[dailyRotationIndex]'));
-  assert.ok(app.includes('const queuedSweet = dailySweetPool[dailyRotationIndex]'));
-  assert.ok(app.includes('Never search backwards for an old sweet'));
-  assert.ok(app.includes('!dailySavouryNamePattern.test(queuedSweet.name)'));
-  assert.ok(app.includes('normaliseDailyName(queuedSweet.name) !== dailyDishKey'));
-   assert.ok(app.includes("appImage(kind === 'sweet' ? 'images/food/photo-1565958011703-44f9829ba187.webp' : 'images/food/photo-1504674900247-0877df9cc836.webp')"), 'daily features must always have a locally bundled category-appropriate serving photograph');
-   assert.ok(app.includes('Illustrative savoury serving photograph for '));
-   assert.ok(app.includes('Illustrative sweet serving photograph for '));
+  assert.ok(app.includes('const dailySavouryCandidates = [...recipeData, ...stuffedDishes]'));
+  assert.ok(app.includes('const dailySweetCandidates = [...sweetTreats, ...recipeData]'));
+  assert.ok(app.includes('Boolean(recipe.image)'));
+  assert.ok(app.includes('const dailyDishIndex = dailyRotationIndex % dailySavouryPool.length'));
+  assert.ok(app.includes('const dailySweetIndex = dailyRotationIndex % dailySweetPool.length'));
+  assert.ok(app.includes('const kitchenDishOfDay = dailySavouryPool[dailyDishIndex]'));
+  assert.ok(app.includes('const sweetTreatOfDay = dailySweetPool[dailySweetIndex]'));
+  assert.ok(app.includes("throw new Error('Daily ' + kind + ' is missing its verified recipe photograph: ' + name)"));
+  assert.ok(app.includes("return { ...knownRecipe, isInspirationOnly: false, illustrativeImage: false }"));
+  assert.ok(app.includes('const nextMidnight = Date.UTC('), 'daily selections must refresh at the UTC day boundary');
+  assert.ok(app.includes('window.addEventListener(\'pageshow\', refreshDailyDate)'));
+  assert.ok(!app.includes('dailyFeaturePhotoByName'));
   assert.ok(!app.includes('DAILY_DISH_FALLBACK_IMAGE'));
   assert.ok(!app.includes('dailySweetPhoto('));
-  assert.ok(!app.includes("? 'Tomato soup'"), 'an exhausted dish queue must not silently revert to tomato soup');
-  assert.ok(app.includes("A matching photograph for ' + kitchenDishOfDay.name + ' is not available yet"));
-  assert.ok(app.includes('...ideaCollections[4].items'));
-  assert.ok(app.includes('...ideaCollections[5].items'));
-  assert.ok(!app.includes('dailyDayNumber % dailySavouryPool.length'));
-  assert.ok(!app.includes('dailyDayNumber % dailySweetPool.length'));
-  assert.ok(app.includes('createFreshDailyConcept'));
+  assert.ok(!app.includes('createFreshDailyConcept(\'sweet\''));
+  assert.ok(!app.includes('createFreshDailyConcept(\'dish\''));
+  assert.ok(!app.includes('photo-1565958011703-44f9829ba187.webp'));
+  assert.ok(!app.includes('photo-1504674900247-0877df9cc836.webp'));
 });
+
 test('ingredient finder uses whole words rather than accidental partial matches', () => {
   const recipes = [
     { id: 'eggplant', name: 'Aubergine Bake', tags: ['aubergine'], ingredients: ['1 aubergine'] },
