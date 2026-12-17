@@ -677,25 +677,34 @@ async function generateVexaImage(prompt: string, req: Request, fastFallback = fa
       failures.push(error instanceof Error ? error.message.slice(0, 180) : "Vexa image provider request failed.");
     }
   }
-  // Automatic no-cost community fallback: do not make visitors choose another provider
-  // when Vexa is rate-limited or offline. Horde may still be busy; report that clearly.
+  // Pollinations anonymous classic endpoint: no account/key, but rate-limited per IP and may watermark.
+  try {
+    const url = "https://image.pollinations.ai/prompt/" + encodeURIComponent(prompt.slice(0, 1800)) + "?width=768&height=768&safe=true&nologo=true";
+    const response = await fetch(url, { headers: { "Accept": "image/jpeg,image/png,image/webp", "User-Agent": "LittleRedsCookbook/1.0" }, signal: AbortSignal.timeout(45000) });
+    const bytes = new Uint8Array(await response.arrayBuffer());
+    const headerMime = (response.headers.get("content-type") || "").split(";")[0].toLowerCase();
+    let mimeType = "";
+    if (bytes.length >= 8 && bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47) mimeType = "image/png";
+    else if (bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) mimeType = "image/jpeg";
+    else if (bytes.length >= 12 && bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[8] === 0x57 && bytes[9] === 0x45 && bytes[10] === 0x42 && bytes[11] === 0x50) mimeType = "image/webp";
+    else if (["image/png", "image/jpeg", "image/webp"].includes(headerMime) && bytes.length > 1000) mimeType = headerMime;
+    if (response.ok && mimeType && bytes.length <= 9000000) {
+      let binary = "";
+      for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, Math.min(i + 0x8000, bytes.length)));
+      return reply({ done: true, image: btoa(binary), mimeType, mode: "pollinations-free-classic", model: "Pollinations Sana", source: "Pollinations free classic endpoint" });
+    }
+    failures.push("Pollinations returned HTTP " + response.status + " or a non-image/rate-limit response.");
+  } catch (error) {
+    failures.push("Pollinations fallback: " + String(error instanceof Error ? error.message : error).slice(0, 160));
+  }
+  // Community worker queue is another no-cost fallback.
   try {
     const communityImage = await generateHordeImage(prompt);
     if (communityImage.ok) return communityImage;
-    const communityDetails = await communityImage.json().catch(() => ({}));
-    return reply({
-      error: "The built-in free image providers are temporarily unavailable. Vexa: " + failures.slice(0, 2).join("; ") + " AI Horde: " + String(communityDetails?.error || "community queue busy"),
-      externalUrl: "https://freewebimage.com/",
-      providerUrl: "https://vexa-ai.pages.dev/",
-      communityUrl: "https://aihorde.net/generate/image",
-    }, 502);
+    const details = await communityImage.json().catch(() => ({}));
+    return reply({ error: "Free in-app image providers temporarily unavailable. " + failures.slice(0, 3).join("; ") + " AI Horde: " + String(details?.error || "community queue busy"), externalUrl: "https://freewebimage.com/", providerUrl: "https://vexa-ai.pages.dev/", communityUrl: "https://aihorde.net/generate/image" }, 502);
   } catch (error) {
-    return reply({
-      error: "The built-in free image providers are temporarily unavailable. " + String(error instanceof Error ? error.message : error).slice(0, 180),
-      externalUrl: "https://freewebimage.com/",
-      providerUrl: "https://vexa-ai.pages.dev/",
-      communityUrl: "https://aihorde.net/generate/image",
-    }, 502);
+    return reply({ error: "Free in-app image providers temporarily unavailable. " + failures.slice(0, 3).join("; ") + " " + String(error instanceof Error ? error.message : error).slice(0, 180), externalUrl: "https://freewebimage.com/", providerUrl: "https://vexa-ai.pages.dev/", communityUrl: "https://aihorde.net/generate/image" }, 502);
   }
 }
 
