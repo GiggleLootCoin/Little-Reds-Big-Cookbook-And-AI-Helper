@@ -225,7 +225,7 @@ async function gemini(contents: any[], opts: { system?: string; thinkingLevel?: 
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(body),
-          signal: AbortSignal.timeout(55000),
+          signal: AbortSignal.timeout(35000),
         },
       );
     } catch (error) {
@@ -241,7 +241,7 @@ async function gemini(contents: any[], opts: { system?: string; thinkingLevel?: 
     const raw = await response.text();
     if (!response.ok) {
       lastFailure = "Gemini returned HTTP " + response.status + ": " + raw.slice(0, 500);
-      if ([502, 503].includes(response.status) && index < models.length - 1) {
+      if ([502, 503, 504].includes(response.status) && index < models.length - 1) {
         console.warn("cookbook-ai: Gemini 3.8 Flash is temporarily unavailable; trying the free Flash-Lite fallback.");
         continue;
       }
@@ -846,7 +846,7 @@ Deno.serve(async (req: Request) => {
           requestFailure = "HTTP " + attempt.status;
           // Try the faster Lite voice model only for transient overload/gateway errors.
           // A 429 quota response must not trigger a second request against an exhausted allowance.
-          if (attempt.status !== 503 && attempt.status !== 502) break;
+          if (attempt.status !== 503 && attempt.status !== 502 && attempt.status !== 504) break;
         } catch (error) {
           requestFailure = error instanceof Error ? error.message : "Voice provider request failed.";
           response = null;
