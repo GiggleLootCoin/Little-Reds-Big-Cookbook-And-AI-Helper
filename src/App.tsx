@@ -1578,8 +1578,8 @@ function App() {
   };
   const dailySavouryNames = uniqueDailyNames([
     ...ideaCollections[0].items,
-    ...ideaCollections[3].items.filter(name => !dailySweetNamePattern.test(name)),
-    ...ideaCollections[4].items,
+    ...ideaCollections[3].items.filter(name => !dailySweetNamePattern.test(name) && !dailySavouryNamePattern.test(name)),
+    ...ideaCollections[4].items.filter(name => !dailySweetNamePattern.test(name) && !dailySavouryNamePattern.test(name)),
   ], previouslyFeaturedDishNames);
   // A recipe must never appear in both daily feature queues. Exclude every
   // savoury candidate by its normalised name, not just the small curated recipe list.
@@ -1589,9 +1589,9 @@ function App() {
   ]);
   const dailySweetNames = uniqueDailyNames([
     ...ideaCollections[1].items.filter(name => dailySweetNamePattern.test(name) && !dailySavouryNamePattern.test(name)),
-    ...ideaCollections[2].items.filter(name => !dailySavouryNamePattern.test(name)),
+    ...ideaCollections[2].items.filter(name => dailySweetNamePattern.test(name) && !dailySavouryNamePattern.test(name)),
     ...ideaCollections[3].items.filter(name => dailySweetNamePattern.test(name) && !dailySavouryNamePattern.test(name)),
-    ...ideaCollections[5].items.filter(name => !dailySavouryNamePattern.test(name)),
+    ...ideaCollections[5].items.filter(name => dailySweetNamePattern.test(name) && !dailySavouryNamePattern.test(name)),
   ], dailySweetExclusions);
   const dailyRotationStartDay = Math.floor(Date.UTC(2026, 11, 14) / 86400000);
   const dailyRotationIndex = Math.max(0, dailyDayNumber - dailyRotationStartDay);
@@ -1662,11 +1662,12 @@ function App() {
     // Daily feature cards must never point at a missing local file. A known
     // recipe keeps its own image only when it has one; otherwise the dish card
     // switches to the verified bundled tomato-soup photograph and matching title.
-    if (knownRecipe && (exactFeatureImage || (kind === 'sweet' && knownRecipe.image))) {
+    if (knownRecipe && (exactFeatureImage || knownRecipe.image)) {
       return exactFeatureImage ? { ...knownRecipe, image: exactFeatureImage } : knownRecipe;
     }
-    const hasExactImage = Boolean(exactFeatureImage);
-    const displayName = kind === 'dish' && !hasExactImage ? 'Tomato soup' : name;
+    // Preserve the selected recipe title. A fallback photograph is only illustrative;
+    // changing the title to Tomato soup silently served the wrong daily recipe.
+    const displayName = name;
     const image = exactFeatureImage || (kind === 'dish' ? DAILY_DISH_FALLBACK_IMAGE : dailySweetPhoto(index));
     return {
       id: 'daily-' + kind + '-' + normaliseDailyName(displayName).replace(/\s+/g, '-'),
