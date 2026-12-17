@@ -359,7 +359,7 @@ async function askSupabaseGemini(messages: Array<{ role: string; content: string
   });
   const result = await response.json().catch(() => ({}));
   const providerDetail = String(result?.error || result?.detail || '');
-  if (result?.mode === 'kilo-fallback' || result?.mode === 'vexa-fallback') {
+  if (result?.mode === 'kilo-fallback' || result?.mode === 'vexa-fallback' || result?.mode === 'ovh-fallback') {
     markGeminiCooldown(String(result?.fallbackReason || 'primary provider unavailable'), 60 * 1000);
   } else if (response.status === 429) markGeminiCooldown(providerDetail, 10 * 60 * 1000);
   else if ([500, 502, 503, 504].includes(response.status)) {
