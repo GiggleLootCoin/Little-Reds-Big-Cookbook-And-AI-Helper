@@ -425,11 +425,15 @@ test('sign-up and password recovery do not impose a custom password minimum or d
   assert.ok(auth.includes('supabase.auth.updateUser({ password: newPassword })'));
 });
 test('photo analysis has timed Gemini and verified Vexa visual fallback', () => {
+  const edge = readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
   assert.ok(platform.includes('async function askVexaImage'));
   assert.ok(platform.includes("https://vexa-ai.pages.dev/visual"));
   assert.ok(platform.includes("mode: 'vexa-photo-analysis'"));
   assert.ok(platform.includes('Photo analysis is temporarily unavailable.'));
   assert.ok(!platform.includes('askKiloImage'));
+  assert.ok(platform.includes('askVexaImage'));
+  assert.ok(edge.includes('async function vexaImageAnalysis'));
+  assert.ok(edge.includes('mode: "vexa-image-analysis"'));
 });
 
 
