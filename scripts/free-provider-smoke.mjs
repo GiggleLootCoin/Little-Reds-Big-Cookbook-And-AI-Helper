@@ -28,7 +28,7 @@ const edgeFallbackResponse = await fetch(supabase + '/functions/v1/cookbook-ai',
       ],
     },
   }),
-  signal: AbortSignal.timeout(30000),
+  signal: AbortSignal.timeout(50000),
 });
 const edgeFallback = await edgeFallbackResponse.json().catch(() => ({}));
 if (!edgeFallbackResponse.ok || !['kilo-fallback', 'vexa-fallback'].includes(edgeFallback.mode) ||
