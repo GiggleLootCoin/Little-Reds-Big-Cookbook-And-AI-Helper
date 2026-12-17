@@ -817,7 +817,7 @@ test('server-side AI route tries Vexa first and Kilo backup when Gemini is unava
   assert.ok(edge.includes('https://vexa-ai.pages.dev/chat'));
   assert.ok(edge.includes('model: "vexa"'));
   assert.ok(edge.includes('mode: "kilo-fallback"') || edge.includes('fallback.provider + "-fallback"'));
-  assert.ok(edge.includes('Gemini unavailable; trying Vexa first, then Kilo Auto Free.'));
+  assert.ok(edge.includes('Gemini unavailable; trying Vexa first, then Kilo Auto Free, then OVHcloud.'));
   assert.ok(edge.includes('async function ovhChatFallback'));
   assert.ok(edge.includes('https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions'));
   assert.ok(edge.includes('model: "Qwen3.5-397B-A17B"'));
