@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 // One-off owner-approved live integration verification trigger.
+// Re-run full suite after live fallback mode and photo backup fixes.
 
 const platform = await readFile(new URL('../src/platform.ts', import.meta.url), 'utf8');
 
