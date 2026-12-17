@@ -1,4 +1,4 @@
-// [provider-smoke] Verify free keyless search, Kilo Auto Free, and the Vexa chat backup.
+// [provider-smoke] Verify free keyless search and the Vexa, Kilo and OVHcloud chat fallbacks.
 const origin = 'https://gigglelootcoin.github.io';
 const supabase = 'https://rdwatjuozsvykkzpoqdw.supabase.co';
 const publishableKey = 'sb_publishable_QSgJJB_LAF_gvJT-caLPXA_tqnMBt-H';
@@ -115,7 +115,7 @@ const edgeFallbackResponse = await fetch(supabase + '/functions/v1/cookbook-ai',
   signal: AbortSignal.timeout(50000),
 });
 const edgeFallback = await edgeFallbackResponse.json().catch(() => ({}));
-if (!edgeFallbackResponse.ok || !['kilo-fallback', 'vexa-fallback'].includes(edgeFallback.mode) ||
+if (!edgeFallbackResponse.ok || !['kilo-fallback', 'vexa-fallback', 'ovh-fallback'].includes(edgeFallback.mode) ||
     typeof edgeFallback.answer !== 'string' || !edgeFallback.answer.includes('LIVE_EDGE_FALLBACK_OK')) {
   throw new Error('Supabase free AI fallback failed: HTTP ' + edgeFallbackResponse.status + ' ' + (edgeFallback.error || 'No usable answer returned.'));
 }
