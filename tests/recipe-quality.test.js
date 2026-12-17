@@ -234,16 +234,15 @@ test('AI Helper describes the live search that is actually implemented', () => {
   assert.ok(!app.includes('live web search is not currently enabled in this free-only build'));
 });
 
-test('daily dish excludes previously featured recipes and uses new inspiration titles', async () => {
+test('daily dish uses only savoury recipes with their own real photographs', async () => {
   const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
   assert.ok(app.includes('const dessertNamePattern ='));
-  assert.ok(app.includes("const recipeLabel = String(recipe.name || recipe.id || '')"));
-  assert.ok(app.includes('!dessertNamePattern.test(recipeLabel)'));
-  assert.ok(app.includes("'molten-lava-cake'"));
-  assert.ok(app.includes('previouslyFeaturedDishNames'));
-  assert.ok(app.includes('previouslyFeaturedSweetNames'));
+  assert.ok(app.includes('const dailySavouryCandidates = [...recipeData, ...stuffedDishes]'));
+  assert.ok(app.includes('Boolean(recipe.image)'));
+  assert.ok(app.includes('!dessertNamePattern.test(name)'));
   assert.ok(app.includes('uniqueDailyNames'));
   assert.ok(app.includes('dailyRotationStartDay'));
+  assert.ok(app.includes('const kitchenDishOfDay = dailySavouryPool[dailyDishIndex]'));
 });
 
 test('food photo resolver serves locally bundled food images', async () => {
@@ -285,19 +284,4 @@ test('daily homepage food photographs change in four-image non-overlapping daily
   assert.equal(photoIds.length, 28);
   assert.equal(new Set(photoIds).size, 28);
   assert.ok(app.includes('((dailyDayNumber % Math.floor(dailyEditorialPhotoPool.length / 4)) * 4) - dailyDayNumber'));
-  assert.ok(app.includes('const dailySweetPool = dailySweetNames.map'));
-  assert.ok(app.includes('const dailySavouryNamePattern ='));
-  assert.ok(app.includes('...ideaCollections[2].items.filter(name => dailySweetNamePattern.test(name) && !dailySavouryNamePattern.test(name))'));
-  assert.ok(app.includes('...ideaCollections[3].items.filter(name => dailySweetNamePattern.test(name) && !dailySavouryNamePattern.test(name))'));
-  assert.ok(app.includes('...ideaCollections[4].items.filter(name => !dailySweetNamePattern.test(name) && !dailySavouryNamePattern.test(name))'));
-  assert.ok(app.includes('...dailySavouryNames.map(normaliseDailyName)'));
-  assert.ok(app.includes('!dailySweetNamePattern.test(queuedDish.name)'));
-  assert.ok(app.includes('dailySweetNamePattern.test(queuedSweet.name) &&'));
-  assert.ok(app.includes('normaliseDailyName(queuedSweet.name) !== dailyDishKey'));
-   assert.ok(app.includes("appImage(kind === 'sweet' ? 'images/food/photo-1565958011703-44f9829ba187.webp' : 'images/food/photo-1504674900247-0877df9cc836.webp')"), 'daily features must always have a locally bundled category-appropriate serving photograph');
-   assert.ok(app.includes('Illustrative savoury serving photograph for '));
-   assert.ok(app.includes('Illustrative sweet serving photograph for '));
-  assert.ok(app.includes('const displayName = name;'));
-  assert.ok(app.includes("createFreshDailyConcept('dish'"));
-  assert.ok(app.includes("createFreshDailyConcept('sweet'"));
 });
