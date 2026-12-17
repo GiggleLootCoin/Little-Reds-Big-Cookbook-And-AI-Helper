@@ -455,7 +455,9 @@ test('image generation explains Vexa rate limits and free alternatives', async (
   const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   assert.ok(edge.includes('response.status === 429'));
-  assert.ok(edge.includes('rate-limited this connection'));
+  assert.ok(edge.includes('rate-limited (HTTP 429)'));
+  assert.ok(edge.includes('checking another available free model'));
+  assert.ok(edge.includes('["flux", "turbo-img", "kontext", "hd"]'));
   assert.ok(edge.includes('providerUrl: "https://vexa-ai.pages.dev/"'));
   assert.ok(edge.includes('externalUrl: "https://freewebimage.com/"'));
   assert.ok(edge.includes('The free community image queue is busy'));
@@ -496,7 +498,8 @@ test('image generation health reports the configured in-app and opt-in fallback 
   const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
   assert.ok(edge.includes('imageGenerationAvailable: true'));
   assert.ok(edge.includes('optional anonymous AI Horde community fallback'));
-  assert.ok(edge.includes('fastFallback ? 12000 : 45000'));
+  assert.ok(edge.includes('fastFallback ? 18000 : 35000'));
+  assert.ok(edge.includes('["flux", "turbo-img", "kontext", "hd"]'));
 });
 
 
