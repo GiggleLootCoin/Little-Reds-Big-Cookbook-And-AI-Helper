@@ -107,13 +107,13 @@ test('daily dish and sweet treat use separate expanded no-repeat international q
   assert.ok(app.includes('Never search backwards for an old sweet'));
   assert.ok(app.includes('!dailySavouryNamePattern.test(queuedSweet.name)'));
   assert.ok(app.includes('normaliseDailyName(queuedSweet.name) !== dailyDishKey'));
-  assert.ok(app.includes("const image = exactFeatureImage || '';"), 'daily features must not borrow unrelated stock photographs');
-  assert.ok(app.includes("const image = ''; // A missing exact photograph is safer than a misleading one."));
+   assert.ok(app.includes("appImage(kind === 'sweet' ? 'images/food/photo-1565958011703-44f9829ba187.webp' : 'images/food/photo-1504674900247-0877df9cc836.webp')"), 'daily features must always have a locally bundled category-appropriate serving photograph');
+   assert.ok(app.includes('Illustrative savoury serving photograph for '));
+   assert.ok(app.includes('Illustrative sweet serving photograph for '));
   assert.ok(!app.includes('DAILY_DISH_FALLBACK_IMAGE'));
   assert.ok(!app.includes('dailySweetPhoto('));
   assert.ok(!app.includes("? 'Tomato soup'"), 'an exhausted dish queue must not silently revert to tomato soup');
   assert.ok(app.includes("A matching photograph for ' + kitchenDishOfDay.name + ' is not available yet"));
-  assert.ok(app.includes('A MATCHING FOOD PHOTOGRAPH IS BEING PREPARED'));
   assert.ok(app.includes('...ideaCollections[4].items'));
   assert.ok(app.includes('...ideaCollections[5].items'));
   assert.ok(!app.includes('dailyDayNumber % dailySavouryPool.length'));
@@ -299,6 +299,9 @@ test('daily homepage food photographs change in four-image non-overlapping daily
   assert.ok(app.includes('!dailySweetNamePattern.test(queuedDish.name)'));
   assert.ok(app.includes('dailySweetNamePattern.test(queuedSweet.name) &&'));
   assert.ok(app.includes('normaliseDailyName(queuedSweet.name) !== dailyDishKey'));
+   assert.ok(app.includes("appImage(kind === 'sweet' ? 'images/food/photo-1565958011703-44f9829ba187.webp' : 'images/food/photo-1504674900247-0877df9cc836.webp')"), 'daily features must always have a locally bundled category-appropriate serving photograph');
+   assert.ok(app.includes('Illustrative savoury serving photograph for '));
+   assert.ok(app.includes('Illustrative sweet serving photograph for '));
   assert.ok(app.includes('const displayName = name;'));
   assert.ok(app.includes("createFreshDailyConcept('dish'"));
   assert.ok(app.includes("createFreshDailyConcept('sweet'"));
