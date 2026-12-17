@@ -359,7 +359,44 @@ async function vexaChatFallback(messages: any[], system: string): Promise<string
   return answer.trim();
 }
 
-async function freeChatFallback(messages: any[], system: string): Promise<{ answer: string; provider: "kilo" | "vexa" }> {
+async function ovhChatFallback(messages: any[], system: string): Promise<string> {
+  const history = messages
+    .filter((message) => message && (message.role === "user" || message.role === "assistant" || message.role === "model") && typeof message.content === "string")
+    .slice(-8)
+    .map((message) => ({
+      role: message.role === "assistant" || message.role === "model" ? "assistant" : "user",
+      content: cleanText(message.content, 8000),
+    }))
+    .filter((message) => message.content.trim());
+  if (!history.some((message) => message.role === "user")) throw new Error("The conversation has no user message for the OVHcloud fallback.");
+  const safeSystem = externalFallbackSystem(system, messages);
+  const response = await fetch("https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify({
+      model: "Qwen3.5-397B-A17B",
+      messages: [...(safeSystem ? [{ role: "system", content: safeSystem }] : []), ...history],
+      temperature: 0.65,
+      max_tokens: 1000,
+      stream: false,
+    }),
+    // OVHcloud documents anonymous access at two requests per minute per IP/model.
+    // Keep this as a last-resort route and never retry a 429 in the same turn.
+    signal: AbortSignal.timeout(8000),
+  });
+  const raw = await response.text();
+  if (!response.ok) throw new Error("OVHcloud anonymous AI returned HTTP " + response.status + ": " + raw.slice(0, 220));
+  let result: any;
+  try { result = JSON.parse(raw); } catch { throw new Error("OVHcloud returned an unreadable response."); }
+  const content = result?.choices?.[0]?.message?.content;
+  const answer = typeof content === "string"
+    ? content
+    : Array.isArray(content) ? content.map((part: any) => typeof part === "string" ? part : String(part?.text || "")).join("") : "";
+  if (!answer.trim()) throw new Error("OVHcloud returned an empty reply.");
+  return answer.trim();
+}
+
+async function freeChatFallback(messages: any[], system: string): Promise<{ answer: string; provider: "kilo" | "vexa" | "ovh" }> {
   let vexaFailure = "Vexa was unavailable.";
   try {
     return { answer: await vexaChatFallback(messages, system), provider: "vexa" };
@@ -367,11 +404,18 @@ async function freeChatFallback(messages: any[], system: string): Promise<{ answ
     vexaFailure = error instanceof Error ? error.message.slice(0, 180) : "Vexa was unavailable.";
     console.warn("cookbook-ai: Vexa backup unavailable; trying Kilo Auto Free:", vexaFailure);
   }
+  let kiloFailure = "Kilo was unavailable.";
   try {
     return { answer: await kiloChatFallback(messages, system), provider: "kilo" };
   } catch (error) {
-    const kiloFailure = error instanceof Error ? error.message.slice(0, 180) : "Kilo was unavailable.";
-    throw new Error("Vexa backup: " + vexaFailure + "; Kilo free model router: " + kiloFailure);
+    kiloFailure = error instanceof Error ? error.message.slice(0, 180) : "Kilo was unavailable.";
+    console.warn("cookbook-ai: Kilo backup unavailable; trying the anonymous OVHcloud fallback:", kiloFailure);
+  }
+  try {
+    return { answer: await ovhChatFallback(messages, system), provider: "ovh" };
+  } catch (error) {
+    const ovhFailure = error instanceof Error ? error.message.slice(0, 180) : "OVHcloud was unavailable.";
+    throw new Error("Vexa backup: " + vexaFailure + "; Kilo free model router: " + kiloFailure + "; OVHcloud anonymous AI: " + ovhFailure);
   }
 }
 
