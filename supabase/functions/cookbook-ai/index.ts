@@ -282,7 +282,7 @@ async function kiloChatFallback(messages: any[], system: string): Promise<string
       max_tokens: 1200,
       stream: false,
     }),
-    signal: AbortSignal.timeout(8000),
+    signal: AbortSignal.timeout(20000),
   });
   const raw = await response.text();
   if (!response.ok) throw new Error("Kilo free model router returned HTTP " + response.status + ": " + raw.slice(0, 220));
@@ -315,7 +315,7 @@ async function vexaChatFallback(messages: any[], system: string): Promise<string
       model: "vexa",
       messages: [{ role: "system", content: externalFallbackSystem(system, messages) }, ...history],
     }),
-    signal: AbortSignal.timeout(12000),
+    signal: AbortSignal.timeout(20000),
   });
   if (!response.ok || !response.body) {
     const detail = (await response.text().catch(() => "")).slice(0, 240);
