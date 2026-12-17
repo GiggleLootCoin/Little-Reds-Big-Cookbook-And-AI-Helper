@@ -812,10 +812,16 @@ test('server-side AI route tries Vexa first and Kilo backup when Gemini is unava
   assert.ok(edge.includes('https://ai-gateway.kilo.ai/api/v1/chat/completions'));
   assert.ok(edge.includes('model: "kilo-auto/free"'));
   assert.ok(edge.includes('async function vexaChatFallback'));
+  assert.ok(edge.includes('signal: AbortSignal.timeout(8000)'));
+  assert.ok(edge.includes('async function ovhChatFallback'));
   assert.ok(edge.includes('https://vexa-ai.pages.dev/chat'));
   assert.ok(edge.includes('model: "vexa"'));
   assert.ok(edge.includes('mode: "kilo-fallback"') || edge.includes('fallback.provider + "-fallback"'));
   assert.ok(edge.includes('Gemini unavailable; trying Vexa first, then Kilo Auto Free.'));
+  assert.ok(edge.includes('async function ovhChatFallback'));
+  assert.ok(edge.includes('https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions'));
+  assert.ok(edge.includes('model: "Qwen3.5-397B-A17B"'));
+  assert.ok(edge.includes('provider: "ovh"'));
   assert.ok(edge.includes('function externalFallbackSystem'));
   assert.ok(edge.includes('CONFIDENTIAL CONTEXT FOR THE AUTHENTICATED CREATOR ONLY.'));
   assert.ok(edge.includes('baseInstructions,\n        RED_WAYS_OF_THINKING'));
@@ -830,7 +836,7 @@ test('server-side free AI fallbacks have bounded but realistic provider timeouts
 });
 
 test('server-reported Vexa recovery starts the correct Gemini cooldown and preserves its mode', async () => {
-  assert.ok(platform.includes("result?.mode === 'kilo-fallback' || result?.mode === 'vexa-fallback'"));
+  assert.ok(platform.includes("result?.mode === 'kilo-fallback' || result?.mode === 'vexa-fallback' || result?.mode === 'ovh-fallback'"));
   assert.ok(platform.includes("String(result?.fallbackReason || 'primary provider unavailable')"));
   assert.ok(platform.includes("mode: result.mode ||"));
   const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
