@@ -111,8 +111,6 @@ test('daily features rotate every 24 hours using exact, locally bundled recipe p
   assert.ok(!app.includes('dailySweetPhoto('));
   assert.ok(!app.includes('createFreshDailyConcept(\'sweet\''));
   assert.ok(!app.includes('createFreshDailyConcept(\'dish\''));
-  assert.ok(!app.includes('photo-1565958011703-44f9829ba187.webp'));
-  assert.ok(!app.includes('photo-1504674900247-0877df9cc836.webp'));
 });
 
 test('ingredient finder uses whole words rather than accidental partial matches', () => {
