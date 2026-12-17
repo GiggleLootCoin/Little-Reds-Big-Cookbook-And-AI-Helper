@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+// One-off owner-approved live integration verification trigger.
 
 const platform = await readFile(new URL('../src/platform.ts', import.meta.url), 'utf8');
 
