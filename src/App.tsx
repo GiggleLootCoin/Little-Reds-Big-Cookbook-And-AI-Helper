@@ -1541,44 +1541,18 @@ function App() {
   // These source collections also contain savoury bakes, salads and breakfast plates.
   // Keep those out of the dedicated dessert slot even when a name contains a sweet keyword.
   const dailySavouryNamePattern = /\b(savoury|salad|soup|curry|stew|pizza|pasta|quiche|wraps?|sandwich(?:es)?|hummus|raita|coleslaw|focaccia|flatbread|naan|pita|pretzels?|soda bread|potato farls|cheese scones|cheese muffins|spinach and feta|vegetable past(?:y|ies)|sausage rolls?|baked samosas|potato wedges|fried rice|noodles|omelette|tortilla|shakshuka|falafel|chickpea|tomato|cucumber|three bean|tuna and sweetcorn|mezze|breakfast|bircher|muesli)\b/i;
-  const dailySavouryRecipeNames = [...recipeData, ...stuffedDishes].filter(recipe => {
-    const recipeLabel = String(recipe.name || recipe.id || '');
-    const recipeId = String(recipe.id || '').toLowerCase().replace(/[ _]+/g, '-');
-    return !nonMealRecipeIds.has(recipeId) && !dessertNamePattern.test(recipeLabel);
-  }).map(recipe => recipe.name);
-  const dailySweetExtras = recipeData.filter(recipe => {
-    const recipeLabel = String(recipe.name || recipe.id || '');
-    const recipeId = String(recipe.id || '').toLowerCase().replace(/[ _]+/g, '-');
-    return nonMealRecipeIds.has(recipeId) || dessertNamePattern.test(recipeLabel);
+  // Daily cards only draw from complete recipes with their own bundled HD food photo.
+  // Idea-only titles are excluded because they have no verified matching photograph.
+  const dailySavouryCandidates = [...recipeData, ...stuffedDishes].filter(recipe => {
+    const name = String(recipe.name || '');
+    return Boolean(recipe.image) && !dessertNamePattern.test(name) && !dailySweetNamePattern.test(name);
   });
-  const previouslyFeaturedDishNames = new Set([...dailySavouryRecipeNames, 'Cottage pie', 'Shepherd’s pie', 'Egg fried rice', 'Simple vegetable biryani', 'Sausage and mash', 'Macaroni cheese', 'Stuffed peppers'].map(normaliseDailyName));
-  const previouslyFeaturedSweetNames = new Set([...sweetTreats, ...dailySweetExtras].map(recipe => normaliseDailyName(recipe.name)).concat(['Pancakes', 'American-style pancakes', 'Banana bread', 'Apple crumble'].map(normaliseDailyName)));
-  const uniqueDailyNames = (names: string[], excluded: Set<string>) => {
-    const seen = new Set(excluded);
-    return names.filter(name => {
-      const key = normaliseDailyName(name);
-      if (!key || seen.has(key)) return false;
-      seen.add(key);
-      return true;
-    });
-  };
-  const dailySavouryNames = uniqueDailyNames([
-    ...ideaCollections[0].items,
-    ...ideaCollections[3].items.filter(name => !dailySweetNamePattern.test(name) && !dailySavouryNamePattern.test(name)),
-    ...ideaCollections[4].items.filter(name => !dailySweetNamePattern.test(name) && !dailySavouryNamePattern.test(name)),
-  ], previouslyFeaturedDishNames);
-  // A recipe must never appear in both daily feature queues. Exclude every
-  // savoury candidate by its normalised name, not just the small curated recipe list.
-  const dailySweetExclusions = new Set([
-    ...previouslyFeaturedSweetNames,
-    ...dailySavouryNames.map(normaliseDailyName),
-  ]);
-  const dailySweetNames = uniqueDailyNames([
-    ...ideaCollections[1].items.filter(name => dailySweetNamePattern.test(name) && !dailySavouryNamePattern.test(name)),
-    ...ideaCollections[2].items.filter(name => dailySweetNamePattern.test(name) && !dailySavouryNamePattern.test(name)),
-    ...ideaCollections[3].items.filter(name => dailySweetNamePattern.test(name) && !dailySavouryNamePattern.test(name)),
-    ...ideaCollections[5].items.filter(name => dailySweetNamePattern.test(name) && !dailySavouryNamePattern.test(name)),
-  ], dailySweetExclusions);
+  const dailySweetCandidates = [...sweetTreats, ...recipeData].filter(recipe => {
+    const name = String(recipe.name || '');
+    return Boolean(recipe.image) && dailySweetNamePattern.test(name) && !dailySavouryNamePattern.test(name);
+  });
+  const dailySavouryNames = uniqueDailyNames(dailySavouryCandidates.map(recipe => recipe.name), new Set());
+  const dailySweetNames = uniqueDailyNames(dailySweetCandidates.map(recipe => recipe.name), new Set());
   const dailyRotationStartDay = Math.floor(Date.UTC(2026, 11, 14) / 86400000);
   const dailyRotationIndex = Math.max(0, dailyDayNumber - dailyRotationStartDay);
   // Build the homepage slideshow from the locally bundled, high-resolution finished-dish
@@ -1626,39 +1600,14 @@ function App() {
   ];
   // Exact-title photographs for the currently queued daily features.
   // Keep these independent: a dish image can never be reused for the sweet card.
-  const dailyFeaturePhotoByName = new Map<string, string>([
-    ['tomato and lentil soup', 'https://images.ctfassets.net/4l94cdu8i7xu/7JvRw5LwdedrN3NdV59McY/13e1ffd6d0ca590620b04ea6b1b0e99a/Tomaattinen_linssikeitto_1400x800px.jpg?f=CENTER&fit=fill&h=800&q=75&w=1400'],
-    ['rice pudding', 'https://assets.nextorder.co/menu-items/884vKj0tDNG6hfquABoL/generated_1764916228489.png'],
-  ]);
+  // Daily selections always use the exact bundled photo attached to their recipe.
   const dailyKnownRecipeByName = new Map(data.map(recipe => [normaliseDailyName(recipe.name), recipe]));
   const makeDailyInspiration = (name: string, kind: 'dish' | 'sweet', index: number): any => {
-    const dailyKey = normaliseDailyName(name);
-    const knownRecipe = dailyKnownRecipeByName.get(dailyKey);
-    const exactFeatureImage = dailyFeaturePhotoByName.get(dailyKey);
-    // Daily feature cards must never point at a missing local file. A known
-    // recipe keeps its own image only when it has one; otherwise the dish card
-    // switches to the verified bundled tomato-soup photograph and matching title.
-    if (knownRecipe && (exactFeatureImage || knownRecipe.image)) {
-      return exactFeatureImage ? { ...knownRecipe, image: exactFeatureImage } : knownRecipe;
+    const knownRecipe = dailyKnownRecipeByName.get(normaliseDailyName(name));
+    if (!knownRecipe || !knownRecipe.image) {
+      throw new Error('Daily ' + kind + ' is missing its verified recipe photograph: ' + name);
     }
-    // Preserve the selected recipe title. A fallback photograph is only illustrative;
-    // changing the title to Tomato soup silently served the wrong daily recipe.
-    const displayName = name;
-    // Use a locally bundled, category-appropriate serving photograph when no exact-title image exists.
-    // These are clearly illustrative rather than presented as an exact photograph of the named recipe.
-    const image = exactFeatureImage || appImage(kind === 'sweet' ? 'images/food/photo-1565958011703-44f9829ba187.webp' : 'images/food/photo-1504674900247-0877df9cc836.webp');
-    return {
-      id: 'daily-' + kind + '-' + normaliseDailyName(displayName).replace(/\s+/g, '-'),
-      name: displayName,
-      region: 'International inspiration',
-      time: null,
-      servings: 4,
-      image,
-      intro: 'A fresh idea from the international kitchen. Ask Your AI Helper to turn it into a complete recipe with ingredients, quantities and clear steps.',
-      isInspirationOnly: true,
-      illustrativeImage: true,
-      aiPrompt: 'Create a complete, dependable recipe inspired by this international dish idea: ' + displayName + '. Give 4 servings, realistic ingredient quantities, clear step-by-step instructions, preparation and cooking times, practical substitutions and relevant food-safety guidance. Explain regional context accurately and do not claim one definitive version where recipes vary. Follow the cookbook’s established ingredient and equipment rules. Use practical ingredients and suitable hob or conventional-oven methods; adapt the recipe thoughtfully where needed.'
-    };
+    return { ...knownRecipe, isInspirationOnly: false, illustrativeImage: false };
   };
   const createFreshDailyConcept = (kind: 'dish' | 'sweet', index: number) => {
     const conceptIndex = Math.max(0, index - (kind === 'sweet' ? dailySweetNames.length : dailySavouryNames.length));
@@ -1700,20 +1649,17 @@ function App() {
   const dailySweetPool = dailySweetNames.map((name, index) => makeDailyInspiration(name, 'sweet', index));
   // Validate the selected item at the point of display as well as when building
   // the queues. This prevents a misclassified collection entry becoming a daily dish.
-  const queuedDish = dailySavouryPool[dailyRotationIndex];
-  const kitchenDishOfDay = queuedDish && !dailySweetNamePattern.test(queuedDish.name)
-    ? queuedDish
-    : createFreshDailyConcept('dish', dailySavouryNames.length + dailyRotationIndex);
-  const dailyDishKey = normaliseDailyName(kitchenDishOfDay?.name || '');
-  const queuedSweet = dailySweetPool[dailyRotationIndex];
-  // Never search backwards for an old sweet: that silently repeats an earlier day.
-  // If today's queued sweet is invalid or overlaps the dish, generate a fresh
-  // date-specific original instead.
-  const sweetTreatOfDay = queuedSweet && dailySweetNamePattern.test(queuedSweet.name) &&
-    !dailySavouryNamePattern.test(queuedSweet.name) &&
-    normaliseDailyName(queuedSweet.name) !== dailyDishKey
-      ? queuedSweet
-      : createFreshDailyConcept('sweet', dailySweetNames.length + dailyRotationIndex + 1);
+  const dailyDishIndex = dailyRotationIndex % dailySavouryPool.length;
+  const dailySweetIndex = dailyRotationIndex % dailySweetPool.length;
+  const kitchenDishOfDay = dailySavouryPool[dailyDishIndex];
+  const sweetTreatOfDay = dailySweetPool[dailySweetIndex];
+  const dailyDishKey = normaliseDailyName(kitchenDishOfDay.name);
+  if (!kitchenDishOfDay.image || !sweetTreatOfDay.image ||
+      dailySweetNamePattern.test(kitchenDishOfDay.name) ||
+      dailySavouryNamePattern.test(sweetTreatOfDay.name) ||
+      dailyDishKey === normaliseDailyName(sweetTreatOfDay.name)) {
+    throw new Error('Daily feature selection failed its photo/category validation.');
+  }
   const openDailyFeature = (recipe: any) => {
     void trackCookbookUse();
     if (recipe.isInspirationOnly) {
