@@ -6,6 +6,10 @@ A free, phone-first cookbook and creative cooking community. It brings recipes, 
 
 The expanded food idea library includes **225 distinct idea starters**. Grow Your Own includes **16 practical guides**.
 
+## User guide
+
+See [About & How To](ABOUT-HOW-TO.md) for simple instructions on finding sections, using the AI Helper and Live Chat, installing on Android, account/privacy notes, and troubleshooting.
+
 ## What visitors can do
 
 - Explore recipes, food ideas and ingredient guides.
