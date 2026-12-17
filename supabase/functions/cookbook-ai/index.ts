@@ -121,6 +121,20 @@ function parseBingRss(xml: string, limit: number) {
   }
   return results;
 }
+async function vexaImageAnalysis(image: string, mimeType: string, question: string): Promise<string> {
+  const response = await fetch("https://vexa-ai.pages.dev/visual", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify({ prompt: question, image_base64: image, mime_type: mimeType, template: "summary" }),
+    signal: AbortSignal.timeout(20000),
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok || data?.success !== true || typeof data?.response !== "string" || !data.response.trim()) {
+    throw new Error("Vexa photo analysis returned HTTP " + response.status + ": " + String(data?.error || data?.detail || "No usable image analysis.").slice(0, 220));
+  }
+  return data.response.trim();
+}
+
 async function searchKeylessWeb(query: string) {
   const providers = [
     { name: 'duckduckgo' as const, url: 'https://html.duckduckgo.com/html/' },
@@ -889,14 +903,26 @@ Deno.serve(async (req: Request) => {
       if (!image || !/^image\/(jpeg|png|webp)$/i.test(mimeType)) {
         return reply({ error: "Choose a JPEG, PNG or WebP photo to analyse." }, 400);
       }
-      const result = await gemini([{
-        role: "user",
-        parts: [
-          { text: question },
-          { inlineData: { mimeType, data: image } },
-        ],
-      }], { system: "Analyse the supplied image carefully. Describe only what is visible; state uncertainty where appropriate." });
-      return reply({ answer: result.answer, sources: [], mode: "gemini-image-analysis" });
+      try {
+        const result = await gemini([{
+          role: "user",
+          parts: [
+            { text: question },
+            { inlineData: { mimeType, data: image } },
+          ],
+        }], { system: "Analyse the supplied image carefully. Describe only what is visible; state uncertainty where appropriate." });
+        return reply({ answer: result.answer, sources: [], mode: "gemini-image-analysis" });
+      } catch (primaryError) {
+        const primaryMessage = primaryError instanceof Error ? primaryError.message.slice(0, 220) : "Gemini image analysis was unavailable.";
+        console.warn("cookbook-ai: Gemini image analysis unavailable; trying Vexa visual fallback:", primaryMessage);
+        try {
+          const answer = await vexaImageAnalysis(image, mimeType, question);
+          return reply({ answer, sources: [], mode: "vexa-image-analysis", fallbackReason: "primary image model unavailable" });
+        } catch (fallbackError) {
+          const fallbackMessage = fallbackError instanceof Error ? fallbackError.message.slice(0, 220) : "Vexa visual fallback was unavailable.";
+          throw new Error("Gemini image analysis: " + primaryMessage + "; Vexa visual fallback: " + fallbackMessage);
+        }
+      }
     }
 
     if (route === "/api/generate-image") {
