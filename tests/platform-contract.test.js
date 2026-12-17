@@ -895,3 +895,14 @@ test('AI providers are attempted sequentially to avoid wasting free quotas and d
   assert.ok(platform.includes('for (const [name, run] of providers)'));
   assert.ok(!platform.includes('Promise.any('));
 });
+
+
+test('image generation automatically tries free providers without repeating a timed-out Horde queue', async () => {
+  const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
+  const route = edge.slice(edge.indexOf('if (route === "/api/generate-image")'), edge.indexOf('return reply({ error: "Unknown AI route:'));
+  assert.ok(route.includes('return await generateVexaImage(prompt, req, true)'));
+  assert.ok(!route.includes('generateHordeImage(prompt)'), 'The route must not submit a duplicate Horde request');
+  assert.ok(edge.includes('const deadline = Date.now() + 65000'));
+  assert.ok(edge.includes('Vexa model rotation, Pollinations and Horde'));
+  assert.ok(edge.includes('AbortSignal.timeout(30000)'), 'Pollinations timeout should leave time for Horde fallback');
+});
