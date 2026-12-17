@@ -823,6 +823,7 @@ test('server-side AI route tries Vexa first and Kilo backup when Gemini is unava
 });
 
 test('server-side free AI fallbacks have bounded but realistic provider timeouts', async () => {
+  const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
   assert.ok(edge.includes('signal: AbortSignal.timeout(20000)'));
   assert.ok(edge.includes('async function kiloChatFallback'));
   assert.ok(edge.includes('async function vexaChatFallback'));
