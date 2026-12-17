@@ -129,7 +129,7 @@ try {
     'Hydration & Water', 'Grow Your Own', 'The Laughs', 'Recipes',
     'Stuffed & Filled', 'Seasonal Meals', 'Baking & Sweets',
     'Ingredients', 'Explore', 'Cookbook', 'My Recipe Box', 'Gallery',
-    'Save & Help', 'Feedback'
+    'About & How To', 'Feedback'
   ];
   for (const destination of mobileDestinations) {
     await menuButton.click();
