@@ -769,7 +769,7 @@ test('free AI fallbacks retain fresh search-result context while stripping saved
 
 test('live AI release smoke accepts a working free backup when Gemini is quota-limited', async () => {
   const workflow = await readFile(new URL('../.github/workflows/github-pages.yml', import.meta.url), 'utf8');
-  assert.ok(workflow.includes("['gemini', 'kilo-fallback', 'vexa-fallback'].includes(data.mode)"));
+  assert.ok(workflow.includes("['gemini', 'kilo-fallback', 'vexa-fallback', 'ovh-fallback'].includes(data.mode)"));
 });
 
 test('slow Gemini requests are cooled down instead of delaying every later reply', async () => {
