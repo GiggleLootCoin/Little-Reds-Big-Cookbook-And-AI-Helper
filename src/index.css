@@ -7308,3 +7308,57 @@ body>.winter-atmosphere .winter-atmosphere-shade{z-index:2!important;pointer-eve
 .community-love-stat .community-love-icon{font-size:17px;line-height:1}
 .community-love-stat>small{max-width:22ch}
 @media(max-width:650px){.community-love-stat .community-love-count{min-width:50px;min-height:36px}}
+
+
+/* 2026-12-17 — restore natural, uninterrupted touch scrolling on phones.
+   Keep the cookbook header in normal document flow and avoid costly scroll effects. */
+html,body,#root,.app{
+  scroll-behavior:auto!important;
+  overscroll-behavior-y:auto!important;
+  touch-action:auto!important;
+}
+html,body{overflow-y:visible!important}
+.app, #root{height:auto!important;min-height:100%!important;overflow:visible!important}
+.app>header.cookbook-cover-header,
+.app header.cookbook-cover-header,
+header.cookbook-cover-header{
+  position:relative!important;
+  inset:auto!important;
+  top:auto!important;
+  bottom:auto!important;
+  transform:none!important;
+}
+.app .chatlayout>aside{position:static!important;top:auto!important}
+.app .book-section-tabs,
+.app>header nav[role="tablist"],
+.app .cookbook-header-controls nav{
+  scroll-behavior:auto!important;
+  overscroll-behavior-x:contain!important;
+  -webkit-overflow-scrolling:touch;
+}
+@media(max-width:760px){
+  html,body,#root,.app, .app main.content{
+    touch-action:auto!important;
+    scroll-behavior:auto!important;
+  }
+  .app>header.cookbook-cover-header,
+  .app header.cookbook-cover-header,
+  header.cookbook-cover-header{
+    position:relative!important;
+    top:auto!important;
+    backdrop-filter:none!important;
+    -webkit-backdrop-filter:none!important;
+  }
+  .app .cookbook-header-controls,
+  .app .cookbook-header-controls nav{
+    position:relative!important;
+    backdrop-filter:none!important;
+    -webkit-backdrop-filter:none!important;
+  }
+  .app:before{animation:none!important}
+  body>.winter-atmosphere{contain:paint!important}
+  .app .daily-pick-card,.app .collection-card,.app .card,
+  .app .feature-main,.app .side-recipe,.app .companion-strip{
+    transition-duration:.12s!important;
+  }
+}
