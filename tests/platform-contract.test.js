@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 // One-off owner-approved live integration verification trigger.
 // Re-run full suite after live fallback mode and photo backup fixes.
 // Re-run after adding OVHcloud to the production live-smoke allowlist.
+// Re-run after making provider-outage checks non-blocking but explicitly deferred.
 
 const platform = await readFile(new URL('../src/platform.ts', import.meta.url), 'utf8');
 
