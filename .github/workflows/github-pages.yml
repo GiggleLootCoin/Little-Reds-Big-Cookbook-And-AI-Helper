@@ -143,7 +143,7 @@ jobs:
             console.warn('Gemini is temporarily overloaded. The app will cool down Gemini and use its free Vexa/Kilo conversation fallbacks.');
             process.exit(0);
           }
-          if (!response.ok || !['gemini', 'kilo-fallback', 'vexa-fallback'].includes(data.mode) || typeof data.answer !== 'string' || data.answer.trim().length < 5) {
+          if (!response.ok || !['gemini', 'kilo-fallback', 'vexa-fallback', 'ovh-fallback'].includes(data.mode) || typeof data.answer !== 'string' || data.answer.trim().length < 5) {
             console.error('Guest AI conversation test failed:', response.status, data.error || 'No usable AI answer returned.');
             process.exit(1);
           }
