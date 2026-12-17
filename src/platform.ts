@@ -510,18 +510,26 @@ async function generateSupabaseImage(prompt: string, signal: AbortSignal, onProg
   const headers = { 'Content-Type': 'application/json', ...(await authHeaders()) };
   const endpoint = SUPABASE_URL + '/functions/v1/cookbook-ai';
   onProgress?.(allowCommunityFallback ? 'Trying Vexa first. If it is unavailable, your opted-in prompt will enter the free community queue, which may take up to 85 seconds…' : 'Trying the built-in free image service…');
-  const response = await fetch(endpoint, {
-    method: 'POST',
-    headers,
-    body: JSON.stringify({ route: '/api/generate-image', payload: { prompt, allowCommunityFallback } }),
-    signal,
-  });
-  const result = await response.json().catch(() => ({}));
+  let response: Response;
+  let result: any = {};
+  try {
+    response = await fetch(endpoint, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({ route: '/api/generate-image', payload: { prompt, allowCommunityFallback } }),
+      signal,
+    });
+    result = await response.json().catch(() => ({}));
+  } catch (error: any) {
+    if (signal.aborted) throw error;
+    throw new Error('The in-app image service could not be reached. Your prompt is still available; try again or use the free external image option below.');
+  }
   if (!response.ok) {
-    throw new Error(result?.error || 'The free image service could not complete this request.');
+    const detail = String(result?.error || 'The free image service could not complete this request.');
+    throw new Error(detail + (allowCommunityFallback ? '' : ' If you want to try the volunteer-powered community fallback, enable its consent option and retry.'));
   }
   if (result?.done !== true || typeof result?.image !== 'string' || result.image.length < 1000) {
-    throw new Error(result?.error || 'The image service returned no usable image.');
+    throw new Error(result?.error || 'The image service returned no usable image. Please retry or use the free external image option.');
   }
   onProgress?.('Your image is ready.');
   return {
