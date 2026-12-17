@@ -4,6 +4,7 @@
 <!-- Re-run after extending free AI provider timeouts: [provider-smoke] [ai-fallback-smoke]. -->
 <!-- Run complete owner-requested live verification after test-fixture correction. -->
 <!-- Direct provider diagnostics now run before the Edge fallback probe. -->
+<!-- Run the complete live suite against the third OVHcloud fallback. -->
 
 **Created and independently maintained by LittleRedBigSmile (Red).**
 
