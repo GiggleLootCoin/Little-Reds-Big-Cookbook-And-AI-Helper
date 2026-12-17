@@ -31,7 +31,9 @@ try {
   await page.getByRole('button', { name: /open cookbook menu/i }).click();
   const drawer = page.getByRole('dialog', { name: 'All cookbook buttons' });
   await drawer.waitFor({ state: 'visible', timeout: 5000 });
-  await drawer.getByRole('button', { name: /Live Chat/i }).click();
+  const liveChatButton = drawer.locator('button').filter({ hasText: /Live Chat/i }).first();
+  await liveChatButton.waitFor({ state: 'visible', timeout: 10000 });
+  await liveChatButton.click();
   const voiceSelect = page.locator('#live-voice');
   await voiceSelect.waitFor({ state: 'visible', timeout: 15000 });
   assert.equal(await voiceSelect.inputValue(), 'piper:cori', 'Piper Cori must be the default voice.');
