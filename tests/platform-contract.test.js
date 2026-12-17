@@ -906,3 +906,10 @@ test('image generation automatically tries free providers without repeating a ti
   assert.ok(edge.includes('Vexa model rotation, Pollinations and Horde') || edge.includes('Send the prompt to the community worker queue only after the visitor'));
   assert.ok(edge.includes('AbortSignal.timeout(30000)'), 'Pollinations timeout should leave time for Horde fallback');
 });
+
+test('Gemini transient gateway failures use the backup model and release primary timeout sooner', async () => {
+  const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
+  assert.ok(edge.includes('signal: AbortSignal.timeout(35000)'));
+  assert.ok(edge.includes('[502, 503, 504].includes(response.status)'));
+  assert.ok(edge.includes('attempt.status !== 504'));
+});
