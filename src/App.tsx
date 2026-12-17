@@ -90,24 +90,10 @@ function showFoodFallback(event: React.SyntheticEvent<HTMLImageElement>) {
   image.setAttribute('aria-hidden', 'true');
   image.closest('.photo, .feature-main, .side-recipe, .collection-image, .place-card, .opening-slide-frame')?.classList.add('image-unavailable');
 }
-const DAILY_DISH_FALLBACK_IMAGE = 'https://raw.githubusercontent.com/GiggleLootCoin/Little-Reds-Big-Cookbook-And-AI-Helper/main/public/images/food/recipe-tomato-soup.jpg';
 function showDailyDishFallback(event: React.SyntheticEvent<HTMLImageElement>) {
   const image = event.currentTarget;
-  const stage = String(image.dataset.dailyFallbackStage || '');
-  if (stage === '') {
-    image.dataset.dailyFallbackStage = 'raw';
-    image.src = DAILY_DISH_FALLBACK_IMAGE;
-    image.alt = 'Tomato soup';
-    return;
-  }
-  if (stage === 'raw') {
-    image.dataset.dailyFallbackStage = 'local';
-    image.src = appImage('images/food/recipe-tomato-soup.jpg');
-    image.alt = 'Tomato soup';
-    return;
-  }
-  image.removeAttribute('src');
-  image.alt = 'Tomato soup photograph temporarily unavailable — reconnect to load it';
+  image.hidden = true;
+  image.setAttribute('aria-hidden', 'true');
   image.closest('.daily-pick-photo')?.classList.add('image-unavailable');
 }
 const recipeData = [
@@ -1644,16 +1630,6 @@ function App() {
     ['tomato and lentil soup', 'https://images.ctfassets.net/4l94cdu8i7xu/7JvRw5LwdedrN3NdV59McY/13e1ffd6d0ca590620b04ea6b1b0e99a/Tomaattinen_linssikeitto_1400x800px.jpg?f=CENTER&fit=fill&h=800&q=75&w=1400'],
     ['rice pudding', 'https://assets.nextorder.co/menu-items/884vKj0tDNG6hfquABoL/generated_1764916228489.png'],
   ]);
-  const dailySweetPhotoPool = [
-    'images/food/sweet-churros-food.jpg', 'images/food/sweet-crepes.jpg',
-    'images/food/sweet-baklava.jpg', 'images/food/sweet-cannoli.jpg',
-    'images/food/sweet-welsh-cakes.jpg', 'images/food/sweet-shortbread.jpg',
-    'images/food/sweet-brigadeiros.jpg', 'images/food/sweet-coconut-ladoo.jpg',
-    'images/food/stuffed-apple-dumplings.jpg', 'images/food/stuffed-molten-chocolate-cakes.jpg',
-    'images/food/recipe-apple-crumble.jpg', 'images/food/recipe-pancakes.jpg',
-    'images/food/recipe-banana-bread.jpg'
-  ];
-  const dailySweetPhoto = (index: number) => appImage(dailySweetPhotoPool[((dailyDayNumber + index) % dailySweetPhotoPool.length + dailySweetPhotoPool.length) % dailySweetPhotoPool.length]);
   const dailyKnownRecipeByName = new Map(data.map(recipe => [normaliseDailyName(recipe.name), recipe]));
   const makeDailyInspiration = (name: string, kind: 'dish' | 'sweet', index: number): any => {
     const dailyKey = normaliseDailyName(name);
@@ -1668,7 +1644,7 @@ function App() {
     // Preserve the selected recipe title. A fallback photograph is only illustrative;
     // changing the title to Tomato soup silently served the wrong daily recipe.
     const displayName = name;
-    const image = exactFeatureImage || (kind === 'dish' ? DAILY_DISH_FALLBACK_IMAGE : dailySweetPhoto(index));
+    const image = exactFeatureImage || ''; // Never pair an unrelated stock photograph with a different recipe title.
     return {
       id: 'daily-' + kind + '-' + normaliseDailyName(displayName).replace(/\s+/g, '-'),
       name: displayName,
@@ -1700,12 +1676,10 @@ function App() {
     // When the curated dish queue has no valid entry, use a real, bundled
     // soup photograph with the matching dish title rather than rendering a blank
     // feature card or pairing an unrelated slideshow image.
-    const name = kind === 'dish'
-      ? 'Tomato soup'
-      : styleIndex < styles.length
-        ? 'Original ' + styles[styleIndex] + ' ' + ingredients[ingredientIndex] + ' ' + formats[formatIndex]
-        : 'Original International Sweet Creation ' + dailyDateKey;
-    const image = kind === 'dish' ? DAILY_DISH_FALLBACK_IMAGE : dailySweetPhoto(dailyDayNumber);
+    const name = styleIndex < styles.length
+      ? 'Original ' + styles[styleIndex] + ' ' + ingredients[ingredientIndex] + ' ' + formats[formatIndex]
+      : 'Original International ' + (kind === 'sweet' ? 'Sweet Treat ' : 'Savoury Dish ') + dailyDateKey;
+    const image = ''; // A missing exact photograph is safer than a misleading one.
     return {
       id: 'daily-original-' + kind + '-' + dailyDateKey,
       name,
@@ -3200,7 +3174,7 @@ function App() {
           <section className="daily-picks-grid" aria-label="Today's dish and sweet treat">
             <article className="daily-pick-card daily-dish-card">
               <div className="daily-pick-heading dish-heading"><span className="daily-heading-kicker">TODAY’S FEATURE</span><h2>THE DISH OF THE DAY</h2></div>
-              <div className="daily-pick-photo"><img src={kitchenDishOfDay.image || DAILY_DISH_FALLBACK_IMAGE} alt={kitchenDishOfDay.image ? kitchenDishOfDay.name : 'Tomato soup'} loading="eager" decoding="async" onError={showDailyDishFallback}/></div>
+              <div className="daily-pick-photo">{kitchenDishOfDay.image ? <img src={kitchenDishOfDay.image} alt={kitchenDishOfDay.name} loading="eager" decoding="async" onError={showDailyDishFallback}/> : <div className="daily-pick-image-note" role="img" aria-label={'A matching photograph for ' + kitchenDishOfDay.name + ' is not available yet'}>A MATCHING FOOD PHOTOGRAPH IS BEING PREPARED</div>}</div>
               <div className="daily-pick-copy"><h2>{kitchenDishOfDay.name}</h2><p>{kitchenDishOfDay.intro}</p><div className="daily-pick-meta"><span>{kitchenDishOfDay.time ? <><Clock size={14}/> {kitchenDishOfDay.time} MIN</> : 'FRESH DAILY IDEA'}</span><span>{kitchenDishOfDay.region}</span></div><button type="button" onClick={()=>openDailyFeature(kitchenDishOfDay)}>COOK TODAY’S DISH <span>↗</span></button></div>
             </article>
             <article className="daily-pick-card daily-sweet-card">
