@@ -25,3 +25,12 @@ test('image generation backend remains implemented while public project document
   assert.ok(readme.includes('AI Helper'));
   assert.doesNotMatch(readme, /Vexa|AI Horde|FreeWebImage|Gemini|Google/);
 });
+
+
+test('free image generation tries multiple current Vexa models and continues after rate limits', async () => {
+  const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
+  assert.match(edge, /\["flux", "turbo-img", "kontext", "hd"\]/);
+  assert.match(edge, /Vexa model " \+ model \+ " was rate-limited \(HTTP 429\)/);
+  assert.match(edge, /checking another available free model/);
+  assert.match(edge, /signal: AbortSignal\.timeout\(fastFallback \? 18000 : 35000\)/);
+});
