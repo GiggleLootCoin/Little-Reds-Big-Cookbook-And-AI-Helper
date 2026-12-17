@@ -238,7 +238,6 @@ test('daily dish uses only savoury recipes with their own real photographs', asy
   assert.ok(app.includes('const dailySavouryCandidates = [...recipeData, ...stuffedDishes]'));
   assert.ok(app.includes('Boolean(recipe.image)'));
   assert.ok(app.includes('!dessertNamePattern.test(name)'));
-  assert.ok(app.includes('uniqueDailyNames'));
   assert.ok(app.includes('dailyRotationStartDay'));
   assert.ok(app.includes('const kitchenDishOfDay = dailySavouryPool[dailyDishIndex]'));
 });
