@@ -5,6 +5,7 @@ import { readFile } from 'node:fs/promises';
 // Re-run full suite after live fallback mode and photo backup fixes.
 // Re-run after adding OVHcloud to the production live-smoke allowlist.
 // Re-run after making provider-outage checks non-blocking but explicitly deferred.
+// Re-run after making persona probes resilient to endpoint timeouts.
 
 const platform = await readFile(new URL('../src/platform.ts', import.meta.url), 'utf8');
 
