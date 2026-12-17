@@ -7362,3 +7362,53 @@ header.cookbook-cover-header{
     transition-duration:.12s!important;
   }
 }
+
+
+/* 2026-12-17 — lighten mobile scrolling on lower-powered Android phones.
+   The animated snow, ambient layers and blurred fixed wallpaper were competing
+   with touch scrolling; retain the fireplace while removing those costly effects. */
+@media(max-width:760px){
+  html,body,#root,.app,.app main,.app main.content{
+    scroll-behavior:auto!important;
+    overscroll-behavior-y:auto!important;
+    touch-action:pan-y!important;
+  }
+  .app,.app main.content,.app .content{
+    overflow:visible!important;
+    -webkit-backdrop-filter:none!important;
+    backdrop-filter:none!important;
+    filter:none!important;
+  }
+  .app>header,.app>header.cookbook-cover-header,
+  .app header.cookbook-cover-header,.app .cookbook-header-controls{
+    position:static!important;
+    inset:auto!important;
+    top:auto!important;
+    transform:none!important;
+    -webkit-backdrop-filter:none!important;
+    backdrop-filter:none!important;
+  }
+  .app .cookbook-header-controls nav,
+  .app .book-section-tabs{
+    position:relative!important;
+    -webkit-overflow-scrolling:touch!important;
+    touch-action:pan-x!important;
+  }
+  .app:before,body:before,.app>.ambient-lights,
+  .app>.winter-snowfall,.winter-snowfall{
+    animation:none!important;
+    display:none!important;
+    will-change:auto!important;
+  }
+  body>.winter-atmosphere{
+    filter:none!important;
+    contain:paint!important;
+  }
+  body>.winter-atmosphere img.winter-fireplace-backdrop{
+    filter:none!important;
+    opacity:.32!important;
+  }
+  .app *{
+    scroll-behavior:auto!important;
+  }
+}
