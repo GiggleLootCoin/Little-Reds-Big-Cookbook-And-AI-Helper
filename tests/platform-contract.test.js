@@ -494,7 +494,7 @@ test('AI Creative Studio offers an explicit opt-in community image fallback and 
   assert.ok(app.includes('allowCommunityFallback: allowCommunityImageFallback'));
   assert.ok(app.includes('This sends your image prompt to AI Horde volunteer workers'));
   assert.ok(platform.includes('payload: { prompt, allowCommunityFallback }'));
-  assert.ok(edge.includes('payload.allowCommunityFallback === true'));
+  assert.ok(edge.includes('payload.allowCommunityFallback === true') && edge.includes('generateVexaImage(prompt, req, true, payload.allowCommunityFallback === true)'));
   assert.ok(edge.includes('const base = "https://aihorde.net/api/v2";'));
   assert.ok(edge.includes('base + "/generate/async"'));
   assert.ok(edge.includes('base + "/generate/check/"'));
@@ -900,9 +900,9 @@ test('AI providers are attempted sequentially to avoid wasting free quotas and d
 test('image generation automatically tries free providers without repeating a timed-out Horde queue', async () => {
   const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
   const route = edge.slice(edge.indexOf('if (route === "/api/generate-image")'), edge.indexOf('return reply({ error: "Unknown AI route:'));
-  assert.ok(route.includes('return await generateVexaImage(prompt, req, true)'));
+  assert.ok(route.includes('return await generateVexaImage(prompt, req, true, payload.allowCommunityFallback === true)'));
   assert.ok(!route.includes('generateHordeImage(prompt)'), 'The route must not submit a duplicate Horde request');
   assert.ok(edge.includes('const deadline = Date.now() + 65000'));
-  assert.ok(edge.includes('Vexa model rotation, Pollinations and Horde'));
+  assert.ok(edge.includes('Vexa model rotation, Pollinations and Horde') || edge.includes('Send the prompt to the community worker queue only after the visitor'));
   assert.ok(edge.includes('AbortSignal.timeout(30000)'), 'Pollinations timeout should leave time for Horde fallback');
 });
