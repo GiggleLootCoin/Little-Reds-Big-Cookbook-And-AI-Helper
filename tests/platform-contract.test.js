@@ -822,6 +822,12 @@ test('server-side AI route tries Vexa first and Kilo backup when Gemini is unava
   assert.ok(edge.includes('USER-PROVIDED REFERENCE NOTES'));
 });
 
+test('server-side free AI fallbacks have bounded but realistic provider timeouts', async () => {
+  assert.ok(edge.includes('signal: AbortSignal.timeout(20000)'));
+  assert.ok(edge.includes('async function kiloChatFallback'));
+  assert.ok(edge.includes('async function vexaChatFallback'));
+});
+
 test('server-reported Vexa recovery starts the correct Gemini cooldown and preserves its mode', async () => {
   assert.ok(platform.includes("result?.mode === 'kilo-fallback' || result?.mode === 'vexa-fallback'"));
   assert.ok(platform.includes("String(result?.fallbackReason || 'primary provider unavailable')"));
