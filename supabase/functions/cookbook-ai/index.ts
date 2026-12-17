@@ -677,12 +677,26 @@ async function generateVexaImage(prompt: string, req: Request, fastFallback = fa
       failures.push(error instanceof Error ? error.message.slice(0, 180) : "Vexa image provider request failed.");
     }
   }
-  return reply({
-    error: "The free Vexa image service could not complete this request. It may be temporarily busy or its upstream image models may be unavailable. Try again later, or use the free external image generator.",
-    externalUrl: "https://freewebimage.com/",
-    providerUrl: "https://vexa-ai.pages.dev/",
-    details: failures.slice(0, 2),
-  }, 502);
+  // Automatic no-cost community fallback: do not make visitors choose another provider
+  // when Vexa is rate-limited or offline. Horde may still be busy; report that clearly.
+  try {
+    const communityImage = await generateHordeImage(prompt);
+    if (communityImage.ok) return communityImage;
+    const communityDetails = await communityImage.json().catch(() => ({}));
+    return reply({
+      error: "The built-in free image providers are temporarily unavailable. Vexa: " + failures.slice(0, 2).join("; ") + " AI Horde: " + String(communityDetails?.error || "community queue busy"),
+      externalUrl: "https://freewebimage.com/",
+      providerUrl: "https://vexa-ai.pages.dev/",
+      communityUrl: "https://aihorde.net/generate/image",
+    }, 502);
+  } catch (error) {
+    return reply({
+      error: "The built-in free image providers are temporarily unavailable. " + String(error instanceof Error ? error.message : error).slice(0, 180),
+      externalUrl: "https://freewebimage.com/",
+      providerUrl: "https://vexa-ai.pages.dev/",
+      communityUrl: "https://aihorde.net/generate/image",
+    }, 502);
+  }
 }
 
 Deno.serve(async (req: Request) => {
