@@ -289,4 +289,12 @@ test('daily homepage food photographs change in four-image non-overlapping daily
   assert.ok(app.includes('const dailySavouryNamePattern ='));
   assert.ok(app.includes('...ideaCollections[2].items.filter(name => dailySweetNamePattern.test(name) && !dailySavouryNamePattern.test(name))'));
   assert.ok(app.includes('...ideaCollections[3].items.filter(name => dailySweetNamePattern.test(name) && !dailySavouryNamePattern.test(name))'));
+  assert.ok(app.includes('...ideaCollections[4].items.filter(name => !dailySweetNamePattern.test(name) && !dailySavouryNamePattern.test(name))'));
+  assert.ok(app.includes('...dailySavouryNames.map(normaliseDailyName)'));
+  assert.ok(app.includes('!dailySweetNamePattern.test(queuedDish.name)'));
+  assert.ok(app.includes('dailySweetNamePattern.test(queuedSweet.name) &&'));
+  assert.ok(app.includes('normaliseDailyName(queuedSweet.name) !== dailyDishKey'));
+  assert.ok(app.includes('const displayName = name;'));
+  assert.ok(app.includes("createFreshDailyConcept('dish'"));
+  assert.ok(app.includes("createFreshDailyConcept('sweet'"));
 });
