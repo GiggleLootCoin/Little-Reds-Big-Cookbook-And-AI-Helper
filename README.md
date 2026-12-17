@@ -3,6 +3,7 @@
 <!-- One-time owner-requested free live integration verification: [full-smoke] [live-smoke] [image-smoke] [horde-smoke]. -->
 <!-- Re-run after extending free AI provider timeouts: [provider-smoke] [ai-fallback-smoke]. -->
 <!-- Run complete owner-requested live verification after test-fixture correction. -->
+<!-- Direct provider diagnostics now run before the Edge fallback probe. -->
 
 **Created and independently maintained by LittleRedBigSmile (Red).**
 
