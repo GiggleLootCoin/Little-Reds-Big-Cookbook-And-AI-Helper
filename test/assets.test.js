@@ -275,28 +275,19 @@ test('winter palette is subdued, sticky header is not trapped by overflow, and s
   assert.ok(css.includes('.international-calendar-grid'));
 });
 
-test('daily featured dish and sweet selections use expanded international queues without short repeat loops', async () => {
+test('daily featured dish and sweet selections use photo-verified recipes and UTC rotation', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
-  assert.ok(app.includes('getUTCFullYear()'), 'daily content must use a single worldwide date');
-  assert.ok(app.includes('Date.UTC(now.getUTCFullYear()'), 'the daily rollover must happen at one shared UTC midnight');
-  assert.ok(app.includes('const dailySavouryNames = uniqueDailyNames(['));
-  assert.ok(app.includes('const dailySweetNames = uniqueDailyNames(['));
-  assert.ok(app.includes("title:'100+ International Meals From Around The World'"));
-  assert.ok(app.includes("title:'100+ International Sweets & Desserts'"));
-  assert.ok(app.includes('const dailyRotationIndex = Math.max(0, dailyDayNumber - dailyRotationStartDay)'));
-  assert.ok(app.includes('dailySavouryPool[dailyRotationIndex]'));
-  assert.ok(app.includes('const queuedDish = dailySavouryPool[dailyRotationIndex]') && app.includes('const queuedSweet = dailySweetPool[dailyRotationIndex]'));
-  assert.ok(app.includes('!dailySavouryNamePattern.test(queuedSweet.name)') && app.includes('normaliseDailyName(queuedSweet.name) !== dailyDishKey'));
-  assert.ok(!app.includes('dailyDayNumber % dailySavouryPool.length'));
-  assert.ok(!app.includes('dailyDayNumber % dailySweetPool.length'), 'daily selections must never wrap around and repeat old entries');
-  assert.ok(app.includes('createFreshDailyConcept'), 'fresh original concepts continue after the published idea queue is used');
+  assert.ok(app.includes('getUTCFullYear()'));
+  assert.ok(app.includes('Date.UTC(now.getUTCFullYear()'));
+  assert.ok(app.includes('const dailySavouryCandidates = [...recipeData, ...stuffedDishes]'));
+  assert.ok(app.includes('const dailySweetCandidates = [...sweetTreats, ...recipeData]'));
+  assert.ok(app.includes('const dailyDishIndex = dailyRotationIndex % dailySavouryPool.length'));
+  assert.ok(app.includes('const dailySweetIndex = dailyRotationIndex % dailySweetPool.length'));
+  assert.ok(app.includes("throw new Error('Daily ' + kind + ' is missing its verified recipe photograph: ' + name)"));
+  assert.ok(app.includes("return { ...knownRecipe, isInspirationOnly: false, illustrativeImage: false }"));
   assert.ok(app.includes("window.addEventListener('focus', refreshDailyDate)"));
   assert.ok(app.includes("window.addEventListener('pageshow', refreshDailyDate)"));
   assert.ok(app.includes("document.addEventListener('visibilitychange', refreshDailyDate)"));
-  assert.ok(app.includes('previouslyFeaturedDishNames'));
-  assert.ok(app.includes('previouslyFeaturedSweetNames'));
-  assert.ok(app.includes('illustrativeImage: true'));
-  assert.ok(app.includes('A MATCHING FOOD PHOTOGRAPH IS BEING PREPARED'));
 });
 
 test('image verification scans complete source files and checks every referenced local food asset', async () => {
