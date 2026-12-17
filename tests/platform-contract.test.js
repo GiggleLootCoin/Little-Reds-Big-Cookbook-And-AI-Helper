@@ -748,7 +748,7 @@ test('Gemini capacity failures retry the free Flash-Lite model without retrying 
   const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
   assert.ok(edge.includes('{ name: "gemini-3.8-flash", adaptiveThinking: true }'));
   assert.ok(edge.includes('{ name: "gemini-3.5-flash-lite", adaptiveThinking: false }'));
-  assert.ok(edge.includes('if ([502, 503].includes(response.status) && index < models.length - 1)'));
+  assert.ok(edge.includes('if ([502, 503, 504].includes(response.status) && index < models.length - 1)'));
   assert.ok(edge.includes('never retry quota, authentication, permission or invalid-request errors'));
   assert.ok(edge.includes('model: model.name'));
 });
@@ -756,7 +756,7 @@ test('Gemini capacity failures retry the free Flash-Lite model without retrying 
 // [provider-smoke] One-off free AI and keyless search verification is run by the Pages workflow.
 test('neural voice switches to Lite only on transient server errors, not exhausted quota', async () => {
   const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
-  assert.ok(edge.includes('if (attempt.status !== 503 && attempt.status !== 502) break;'));
+  assert.ok(edge.includes('if (attempt.status !== 503 && attempt.status !== 502 && attempt.status !== 504) break;'));
   assert.ok(edge.includes('A 429 quota response must not trigger a second request'));
   assert.ok(edge.includes('gemini-3.8-flash-lite-tts'));
 });
