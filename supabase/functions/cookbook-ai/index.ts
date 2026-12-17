@@ -553,7 +553,7 @@ async function generateHordeImage(prompt: string): Promise<Response> {
     throw new Error("AI Horde could not accept the anonymous request: " + String(accepted?.message || accepted?.error || submitted.status).slice(0, 220));
   }
   const requestId = accepted.id;
-  const deadline = Date.now() + 85000;
+  const deadline = Date.now() + 65000;
   let completed = false;
   while (Date.now() < deadline) {
     await new Promise(resolve => setTimeout(resolve, 2500));
@@ -568,7 +568,7 @@ async function generateHordeImage(prompt: string): Promise<Response> {
   }
   if (!completed) {
     return reply({
-      error: "The free community image queue is busy. Your request was accepted but did not finish within 85 seconds. You can try again later or use the free external image generator.",
+      error: "The free community image queue is busy. Your request was accepted but did not finish within 65 seconds. You can try again later or use the free external image generator.",
       requestId,
       externalUrl: "https://freewebimage.com/",
       communityUrl: "https://aihorde.net/generate/image",
@@ -951,19 +951,11 @@ Deno.serve(async (req: Request) => {
     if (route === "/api/generate-image") {
       const prompt = cleanText(payload.prompt, 1000).trim();
       if (!prompt) return reply({ error: "Please describe the image you want to create." }, 400);
-      const allowCommunityFallback = payload.allowCommunityFallback === true;
-      const vexaResponse = await generateVexaImage(prompt, req, allowCommunityFallback);
-      if (vexaResponse.ok || !allowCommunityFallback) return vexaResponse;
-      try {
-        return await generateHordeImage(prompt);
-      } catch (error) {
-        const detail = error instanceof Error ? error.message.slice(0, 220) : "AI Horde image generation failed.";
-        return reply({
-          error: "The built-in image service and the opted-in community fallback are both unavailable right now. " + detail,
-          externalUrl: "https://freewebimage.com/",
-          communityUrl: "https://aihorde.net/generate/image",
-        }, 502);
-      }
+      // Always try the complete free-provider chain automatically. The image
+      // generator already includes Vexa model rotation, Pollinations and Horde.
+      // Calling Horde a second time here used to duplicate a long queue wait
+      // after the first Horde attempt had already timed out.
+      return await generateVexaImage(prompt, req, true);
     }
 
     return reply({ error: "Unknown AI route: " + route }, 404);
