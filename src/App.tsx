@@ -1644,7 +1644,7 @@ function App() {
     ['tomato and lentil soup', 'https://images.ctfassets.net/4l94cdu8i7xu/7JvRw5LwdedrN3NdV59McY/13e1ffd6d0ca590620b04ea6b1b0e99a/Tomaattinen_linssikeitto_1400x800px.jpg?f=CENTER&fit=fill&h=800&q=75&w=1400'],
     ['rice pudding', 'https://assets.nextorder.co/menu-items/884vKj0tDNG6hfquABoL/generated_1764916228489.png'],
   ]);
-  const dailyKnownRecipeByName = new Map(data.map(recipe => [normaliseDailyName(recipe.name), recipe]));
+  const dailySweetPhotoPool = [\n    'images/food/sweet-churros-food.jpg', 'images/food/sweet-crepes.jpg',\n    'images/food/sweet-baklava.jpg', 'images/food/sweet-cannoli.jpg',\n    'images/food/sweet-welsh-cakes.jpg', 'images/food/sweet-shortbread.jpg',\n    'images/food/sweet-brigadeiros.jpg', 'images/food/sweet-coconut-ladoo.jpg',\n    'images/food/stuffed-apple-dumplings.jpg', 'images/food/stuffed-molten-chocolate-cakes.jpg',\n    'images/food/recipe-apple-crumble.jpg', 'images/food/recipe-pancakes.jpg',\n    'images/food/recipe-banana-bread.jpg'\n  ];\n  const dailySweetPhoto = (index: number) => appImage(dailySweetPhotoPool[((dailyDayNumber + index) % dailySweetPhotoPool.length + dailySweetPhotoPool.length) % dailySweetPhotoPool.length]);\n  const dailyKnownRecipeByName = new Map(data.map(recipe => [normaliseDailyName(recipe.name), recipe]));
   const makeDailyInspiration = (name: string, kind: 'dish' | 'sweet', index: number): any => {
     const dailyKey = normaliseDailyName(name);
     const knownRecipe = dailyKnownRecipeByName.get(dailyKey);
@@ -1657,7 +1657,7 @@ function App() {
     }
     const hasExactImage = Boolean(exactFeatureImage);
     const displayName = kind === 'dish' && !hasExactImage ? 'Tomato soup' : name;
-    const image = exactFeatureImage || (kind === 'dish' ? DAILY_DISH_FALLBACK_IMAGE : '');
+    const image = exactFeatureImage || (kind === 'dish' ? DAILY_DISH_FALLBACK_IMAGE : dailySweetPhoto(index));
     return {
       id: 'daily-' + kind + '-' + normaliseDailyName(displayName).replace(/\s+/g, '-'),
       name: displayName,
@@ -1694,7 +1694,7 @@ function App() {
       : styleIndex < styles.length
         ? 'Original ' + styles[styleIndex] + ' ' + ingredients[ingredientIndex] + ' ' + formats[formatIndex]
         : 'Original International Sweet Creation ' + dailyDateKey;
-    const image = kind === 'dish' ? DAILY_DISH_FALLBACK_IMAGE : '';
+    const image = kind === 'dish' ? DAILY_DISH_FALLBACK_IMAGE : dailySweetPhoto(dailyDayNumber);
     return {
       id: 'daily-original-' + kind + '-' + dailyDateKey,
       name,
