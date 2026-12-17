@@ -147,7 +147,7 @@ jobs:
             signal: AbortSignal.timeout(50000)
           });
           const data = await response.json().catch(() => ({}));
-          if (!response.ok || !['kilo-fallback', 'vexa-fallback'].includes(data.mode) || typeof data.answer !== 'string' || !data.answer.trim() || !data.answer.includes('COOKBOOK_AI_OK')) {
+          if (!response.ok || !['kilo-fallback', 'vexa-fallback', 'ovh-fallback'].includes(data.mode) || typeof data.answer !== 'string' || !data.answer.trim() || !data.answer.includes('COOKBOOK_AI_OK')) {
             console.error('Guest cookbook AI did not return a real answer:', response.status, data);
             process.exit(1);
           }
