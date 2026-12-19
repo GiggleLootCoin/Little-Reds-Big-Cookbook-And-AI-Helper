@@ -95,9 +95,10 @@ test('every stuffed recipe has a unique local dish photograph', () => {
 
 test('daily features rotate every 24 hours using exact, locally bundled recipe photographs', () => {
   const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
-  assert.ok(app.includes('const dailySavouryCandidates = [...recipeData, ...stuffedDishes]'));
-  assert.ok(app.includes('const dailySweetCandidates = [...sweetTreats, ...recipeData]'));
-  assert.ok(app.includes('Boolean(recipe.image)'));
+  assert.ok(app.includes('const dailySavouryPool = uniqueDailyRecipes([...recipeData, ...stuffedDishes], false)'));
+  assert.ok(app.includes('const dailySweetPool = uniqueDailyRecipes([...sweetTreats, ...recipeData], true)'));
+  assert.ok(app.includes("if (!name || !image) return false"), 'daily candidates must have their own declared image');
+  assert.ok(app.includes('seenImages.has(imageKey)'), 'recycled photographs must be excluded');
   assert.ok(app.includes('const dailyDishIndex = dailyRotationIndex % dailySavouryPool.length'));
   assert.ok(app.includes('const dailySweetIndex = dailyRotationIndex % dailySweetPool.length'));
   assert.ok(app.includes('const kitchenDishOfDay = dailySavouryPool[dailyDishIndex]'));
@@ -235,10 +236,11 @@ test('AI Helper describes the live search that is actually implemented', () => {
 test('daily dish uses only savoury recipes with their own real photographs', async () => {
   const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
   assert.ok(app.includes('const dessertNamePattern ='));
-  assert.ok(app.includes('const dailySavouryCandidates = [...recipeData, ...stuffedDishes]'));
-  assert.ok(app.includes('Boolean(recipe.image)'));
+  assert.ok(app.includes('const dailySavouryPool = uniqueDailyRecipes([...recipeData, ...stuffedDishes], false)'));
+  assert.ok(app.includes("if (!name || !image) return false"), 'daily candidates must have their own declared image');
+  assert.ok(app.includes('seenImages.has(imageKey)'), 'recycled photographs must be excluded');
   assert.ok(app.includes('!dessertNamePattern.test(name)'));
-  assert.ok(app.includes('dailyRotationStartDay'));
+  assert.ok(app.includes('const dailyRotationStartDay'));
   assert.ok(app.includes('const kitchenDishOfDay = dailySavouryPool[dailyDishIndex]'));
 });
 
