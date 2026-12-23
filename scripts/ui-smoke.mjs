@@ -42,37 +42,17 @@ try {
 
   const response = await page.goto(baseUrl, { waitUntil: 'domcontentloaded', timeout: 60000 });
   assert.ok(response?.ok(), 'The mobile homepage did not return HTTP 200.');
-  // The public cookbook now opens behind an optional sign-in screen. The smoke test
-  // must take the same guest path a first-time visitor can use before checking navigation.
-  const guestButton = page.getByRole('button', { name: /continue as guest/i });
-  await guestButton.waitFor({ state: 'visible', timeout: 15000 });
-  for (const label of ['SIGN IN SECURELY', 'CREATE ACCOUNT', 'FORGOT YOUR PASSWORD?']) {
-    assert.ok((await page.locator('body').innerText()).includes(label), 'The mobile sign-in screen is missing: ' + label);
-  }
-  const authDimensions = await page.evaluate(() => ({
-    viewportHeight: document.documentElement.clientHeight,
-    pageHeight: document.documentElement.scrollHeight,
-    viewportWidth: document.documentElement.clientWidth,
-    pageWidth: document.documentElement.scrollWidth
-  }));
-  assert.ok(authDimensions.pageWidth <= authDimensions.viewportWidth + 2, 'The sign-in screen has horizontal overflow: ' + JSON.stringify(authDimensions));
-  await page.getByRole('button', { name: /^CREATE ACCOUNT$/i }).click();
-  await page.getByLabel('Choose a username').waitFor({ state: 'visible', timeout: 5000 });
-  await page.getByRole('button', { name: /^SIGN IN$/i }).click();
-  await page.getByLabel('Email address').waitFor({ state: 'visible', timeout: 5000 });
-  // Wait for the auth screen's React handlers to settle on slower mobile CI runners.
-  await page.waitForTimeout(500);
-  await guestButton.click();
-  // On narrow screens the primary destinations are intentionally inside the MENU drawer,
-  // so checking the entire page text for hidden desktop navigation is incorrect.
+  // Public browsing is the default. A first-time visitor should land directly
+  // in the cookbook without being forced through a guest-choice or sign-in gate.
   await page.waitForFunction(() => {
     const app = document.querySelector('.app');
     const menu = document.querySelector('.lr-menu-trigger');
-    return !!app && !!menu && !document.body.innerText.includes('CONTINUE AS GUEST');
-  }, { timeout: 30000 }).catch(async () => {
-    const visibleText = await page.locator('body').innerText().catch(() => '');
-    throw new Error('Guest entry did not render the cookbook app. Visible page text: ' + visibleText.slice(0, 1200));
-  });
+    const home = document.querySelector('main.editorial-home');
+    return !!app && !!menu && !!home;
+  }, { timeout: 30000 });
+  assert.ok(await page.locator('.quick-chat').isVisible(), 'The homepage Live Chat shortcut is missing.');
+  assert.ok(await page.locator('.live-chat-float').isVisible(), 'The persistent Live Chat button is missing.');
+  assert.ok(await page.locator('body').innerText().includes('LIVE CHAT'), 'Live Chat is not visible on the initial landing page.');
   // Dispatch the synthetic Android install event only after the guest app has mounted.
   // This avoids racing React's beforeinstallprompt listener on slower CI runners.
   await page.evaluate(() => {
