@@ -280,3 +280,78 @@ body>.winter-atmosphere .winter-atmosphere-shade{
 @media(prefers-reduced-motion:reduce){
  .editorial-home>.home-quick-actions button{transition:none!important}
 }
+
+
+/* Landing-page finish: restore a clearly visible fireside backdrop and make
+   the three primary destinations unmistakable on first arrival. */
+body>.winter-atmosphere{z-index:0!important;background:#120b0e!important}
+body>.winter-atmosphere img.winter-fireplace-backdrop{
+  opacity:.55!important;filter:blur(14px) brightness(.72) saturate(1.02)!important;
+}
+body>.winter-atmosphere img.winter-fireplace-gif{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  object-fit:cover!important;object-position:center center!important;
+  opacity:.92!important;filter:brightness(.86) saturate(.96)!important;
+}
+body>.winter-atmosphere .winter-atmosphere-shade{
+  background:linear-gradient(180deg,rgba(9,6,8,.12),rgba(9,6,8,.22) 58%,rgba(9,6,8,.48))!important;
+}
+#root,#root>.app{background:transparent!important}
+.editorial-home{
+  width:min(1360px,100%)!important;margin:0 auto!important;
+  padding:clamp(12px,2vw,24px) 0 80px!important;
+}
+.editorial-home>.community-stats-wrap{
+  width:min(1160px,calc(100% - 36px))!important;
+  margin:0 auto 18px!important;padding:12px 16px!important;
+  border:1px solid rgba(232,198,158,.34)!important;border-radius:16px!important;
+  background:rgba(20,13,18,.82)!important;backdrop-filter:blur(16px)!important;
+}
+.editorial-home>.home-quick-actions{
+  width:min(1160px,calc(100% - 36px))!important;
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:14px!important;margin:0 auto 24px!important;
+}
+.editorial-home>.home-quick-actions button{
+  min-height:112px!important;padding:18px 20px!important;
+  border:1px solid rgba(232,198,158,.42)!important;border-radius:18px!important;
+  background:linear-gradient(145deg,rgba(47,29,36,.94),rgba(18,13,18,.94))!important;
+  box-shadow:0 14px 34px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.08)!important;
+  color:#fff5eb!important;
+}
+.editorial-home>.home-quick-actions button.quick-ai{
+  background:linear-gradient(145deg,rgba(125,43,54,.96),rgba(39,19,26,.96))!important;
+  border-color:rgba(226,130,112,.65)!important;
+}
+.editorial-home>.home-quick-actions button.quick-chat{
+  background:linear-gradient(145deg,rgba(90,61,48,.96),rgba(29,20,23,.96))!important;
+  border-color:rgba(232,198,158,.68)!important;
+}
+.editorial-home>.home-quick-actions button>svg{color:#f0c99e!important}
+.editorial-home>.home-quick-actions button .quick-action-title{
+  color:#fff8ef!important;font-size:clamp(12px,1.4vw,15px)!important;
+}
+.editorial-home>.home-quick-actions button>b{color:#e8cdb9!important}
+.editorial-home>.opening-slideshow{
+  width:min(1240px,calc(100% - 36px))!important;
+  margin:0 auto 28px!important;border:1px solid rgba(232,198,158,.38)!important;
+  border-radius:22px!important;overflow:hidden!important;
+  box-shadow:0 22px 54px rgba(0,0,0,.34)!important;
+}
+.editorial-home .opening-slide-frame{border-radius:22px!important}
+@media(max-width:700px){
+  body>.winter-atmosphere img.winter-fireplace-gif{
+    object-fit:cover!important;object-position:center center!important;opacity:.88!important;
+  }
+  .editorial-home>.community-stats-wrap{width:calc(100% - 22px)!important;margin-bottom:12px!important}
+  .editorial-home>.home-quick-actions{
+    width:calc(100% - 22px)!important;grid-template-columns:1fr!important;
+    gap:9px!important;margin-bottom:18px!important;
+  }
+  .editorial-home>.home-quick-actions button{
+    min-height:76px!important;padding:13px 15px!important;
+    grid-template-columns:30px minmax(0,1fr)!important;
+  }
+  .editorial-home>.opening-slideshow{width:calc(100% - 22px)!important;border-radius:16px!important}
+  .editorial-home .opening-slide-frame{border-radius:16px!important}
+}
