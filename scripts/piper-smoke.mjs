@@ -25,15 +25,18 @@ try {
   });
   const response = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
   assert.ok(response?.ok(), 'The production preview did not return HTTP 200.');
-  await page.getByRole('button', { name: /continue as guest/i }).waitFor({ state: 'visible', timeout: 15000 });
-  await page.getByRole('button', { name: /continue as guest/i }).click();
+
+  // Public browsing is now the default: do not wait for the retired guest-choice gate.
   await page.waitForFunction(() => !!document.querySelector('.app .lr-menu-trigger'), null, { timeout: 30000 });
-  await page.getByRole('button', { name: /open cookbook menu/i }).click();
-  const drawer = page.getByRole('dialog', { name: 'All cookbook buttons' });
-  await drawer.waitFor({ state: 'visible', timeout: 5000 });
-  const liveChatButton = drawer.locator('button').filter({ hasText: /Live Chat/i }).first();
-  await liveChatButton.waitFor({ state: 'visible', timeout: 10000 });
-  await liveChatButton.click();
+  const quickChat = page.locator('.quick-chat');
+  if (await quickChat.isVisible().catch(() => false)) {
+    await quickChat.click();
+  } else {
+    await page.getByRole('button', { name: /open cookbook menu/i }).click();
+    const drawer = page.getByRole('dialog', { name: 'All cookbook buttons' });
+    await drawer.waitFor({ state: 'visible', timeout: 5000 });
+    await drawer.getByRole('button', { name: /^Live Chat$/i }).click();
+  }
   const voiceSelect = page.locator('#live-voice');
   await voiceSelect.waitFor({ state: 'visible', timeout: 15000 });
   assert.equal(await voiceSelect.inputValue(), 'piper:cori', 'Piper Cori must be the default voice.');
