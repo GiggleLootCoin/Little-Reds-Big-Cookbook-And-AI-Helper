@@ -2936,7 +2936,6 @@ function App() {
         </div>
         </div>
       </header>
-      {page === 'home' && <CommunityStatsStrip onlineNow={onlineNowCount || 0}/>}
       <button
         type="button"
         className="live-chat-float"
