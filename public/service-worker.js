@@ -1,11 +1,28 @@
-const CACHE = 'little-red-cookbook-v188';
+const CACHE = 'little-red-cookbook-v189-offline-helper-ui';
 const CACHE_PREFIX = 'little-red-cookbook-';
 const BASE = new URL('./', self.location.href);
 
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE)
-      .then(cache => cache.add(BASE.href))
+      .then(cache => Promise.all([
+        BASE.href,
+        new URL('./manifest.json', BASE).href,
+        new URL('./data/creator-library.json', BASE).href,
+        new URL('./icon-192.png', BASE).href,
+        new URL('./images/cookbook-cover-original.png', BASE).href,
+        new URL('./images/food/stuffed-blue-cheese-burger.webp', BASE).href,
+        new URL('./images/food/recipe-pie.jpg', BASE).href,
+        new URL('./images/food/recipe-fish-and-chips.jpg', BASE).href,
+        new URL('./images/food/recipe-bangers-and-mash.jpg', BASE).href,
+        new URL('./images/food/recipe-carbonara.jpg', BASE).href,
+        new URL('./images/food/recipe-red-lentil-dal.jpg', BASE).href,
+        new URL('./images/food/recipe-chickpea-curry.jpg', BASE).href,
+        new URL('./images/food/recipe-egg-fried-rice.jpg', BASE).href,
+        new URL('./images/food/recipe-jollof-rice.jpg', BASE).href,
+        new URL('./images/food/recipe-rice-and-peas.jpg', BASE).href,
+        new URL('./images/food/recipe-shakshuka.jpg', BASE).href,
+      ].map(url => cache.add(url).catch(() => null)))
       .then(() => self.skipWaiting())
   );
 });
