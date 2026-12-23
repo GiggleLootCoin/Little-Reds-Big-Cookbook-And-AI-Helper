@@ -1,10 +1,10 @@
-const CACHE_NAME = 'little-red-cookbook-v191';
+const CACHE = 'little-red-cookbook-v191';
 const CACHE_PREFIX = 'little-red-cookbook-';
 const APP_ROOT = new URL('./', self.location.href);
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
-    const cache = await caches.open(CACHE_NAME);
+    const cache = await caches.open(CACHE);
     const files = [
       APP_ROOT.href,
       new URL('./manifest.json', APP_ROOT).href,
@@ -22,7 +22,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter(key => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME).map(key => caches.delete(key)));
+    await Promise.all(keys.filter(key => key.startsWith(CACHE_PREFIX) && key !== CACHE).map(key => caches.delete(key)));
     await self.clients.claim();
   })());
 });
@@ -39,7 +39,7 @@ self.addEventListener('fetch', event => {
     try {
       const response = await fetch(request);
       if (response.ok) {
-        const cache = await caches.open(CACHE_NAME);
+        const cache = await caches.open(CACHE);
         cache.put(request, response.clone()).catch(() => {});
       }
       return response;
