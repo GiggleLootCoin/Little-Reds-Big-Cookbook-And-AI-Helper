@@ -3,6 +3,12 @@
   <head>
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+    <script>
+      // Always open the cookbook at its beginning, rather than restoring an old scroll position.
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      window.scrollTo(0, 0);
+      window.addEventListener('pageshow', () => window.scrollTo(0, 0), { once: true });
+    </script>
     <meta name="theme-color" content="#17151b"/>
     <meta name="description" content="A welcoming, independently created cookbook with practical recipes, global flavours, ingredient-led ideas, a hands-free AI Helper and a community kitchen. Explore, learn and make something lovely."/>
     <meta name="mobile-web-app-capable" content="yes"/>
