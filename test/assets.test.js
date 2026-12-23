@@ -281,8 +281,13 @@ test('daily featured dish and sweet selections use photo-verified recipes and UT
   assert.ok(app.includes('Date.UTC(now.getUTCFullYear()'));
   assert.ok(app.includes('const dailySavouryCandidates = [...recipeData, ...stuffedDishes]'));
   assert.ok(app.includes('const dailySweetCandidates = [...sweetTreats, ...recipeData]'));
-  assert.ok(app.includes('const dailyDishIndex = dailyRotationIndex % dailySavouryPool.length'));
-  assert.ok(app.includes('const dailySweetIndex = dailyRotationIndex % dailySweetPool.length'));
+  assert.ok(app.includes('const chooseDailyWithoutRepeats = (pool: any[], category: \'dish\' | \'sweet\')'));
+  assert.ok(app.includes('little-red-daily-history-v2-'));
+  assert.ok(app.includes('previouslyUsed.has(normaliseDailyName(pool[index].name))'));
+  assert.ok(app.includes('const kitchenDishOfDay = chooseDailyWithoutRepeats(dailySavouryPool, \'dish\')'));
+  assert.ok(app.includes('const sweetTreatOfDay = chooseDailyWithoutRepeats(dailySweetPool, \'sweet\')'));
+  assert.ok(app.includes('window.localStorage.setItem(storageKey, JSON.stringify(history))'));
+  assert.ok(app.includes('Easy Turkish-Style Baklava'));
   assert.ok(app.includes("throw new Error('Daily ' + kind + ' is missing its verified recipe photograph: ' + name)"));
   assert.ok(app.includes("return { ...knownRecipe, isInspirationOnly: false, illustrativeImage: false }"));
   assert.ok(app.includes("window.addEventListener('focus', refreshDailyDate)"));
