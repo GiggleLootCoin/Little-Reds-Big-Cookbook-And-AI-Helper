@@ -1,4 +1,4 @@
-const CACHE = 'little-red-cookbook-v192';
+const CACHE = 'little-red-cookbook-v193';
 const CACHE_PREFIX = 'little-red-cookbook-';
 const APP_ROOT = new URL('./', self.location.href);
 
@@ -32,6 +32,7 @@ self.addEventListener('fetch', event => {
   const request = event.request;
   const url = new URL(request.url);
   if (request.method !== 'GET' || url.origin !== self.location.origin) return;
+  const isFreshAsset = url.pathname.endsWith('/1796534781944.gif');
   if (url.pathname.includes('/models/')) {
     event.respondWith(fetch(request, { cache: 'no-store' }));
     return;
@@ -41,7 +42,7 @@ self.addEventListener('fetch', event => {
       const response = await fetch(request);
       if (response.ok) {
         const cache = await caches.open(CACHE);
-        cache.put(request, response.clone()).catch(() => {});
+        cache.put(isFreshAsset ? request : request, response.clone()).catch(() => {});
       }
       return response;
     } catch {
