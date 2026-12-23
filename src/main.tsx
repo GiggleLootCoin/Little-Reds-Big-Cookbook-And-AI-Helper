@@ -7,6 +7,7 @@ import './premium-finish.css';
 import './snowfall.css';
 import './snowfall';
 import './redesign-2026.css';
+import './section-polish-2026.css';
 
 class StartupErrorBoundary extends Component<{ children: ReactNode }, { error: Error | null }> {
   state = { error: null as Error | null };
