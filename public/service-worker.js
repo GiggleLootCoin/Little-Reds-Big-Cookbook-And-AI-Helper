@@ -1,4 +1,4 @@
-const CACHE = 'little-red-cookbook-v189-offline-helper-ui';
+const CACHE = 'little-red-cookbook-v190';
 const CACHE_PREFIX = 'little-red-cookbook-';
 const BASE = new URL('./', self.location.href);
 
