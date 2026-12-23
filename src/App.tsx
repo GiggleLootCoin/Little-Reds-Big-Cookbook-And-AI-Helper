@@ -3159,7 +3159,7 @@ function App() {
         </main>
       ) : page === 'home' ? (
         <main className="editorial-home">
-          
+          <CommunityStatsStrip onlineNow={onlineNowCount || 0}/>
           <section className="home-quick-actions" aria-label="Main cookbook shortcuts">
             <button type="button" className="quick-kitchen" onClick={()=>{void trackCookbookUse();setPage('your-kitchen');setActive(null);window.scrollTo({top:0,behavior:'smooth'});}}>
               <ChefHat aria-hidden="true" />
