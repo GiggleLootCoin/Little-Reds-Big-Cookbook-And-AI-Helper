@@ -169,3 +169,74 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 }
 @media(max-width:360px){.grid{grid-template-columns:1fr!important}.photo{height:210px!important}.editorial-home .collection-grid{grid-template-columns:1fr!important}.editorial-home .collection-image{height:190px!important}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation-duration:.01ms!important;scroll-behavior:auto!important}}
+
+
+/* LITTLE RED'S COOKBOOK — responsive interaction and motion upgrade
+   Additive layer: preserves existing features while fixing phone-first layout,
+   scroll containment, touch feedback, and visible opened states. */
+:root{--ui-bg:#100b0e;--ui-panel:#1d1419;--ui-panel-raised:#281a20;--ui-border:rgba(232,190,154,.24);--ui-text:#fff5ed;--ui-muted:#cdb9ad;--ui-red:#bd414b;--ui-red-hot:#e06a69;--ui-gold:#e8c59d;--ui-radius:20px;--ui-ease:cubic-bezier(.2,.75,.25,1)}
+html{scroll-behavior:smooth;scroll-padding-top:18px;-webkit-text-size-adjust:100%;overscroll-behavior-y:auto}
+body{min-width:320px;overflow-x:hidden;overscroll-behavior-x:none;-webkit-overflow-scrolling:touch}
+#root,.app{width:100%;min-height:100dvh;overflow:visible!important;contain:layout style}
+.app{padding-bottom:max(32px,env(safe-area-inset-bottom))!important}
+button,a,input,textarea,select,[role=button]{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button,a,[role=button]{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[role=button]:focus-visible{outline:2px solid var(--ui-gold)!important;outline-offset:3px!important}
+button:not(:disabled),a,[role=button]{transition:transform .18s var(--ui-ease),background-color .18s var(--ui-ease),border-color .18s var(--ui-ease),box-shadow .18s var(--ui-ease),filter .18s var(--ui-ease)}
+button:active:not(:disabled),[role=button]:active{transform:scale(.985)}
+img{max-width:100%;height:auto}
+section,[id]{scroll-margin-top:18px}
+.cookbook-header-controls{position:relative;z-index:20}
+.cookbook-header-controls nav button{min-height:44px}
+button:disabled{opacity:.55;cursor:not-allowed}
+[role=dialog],.cookbook-share-modal,.modal,.recipe-modal,.recipe-detail,.overlay-panel{max-height:min(90dvh,900px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.cookbook-share-backdrop{z-index:1000!important;align-items:center!important;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))!important}
+.cookbook-share-modal{width:min(100%,620px)!important}
+.feature-main,.side-recipe,.daily-pick-photo,.home-quick-actions button{min-width:0}
+.feature-main,.side-recipe{position:relative}
+.feature-main:active,.side-recipe:active{filter:brightness(1.12)}
+@media(max-width:640px){
+ html,body{width:100%;overflow-x:hidden}
+ .app{padding-bottom:calc(84px + env(safe-area-inset-bottom))!important}
+ .cookbook-cover-header{width:calc(100% - 20px)!important;margin:10px auto 16px!important;border-radius:18px!important}
+ .cookbook-cover-masthead{padding:10px!important}
+ .cookbook-cover-masthead>img{max-height:none!important;width:100%!important}
+ .cookbook-header-controls{padding:10px 8px!important;gap:8px!important}
+ .cookbook-header-controls nav{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;width:100%!important;gap:7px!important}
+ .cookbook-header-controls nav button{width:100%;min-height:46px!important;padding:9px 5px!important;font-size:10px!important;line-height:1.2!important;white-space:normal!important}
+ .cookbook-header-controls>*,.cookbook-header-controls nav>*{min-width:0}
+ .cookbook-welcome{margin:12px 10px!important;padding:16px!important}
+ .home-quick-actions{width:calc(100% - 20px)!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ .home-quick-actions button{min-height:82px!important;padding:12px 9px!important;border-radius:15px!important}
+ .feature-layout{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+ .feature-main{min-height:260px!important;width:100%!important}
+ .feature-side{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:9px!important}
+ .side-recipe{min-height:94px!important;width:100%!important}
+ .editorial-feature,.daily-feature,.recipe-section,.community-section,.image-studio{width:calc(100% - 20px)!important;max-width:100%!important;margin-left:auto!important;margin-right:auto!important}
+ .feature-heading{align-items:flex-start!important;gap:10px!important;flex-wrap:wrap!important}
+ .feature-heading>button{max-width:100%;white-space:normal!important}
+ input,select,textarea{max-width:100%;font-size:16px!important}
+ .image-create-form button,.redbtn,.send{min-height:46px}
+ .cookbook-share-modal{width:100%!important;max-width:100%!important;padding:18px!important;border-radius:18px!important}
+ footer{padding-bottom:calc(28px + env(safe-area-inset-bottom))!important}
+}
+@media(min-width:641px) and (max-width:1024px){
+ .cookbook-cover-header{width:calc(100% - 32px)!important}
+ .cookbook-header-controls nav{gap:5px!important}
+ .feature-layout{grid-template-columns:minmax(0,1.4fr) minmax(260px,1fr)!important}
+ .home-quick-actions{max-width:900px;margin-inline:auto}
+ .editorial-feature,.daily-feature,.recipe-section,.community-section,.image-studio{width:calc(100% - 36px)!important}
+}
+@media(min-width:1025px){
+ .app{padding-bottom:48px!important}
+ .cookbook-cover-header{width:min(1440px,calc(100% - 64px))!important}
+ .editorial-feature,.daily-feature,.recipe-section,.community-section,.image-studio{max-width:1320px;margin-left:auto!important;margin-right:auto!important}
+ .feature-layout{grid-template-columns:minmax(0,1.65fr) minmax(340px,1fr)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .feature-main,.side-recipe,.home-quick-actions button,.daily-pick-photo{transition:transform .22s var(--ui-ease),box-shadow .22s var(--ui-ease),filter .22s var(--ui-ease)}
+ .feature-main:hover,.side-recipe:hover,.daily-pick-photo:hover{transform:translateY(-2px)}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
