@@ -7495,3 +7495,29 @@ footer b{color:#f5d7c7!important}
  .signature-copy{padding:28px 20px!important}
 }
 @media(prefers-reduced-motion:reduce){button{transition:none!important}}
+
+
+/* Landing-page correction: let the animated fireside artwork show through,
+   keep foreground content legible, and make hands-free chat permanently obvious. */
+.app{background:linear-gradient(180deg,rgba(12,9,12,.14),rgba(12,9,12,.38) 58%,rgba(12,9,12,.68))!important}
+.editorial-home{background:transparent!important}
+.home-quick-actions{position:relative;z-index:4;margin-top:18px!important}
+.home-quick-actions .quick-chat{border:1px solid #e8bd8d!important;background:linear-gradient(135deg,#a53a36,#4a1d26 78%)!important;box-shadow:0 12px 30px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.13)!important}
+.home-quick-actions .quick-chat>svg{color:#ffe0b8!important}
+.home-quick-actions .quick-chat>span{color:#fff!important}
+.home-quick-actions .quick-chat>b{color:#ffe0bd!important}
+.always-ai{grid-template-columns:auto minmax(180px,1fr) auto auto!important}
+.always-live-open{min-height:40px;padding:10px 14px;border:1px solid #e6b78b;border-radius:10px;background:linear-gradient(135deg,#a63b39,#68232e);color:#fff7ed;font-size:10px;font-weight:950;letter-spacing:.1em;white-space:nowrap;box-shadow:0 6px 18px #0005}
+.always-live-open:hover{filter:brightness(1.15);transform:translateY(-1px)}
+@media(max-width:800px){
+ .always-ai{grid-template-columns:minmax(0,1fr) auto!important;gap:8px!important}
+ .always-ai-label{grid-column:1/-1;min-width:0}
+ .always-ai-form{grid-column:1/-1}
+ .always-ai-open,.always-live-open{width:100%;min-height:42px}
+}
+@media(max-width:520px){
+ .always-ai{width:calc(100% - 18px)!important;bottom:max(7px,env(safe-area-inset-bottom))!important;padding:9px!important}
+ .always-ai-label small{font-size:8px}
+ .always-ai-form input{font-size:16px!important}
+ .always-ai-open,.always-live-open{font-size:9px}
+}
