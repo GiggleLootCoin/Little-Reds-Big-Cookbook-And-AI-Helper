@@ -1647,12 +1647,47 @@ function App() {
   };
   const dailySavouryPool = dailySavouryNames.map((name, index) => makeDailyInspiration(name, 'dish', index));
   const dailySweetPool = dailySweetNames.map((name, index) => makeDailyInspiration(name, 'sweet', index));
-  // Validate the selected item at the point of display as well as when building
-  // the queues. This prevents a misclassified collection entry becoming a daily dish.
-  const dailyDishIndex = dailyRotationIndex % dailySavouryPool.length;
-  const dailySweetIndex = dailyRotationIndex % dailySweetPool.length;
-  const kitchenDishOfDay = dailySavouryPool[dailyDishIndex];
-  const sweetTreatOfDay = dailySweetPool[dailySweetIndex];
+
+  // Remember daily picks locally so returning visitors never see a title repeat
+  // simply because the date index wrapped or the recipe pool was reordered.
+  // Each category has its own history; today's selection remains stable on rerenders.
+  const chooseDailyWithoutRepeats = (pool: any[], category: 'dish' | 'sweet') => {
+    if (!pool.length) throw new Error('The daily ' + category + ' recipe pool is empty.');
+    const storageKey = 'little-red-daily-history-v2-' + category;
+    const todayKey = dailyDateKey;
+    const previouslyUsed = new Set<string>();
+    let history: Array<{ day: string; name: string }> = [];
+    try {
+      const stored = JSON.parse(window.localStorage.getItem(storageKey) || '[]');
+      if (Array.isArray(stored)) history = stored.filter(item => item && typeof item.day === 'string' && typeof item.name === 'string');
+    } catch { history = []; }
+    history.forEach(item => previouslyUsed.add(normaliseDailyName(item.name)));
+    // This treat was featured in an earlier version and must not return as a daily pick.
+    if (category === 'sweet') previouslyUsed.add(normaliseDailyName('Easy Turkish-Style Baklava'));
+    const todaysPick = history.find(item => item.day === todayKey);
+    if (todaysPick) {
+      const existing = pool.find(recipe => normaliseDailyName(recipe.name) === normaliseDailyName(todaysPick.name));
+      if (existing) return existing;
+    }
+    const start = dailyRotationIndex % pool.length;
+    let selected = pool.find((recipe, offset) => {
+      const index = (start + offset) % pool.length;
+      return !previouslyUsed.has(normaliseDailyName(pool[index].name));
+    });
+    if (!selected) {
+      // If a visitor has exhausted the current collection, avoid a dishonest repeat:
+      // choose a date-seeded new title and ask the AI helper to write the full recipe.
+      const freshIndex = dailyRotationIndex + pool.length;
+      selected = createFreshDailyConcept(category, freshIndex);
+    }
+    history = history.filter(item => item.day !== todayKey);
+    history.push({ day: todayKey, name: selected.name });
+    history = history.slice(-1000);
+    try { window.localStorage.setItem(storageKey, JSON.stringify(history)); } catch { /* private browsing may block storage */ }
+    return selected;
+  };
+  const kitchenDishOfDay = chooseDailyWithoutRepeats(dailySavouryPool, 'dish');
+  const sweetTreatOfDay = chooseDailyWithoutRepeats(dailySweetPool, 'sweet');
   const dailyDishKey = normaliseDailyName(kitchenDishOfDay.name);
   if (!kitchenDishOfDay.image || !sweetTreatOfDay.image ||
       dailySweetNamePattern.test(kitchenDishOfDay.name) ||
