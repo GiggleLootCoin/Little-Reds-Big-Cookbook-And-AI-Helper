@@ -1,0 +1,182 @@
+/* LITTLE RED'S — section-by-section visual system, 23 December 2026.
+   Deliberately targets real cookbook sections rather than flattening every page
+   into the same generic card. */
+:root{
+  color-scheme:dark;
+  --lr-surface:#171116;
+  --lr-surface-raised:#21171d;
+  --lr-surface-soft:#2a1c23;
+  --lr-border:rgba(226,184,146,.22);
+  --lr-border-strong:rgba(226,184,146,.4);
+  --lr-copy:#fff4ea;
+  --lr-copy-muted:#cbb8ae;
+  --lr-copper:#e18a70;
+  --lr-gold:#e8c69e;
+  --lr-crimson:#a93643;
+}
+html{scroll-padding-top:20px}
+body{color:var(--lr-copy);background:#100b0e}
+button,input,select,textarea{font-family:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--lr-gold)!important;outline-offset:3px!important}
+
+/* A clear editorial hierarchy on the home page. */
+.editorial-home{padding-bottom:clamp(28px,5vw,64px)}
+.editorial-home>.community-stats-wrap{width:min(1180px,calc(100% - 32px));margin:18px auto 22px}
+.home-quick-actions{align-items:stretch}
+.home-quick-actions button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:9px;text-align:left;min-height:112px!important}
+.home-quick-actions button>svg{width:25px;height:25px;color:var(--lr-gold)}
+.home-quick-actions button .quick-action-title{font-weight:900;letter-spacing:.1em}
+.home-quick-actions button>b{font-size:9px;letter-spacing:.1em;line-height:1.5}
+.daily-picks-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;width:min(1180px,calc(100% - 32px));margin:28px auto}
+.daily-pick-card{display:grid;grid-template-rows:auto minmax(190px,auto) 1fr;min-width:0;overflow:hidden;border:1px solid var(--lr-border);border-radius:22px;background:linear-gradient(155deg,#281b21,#151014);box-shadow:0 16px 42px #0005}
+.daily-pick-heading{padding:20px 22px 14px}
+.daily-heading-kicker{display:block;margin-bottom:8px;color:var(--lr-copper);font-size:9px;font-weight:900;letter-spacing:.18em}
+.daily-pick-heading h2{margin:0;color:var(--lr-copy);font:400 clamp(21px,2.3vw,29px)/1.1 'DM Serif Display',Georgia,serif}
+.daily-pick-photo{position:relative;min-height:190px;overflow:hidden;background:#24181d}
+.daily-pick-photo img{display:block;width:100%;height:100%;min-height:190px;max-height:330px;object-fit:cover;transition:transform .55s cubic-bezier(.2,.75,.25,1)}
+.daily-pick-copy{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:20px 22px 22px}
+.daily-pick-copy h2{margin:0;color:#fff2e6;font:400 clamp(24px,2.6vw,32px)/1.08 'DM Serif Display',Georgia,serif}
+.daily-pick-copy p{margin:0;color:var(--lr-copy-muted);font-size:13px;line-height:1.7}
+.daily-pick-meta{display:flex;gap:12px;flex-wrap:wrap;color:#e5c5a7;font-size:9px;font-weight:800;letter-spacing:.08em}
+.daily-pick-copy>button{width:100%;min-height:46px;margin-top:auto;padding:12px 16px;border:1px solid #c66a60;border-radius:999px;background:linear-gradient(120deg,#a93643,#642630);color:white;font-size:9px;font-weight:900;letter-spacing:.12em}
+.signature-cover{border:1px solid var(--lr-border)!important}
+.signature-copy{gap:0}
+.signature-description{max-width:480px}
+.signature-image-caption{padding:18px;border:1px solid #ffffff35;border-radius:16px;background:linear-gradient(0deg,#100b0dc9,#100b0d25);backdrop-filter:blur(5px)}
+.red-welcome-letter{position:relative;overflow:hidden}
+.red-letter-inner{max-width:850px;margin-inline:auto}
+.red-letter-kicker{color:var(--lr-copper)!important;font-size:9px!important;font-weight:900;letter-spacing:.18em}
+.red-letter-inner h2{color:#fff2e7;font:400 clamp(34px,5vw,58px)/1.03 'DM Serif Display',Georgia,serif}
+.red-letter-inner p{color:var(--lr-copy-muted);line-height:1.85}
+.red-letter-love{margin-top:24px;padding:clamp(18px,3vw,30px);border:1px solid var(--lr-border);border-radius:18px;background:linear-gradient(145deg,#2b1a20,#171116)}
+.red-letter-love h3{color:#ffe5d1;line-height:1.45}
+.editorial-ribbon{letter-spacing:.16em}
+.feature-heading h2,.ingredient-copy h2,.companion-strip h2{color:#fff2e7!important}
+.feature-heading>small,.feature-heading small{color:var(--lr-copper)!important}
+
+/* Recipe cards and recipe detail: more legible, less cramped, clear actions. */
+.grid{align-items:stretch}
+.card{display:flex;flex-direction:column;min-width:0}
+.card .photo{flex:0 0 auto;position:relative}
+.cardbody{display:flex;flex:1;flex-direction:column;align-items:flex-start;gap:8px}
+.cardbody h3{line-height:1.15}
+.cardbody p{margin:0}
+.cardbody .redbtn,.cardbody button{margin-top:auto}
+.detail{overflow:visible!important}
+.detailhero{min-height:clamp(250px,34vw,390px);display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(22px,4vw,42px)!important;background-position:center!important;background-size:cover!important}
+.detailhero h1{max-width:780px;line-height:1.02!important;text-wrap:balance}
+.detailhero p{max-width:650px;color:#f3e4d9!important;line-height:1.65}
+.detail-download-row{display:flex;flex-wrap:wrap;gap:10px}
+.chef-note{display:grid;gap:8px}
+.chef-note b{color:var(--lr-copper);font-size:10px;letter-spacing:.14em}
+.columns{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:18px;margin-top:20px}
+.columns>section{min-width:0;padding:clamp(18px,2.5vw,28px)!important}
+.columns h2{margin-top:0;font:400 clamp(26px,3vw,34px)/1.1 'DM Serif Display',Georgia,serif}
+.columns ul,.columns ol{padding-left:22px;color:#eee0d7;line-height:1.8}
+.columns li{padding:5px 0;border-bottom:1px solid rgba(226,184,146,.1)}
+.columns .row{align-items:center;gap:12px;flex-wrap:wrap}
+.serves{display:flex;align-items:center;gap:10px;padding:6px 9px;border:1px solid var(--lr-border);border-radius:999px;background:#171116}
+.serves button{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--lr-border);border-radius:50%;background:#342029;color:#fff}
+
+/* Shared inner pages retain their own character but share typography and spacing. */
+.content{min-width:0}
+.content>h1,.content>.section>h1{margin-top:0;line-height:1.04;text-wrap:balance}
+.content>h2,.content section>h2{font:400 clamp(26px,3vw,38px)/1.12 'DM Serif Display',Georgia,serif}
+.content>p,.content section>p{line-height:1.8}
+.content .feature-panel,.content .recipe-box-section,.content .sweet-facts,.content .idea-library,.content .hydration-truth,.content .hydration-links,.content .international-holiday-panel,.content .laughs-section,.content .tips-topic,.content .about-live-guide{border:1px solid var(--lr-border)!important;border-radius:18px!important;background:linear-gradient(150deg,#281b21,#171116)!important;box-shadow:0 12px 30px #0003}
+.tips-section-list{display:grid;gap:12px}
+.tips-topic{overflow:hidden}
+.tips-topic>summary{display:grid;grid-template-columns:38px 76px minmax(0,1fr);align-items:center;gap:13px;padding:14px 16px;cursor:pointer;list-style:none}
+.tips-topic>summary::-webkit-details-marker{display:none}
+.tips-topic>summary:after{content:'＋';justify-self:end;color:var(--lr-gold);font-size:20px}
+.tips-topic[open]>summary:after{content:'−'}
+.tips-topic-thumb{width:76px;height:62px;object-fit:cover;border-radius:10px}
+.tips-topic-content{padding:0 18px 18px}
+.tips-topic-content p,.tips-topic-content li{color:var(--lr-copy-muted);line-height:1.75}
+.places-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.place-card{min-width:0;overflow:hidden;border:1px solid var(--lr-border)!important;border-radius:18px!important;background:#21171d!important;text-align:left}
+.place-card img{display:block;width:100%;height:clamp(140px,18vw,220px);object-fit:cover}
+.place-card b,.place-card span{color:var(--lr-copy)!important}
+.sweet-facts,.idea-library,.hydration-truth,.hydration-links{margin:18px 0;padding:clamp(18px,3vw,28px)!important}
+.sweet-facts article{padding:14px 0;border-bottom:1px solid var(--lr-border)}
+.sweet-facts article:last-child{border-bottom:0}
+.recipe-box-section{padding:clamp(18px,3vw,28px)!important;margin:18px 0}
+.recipe-box-section-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.information-page{line-height:1.8}
+.information-page h2{margin-top:30px}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.gallery-grid img{display:block;width:100%;height:clamp(160px,20vw,250px);object-fit:cover;border:1px solid var(--lr-border);border-radius:14px}
+.print-book{max-width:1100px;margin:20px auto;padding:clamp(16px,4vw,48px);background:#171116;color:var(--lr-copy)}
+.book-contents,.book-knowledge-section,.book-health-section,.book-ending{margin:20px 0;padding:clamp(18px,3vw,30px);border:1px solid var(--lr-border);border-radius:18px;background:linear-gradient(145deg,#281b21,#171116)}
+.book-knowledge-image{display:block;width:min(100%,720px);max-height:360px;object-fit:cover;border-radius:14px}
+
+/* Chat and live voice should read like a deliberate workspace, not a long form. */
+.chatlayout{display:grid;grid-template-columns:minmax(260px,.72fr) minmax(0,1.5fr);gap:18px;align-items:start}
+.chatlayout>aside,.chatlayout>.chat{min-width:0;border:1px solid var(--lr-border);border-radius:18px;background:linear-gradient(155deg,#25191f,#151014);box-shadow:0 12px 32px #0004}
+.chatlayout>aside{padding:18px}
+.chatlayout>.chat{padding:16px}
+.chathead{position:sticky;top:8px;z-index:5;gap:12px;border:1px solid var(--lr-border);border-radius:14px;background:rgba(22,15,19,.96);backdrop-filter:blur(12px)}
+.messages{min-height:280px;max-height:62vh;overscroll-behavior:contain}
+.msg{overflow-wrap:anywhere;line-height:1.7}
+.msg.assistant{border:1px solid rgba(226,184,146,.17);background:linear-gradient(145deg,#2b1d24,#1b1419)}
+.msg.user{background:linear-gradient(145deg,#71303a,#49232d)}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.quick button{border:1px solid var(--lr-border);border-radius:999px;background:#261920;color:#f3dfd2;padding:9px 12px}
+.chat form{display:flex;gap:8px;align-items:center}
+.chat form input{min-width:0;flex:1}
+.chat form button{min-width:44px;min-height:44px}
+.image-studio{width:min(1180px,calc(100% - 32px));margin:24px auto;padding:clamp(20px,4vw,42px);border:1px solid var(--lr-border);border-radius:22px;background:linear-gradient(145deg,#281b21,#151014);box-shadow:0 18px 46px #0004}
+.image-studio-heading{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.image-studio-heading h2{font:400 clamp(30px,4vw,44px)/1.05 'DM Serif Display',Georgia,serif}
+.live-voice-hero{border:1px solid var(--lr-border)!important;border-radius:22px!important;background:radial-gradient(ellipse at 50% 0,#51232d,#21151c 68%)!important}
+.live-voice-transcript{margin-top:20px;padding:clamp(16px,3vw,26px);border:1px solid var(--lr-border);border-radius:18px;background:#1b1419}
+
+/* Tablet and phone layouts: no squeezed columns, no horizontal overflow. */
+@media(max-width:800px){
+ .columns{grid-template-columns:1fr}
+ .places-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .chatlayout{grid-template-columns:1fr}
+ .chathead{position:relative;top:auto}
+ .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+ .daily-picks-grid{grid-template-columns:1fr;width:calc(100% - 20px);gap:13px;margin:18px auto}
+ .daily-pick-card{grid-template-rows:auto auto 1fr;border-radius:17px}
+ .daily-pick-heading{padding:16px 16px 12px}
+ .daily-pick-photo,.daily-pick-photo img{min-height:180px;max-height:230px}
+ .daily-pick-copy{padding:16px;gap:9px}
+ .daily-pick-copy h2{font-size:26px}
+ .signature-cover{width:calc(100% - 20px)!important}
+ .red-welcome-letter{width:calc(100% - 20px)!important}
+ .detailhero{min-height:250px;padding:20px!important;border-radius:16px!important}
+ .columns>section{padding:17px!important}
+ .tips-topic>summary{grid-template-columns:28px 62px minmax(0,1fr);gap:9px;padding:12px}
+ .tips-topic-thumb{width:62px;height:56px}
+ .places-grid{grid-template-columns:1fr}
+ .place-card img{height:210px}
+ .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .gallery-grid img{height:155px}
+ .chatlayout>aside,.chatlayout>.chat{padding:12px;border-radius:15px}
+ .messages{min-height:220px;max-height:55vh}
+ .chathead{align-items:flex-start;flex-direction:column}
+ .chathead>div:last-child{width:100%;justify-content:flex-start}
+ .chat form{position:sticky;bottom:8px;z-index:4;padding:8px;border:1px solid var(--lr-border);border-radius:14px;background:rgba(18,12,16,.97);backdrop-filter:blur(12px)}
+ .image-studio{width:calc(100% - 20px);padding:17px;border-radius:17px}
+ .image-studio-heading h2{font-size:32px}
+ .print-book{margin:10px;padding:10px}
+}
+@media(max-width:380px){
+ .home-quick-actions button{min-height:78px!important;padding:10px 7px!important}
+ .daily-pick-copy h2{font-size:23px}
+ .gallery-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:no-preference){
+ .daily-pick-card,.place-card,.card,.tips-topic{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+}
+@media(hover:hover) and (pointer:fine){
+ .daily-pick-card:hover,.place-card:hover,.tips-topic:hover{transform:translateY(-3px);border-color:var(--lr-border-strong)!important}
+ .daily-pick-card:hover .daily-pick-photo img{transform:scale(1.025)}
+}
+@media(prefers-reduced-motion:reduce){
+ .daily-pick-photo img{transition:none}
+}
