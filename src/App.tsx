@@ -1272,7 +1272,7 @@ function getCookbookVisitSessionId() {
 function App() {
   const [authUser, setAuthUser] = useState<any>(null);
   const [authLoading, setAuthLoading] = useState(true);
-  const [guestMode, setGuestMode] = useState(false);
+  const [guestMode, setGuestMode] = useState(true); // Public browsing is the default; accounts remain optional.
   const [isCommunityModerator, setIsCommunityModerator] = useState(false);
   useEffect(() => {
     let alive = true;
