@@ -58,3 +58,131 @@ body>.winter-atmosphere .winter-atmosphere-shade{
  .editorial-home .home-quick-actions .quick-chat{grid-column:1/-1!important;min-height:66px!important}
  .editorial-home .opening-slideshow,.editorial-home .signature-cover,.editorial-home .red-welcome-letter{border-radius:15px!important}
 }
+
+
+/* Final landing-page visual correction: fireplace must read as a living backdrop,
+   while the cookbook masthead and actions remain crisp and immediately legible. */
+body>.winter-atmosphere{
+  z-index:0!important;
+  visibility:visible!important;
+  opacity:1!important;
+}
+body>.winter-atmosphere .winter-fireplace-backdrop{
+  filter:blur(3px) brightness(.42) saturate(1.02)!important;
+  opacity:.62!important;
+}
+body>.winter-atmosphere .winter-fireplace-gif{
+  object-fit:cover!important;
+  object-position:center center!important;
+  opacity:.78!important;
+  filter:brightness(.92) saturate(1.04)!important;
+}
+body>.winter-atmosphere .winter-atmosphere-shade{
+  background:linear-gradient(180deg,rgba(10,6,9,.08),rgba(10,6,9,.18) 60%,rgba(10,6,9,.34))!important;
+}
+.app{overflow:visible!important}
+.cookbook-cover-header{
+  position:relative!important;
+  z-index:20!important;
+  width:min(1240px,calc(100% - 24px))!important;
+  margin:12px auto 16px!important;
+  border:1px solid rgba(237,197,160,.42)!important;
+  border-radius:22px!important;
+  overflow:hidden!important;
+  background:linear-gradient(145deg,rgba(32,18,24,.94),rgba(13,10,14,.92))!important;
+  box-shadow:0 18px 44px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.07)!important;
+}
+.cookbook-cover-masthead{
+  height:clamp(190px,29vw,340px)!important;
+  background:transparent!important;
+}
+.cookbook-cover-masthead>img{
+  max-height:100%!important;
+  width:min(100%,760px)!important;
+  object-fit:contain!important;
+}
+.cookbook-header-warmth{
+  width:100%!important;
+  height:auto!important;
+  aspect-ratio:16/5!important;
+  max-height:190px!important;
+  border-top:1px solid rgba(231,190,157,.24)!important;
+  background:#120d10!important;
+}
+.cookbook-header-warmth img{
+  width:100%!important;height:100%!important;max-height:none!important;
+  object-fit:cover!important;object-position:center 56%!important;
+}
+.cookbook-header-controls{
+  background:linear-gradient(100deg,rgba(19,12,17,.98),rgba(44,22,29,.97),rgba(16,13,18,.98))!important;
+  border-top:1px solid rgba(231,190,157,.2)!important;
+}
+.editorial-home>.community-stats-wrap{
+  width:min(760px,calc(100% - 28px))!important;
+  max-width:760px!important;
+  margin:8px auto 12px!important;
+  position:relative!important;z-index:3!important;
+}
+.editorial-home>.home-quick-actions{
+  width:min(1080px,calc(100% - 28px))!important;
+  margin:12px auto 18px!important;
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:12px!important;
+}
+.editorial-home .home-quick-actions button{
+  min-height:94px!important;
+  padding:16px 18px!important;
+  border:1px solid rgba(244,207,171,.48)!important;
+  border-radius:18px!important;
+  box-shadow:0 14px 34px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.1)!important;
+}
+.editorial-home .home-quick-actions button .quick-action-title{
+  font-size:clamp(11px,1.25vw,14px)!important;
+  letter-spacing:.075em!important;
+}
+.editorial-home .home-quick-actions button>b{
+  font-size:9px!important;letter-spacing:.08em!important;
+}
+.editorial-home .opening-slideshow{
+  width:min(1180px,calc(100% - 28px))!important;
+  margin:16px auto 22px!important;
+  border:1px solid rgba(238,194,157,.35)!important;
+  border-radius:22px!important;
+  box-shadow:0 20px 48px rgba(0,0,0,.34)!important;
+}
+.live-chat-float{
+  z-index:1000!important;
+  min-height:56px!important;
+  padding:0 22px!important;
+  border:1px solid rgba(255,229,197,.78)!important;
+  background:linear-gradient(135deg,#d45c5e,#862b40 72%,#542032)!important;
+  box-shadow:0 12px 34px rgba(0,0,0,.52),0 0 0 4px rgba(208,83,91,.12)!important;
+}
+@media(max-width:640px){
+  .cookbook-cover-header{width:calc(100% - 16px)!important;margin:8px auto 12px!important;border-radius:17px!important}
+  .cookbook-cover-masthead{height:clamp(160px,52vw,225px)!important;padding:8px!important}
+  .cookbook-header-warmth{aspect-ratio:16/6!important;max-height:125px!important}
+  .editorial-home>.community-stats-wrap{width:calc(100% - 18px)!important;margin:7px auto 9px!important}
+  .editorial-home>.home-quick-actions{
+    width:calc(100% - 18px)!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:8px!important;margin:10px auto 14px!important;
+  }
+  .editorial-home .home-quick-actions button{
+    min-height:78px!important;padding:11px 10px!important;
+    border-radius:14px!important;gap:5px!important;
+  }
+  .editorial-home .home-quick-actions .quick-chat{
+    grid-column:1/-1!important;min-height:62px!important;
+    display:flex!important;flex-direction:row!important;
+    align-items:center!important;justify-content:center!important;
+    gap:12px!important;
+  }
+  .editorial-home .home-quick-actions .quick-chat>svg{width:23px!important;height:23px!important}
+  .editorial-home .opening-slideshow{width:calc(100% - 18px)!important;border-radius:16px!important;margin:12px auto 16px!important}
+  .live-chat-float{right:12px!important;bottom:max(14px,env(safe-area-inset-bottom))!important;min-height:50px!important;padding:0 16px!important;font-size:11px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  body>.winter-atmosphere .winter-fireplace-gif{animation:none!important}
+}
