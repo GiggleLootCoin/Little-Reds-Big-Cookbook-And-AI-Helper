@@ -61,8 +61,7 @@ if ('serviceWorker' in navigator && import.meta.env.PROD) {
       // The cookbook remains usable online if offline installation is unavailable.
     });
   };
-  // The production bundle may execute after the window load event, so register
-  // immediately when the document is already complete instead of missing it.
-  if (document.readyState === 'complete') registerCookbookServiceWorker();
-  else window.addEventListener('load', registerCookbookServiceWorker, { once: true });
+  // Register as soon as the production entry module runs. Waiting for the load
+  // event can miss it on slow/mobile startup or after a late module evaluation.
+  registerCookbookServiceWorker();
 }
