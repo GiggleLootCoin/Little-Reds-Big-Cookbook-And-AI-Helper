@@ -1,4 +1,4 @@
-const CACHE = 'little-red-cookbook-v191';
+const CACHE = 'little-red-cookbook-v192';
 const CACHE_PREFIX = 'little-red-cookbook-';
 const APP_ROOT = new URL('./', self.location.href);
 
@@ -12,7 +12,8 @@ self.addEventListener('install', event => {
       new URL('./src/offline-knowledge.js', APP_ROOT).href,
       new URL('./src/offline-assistant.js', APP_ROOT).href,
       new URL('./icon-192.png', APP_ROOT).href,
-      new URL('./images/cookbook-cover-original.png', APP_ROOT).href
+      new URL('./images/cookbook-cover-original.png', APP_ROOT).href,
+      new URL('./1796534781944.gif', APP_ROOT).href
     ];
     await Promise.allSettled(files.map(file => cache.add(file)));
     await self.skipWaiting();
