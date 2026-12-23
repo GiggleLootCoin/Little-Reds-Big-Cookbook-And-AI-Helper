@@ -1376,19 +1376,6 @@ function App() {
   const [shareStatus, setShareStatus] = useState('');
   const [translationStatus, setTranslationStatus] = useState('Choose a language to translate this page.');
   const [pageAudioBusy, setPageAudioBusy] = useState(false);
-  // When a recipe opens, bring its detail view into the visible viewport.
-  // This prevents phone users from missing content rendered further down the page.
-  useEffect(() => {
-    if (!active) return;
-    const timer = window.setTimeout(() => {
-      const detail = document.querySelector('.detail');
-      if (detail) detail.scrollIntoView({
-        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-        block: 'start',
-      });
-    }, 80);
-    return () => window.clearTimeout(timer);
-  }, [active]);
   useEffect(() => {
     const captureInstall = (event: Event) => { event.preventDefault(); setInstallPrompt(event); };
     const installed = () => { setInstallPrompt(null); setInstallStatus('Cookbook installed successfully. Find it on your home screen.'); };
@@ -1796,6 +1783,19 @@ function App() {
   });
   const [memoryCloudReady, setMemoryCloudReady] = useState(false);
   const [memoryCloudStatus, setMemoryCloudStatus] = useState('ON THIS DEVICE');
+  // When a recipe opens, bring its detail view into the visible viewport.
+  // This prevents phone users from missing content rendered further down the page.
+  useEffect(() => {
+    if (!active) return;
+    const timer = window.setTimeout(() => {
+      const detail = document.querySelector('.detail');
+      if (detail) detail.scrollIntoView({
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+        block: 'start',
+      });
+    }, 80);
+    return () => window.clearTimeout(timer);
+  }, [active]);
   const lastMemoryUserIdRef = useRef<string | null>(null);
   useEffect(() => {
     let active = true;
