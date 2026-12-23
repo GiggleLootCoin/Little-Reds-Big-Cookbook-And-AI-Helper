@@ -7412,3 +7412,86 @@ header.cookbook-cover-header{
     scroll-behavior:auto!important;
   }
 }
+
+
+/* 2026-12-23 — clearer, calmer responsive kitchen experience */
+:root{
+  --paper:#100d10;--paper-deep:#1a1318;--card:#20181d;--ink:#f7eee8;--ink-soft:#d2c0b8;
+  --muted:#a8958d;--line:#49343b;--tomato:#d34a43;--tomato-dark:#a92f37;--tomato-light:#f08a78;
+  --olive:#a4b18a;--olive-pale:#2b3328;--gold:#e1b778;--dark:#080709;
+  --shadow:0 18px 55px rgba(0,0,0,.28);
+}
+html,body{background:#100d10;color:#f7eee8}
+.app{background:linear-gradient(180deg,#100d10 0%,#171116 45%,#100d10 100%);padding-bottom:clamp(72px,9vw,110px)}
+header{background:rgba(17,12,16,.94)!important;border-bottom:1px solid #49343b!important;box-shadow:0 8px 28px #0004}
+.brand{color:#fff3e8!important}
+.brand span{color:#ed7866!important}
+.brand small{color:#ad9891!important}
+nav button{color:#d9c8c0!important;border-radius:10px!important}
+nav button:hover,nav button.on{background:#a8323b!important;color:#fff!important}
+.install,.redbtn,.signature-primary{border-radius:12px!important}
+.content,.editorial-home,.section,.feature-grid,.recipe-grid,.collections-grid{color:var(--ink)}
+.content p,.editorial-home p{color:var(--ink-soft)}
+.card,.recipe-card,.collection-card,.feature-card,.chat,.chatlayout aside,.image-studio,.photo-question,.memory-history-panel{
+  border-color:#4a343c!important;background:linear-gradient(145deg,#21171d,#171116)!important;
+  box-shadow:0 14px 35px #0003!important;border-radius:16px!important;
+}
+button,input,textarea,select{border-radius:10px}
+button{transition:transform .16s ease,background .16s ease,border-color .16s ease}
+button:active{transform:scale(.985)}
+input,textarea,select{background:#100d10!important;color:#fff1e8!important;border-color:#5a3b44!important}
+input::placeholder,textarea::placeholder{color:#a99590!important}
+.chathead{position:sticky;top:82px;z-index:12;background:rgba(22,14,19,.97)!important;border-bottom:1px solid #49343b!important;backdrop-filter:blur(14px)}
+.chathead>div:first-child{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.connection-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:30px;background:#4a252b;color:#ffd8ce;font-size:8px;font-weight:900;letter-spacing:.12em}
+.connection-pill[data-online="true"]{background:#263d2c;color:#c5e8bd}
+.connection-pill:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.offline-mode-toggle{border:1px solid #9e5a53!important;background:#3b2027!important;color:#ffdfd1!important}
+.chat .messages{scrollbar-width:thin;scrollbar-color:#754650 transparent}
+.msg{max-width:min(92%,760px);line-height:1.7}
+.msg.assistant{background:#271b22!important;border:1px solid #4b303b!important;color:#f8eee8!important;border-radius:4px 16px 16px 16px!important}
+.msg.user{background:linear-gradient(135deg,#a9333b,#762732)!important;color:#fff!important;border-radius:16px 4px 16px 16px!important}
+.chat form{position:sticky;bottom:0;z-index:10;background:rgba(18,12,16,.97)!important;border:1px solid #593a44!important;border-radius:16px!important;padding:8px!important;backdrop-filter:blur(12px)}
+.chat form input{min-width:0!important}
+.quick{display:flex;flex-wrap:wrap;gap:8px}
+.quick button,.chat-download,.voice-toggle-action{border:1px solid #563a43!important;border-radius:10px!important;background:#24181f!important;color:#f3d6cd!important;padding:10px 13px!important}
+.lr-drawer-scrim{background:rgba(0,0,0,.72)!important;backdrop-filter:blur(5px)}
+.lr-navigation-drawer{background:linear-gradient(160deg,#21161d,#100c10)!important;border:1px solid #5b3a44!important;border-radius:20px!important;box-shadow:0 25px 70px #000b!important}
+.lr-drawer-links button{border:1px solid #3f2c34!important;border-radius:11px!important;background:#1a1218!important;color:#f1ded5!important}
+.lr-drawer-links button.active{background:#9d3039!important;border-color:#d86b65!important}
+footer{border-top:1px solid #49343b!important;background:#0c090c!important;color:#bba7a0!important}
+footer b{color:#f5d7c7!important}
+.content h1,.content h2,.content h3,.editorial-home h2,.editorial-home h3{color:#fff0e4}
+@media(min-width:1000px){
+ .content{width:min(1180px,calc(100% - 64px))!important;margin-inline:auto!important}
+ .chatlayout{grid-template-columns:minmax(250px,.36fr) minmax(0,1fr)!important;gap:24px!important}
+ .chatlayout aside{position:sticky;top:105px;align-self:start;max-height:calc(100vh - 125px);overflow:auto;scrollbar-width:thin}
+ .chat .messages{min-height:440px;max-height:68vh}
+}
+@media(max-width:760px){
+ header{height:66px!important;padding-inline:12px!important;gap:10px!important}
+ .logo{width:38px!important;height:38px!important;flex-basis:38px!important}
+ .brand{font-size:9px!important;letter-spacing:1.2px!important}
+ .brand span{font-size:8px!important;letter-spacing:2px!important}
+ .brand small{font-size:7px!important;letter-spacing:.6px!important}
+ header nav{display:none!important}
+ header .install{padding:9px 11px!important;font-size:8px!important}
+ .app{padding-bottom:82px!important}
+ .chathead{top:66px!important;padding:10px!important;gap:8px!important}
+ .chathead>div:first-child{min-width:0}
+ .chathead b{font-size:12px!important}
+ .chathead span{font-size:9px!important}
+ .chathead small{font-size:7px!important}
+ .chathead button{font-size:8px!important;padding:8px!important}
+ .chatlayout{display:flex!important;flex-direction:column!important;gap:14px!important}
+ .chatlayout aside{order:2!important}
+ .chatlayout .chat{order:1!important}
+ .chat .messages{min-height:300px;max-height:58vh}
+ .msg{max-width:96%!important;font-size:13px!important}
+ .quick button{font-size:10px!important}
+ .content{padding-inline:12px!important}
+ .signature-cover{grid-template-columns:minmax(0,1fr)!important}
+ .signature-image{min-height:300px!important}
+ .signature-copy{padding:28px 20px!important}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none!important}}
