@@ -9,6 +9,8 @@ self.addEventListener('install', event => {
         BASE.href,
         new URL('./manifest.json', BASE).href,
         new URL('./data/creator-library.json', BASE).href,
+        new URL('./src/offline-knowledge.js', BASE).href,
+        new URL('./src/offline-assistant.js', BASE).href,
         new URL('./icon-192.png', BASE).href,
         new URL('./images/cookbook-cover-original.png', BASE).href,
         new URL('./images/food/stuffed-blue-cheese-burger.webp', BASE).href,
