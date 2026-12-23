@@ -53,7 +53,7 @@ export function answerOffline(messages) {
   const deterministic = deterministicAnswer(question);
   if (deterministic) return deterministic;
   const knowledge = findOfflineKnowledge(question);
-  if (knowledge) return `**${knowledge.topic} · Offline reference**\\n\\n${knowledge.answer}\\n\\nThis is a bundled knowledge note, not a live search. For current developments or high-stakes decisions, verify with a trusted up-to-date source when connected.`;
+  if (knowledge) return `**${knowledge.topic} · Offline reference**\n\n${knowledge.answer}\n\nThis is a bundled knowledge note, not a live search. For current developments or high-stakes decisions, verify with a trusted up-to-date source when connected.`;
   if (/safe|temperature|internal temp|cooked through|chicken/.test(q) && /cook|food|meat|temperature|chicken|pork|turkey/.test(q)) {
     return 'Use a clean food thermometer in the thickest part. Common UK time-and-temperature combinations are 70°C for 2 minutes, 75°C for 30 seconds, or 80°C for 6 seconds at the centre. Avoid touching bone with the probe. Colour alone cannot reliably show whether the centre is cooked.';
   }
