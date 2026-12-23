@@ -26,3 +26,14 @@ test('ordinary open questions are left for the online AI', () => {
 test('offline fallback still provides a useful bounded answer', () => {
   assert.match(answerOffline(ask('What is 2 plus 2')), /4/);
 });
+
+test('offline knowledge covers ancient wisdom and balanced modern evidence', () => {
+  assert.match(answerOffline(ask('Tell me about ancient philosophy')), /Ancient thought was diverse/);
+  assert.match(answerOffline(ask('How do ancient and modern science compare?')), /need not be enemies/);
+});
+test('offline knowledge can provide outage safety guidance', () => {
+  assert.match(answerOffline(ask('What should I do during a power outage?')), /carbon monoxide can kill/);
+});
+test('offline assistant clearly marks bundled notes as not live search', () => {
+  assert.match(answerOffline(ask('What is consciousness?')), /not a live search/);
+});
