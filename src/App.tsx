@@ -1796,6 +1796,19 @@ function App() {
     }, 80);
     return () => window.clearTimeout(timer);
   }, [active]);
+  // When a section changes, move the new page heading into view so the action
+  // is unmistakable on phones and the user never has to hunt below the fold.
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      const destination = document.querySelector('main.detail, main.editorial-home, main.content, main.places-page, main.print-book');
+      if (!destination) return;
+      destination.scrollIntoView({
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+        block: 'start',
+      });
+    }, 60);
+    return () => window.clearTimeout(timer);
+  }, [page]);
   const lastMemoryUserIdRef = useRef<string | null>(null);
   useEffect(() => {
     let active = true;
