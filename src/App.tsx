@@ -2412,7 +2412,7 @@ function App() {
         });
         setInput(text.trim());
         const localAnswer = answerOffline(msgs);
-        const offlineReply = localAnswer + '\n\nThe online connection failed, so I switched to the local Offline Helper. Live web results are unavailable until internet returns.';
+        const offlineReply = localAnswer + '\n\nThe online connection failed, so I switched to the local Offline Helper. Live web results are unavailable until internet returns. If you need to retry online: I’m having trouble connecting right now. Please try again in a moment.';
         setChat(m => [...m, { role: 'assistant', content: offlineReply }]);
         speakReply(offlineReply);
         speakReply(errorMessage);
