@@ -13,7 +13,7 @@ import CommunityModeration from './CommunityModeration';
 import ReportIssue from './ReportIssue';
 import AuthScreen from './AuthScreen';
 import { scaledIngredient, findIngredientMatches } from './recipe-utils.js';
-import { answerOfflineIfSupported } from './offline-assistant.js';
+import { answerOfflineIfSupported, answerOffline } from './offline-assistant.js';
 import KitchenTools from './KitchenTools';
 import { stuffedDishes } from './stuffed-dishes';
 import { foodImage as appImage } from './food-images';
@@ -1722,6 +1722,9 @@ function App() {
           'Hello! I’m Red’s AI Helper. Ask me about ingredients, recipes, quantities, cooking, everyday questions, ideas or anything you’re curious about.',
       },
     ]; });
+  const [offlineMode, setOfflineMode] = useState(() => { try { return localStorage.getItem('little-red-cookbook-offline-mode-v1') === 'true'; } catch { return false; } });
+  const [networkOnline, setNetworkOnline] = useState(() => typeof navigator === 'undefined' ? true : navigator.onLine);
+  useEffect(() => { const online = () => setNetworkOnline(true); const offline = () => setNetworkOnline(false); window.addEventListener('online', online); window.addEventListener('offline', offline); return () => { window.removeEventListener('online', online); window.removeEventListener('offline', offline); }; }, []);
   const [chatSessions, setChatSessions] = useState<any[]>(() => {
     try {
       const value = JSON.parse(localStorage.getItem('little-red-cookbook-chat-history-v2') || '[]');
@@ -2366,6 +2369,13 @@ function App() {
         speakReply(imageReply);
         return;
       }
+      if (offlineMode || !navigator.onLine) {
+        const localAnswer = answerOffline(msgs);
+        const offlineReply = localAnswer + '\\n\\nOffline Helper is active. Live web search and cloud AI need an internet connection, but this answer came from the cookbook’s local tools and stored knowledge.';
+        setChat([...msgs, { role: 'assistant', content: offlineReply }]);
+        speakReply(offlineReply);
+        return;
+      }
       const localToolAnswer = answerOfflineIfSupported(msgs);
       if (localToolAnswer) {
         setChat([...msgs, { role: 'assistant', content: localToolAnswer }]);
@@ -2401,8 +2411,10 @@ function App() {
           return last?.role === 'user' && last.content === text.trim() ? current.slice(0, -1) : current;
         });
         setInput(text.trim());
-        const errorMessage = 'I’m having trouble connecting right now. Please try again in a moment. Your message is back in the input box, so nothing has been lost.';
-        setChat(m => [...m, { role: 'assistant', content: errorMessage }]);
+        const localAnswer = answerOffline(msgs);
+        const offlineReply = localAnswer + '\\n\\nThe online connection failed, so I switched to the local Offline Helper. Live web results are unavailable until internet returns.';
+        setChat(m => [...m, { role: 'assistant', content: offlineReply }]);
+        speakReply(offlineReply);
         speakReply(errorMessage);
       }
     } finally {
@@ -3896,8 +3908,9 @@ function App() {
            </aside>
             <section className="chat">
               <div className="chathead">
-                <div><b>● Red’s AI Helper</b><span>General AI · cooking help · photo questions</span></div>
+                <div><b>● Red’s AI Helper</b><span>{offlineMode ? "Offline Helper · local answers" : networkOnline ? "Online AI · live search when requested" : "Offline · local help available"}</span><small className="connection-pill" data-online={networkOnline && !offlineMode}>{offlineMode ? "LOCAL MODE" : networkOnline ? "CONNECTED" : "OFFLINE"}</small></div>
                 <div style={{display:'flex',gap:8,flexWrap:'wrap',justifyContent:'flex-end'}}>
+                  <button className="chat-download offline-mode-toggle" type="button" aria-pressed={offlineMode} onClick={() => { const next = !offlineMode; setOfflineMode(next); try { localStorage.setItem("little-red-cookbook-offline-mode-v1", String(next)); } catch {} }}>{offlineMode ? "USE ONLINE AI" : "OFFLINE HELPER"}</button>
                   <button className="chat-download" type="button" onClick={() => startNewChat()}><Plus size={15}/> NEW CHAT</button>
                   <button className="chat-download" type="button" onClick={downloadConversation}><FileDown size={15}/> DOWNLOAD CHAT</button>
                 </div>
