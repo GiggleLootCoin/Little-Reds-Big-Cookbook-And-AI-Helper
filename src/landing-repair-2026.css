@@ -1,0 +1,60 @@
+/* Landing page repair — fireplace ambience and persistent Live Chat access */
+.winter-atmosphere{
+  position:fixed!important;inset:0!important;z-index:0!important;display:block!important;
+  overflow:hidden!important;pointer-events:none!important;background:#120b0e!important;
+}
+body>.winter-atmosphere .winter-fireplace-backdrop{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  max-width:none!important;max-height:none!important;object-fit:cover!important;
+  object-position:center!important;filter:blur(2px) brightness(.58) saturate(.9)!important;
+  opacity:1!important;transform:scale(1.035)!important;visibility:visible!important;
+}
+body>.winter-atmosphere .winter-fireplace-gif{
+  position:absolute!important;inset:0!important;top:0!important;left:0!important;
+  width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;
+  object-fit:cover!important;object-position:center!important;transform:none!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+  opacity:.30!important;filter:brightness(.82) saturate(.95)!important;
+  visibility:visible!important;
+}
+body>.winter-atmosphere .winter-atmosphere-shade{
+  position:absolute!important;inset:0!important;pointer-events:none!important;
+  background:linear-gradient(180deg,rgba(12,7,10,.18),rgba(12,7,10,.34) 60%,rgba(12,7,10,.55))!important;
+}
+#root,.app{position:relative!important;z-index:1!important;background:transparent!important}
+.live-chat-float{
+  position:fixed!important;right:max(16px,env(safe-area-inset-right))!important;
+  bottom:max(18px,env(safe-area-inset-bottom))!important;z-index:500!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;
+  min-height:54px!important;padding:0 19px!important;border:1px solid rgba(255,220,185,.68)!important;
+  border-radius:999px!important;background:linear-gradient(135deg,#c34c55,#702638)!important;
+  color:#fff8f1!important;font-size:12px!important;font-weight:900!important;letter-spacing:.1em!important;
+  box-shadow:0 12px 32px rgba(0,0,0,.46),inset 0 1px rgba(255,255,255,.24)!important;
+  cursor:pointer!important;touch-action:manipulation!important;
+}
+.live-chat-float svg{width:19px!important;height:19px!important;color:#ffe0bd!important}
+.live-chat-float:active{transform:scale(.97)!important}
+@media(min-width:900px){.live-chat-float{right:28px!important;bottom:28px!important;min-height:58px!important;padding:0 23px!important}}
+@media(max-width:420px){.live-chat-float{right:12px!important;bottom:max(14px,env(safe-area-inset-bottom))!important;min-height:50px!important;padding:0 15px!important}}
+/* Make the cover, shortcut row and hero read as one intentional editorial landing page. */
+.editorial-home{max-width:1240px!important;margin:0 auto!important;background:transparent!important}
+.editorial-home>.home-quick-actions{position:relative!important;z-index:3!important;width:min(1080px,calc(100% - 28px))!important;margin:18px auto 20px!important;gap:12px!important}
+.editorial-home .home-quick-actions button{
+  min-height:94px!important;padding:17px 18px!important;border-radius:18px!important;
+  border:1px solid rgba(237,197,160,.48)!important;
+  box-shadow:0 14px 32px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.09)!important;
+  backdrop-filter:blur(14px)!important;
+}
+.editorial-home .home-quick-actions button>svg{width:27px!important;height:27px!important}
+.editorial-home .home-quick-actions button .quick-action-title{font-size:13px!important;letter-spacing:.09em!important}
+.editorial-home .home-quick-actions button>b{font-size:9px!important;letter-spacing:.1em!important}
+.editorial-home .opening-slideshow,.editorial-home .signature-cover,.editorial-home .red-welcome-letter{
+  border:1px solid rgba(229,190,150,.28)!important;border-radius:20px!important;
+  overflow:hidden!important;box-shadow:0 18px 42px rgba(0,0,0,.3)!important;
+}
+@media(max-width:640px){
+ .editorial-home>.home-quick-actions{grid-template-columns:repeat(2,minmax(0,1fr))!important;margin:12px auto 16px!important}
+ .editorial-home .home-quick-actions button{min-height:82px!important;padding:13px 11px!important;grid-template-columns:25px 1fr!important;column-gap:8px!important}
+ .editorial-home .home-quick-actions .quick-chat{grid-column:1/-1!important;min-height:66px!important}
+ .editorial-home .opening-slideshow,.editorial-home .signature-cover,.editorial-home .red-welcome-letter{border-radius:15px!important}
+}
