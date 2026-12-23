@@ -2937,6 +2937,16 @@ function App() {
         </div>
       </header>
       {page === 'home' && <CommunityStatsStrip onlineNow={onlineNowCount || 0}/>}
+      <button
+        type="button"
+        className="live-chat-float"
+        onClick={() => { void trackCookbookUse(); startNewChat('live'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+        aria-label="Open Live Chat with your AI Helper"
+        title="Open Live Chat"
+      >
+        <Mic aria-hidden="true" />
+        <span>LIVE CHAT</span>
+      </button>
       {shareModalOpen && (
         <div className="cookbook-share-backdrop" role="presentation" onClick={event => { if (event.target === event.currentTarget) setShareModalOpen(false); }}>
           <section className="cookbook-share-modal" role="dialog" aria-modal="true" aria-labelledby="share-cookbook-title">
