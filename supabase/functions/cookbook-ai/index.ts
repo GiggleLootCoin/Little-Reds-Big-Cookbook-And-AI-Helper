@@ -225,7 +225,8 @@ async function gemini(contents: any[], opts: { system?: string; thinkingLevel?: 
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(body),
-          signal: AbortSignal.timeout(35000),
+          // Keep Gemini attempts short so free backup providers can answer before clients time out.
+          signal: AbortSignal.timeout(12000),
         },
       );
     } catch (error) {
