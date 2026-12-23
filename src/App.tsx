@@ -1705,6 +1705,19 @@ function App() {
     setActive(recipe);
     setServings(recipe.servings || 4);
   };
+  // When a recipe opens, bring its detail view into the visible viewport.
+  // This prevents phone users from missing content rendered further down the page.
+  useEffect(() => {
+    if (!active) return;
+    const timer = window.setTimeout(() => {
+      const detail = document.querySelector('.detail');
+      if (detail) detail.scrollIntoView({
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+        block: 'start',
+      });
+    }, 80);
+    return () => window.clearTimeout(timer);
+  }, [active]);
   const welcomeName = String(authUser?.user_metadata?.full_name || authUser?.user_metadata?.name || authUser?.user_metadata?.display_name || "there").trim().split(/\s+/)[0] || "there";
   const [heroSlide, setHeroSlide] = useState(0);
   useEffect(() => { setHeroSlide(0); }, [dailyDayNumber]);
