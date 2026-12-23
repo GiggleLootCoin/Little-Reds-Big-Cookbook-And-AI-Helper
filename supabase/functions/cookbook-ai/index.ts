@@ -259,10 +259,10 @@ async function gemini(contents: any[], opts: { system?: string; thinkingLevel?: 
 
 function makeContents(messages: any[]) {
   const valid = messages.filter((m) => m && (m.role === "user" || m.role === "assistant" || m.role === "model") && typeof m.content === "string")
-    .slice(-24);
+    .slice(-12);
   return valid.map((m) => ({
     role: m.role === "assistant" ? "model" : m.role,
-    parts: [{ text: cleanText(m.content, 12000) }],
+    parts: [{ text: cleanText(m.content, 8000) }],
   })).filter((m) => m.parts[0].text.trim());
 }
 
@@ -781,7 +781,7 @@ Deno.serve(async (req: Request) => {
         return reply({ answer: fallback.answer, sources: [], mode: fallback.provider + "-fallback", fallbackReason: "forced-free-fallback-check" });
       }
       try {
-        const result = await gemini(messages, { system, thinkingLevel, maxOutputTokens: deepReasoning ? 4096 : 2048 });
+        const result = await gemini(messages, { system, thinkingLevel, maxOutputTokens: deepReasoning ? 3000 : 1200 });
         return reply({ answer: result.answer, sources: result.sources, mode: "gemini", thinkingLevel });
       } catch (primaryError) {
         const primaryMessage = primaryError instanceof Error ? primaryError.message : "Gemini is temporarily unavailable.";
