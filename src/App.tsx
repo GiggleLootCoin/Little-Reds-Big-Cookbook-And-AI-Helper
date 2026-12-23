@@ -2371,7 +2371,7 @@ function App() {
       }
       if (offlineMode || !navigator.onLine) {
         const localAnswer = answerOffline(msgs);
-        const offlineReply = localAnswer + '\\n\\nOffline Helper is active. Live web search and cloud AI need an internet connection, but this answer came from the cookbook’s local tools and stored knowledge.';
+        const offlineReply = localAnswer + '\n\nOffline Helper is active. Live web search and cloud AI need an internet connection, but this answer came from the cookbook’s local tools and stored knowledge.';
         setChat([...msgs, { role: 'assistant', content: offlineReply }]);
         speakReply(offlineReply);
         return;
@@ -2412,7 +2412,7 @@ function App() {
         });
         setInput(text.trim());
         const localAnswer = answerOffline(msgs);
-        const offlineReply = localAnswer + '\\n\\nThe online connection failed, so I switched to the local Offline Helper. Live web results are unavailable until internet returns.';
+        const offlineReply = localAnswer + '\n\nThe online connection failed, so I switched to the local Offline Helper. Live web results are unavailable until internet returns.';
         setChat(m => [...m, { role: 'assistant', content: offlineReply }]);
         speakReply(offlineReply);
         speakReply(errorMessage);
