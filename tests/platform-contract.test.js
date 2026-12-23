@@ -607,7 +607,9 @@ test('Dish of the Day uses photo-verified savoury recipes and excludes desserts'
   assert.ok(app.includes('const dailySavouryCandidates = [...recipeData, ...stuffedDishes]'));
   assert.ok(app.includes("!dessertNamePattern.test(name) && !dailySweetNamePattern.test(name)"));
   assert.ok(app.includes('const dailySweetPool = dailySweetNames.map'));
-  assert.ok(app.includes('const dailyDishIndex = dailyRotationIndex % dailySavouryPool.length'));
+  assert.ok(app.includes('const chooseDailyWithoutRepeats = (pool: any[], category: \'dish\' | \'sweet\')'));
+  assert.ok(app.includes('little-red-daily-history-v2-'));
+  assert.ok(app.includes('const kitchenDishOfDay = chooseDailyWithoutRepeats(dailySavouryPool, \'dish\')'));
 });
 
 test('cookbook language keeps the creator-neutral AI Helper wording and avoids excluded terms', async () => {
