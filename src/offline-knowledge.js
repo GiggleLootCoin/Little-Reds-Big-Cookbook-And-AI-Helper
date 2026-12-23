@@ -28,7 +28,7 @@ export const offlineKnowledge = [
 {topic:"Source evaluation",keys:["reliable source","evaluate source","fact check","fact-check","fake news"],answer:"Check publisher, author expertise, date, primary evidence, citations, corrections, funding or incentives and whether independent sources agree. A polished page or confident tone is not proof. Trace important claims to original documents or data, and note when sources merely repeat one another rather than independently confirming."}
 ];
 export function findOfflineKnowledge(question){
- const q=String(question||"").toLowerCase().replace(/[^a-z0-9\\s'-]/g," ");
+ const q=String(question||"").toLowerCase().replace(/[^a-z0-9\s'-]/g," ");
  const scored=offlineKnowledge.map(entry=>{let score=0;for(const key of entry.keys){if(q.includes(key.toLowerCase()))score+=key.split(" ").length*3;}return {entry,score};}).sort((a,b)=>b.score-a.score);
  return scored[0]?.score>=3?scored[0].entry:null;
 }
