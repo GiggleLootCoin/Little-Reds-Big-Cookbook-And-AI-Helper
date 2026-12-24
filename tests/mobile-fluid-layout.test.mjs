@@ -63,7 +63,7 @@ test('startup shell includes a no-JavaScript fallback and bounded cache recovery
 });
 
 
-test('voice smoke test uses Piper by default and reserves device speech for recovery', async () => {
+test('voice smoke test uses online neural voice by default and reserves device speech for recovery', async () => {
   const script = await readFile(new URL('../scripts/piper-smoke.mjs', import.meta.url), 'utf8');
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   assert.match(script, /piper:cori/);
