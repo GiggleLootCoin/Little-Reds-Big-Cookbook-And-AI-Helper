@@ -2041,6 +2041,17 @@ function App() {
     setVoiceSpeaking(false); setPageAudioBusy(false); setSpeechStatus('Speech stopped.');
     if (handsFreeRef.current && !listening) window.setTimeout(() => mic(), 250);
   }
+  function interruptAndListen() {
+    if (!handsFreeRef.current) return;
+    speechRequestRef.current += 1;
+    speechPlaybackActiveRef.current = false;
+    stopVoicePlayback();
+    setVoiceSpeaking(false);
+    setSpeechStatus('Your turn — listening now.');
+    window.setTimeout(() => {
+      if (handsFreeRef.current && !recognitionRef.current && !askLockRef.current) mic();
+    }, 180);
+  }
   function previewSelectedVoice() {
     unlockVoicePlayback();
     const selectedGeminiVoice = selectedVoice.startsWith('gemini:')
@@ -3874,7 +3885,7 @@ function App() {
             <h1>Let’s have a proper <em>conversation.</em></h1>
             <p>Have a flowing, hands-free conversation about cooking, ideas and everyday questions. Speak in full thoughts, pause naturally, interrupt spoken replies, and the microphone will reconnect between turns.</p>
             <div className={'live-voice-status ' + (handsFree ? (listening ? 'is-listening' : voiceSpeaking || busy ? 'is-speaking' : 'is-active') : '')}><i/>{!handsFree ? 'VOICE SESSION OFF' : listening ? 'LISTENING — SPEAK WHEN READY' : voiceSpeaking ? 'RED’S AI HELPER IS SPEAKING' : busy ? 'THINKING' : 'VOICE SESSION ACTIVE'}</div>
-            <div className="live-voice-actions"><button type="button" className="live-voice-start" onClick={() => toggleHandsFree(!handsFree)}>{handsFree ? 'END VOICE SESSION' : 'START HANDS-FREE CHAT'}</button><button type="button" className="live-voice-secondary" onClick={stopSpokenAudio}>STOP SPEAKING</button></div>
+            <div className="live-voice-actions"><button type="button" className="live-voice-start" onClick={() => toggleHandsFree(!handsFree)}>{handsFree ? 'END VOICE SESSION' : 'START HANDS-FREE CHAT'}</button><button type="button" className="live-voice-secondary" onClick={handsFree && voiceSpeaking ? interruptAndListen : stopSpokenAudio}>{handsFree && voiceSpeaking ? 'INTERRUPT & SPEAK' : 'STOP SPEAKING'}</button></div>
             <small className="live-voice-hint">The microphone stays ready between turns. Speak naturally, pause briefly when you’ve finished, and interrupt Red while she’s speaking if you need to. Keep this screen open; you can end the session at any time.</small>
           </div>
           <section className="live-voice-settings"><div><small>MAKE IT SOUND RIGHT</small><h2>Your voice & language</h2><p>Spoken replies use an online neural voice and are generated when needed. No voice model is downloaded or stored on your phone. An internet connection is required; if the voice service is unavailable, the browser’s available speech engine is used as a backup. Microphone transcription is handled separately by your browser.</p></div>
