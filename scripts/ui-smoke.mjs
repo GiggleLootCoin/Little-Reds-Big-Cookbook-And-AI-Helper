@@ -25,7 +25,7 @@ try {
   }
   assert.ok(ready, 'Vite preview server did not become ready.');
 
-  browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+  browser = await chromium.launch({ headless: true, args: ['--no-sandbox', '--disable-dev-shm-usage'] });
   const context = await browser.newContext({
     viewport: { width: 360, height: 800 },
     deviceScaleFactor: 1,
@@ -49,7 +49,7 @@ try {
     const menu = document.querySelector('.lr-menu-trigger');
     const home = document.querySelector('main.editorial-home');
     return !!app && !!menu && !!home;
-  }, { timeout: 30000 });
+  }, null, { timeout: 30000 });
   assert.ok(await page.locator('.quick-chat').isVisible(), 'The homepage Live Chat shortcut is missing.');
   assert.ok(await page.locator('.live-chat-float').isVisible(), 'The persistent Live Chat button is missing.');
   assert.ok(await page.locator('body').innerText().includes('LIVE CHAT'), 'Live Chat is not visible on the initial landing page.');
