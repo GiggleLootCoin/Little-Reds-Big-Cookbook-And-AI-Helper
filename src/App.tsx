@@ -2433,11 +2433,19 @@ function App() {
       const memoryContext = memoryEnabled && memories.length
         ? [{ role: 'system', content: 'USER-APPROVED SAVED MEMORIES. Use these details only when relevant. Do not claim to remember anything beyond this list and the current conversation. The user can review or delete these memories in the Memory panel.\n' + memories.map(item => '• ' + item).join('\n') }]
         : [];
-      const r = await api.post('/api/ask', { messages: [...memoryContext, ...msgs.slice(-24)], language });
+      const requestMessages = [...memoryContext, ...msgs.slice(-24)];
+      const r = await api.post('/api/ask', {
+        messages: requestMessages,
+        language,
+        onChunk: (partial: string) => {
+          if (!partial) return;
+          setChat([...msgs, { role: 'assistant', content: partial }]);
+        },
+      });
       const answer =
         r.data?.answer ||
         'Tell me the outcome you want, and I’ll help break it into practical steps.';
-      setChat(m => [...m, { role: 'assistant', content: answer }]);
+      setChat([...msgs, { role: 'assistant', content: answer }]);
       speakReply(answer);
     } catch (e) {
       // Keep technical diagnostics out of the public chat; record them for troubleshooting.
