@@ -577,6 +577,45 @@ export const api = {
         return { data: { answer: "Yes. I can search the live web through DuckDuckGo, Wiby and Search My Site, automatically trying the available providers. If all are blocked or unavailable, I will say so rather than invent results.", mode: 'web-search-capability', sources: [] } };
       }
       try {
+        if (typeof payload?.onChunk === 'function') {
+          const response = await fetch(SUPABASE_URL + '/functions/v1/cookbook-ai', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'text/event-stream', ...(await authHeaders()) },
+            body: JSON.stringify({ route: '/api/ask', payload: { messages: requestMessages, stream: true } }),
+          });
+          if (!response.ok || !response.body) {
+            const failure = await response.json().catch(() => ({}));
+            throw new Error(failure?.error || 'The live response stream could not start.');
+          }
+          const reader = response.body.getReader();
+          const decoder = new TextDecoder();
+          let buffer = '';
+          let answer = '';
+          let streamError = '';
+          try {
+            while (true) {
+              const part = await reader.read();
+              if (part.done) break;
+              buffer += decoder.decode(part.value, { stream: true });
+              const lines = buffer.split(/\\r?\\n/);
+              buffer = lines.pop() || '';
+              for (const line of lines) {
+                if (!line.startsWith('data:')) continue;
+                const raw = line.slice(5).trim();
+                if (!raw) continue;
+                let event: any;
+                try { event = JSON.parse(raw); } catch { continue; }
+                if (event.type === 'delta' && typeof event.text === 'string') {
+                  answer += event.text;
+                  payload.onChunk(answer);
+                } else if (event.type === 'error') streamError = String(event.error || 'The response stream was interrupted.');
+              }
+            }
+          } finally { reader.releaseLock(); }
+          if (streamError) throw new Error(streamError);
+          if (!answer.trim()) throw new Error('The live response stream returned no answer.');
+          return { data: { answer: answer.trim(), mode: 'gemini-stream', sources: [] } };
+        }
         const result = await askHostedAI(requestMessages, language);
         return { data: { answer: result.answer, mode: result.mode, sources: result.sources } };
       } catch (error: any) {
