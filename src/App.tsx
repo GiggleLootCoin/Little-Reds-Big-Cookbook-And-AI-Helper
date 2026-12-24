@@ -3861,9 +3861,6 @@ function App() {
                 <optgroup label="Online neural voices · no app download">
                   {GEMINI_TTS_VOICES.map(item => <option key={item.name} value={'gemini:' + item.name}>{item.name === 'Aoede' ? 'Aoede · Natural neural voice · default' : item.name + ' · ' + item.character}</option>)}
                 </optgroup>
-                <optgroup label="More voices">
-                  {GEMINI_TTS_VOICES.filter(item => item.name !== 'Aoede').map(item => <option key={item.name} value={'gemini:' + item.name}>{item.name + ' · ' + item.character}</option>)}
-                </optgroup>
               </select></label>
               <small className="voice-device-help">No voice-model download is required. The selected neural voice is generated online for each reply, without installing or saving a voice pack. Keep an internet connection available. If online speech is temporarily unavailable, the browser’s built-in speech engine may be used as a backup.</small>
               <div className="live-voice-buttons">
