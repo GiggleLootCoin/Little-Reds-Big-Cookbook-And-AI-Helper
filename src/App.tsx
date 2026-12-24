@@ -2592,74 +2592,102 @@ function App() {
   function mic() {
     const SR = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
     if (!SR) {
-      alert('Voice input is not available in this browser. Try Chrome or use the keyboard.');
+      setSpeechStatus('Live voice input is not supported in this browser. Try Chrome on Android or use typed chat.');
       return;
     }
     if (voice || handsFreeRef.current) unlockVoicePlayback();
-    if (listening || busy || askLockRef.current || speechPlaybackActiveRef.current || recognitionRef.current) return;
+    if (!handsFreeRef.current || listening || busy || askLockRef.current || speechPlaybackActiveRef.current || recognitionRef.current) return;
     const rec = new SR();
     recognitionRef.current = rec;
-    let heardSpeech = false;
+    let finalTranscript = '';
+    let silenceTimer: number | null = null;
+    let submitted = false;
     let canRetry = true;
-    let retryDelay = 700;
+    let retryDelay = 650;
+    const clearSilenceTimer = () => {
+      if (silenceTimer !== null) window.clearTimeout(silenceTimer);
+      silenceTimer = null;
+    };
+    const submitUtterance = () => {
+      if (submitted || !finalTranscript.trim() || !handsFreeRef.current) return;
+      submitted = true;
+      clearSilenceTimer();
+      const transcript = finalTranscript.trim();
+      setSpeechStatus('I heard you. Thinking about that…');
+      setInput(transcript);
+      try { rec.stop(); } catch {}
+      ask(transcript);
+    };
     rec.lang = language;
-    rec.continuous = false;
-    rec.interimResults = false;
+    rec.continuous = true;
+    rec.interimResults = true;
+    rec.maxAlternatives = 1;
     rec.onstart = () => {
       setListening(true);
-      setSpeechStatus('Listening — speak naturally. I will answer aloud, then listen again.');
+      setSpeechStatus('Listening continuously — speak naturally. I’ll wait for a pause before replying.');
     };
-    rec.onresult = (e: any) => {
-      const transcript = Array.from(e.results || [])
-        .map((result: any) => String(result?.[0]?.transcript || '').trim())
-        .filter(Boolean)
-        .join(' ')
-        .trim();
-      if (transcript) {
-        heardSpeech = true;
-        micNetworkRetriesRef.current = 0;
-        setSpeechStatus('I heard you. Preparing your spoken reply…');
-        setInput(transcript);
-        ask(transcript);
+    rec.onresult = (event: any) => {
+      let interim = '';
+      for (let i = event.resultIndex || 0; i < (event.results || []).length; i += 1) {
+        const result = event.results[i];
+        const phrase = String(result?.[0]?.transcript || '').trim();
+        if (!phrase) continue;
+        if (result.isFinal) {
+          finalTranscript = (finalTranscript + ' ' + phrase).trim();
+          micNetworkRetriesRef.current = 0;
+          clearSilenceTimer();
+          // A short natural pause ends the turn; continuous recognition allows
+          // long sentences and pauses inside an utterance without early cut-offs.
+          silenceTimer = window.setTimeout(submitUtterance, 1100);
+        } else {
+          interim = (interim + ' ' + phrase).trim();
+        }
       }
+      if (interim && !finalTranscript) setSpeechStatus('Listening… ' + interim.slice(-150));
+      else if (interim) setSpeechStatus('Listening… ' + (finalTranscript + ' ' + interim).slice(-180));
     };
     rec.onerror = (event: any) => {
-      setListening(false);
       const error = String(event?.error || '');
       if (['not-allowed', 'service-not-allowed', 'audio-capture'].includes(error)) {
         canRetry = false;
         handsFreeRef.current = false;
         setHandsFree(false);
         const message = error === 'audio-capture'
-          ? 'The microphone could not be accessed. Check that your microphone is connected, close other apps using it, and allow microphone access for this site.'
+          ? 'The microphone could not be accessed. Check that it is connected, close other apps using it, and allow microphone access for this site.'
           : 'Microphone permission is blocked. Allow microphone access for this site in Android browser settings, then start hands-free conversation again.';
         setSpeechStatus(message);
         setChat(current => [...current, { role: 'assistant', content: message }]);
       } else if (error === 'network') {
         micNetworkRetriesRef.current += 1;
-        retryDelay = Math.min(1800 * micNetworkRetriesRef.current, 8000);
-        canRetry = micNetworkRetriesRef.current <= 5;
-        const message = canRetry
-          ? 'Live voice connection interrupted. Reconnecting automatically… (' + micNetworkRetriesRef.current + '/5)'
-          : 'Live voice could not reconnect after five attempts. Check your internet connection, then tap Start Hands-Free Chat to try again.';
-        setSpeechStatus(message);
+        retryDelay = Math.min(900 * micNetworkRetriesRef.current, 5000);
+        canRetry = micNetworkRetriesRef.current <= 8;
+        setSpeechStatus(canRetry
+          ? 'Voice connection interrupted. Reconnecting automatically… (' + micNetworkRetriesRef.current + '/8)'
+          : 'Live voice could not reconnect. Check your connection, then restart the conversation.');
         if (!canRetry) {
           handsFreeRef.current = false;
           setHandsFree(false);
-          setChat(current => [...current, { role: 'assistant', content: message }]);
         }
-      } else if (error && error !== 'no-speech') {
-        canRetry = false;
-        const message = 'Voice input stopped unexpectedly (' + error + '). Check your connection and microphone permission, then restart Live Chat.';
-        setSpeechStatus(message);
-        if (handsFreeRef.current) setChat(current => [...current, { role: 'assistant', content: message }]);
+      } else if (error && error !== 'no-speech' && error !== 'aborted') {
+        setSpeechStatus('Recovering the microphone after a brief interruption…');
       }
     };
     rec.onend = () => {
+      clearSilenceTimer();
       setListening(false);
       if (recognitionRef.current === rec) recognitionRef.current = null;
-      if (handsFreeRef.current && !heardSpeech && canRetry) window.setTimeout(() => {
-        if (handsFreeRef.current && !askLockRef.current && !speechPlaybackActiveRef.current && !recognitionRef.current) mic();
+      if (!submitted && finalTranscript.trim() && handsFreeRef.current && !askLockRef.current) {
+        submitted = true;
+        const transcript = finalTranscript.trim();
+        setInput(transcript);
+        setSpeechStatus('I heard you. Thinking about that…');
+        ask(transcript);
+        return;
+      }
+      // Recognition services can end a session after a time limit. Keep the
+      // conversation alive unless the user explicitly ends it or a reply is active.
+      if (handsFreeRef.current && canRetry) window.setTimeout(() => {
+        if (handsFreeRef.current && !askLockRef.current && !busy && !speechPlaybackActiveRef.current && !recognitionRef.current) mic();
       }, retryDelay);
     };
     try { rec.start(); }
@@ -2667,12 +2695,7 @@ function App() {
       canRetry = false;
       setListening(false);
       recognitionRef.current = null;
-      if (handsFreeRef.current) {
-        handsFreeRef.current = false;
-        setHandsFree(false);
-      }
-      const message = 'The microphone could not start. Check microphone permission and close any other app using it, then try Live Chat again.';
-      setSpeechStatus(message);
+      setSpeechStatus('The microphone could not start. Check microphone permission and close any other app using it, then try again.');
       console.warn('Live Chat microphone start failed:', error);
     }
   }
@@ -3849,10 +3872,10 @@ function App() {
             <div className="live-voice-orbit"><span><Mic size={38}/></span></div>
             <small>RED’S AI HELPER · LIVE CHAT</small>
             <h1>Let’s have a proper <em>conversation.</em></h1>
-            <p>Talk naturally about cooking, ideas, everyday questions, learning and creative projects. Start hands-free, listen to spoken replies, and keep the conversation going without typing each turn.</p>
+            <p>Have a flowing, hands-free conversation about cooking, ideas and everyday questions. Speak in full thoughts, pause naturally, interrupt spoken replies, and the microphone will reconnect between turns.</p>
             <div className={'live-voice-status ' + (handsFree ? (listening ? 'is-listening' : voiceSpeaking || busy ? 'is-speaking' : 'is-active') : '')}><i/>{!handsFree ? 'VOICE SESSION OFF' : listening ? 'LISTENING — SPEAK WHEN READY' : voiceSpeaking ? 'RED’S AI HELPER IS SPEAKING' : busy ? 'THINKING' : 'VOICE SESSION ACTIVE'}</div>
             <div className="live-voice-actions"><button type="button" className="live-voice-start" onClick={() => toggleHandsFree(!handsFree)}>{handsFree ? 'END VOICE SESSION' : 'START HANDS-FREE CHAT'}</button><button type="button" className="live-voice-secondary" onClick={stopSpokenAudio}>STOP SPEAKING</button></div>
-            <small className="live-voice-hint">Keep this screen open. The first start may ask for microphone permission. You can stop the session at any time.</small>
+            <small className="live-voice-hint">The microphone stays ready between turns. Speak naturally, pause briefly when you’ve finished, and interrupt Red while she’s speaking if you need to. Keep this screen open; you can end the session at any time.</small>
           </div>
           <section className="live-voice-settings"><div><small>MAKE IT SOUND RIGHT</small><h2>Your voice & language</h2><p>Spoken replies use an online neural voice and are generated when needed. No voice model is downloaded or stored on your phone. An internet connection is required; if the voice service is unavailable, the browser’s available speech engine is used as a backup. Microphone transcription is handled separately by your browser.</p></div>
             <div className="live-voice-fields">
