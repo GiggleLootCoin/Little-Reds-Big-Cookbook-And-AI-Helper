@@ -11,7 +11,7 @@ test('spoken replies default to download-free online neural voice with layered r
   assert.ok(!app.includes("from './piper-voice'"));
   assert.ok(!app.includes('synthesizePiperSpeech(clean'));
   assert.ok(app.includes("return 'gemini:Aoede'"));
-  assert.ok(app.includes('The app never substitutes the phone'));
+  assert.ok(app.includes('No voice-model download is required.'));
   assert.ok(app.includes('window.speechSynthesis.speak(utterance)'), 'Device speech is the final recovery layer only.');
   assert.ok(app.includes("selectedVoice.startsWith('gemini:')"));
   assert.ok(platform.includes("path === '/api/tts' || path === '/api/check-password'"));
@@ -167,9 +167,10 @@ test('creator voice stays singular and AI replies are clearly attributed', async
   assert.ok(appSource.includes('FreeWebImage'));
   assert.ok(!appSource.includes('Image generation is currently unavailable in the free-only build'));
   assert.ok(!appSource.includes('PIPER_VOICE_ID'));
-  assert.ok(appSource.includes('PIPER_VOICE_LABEL'));
-  assert.ok(appSource.includes('synthesizePiperSpeech'));
-  assert.ok(appSource.includes('Piper Cori is the default offline neural voice.'));
+  assert.ok(appSource.includes("return 'gemini:Aoede'"));
+  assert.ok(appSource.includes("api.post('/api/tts'"));
+  assert.ok(!appSource.includes('synthesizePiperSpeech'));
+  assert.ok(!appSource.includes('Piper Cori is the default offline neural voice.'));
   assert.ok(!appSource.includes('Aoede · warm feminine style'));
   assert.ok(!appSource.includes('en_GB-jenny_dioco-medium'));
   assert.ok(!appSource.includes('Search the web for the latest guidance on storing cooked rice'));
