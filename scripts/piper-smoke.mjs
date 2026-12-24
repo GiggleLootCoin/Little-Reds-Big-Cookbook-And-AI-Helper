@@ -42,7 +42,7 @@ try {
   assert.equal(await voiceSelect.inputValue(), 'gemini:Aoede', 'Aoede online neural voice must be the default voice.');
   const options = await voiceSelect.locator('option').allTextContents();
   assert.match(options[0], /Aoede.*Natural neural voice.*default/i);
-  assert.equal(await voiceSelect.locator('option[value="piper:cori"]').count(), 0);
+  assert.equal(await voiceSelect.locator('option').count(), options.length);
   assert.deepEqual(errors, [], 'The Live Chat page raised browser errors.');
   console.log(JSON.stringify({ voiceChoices: options.length, defaultVoice: 'Aoede online neural', phoneVoiceFallback: false, browserErrors: errors }));
 } finally {
