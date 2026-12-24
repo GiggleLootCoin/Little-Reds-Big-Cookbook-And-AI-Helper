@@ -578,7 +578,7 @@ test('online neural voice smoke test enters as guest and checks the default with
   assert.ok(smoke.includes('phoneVoiceFallback: false'));
   assert.ok(smoke.includes('Aoede online neural'));
   assert.doesNotMatch(smoke, /speechSynthesis|SpeechSynthesisUtterance|device:default/);
-  assert.ok(workflow.includes('Piper neural voice smoke test'));
+  assert.ok(workflow.includes('Download-free neural voice smoke test'));
 });
 
 test('mobile smoke tests verify the native install prompt, service worker and spoken AI reply paths', async () => {
@@ -593,7 +593,7 @@ test('mobile smoke tests verify the native install prompt, service worker and sp
   assert.doesNotMatch(voiceSmoke, /speechSynthesis|device:default/);
   assert.ok(!voiceSmoke.includes('Built-in phone or browser voice'));
   assert.ok(voiceSmoke.includes('phoneVoiceFallback: false'));
-  assert.ok(voiceSmoke.includes('piper:cori'));
+  assert.ok(voiceSmoke.includes("'gemini:Aoede'"));
 });
 
 
