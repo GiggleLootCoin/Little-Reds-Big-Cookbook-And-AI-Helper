@@ -69,7 +69,7 @@ test('voice smoke test uses online neural voice by default and reserves device s
   assert.doesNotMatch(script, /piper:cori/);
   assert.match(script, /Aoede online neural/);
   assert.doesNotMatch(script, /SpeechSynthesis|speechSynthesis|device:default/);
-  assert.match(app, /value="gemini:Aoede"/);
+  assert.match(app, /value=\{'gemini:' \+ item\.name\}/);
   assert.match(app, /window\.speechSynthesis\.speak\(utterance\)/);
 });
 
