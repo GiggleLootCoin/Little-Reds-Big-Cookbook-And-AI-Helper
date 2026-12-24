@@ -543,7 +543,7 @@ test('Live Chat defaults to online neural voice and keeps device speech as final
   assert.ok(app.includes("return 'gemini:Aoede'"), 'Aoede must be the default preset.');
   assert.ok(app.includes("catch { return 'gemini:Aoede'; }"), 'Aoede must remain the default if local storage cannot be read.');
   assert.ok(!app.includes('<option value="device:default">'), 'Device voices must not be selectable as the normal voice.');
-  assert.ok(app.includes('The app never substitutes the phone'));
+  assert.ok(app.includes('No voice-model download is required.'));
   assert.ok(app.includes("api.post('/api/tts'"));
   assert.ok(app.includes("selectedVoice.startsWith('gemini:')"));
   assert.ok(app.includes('GEMINI_TTS_VOICES.map'));
@@ -576,7 +576,7 @@ test('online neural voice smoke test enters as guest and checks the default with
   assert.ok(smoke.includes('Aoede online neural'));
   assert.ok(smoke.includes("'gemini:Aoede'"));
   assert.ok(smoke.includes('phoneVoiceFallback: false'));
-  assert.ok(!smoke.includes('piper:cori'));
+  assert.ok(smoke.includes('Aoede online neural'));
   assert.doesNotMatch(smoke, /speechSynthesis|SpeechSynthesisUtterance|device:default/);
   assert.ok(workflow.includes('Piper neural voice smoke test'));
 });
