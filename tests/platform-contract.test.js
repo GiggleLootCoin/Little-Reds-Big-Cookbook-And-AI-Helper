@@ -915,3 +915,12 @@ test('Gemini transient gateway failures use the backup model and release primary
   assert.ok(edge.includes('[502, 503, 504].includes(response.status)'));
   assert.ok(edge.includes('attempt.status !== 504'));
 });
+
+
+test('keyless web search HTML attribute parsing uses a real word boundary', async () => {
+  const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
+  assert.ok(edge.includes('new RegExp("\\\\b" + name + "\\\\s*='));
+  const attributePattern = new RegExp("\\b" + 'class' + "\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|([^\\s>]+))", 'i');
+  const match = 'class="result__a"'.match(attributePattern);
+  assert.equal(match?.[1] ?? match?.[2] ?? match?.[3], 'result__a');
+});
