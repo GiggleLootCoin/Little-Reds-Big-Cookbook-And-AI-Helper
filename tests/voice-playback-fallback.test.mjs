@@ -28,7 +28,7 @@ test('voice defaults and reset use download-free online neural voice', async () 
   assert.ok(app.includes("setSelectedVoice('gemini:Aoede')"));
   assert.ok(app.includes("localStorage.setItem('little-red-cookbook-voice-v1', 'gemini:Aoede')"));
   assert.doesNotMatch(app, /Piper Cori generates spoken replies locally|63 MB|one-time voice-model download/);
-  assert.ok(app.includes('the browser’s built-in speech engine is used as a backup.'));
+  assert.ok(app.includes('the browser’s built-in speech engine may be used as a backup.'));
 });
 
 test('voice fallback preserves selected conversation language', async () => {
