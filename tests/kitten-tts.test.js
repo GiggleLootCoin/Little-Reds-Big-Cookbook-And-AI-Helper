@@ -49,7 +49,7 @@ test('conversation languages and translated page reading include Elder and Young
 
 test('Android hands-free start uses the tap gesture and reports microphone state clearly', () => {
   assert.ok(app.includes('Start recognition directly inside the user\'s tap'));
-  assert.ok(app.includes('Listening — speak naturally. I will answer aloud, then listen again.'));
+  assert.ok(app.includes('Listening continuously — speak naturally. I’ll wait for a pause before replying.'));
   assert.ok(app.includes('I heard you. Preparing your spoken reply…'));
   assert.ok(app.includes('Array.from(e.results || [])'), 'All recognised speech segments must be combined before the AI receives the transcript.');
   assert.ok(app.includes('Allow microphone access for this site in Android browser settings'));
