@@ -575,7 +575,8 @@ test('Live Chat defaults to Piper neural voice and keeps device speech fallback-
 test('Piper neural voice smoke test enters as guest and checks the default without downloading the model', async () => {
   const smoke = await readFile(new URL('../scripts/piper-smoke.mjs', import.meta.url), 'utf8');
   const workflow = await readFile(new URL('../.github/workflows/piper-smoke.yml', import.meta.url), 'utf8');
-  assert.ok(smoke.includes('continue as guest'));
+  assert.ok(smoke.includes(".app .lr-menu-trigger"), 'The smoke test must enter through the public cookbook menu.');
+  assert.ok(!smoke.includes('continue as guest'), 'The retired guest-choice gate must not be required.');
   assert.ok(smoke.includes('All cookbook buttons'));
   assert.ok(smoke.includes('Piper Cori offline neural'));
   assert.ok(smoke.includes('phoneVoiceFallback: false'));
