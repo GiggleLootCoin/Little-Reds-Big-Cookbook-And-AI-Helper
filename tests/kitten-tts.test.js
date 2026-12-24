@@ -7,12 +7,10 @@ const platform = await readFile(new URL('../src/platform.ts', import.meta.url), 
 const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
 const packageJson = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
 
-test('spoken replies default to offline Piper neural voice with layered recovery', () => {
-  assert.ok(app.includes("from './piper-voice'"));
-  assert.ok(app.includes('synthesizePiperSpeech(clean'));
-  assert.ok(app.includes("return 'piper:cori'"));
-  assert.ok(app.includes('PIPER_VOICE_LABEL'));
-  assert.ok(app.includes('63 MB'));
+test('spoken replies default to download-free online neural voice with layered recovery', () => {
+  assert.ok(!app.includes("from './piper-voice'"));
+  assert.ok(!app.includes('synthesizePiperSpeech(clean'));
+  assert.ok(app.includes("return 'gemini:Aoede'"));
   assert.ok(app.includes('The app never substitutes the phone'));
   assert.ok(app.includes('window.speechSynthesis.speak(utterance)'), 'Device speech is the final recovery layer only.');
   assert.ok(app.includes("selectedVoice.startsWith('gemini:')"));
@@ -69,14 +67,14 @@ test('hands-free mode resumes listening after neural or backup speech finishes',
   assert.ok(app.includes('context.decodeAudioData(await audioBlob.arrayBuffer())'));
   assert.ok(app.includes('source.onended = () => {'));
   assert.ok(app.includes('if (handsFreeRef.current) window.setTimeout(() => mic(), 500)'));
-  assert.ok(app.includes('synthesizePiperSpeech(clean'));
-  assert.ok(app.includes('Piper Cori neural voice'));
+  assert.ok(app.includes("api.post('/api/tts'"));
+  assert.ok(app.includes('online neural voice'));
   assert.ok(app.includes('window.speechSynthesis.speak(utterance)'));
   assert.ok(app.includes('stopSpokenAudio'));
   assert.ok(app.includes('speechRequestRef.current += 1'));
 });
 
-test('the optional cloud voice endpoint remains validated but is not used by the app', () => {
+test('the cloud neural voice endpoint is used by the app and returns playable audio', () => {
   assert.ok(edge.includes('const allowedVoices = new Set'));
   assert.ok(edge.includes('cleanText(payload.text, 4200)'));
   assert.ok(edge.includes('write(0, "RIFF")'));
