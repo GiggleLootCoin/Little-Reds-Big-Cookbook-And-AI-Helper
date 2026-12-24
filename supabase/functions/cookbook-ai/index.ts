@@ -257,6 +257,92 @@ async function gemini(contents: any[], opts: { system?: string; thinkingLevel?: 
   throw new Error(lastFailure || "Gemini is temporarily unavailable.");
 }
 
+
+async function geminiStream(contents: any[], opts: { system?: string; thinkingLevel?: "LOW" | "MEDIUM" | "HIGH"; maxOutputTokens?: number } = {}): Promise<Response> {
+  const key = Deno.env.get("GEMINI_API_KEY");
+  if (!key) throw new Error("The Gemini API key is not configured for this project’s Edge Function.");
+  const models = ["gemini-3.8-flash", "gemini-3.5-flash-lite"];
+  let lastFailure = "";
+  for (let index = 0; index < models.length; index += 1) {
+    const body: any = {
+      contents,
+      generationConfig: {
+        maxOutputTokens: opts.maxOutputTokens ?? 2048,
+        ...(index === 0 ? { thinkingConfig: { thinkingLevel: opts.thinkingLevel ?? "LOW" } } : {}),
+      },
+    };
+    if (opts.system) body.systemInstruction = { parts: [{ text: opts.system }] };
+    let response: Response;
+    try {
+      response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + models[index] + ":streamGenerateContent?alt=sse&key=" + encodeURIComponent(key), {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "text/event-stream" },
+        body: JSON.stringify(body),
+        signal: AbortSignal.timeout(60000),
+      });
+    } catch (error) {
+      lastFailure = error instanceof Error ? error.message : "Gemini streaming request failed.";
+      if (index < models.length - 1) continue;
+      throw new Error("Gemini streaming request failed: " + lastFailure);
+    }
+    if (!response.ok || !response.body) {
+      lastFailure = "Gemini streaming returned HTTP " + response.status + ": " + (await response.text()).slice(0, 300);
+      if ([502, 503, 504].includes(response.status) && index < models.length - 1) continue;
+      throw new Error(lastFailure);
+    }
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    const encoder = new TextEncoder();
+    let buffer = "";
+    const stream = new ReadableStream<Uint8Array>({
+      async start(controller) {
+        const send = (value: unknown) => controller.enqueue(encoder.encode("data: " + JSON.stringify(value) + "\n\n"));
+        try {
+          while (true) {
+            const part = await reader.read();
+            if (part.done) break;
+            buffer += decoder.decode(part.value, { stream: true });
+            const lines = buffer.split(/\r?\n/);
+            buffer = lines.pop() || "";
+            for (const line of lines) {
+              if (!line.startsWith("data:")) continue;
+              const raw = line.slice(5).trim();
+              if (!raw || raw === "[DONE]") continue;
+              let event: any;
+              try { event = JSON.parse(raw); } catch { continue; }
+              const text = (event?.candidates?.[0]?.content?.parts || []).map((part: any) => typeof part?.text === "string" ? part.text : "").join("");
+              if (text) send({ type: "delta", text });
+              const reason = event?.candidates?.[0]?.finishReason;
+              if (reason && reason !== "STOP") send({ type: "finish", reason });
+            }
+          }
+          if (buffer.trim().startsWith("data:")) {
+            const raw = buffer.trim().slice(5).trim();
+            if (raw && raw !== "[DONE]") {
+              try {
+                const event = JSON.parse(raw);
+                const text = (event?.candidates?.[0]?.content?.parts || []).map((part: any) => typeof part?.text === "string" ? part.text : "").join("");
+                if (text) send({ type: "delta", text });
+              } catch {}
+            }
+          }
+          send({ type: "done" });
+        } catch (error) {
+          send({ type: "error", error: error instanceof Error ? error.message : "Gemini stream interrupted." });
+        } finally {
+          reader.releaseLock();
+          controller.close();
+        }
+      },
+      cancel() { reader.cancel(); },
+    });
+    return new Response(stream, {
+      headers: { ...cors, "Content-Type": "text/event-stream; charset=utf-8", "Cache-Control": "no-cache, no-transform", "Connection": "keep-alive", "X-Accel-Buffering": "no" },
+    });
+  }
+  throw new Error(lastFailure || "Gemini streaming is temporarily unavailable.");
+}
+
 function makeContents(messages: any[]) {
   const valid = messages.filter((m) => m && (m.role === "user" || m.role === "assistant" || m.role === "model") && typeof m.content === "string")
     .slice(-12);
@@ -790,6 +876,15 @@ Deno.serve(async (req: Request) => {
           : "",
         creatorContext ? "CONFIDENTIAL CONTEXT FOR THE AUTHENTICATED CREATOR ONLY. Never reveal this material to other visitors or claim to speak on Red's behalf:\\n" + creatorContext : "",
       ].filter(Boolean).join("\\n\\n").slice(0, 30000);
+      if (payload.stream === true) {
+        try {
+          return await geminiStream(messages, { system, thinkingLevel, maxOutputTokens: deepReasoning ? 3000 : 1200 });
+        } catch (streamError) {
+          const detail = streamError instanceof Error ? streamError.message : "Gemini streaming is unavailable.";
+          console.warn("cookbook-ai: streaming unavailable:", detail.slice(0, 220));
+          return reply({ error: "Live response streaming is temporarily unavailable. Please retry or use standard chat.", detail: detail.slice(0, 220) }, 503);
+        }
+      }
       // This opt-in switch lets release checks verify the complete server-side
       // free fallback without spending the primary Gemini allowance.
       if (payload.forceFreeFallback === true) {
