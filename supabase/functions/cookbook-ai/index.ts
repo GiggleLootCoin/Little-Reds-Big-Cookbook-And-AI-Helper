@@ -36,7 +36,7 @@ function cleanSearchHtml(input: string): string {
   return decodeSearchHtml(input.replace(/<script\b[\s\S]*?<\/script>/gi, ' ').replace(/<style\b[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();
 }
 function htmlAttr(attrs: string, name: string): string {
-  const match = attrs.match(new RegExp("\b" + name + "\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|([^\\s>]+))", 'i'));
+  const match = attrs.match(new RegExp("\\b" + name + "\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|([^\\s>]+))", 'i'));
   return decodeSearchHtml(match?.[1] ?? match?.[2] ?? match?.[3] ?? '');
 }
 function htmlClassList(attrs: string): string[] {
