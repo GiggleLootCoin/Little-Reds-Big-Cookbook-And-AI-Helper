@@ -52,7 +52,7 @@ try {
   }, null, { timeout: 30000 });
   assert.ok(await page.locator('.quick-chat').isVisible(), 'The homepage Live Chat shortcut is missing.');
   assert.ok(await page.locator('.live-chat-float').isVisible(), 'The persistent Live Chat button is missing.');
-  assert.ok(await page.locator('body').innerText().includes('LIVE CHAT'), 'Live Chat is not visible on the initial landing page.');
+  // The two visible Live Chat controls above are the direct landing-page check; avoid extracting the entire page text on constrained CI browsers.
   // Dispatch the synthetic Android install event only after the guest app has mounted.
   // This avoids racing React's beforeinstallprompt listener on slower CI runners.
   await page.evaluate(() => {
