@@ -67,7 +67,7 @@ test('voice smoke test uses Piper by default and reserves device speech for reco
   const script = await readFile(new URL('../scripts/piper-smoke.mjs', import.meta.url), 'utf8');
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   assert.match(script, /piper:cori/);
-  assert.match(script, /Piper neural voice/);
+  assert.match(script, /Aoede online neural/);
   assert.doesNotMatch(script, /SpeechSynthesis|speechSynthesis|device:default/);
   assert.match(app, /value="piper:cori"/);
   assert.match(app, /window\.speechSynthesis\.speak\(utterance\)/);
