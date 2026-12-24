@@ -43,3 +43,15 @@ test('unavailable online TTS never claims it will silently substitute a device v
   assert.ok(platform.includes('Your selected voice will not be substituted'));
   assert.doesNotMatch(platform, /Your device voice will be used immediately instead/);
 });
+
+test('Live Chat continuously listens, waits for natural pauses, and can be interrupted', async () => {
+  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  const mic = app.slice(app.indexOf('  function mic() {'), app.indexOf('  function toggleHandsFree(enabled: boolean) {'));
+  assert.ok(mic.includes('rec.continuous = true'));
+  assert.ok(mic.includes('rec.interimResults = true'));
+  assert.ok(mic.includes('1100'));
+  assert.ok(mic.includes('Recognition services can end a session after a time limit'));
+  assert.ok(app.includes('function interruptAndListen()'));
+  assert.ok(app.includes("handsFree && voiceSpeaking ? 'INTERRUPT & SPEAK' : 'STOP SPEAKING'"));
+  assert.ok(app.includes('Speak in full thoughts, pause naturally'));
+});
