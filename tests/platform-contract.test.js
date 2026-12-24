@@ -442,21 +442,17 @@ test('photo analysis has timed Gemini and verified Vexa visual fallback', async 
 });
 
 
-test('online neural voice failure falls back to built-in device speech without downloads', async () => {
+test('online neural voice uses backend TTS and falls back to built-in device speech without downloads', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const voice = app.slice(app.indexOf('async function speakReply('), app.indexOf('function readTranslatedPage()'));
-  assert.ok(voice.includes('synthesizePiperSpeech(clean'));
   assert.ok(voice.includes("api.post('/api/tts'"));
   assert.ok(voice.includes('window.speechSynthesis.speak(utterance)'), 'Device speech is only the final recovery layer.');
-  assert.ok(voice.includes('Piper Cori neural voice'));
   assert.ok(voice.includes('source.onended = () => {'));
   assert.ok(voice.includes("api.post('/api/tts', { text: clean, language: locale, voice: voiceName });"));
   assert.ok(!voice.includes('timeout: 15000'), 'Do not pass unsupported timeout options to the shared API client.');
   assert.ok(voice.includes('finishSpeech('));
-  assert.ok(voice.includes('Preparing the offline Piper neural voice'));
   assert.ok(voice.includes('window.speechSynthesis.speak(utterance)'), 'Device speech is the final recovery layer only.');
   assert.ok(voice.includes('if (handsFreeRef.current) window.setTimeout(() => mic(), 900)'));
-  assert.ok(app.includes('63 MB'));
   assert.ok(app.includes('window.speechSynthesis.speak(utterance)'), 'Device speech is only the final recovery layer.');
 });
 
@@ -540,22 +536,21 @@ test('community audience counters use clear user and guest terminology', async (
   assert.ok(!community.includes('COOKS ONLINE'));
 });
 
-test('Live Chat defaults to Piper neural voice and keeps device speech fallback-only', async () => {
+test('Live Chat defaults to online neural voice and keeps device speech as final fallback', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   const edge = await readFile(new URL('../supabase/functions/cookbook-ai/index.ts', import.meta.url), 'utf8');
   const names = ['Aoede','Achernar','Achird','Algenib','Algieba','Alnilam','Autonoe','Callirrhoe','Charon','Despina','Enceladus','Erinome','Fenrir','Gacrux','Iapetus','Kore','Laomedeia','Leda','Orus','Puck','Pulcherrima','Rasalgethi','Sadachbia','Sadaltager','Schedar','Sulafat','Umbriel','Vindemiatrix','Zephyr','Zubenelgenubi'];
-  assert.ok(app.includes("return 'piper:cori'"), 'Piper Cori must be the default preset.');
-  assert.ok(app.includes("catch { return 'piper:cori'; }"), 'Piper Cori must remain the default if local storage cannot be read.');
-  assert.ok(app.includes('Cori · English (UK) · Piper neural voice'));
+  assert.ok(app.includes("return 'gemini:Aoede'"), 'Aoede must be the default preset.');
+  assert.ok(app.includes("catch { return 'gemini:Aoede'; }"), 'Aoede must remain the default if local storage cannot be read.');
   assert.ok(!app.includes('<option value="device:default">'), 'Device voices must not be selectable as the normal voice.');
   assert.ok(app.includes('The app never substitutes the phone'));
   assert.ok(app.includes("api.post('/api/tts'"));
   assert.ok(app.includes("selectedVoice.startsWith('gemini:')"));
   assert.ok(app.includes('GEMINI_TTS_VOICES.map'));
   assert.ok(app.includes('window.speechSynthesis.speak(utterance)'), 'Device speech must remain fallback-only.');
-  assert.ok(app.includes('PIPER_VOICE_LABEL'));
-  assert.ok(app.includes('synthesizePiperSpeech'));
-  assert.ok(app.includes('63 MB'));
+  assert.ok(app.includes("api.post('/api/tts'"));
+  assert.ok(!app.includes('synthesizePiperSpeech'));
+  assert.ok(!app.includes('63 MB'));
   for (const name of names) {
     assert.ok(app.includes("name: '" + name + "'"), 'Missing voice in selector: ' + name);
     assert.ok(edge.includes('"' + name + '"'), 'Backend does not allow voice: ' + name);
@@ -572,15 +567,16 @@ test('Live Chat defaults to Piper neural voice and keeps device speech fallback-
   assert.ok(edge.includes('"https://generativelanguage.googleapis.com/v1beta/models/" + model.name + ":generateContent?key="'), 'The gateway must route through the selected primary or fallback model.');
 });
 
-test('Piper neural voice smoke test enters as guest and checks the default without downloading the model', async () => {
+test('online neural voice smoke test enters as guest and checks the default without downloading a model', async () => {
   const smoke = await readFile(new URL('../scripts/piper-smoke.mjs', import.meta.url), 'utf8');
   const workflow = await readFile(new URL('../.github/workflows/piper-smoke.yml', import.meta.url), 'utf8');
   assert.ok(smoke.includes(".app .lr-menu-trigger"), 'The smoke test must enter through the public cookbook menu.');
   assert.ok(!smoke.includes('continue as guest'), 'The retired guest-choice gate must not be required.');
   assert.ok(smoke.includes('All cookbook buttons'));
-  assert.ok(smoke.includes('Piper Cori offline neural'));
+  assert.ok(smoke.includes('Aoede online neural'));
+  assert.ok(smoke.includes("'gemini:Aoede'"));
   assert.ok(smoke.includes('phoneVoiceFallback: false'));
-  assert.ok(smoke.includes('piper:cori'));
+  assert.ok(!smoke.includes('piper:cori'));
   assert.doesNotMatch(smoke, /speechSynthesis|SpeechSynthesisUtterance|device:default/);
   assert.ok(workflow.includes('Piper neural voice smoke test'));
 });
@@ -591,8 +587,8 @@ test('mobile smoke tests verify the native install prompt, service worker and sp
   assert.ok(uiSmoke.includes("beforeinstallprompt"));
   assert.ok(uiSmoke.includes("__lrInstallPromptCalled"));
   assert.ok(uiSmoke.includes('serviceWorkerCount > 0'));
-  assert.ok(voiceSmoke.includes('piper:cori'));
-  assert.ok(voiceSmoke.includes('Piper Cori offline neural'));
+  assert.ok(voiceSmoke.includes("'gemini:Aoede'"));
+  assert.ok(voiceSmoke.includes('Aoede online neural'));
   assert.ok(voiceSmoke.includes('phoneVoiceFallback: false'));
   assert.doesNotMatch(voiceSmoke, /speechSynthesis|device:default/);
   assert.ok(!voiceSmoke.includes('Built-in phone or browser voice'));
