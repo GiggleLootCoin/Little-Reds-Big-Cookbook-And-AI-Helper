@@ -39,12 +39,12 @@ try {
   }
   const voiceSelect = page.locator('#live-voice');
   await voiceSelect.waitFor({ state: 'visible', timeout: 15000 });
-  assert.equal(await voiceSelect.inputValue(), 'piper:cori', 'Piper Cori must be the default voice.');
+  assert.equal(await voiceSelect.inputValue(), 'gemini:Aoede', 'Aoede online neural voice must be the default voice.');
   const options = await voiceSelect.locator('option').allTextContents();
-  assert.match(options[0], /Cori.*Piper neural voice/i);
-  assert.equal(await voiceSelect.locator('option[value="piper:cori"]').count(), 1);
+  assert.match(options[0], /Aoede.*Natural neural voice.*default/i);
+  assert.equal(await voiceSelect.locator('option[value="piper:cori"]').count(), 0);
   assert.deepEqual(errors, [], 'The Live Chat page raised browser errors.');
-  console.log(JSON.stringify({ voiceChoices: options.length, defaultVoice: 'Piper Cori offline neural', phoneVoiceFallback: false, browserErrors: errors }));
+  console.log(JSON.stringify({ voiceChoices: options.length, defaultVoice: 'Aoede online neural', phoneVoiceFallback: false, browserErrors: errors }));
 } finally {
   if (browser) await browser.close();
   server.kill('SIGTERM');
