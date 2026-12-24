@@ -22,13 +22,18 @@ test('neural playback has Web Audio, HTML audio and layered voice fallbacks', as
   assert.ok(voice.includes('await recoverSpokenReply()'));
 });
 
+test('voice defaults and reset use download-free online neural voice', async () => {
+  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
+  assert.ok(app.includes("return 'gemini:Aoede'"));
+  assert.ok(app.includes("setSelectedVoice('gemini:Aoede')"));
+  assert.ok(app.includes("localStorage.setItem('little-red-cookbook-voice-v1', 'gemini:Aoede')"));
+  assert.doesNotMatch(app, /Piper Cori generates spoken replies locally|63 MB|one-time voice-model download/);
+  assert.ok(app.includes('The browser’s built-in speech engine may be used as a backup.'));
+});
 
-test('selected conversation language persists and Piper failures use a language-matched backup', async () => {
+test('voice fallback preserves selected conversation language', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
   assert.ok(app.includes("localStorage.setItem('little-red-cookbook-language-v1', language)"));
-  assert.ok(app.includes("if (locale !== 'en-GB')"));
-  assert.ok(app.includes('Piper Cori neural voice'));
-  assert.ok(app.includes("voice: 'Aoede'"));
   assert.ok(app.includes("utterance.lang = locale || 'en-GB'"));
   assert.ok(app.includes("Spoken reply complete · device voice backup."));
 });
