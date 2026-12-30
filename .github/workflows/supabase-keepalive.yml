@@ -1,6 +1,9 @@
 name: Supabase activity keep-alive
 
 on:
+  push:
+    paths:
+      - ".github/workflows/supabase-keepalive.yml"
   schedule:
     - cron: "37 */6 * * *"
   workflow_dispatch:
