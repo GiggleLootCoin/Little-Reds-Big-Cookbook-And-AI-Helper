@@ -18,18 +18,11 @@ jobs:
     timeout-minutes: 2
     steps:
       - name: Send a read-only database request
-        env:
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
         run: |
           set -euo pipefail
-          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_PUBLISHABLE_KEY" ]; then
-            echo "Missing SUPABASE_URL or SUPABASE_PUBLISHABLE_KEY repository secret."
-            exit 1
-          fi
           response="$(curl --fail --silent --show-error --retry 3 --retry-delay 5 --connect-timeout 15 --max-time 30 \
-            "$SUPABASE_URL/rest/v1/project_activity_ping?select=id&id=eq.1" \
-            -H "apikey: $SUPABASE_PUBLISHABLE_KEY")"
+            "https://rdwatjuozsvykkzpoqdw.supabase.co/rest/v1/project_activity_ping?select=id&id=eq.1" \
+            -H "apikey: sb_publishable_QSgJJB_LAF_gvJT-caLPXA_tqnMBt-H")"
           if ! printf '%s' "$response" | grep -q '"id":1'; then
             echo "Supabase responded, but the expected health-check row was not returned."
             exit 1
