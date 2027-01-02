@@ -2894,7 +2894,11 @@ function App() {
           <button type="button" className="install-app-button" onClick={() => { setShareStatus(''); setShareModalOpen(true); }} aria-label="Share Little Red’s Big Cookbook"><Share2 size={14} style={{verticalAlign:'-2px',marginRight:5}}/> SHARE</button>
           <button type="button" className="install-app-button" onClick={handleInstall} aria-label="Install Little Red’s Big Cookbook">{installPrompt ? '↓ INSTALL APP' : '＋ INSTALL APP'}</button>
           <button type="button" className="seasonal-page-shortcut" aria-current={page === 'holidays' ? 'page' : undefined} onClick={() => { setPage('holidays'); setActive(null); window.scrollTo({top:0,behavior:'smooth'}); }}>IN-SEASON COOKING</button>
-
+        </div>
+        </div>
+      </header>
+      {active ? (
+        <main className="recipe-detail">
           <div
             className="detailhero"
             style={{
