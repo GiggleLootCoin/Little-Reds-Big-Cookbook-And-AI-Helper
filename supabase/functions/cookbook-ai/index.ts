@@ -847,7 +847,7 @@ Deno.serve(async (req: Request) => {
       const latestUserText = [...incomingMessages].reverse().find((message: any) => message?.role === "user" && typeof message.content === "string")?.content || "";
       // Automatically retrieve free live web results when the visitor asks to search,
       // or when the question clearly depends on current/fresh information.
-      const wantsLiveWeb = /\\b(search the web|web search|look (?:it )?up online|find online|browse (?:the )?web|check online|verify online|current|currently|latest|recent|today|tonight|this week|this month|right now|live|breaking news|news today|price today|up[- ]to[- ]date|as of (?:today|now))\\b/i.test(latestUserText);
+      const wantsLiveWeb = payload.webSearch === true || /\b(search|search the web|web search|look up|look online|find online|browse|research|check online|verify online|current|currently|latest|recent|today|tonight|this week|this month|right now|live|breaking news|news today|price today|up[- ]to[- ]date|as of (?:today|now))\b/i.test(latestUserText);
       let liveWebContext = "";
       if (wantsLiveWeb) {
         try {
