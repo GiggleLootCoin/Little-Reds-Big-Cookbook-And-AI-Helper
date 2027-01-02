@@ -184,43 +184,41 @@ test('all 225+ dish inspiration starters can open the AI and request a complete 
   assert.match(app, /Tap any dish to open Red’s AI Helper/);
 });
 
-test('winter hearth includes a muted looping fireplace, controllable natural snowfall and reduced-motion support', async () => {
+test('January Kitchen refresh removes the winter holiday atmosphere', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
-  const css = await readFile(new URL('../src/index.css', import.meta.url), 'utf8');
-  assert.ok(app.includes("appImage('1796534781944.gif')"), 'the seasonal background must use Red’s original uploaded looping fireplace GIF');
-  assert.ok(!app.includes('youtube.com/embed/'), 'the fireplace must not depend on an embedded YouTube player');
-  assert.ok(app.includes('little-red-seasonal-motion'), 'the seasonal setting must be remembered');
-  assert.ok(app.includes('SEASONAL ON') && app.includes('SEASONAL OFF'), 'readers must be able to switch seasonal effects off');
-  assert.ok(app.includes('Array.from({ length: 34 }'), 'snowfall must use multiple independently moving flakes');
-  assert.ok(css.includes('@keyframes littleRedSnowFall'), 'snow must move naturally down the screen');
-  assert.ok(css.includes('@media(prefers-reduced-motion:reduce)'), 'reduced-motion preferences must be respected');
-  assert.ok(css.includes('.winter-fireplace-gif'), 'the original animated GIF must be layered as a full-screen background');
-  assert.ok(css.includes('--winter-wine') && css.includes('--winter-gold'), 'the seasonal palette must use the cookbook burgundy and gold identity');
+  const css = await readFile(new URL('../src/landing-repair-2026.css', import.meta.url), 'utf8');
+  assert.ok(app.includes('january-kitchen'));
+  assert.ok(app.includes('IN-SEASON COOKING'));
+  assert.ok(app.includes('Fresh-start comfort cooking'));
+  for (const retired of ['winter-atmosphere', 'winter-snowfall', 'seasonalMotion', 'seasonal-toggle', 'cookbook-header-warmth']) {
+    assert.ok(!app.includes(retired), 'retired winter feature remains in app: ' + retired);
+  }
+  assert.ok(css.includes('January Kitchen Refresh'));
+  assert.ok(css.includes('.january-kitchen'));
+  assert.ok(css.includes('prefers-reduced-motion'));
 });
 
-test('International Holidays and Seasonal Meals is a visible cookbook destination', async () => {
+test('international celebrations remain available without driving the seasonal visual theme', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
-  const css = await readFile(new URL('../src/index.css', import.meta.url), 'utf8');
-  assert.ok(app.includes("['holidays', 'Seasonal Meals']"));
-  assert.ok(app.includes("page === 'holidays'"));
-  assert.ok(app.includes('International Holidays & Seasonal Meals.'));
+  assert.ok(app.includes("page === 'holidays'"), 'year-round international celebration content remains available');
   assert.ok(app.includes('International celebration calendar'));
-  assert.ok(css.includes('.seasonal-meal-grid'));
-});
-test('seasonal toggle controls actual atmosphere and mobile header remains sticky', async () => {
-  const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
-  const css = await readFile(new URL('../src/index.css', import.meta.url), 'utf8');
-  assert.ok(app.includes('data-seasonal-motion={seasonalMotion ? "on" : "off"}'));
-  assert.ok(app.includes('setSeasonalMotion(value => !value)'));
-  assert.ok(css.includes('.app[data-seasonal-motion="off"] .winter-atmosphere'));
-  assert.match(css, /@media\(max-width:760px\)\{\s*header\.cookbook-cover-header\{position:sticky!important/);
+  assert.ok(app.includes('Lunar New Year'));
+  assert.ok(app.includes('Nowruz'));
+  assert.ok(app.includes('Mid-Autumn Festival'));
 });
 
-test('fireplace loop playlist matches the embedded fireplace video', async () => {
+test('January refresh keeps the mobile cookbook header sticky', async () => {
+  const css = await readFile(new URL('../src/index.css', import.meta.url), 'utf8');
+  assert.match(css, /@media\\(max-width:760px\\)\\{\\s*header\\.cookbook-cover-header\\{position:sticky!important/);
+});
+
+test('winter fireplace and snowfall are not required assets for the January theme', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
-  assert.ok(app.includes("appImage('1796534781944.gif')"));
-  assert.ok(app.includes('winter-fireplace-gif'));
-  assert.ok(!app.includes('youtube.com/embed/'));
+  const verifier = await readFile(new URL('../scripts/verify-section-images.mjs', import.meta.url), 'utf8');
+  assert.ok(!app.includes("appImage('1796534781944.gif')"));
+  assert.ok(!app.includes('winter-fireplace-gif'));
+  assert.ok(!verifier.includes('published fireplace GIF'));
+  assert.ok(!verifier.includes('1796534781944.gif'));
 });
 
 test('AI image generation fallback is honest and carries the prompt to FreeWebImage', async () => {
