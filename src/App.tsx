@@ -1518,11 +1518,14 @@ function App() {
     const now = new Date();
     const nextMidnight = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1, 0, 0, 2);
     const timer = window.setTimeout(refreshDailyDate, Math.max(1000, nextMidnight - now.getTime()));
+    // Mobile browsers can suspend long midnight timers; poll the UTC date as a safety net.
+    const refreshInterval = window.setInterval(refreshDailyDate, 60_000);
     window.addEventListener('focus', refreshDailyDate);
     window.addEventListener('pageshow', refreshDailyDate);
     document.addEventListener('visibilitychange', refreshDailyDate);
     return () => {
       window.clearTimeout(timer);
+      window.clearInterval(refreshInterval);
       window.removeEventListener('focus', refreshDailyDate);
       window.removeEventListener('pageshow', refreshDailyDate);
       document.removeEventListener('visibilitychange', refreshDailyDate);
