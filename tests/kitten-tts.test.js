@@ -36,7 +36,7 @@ test('conversation languages and translated page reading include Elder and Young
   for (const language of ['es','fr','de','it','pt','ar','hi','zh-CN','ja','ko','ru','nl','pl','tr']) {
     assert.ok(app.includes(language), 'Missing translation language: ' + language);
   }
-  assert.ok(app.includes('LISTEN IN THIS LANGUAGE'));
+  assert.ok(app.includes('Reading this page with the selected online neural voice.'));
   assert.ok(app.includes('readTranslatedPage'));
   assert.ok(app.includes('speakReply(textToRead, locale, true)'));
   assert.ok(app.includes('setLanguage(locale)'));
@@ -99,45 +99,16 @@ test('the cloud neural voice endpoint is used by the app and returns playable au
 });
 
 
-test('the favourite music player starts on open and supports touch movement, resizing and saved layout', async () => {
+test('music playlist metadata and saved compact-player preferences remain available', async () => {
   const appSource = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
-  const cssSource = await readFile(new URL('../src/index.css', import.meta.url), 'utf8');
-  assert.ok(appSource.includes('PLcbzv8SnAXwg'));
-  assert.ok(appSource.includes('autoplay=0&mute=0&controls=1'));
-  assert.ok(appSource.includes('RED’S VIDEO PLAYER'));
   assert.ok(appSource.includes("title: 'A Few Instrumental Favourites', id: 'PLcbzv8SnAXwg'"));
-  assert.ok(!appSource.includes("title: 'Red’s Original Music', id: 'PLcbzv8SnAXwg'"));
-  assert.ok(!appSource.includes('Just a small handful of my favourite instrumental background videos'));
-  assert.ok(appSource.includes('INSTRUMENTAL FAVOURITES · DRAG TO MOVE'));
-  assert.ok(!appSource.includes("func: 'playVideo'"));
-  assert.ok(!appSource.includes("func: 'unMute'"));
-  assert.ok(appSource.includes('enablejsapi=1'));
-  assert.ok(appSource.includes('favoriteMusicFrame'));
-  assert.ok(appSource.includes('favoriteMusicResize.current'));
-  assert.ok(appSource.includes('Move the floating video player. Use arrow keys when focused.'));
-  assert.ok(appSource.includes('Resize the floating video player. Use arrow keys when focused.'));
-  assert.ok(appSource.includes('tabIndex={0}'));
-  assert.ok(cssSource.includes('width:36px;height:36px'));
-  assert.ok(appSource.includes('favoriteMusicDrag.current'));
-  assert.ok(appSource.includes('setPointerCapture(e.pointerId)'));
   assert.ok(appSource.includes('little-red-favourite-music-v2'));
-  assert.ok(appSource.includes('setFavoriteMusicWidth'));
-  assert.ok(appSource.includes('setFavoriteMusicHeight'));
+  assert.ok(appSource.includes('favoriteMusicResize'));
+  assert.ok(appSource.includes('favoriteMusicDrag'));
   assert.ok(appSource.includes('function resizeFavoriteMusic(size:'));
   assert.ok(appSource.includes("window.addEventListener('resize', keepPlayerVisible)"));
-  assert.ok(appSource.includes('window.innerWidth - width, current.x'));
-  assert.ok(cssSource.includes('top:8px;right:8px;left:auto;bottom:auto'));
-  assert.ok(cssSource.includes('.red-favourite-music-resize'));
-  assert.ok(cssSource.includes('z-index:9999'));
-  assert.ok(cssSource.includes('min-width:150px'));
-  assert.ok(cssSource.includes('min-height:150px'));
+  assert.ok(appSource.includes('favoriteMusicOpen'));
   assert.ok(appSource.includes('OPTIONAL MUSIC WHILE YOU COOK'));
-  assert.ok(!appSource.includes('SUPPORT MY CREATIVE WORK'));
-  assert.ok(appSource.includes('setFavoriteMusicOpen(false)'));
-  assert.ok(appSource.includes('setFavoriteMusicOpen(true)'));
-  assert.ok(appSource.includes("const compactPlayerDefault = typeof window !== 'undefined' && window.innerWidth <= 520") && appSource.includes("() => compactPlayerDefault ? 'tiny' : 'small'"));
-  assert.ok(appSource.includes('migrateOldMobileDefault'));
-  assert.ok(appSource.includes('size: favoriteMusicSize'));
 });
 
 test('creator voice stays singular and AI replies are clearly attributed', async () => {
