@@ -1359,6 +1359,7 @@ function App() {
   const [musicOpen, setMusicOpen] = useState(false);
   const [musicReady, setMusicReady] = useState(false);
   const [musicPlaylist, setMusicPlaylist] = useState('cooking');
+  useEffect(() => { if (!(musicPlaylist in musicPlaylists)) setMusicPlaylist('cooking'); }, [musicPlaylist]);
   const [musicPosition, setMusicPosition] = useState<{ x: number; y: number } | null>(null);
   const [installPrompt, setInstallPrompt] = useState<any>(null);
   const [installStatus, setInstallStatus] = useState('');
@@ -1483,9 +1484,8 @@ function App() {
     beats: { title: 'Instrumentals & Beats By LittleRedBigSmile', id: 'PLJFApLzOaNXQ', url: 'https://www.youtube.com/playlist?list=PLJFApLzOaNXQ' },
     cooking: { title: 'A Few Instrumental Favourites', id: 'PLcbzv8SnAXwg', url: 'https://www.youtube.com/playlist?list=PLcbzv8SnAXwg' },
     healing: { title: 'Healing Frequencies By LittleRedBigSmile', id: 'PLdsayy-nZWw8', url: 'https://www.youtube.com/playlist?list=PLdsayy-nZWw8' },
-    christmas: { title: 'Red’s Original Christmas Songs', id: 'PLKPBHrxHnFNo', url: 'https://www.youtube.com/playlist?list=PLKPBHrxHnFNo' },
   };
-  const activeMusicPlaylist = musicPlaylists[musicPlaylist as keyof typeof musicPlaylists];
+  const activeMusicPlaylist = musicPlaylists[musicPlaylist as keyof typeof musicPlaylists] || musicPlaylists.cooking;
 
   const welcomeBackLines = [
     "Lovely to see you again. What would you like to make today?",
@@ -2804,6 +2804,11 @@ function App() {
   }
   return (
     <div className="app january-kitchen">
+      <div className="culinary-motion-backdrop" aria-hidden="true">
+        <video className="culinary-motion-video" autoPlay muted loop playsInline preload="metadata" poster="https://images.pexels.com/photos/4252288/pexels-photo-4252288.jpeg?auto=compress&cs=tinysrgb&w=1600">
+          <source src="https://www.pexels.com/download/video/4252288/" type="video/mp4" />
+        </video>
+      </div>
       <button
         type="button"
         className="lr-menu-trigger"
