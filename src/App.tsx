@@ -1505,10 +1505,11 @@ function App() {
   ];
   const [welcomeBackLine] = useState(() => welcomeBackLines[Math.floor(Math.random() * welcomeBackLines.length)]);
   const getDailyDateKey = () => {
+    // Use each visitor's local calendar day so the feature changes at their midnight.
     const d = new Date();
-    return d.getUTCFullYear() + '-' + String(d.getUTCMonth()+1).padStart(2,'0') + '-' + String(d.getUTCDate()).padStart(2,'0');
+    return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
   };
-  // UTC keeps the daily feature identical for visitors around the world.
+  // Refresh at the visitor's local midnight, and re-check when the app returns to the foreground.
   const [dailyDateKey, setDailyDateKey] = useState(getDailyDateKey);
   useEffect(() => {
     const refreshDailyDate = () => {
@@ -1516,7 +1517,7 @@ function App() {
       setDailyDateKey(currentDate => currentDate === latestDate ? currentDate : latestDate);
     };
     const now = new Date();
-    const nextMidnight = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1, 0, 0, 2);
+    const nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 2).getTime();
     const timer = window.setTimeout(refreshDailyDate, Math.max(1000, nextMidnight - now.getTime()));
     window.addEventListener('focus', refreshDailyDate);
     window.addEventListener('pageshow', refreshDailyDate);
