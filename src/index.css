@@ -7521,3 +7521,20 @@ footer b{color:#f5d7c7!important}
  .always-ai-form input{font-size:16px!important}
  .always-ai-open,.always-live-open{font-size:9px}
 }
+
+
+/* January 2027: remove all legacy winter/fireplace layers and use a real culinary stock-video atmosphere. */
+body>.winter-atmosphere{display:none!important}
+.culinary-motion-backdrop{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#100b0d}
+.culinary-motion-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:.22;filter:brightness(.58) saturate(.78)}
+.culinary-motion-backdrop:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(12,8,11,.82),rgba(35,13,20,.64) 48%,rgba(10,9,12,.84))}
+.app.january-kitchen{position:relative;isolation:isolate;background:transparent!important}
+.app.january-kitchen>*:not(.culinary-motion-backdrop){position:relative;z-index:1}
+@media(max-width:620px){.culinary-motion-video{object-position:58% center;opacity:.17}}
+@media(prefers-reduced-motion:reduce){.culinary-motion-video{display:none!important}}
+/* Cleaner editorial cards, spacing and mobile touch targets. */
+.app.january-kitchen .home-quick-actions{gap:14px}
+.app.january-kitchen .home-quick-actions>button{min-height:112px;border-radius:18px;box-shadow:0 16px 38px rgba(0,0,0,.24)}
+.app.january-kitchen .card,.app.january-kitchen .recipe-detail,.app.january-kitchen .live-voice-hero,.app.january-kitchen .live-voice-settings,.app.january-kitchen .live-voice-transcript{border-radius:18px}
+.app.january-kitchen button,.app.january-kitchen a{touch-action:manipulation}
+@media(max-width:620px){.app.january-kitchen main.content{padding-left:14px!important;padding-right:14px!important}.app.january-kitchen .home-quick-actions>button{min-height:96px}}
