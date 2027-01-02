@@ -55,21 +55,16 @@ test('three primary actions and compact community counters appear above the home
   assert.ok(css.includes('.community-stats-wrap'));
 });
 
-test('fireside redesign keeps the original GIF behind transparent page shells and the uploaded cover in the masthead', async () => {
+test('January visual refresh removes fireplace effects while preserving the creator cover and install icon', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
-  const css = await readFile(new URL('../src/index.css', import.meta.url), 'utf8');
+  const css = await readFile(new URL('../src/landing-repair-2026.css', import.meta.url), 'utf8');
   const manifest = JSON.parse(await readFile(new URL('../public/manifest.json', import.meta.url), 'utf8'));
-  assert.ok(app.includes("appImage('1796534781944.gif')"), 'use the creator-uploaded looping fireplace GIF');
-  assert.ok(app.includes("appImage('images/cookbook-cover-original.png')"), 'use the creator-supplied artwork in the compact masthead');
-  assert.ok(app.includes('alt="Little Red’s Big Cookbook — original cover artwork by LittleRedBigSmile"'), 'the compact masthead must display the creator branding over the supplied artwork');
-  assert.ok(app.includes('className="winter-fireplace-gif"'), 'fireplace GIF must have its dedicated image class');
-  assert.ok(css.includes('body>.winter-atmosphere .winter-fireplace-gif'), 'body-level GIF must be styled as the fixed background');
-  assert.ok(css.includes('object-fit:contain!important'), 'the complete fireplace frame must fit inside the viewport without cropping');
-  assert.ok(css.includes('background:rgba(15,9,13,.18)!important'), 'homepage must use a mostly transparent page layer');
-  assert.ok(css.includes('color:#fff1e4!important'), 'page text must remain fully opaque and readable');
-  assert.ok(css.includes('.cookbook-cover-masthead>img'), 'header cover must be fitted responsively');
-  assert.ok(css.includes('.cookbook-cover-masthead>img'), 'the original cover must be fitted inside the masthead');
-  assert.ok(css.includes('object-fit:contain!important'), 'the full foreground book cover must remain uncropped');
-  assert.ok(css.includes('.seasonal-page-shortcut'), 'seasonal navigation styling must remain present');
-  assert.ok(manifest.icons.some(icon => icon.src.includes('./images/cookbook-cover-original.png')), 'uploaded logo must remain the app icon');
+  assert.ok(app.includes("appImage('images/cookbook-cover-original.png')"), 'creator-supplied artwork remains in the masthead');
+  assert.ok(app.includes('alt="Little Red’s Big Cookbook — original cover artwork by LittleRedBigSmile"'));
+  assert.ok(!app.includes("appImage('1796534781944.gif')"), 'winter fireplace is no longer part of the app');
+  assert.ok(!app.includes('winter-fireplace-gif'));
+  assert.ok(css.includes('JANUARY KITCHEN REFRESH'));
+  assert.ok(css.includes('.app.january-kitchen'));
+  assert.ok(css.includes('.winter-atmosphere,.winter-snowfall'));
+  assert.ok(manifest.icons.some(icon => icon.src.includes('./images/cookbook-cover-original.png')), 'creator artwork remains the app icon');
 });
