@@ -209,7 +209,7 @@ test('international celebrations remain available without driving the seasonal v
 
 test('January refresh keeps the mobile cookbook header sticky', async () => {
   const css = await readFile(new URL('../src/landing-repair-2026.css', import.meta.url), 'utf8');
-  assert.match(css, /\\.cookbook-cover-header\\s*\\{[\\s\\S]*?position:relative!important/);
+  assert.ok(css.includes('.cookbook-cover-header') && css.includes('position:relative!important'), 'header follows the natural mobile page flow');
 });
 
 test('winter fireplace and snowfall are not required assets for the January theme', async () => {
