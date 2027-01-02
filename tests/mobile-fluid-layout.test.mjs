@@ -24,24 +24,15 @@ test('tiny floating video player is genuinely compact and still expandable on An
   assert.ok(css.includes(".red-favourite-music.size-tiny .red-favourite-music-actions button:nth-child(5){display:none}"));
 });
 
-test('both fireplace layers reuse one cache-busted GIF URL to avoid duplicate mobile downloads', async () => {
+test('January theme does not require duplicate fireplace downloads', async () => {
   const app = await readFile(new URL('../src/App.tsx', import.meta.url), 'utf8');
-  const sharedSource = "appImage('1796534781944.gif') + '?v=20261208-3'";
-  assert.equal(app.split(sharedSource).length - 1, 2);
+  const css = await readFile(new URL('../src/landing-repair-2026.css', import.meta.url), 'utf8');
+  assert.ok(!app.includes("appImage('1796534781944.gif')"));
+  assert.ok(!app.includes('winter-fireplace-gif'));
+  assert.ok(css.includes('JANUARY KITCHEN REFRESH'));
+  assert.ok(css.includes('.app.january-kitchen'));
 });
 
-test('fireplace foreground shows the complete frame over a filled blurred backdrop', async () => {
-  const css = await readFile(new URL('../src/index.css', import.meta.url), 'utf8');
-  const natural = css.lastIndexOf('/* 2026-12-12 — natural mobile scrolling');
-  const finalCss = css.slice(natural);
-  const foreground = finalCss.match(/img\.winter-fireplace-gif\s*\{([^}]+)\}/);
-  const backdrop = finalCss.match(/img\.winter-fireplace-backdrop\s*\{([^}]+)\}/);
-  assert.ok(foreground, 'foreground fireplace layer must have final sizing rules');
-  assert.ok(backdrop, 'background fireplace layer must have final sizing rules');
-  assert.match(foreground[1], /object-fit:contain!important/);
-  assert.match(backdrop[1], /object-fit:cover!important/);
-  assert.match(backdrop[1], /filter:blur\(/);
-});
 
 test('page scrolling stays natural on touch devices', async () => {
   const css = await readFile(new URL('../src/index.css', import.meta.url), 'utf8');
