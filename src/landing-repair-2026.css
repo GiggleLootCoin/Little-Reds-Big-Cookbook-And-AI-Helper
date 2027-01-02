@@ -186,3 +186,48 @@ body>.winter-atmosphere .winter-atmosphere-shade{
 @media(prefers-reduced-motion:reduce){
   body>.winter-atmosphere .winter-fireplace-gif{animation:none!important}
 }
+
+
+/* JANUARY KITCHEN REFRESH — no Christmas, fireplace or snowfall treatment. */
+html,body{background:#100d0e!important;color:#f5eee5!important}
+body{background:
+  radial-gradient(ellipse at 12% 12%,rgba(129,49,57,.22),transparent 38%),
+  radial-gradient(ellipse at 88% 28%,rgba(126,139,92,.10),transparent 34%),
+  linear-gradient(160deg,#171014 0%,#100d0e 58%,#17120f 100%)!important}
+.winter-atmosphere,.winter-snowfall,.cookbook-header-warmth,
+.snowfall-canvas,.snow-toggle{display:none!important;visibility:hidden!important;opacity:0!important}
+.app,.app.january-kitchen{
+  background:
+    radial-gradient(ellipse at 14% 4%,rgba(135,48,59,.20),transparent 34%),
+    radial-gradient(ellipse at 88% 22%,rgba(137,145,95,.09),transparent 34%),
+    linear-gradient(180deg,#171014 0%,#100d0f 56%,#15110f 100%)!important;
+  color:#f5eee5!important;
+}
+.app:before{
+  background:
+    radial-gradient(ellipse at 12% 16%,rgba(145,54,64,.18),transparent 36%),
+    radial-gradient(ellipse at 86% 28%,rgba(151,161,111,.10),transparent 38%),
+    radial-gradient(ellipse at 52% 92%,rgba(205,157,91,.10),transparent 42%)!important;
+  animation:januaryKitchenGlow 48s ease-in-out infinite alternate!important;
+}
+@keyframes januaryKitchenGlow{
+  0%{background-position:0% 0%;filter:saturate(.92)}
+  100%{background-position:100% 70%;filter:saturate(1.08)}
+}
+.cookbook-header-controls{
+  background:linear-gradient(105deg,rgba(22,13,17,.98),rgba(65,25,35,.97) 52%,rgba(20,17,14,.98))!important;
+}
+.cookbook-header-controls .seasonal-page-shortcut{
+  background:linear-gradient(135deg,#536044,#303a2a)!important;
+  border-color:rgba(198,185,137,.62)!important;color:#fff8e9!important;
+}
+.app main .seasonal-holiday-intro,
+.app main .seasonal-calendar,
+.app main .seasonal-meal-grid article{
+  border-color:rgba(194,160,111,.28)!important;
+}
+.app main .seasonal-meal-grid article small{color:#c9b17e!important}
+.app main .seasonal-meal-grid article h2{color:#f1dfc7!important}
+@media(prefers-reduced-motion:reduce){
+  .app:before{animation:none!important}
+}
