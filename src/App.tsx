@@ -3887,6 +3887,17 @@ function App() {
           </section>
           </main>
       )}
+      {page !== 'live' && (
+        <button
+          type="button"
+          className="live-chat-float"
+          aria-label="Open Live Chat"
+          onClick={() => { setPage('live'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+          style={{ position: 'fixed', right: 16, bottom: 18, zIndex: 1000, display: 'inline-flex', alignItems: 'center', gap: 9, padding: '13px 17px', border: '1px solid #d5a45e', borderRadius: 999, background: '#681f2d', color: '#fff7ed', boxShadow: '0 5px 22px rgba(0,0,0,.38)', fontWeight: 800, letterSpacing: '.04em', cursor: 'pointer' }}
+        >
+          <MessageCircle size={19} aria-hidden="true" /> LIVE CHAT
+        </button>
+      )}
       <a className="creator-channel-footer" href="https://m.youtube.com/channel/UCESaIz5i9XJp1Gk7OV_l28g" target="_blank" rel="noopener noreferrer">LittleRedBigSmile · Creator channel ↗</a>
 
       <footer>
