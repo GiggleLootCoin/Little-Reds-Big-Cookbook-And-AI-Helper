@@ -376,18 +376,30 @@ async function askSupabaseGemini(messages: Array<{ role: string; content: string
 
 async function askSupabaseSearch(query: string, signal: AbortSignal) {
   if (!LIVE_WEB_SEARCH_ENABLED) throw new Error('Live web search is temporarily unavailable.');
-  const response = await fetch(SUPABASE_URL + '/functions/v1/cookbook-ai', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...(await authHeaders()) },
-    body: JSON.stringify({ route: '/api/search', payload: { query } }),
-    signal,
-  });
-  const result = await response.json().catch(() => ({}));
-  if (response.status === 429) markGeminiCooldown(String(result?.error || ''));
-  if (!response.ok || !Array.isArray(result?.results) || !result.results.length) {
-    throw new Error(result?.error || 'Live web search returned no usable results.');
+  let lastError = 'Live web search returned no usable results.';
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    if (signal.aborted) throw new DOMException('Search cancelled.', 'AbortError');
+    try {
+      const response = await fetch(SUPABASE_URL + '/functions/v1/cookbook-ai', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', ...(await authHeaders()) },
+        body: JSON.stringify({ route: '/api/search', payload: { query } }),
+        signal,
+      });
+      const result = await response.json().catch(() => ({}));
+      if (response.status === 429) markGeminiCooldown(String(result?.error || ''));
+      if (response.ok && Array.isArray(result?.results) && result.results.length) {
+        return result.results as Array<{ title: string; url: string; snippet: string }>;
+      }
+      lastError = String(result?.error || 'Live web search returned HTTP ' + response.status + '.');
+      if (![408, 429, 500, 502, 503, 504].includes(response.status)) break;
+    } catch (error: any) {
+      if (signal.aborted) throw error;
+      lastError = String(error?.message || 'The live-search connection failed.');
+    }
+    if (attempt === 0) await new Promise(resolve => window.setTimeout(resolve, 900));
   }
-  return result.results as Array<{ title: string; url: string; snippet: string }>;
+  throw new Error(lastError);
 }
 
 function isWebSearchCapabilityQuestion(message: string) {
