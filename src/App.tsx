@@ -1350,13 +1350,6 @@ function App() {
         console.warn('Cookbook visit could not be recorded:', error);
       });
   }, [authLoading, authUser?.id]);
-  const [seasonalMotion, setSeasonalMotion] = useState<boolean>(() => {
-    try { return localStorage.getItem('little-red-seasonal-motion') !== 'off'; }
-    catch { return true; }
-  });
-  useEffect(() => {
-    try { localStorage.setItem('little-red-seasonal-motion', seasonalMotion ? 'on' : 'off'); } catch {}
-  }, [seasonalMotion]);
   const compactPlayerDefault = typeof window !== 'undefined' && window.innerWidth <= 520;
   const [favoriteMusicOpen, setFavoriteMusicOpen] = useState(true);
   const [favoriteMusicSize, setFavoriteMusicSize] = useState<'tiny' | 'small' | 'large'>(() => compactPlayerDefault ? 'tiny' : 'small');
@@ -2811,47 +2804,7 @@ function App() {
     return <AuthScreen user={authUser} onContinue={() => setPage('home')} />;
   }
   return (
-    <div className="app" data-seasonal-motion={seasonalMotion ? "on" : "off"}>
-      <div className="ambient-lights" aria-hidden="true"><i/><i/><i/><i/></div>
-      {(
-        <>
-          {typeof document !== 'undefined' && createPortal(
-            <div className="winter-atmosphere" aria-hidden="true">
-              <img
-                className="winter-fireplace-backdrop"
-                src={appImage('1796534781944.gif') + '?v=20261208-3'}
-                alt=""
-                aria-hidden="true"
-                fetchPriority="high"
-                decoding="async"
-              />
-              <img
-                className="winter-fireplace-gif"
-                src={appImage('1796534781944.gif') + '?v=20261208-3'}
-                alt=""
-                aria-hidden="true"
-                fetchPriority="high"
-                decoding="async"
-              />
-              <div className="winter-atmosphere-shade" />
-            </div>,
-            document.body
-          )}
-          <div className="winter-snowfall" aria-hidden="true">
-            {Array.from({ length: 34 }, (_, i) => {
-              const size = 2 + (i % 4);
-              return <span key={i} style={{
-                left: `${(i * 37) % 100}%`,
-                animationDelay: `-${(i * 13) % 25}s`,
-                animationDuration: `${14 + (i * 7) % 18}s`,
-                width: `${size}px`,
-                height: `${size}px`,
-                '--snow-drift': `${((i * 19) % 80) - 40}px`,
-              } as React.CSSProperties} />;
-            })}
-          </div>
-        </>
-      )}
+    <div className="app january-kitchen">
       <button
         type="button"
         className="lr-menu-trigger"
@@ -2891,7 +2844,6 @@ function App() {
             <div className="lr-drawer-utilities">
               <button type="button" onClick={() => { setShareStatus(''); setShareModalOpen(true); setMenuOpen(false); }}>SHARE · QR CODE</button>
               <button type="button" onClick={() => { setMenuOpen(false); handleInstall(); }}>INSTALL APP</button>
-              <button type="button" aria-pressed={seasonalMotion} onClick={() => setSeasonalMotion(value => !value)}>{seasonalMotion ? 'SEASONAL EFFECTS ON' : 'SEASONAL EFFECTS OFF'}</button>
               {isCommunityModerator && <button type="button" onClick={() => { setPage('moderation'); setActive(null); setMenuOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }} aria-label="Report content" title="Report content">REPORT</button>}
               <button type="button" onClick={() => { setPage('account'); setMenuOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>{authUser ? 'MY ACCOUNT' : 'SIGN IN'}</button>
               {authUser && <button type="button" onClick={async () => { const { error } = await supabase.auth.signOut(); if (error) { console.error('Sign out failed:', error.message); alert('Could not sign out. Please try again.'); return; } setMenuOpen(false); setGuestMode(false); setGuestMode(false); setPage('home'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>SIGN OUT</button>}
@@ -2916,7 +2868,6 @@ function App() {
             <img src={redPortrait} alt="LittleRedBigSmile" width="112" height="112" />
           </div>
         </div>
-        <div className="cookbook-header-warmth"><img src={appImage("1796534781944.gif") + '?v=20261208-3'} alt="A cosy fireside scene with cookies and a warm drink" decoding="async" /></div>
         <div className="cookbook-header-controls">
         <nav role="tablist" aria-label="Main cookbook sections">
           {primaryNav.map(n => (
@@ -2943,164 +2894,8 @@ function App() {
         <div className="header-actions">
           <button type="button" className="install-app-button" onClick={() => { setShareStatus(''); setShareModalOpen(true); }} aria-label="Share Little Red’s Big Cookbook"><Share2 size={14} style={{verticalAlign:'-2px',marginRight:5}}/> SHARE</button>
           <button type="button" className="install-app-button" onClick={handleInstall} aria-label="Install Little Red’s Big Cookbook">{installPrompt ? '↓ INSTALL APP' : '＋ INSTALL APP'}</button>
-          <button type="button" className="seasonal-page-shortcut" aria-current={page === 'holidays' ? 'page' : undefined} onClick={() => { setPage('holidays'); setActive(null); window.scrollTo({top:0,behavior:'smooth'}); }}>SEASONAL MEALS</button>
-          <button
-            type="button"
-            className="seasonal-toggle"
-            aria-pressed={seasonalMotion}
-            onClick={() => setSeasonalMotion(value => !value)}
-            title={seasonalMotion ? 'Turn off snowfall effects' : 'Turn on snowfall effects'}
-          >{seasonalMotion ? '✦ SEASONAL ON' : '✧ SEASONAL OFF'}</button>
-          {isCommunityModerator && <button type="button" className="account-link" onClick={() => { setPage('moderation'); setActive(null); window.scrollTo({top:0,behavior:'smooth'}); }} aria-label="Report content" title="Report content">REPORT</button>}
-          <button type="button" className="account-link" onClick={() => setPage('account')}>{authUser ? 'MY ACCOUNT' : 'SIGN IN'}</button>
-          {authUser && <button type="button" className="account-link" onClick={async () => { const { error } = await supabase.auth.signOut(); if (error) { console.error('Sign out failed:', error.message); alert('Could not sign out. Please try again.'); return; } setPage('home'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>SIGN OUT</button>}
-        </div>
-        </div>
-      </header>
-      <button
-        type="button"
-        className="live-chat-float"
-        onClick={() => { void trackCookbookUse(); startNewChat('live'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-        aria-label="Open Live Chat with your AI Helper"
-        title="Open Live Chat"
-      >
-        <Mic aria-hidden="true" />
-        <span>LIVE CHAT</span>
-      </button>
-      {shareModalOpen && (
-        <div className="cookbook-share-backdrop" role="presentation" onClick={event => { if (event.target === event.currentTarget) setShareModalOpen(false); }}>
-          <section className="cookbook-share-modal" role="dialog" aria-modal="true" aria-labelledby="share-cookbook-title">
-            <button type="button" onClick={() => setShareModalOpen(false)} aria-label="Close share window" style={{position:'absolute',right:12,top:10,border:0,background:'transparent',color:'#fff',fontSize:27,cursor:'pointer'}}>×</button>
-            <div style={{position:'relative',overflow:'hidden',height:142,margin:'-22px -22px 18px',borderRadius:'18px 18px 0 0',background:'#261216'}}>
-              <img src={appImage('images/cookbook-cover-original.png')} alt="Little Red’s Big Cookbook cover artwork" style={{width:'100%',height:'100%',objectFit:'cover',objectPosition:'center 43%',opacity:.66,display:'block'}}/>
-              <div style={{position:'absolute',inset:0,display:'grid',placeItems:'center',padding:14,background:'linear-gradient(0deg,rgba(15,8,10,.82),rgba(15,8,10,.08))'}}>
-                <span style={{fontFamily:'Georgia,serif',fontSize:11,letterSpacing:3,color:'#ffe4b7',textShadow:'0 2px 8px #000'}}>A LITTLE LOVE, A LOT OF FLAVOUR</span>
-              </div>
-            </div>
-            <span style={{display:'inline-flex',alignItems:'center',gap:7,color:'#ffcf9c',fontSize:10,fontWeight:900,letterSpacing:2}}><Share2 size={15}/> PASS A GOOD THING ALONG</span>
-            <p style={{margin:'9px 0 0',color:'#ffb7a8',fontSize:13,fontWeight:900,letterSpacing:3,textTransform:'uppercase'}}>Sharing Is Caring</p>
-            <h2 id="share-cookbook-title" style={{fontFamily:"'DM Serif Display',Georgia,serif",fontWeight:400,fontSize:31,lineHeight:1.08,margin:'10px 24px 9px',color:'#fff0d8'}}>Good food tastes even better when it’s shared.</h2>
-            <p style={{color:'#e1cfc4',fontFamily:"'DM Serif Display',Georgia,serif",fontStyle:'italic',fontSize:16,lineHeight:1.45,margin:'0 0 17px'}}>“Come on in, make yourself at home, and let’s create something delicious.”</p>
-            <div style={{display:'grid',placeItems:'center',padding:13,background:'linear-gradient(145deg,#fff9eb,#f1dfc4)',border:'1px solid #d5b783',borderRadius:17,width:'fit-content',margin:'0 auto 15px',boxShadow:'0 10px 28px #0008'}}>
-              <img src={shareQrCodeUrl} alt="Scan to open Little Red’s Big Cookbook and AI Helper" width="220" height="220" loading="eager" style={{display:'block',width:220,height:220,maxWidth:'100%',imageRendering:'pixelated'}}/>
-              <span style={{fontFamily:'Georgia,serif',fontSize:10,letterSpacing:2,color:'#5d3427',marginTop:8}}>SCAN · COOK · SHARE</span>
-            </div>
-            <label htmlFor="cookbook-share-url" style={{display:'block',textAlign:'left',fontSize:11,fontWeight:800,color:'#ffcabd',marginBottom:6}}>COOKBOOK LINK</label>
-            <input id="cookbook-share-url" readOnly value={shareCookbookLink} onFocus={event=>event.currentTarget.select()} style={{width:'100%',boxSizing:'border-box',padding:12,borderRadius:9,border:'1px solid #70404a',background:'#09090b',color:'#fff',fontSize:12}}/>
-            <div className="cookbook-share-actions" style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:9,marginTop:12}}>
-              <button type="button" onClick={copyCookbookLink} style={{padding:'12px 9px',border:0,borderRadius:9,background:'#a52d3d',color:'#fff',fontWeight:900,cursor:'pointer'}}><Copy size={15} style={{verticalAlign:'-3px',marginRight:5}}/> COPY LINK</button>
-              <button type="button" onClick={openNativeShare} style={{padding:'12px 9px',border:'1px solid #a85a66',borderRadius:9,background:'#24151a',color:'#fff',fontWeight:900,cursor:'pointer'}}><Share2 size={15} style={{verticalAlign:'-3px',marginRight:5}}/> SHARE</button>
-            </div>
-            {shareStatus && <p role="status" aria-live="polite" style={{fontSize:12,color:'#ffd0c5',margin:'12px 0 0'}}>{shareStatus}</p>}
-            <p style={{fontSize:10,color:'#a99598',lineHeight:1.5,margin:'14px 0 0'}}>The QR code opens the public cookbook website. Anyone with the link can visit it.</p>
-          </section>
-        </div>
-      )}
-      {installModalOpen && (
-        <div className="install-modal-backdrop" role="presentation" onClick={(event) => { if (event.target === event.currentTarget) setInstallModalOpen(false); }}>
-          <section className="install-modal" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
-            <button type="button" className="install-modal-close" onClick={() => setInstallModalOpen(false)} aria-label="Close install window">×</button>
-            <span className="install-modal-kicker">LITTLE RED’S BIG COOKBOOK</span>
-            <h2 id="install-modal-title">Make it yours. Add it to your phone.</h2>
-            <p>This is the installable cookbook app. Add it to your Android home screen for an app-style experience — no separate APK file or paid download is needed.</p>
-            {installPrompt ? (
-              <button type="button" className="install-modal-primary" onClick={() => { setInstallModalOpen(false); void handleInstall(); }}>INSTALL THE COOKBOOK</button>
-            ) : (
-              <div className="install-modal-steps" role="status">
-                <b>Native installation is not ready in this browser yet.</b>
-                <p className="install-modal-note">The cookbook is being checked for Android installation support. Open this page in Chrome, allow it to finish loading, then tap INSTALL APP again. When Chrome offers installation, this button opens the real Android install confirmation — not browser save instructions.</p>
-              </div>
-            )}
-            <button type="button" className="install-modal-secondary" onClick={() => setInstallModalOpen(false)}>CLOSE</button>
-          </section>
-        </div>
-      )}
-      <section className="translate-toolbar" aria-label="Translate this page">
-        <div className="translate-toolbar-label"><b>TRANSLATE THIS PAGE</b><span>Choose a language, then listen to the translated words.</span></div>
-        <div id="google_translate_element" aria-label="Choose translation language" />
-        <div className="translate-audio-actions">
-          <button type="button" onClick={readTranslatedPage} disabled={pageAudioBusy}>{pageAudioBusy ? 'READING PAGE…' : 'LISTEN IN THIS LANGUAGE'}</button>
-          <button type="button" onClick={() => { speechRequestRef.current += 1; stopVoicePlayback(); setPageAudioBusy(false); setVoiceSpeaking(false); setTranslationStatus('Page reading stopped.'); }}>STOP</button>
-        </div>
-        <small role="status">{translationStatus}</small>
-      </section>
-      {installStatus && <div className="install-status" role="status"><span>{installStatus}</span><button type="button" onClick={() => setInstallStatus('')} aria-label="Dismiss install message">×</button></div>}
-      <section
-        className={'red-favourite-music size-' + favoriteMusicSize + (favoriteMusicOpen ? ' is-open' : ' is-minimized')}
-        style={{ width: favoriteMusicWidth + 'px', height: favoriteMusicHeight + 'px', ...(favoriteMusicPosition ? { left: favoriteMusicPosition.x, top: favoriteMusicPosition.y, right: 'auto', bottom: 'auto' } : {}) }}
-        aria-label="Movable and touch-resizable floating video player"
-        onPointerMove={e => {
-          const resize = favoriteMusicResize.current;
-          if (resize && resize.pointerId === e.pointerId) {
-            const width = Math.max(120, Math.min(window.innerWidth - 16, resize.width + e.clientX - resize.startX));
-            const height = Math.max(100, Math.min(window.innerHeight - 16, resize.height + e.clientY - resize.startY));
-            setFavoriteMusicWidth(width);
-            setFavoriteMusicHeight(height);
-            setFavoriteMusicPosition(current => current ? {
-              x: Math.max(0, Math.min(window.innerWidth - width, current.x)),
-              y: Math.max(0, Math.min(window.innerHeight - height, current.y))
-            } : null);
-            return;
-          }
-          const drag = favoriteMusicDrag.current;
-          if (!drag || drag.pointerId !== e.pointerId) return;
-          const rect = e.currentTarget.getBoundingClientRect();
-          const x = Math.max(0, Math.min(window.innerWidth - rect.width, drag.originX + e.clientX - drag.startX));
-          const y = Math.max(0, Math.min(window.innerHeight - Math.min(rect.height, 60), drag.originY + e.clientY - drag.startY));
-          setFavoriteMusicPosition({ x, y });
-        }}
-        onPointerUp={e => {
-          if (favoriteMusicDrag.current?.pointerId === e.pointerId) favoriteMusicDrag.current = null;
-          if (favoriteMusicResize.current?.pointerId === e.pointerId) favoriteMusicResize.current = null;
-        }}
-        onPointerCancel={() => { favoriteMusicDrag.current = null; favoriteMusicResize.current = null; }}
-      >
-        <div className="red-favourite-music-heading" tabIndex={0} aria-label="Move the floating video player. Use arrow keys when focused."
-          onPointerDown={e => { if ((e.target as HTMLElement).closest('button')) return; const rect = e.currentTarget.parentElement!.getBoundingClientRect(); favoriteMusicDrag.current = { pointerId: e.pointerId, startX: e.clientX, startY: e.clientY, originX: rect.left, originY: rect.top }; e.currentTarget.parentElement!.setPointerCapture(e.pointerId); e.preventDefault(); }}
-          onKeyDown={e => { if ((e.target as HTMLElement).closest('button')) return; const rect = e.currentTarget.parentElement!.getBoundingClientRect(); const step = e.shiftKey ? 40 : 16; let x = rect.left; let y = rect.top; if (e.key === 'ArrowLeft') x -= step; else if (e.key === 'ArrowRight') x += step; else if (e.key === 'ArrowUp') y -= step; else if (e.key === 'ArrowDown') y += step; else return; e.preventDefault(); setFavoriteMusicPosition({ x: Math.max(0, Math.min(window.innerWidth - rect.width, x)), y: Math.max(0, Math.min(window.innerHeight - rect.height, y)) }); }}
-        >
-          <span><b>RED’S VIDEO PLAYER</b><small>INSTRUMENTAL FAVOURITES · DRAG TO MOVE</small><small className="red-favourite-music-hint">Movable · Resizable · Floating video player</small></span>
-          <div className="red-favourite-music-actions">
-            <button type="button" onPointerDown={e => e.stopPropagation()} onClick={() => resizeFavoriteMusic('tiny')} aria-label="Make video player tiny">S</button>
-            <button type="button" onPointerDown={e => e.stopPropagation()} onClick={() => resizeFavoriteMusic('small')} aria-label="Make video player small">M</button>
-            <button type="button" onPointerDown={e => e.stopPropagation()} onClick={() => resizeFavoriteMusic('large')} aria-label="Make video player large">L</button>
-            <button type="button" onPointerDown={e => e.stopPropagation()} onClick={() => setFavoriteMusicHeight(h => Math.max(100, h - 40))} aria-label="Make video window shorter">↕−</button>
-            <button type="button" onPointerDown={e => e.stopPropagation()} onClick={() => setFavoriteMusicHeight(h => Math.min(window.innerHeight - 16, h + 40))} aria-label="Make video window taller">↕+</button>
-            <button type="button" onPointerDown={e => e.stopPropagation()} onClick={() => setFavoriteMusicOpen(false)} aria-label="Minimise Red’s favourite music player">−</button>
-          </div>
-        </div>
-        <iframe
-          ref={favoriteMusicFrame}
-          title="Red’s favourite instrumental background music playlist"
-          src={'https://www.youtube-nocookie.com/embed?listType=playlist&list=PLcbzv8SnAXwg&autoplay=0&mute=0&controls=1&playsinline=1&rel=0&modestbranding=1&enablejsapi=1&origin=' + encodeURIComponent(window.location.origin)}
-          allow="autoplay; encrypted-media; picture-in-picture; web-share"
-          referrerPolicy="strict-origin-when-cross-origin"
-          allowFullScreen
-        />
-        
-        <div className="red-favourite-music-resize" role="button" tabIndex={0} aria-label="Resize the floating video player. Use arrow keys when focused." onKeyDown={e => { const step = e.shiftKey ? 40 : 16; let width = favoriteMusicWidth; let height = favoriteMusicHeight; if (e.key === 'ArrowRight') width = Math.min(window.innerWidth - 16, width + step); else if (e.key === 'ArrowLeft') width = Math.max(120, width - step); else if (e.key === 'ArrowDown') height = Math.min(window.innerHeight - 16, height + step); else if (e.key === 'ArrowUp') height = Math.max(100, height - step); else return; e.preventDefault(); setFavoriteMusicWidth(width); setFavoriteMusicHeight(height); setFavoriteMusicPosition(current => current ? { x: Math.max(0, Math.min(window.innerWidth - width, current.x)), y: Math.max(0, Math.min(window.innerHeight - height, current.y)) } : null); }} onPointerDown={e => { e.stopPropagation(); const rect = e.currentTarget.parentElement!.getBoundingClientRect(); favoriteMusicResize.current = { pointerId: e.pointerId, startX: e.clientX, startY: e.clientY, width: rect.width, height: rect.height }; e.currentTarget.parentElement!.setPointerCapture(e.pointerId); e.preventDefault(); }} />
-      </section>
-      {!favoriteMusicOpen && <button type="button" className="red-favourite-music-toggle" onClick={() => setFavoriteMusicOpen(true)}>♥ MUSIC</button>}
-      {musicReady && <div className={'global-music-player' + (musicOpen ? ' is-open' : ' is-minimized')} style={musicPosition ? { left: musicPosition.x, top: musicPosition.y, right: 'auto', bottom: 'auto' } : undefined} aria-label="Movable and resizable YouTube music player">
-        <div className="global-music-heading" onPointerDown={e => { if ((e.target as HTMLElement).closest('button')) return; const rect = e.currentTarget.parentElement!.getBoundingClientRect(); musicDrag.current = { pointerId: e.pointerId, startX: e.clientX, startY: e.clientY, originX: rect.left, originY: rect.top }; e.currentTarget.setPointerCapture(e.pointerId); }} onPointerMove={e => { const drag = musicDrag.current; if (!drag || drag.pointerId !== e.pointerId) return; const x = Math.max(0, Math.min(window.innerWidth - 120, drag.originX + e.clientX - drag.startX)); const y = Math.max(0, Math.min(window.innerHeight - 90, drag.originY + e.clientY - drag.startY)); setMusicPosition({ x, y }); }} onPointerUp={e => { if (musicDrag.current?.pointerId === e.pointerId) musicDrag.current = null; }} onPointerCancel={() => { musicDrag.current = null; }}><span>⠿ &nbsp;♫ {activeMusicPlaylist.title} · DRAG TO MOVE</span><button type="button" onPointerDown={e => e.stopPropagation()} onClick={() => setMusicOpen(false)} aria-label="Minimise music player">MINIMISE −</button></div>
-        <iframe title={activeMusicPlaylist.title + ' playlist'} src={'https://www.youtube-nocookie.com/embed/videoseries?list=' + activeMusicPlaylist.id} allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
-        <a className="global-music-songlist" href={activeMusicPlaylist.url} target="_blank" rel="noopener noreferrer">VIEW SONGS & CHOOSE A TRACK ↗</a>
-      </div>}
-      <button type="button" className="global-music-toggle" aria-expanded={musicOpen} onClick={() => { setMusicReady(true); setMusicOpen(true); setFavoriteMusicOpen(true); }}>♫ OPEN MUSIC PLAYER</button>
-      <div className="always-ai" role="region" aria-label="Quick access to Red’s AI Helper">
-        <div className="always-ai-label"><Sparkles size={17}/><span><b>RED’S AI HELPER</b><small>Recipes · cooking help · everyday answers · creative ideas</small></span></div>
-        <form className="always-ai-form" onSubmit={e => { e.preventDefault(); const question = dockInput.trim(); if (!question || busy) return; setDockInput(''); setActive(null); setPage('assistant'); ask(question); }}>
-          <input aria-label="Ask Your AI Helper" value={dockInput} onChange={e => setDockInput(e.target.value)} placeholder="Ask Your AI Helper anything…" />
-          <button type="button" className="always-ai-mic" onClick={() => { setActive(null); setPage('assistant'); mic(); }} disabled={busy || listening} aria-label="Speak to Red’s AI"><Mic size={19}/></button>
-          <button type="submit" className="always-ai-send" disabled={busy || !dockInput.trim()} aria-label="Send question to Red’s AI"><Send size={18}/><span>ASK</span></button>
-        </form>
-        <button className="always-ai-open" onClick={() => { setActive(null); setPage('assistant'); }}>OPEN CHAT</button>
-      </div>
-      {active ? (
-        <main className="detail">
-          <button className="back" onClick={() => setActive(null)}>
-            <ArrowLeft size={16} /> Back to recipes
-          </button>
+          <button type="button" className="seasonal-page-shortcut" aria-current={page === 'holidays' ? 'page' : undefined} onClick={() => { setPage('holidays'); setActive(null); window.scrollTo({top:0,behavior:'smooth'}); }}>IN-SEASON COOKING</button>
+
           <div
             className="detailhero"
             style={{
@@ -3669,14 +3464,14 @@ function App() {
       ) : page === 'holidays' ? (
         <main className="content seasonal-holidays-page">
           <small>AROUND THE WORLD · THROUGH THE SEASONS</small>
-          <h1>International Holidays & Seasonal Meals.</h1>
+          <h1>The Seasonal Kitchen & Global Celebrations.</h1>
           <p>Food is one of the lovely ways people celebrate. Explore familiar favourites and dishes from different traditions throughout the year. Choose what suits your table, your ingredients and your budget.</p>
           <section className="seasonal-holiday-intro">
-            <div><span>THE SEASONAL TABLE</span><h2>Different celebrations. Something delicious to share.</h2><p>Ideas for winter gatherings, spring festivals, summer celebrations and harvest time — with room to make each dish your own.</p></div>
+            <div><span>THE SEASONAL TABLE</span><h2>Different celebrations. Something delicious to share.</h2><p>Fresh ideas for what is plentiful now, plus dishes and traditions shared around the world throughout the year.</p></div>
             <img src={appImage('images/food/recipe-roast-chicken.jpg')} alt="A freshly prepared roast chicken meal" loading="lazy"/>
           </section>
           <div className="seasonal-meal-grid">
-            <article><img src={appImage('images/food/recipe-roast-chicken.jpg')} alt="Roast chicken with vegetables" loading="lazy"/><small>BRITAIN · WINTER</small><h2>Christmas & winter gatherings</h2><p>Roast chicken, golden potatoes, seasonal vegetables, warming soups and simple puddings for a table made to share.</p><ul><li>Roast chicken and vegetables</li><li>Potato and leek soup</li><li>Apple crumble</li></ul></article>
+            <article><img src={appImage('images/food/recipe-roast-chicken.jpg')} alt="Roast chicken with vegetables" loading="lazy"/><small>BRITAIN · JANUARY COMFORTS</small><h2>Fresh-start comfort cooking</h2><p>Simple warming meals with seasonal vegetables, bright citrus, herbs and satisfying pantry staples.</p><ul><li>Roast chicken and vegetables</li><li>Potato and leek soup</li><li>Apple crumble</li></ul></article>
             <article><img src={appImage('images/food/recipe-lasagne.jpg')} alt="Homemade baked lasagne" loading="lazy"/><small>ITALY · FAMILY CELEBRATIONS</small><h2>Italian celebrations</h2><p>Comforting dishes for family gatherings, festive meals and long lunches.</p><ul><li>Homemade lasagne</li><li>Tomato and basil pasta</li><li>Simple tiramisu-style dessert ideas</li></ul></article>
             <article><img src={appImage('images/food/recipe-tomato-soup.jpg')} alt="A bowl of homemade tomato soup" loading="lazy"/><small>SEASONAL · ALL YEAR</small><h2>Harvest & seasonal cooking</h2><p>Make the most of vegetables, fruit and pantry ingredients when they are plentiful and good value.</p><ul><li>Tomato soup with herbs</li><li>Vegetable bakes</li><li>Fruit crumbles and compotes</li></ul></article>
           </div>
