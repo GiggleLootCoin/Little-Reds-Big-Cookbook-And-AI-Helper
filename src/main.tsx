@@ -4,8 +4,6 @@ import { createRoot } from 'react-dom/client';
 import App from './App';
 import './index.css';
 import './premium-finish.css';
-import './snowfall.css';
-import './snowfall';
 import './redesign-2026.css';
 import './section-polish-2026.css';
 import './landing-repair-2026.css';
@@ -57,7 +55,7 @@ if ('serviceWorker' in navigator && import.meta.env.PROD) {
       refreshedForThisUpdate = true;
       window.location.reload();
     });
-    navigator.serviceWorker.register('./service-worker.js?release=20270102-daily-web-fix-v194', {
+    navigator.serviceWorker.register('./service-worker.js?release=20270102-january-kitchen-v195', {
       updateViaCache: 'none',
     }).then(registration => registration.update()).catch(() => {
       // The cookbook remains usable online if offline installation is unavailable.
