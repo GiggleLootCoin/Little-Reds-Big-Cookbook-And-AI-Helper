@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
 import redPortrait from '../20260724_184533.jpg';
 import { api, image as imageTools } from './platform';
 import { supabase } from './supabase';
