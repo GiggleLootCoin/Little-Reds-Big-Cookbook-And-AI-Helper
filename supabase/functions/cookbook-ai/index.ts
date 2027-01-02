@@ -165,6 +165,20 @@ async function searchKeylessWeb(query: string) {
       const results = parseBingRss(xml, 8);
       if (!results.length) throw new Error('No parseable RSS results');
       return { provider: 'bing-rss', results };
+    })(),
+    (async () => {
+      const url = new URL('https://news.google.com/rss/search');
+      url.searchParams.set('q', query);
+      url.searchParams.set('hl', 'en-GB');
+      url.searchParams.set('gl', 'GB');
+      url.searchParams.set('ceid', 'GB:en');
+      const response = await fetch(url, { headers: { 'Accept': 'application/rss+xml,application/xml,text/xml', 'User-Agent': 'Mozilla/5.0 (compatible; LittleRedsCookbook/1.0)' }, signal: AbortSignal.timeout(10000) });
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      const xml = await response.text();
+      if (xml.length > 1500000) throw new Error('Search response too large');
+      const results = parseBingRss(xml, 8).map(item => ({ ...item, engine: 'google-news-rss' }));
+      if (!results.length) throw new Error('No parseable RSS results');
+      return { provider: 'google-news-rss', results };
     })()
   ]);
   const merged: Array<{ title: string; url: string; snippet: string; engine: string }> = [];
