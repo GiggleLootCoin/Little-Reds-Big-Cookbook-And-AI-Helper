@@ -706,7 +706,9 @@ test('floating video player has a genuinely compact touch-size preset', async ()
   assert.ok(app.includes("size === 'tiny' ? 100 : 190"));
   assert.ok(app.includes('Math.max(120, Math.min(window.innerWidth - 16'));
   assert.ok(app.includes('Math.max(100, Math.min(window.innerHeight - 16'));
-  assert.ok(app.includes('Movable and touch-resizable floating video player'));
+  assert.ok(app.includes('function resizeFavoriteMusic(size:'));
+  assert.ok(app.includes('favoriteMusicDrag.current'));
+  assert.ok(app.includes('favoriteMusicResize.current'));
   assert.ok(css.includes('min-width:24px;height:24px;padding:0 4px;font-size:9px'));
 });
 
