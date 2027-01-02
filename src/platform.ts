@@ -577,7 +577,9 @@ export const api = {
         return { data: { answer: "Yes. I can search the live web through DuckDuckGo, Wiby and Search My Site, automatically trying the available providers. If all are blocked or unavailable, I will say so rather than invent results.", mode: 'web-search-capability', sources: [] } };
       }
       try {
-        if (typeof payload?.onChunk === 'function') {
+        // A streamed request must not bypass the live-search step. Search first,
+        // then deliver the grounded answer through the normal response path.
+        if (typeof payload?.onChunk === 'function' && !requiresLiveWebSearch(workingMessages)) {
           const response = await fetch(SUPABASE_URL + '/functions/v1/cookbook-ai', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'Accept': 'text/event-stream', ...(await authHeaders()) },
